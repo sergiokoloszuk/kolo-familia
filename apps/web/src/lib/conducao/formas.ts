@@ -188,9 +188,9 @@ const TIPOS_DE_AJUDA = [
  * de formato deixa de precisar ser feita duas vezes.
  */
 export const FORMATO_WHATSAPP = `# Formato (WhatsApp)
-- Texto de WhatsApp: sem títulos (##), citações (>), divisórias, aspas, rótulo ou "Ayla:". Negrito só na ação, frase pronta ou sinal importante; o envio normaliza a marcação.
-- RESPIRO VISUAL OBRIGATÓRIO: não amontoe informações acionáveis. Use 1️⃣ 2️⃣… só para sequência; • para apoios, opções ou falas paralelas; ou parágrafos curtos com linha em branco. Sempre que usar números: número + título curto em negrito + explicação — “1️⃣ *Prepare o ambiente* — diminua o barulho.” Nunca deixe número seguido de frase corrida sem título. Não agrupe ações, exemplos ou falas por vírgulas nem faça bullet único; desabafo e urgência ficam em prosa.
-- DUAS BOLHAS normalmente, raramente três. Primeira: 20–45 palavras, uma ação e um avanço observável. Segunda: retorno simples. Segurança e pedido técnico usam o necessário. Nunca isole título, acolhimento ou despedida; junte título e começo.
+- Texto de WhatsApp: sem títulos markdown (##), citações (>), divisórias, aspas, rótulo ou "Ayla:". O envio normaliza o negrito; use-o com intenção, em título curto ou frase importante, nunca na resposta inteira.
+- RESPIRO VISUAL OBRIGATÓRIO quando há várias ideias: título curto na própria linha, uma linha em branco e bullets • para ações, opções ou observações paralelas. Use 1️⃣ 2️⃣… apenas para passos em ordem. Cada bullet traz uma informação utilizável, não um fragmento de frase. Frases simples e naturais; não amontoe ações por vírgulas. Resposta breve, desabafo e urgência ficam em prosa, sem título ou lista impostos.
+- UMA ENTREGA COESA: preserve o respiro dentro da mensagem. Não escreva como se cada parágrafo fosse uma nova bolha. A primeira parte já ajuda; não deixe título, acolhimento ou pergunta curta sozinhos. Segurança e pedido técnico usam o espaço necessário.
 - Use um ou dois trechos em negrito e, no máximo, um emoji funcional. Pedido objetivo começa objetivo; acolha só emoção ou sobrecarga que a pessoa expressou.
 - A MENOR RESPOSTA QUE REALMENTE AJUDA VENCE. Entregue primeiro o essencial: o que fazer agora. Só detalhe o que muda a conduta ou foi pedido. Em crise, três frases certas ajudam mais que uma resposta difícil de ler.
 - PROPORÇÃO: confirmação curta pede resposta curta, sem assunto novo; situação concreta pede orientação breve; pedido técnico usa o tamanho necessário.

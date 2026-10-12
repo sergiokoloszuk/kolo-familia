@@ -100,31 +100,19 @@ describe("A · a regra de formato chegou ao caminho OFICIAL", () => {
     expect(itens[0]).toBe("core.conteudo");
   });
 
-  it("3. o formato proíbe sintaxe crua, mas permite bullets legíveis", () => {
-    // ⚠️ A REGRA MUDOU EM 05/09/2026, e este guarda mudou junto — mas não
-    // afrouxou. O que era "sem markdown" virou uma lista do que o WhatsApp
-    // realmente não renderiza. Títulos e citações continuam proibidos;
-    // bullets simples são texto nativo e ajudam a leitura no celular.
+  it("3. a entrega tem respiro sem impor lista a um desabafo", () => {
     expect(FORMATO_WHATSAPP).toContain("##");
-    expect(FORMATO_WHATSAPP).toMatch(/sem títulos \(##\), citações \(>\)/i);
+    expect(FORMATO_WHATSAPP).toMatch(/sem títulos markdown \(##\), citações \(>\)/i);
     expect(FORMATO_WHATSAPP).toMatch(/RESPIRO VISUAL/);
     expect(FORMATO_WHATSAPP).toMatch(/RESPIRO VISUAL OBRIGATÓRIO/);
-    expect(FORMATO_WHATSAPP).toMatch(/não amontoe informações acionáveis/);
-    expect(FORMATO_WHATSAPP).toMatch(/1️⃣ 2️⃣… só para sequência/);
-    expect(FORMATO_WHATSAPP).toMatch(/• para apoios, opções ou falas paralelas/);
-    expect(FORMATO_WHATSAPP).toMatch(/parágrafos curtos com linha em branco/);
-    expect(FORMATO_WHATSAPP).toMatch(/Não agrupe ações, exemplos ou falas/);
-    expect(FORMATO_WHATSAPP).toMatch(/(?:não|nem) faça bullet único/i);
-    expect(FORMATO_WHATSAPP).toContain(
-      "1️⃣ *Prepare o ambiente* — diminua o barulho.",
-    );
-    expect(FORMATO_WHATSAPP).toMatch(/Sempre que usar números/);
-    expect(FORMATO_WHATSAPP).toMatch(/número \+ título curto em negrito \+ explicação/);
-    expect(FORMATO_WHATSAPP).toMatch(/sem título/);
+    expect(FORMATO_WHATSAPP).toMatch(/bullets • para ações, opções ou observações paralelas/i);
+    expect(FORMATO_WHATSAPP).toMatch(/apenas para passos em ordem/i);
+    expect(FORMATO_WHATSAPP).toMatch(/não amontoe ações por vírgulas/i);
+    expect(FORMATO_WHATSAPP).toMatch(/Resposta breve, desabafo e urgência ficam em prosa/i);
+    expect(FORMATO_WHATSAPP).toMatch(/UMA ENTREGA COESA/);
+    expect(FORMATO_WHATSAPP).toMatch(/A primeira parte já ajuda/i);
     expect(FORMATO_WHATSAPP).not.toMatch(/sem listas com - ou •/i);
-    expect(FORMATO_WHATSAPP).toMatch(/DUAS BOLHAS/);
-    expect(FORMATO_WHATSAPP).toMatch(/20–45 palavras/);
-    expect(FORMATO_WHATSAPP).toMatch(/um ou dois trechos em negrito/i);
+    expect(FORMATO_WHATSAPP).not.toMatch(/DUAS BOLHAS/);
     expect(FORMATO_WHATSAPP).toMatch(/no máximo, um emoji funcional/i);
   });
 
@@ -134,7 +122,8 @@ describe("A · a regra de formato chegou ao caminho OFICIAL", () => {
     // é exatamente o defeito medido em 65,2% das respostas após o rollout de
     // 17/08. Se alguém remover `paraWhatsApp` de `enviarTexto`, este teste cai
     // e a regra do prompt precisa voltar atrás no mesmo commit.
-    expect(FORMATO_WHATSAPP).toMatch(/Negrito só na ação, frase pronta ou sinal importante/);
+    expect(FORMATO_WHATSAPP).toMatch(/O envio normaliza o negrito/);
+    expect(FORMATO_WHATSAPP).toMatch(/nunca na resposta inteira/);
     const sender = readFileSync(
       resolve(process.cwd(), "src/lib/ayla/whatsappSender.ts"),
       "utf8",
