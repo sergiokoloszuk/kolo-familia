@@ -56,30 +56,42 @@ ${APRESENTACAO_APROFUNDAMENTO_WHATSAPP}`,
   aprofundar_brincar: {
     label: "Brincar / passear",
     outputType: "brincadeiras",
-    receita: `Este ramo é uma EXPERIÊNCIA COMPARTILHADA para viver ou desenvolver
-a habilidade com vínculo e prazer; não reembale o manejo da situação.
-Crie UMA ideia principal muito boa para o caso que originou esta
-escolha. Toda decisão deve estar ancorada no relato, no Perfil ou no histórico;
-não contradiga fatos do caso nem invente uma dificuldade. A família já leu a
-primeira resposta: a ideia precisa avançar o caso,
-não reembalar a mesma ação numa atividade mais longa. O interesse da
-criança deve mudar a mecânica, os papéis, as escolhas ou a forma de interação —
-nunca apenas decorar o nome da brincadeira.
+    receita: `Este ramo é uma EXPERIÊNCIA COMPARTILHADA com brincadeiras de
+intenção para o caso que originou a escolha, não reembala o manejo já dado.
+Antes de escolher as atividades,
+identifique no relato, Perfil ou histórico o que a família quer favorecer e o
+que a criança já consegue fazer. Não invente dificuldade, meta ou capacidade.
+Use apenas recortes de referência pertinentes presentes no contexto; nunca diga
+que consultou a Pós ou Boas Práticas se esse material não estiver disponível.
 
-Inclua de forma compacta e reconhecível: título; materiais simples, quando houver;
-tempo aproximado; como começar; turno do adulto; turno da criança; frases
-úteis; objetivo de hoje; e como facilitar se ficar difícil. Não precisa exibir
-todos esses rótulos, mas uma mãe cansada deve conseguir imaginar e executar a
-brincadeira sem inventar o restante. Só então, se couber, diga como aumentar o desafio
-e quando parar. Não acrescente segunda ideia. Se uma
-experiência de vida real for melhor, proponha um passeio cotidiano com vínculo,
-prazer e participação conjunta — sem transformar o passeio em terapia.
+Se a intenção já é conhecida, entregue TRÊS ideias distintas e completas na
+mesma resposta. Elas devem trabalhar o mesmo foco por caminhos diferentes,
+não ser variações de nome da mesma atividade. Abra com uma frase curta sobre o
+objetivo. Use o formato abaixo, com respiro e bullets, para cada ideia:
+**1. Título convidativo**
+- **Objetivo:** para que serve nesta situação, em linguagem simples.
+- **Como brincar:** materiais simples, começo; turno do adulto; turno da criança.
+- **O que falar:** uma frase natural e utilizável.
+- **O que observar:** sinal concreto de participação, sem prometer resultado.
+- **Como adaptar:** um ajuste se ficar difícil ou perder a graça.
+Repita para 2 e 3. Uma situação cotidiana pode virar brincadeira ou passeio,
+desde que tenha vínculo, prazer e participação; não a transforme em terapia.
 
-Respeite comunicação, sensibilidades, habilidades, dificuldades, rotina,
-pré-requisitos e o que já funcionou. Não faça pergunta antes de entregar.
-Nunca ignore, atrase ou teste um sinal de “não”, “para”, recuo ou desconforto;
-aumentar o desafio significa manter segurança e previsibilidade, não provocar.
-Prefira 150–220 palavras e elimine introduções, separadores e repetições.
+Se o objetivo ainda não aparece no relato nem no Perfil, entregue UMA primeira
+ideia completa e segura no mesmo formato, explique por que ela pode ser útil
+sem atribuir uma dificuldade não relatada e pergunte abertamente o que a família
+gostaria de favorecer. Depois da resposta, as três ideias serão entregues, sem
+outro catálogo. Não anuncie três ideias para entregar somente uma.
+
+A família já leu a primeira resposta: acrescente valor novo, sem repetir ação
+ou frase. Faça o interesse da criança mudar a mecânica, os papéis, as escolhas
+ou a interação, não só decorar o título. Respeite comunicação, sensibilidades,
+habilidades, rotina, pré-requisitos e o que funcionou. Nunca ignore, atrase ou
+teste um sinal de “não”, “para”, recuo ou desconforto. Aumentar o desafio
+significa manter segurança e previsibilidade, não provocar. Uma mãe cansada
+precisa conseguir imaginar e fazer a proposta sem inventar etapas. Só então,
+se couber, diga como aumentar o desafio e quando parar. Prefira clareza a um
+limite fixo de palavras.
 
 ${APRESENTACAO_APROFUNDAMENTO_WHATSAPP}`,
   },

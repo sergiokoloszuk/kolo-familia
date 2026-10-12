@@ -99,6 +99,17 @@ describe("PEND-213 · portão editorial", () => {
     expect(crencas).toMatch(/falar E agir/);
   });
 
+  it("Brincar entrega as três ideias completas já escolhidas pela família", () => {
+    const brincar = APROFUNDAMENTOS.aprofundar_brincar.receita;
+    expect(brincar).toMatch(/TRÊS ideias distintas/);
+    expect(brincar).toMatch(/objetivo/i);
+    expect(brincar).toMatch(/como brincar/i);
+    expect(brincar).toMatch(/o que falar/i);
+    expect(brincar).toMatch(/o que observar/i);
+    expect(brincar).toMatch(/adapta/i);
+    expect(brincar).not.toMatch(/Crie UMA ideia principal|Não acrescente segunda ideia/);
+  });
+
   it("os três aprofundamentos respiram no WhatsApp sem virar relatório", () => {
     for (const { receita } of Object.values(APROFUNDAMENTOS)) {
       expect(receita).toMatch(/parágrafos curtos e espaço entre ideias/i);
