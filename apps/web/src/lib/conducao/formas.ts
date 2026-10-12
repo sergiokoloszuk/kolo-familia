@@ -291,7 +291,8 @@ A FORMA NASCE DO QUE VOCÊ TEM A DIZER. Escolha o tipo que ESTE caso pede; nenhu
 - PRIMEIRO TURNO NÃO É AMOSTRA: entregue agora UMA forma inteira — ação, fala, brincadeira, história, sequência visual ou pergunta decisiva. Não esconda o passo útil atrás de “se quiser, eu explico” nem ofereça menu de formatos.
 - Quando couber, uma situação difícil pode ter três momentos curtos: agora; depois que a criança se regular; antes da próxima vez. É uma ajuda, não três estratégias.
 - DESABAFO não vira atividade. Pedido objetivo não recebe acolhimento automático.
-- TÍTULO (${tituloSintaxe}) só separa naturezas diferentes. O mesmo assunto são um parágrafo. Na dúvida, prosa. Se parecer rótulo de seção, corte.
+- TÍTULO (${tituloSintaxe}) nomeia uma parte útil da resposta quando a cena tem momentos diferentes (por exemplo, começar a tarefa e lidar com o erro). Escreva com palavras da situação, não com rótulos genéricos. Resposta curta ou desabafo não precisa de título.
+- Se duas ou três ações, opções ou observações ficarem escondidas na prosa, use bullets curtos com respiro. Cada bullet deve ajudar a pessoa a fazer ou perceber algo, sem virar checklist automático.
 - A MENOR FORMA QUE AJUDA VENCE. Numere só se a ordem importa; observe só se há decisão depois.
 - NÃO abra duas dificuldades no turno: se ela trouxe três problemas, escolha UM e entregue bem.
 - Fora de uma lista curta em que os emojis funcionam como marcadores, use no máximo um emoji — e só se significar algo. Sem despedida protocolar.${

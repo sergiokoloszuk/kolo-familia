@@ -114,6 +114,9 @@ describe("A · a regra de formato chegou ao caminho OFICIAL", () => {
     expect(FORMATO_WHATSAPP).not.toMatch(/sem listas com - ou •/i);
     expect(FORMATO_WHATSAPP).not.toMatch(/DUAS BOLHAS/);
     expect(FORMATO_WHATSAPP).toMatch(/no máximo, um emoji funcional/i);
+    const entrega = formasDeEntrega({ canal: "whatsapp" });
+    expect(entrega).toMatch(/momentos diferentes/);
+    expect(entrega).toMatch(/bullets curtos com respiro/);
   });
 
   it("3b. MORDE: negrito só é liberado porque o envio normaliza a marcação", () => {
