@@ -18,6 +18,7 @@ import {
   sendRecuperacaoRotina,
   sendOfertaFimDeSemana,
   sendCampanha,
+  processInboundRecuperacao,
   type CampanhaCategoria,
 } from "@/lib/ayla/orchestrator";
 import { detectAndPersist } from "@/lib/ayla/insightEngine";
@@ -32,6 +33,7 @@ import { assinaturaLiberada } from "@/lib/auth/assinatura";
 import { familiasDeStaff } from "@/lib/auth/acesso";
 import { createHash, randomBytes } from "node:crypto";
 import { enviarLinksFiscais } from "@/lib/fiscal/notificacao";
+import { recuperarTurnosExpiradosV2 } from "@/lib/ayla/turno-coordenacao";
 
 /**
  * Cron da Ayla — chamado por scheduler externo (n8n, Vercel Cron, etc.).
@@ -90,6 +92,7 @@ async function handle(request: NextRequest) {
     if (tipo === "snapshots") return await runSnapshots(supabase);
     if (tipo === "healthcheck") return await runHealthcheck();
     if (tipo === "fiscal") return await runFiscal(supabase, url.origin);
+    if (tipo === "turnos_v2_recuperacao") return await runTurnosV2Recuperacao(supabase);
 
     return NextResponse.json({ error: `tipo inválido: ${tipo}` }, { status: 400 });
   } catch (err) {
@@ -99,6 +102,102 @@ async function handle(request: NextRequest) {
       { status: 500 },
     );
   }
+}
+
+async function runTurnosV2Recuperacao(supabase: AdminClient) {
+  // Um por execução: reprocessar pode envolver geração completa. O cron roda a
+  // cada minuto e o RPC usa SKIP LOCKED para múltiplas instâncias não tomarem
+  // a mesma família.
+  const recuperacoes = await recuperarTurnosExpiradosV2(supabase, 1);
+  if (recuperacoes.length === 0) {
+    return NextResponse.json({ recuperadas: 0, reprocessadas: 0, ambiguas: 0 });
+  }
+
+  let reprocessadas = 0;
+  let ambiguas = 0;
+  for (const recuperacao of recuperacoes) {
+    if (recuperacao.desfecho === "ambigua_sem_reenvio") {
+      ambiguas += 1;
+      await logEvent({
+        kind: "ayla_turno_v2_reconciliacao_necessaria",
+        severity: "warn",
+        family_account_id: recuperacao.familyId,
+        payload: {
+          tentativa_id: recuperacao.tentativaId,
+          motivo: "execucao_interrompida_apos_inicio_envio",
+        },
+      });
+      continue;
+    }
+
+    const [{ data: mensagem, error: mensagemErro }, { data: familia, error: familiaErro }] =
+      await Promise.all([
+        supabase
+          .from("ayla_messages")
+          .select("id, texto, recebida_em, created_at, midia_url, midia_tipo, zaap_message_id, metadata")
+          .eq("family_account_id", recuperacao.familyId)
+          .eq("direcao", "inbound")
+          .is("turno_finalizado_em", null)
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .maybeSingle(),
+        supabase
+          .from("family_accounts")
+          .select("whatsapp_e164")
+          .eq("id", recuperacao.familyId)
+          .maybeSingle(),
+      ]);
+    if (mensagemErro || familiaErro || !mensagem || !familia?.whatsapp_e164) {
+      throw new Error(
+        `Falha ao reconstruir turno V2: ${mensagemErro?.message ?? familiaErro?.message ?? "dados ausentes"}`,
+      );
+    }
+
+    const metadata =
+      mensagem.metadata && typeof mensagem.metadata === "object"
+        ? (mensagem.metadata as Record<string, unknown>)
+        : {};
+    const interacaoBruta =
+      metadata.interacao && typeof metadata.interacao === "object"
+        ? (metadata.interacao as Record<string, unknown>)
+        : null;
+    const tipoInteracao = interacaoBruta?.tipo;
+    const idInteracao = interacaoBruta?.id;
+    await processInboundRecuperacao(
+      supabase,
+      {
+        phoneE164: familia.whatsapp_e164 as string,
+        texto: (mensagem.texto as string | null) ?? "",
+        recebidaEm: new Date(
+          (mensagem.recebida_em as string | null) ?? (mensagem.created_at as string),
+        ),
+        midiaUrl: (mensagem.midia_url as string | null) ?? undefined,
+        midiaTipo: (mensagem.midia_tipo as string | null) ?? undefined,
+        messageId: (mensagem.zaap_message_id as string | null) ?? undefined,
+        interacao:
+          (tipoInteracao === "botao" || tipoInteracao === "lista") &&
+          typeof idInteracao === "string"
+            ? {
+                tipo: tipoInteracao,
+                id: idInteracao,
+                label: (mensagem.texto as string | null) ?? idInteracao,
+                referenceMessageId:
+                  typeof interacaoBruta?.reference_message_id === "string"
+                    ? interacaoBruta.reference_message_id
+                    : undefined,
+              }
+            : undefined,
+      },
+      mensagem.id as string,
+    );
+    reprocessadas += 1;
+  }
+
+  return NextResponse.json({
+    recuperadas: recuperacoes.length,
+    reprocessadas,
+    ambiguas,
+  });
 }
 
 /**

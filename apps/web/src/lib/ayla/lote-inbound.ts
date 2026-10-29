@@ -1,4 +1,11 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import {
+  reivindicarTurnoV2,
+  reservarPublicacaoTurnoV2,
+  turnoV2Ativo,
+  type ControleTurnoV2,
+  type PublicacaoTurnoV2,
+} from "./turno-coordenacao";
 
 /**
  * CONTROLE DE TURNO — uma resposta por vez de fala da mãe.
@@ -127,6 +134,8 @@ export type ControleTurno = {
   publicarNaoAntesDeMs: number;
   /** Inbounds deste próprio turno, excluídos da confirmação final. */
   idsClaimados?: string[];
+  /** Coordenação distribuída V2A; ausente mantém o fluxo legado byte a byte. */
+  v2?: ControleTurnoV2;
 };
 
 /**
@@ -164,6 +173,40 @@ export async function aguardarTurnoDaMae(
   };
 
   if (janelaPreparacaoMs > 0) await dormir(janelaPreparacaoMs);
+
+  if (turnoV2Ativo()) {
+    // Uma execução mais nova não pode simplesmente desistir ao encontrar o
+    // lease antigo: ela é justamente quem precisa assumir quando a geração
+    // antiga for invalidada. Aguarda de forma limitada; se a instância morrer,
+    // a recuperação durável liberará o lease depois.
+    const limiteEspera = Date.now() + 60_000;
+    while (Date.now() < limiteEspera) {
+      const reivindicacao = await reivindicarTurnoV2(supabase, params.familyId);
+      if (reivindicacao.status === "ocupado") {
+        await dormir(500);
+        continue;
+      }
+      if (reivindicacao.status === "sem_pendente") return null;
+      if (reivindicacao.status === "desligado") {
+        // Runtime ligado + banco desligado é rollout incompleto. Falha fechada:
+        // não publica resposta comum sem a coordenação prometida pela flag.
+        throw new Error("AYLA_TURNO_V2_ENABLED ativo, mas coordenação V2 está desligada no banco.");
+      }
+      if (reivindicacao.status !== "reivindicado") {
+        throw new Error("Estado inesperado ao reivindicar turno V2.");
+      }
+
+      controle.v2 = reivindicacao.controle;
+      controle.idsClaimados = reivindicacao.controle.inboundIds;
+      const textos = reivindicacao.textos.map((item) => item.trim()).filter(Boolean);
+      return {
+        texto: textos.length > 0 ? textos.join("\n") : params.textoAtual,
+        quantidade: Math.max(1, textos.length),
+        controle,
+      };
+    }
+    throw new Error("Tempo esgotado aguardando lease V2 da família; publicação bloqueada.");
+  }
 
   const desde = new Date(Date.now() - JANELA_LOTE_MIN * 60_000).toISOString();
 
@@ -242,11 +285,23 @@ export async function aguardarTurnoDaMae(
  */
 export async function confirmarTurnoAindaAtual(
   supabase: SupabaseClient,
-  params: { familyId: string; controle?: ControleTurno | null },
+  params: {
+    familyId: string;
+    controle?: ControleTurno | null;
+    publicacao?: PublicacaoTurnoV2;
+  },
 ): Promise<boolean> {
   if (!params.controle) return true;
   const restante = params.controle.publicarNaoAntesDeMs - Date.now();
   if (restante > 0) await dormir(restante);
+
+  if (params.controle.v2) {
+    if (!params.publicacao) {
+      console.error("[ayla:turno:v2] publicação sem payload durável — bloqueada");
+      return false;
+    }
+    return reservarPublicacaoTurnoV2(supabase, params.controle.v2, params.publicacao);
+  }
 
   try {
     const { data, error } = await supabase

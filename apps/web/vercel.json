@@ -25,6 +25,10 @@
       "schedule": "0 * * * *"
     },
     {
+      "path": "/api/ayla/cron?tipo=turnos_v2_recuperacao",
+      "schedule": "* * * * *"
+    },
+    {
       "path": "/api/ayla/cron?tipo=artefatos_orfaos",
       "schedule": "20 11,15,18,22 * * *"
     },

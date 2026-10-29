@@ -108,7 +108,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-035](#pend-035) | ✅ BAIXADA · O objetivo do Plano confundia BARREIRA com OBJETIVO FINAL | P1 | CONCLUÍDA |
 | [PEND-036](#pend-036) | O contexto mais recente não prevalece — o Plano reoferece o que a conversa acabou de descartar | P1 | ABERTA |
 | [PEND-037](#pend-037) | Fato × hipótese — o Plano afirma causas sem fonte rastreável | P2 | ABERTA |
-| [PEND-038](#pend-038) | Latência percebida no WhatsApp — e a resposta que chega em vários balões | P1 pós-rollout | ABERTA · MEDIDA · CORREÇÃO P1 LOCAL · AGUARDANDO CI/REVISÃO/MERGE |
+| [PEND-038](#pend-038) | Latência percebida no WhatsApp — e a resposta que chega em vários balões | P1 pós-rollout | ABERTA · MEDIDA · PR #151 EM PRODUÇÃO · V2A LOCAL NÃO PUBLICADA |
 | [PEND-039](#pend-039) | BIA-5 · Bancada permanente de golden cases (e a prova de recuperação da BIA) | P1 | PRONTA PARA IMPLEMENTAR |
 | [PEND-040](#pend-040) | Observabilidade de IA — a conversa Web e o Plano não existem em api_calls | P1 | ABERTA |
 | [PEND-041](#pend-041) | O rastro do canal web não distingue conversa de geração de artefato | P2 | ABERTA |
@@ -933,7 +933,7 @@ Aberta em: 2026-08-11 · Origem: decisão de 11/08/2026
 
 ### PEND-038
 **Latência percebida no WhatsApp — e a resposta que chega em vários balões**
-Bloco: **A · Condução** · Prioridade: **P1 pós-rollout** · Estado: **ABERTA · MEDIDA · CORREÇÃO P1 LOCAL · AGUARDANDO CI/REVISÃO/MERGE**
+Bloco: **A · Condução** · Prioridade: **P1 pós-rollout** · Estado: **ABERTA · MEDIDA · PR #151 EM PRODUÇÃO · V2A LOCAL NÃO PUBLICADA**
 Aberta em: 2026-08-11 · Origem: teste real (Karina/Manu, 11:25–11:28)
 
 > **Paralela à 3b, não depois dela.** Não adianta a inteligência melhorar se a
@@ -1000,6 +1000,23 @@ Aberta em: 2026-08-11 · Origem: teste real (Karina/Manu, 11:25–11:28)
   faltam revisão independente, autorização de merge, deploy/health, smoke
   passivo e medição pós-deploy. Checklist:
   `docs/MISSAO-AYLA-LATENCIA-PRODUCAO-2026-10-27.md`.
+- **PR #151 publicado, sem ganho perceptível comprovado (29/10/2026):** o
+  merge de produção `1cb11c5` preservou o piso deliberado e o teste controlado
+  confirmou que a mediana de texto continua estruturalmente próxima de 13,5 s.
+  CI verde e deploy saudável não encerram esta pendência; falta comparação
+  suficiente e a redução efetiva do caminho crítico.
+- **V2A — segurança estrutural local (29/10/2026):** no worktree isolado
+  `codex/ayla-latencia-v2`, foi preparada a coordenação por versão monotônica,
+  lease distribuído, fencing token, reserva atômica, outbox durável e recovery.
+  A flag nasce desligada; os 10 s, prompts, modelos e regras de segurança não
+  mudaram. Em PostgreSQL 17.11 oficial e descartável, o teste real comprovou
+  invalidação de resposta por inbound imediatamente anterior à publicação,
+  exclusão mútua entre instâncias, isolamento entre famílias, recuperação
+  antes do envio e timeout externo marcado como ambíguo, reconciliável e sem
+  reenvio automático. O cluster local foi encerrado e removido. Migração 0098
+  preparada, **não aplicada**; PEND-092 continua bloqueando aplicação em banco
+  existente. Evidência e limites:
+  `docs/analises/AYLA-LATENCIA-V2A-2026-10-29.md`.
 - **Medir separadamente**, no caminho real, antes de otimizar qualquer coisa:
   tempo até começar a responder · tempo total · chamadas ao roteador · chamadas
   ao modelo · queries · geração do Plano · geração do PDF · envio ao WhatsApp ·
