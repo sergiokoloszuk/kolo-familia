@@ -1025,8 +1025,10 @@ Aberta em: 2026-08-11 · Origem: teste real (Karina/Manu, 11:25–11:28)
   inbound entre reserva e envio, parâmetros cruzados, recoveries concorrentes
   e crash multipartes sem reenvio. Testes focados 99/99, typecheck e build
   passaram; suíte completa 4.228 aprovados, 7 pulados e uma falha ambiental já
-  conhecida do provider sem chave/rede. Falta nova auditoria independente do
-  HEAD corrigido; a PEND-038 permanece aberta e nada foi publicado.
+  conhecida do provider sem chave/rede. A reauditoria independente do commit
+  de código `842216e` recebeu PASSOU COM RESSALVAS e não encontrou novo P1;
+  PEND-092 e a reconciliação com #149/#150 ainda impedem produção. A PEND-038
+  permanece aberta e nada foi publicado.
 - **Medir separadamente**, no caminho real, antes de otimizar qualquer coisa:
   tempo até começar a responder · tempo total · chamadas ao roteador · chamadas
   ao modelo · queries · geração do Plano · geração do PDF · envio ao WhatsApp ·

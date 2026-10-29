@@ -164,5 +164,9 @@ As correções posteriores passaram a:
 - rejeitar conclusão semântica inválida e desempatar o lote por timestamp + ID;
 - executar no PostgreSQL real todos os cenários ausentes listados acima.
 
-Uma nova auditoria independente do HEAD corrigido ainda é gate obrigatório
-antes de qualquer integração.
+A reauditoria independente do commit de código `842216e` recebeu **PASSOU COM
+RESSALVAS** e não encontrou novo P1. Confirmou documentos/nudge protegidos,
+recovery terminal sem reabertura, vínculo de isolamento no banco, validação do
+status de conclusão, dupla flag e os novos cenários PostgreSQL. As ressalvas
+são: PEND-092, reconciliação/testes conjuntos com #149/#150 e a falha ambiental
+conhecida do provider; a auditoria não autoriza merge, migração ou deploy.
