@@ -73,6 +73,7 @@ import {
 } from "./turno-rastro";
 import {
   concluirTurnoV2,
+  executarPublicacaoTurnoV2,
   finalizarEnvioTurnoV2,
   iniciarEnvioTurnoV2,
   type ControleTurnoV2,
@@ -3168,6 +3169,7 @@ async function processInboundInterno(
         contexto: inbound.texto,
         nomeMembro: membroNome,
         phoneE164: ctxFds.whatsapp_e164,
+        controleTurnoV2: controleTurno?.v2,
       });
       if (msg) {
         // ⚠️ PERSISTÊNCIA + ENVIO numa etapa só, de propósito: o que interessa
@@ -3839,6 +3841,7 @@ async function processInboundInterno(
         texto: inbound.texto,
         phoneE164: ctxP.whatsapp_e164,
         nome: ctxP.membros.find((m) => m.id === alvoP.membroId)?.nome ?? "",
+        controleTurnoV2: controleTurno?.v2,
       });
       // `null` = não havia o que entregar de forma determinística; a conversa
       // segue normal, sem promessa nenhuma.
@@ -3976,6 +3979,7 @@ async function processInboundInterno(
         membroAtipicoId: membroId,
         contexto: inbound.texto,
         phoneE164: ctxR.whatsapp_e164,
+        controleTurnoV2: controleTurno?.v2,
       });
       marco(rastro, "capacidade_fim");
       if (r) {
@@ -4725,6 +4729,7 @@ async function processInboundInterno(
             // conversa com assunto identificável contar como desafio.
             (turnoClassificado.intencao === "plano" && pedidoExplicito) ||
             Boolean(turnoClassificado.tema),
+          controleTurno,
           aoEntregar: (id) => {
             planoEntregueId = id;
           },
@@ -5492,6 +5497,7 @@ async function ponteDePlano(
      */
     temDesafio: boolean;
     querPlano?: boolean;
+    controleTurno?: ControleTurno | null;
     /** Repassa a âncora da entrega pra quem vai persistir a mensagem. */
     aoEntregar?: (planoId: string) => void;
   },
@@ -5516,6 +5522,7 @@ async function ponteDePlano(
     phoneE164: args.phone,
     // Pedido explícito de plano: fura o dedup/intenção e entrega na hora.
     forcar: querPlano,
+    controleTurnoV2: args.controleTurno?.v2,
     aoEntregar: args.aoEntregar,
   });
   return nudge;
@@ -5741,6 +5748,7 @@ async function enviarRespostaEmChunks(
       // Já calculado lá em cima: aqui ele não pode ser recalculado, porque a
       // resposta que acabou de sair foi encurtada com base nele.
       querPlano,
+      controleTurno: args.controleTurno,
       // ⚠️ NO LEGACY A PONTE NÃO TEM LINHA PRÓPRIA — ela é concatenada em
       // `textoCompleto` e persistida junto da resposta principal, lá embaixo.
       // Então a âncora vai no `metadata` DAQUELA linha, que é a que existe.
@@ -5755,9 +5763,27 @@ async function enviarRespostaEmChunks(
         // consumiu o teto, ele sai sem espera.
         const delayNudge = Math.min(1, Math.max(0, TETO_ESPERA_SEGUNDOS - esperaGasta));
         esperaGasta += delayNudge;
-        const r = await enviarTexto({ phoneE164: args.phone, texto: nudge, delaySegundos: delayNudge });
-        idsBolhas.push(r.messageId);
-        textoCompleto = `${textoCompleto}\n\n${nudge}`;
+        const enviarNudge = () =>
+          enviarTexto({ phoneE164: args.phone, texto: nudge, delaySegundos: delayNudge });
+        const resultadoNudge = args.controleTurno?.v2
+          ? await executarPublicacaoTurnoV2(
+              supabase,
+              args.controleTurno.v2,
+              {
+                tipo: "texto",
+                parte: "ponte-plano",
+                payload: { phone: args.phone, texto: nudge, delay_segundos: delayNudge },
+              },
+              enviarNudge,
+            )
+          : { status: "enviada" as const, valor: await enviarNudge() };
+        if (resultadoNudge.status !== "enviada") {
+          console.warn(`[ayla:ponte] link não publicado: ${resultadoNudge.status}`);
+        } else {
+          const r = resultadoNudge.valor;
+          idsBolhas.push(r.messageId);
+          textoCompleto = `${textoCompleto}\n\n${nudge}`;
+        }
       } catch (e) {
         console.warn(
           "[ayla:ponte] falha ao enviar link no WhatsApp:",

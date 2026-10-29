@@ -1017,6 +1017,16 @@ Aberta em: 2026-08-11 · Origem: teste real (Karina/Manu, 11:25–11:28)
   preparada, **não aplicada**; PEND-092 continua bloqueando aplicação em banco
   existente. Evidência e limites:
   `docs/analises/AYLA-LATENCIA-V2A-2026-10-29.md`.
+- **Auditoria V2A e correções (29/10/2026):** o commit `4708ec5` recebeu
+  veredito FALHOU porque PDFs/nudge escapavam da outbox, o recovery podia
+  reabrir um turno após uma parte aceita e a reserva SQL não amarrava todo o
+  conjunto tentativa/família/lease/versão/fence. Os três bloqueadores foram
+  corrigidos localmente. A repetição em PostgreSQL real passou também com
+  inbound entre reserva e envio, parâmetros cruzados, recoveries concorrentes
+  e crash multipartes sem reenvio. Testes focados 99/99, typecheck e build
+  passaram; suíte completa 4.228 aprovados, 7 pulados e uma falha ambiental já
+  conhecida do provider sem chave/rede. Falta nova auditoria independente do
+  HEAD corrigido; a PEND-038 permanece aberta e nada foi publicado.
 - **Medir separadamente**, no caminho real, antes de otimizar qualquer coisa:
   tempo até começar a responder · tempo total · chamadas ao roteador · chamadas
   ao modelo · queries · geração do Plano · geração do PDF · envio ao WhatsApp ·

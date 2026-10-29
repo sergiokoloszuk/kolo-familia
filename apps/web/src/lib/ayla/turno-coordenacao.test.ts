@@ -4,6 +4,7 @@ vi.mock("@/lib/log", () => ({ logEvent: vi.fn(async () => {}) }));
 
 import {
   concluirTurnoV2,
+  executarPublicacaoTurnoV2,
   finalizarEnvioTurnoV2,
   iniciarEnvioTurnoV2,
   reivindicarTurnoV2,
@@ -130,6 +131,49 @@ describe("coordenação de turnos V2A", () => {
     );
   });
 
+  it("protege publicação adicional com reserva, fence e finalização", async () => {
+    const db = cliente([
+      { data: { status: "reservada", outbox_id: "out-doc" }, error: null },
+      { data: { status: "enviando" }, error: null },
+      { data: { status: "enviada" }, error: null },
+    ]);
+    const enviar = vi.fn(async () => ({ messageId: "zapi-doc", raw: {} }));
+    const r = await executarPublicacaoTurnoV2(
+      db as never,
+      controle(),
+      { tipo: "documento", payload: { midia_path: "fam/plano/a.pdf" } },
+      enviar,
+    );
+    expect(r.status).toBe("enviada");
+    expect(enviar).toHaveBeenCalledTimes(1);
+    expect(db.rpc.mock.calls.map((c) => c[0])).toEqual([
+      "ayla_turno_v2_reservar_publicacao",
+      "ayla_turno_v2_iniciar_envio",
+      "ayla_turno_v2_finalizar_envio",
+    ]);
+  });
+
+  it("marca como ambígua a publicação adicional com transporte inconclusivo", async () => {
+    const db = cliente([
+      { data: { status: "reservada", outbox_id: "out-doc" }, error: null },
+      { data: { status: "enviando" }, error: null },
+      { data: { status: "ambigua" }, error: null },
+    ]);
+    const r = await executarPublicacaoTurnoV2(
+      db as never,
+      controle(),
+      { tipo: "documento", payload: { midia_path: "fam/plano/a.pdf" } },
+      async () => {
+        throw new Error("fetch failed");
+      },
+    );
+    expect(r.status).toBe("ambigua");
+    expect(db.rpc).toHaveBeenLastCalledWith(
+      "ayla_turno_v2_finalizar_envio",
+      expect.objectContaining({ p_resultado: "ambigua" }),
+    );
+  });
+
   it("libera o lease no finally sem depender do caminho de saída", async () => {
     const db = cliente([{ data: { status: "concluida" }, error: null }]);
     await concluirTurnoV2(db as never, controle(), "retorno_antecipado");
@@ -137,6 +181,15 @@ describe("coordenação de turnos V2A", () => {
       "ayla_turno_v2_concluir",
       expect.objectContaining({ p_lease_id: "lease-1", p_fencing_token: 12 }),
     );
+  });
+
+  it("não trata fence rejeitado como conclusão bem-sucedida", async () => {
+    const db = cliente([{ data: { status: "fence_rejeitado" }, error: null }]);
+    const c = controle();
+    await expect(concluirTurnoV2(db as never, c, "fim")).rejects.toThrow(
+      "Conclusão V2 rejeitada",
+    );
+    expect(c.preservarLeaseAteRecuperacao).toBe(true);
   });
 
   it("não consulta recuperação com a flag desligada", async () => {

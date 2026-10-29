@@ -8,6 +8,10 @@ import { criarLinkAcesso } from "@/lib/auth/acesso-link";
 import { avaliarProntidaoParaPlano } from "./prontidao-plano";
 import { semOutrosMembros } from "./membro-escopo";
 import { planosWhatsappLigados } from "./plano-disponibilidade";
+import {
+  executarPublicacaoTurnoV2,
+  type ControleTurnoV2,
+} from "./turno-coordenacao";
 
 /**
  * Num pedido de plano EXPLÍCITO ("me traz um plano"), o desafio de verdade está
@@ -74,6 +78,7 @@ async function entregarPdfDoPlano(
     titulo: string;
     secoes: Array<{ tipo: string; titulo: string; conteudo_markdown: string }>;
     nomeMembro?: string | null;
+    controleTurnoV2?: ControleTurnoV2;
   },
 ): Promise<boolean> {
   try {
@@ -93,11 +98,32 @@ async function entregarPdfDoPlano(
     if (!signed?.signedUrl) throw new Error("sem signed url");
 
     const fileName = `${(params.titulo || "plano").replace(/[^\w\sÀ-ÿ-]/g, "").slice(0, 50).trim() || "plano"}.pdf`;
-    const envio = await enviarDocumento({
-      phoneE164: params.phoneE164,
-      url: signed.signedUrl,
-      fileName,
-    });
+    const enviar = () =>
+      enviarDocumento({
+        phoneE164: params.phoneE164,
+        url: signed.signedUrl,
+        fileName,
+      });
+    const resultado = params.controleTurnoV2
+      ? await executarPublicacaoTurnoV2(
+          supabase,
+          params.controleTurnoV2,
+          {
+            tipo: "documento",
+            payload: {
+              phone: params.phoneE164,
+              file_name: fileName,
+              midia_path: path,
+              midia_tipo: "application/pdf",
+            },
+          },
+          enviar,
+        )
+      : { status: "enviada" as const, valor: await enviar() };
+    if (resultado.status !== "enviada") {
+      throw new Error(`Publicação do PDF bloqueada pela coordenação V2: ${resultado.status}`);
+    }
+    const envio = resultado.valor;
     // Visibilidade REAL do envio. Antes isto era logEvent com severity "info" —
     // que nunca persiste (o limiar é warn+), então a gente achava que tinha
     // visibilidade e não tinha: nem sucesso nem falha apareciam. Agora fica no
@@ -242,6 +268,7 @@ export async function montarPonteWhatsApp(
     phoneE164: string;
     /** Pedido explícito de plano: pula os gates (dedup/intenção/temDesafio). */
     forcar?: boolean;
+    controleTurnoV2?: ControleTurnoV2;
     /**
      * A ÂNCORA DA ENTREGA — avisada quando um Plano REALMENTE foi criado.
      *
@@ -366,6 +393,7 @@ export async function montarPonteWhatsApp(
       titulo: plano.titulo,
       secoes: plano.secoes,
       nomeMembro,
+      controleTurnoV2: params.controleTurnoV2,
     });
 
     const link = await gerarMagicLink(supabase, { familyId, next: `/planos/${plano.id}` });
@@ -419,6 +447,7 @@ export async function montarPlanoFimDeSemana(
     contexto: string;
     nomeMembro?: string | null;
     phoneE164: string;
+    controleTurnoV2?: ControleTurnoV2;
   },
 ): Promise<string | null> {
   if (!planosWhatsappLigados()) return null;
@@ -442,6 +471,7 @@ export async function montarPlanoFimDeSemana(
       titulo: plano.titulo,
       secoes: plano.secoes,
       nomeMembro: params.nomeMembro,
+      controleTurnoV2: params.controleTurnoV2,
     });
 
     const link = await gerarMagicLink(supabase, {
@@ -481,6 +511,7 @@ export async function montarPlanoDoRelato(
     contexto: string;
     nomeMembro?: string | null;
     phoneE164: string;
+    controleTurnoV2?: ControleTurnoV2;
   },
 ): Promise<string | null> {
   if (!planosWhatsappLigados()) return null;
@@ -502,6 +533,7 @@ export async function montarPlanoDoRelato(
       titulo: plano.titulo,
       secoes: plano.secoes,
       nomeMembro: params.nomeMembro,
+      controleTurnoV2: params.controleTurnoV2,
     });
 
     const link = await gerarMagicLink(supabase, {

@@ -69,6 +69,19 @@ async function iniciar(pool, claim, familyId, outboxId) {
   ]);
 }
 
+async function finalizar(pool, claim, familyId, outboxId, resultado = "enviada") {
+  return rpc(pool, "ayla_turno_v2_finalizar_envio", [
+    familyId,
+    claim.tentativa_id,
+    claim.fencing_token,
+    outboxId,
+    resultado,
+    resultado === "enviada" ? ["zapi-teste"] : [],
+    null,
+    null,
+  ]);
+}
+
 const admin = new Client({ ...conexaoBase, database: "postgres" });
 let pool;
 const evidencias = [];
@@ -169,6 +182,45 @@ try {
     "teste_concluido",
   ]);
 
+  // 1b. A corrida prioritária: inbound depois da reserva e antes do envio.
+  const fAntesEnvio = await familia(pool, "antes-envio");
+  await inbound(pool, fAntesEnvio.familyId, "mensagem completa");
+  const claimAntesEnvio = await reivindicar(pool, fAntesEnvio.familyId, "instancia-reservou");
+  const reservaAntesEnvio = await reservar(pool, claimAntesEnvio, fAntesEnvio.familyId);
+  await inbound(pool, fAntesEnvio.familyId, "complemento entre reserva e envio");
+  const inicioObsoleto = await iniciar(
+    pool,
+    claimAntesEnvio,
+    fAntesEnvio.familyId,
+    reservaAntesEnvio.outbox_id,
+  );
+  const outboxCancelada = await pool.query(
+    "select estado, tentativas_envio from public.ayla_turnos_outbox where id = $1",
+    [reservaAntesEnvio.outbox_id],
+  );
+  exigir(inicioObsoleto.status === "obsoleta", "inbound pré-envio não invalidou a reserva");
+  exigir(
+    outboxCancelada.rows[0].estado === "cancelada" &&
+      outboxCancelada.rows[0].tentativas_envio === 0,
+    "outbox obsoleta chegou ao provedor",
+  );
+  const claimAtualizado = await reivindicar(pool, fAntesEnvio.familyId, "instancia-atualizada");
+  exigir(claimAtualizado.inbound_ids.length === 2, "mensagens se perderam na invalidação pré-envio");
+  evidencias.push({
+    cenario: "nova_mensagem_entre_reserva_e_envio",
+    status: "PASSOU",
+    inicio_antigo: inicioObsoleto.status,
+    tentativas_envio: outboxCancelada.rows[0].tentativas_envio,
+    mensagens_retomadas: claimAtualizado.inbound_ids.length,
+  });
+  await rpc(pool, "ayla_turno_v2_concluir", [
+    fAntesEnvio.familyId,
+    claimAtualizado.tentativa_id,
+    claimAtualizado.lease_id,
+    claimAtualizado.fencing_token,
+    "teste_concluido",
+  ]);
+
   // 2. Duas instâncias disputam a mesma família; famílias distintas não se bloqueiam.
   const fConc = await familia(pool, "concorrencia");
   await inbound(pool, fConc.familyId, "uma mensagem");
@@ -188,11 +240,27 @@ try {
   ]);
   exigir(isoA.status === "reivindicado" && isoB.status === "reivindicado", "famílias se bloquearam");
   exigir(isoA.inbound_ids[0] !== isoB.inbound_ids[0], "inbounds cruzaram famílias");
+  const cruzada = await rpc(pool, "ayla_turno_v2_reservar_publicacao", [
+    fIsoA.familyId,
+    isoB.tentativa_id,
+    isoA.lease_id,
+    isoA.versao,
+    isoA.fencing_token,
+    "cruzada",
+    JSON.stringify({ tipo: "texto", texto: "não pode sair" }),
+    "hash-cruzado",
+  ]);
+  const outboxCruzada = await pool.query(
+    "select count(*)::int as n from public.ayla_turnos_outbox where parte = 'cruzada'",
+  );
+  exigir(cruzada.status === "fence_rejeitado", "tentativa cruzada entre famílias foi aceita");
+  exigir(outboxCruzada.rows[0].n === 0, "outbox cruzada entre famílias foi criada");
   evidencias.push({
     cenario: "concorrencia_e_isolamento",
     status: "PASSOU",
     mesma_familia: statuses,
     fences_familias_distintas: [isoA.fencing_token, isoB.fencing_token],
+    parametros_cruzados: cruzada.status,
   });
   for (const [f, c] of [[fConc, vencedor], [fIsoA, isoA], [fIsoB, isoB]]) {
     await rpc(pool, "ayla_turno_v2_concluir", [f.familyId, c.tentativa_id, c.lease_id, c.fencing_token, "teste_concluido"]);
@@ -224,6 +292,66 @@ try {
     fencing: [claimRec.fencing_token, claimRec2.fencing_token],
   });
   await rpc(pool, "ayla_turno_v2_concluir", [fRec.familyId, claimRec2.tentativa_id, claimRec2.lease_id, claimRec2.fencing_token, "teste_concluido"]);
+
+  // 3b. Duas recuperações concorrentes usam SKIP LOCKED e não tomam a mesma família.
+  const fRecA = await familia(pool, "recovery-concorrente-a");
+  const fRecB = await familia(pool, "recovery-concorrente-b");
+  await Promise.all([inbound(pool, fRecA.familyId, "A"), inbound(pool, fRecB.familyId, "B")]);
+  await Promise.all([
+    reivindicar(pool, fRecA.familyId, "worker-a-caiu"),
+    reivindicar(pool, fRecB.familyId, "worker-b-caiu"),
+  ]);
+  await pool.query(
+    "update public.ayla_turnos_estado set lease_expira_em = clock_timestamp() - interval '1 second' where family_account_id = any($1::uuid[])",
+    [[fRecA.familyId, fRecB.familyId]],
+  );
+  const [recConcA, recConcB] = await Promise.all([
+    pool.query("select * from public.ayla_turno_v2_recuperar_expiradas(1)"),
+    pool.query("select * from public.ayla_turno_v2_recuperar_expiradas(1)"),
+  ]);
+  const familiasRecuperadas = [...recConcA.rows, ...recConcB.rows].map((r) => r.family_account_id);
+  exigir(familiasRecuperadas.length === 2, "recuperações concorrentes não dividiram o trabalho");
+  exigir(new Set(familiasRecuperadas).size === 2, "mesma família foi recuperada duas vezes");
+  evidencias.push({
+    cenario: "recuperacoes_concorrentes",
+    status: "PASSOU",
+    familias_distintas: new Set(familiasRecuperadas).size,
+  });
+
+  // 3c. Queda depois de uma parte aceita não pode reabrir o turno inteiro.
+  const fPosEnvio = await familia(pool, "pos-envio");
+  await inbound(pool, fPosEnvio.familyId, "resposta em mais de uma parte");
+  const claimPosEnvio = await reivindicar(pool, fPosEnvio.familyId, "worker-multipartes");
+  const parteEnviada = await reservar(pool, claimPosEnvio, fPosEnvio.familyId, "texto-1");
+  exigir((await iniciar(pool, claimPosEnvio, fPosEnvio.familyId, parteEnviada.outbox_id)).status === "enviando", "parte 1 não iniciou");
+  exigir((await finalizar(pool, claimPosEnvio, fPosEnvio.familyId, parteEnviada.outbox_id)).status === "enviada", "parte 1 não finalizou");
+  const parteReservada = await reservar(pool, claimPosEnvio, fPosEnvio.familyId, "texto-2");
+  exigir(parteReservada.status === "reservada", "parte 2 não foi reservada");
+  await pool.query(
+    "update public.ayla_turnos_estado set lease_expira_em = clock_timestamp() - interval '1 second' where family_account_id = $1",
+    [fPosEnvio.familyId],
+  );
+  const recPosEnvio = await pool.query("select * from public.ayla_turno_v2_recuperar_expiradas(10)");
+  const linhaPosEnvio = recPosEnvio.rows.find((r) => r.family_account_id === fPosEnvio.familyId);
+  const outboxesPosEnvio = await pool.query(
+    "select parte, estado, tentativas_envio from public.ayla_turnos_outbox where family_account_id = $1 order by parte",
+    [fPosEnvio.familyId],
+  );
+  const claimPosRecovery = await reivindicar(pool, fPosEnvio.familyId, "worker-nao-repete");
+  exigir(linhaPosEnvio?.desfecho === "parcial_sem_reenvio", "queda multipartes reabriu envio");
+  exigir(
+    outboxesPosEnvio.rows[0].estado === "enviada" &&
+      outboxesPosEnvio.rows[1].estado === "cancelada",
+    "recovery não preservou a parte aceita e cancelou a não iniciada",
+  );
+  exigir(claimPosRecovery.status === "sem_pendente", "turno parcialmente aceito voltou à fila");
+  evidencias.push({
+    cenario: "crash_pos_finalizacao_multipartes",
+    status: "PASSOU",
+    desfecho: linhaPosEnvio.desfecho,
+    outboxes: outboxesPosEnvio.rows,
+    reenvio_automatico: false,
+  });
 
   // 4. Timeout depois do ponto externo: ambíguo, detectável e sem reenvio.
   const fAmb = await familia(pool, "ambiguo");

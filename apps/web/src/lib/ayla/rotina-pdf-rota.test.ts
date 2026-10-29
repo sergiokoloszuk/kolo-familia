@@ -86,7 +86,9 @@ describe("12-13. verdade operacional", () => {
 
   it("a entrega do PDF passou a DEVOLVER se enviou", () => {
     expect(GUIADA).toMatch(/export async function entregarPdfDaRotina\([\s\S]{0,900}Promise<boolean>/);
-    expect(GUIADA).toMatch(/return Boolean\(envio\?\.messageId\);/);
+    expect(GUIADA).toMatch(
+      /return envio\.status === "enviada" && Boolean\(envio\.valor\.messageId\);/,
+    );
     expect(GUIADA).toMatch(/return false;/);
   });
 

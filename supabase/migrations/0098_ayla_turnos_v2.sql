@@ -238,9 +238,9 @@ begin
     );
   end if;
 
-  select array_agg(id order by created_at),
-         array_agg(coalesce(texto, '') order by created_at),
-         array_agg(created_at order by created_at)
+  select array_agg(id order by created_at, id),
+         array_agg(coalesce(texto, '') order by created_at, id),
+         array_agg(created_at order by created_at, id)
     into v_ids, v_textos, v_criados
     from (
       select id, texto, created_at
@@ -251,7 +251,7 @@ begin
          and turno_versao is not null
          and turno_versao <= v_estado.versao
          and (processada_em is null or turno_tentativa_id is not null)
-       order by created_at desc
+       order by created_at desc, id desc
        limit greatest(1, least(p_limite, 50))
     ) pendentes;
 
@@ -328,14 +328,34 @@ begin
    where family_account_id = p_family_account_id
    for update;
 
-  if not found
+  -- A tentativa é parte da mesma capacidade distribuída. Não basta validar a
+  -- linha de estado e depois confiar em um UUID recebido pelo service role:
+  -- parâmetros cruzados nunca podem criar uma outbox entre famílias.
+  perform 1
+    from public.ayla_turnos_tentativas
+   where id = p_tentativa_id
+     and family_account_id = p_family_account_id
+     and lease_id = p_lease_id
+     and versao = p_versao
+     and fencing_token = p_fencing_token
+     and finalizada_em is null
+   for update;
+  if not found then
+    return jsonb_build_object('status', 'fence_rejeitado');
+  end if;
+
+  if v_estado.family_account_id is null
      or v_estado.versao <> p_versao
      or v_estado.lease_id is distinct from p_lease_id
      or v_estado.lease_fencing_token is distinct from p_fencing_token
      or v_estado.lease_expira_em <= clock_timestamp() then
     update public.ayla_turnos_tentativas
        set estado = 'obsoleta', motivo = 'reserva_rejeitada', finalizada_em = now(), updated_at = now()
-     where id = p_tentativa_id and finalizada_em is null;
+     where id = p_tentativa_id
+       and family_account_id = p_family_account_id
+       and lease_id = p_lease_id
+       and fencing_token = p_fencing_token
+       and finalizada_em is null;
     update public.ayla_turnos_estado
        set lease_id = null, lease_worker_id = null, lease_versao = null,
            lease_fencing_token = null, lease_expira_em = null, updated_at = now()
@@ -366,7 +386,10 @@ begin
 
   update public.ayla_turnos_tentativas
      set estado = 'reservada', updated_at = now()
-   where id = p_tentativa_id;
+   where id = p_tentativa_id
+     and family_account_id = p_family_account_id
+     and lease_id = p_lease_id
+     and fencing_token = p_fencing_token;
   return jsonb_build_object('status', 'reservada', 'outbox_id', v_outbox_id);
 end;
 $$;
@@ -393,17 +416,38 @@ begin
    where family_account_id = p_family_account_id
    for update;
 
-  if not found
+  perform 1
+    from public.ayla_turnos_tentativas
+   where id = p_tentativa_id
+     and family_account_id = p_family_account_id
+     and lease_id = p_lease_id
+     and versao = p_versao
+     and fencing_token = p_fencing_token
+     and finalizada_em is null
+   for update;
+  if not found then
+    return jsonb_build_object('status', 'fence_rejeitado');
+  end if;
+
+  if v_estado.family_account_id is null
      or v_estado.versao <> p_versao
      or v_estado.lease_id is distinct from p_lease_id
      or v_estado.lease_fencing_token is distinct from p_fencing_token
      or v_estado.lease_expira_em <= clock_timestamp() then
     update public.ayla_turnos_outbox
        set estado = 'cancelada', erro_codigo = 'TURNO_OBSOLETO', finalizada_em = now(), updated_at = now()
-     where id = p_outbox_id and estado = 'reservada';
+     where id = p_outbox_id
+       and tentativa_id = p_tentativa_id
+       and family_account_id = p_family_account_id
+       and fencing_token = p_fencing_token
+       and estado = 'reservada';
     update public.ayla_turnos_tentativas
        set estado = 'obsoleta', motivo = 'inicio_envio_rejeitado', finalizada_em = now(), updated_at = now()
-     where id = p_tentativa_id and finalizada_em is null;
+     where id = p_tentativa_id
+       and family_account_id = p_family_account_id
+       and lease_id = p_lease_id
+       and fencing_token = p_fencing_token
+       and finalizada_em is null;
     update public.ayla_turnos_estado
        set lease_id = null, lease_worker_id = null, lease_versao = null,
            lease_fencing_token = null, lease_expira_em = null, updated_at = now()
@@ -420,6 +464,8 @@ begin
          updated_at = now()
    where id = p_outbox_id
      and tentativa_id = p_tentativa_id
+     and family_account_id = p_family_account_id
+     and versao = p_versao
      and fencing_token = p_fencing_token
      and estado = 'reservada';
   get diagnostics v_atualizadas = row_count;
@@ -429,7 +475,10 @@ begin
 
   update public.ayla_turnos_tentativas
      set estado = 'publicando', updated_at = now()
-   where id = p_tentativa_id;
+   where id = p_tentativa_id
+     and family_account_id = p_family_account_id
+     and lease_id = p_lease_id
+     and fencing_token = p_fencing_token;
   return jsonb_build_object('status', 'enviando');
 end;
 $$;
@@ -479,6 +528,7 @@ begin
          updated_at = now()
    where id = p_outbox_id
      and tentativa_id = p_tentativa_id
+     and family_account_id = p_family_account_id
      and fencing_token = p_fencing_token
      and estado = 'enviando';
   if not found then
@@ -489,7 +539,9 @@ begin
      set estado = v_estado_tentativa,
          motivo = left(p_erro_codigo, 100),
          updated_at = now()
-   where id = p_tentativa_id;
+   where id = p_tentativa_id
+     and family_account_id = p_family_account_id
+     and fencing_token = p_fencing_token;
 
   -- Enviada, ambígua e parcial são terminais para estes inbounds. Repeti-los
   -- poderia duplicar uma mensagem que o provedor aceitou sem responder.
@@ -522,6 +574,16 @@ as $$
 declare
   v_estado_atual text;
 begin
+  perform 1
+    from public.ayla_turnos_estado
+   where family_account_id = p_family_account_id
+     and lease_id = p_lease_id
+     and lease_fencing_token = p_fencing_token
+   for update;
+  if not found then
+    return jsonb_build_object('status', 'fence_rejeitado');
+  end if;
+
   select estado into v_estado_atual
     from public.ayla_turnos_tentativas
    where id = p_tentativa_id
@@ -584,29 +646,45 @@ set search_path = public, pg_temp
 as $$
 declare
   v_estado record;
-  v_ambigua boolean;
+  v_em_envio boolean;
+  v_tem_terminal boolean;
+  v_tem_inconclusiva boolean;
+  v_tem_reservada boolean;
 begin
   for v_estado in
     select e.family_account_id, e.lease_id, e.lease_fencing_token, t.id as tentativa_id,
            t.inbound_ids
       from public.ayla_turnos_estado e
-      join public.ayla_turnos_tentativas t on t.lease_id = e.lease_id
+      join public.ayla_turnos_tentativas t
+        on t.lease_id = e.lease_id
+       and t.family_account_id = e.family_account_id
+       and t.fencing_token = e.lease_fencing_token
      where e.lease_expira_em <= clock_timestamp()
      order by e.lease_expira_em
      limit greatest(1, least(p_limite, 100))
      for update of e skip locked
   loop
-    select exists (
-      select 1 from public.ayla_turnos_outbox o
-       where o.tentativa_id = v_estado.tentativa_id and o.estado = 'enviando'
-    ) into v_ambigua;
+    select
+      coalesce(bool_or(o.estado = 'enviando'), false),
+      coalesce(bool_or(o.estado in ('enviada', 'ambigua', 'parcial')), false),
+      coalesce(bool_or(o.estado in ('ambigua', 'parcial')), false),
+      coalesce(bool_or(o.estado = 'reservada'), false)
+      into v_em_envio, v_tem_terminal, v_tem_inconclusiva, v_tem_reservada
+      from public.ayla_turnos_outbox o
+     where o.tentativa_id = v_estado.tentativa_id
+       and o.family_account_id = v_estado.family_account_id;
 
-    if v_ambigua then
+    if v_em_envio then
       update public.ayla_turnos_outbox o
          set estado = 'ambigua', erro_codigo = 'EXECUCAO_INTERROMPIDA',
              erro_detalhe = 'Resultado externo desconhecido; reenvio automático bloqueado.',
              finalizada_em = now(), updated_at = now()
        where o.tentativa_id = v_estado.tentativa_id and o.estado = 'enviando';
+      update public.ayla_turnos_outbox o
+         set estado = 'cancelada', erro_codigo = 'RECOVERY_APOS_INICIO_ENVIO',
+             erro_detalhe = 'Outra parte ficou ambígua; reenvio automático bloqueado.',
+             finalizada_em = now(), updated_at = now()
+       where o.tentativa_id = v_estado.tentativa_id and o.estado = 'reservada';
       update public.ayla_turnos_tentativas t
          set estado = 'ambigua', motivo = 'execucao_interrompida_apos_inicio_envio',
              finalizada_em = now(), updated_at = now()
@@ -617,6 +695,42 @@ begin
        where m.id = any(v_estado.inbound_ids);
       family_account_id := v_estado.family_account_id;
       desfecho := 'ambigua_sem_reenvio';
+      tentativa_id := v_estado.tentativa_id;
+    elsif v_tem_terminal then
+      -- Pelo menos uma parte já foi aceita ou ficou inconclusiva. Reabrir os
+      -- inbounds repetiria a parte anterior; partes apenas reservadas são
+      -- canceladas e a reconciliação segue pela outbox.
+      update public.ayla_turnos_outbox o
+         set estado = 'cancelada', erro_codigo = 'RECOVERY_APOS_PARTE_TERMINAL',
+             erro_detalhe = 'Parte anterior já terminal; reenvio automático bloqueado.',
+             finalizada_em = now(), updated_at = now()
+       where o.tentativa_id = v_estado.tentativa_id and o.estado = 'reservada';
+      update public.ayla_turnos_tentativas t
+         set estado = case
+               when v_tem_inconclusiva then 'ambigua'
+               when v_tem_reservada then 'parcial'
+               else 'enviada'
+             end,
+             motivo = case
+               when v_tem_inconclusiva then 'parte_inconclusiva_sem_reenvio'
+               when v_tem_reservada then 'queda_apos_parte_enviada'
+               else 'queda_apos_envio_finalizado'
+             end,
+             finalizada_em = now(), updated_at = now()
+       where t.id = v_estado.tentativa_id;
+      update public.ayla_messages m
+         set turno_finalizado_em = coalesce(turno_finalizado_em, now()),
+             turno_desfecho = coalesce(
+               turno_desfecho,
+               case when v_tem_inconclusiva or v_tem_reservada then 'parcial' else 'enviada' end
+             )
+       where m.id = any(v_estado.inbound_ids);
+      family_account_id := v_estado.family_account_id;
+      desfecho := case
+        when v_tem_inconclusiva then 'ambigua_sem_reenvio'
+        when v_tem_reservada then 'parcial_sem_reenvio'
+        else 'finalizada_sem_reenvio'
+      end;
       tentativa_id := v_estado.tentativa_id;
     else
       update public.ayla_turnos_outbox o

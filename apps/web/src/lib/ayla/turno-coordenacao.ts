@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { logEvent } from "@/lib/log";
+import { ErroEnvioZapi } from "@/lib/ayla/whatsappSender";
 
 const LEASE_SEGUNDOS = 180;
 const MAX_MENSAGENS = 12;
@@ -128,10 +129,54 @@ export async function reivindicarTurnoV2(
 }
 
 export type PublicacaoTurnoV2 = {
-  tipo: "texto" | "botoes";
+  tipo: "texto" | "botoes" | "documento";
   payload: Record<string, unknown>;
   parte?: string;
 };
+
+export type ResultadoPublicacaoTurnoV2<T> =
+  | { status: "enviada"; valor: T }
+  | { status: "bloqueada" }
+  | { status: "falhou" | "ambigua"; erro: unknown };
+
+/**
+ * Protege uma publicação externa adicional do mesmo turno (documento, nudge
+ * ou outra parte) com a mesma reserva/fence usados pela resposta principal.
+ * A chamada ao provedor só começa depois da transição atômica para `enviando`.
+ */
+export async function executarPublicacaoTurnoV2<T extends { messageId?: string | null }>(
+  supabase: SupabaseClient,
+  controle: ControleTurnoV2,
+  publicacao: PublicacaoTurnoV2,
+  enviar: () => Promise<T>,
+): Promise<ResultadoPublicacaoTurnoV2<T>> {
+  if (!(await reservarPublicacaoTurnoV2(supabase, controle, publicacao))) {
+    return { status: "bloqueada" };
+  }
+  if (!(await iniciarEnvioTurnoV2(supabase, controle))) {
+    return { status: "bloqueada" };
+  }
+
+  let valor: T;
+  try {
+    valor = await enviar();
+  } catch (erro) {
+    const resultado =
+      erro instanceof ErroEnvioZapi && erro.resultado === "rejeitado" ? "falhou" : "ambigua";
+    await finalizarEnvioTurnoV2(supabase, controle, resultado, {
+      erroCodigo: resultado === "falhou" ? "ZAPI_REJEITADO" : "ZAPI_RESULTADO_DESCONHECIDO",
+      erroDetalhe: erro instanceof Error ? erro.message : "falha no envio",
+    });
+    return { status: resultado, erro };
+  }
+
+  // Se esta RPC falhar depois de o provedor aceitar, ela deixa a outbox em
+  // `enviando`; o recovery a transforma em ambígua e nunca repete o envio.
+  await finalizarEnvioTurnoV2(supabase, controle, "enviada", {
+    providerMessageIds: valor.messageId ? [valor.messageId] : [],
+  });
+  return { status: "enviada", valor };
+}
 
 export async function reservarPublicacaoTurnoV2(
   supabase: SupabaseClient,
@@ -285,7 +330,7 @@ export async function concluirTurnoV2(
     );
     return;
   }
-  const { error } = await supabase.rpc("ayla_turno_v2_concluir", {
+  const { data, error } = await supabase.rpc("ayla_turno_v2_concluir", {
     p_family_account_id: controle.familyId,
     p_tentativa_id: controle.tentativaId,
     p_lease_id: controle.leaseId,
@@ -301,12 +346,37 @@ export async function concluirTurnoV2(
     );
     throw new Error(`Falha ao concluir lease V2: ${error.message}`);
   }
+  const status = texto(objeto(data), "status");
+  if (status === "aguardando_recuperacao") {
+    controle.preservarLeaseAteRecuperacao = true;
+    await registrar(
+      "ayla_turno_v2_recuperacao_agendada",
+      controle.familyId,
+      { versao: controle.versao, fencing_token: controle.fencingToken, motivo: status },
+      "warn",
+    );
+    return;
+  }
+  if (status !== "concluida") {
+    controle.preservarLeaseAteRecuperacao = true;
+    await registrar(
+      "ayla_turno_v2_coordenacao_falhou",
+      controle.familyId,
+      { etapa: "concluir", codigo: status || "resposta_vazia" },
+      "error",
+    );
+    throw new Error(`Conclusão V2 rejeitada: ${status || "resposta vazia"}`);
+  }
 }
 
 export type RecuperacaoTurnoV2 = {
   familyId: string;
   tentativaId: string;
-  desfecho: "reprocessar" | "ambigua_sem_reenvio";
+  desfecho:
+    | "reprocessar"
+    | "ambigua_sem_reenvio"
+    | "parcial_sem_reenvio"
+    | "finalizada_sem_reenvio";
 };
 
 export async function recuperarTurnosExpiradosV2(
@@ -322,7 +392,12 @@ export async function recuperarTurnosExpiradosV2(
     .map((item) => objeto(item))
     .filter((item) => {
       const d = texto(item, "desfecho");
-      return d === "reprocessar" || d === "ambigua_sem_reenvio";
+      return (
+        d === "reprocessar" ||
+        d === "ambigua_sem_reenvio" ||
+        d === "parcial_sem_reenvio" ||
+        d === "finalizada_sem_reenvio"
+      );
     })
     .map((item) => ({
       familyId: texto(item, "family_account_id"),

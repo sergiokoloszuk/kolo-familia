@@ -110,21 +110,31 @@ async function runTurnosV2Recuperacao(supabase: AdminClient) {
   // a mesma família.
   const recuperacoes = await recuperarTurnosExpiradosV2(supabase, 1);
   if (recuperacoes.length === 0) {
-    return NextResponse.json({ recuperadas: 0, reprocessadas: 0, ambiguas: 0 });
+    return NextResponse.json({
+      recuperadas: 0,
+      reprocessadas: 0,
+      ambiguas: 0,
+      finalizadas_sem_reenvio: 0,
+    });
   }
 
   let reprocessadas = 0;
   let ambiguas = 0;
+  let finalizadasSemReenvio = 0;
   for (const recuperacao of recuperacoes) {
-    if (recuperacao.desfecho === "ambigua_sem_reenvio") {
-      ambiguas += 1;
+    if (recuperacao.desfecho !== "reprocessar") {
+      const exigeReconciliacao = recuperacao.desfecho !== "finalizada_sem_reenvio";
+      if (exigeReconciliacao) ambiguas += 1;
+      else finalizadasSemReenvio += 1;
       await logEvent({
-        kind: "ayla_turno_v2_reconciliacao_necessaria",
-        severity: "warn",
+        kind: exigeReconciliacao
+          ? "ayla_turno_v2_reconciliacao_necessaria"
+          : "ayla_turno_v2_recuperacao_finalizada",
+        severity: exigeReconciliacao ? "warn" : "info",
         family_account_id: recuperacao.familyId,
         payload: {
           tentativa_id: recuperacao.tentativaId,
-          motivo: "execucao_interrompida_apos_inicio_envio",
+          motivo: recuperacao.desfecho,
         },
       });
       continue;
@@ -197,6 +207,7 @@ async function runTurnosV2Recuperacao(supabase: AdminClient) {
     recuperadas: recuperacoes.length,
     reprocessadas,
     ambiguas,
+    finalizadas_sem_reenvio: finalizadasSemReenvio,
   });
 }
 

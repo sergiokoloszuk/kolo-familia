@@ -33,6 +33,22 @@ describe("contrato SQL da coordenação V2A", () => {
     expect(sql).toMatch(/desfecho := 'reprocessar'/i);
   });
 
+  it("não reabre turno quando alguma parte já ficou terminal", () => {
+    expect(sql).toMatch(/v_tem_terminal/i);
+    expect(sql).toMatch(/RECOVERY_APOS_PARTE_TERMINAL/i);
+    expect(sql).toMatch(/parcial_sem_reenvio/i);
+    expect(sql).toMatch(/finalizada_sem_reenvio/i);
+  });
+
+  it("amarra tentativa, família, lease, versão e fencing antes da outbox", () => {
+    expect(sql).toMatch(
+      /where id = p_tentativa_id[\s\S]{0,300}family_account_id = p_family_account_id[\s\S]{0,300}lease_id = p_lease_id[\s\S]{0,300}versao = p_versao[\s\S]{0,300}fencing_token = p_fencing_token/i,
+    );
+    expect(sql).toMatch(
+      /where id = p_outbox_id[\s\S]{0,220}tentativa_id = p_tentativa_id[\s\S]{0,220}family_account_id = p_family_account_id/i,
+    );
+  });
+
   it("isola tabelas e RPCs do cliente e recarrega o schema do PostgREST", () => {
     expect(sql.match(/enable row level security/gi)?.length).toBe(4);
     expect(sql).toMatch(/revoke all on public\.ayla_turnos_outbox from anon, authenticated/i);

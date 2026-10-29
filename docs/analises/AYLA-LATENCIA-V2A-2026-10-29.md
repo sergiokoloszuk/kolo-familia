@@ -84,7 +84,15 @@ O teste real comprovou:
 4. duas famílias em paralelo: ambas reivindicam, sem mistura de mensagens;
 5. falha antes do envio: `reprocessar`, mensagem devolvida à fila e fencing
    token 1 → 2;
-6. timeout após início: `ambigua_sem_reenvio`, uma única tentativa de envio,
+6. inbound entre reserva e início externo: reserva cancelada, zero tentativa de
+   envio e as duas mensagens retomadas;
+7. tentativa de uma família combinada com lease/fence de outra:
+   `fence_rejeitado` e zero outbox cruzada;
+8. duas recuperações concorrentes: duas famílias distintas, sem tomada dupla;
+9. crash após uma parte aceita e outra apenas reservada:
+   `parcial_sem_reenvio`, primeira preservada, segunda cancelada e turno não
+   reaberto;
+10. timeout após início: `ambigua_sem_reenvio`, uma única tentativa de envio,
    nenhum segundo claim/outbox e dados de reconciliação presentes.
 
 O processo foi encerrado, `pg_isready` deixou de responder e o diretório e o
@@ -112,13 +120,11 @@ nem recomendada durante resposta a incidente.
 
 ## Testes locais
 
-- Testes focados V2A + regressões do portão/telemetria: 61/61.
-- Testes novos: coordenação 7/7, contrato da migração 5/5 e classificação da
-  Z-API 3/3.
-- Suíte completa: 4.218 aprovados, 7 pulados e 6 falhas na primeira execução;
-  a única falha estrutural desta frente foi corrigida e passou na repetição.
-  As restantes eram ambientais: provider sem chave/rede e quatro timeouts de
-  importação do Stripe no limite de 5 s; Stripe passou 7/7 com 30 s.
+- Testes focados V2A + regressões do portão/telemetria/PDF: 99/99.
+- Suíte completa final: 4.228 aprovados e 7 pulados; uma falha ambiental já
+  conhecida no teste que tenta chamar a Anthropic sem chave/rede e recebeu
+  `fetch failed` em vez de uma mensagem contendo `anthropic`. O arquivo não foi
+  alterado e não integra esta frente.
 - `next typegen`, `tsc --noEmit` e build concluíram com código 0. O build usou
   CA do sistema e valores públicos fictícios, não roteáveis e exclusivos de
   compilação, pois o worktree isolado não possui `.env.local`.
@@ -141,3 +147,22 @@ nem recomendada durante resposta a incidente.
 - PEND-092 bloqueia qualquer aplicação em banco existente. PEND-038 permanece
   aberta até medição real suficiente; PEND-119 exige prova do refresh de schema
   no ambiente em que a migração vier a ser aplicada.
+
+## Auditoria independente
+
+O primeiro commit (`4708ec5`) recebeu veredito **FALHOU**. A auditoria detectou
+três bloqueadores reais: PDFs/nudge fora da outbox, recovery capaz de reabrir
+um turno após uma parte aceita e ausência de vínculo completo entre tentativa
+e família na reserva SQL. Também apontou cenários PostgreSQL que faltavam.
+
+As correções posteriores passaram a:
+
+- proteger texto adicional e documentos com a mesma reserva/início/finalização;
+- tratar recovery pós-envio como terminal, cancelando somente partes não
+  iniciadas e nunca recolocando o turno inteiro na fila;
+- validar tentativa, família, lease, versão e fence como um único conjunto;
+- rejeitar conclusão semântica inválida e desempatar o lote por timestamp + ID;
+- executar no PostgreSQL real todos os cenários ausentes listados acima.
+
+Uma nova auditoria independente do HEAD corrigido ainda é gate obrigatório
+antes de qualquer integração.
