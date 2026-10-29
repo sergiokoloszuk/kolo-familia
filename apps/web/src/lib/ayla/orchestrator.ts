@@ -1,7 +1,12 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { hojeLocalISO, idadeAnos } from "@/lib/idade";
 import { chaveTelefoneBR } from "@/lib/telefone";
-import { enviarListaBotoes, enviarTexto, type InboundWhatsApp } from "./whatsappSender";
+import {
+  ErroEnvioZapi,
+  enviarListaBotoes,
+  enviarTexto,
+  type InboundWhatsApp,
+} from "./whatsappSender";
 import { podeEnviarProativa } from "./rules";
 import { parseInbound, detectarComando } from "./parser";
 import {
@@ -66,6 +71,14 @@ import {
   registrarPrimeiraResposta,
   type RastroTurno,
 } from "./turno-rastro";
+import {
+  concluirTurnoV2,
+  executarPublicacaoTurnoV2,
+  finalizarEnvioTurnoV2,
+  iniciarEnvioTurnoV2,
+  type ControleTurnoV2,
+  type ResultadoEnvioTurnoV2,
+} from "./turno-coordenacao";
 import { pedeUmPlano } from "@/lib/ia/pedido-plano";
 import { abreFluxoDeArtefato, atoSobreArtefato } from "@/lib/conducao/ato-artefato";
 import {
@@ -1961,14 +1974,42 @@ export async function processInbound(
   supabase: SupabaseClient,
   inboundRecebido: InboundWhatsApp,
 ): Promise<{ tratada: boolean; familia?: string; resposta?: EnvioResultado }> {
+  return executarInbound(supabase, inboundRecebido);
+}
+
+/**
+ * Retoma um inbound já persistido depois de uma execução interrompida antes
+ * do envio. Não reinsere nem duplica a mensagem; a posse ainda será decidida
+ * pelo lease/fencing da V2A.
+ */
+export async function processInboundRecuperacao(
+  supabase: SupabaseClient,
+  inboundRecebido: InboundWhatsApp,
+  inboundPersistidoId: string,
+): Promise<{ tratada: boolean; familia?: string; resposta?: EnvioResultado }> {
+  return executarInbound(supabase, inboundRecebido, inboundPersistidoId);
+}
+
+async function executarInbound(
+  supabase: SupabaseClient,
+  inboundRecebido: InboundWhatsApp,
+  inboundPersistidoId?: string,
+): Promise<{ tratada: boolean; familia?: string; resposta?: EnvioResultado }> {
   const rastro = novoRastroTurno({
     chars: (inboundRecebido.texto ?? "").length,
     recebidaEm: inboundRecebido.recebidaEm ?? null,
   });
   rastro.tipo_mensagem =
     inboundRecebido.interacao?.tipo ?? inboundRecebido.midiaTipo ?? "texto";
+  const execucaoV2: { controle?: ControleTurnoV2 } = {};
   try {
-    const r = await processInboundInterno(supabase, inboundRecebido, rastro);
+    const r = await processInboundInterno(
+      supabase,
+      inboundRecebido,
+      rastro,
+      execucaoV2,
+      inboundPersistidoId,
+    );
     if (!rastro.saida) rastro.saida = r.tratada ? "tratada" : "nao_tratada";
     if (r.familia && !rastro.familia) rastro.familia = r.familia;
     if (r.resposta?.enviada && r.resposta.metrica) {
@@ -1982,6 +2023,12 @@ export async function processInbound(
     throw e;
   } finally {
     void registrarRastroTurno(rastro);
+    await concluirTurnoV2(supabase, execucaoV2.controle, rastro.saida ?? undefined).catch((erro) => {
+      console.error(
+        "[ayla:turno:v2] falha ao liberar lease:",
+        erro instanceof Error ? erro.message : erro,
+      );
+    });
   }
 }
 
@@ -2548,6 +2595,8 @@ async function processInboundInterno(
   supabase: SupabaseClient,
   inboundRecebido: InboundWhatsApp,
   rastro: RastroTurno,
+  execucaoV2: { controle?: ControleTurnoV2 },
+  inboundPersistidoId?: string,
 ): Promise<{ tratada: boolean; familia?: string; resposta?: EnvioResultado }> {
   // `let` porque o CONTROLE DE TURNO (mais abaixo) troca o texto pelo lote — as
   // mensagens que a mãe mandou em sequência viram uma fala só. Todo o resto da
@@ -2677,7 +2726,22 @@ async function processInboundInterno(
       : {}),
   };
   let inboundMessageRowId: string | null = null;
-  if (inbound.messageId) {
+  if (inboundPersistidoId) {
+    const { data: existente, error: existenteErro } = await supabase
+      .from("ayla_messages")
+      .select("id")
+      .eq("id", inboundPersistidoId)
+      .eq("family_account_id", family.id)
+      .eq("direcao", "inbound")
+      .is("turno_finalizado_em", null)
+      .maybeSingle();
+    if (existenteErro || !existente) {
+      throw new Error(
+        `Inbound de recuperação inválido: ${existenteErro?.message ?? "não encontrado"}`,
+      );
+    }
+    inboundMessageRowId = existente.id as string;
+  } else if (inbound.messageId) {
     const { data: claim, error: claimErr } = await supabase
       .from("ayla_messages")
       .upsert(
@@ -2821,6 +2885,9 @@ async function processInboundInterno(
   // Mensagem livre: preparo aos 3 s e publicação depois do portão de 10 s.
   // Áudio com lista completa: 3 s. Escolha fechada: publicação imediata.
   const controleTurno = turno.controle;
+  // Arnês legado pode representar um lote sem o campo de controle. Em runtime
+  // ele existe; a leitura opcional mantém a regressão flag-off compatível.
+  execucaoV2.controle = controleTurno?.v2;
   // ⚠️ ADOTA O TEXTO DO LOTE SEMPRE QUE ELE TIVER TEXTO — antes era só
   // `quantidade > 1`, e `quantidade` conta textos NÃO VAZIOS, não linhas
   // claimadas. Uma mensagem só-de-mídia (texto vazio) entrando no mesmo lote de
@@ -3126,6 +3193,7 @@ async function processInboundInterno(
         contexto: inbound.texto,
         nomeMembro: membroNome,
         phoneE164: ctxFds.whatsapp_e164,
+        controleTurnoV2: controleTurno?.v2,
       });
       if (msg) {
         // ⚠️ PERSISTÊNCIA + ENVIO numa etapa só, de propósito: o que interessa
@@ -3797,6 +3865,7 @@ async function processInboundInterno(
         texto: inbound.texto,
         phoneE164: ctxP.whatsapp_e164,
         nome: ctxP.membros.find((m) => m.id === alvoP.membroId)?.nome ?? "",
+        controleTurnoV2: controleTurno?.v2,
       });
       // `null` = não havia o que entregar de forma determinística; a conversa
       // segue normal, sem promessa nenhuma.
@@ -3934,6 +4003,7 @@ async function processInboundInterno(
         membroAtipicoId: membroId,
         contexto: inbound.texto,
         phoneE164: ctxR.whatsapp_e164,
+        controleTurnoV2: controleTurno?.v2,
       });
       marco(rastro, "capacidade_fim");
       if (r) {
@@ -4683,6 +4753,7 @@ async function processInboundInterno(
             // conversa com assunto identificável contar como desafio.
             (turnoClassificado.intencao === "plano" && pedidoExplicito) ||
             Boolean(turnoClassificado.tema),
+          controleTurno,
           aoEntregar: (id) => {
             planoEntregueId = id;
           },
@@ -5450,6 +5521,7 @@ async function ponteDePlano(
      */
     temDesafio: boolean;
     querPlano?: boolean;
+    controleTurno?: ControleTurno | null;
     /** Repassa a âncora da entrega pra quem vai persistir a mensagem. */
     aoEntregar?: (planoId: string) => void;
   },
@@ -5474,6 +5546,7 @@ async function ponteDePlano(
     phoneE164: args.phone,
     // Pedido explícito de plano: fura o dedup/intenção e entrega na hora.
     forcar: querPlano,
+    controleTurnoV2: args.controleTurno?.v2,
     aoEntregar: args.aoEntregar,
   });
   return nudge;
@@ -5504,6 +5577,7 @@ async function enviarRespostaEmChunks(
   // sem ter como saber.
   const idsBolhas: Array<string | null> = [];
   let erro: string | null = null;
+  let erroEnvio: unknown = null;
   /** Id do Plano que a ponte entregou neste turno — a âncora que fecha a oferta. */
   let planoEntregueId: string | null = null;
 
@@ -5630,9 +5704,21 @@ async function enviarRespostaEmChunks(
     !(await confirmarTurnoAindaAtual(supabase, {
       familyId: args.family_account_id,
       controle: args.controleTurno,
+      publicacao: {
+        tipo: "texto",
+        payload: {
+          phone: args.phone,
+          bolhas,
+          ritmo,
+          tipo_resposta: args.tipo,
+        },
+      },
     }))
   ) {
     return { enviada: false, motivo: "turno_cedido_mensagem_mais_nova" };
+  }
+  if (!(await iniciarEnvioTurnoV2(supabase, args.controleTurno?.v2))) {
+    return { enviada: false, motivo: "turno_cedido_antes_do_envio" };
   }
   for (const [i, par] of bolhas.entries()) {
     const delay = ritmo[i];
@@ -5641,12 +5727,31 @@ async function enviarRespostaEmChunks(
       providerResp = r.raw;
       idsBolhas.push(r.messageId);
     } catch (e) {
+      erroEnvio = e;
       erro = e instanceof Error ? e.message : "falha no envio";
       break;
     }
   }
 
   const enviada = erro == null;
+  const resultadoV2: ResultadoEnvioTurnoV2 = enviada
+    ? "enviada"
+    : idsBolhas.length > 0
+      ? "parcial"
+      : erroEnvio instanceof ErroEnvioZapi && erroEnvio.resultado === "rejeitado"
+        ? "falhou"
+        : "ambigua";
+  await finalizarEnvioTurnoV2(supabase, args.controleTurno?.v2, resultadoV2, {
+    providerMessageIds: idsBolhas,
+    erroCodigo: enviada
+      ? undefined
+      : resultadoV2 === "falhou"
+        ? "ZAPI_REJEITADO"
+        : resultadoV2 === "parcial"
+          ? "ZAPI_PARCIAL"
+          : "ZAPI_RESULTADO_DESCONHECIDO",
+    erroDetalhe: erro ?? undefined,
+  });
 
   // Ponte WhatsApp → app (Fase 3): num desafio de verdade, manda um
   // magic-link que abre o plano completo no app, já logado. Numa crise /
@@ -5667,6 +5772,7 @@ async function enviarRespostaEmChunks(
       // Já calculado lá em cima: aqui ele não pode ser recalculado, porque a
       // resposta que acabou de sair foi encurtada com base nele.
       querPlano,
+      controleTurno: args.controleTurno,
       // ⚠️ NO LEGACY A PONTE NÃO TEM LINHA PRÓPRIA — ela é concatenada em
       // `textoCompleto` e persistida junto da resposta principal, lá embaixo.
       // Então a âncora vai no `metadata` DAQUELA linha, que é a que existe.
@@ -5681,9 +5787,27 @@ async function enviarRespostaEmChunks(
         // consumiu o teto, ele sai sem espera.
         const delayNudge = Math.min(1, Math.max(0, TETO_ESPERA_SEGUNDOS - esperaGasta));
         esperaGasta += delayNudge;
-        const r = await enviarTexto({ phoneE164: args.phone, texto: nudge, delaySegundos: delayNudge });
-        idsBolhas.push(r.messageId);
-        textoCompleto = `${textoCompleto}\n\n${nudge}`;
+        const enviarNudge = () =>
+          enviarTexto({ phoneE164: args.phone, texto: nudge, delaySegundos: delayNudge });
+        const resultadoNudge = args.controleTurno?.v2
+          ? await executarPublicacaoTurnoV2(
+              supabase,
+              args.controleTurno.v2,
+              {
+                tipo: "texto",
+                parte: "ponte-plano",
+                payload: { phone: args.phone, texto: nudge, delay_segundos: delayNudge },
+              },
+              enviarNudge,
+            )
+          : { status: "enviada" as const, valor: await enviarNudge() };
+        if (resultadoNudge.status !== "enviada") {
+          console.warn(`[ayla:ponte] link não publicado: ${resultadoNudge.status}`);
+        } else {
+          const r = resultadoNudge.valor;
+          idsBolhas.push(r.messageId);
+          textoCompleto = `${textoCompleto}\n\n${nudge}`;
+        }
       } catch (e) {
         console.warn(
           "[ayla:ponte] falha ao enviar link no WhatsApp:",
@@ -6888,6 +7012,7 @@ export async function enviarEPersistir(
   if (
     params.category === "reativa" &&
     params.controleTurno &&
+    !params.controleTurno.v2 &&
     !(await confirmarTurnoAindaAtual(supabase, {
       familyId: params.family_account_id,
       controle: params.controleTurno,
@@ -6954,9 +7079,32 @@ export async function enviarEPersistir(
   const idioma = await idiomaDaFamilia(supabase, params.family_account_id);
   if (idioma !== "pt") texto = limparNomeAusente(await traduzirProativa(texto, idioma));
 
+  if (
+    params.category === "reativa" &&
+    params.controleTurno?.v2 &&
+    !(await confirmarTurnoAindaAtual(supabase, {
+      familyId: params.family_account_id,
+      controle: params.controleTurno,
+      publicacao: {
+        tipo: "texto",
+        payload: {
+          phone: params.phone,
+          texto,
+          tipo_resposta: params.tipo,
+        },
+      },
+    }))
+  ) {
+    return { enviada: false, motivo: "turno_cedido_mensagem_mais_nova" };
+  }
+  if (!(await iniciarEnvioTurnoV2(supabase, params.controleTurno?.v2))) {
+    return { enviada: false, motivo: "turno_cedido_antes_do_envio" };
+  }
+
   let resultado: EnvioResultado;
   let providerResp: unknown = null;
   let erro: string | null = null;
+  let erroEnvio: unknown = null;
   const idsBolhas: Array<string | null> = [];
   const inicioProvedor = Date.now();
   let aceitoEmMs: number | null = null;
@@ -6970,9 +7118,25 @@ export async function enviarEPersistir(
     idsBolhas.push(r.messageId);
     resultado = { enviada: true, messageId: r.messageId };
   } catch (e) {
+    erroEnvio = e;
     erro = e instanceof Error ? e.message : "Falha desconhecida";
     resultado = { enviada: false, motivo: erro };
   }
+
+  const resultadoV2: ResultadoEnvioTurnoV2 = resultado.enviada
+    ? "enviada"
+    : erroEnvio instanceof ErroEnvioZapi && erroEnvio.resultado === "rejeitado"
+      ? "falhou"
+      : "ambigua";
+  await finalizarEnvioTurnoV2(supabase, params.controleTurno?.v2, resultadoV2, {
+    providerMessageIds: idsBolhas,
+    erroCodigo: resultado.enviada
+      ? undefined
+      : resultadoV2 === "falhou"
+        ? "ZAPI_REJEITADO"
+        : "ZAPI_RESULTADO_DESCONHECIDO",
+    erroDetalhe: erro ?? undefined,
+  });
 
   const inicioPersistencia = Date.now();
 
@@ -7062,26 +7226,46 @@ async function publicarOfertaObjetivoHistoria(
     controleTurno?: ControleTurno | null;
   },
 ): Promise<EnvioResultado> {
+  const botoes = OBJETIVOS_HISTORIA.map((objetivo) => ({
+    id: idDoBotaoObjetivoHistoria(params.ofertaId, objetivo.chave),
+    label: objetivo.label,
+  }));
   if (
     params.controleTurno &&
     !(await confirmarTurnoAindaAtual(supabase, {
       familyId: params.familyId,
       controle: params.controleTurno,
+      publicacao: {
+        tipo: "botoes",
+        payload: { phone: params.phone, mensagem: params.mensagem, botoes },
+      },
     }))
   ) {
     return { enviada: false, motivo: "turno_cedido_mensagem_mais_nova" };
+  }
+  if (!(await iniciarEnvioTurnoV2(supabase, params.controleTurno?.v2))) {
+    return { enviada: false, motivo: "turno_cedido_antes_do_envio" };
   }
   let provider: Awaited<ReturnType<typeof enviarListaBotoes>>;
   try {
     provider = await enviarListaBotoes({
       phoneE164: params.phone,
       mensagem: params.mensagem,
-      botoes: OBJETIVOS_HISTORIA.map((objetivo) => ({
-        id: idDoBotaoObjetivoHistoria(params.ofertaId, objetivo.chave),
-        label: objetivo.label,
-      })),
+      botoes,
+    });
+    await finalizarEnvioTurnoV2(supabase, params.controleTurno?.v2, "enviada", {
+      providerMessageIds: [provider.messageId],
     });
   } catch (erroBotao) {
+    const resultadoV2: ResultadoEnvioTurnoV2 =
+      erroBotao instanceof ErroEnvioZapi && erroBotao.resultado === "rejeitado"
+        ? "falhou"
+        : "ambigua";
+    await finalizarEnvioTurnoV2(supabase, params.controleTurno?.v2, resultadoV2, {
+      erroCodigo:
+        resultadoV2 === "falhou" ? "ZAPI_REJEITADO" : "ZAPI_RESULTADO_DESCONHECIDO",
+      erroDetalhe: erroBotao instanceof Error ? erroBotao.message : "erro",
+    });
     await logEvent({
       kind: "historia_objetivo_fallback",
       severity: "warn",
@@ -7091,6 +7275,9 @@ async function publicarOfertaObjetivoHistoria(
         motivo: erroBotao instanceof Error ? erroBotao.message.slice(0, 180) : "erro",
       },
     }).catch(() => {});
+    if (params.controleTurno?.v2 && resultadoV2 === "ambigua") {
+      return { enviada: false, motivo: "envio_ambiguo_sem_reenvio" };
+    }
     const fallback = await enviarEPersistir(supabase, {
       family_account_id: params.familyId,
       membro_atipico_id: params.membroId,
@@ -7106,6 +7293,7 @@ async function publicarOfertaObjetivoHistoria(
         },
       },
       meta: { oferta_id: params.ofertaId, canal: "texto" },
+      controleTurno: params.controleTurno,
     });
     if (!fallback.enviada) {
       await atualizarOfertaObjetivoHistoria(supabase, params.ofertaId, {
@@ -7205,6 +7393,7 @@ async function publicarOfertaAprofundamento(
 ): Promise<boolean> {
   if (
     params.controleTurno &&
+    !params.controleTurno.v2 &&
     !(await confirmarTurnoAindaAtual(supabase, {
       familyId: params.familyId,
       controle: params.controleTurno,
@@ -7214,17 +7403,44 @@ async function publicarOfertaAprofundamento(
   }
   const ofertaId = await criarOferta(supabase, params);
   const texto = textoDaOferta(params.opcoes);
+  const botoes = escolhasDaOferta(params.opcoes).map((escolha) => ({
+    id: idDoBotao(ofertaId, escolha),
+    label: labelDaEscolha(escolha),
+  }));
+  if (
+    params.controleTurno?.v2 &&
+    !(await confirmarTurnoAindaAtual(supabase, {
+      familyId: params.familyId,
+      controle: params.controleTurno,
+      publicacao: {
+        tipo: "botoes",
+        payload: { phone: params.phone, mensagem: texto, botoes },
+      },
+    }))
+  ) {
+    return false;
+  }
+  if (!(await iniciarEnvioTurnoV2(supabase, params.controleTurno?.v2))) return false;
   let provider: Awaited<ReturnType<typeof enviarListaBotoes>>;
   try {
     provider = await enviarListaBotoes({
       phoneE164: params.phone,
       mensagem: texto,
-      botoes: escolhasDaOferta(params.opcoes).map((escolha) => ({
-        id: idDoBotao(ofertaId, escolha),
-        label: labelDaEscolha(escolha),
-      })),
+      botoes,
+    });
+    await finalizarEnvioTurnoV2(supabase, params.controleTurno?.v2, "enviada", {
+      providerMessageIds: [provider.messageId],
     });
   } catch (erroBotao) {
+    const resultadoV2: ResultadoEnvioTurnoV2 =
+      erroBotao instanceof ErroEnvioZapi && erroBotao.resultado === "rejeitado"
+        ? "falhou"
+        : "ambigua";
+    await finalizarEnvioTurnoV2(supabase, params.controleTurno?.v2, resultadoV2, {
+      erroCodigo:
+        resultadoV2 === "falhou" ? "ZAPI_REJEITADO" : "ZAPI_RESULTADO_DESCONHECIDO",
+      erroDetalhe: erroBotao instanceof Error ? erroBotao.message : "erro",
+    });
     // O fallback existe somente quando o provedor NÃO aceitou os botões.
     // Uma falha posterior de banco/telemetria não pode duplicar a oferta que
     // a família já recebeu no WhatsApp.
@@ -7237,6 +7453,7 @@ async function publicarOfertaAprofundamento(
         motivo: erroBotao instanceof Error ? erroBotao.message.slice(0, 180) : "erro",
       },
     }).catch(() => {});
+    if (params.controleTurno?.v2 && resultadoV2 === "ambigua") return false;
     const fallback = await enviarEPersistir(supabase, {
       family_account_id: params.familyId,
       membro_atipico_id: params.membroId,
@@ -7248,6 +7465,7 @@ async function publicarOfertaAprofundamento(
         aprofundamento: { oferta_id: ofertaId, opcoes: params.opcoes, canal: "texto" },
       },
       meta: { oferta_id: ofertaId, opcoes: params.opcoes, canal: "texto" },
+      controleTurno: params.controleTurno,
     });
     if (!fallback.enviada) {
       await atualizarOferta(supabase, ofertaId, {

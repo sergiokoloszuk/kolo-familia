@@ -25,6 +25,10 @@ import {
 import { rotinaParaPdf } from "@/lib/ludico/rotina-pdf";
 import { alvoDoPedido, RESPOSTA_PDF } from "./rotina-pdf-rota";
 import { enviarDocumento } from "./whatsappSender";
+import {
+  executarPublicacaoTurnoV2,
+  type ControleTurnoV2,
+} from "./turno-coordenacao";
 import { falaCoerenteComEstado, type EstadoDeCartoes } from "./rotina-fala-coerente";
 import {
   classificarFeedbackRotina,
@@ -1199,6 +1203,7 @@ export async function entregarPdfDaRotina(
      *  novo: é a mesma `transicoes[].estrategia` que ela guarda no Kolo Vivo.
      *  Reaproveitar evita uma segunda fonte de verdade. */
     fraseDeApoio?: string | null;
+    controleTurnoV2?: ControleTurnoV2;
   },
 ): Promise<boolean> {
   try {
@@ -1235,14 +1240,31 @@ export async function entregarPdfDaRotina(
     const { data: signed } = await supabase.storage.from("imagens").createSignedUrl(path, 3600);
     if (!signed?.signedUrl) throw new Error("sem signed url");
     const fileName = `rotina-${params.nome}`.replace(/[^\w\sÀ-ÿ-]/g, "").slice(0, 40).trim() + ".pdf";
-    const envio = await enviarDocumento({
-      phoneE164: params.phoneE164,
-      url: signed.signedUrl,
-      fileName,
-    });
+    const enviar = () =>
+      enviarDocumento({
+        phoneE164: params.phoneE164,
+        url: signed.signedUrl,
+        fileName,
+      });
+    const envio = params.controleTurnoV2
+      ? await executarPublicacaoTurnoV2(
+          supabase,
+          params.controleTurnoV2,
+          {
+            tipo: "documento",
+            payload: {
+              phone: params.phoneE164,
+              file_name: fileName,
+              midia_path: path,
+              midia_tipo: "application/pdf",
+            },
+          },
+          enviar,
+        )
+      : { status: "enviada" as const, valor: await enviar() };
     // `messageId` é o mais forte que existe aqui: prova que a Z-API ACEITOU o
     // arquivo. Não prova entrega nem leitura — e a copy não diz isso.
-    return Boolean(envio?.messageId);
+    return envio.status === "enviada" && Boolean(envio.valor.messageId);
   } catch (e) {
     console.warn("[ayla:rotina-guiada] falha no PDF:", e instanceof Error ? e.message : e);
     return false;
@@ -1820,7 +1842,13 @@ async function conferirFalaContraOBanco(
 
 export async function conduzirRotina(
   supabase: SupabaseClient,
-  params: { familyId: string; membroAtipicoId: string; contexto: string; phoneE164?: string | null },
+  params: {
+    familyId: string;
+    membroAtipicoId: string;
+    contexto: string;
+    phoneE164?: string | null;
+    controleTurnoV2?: ControleTurnoV2;
+  },
 ): Promise<{
   mensagem: string;
   pronto: boolean;
@@ -2665,6 +2693,7 @@ ${jaSabemos.perfil}` : "",
           rotinas,
           pontoDificil: pontoDificilDoTurno,
           fraseDeApoio: estrategiaDoTurno,
+          controleTurnoV2: params.controleTurnoV2,
         });
       }
       // Destino do link: rotina de DIA DA SEMANA → tabela da semana; UM dia avulso
@@ -3170,6 +3199,7 @@ export async function entregarArtefatoImprimivel(
     texto: string;
     phoneE164: string;
     nome: string;
+    controleTurnoV2?: ControleTurnoV2;
   },
 ): Promise<string | null> {
   try {
@@ -3247,6 +3277,7 @@ ${link}`
       nome: params.nome,
       tema: rot.tema,
       rotinas: [{ nome: rot.nome, dia_semana: rot.dia_semana, tarefas: linhas }],
+      controleTurnoV2: params.controleTurnoV2,
     });
     // A ÚNICA linha que autoriza dizer "enviei".
     return enviou ? RESPOSTA_PDF.enviado : RESPOSTA_PDF.falhou;

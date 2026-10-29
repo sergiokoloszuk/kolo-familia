@@ -22,6 +22,22 @@ type ZapiConfig = {
   clientToken: string;
 };
 
+/**
+ * Distingue uma rejeição HTTP conhecida de um resultado externo desconhecido.
+ * Só a primeira permite nova tentativa automática com segurança. Timeout,
+ * conexão interrompida ou resposta 2xx ilegível podem ter sido aceitos pela
+ * Z-API e, portanto, são ambíguos.
+ */
+export class ErroEnvioZapi extends Error {
+  constructor(
+    message: string,
+    readonly resultado: "rejeitado" | "desconhecido",
+  ) {
+    super(message);
+    this.name = "ErroEnvioZapi";
+  }
+}
+
 function getZapiConfig(): ZapiConfig {
   exigirEnvioForaDaPreview();
   const instanceId = process.env.ZAPI_INSTANCE_ID;
@@ -82,21 +98,34 @@ export async function enviarTexto(params: {
   if (params.delaySegundos && params.delaySegundos > 0) {
     body.delayTyping = Math.min(Math.round(params.delaySegundos), 15);
   }
-  const res = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Client-Token": clientToken,
-    },
-    body: JSON.stringify(body),
-  });
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Client-Token": clientToken,
+      },
+      body: JSON.stringify(body),
+    });
+  } catch (e) {
+    throw new ErroEnvioZapi(
+      e instanceof Error ? e.message : "Falha de transporte até a Z-API",
+      "desconhecido",
+    );
+  }
 
   if (!res.ok) {
     const text = await res.text().catch(() => "");
-    throw new Error(`Z-API ${res.status}: ${text.slice(0, 500)}`);
+    throw new ErroEnvioZapi(`Z-API ${res.status}: ${text.slice(0, 500)}`, "rejeitado");
   }
 
-  const json = (await res.json()) as { messageId?: string; zaapId?: string };
+  let json: { messageId?: string; zaapId?: string };
+  try {
+    json = (await res.json()) as { messageId?: string; zaapId?: string };
+  } catch {
+    throw new ErroEnvioZapi("Z-API aceitou a requisição, mas devolveu JSON inválido", "desconhecido");
+  }
   return { messageId: json.messageId ?? json.zaapId ?? null, raw: json };
 }
 
@@ -126,23 +155,39 @@ export async function enviarListaBotoes(params: {
 
   const phone = params.phoneE164.replace(/^\+/, "");
   const url = `${ZAPI_BASE}/instances/${instanceId}/token/${token}/send-button-list`;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Client-Token": clientToken,
-    },
-    body: JSON.stringify({
-      phone,
-      message: mensagem,
-      buttonList: { buttons: botoes },
-    }),
-  });
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Client-Token": clientToken,
+      },
+      body: JSON.stringify({
+        phone,
+        message: mensagem,
+        buttonList: { buttons: botoes },
+      }),
+    });
+  } catch (e) {
+    throw new ErroEnvioZapi(
+      e instanceof Error ? e.message : "Falha de transporte até a Z-API",
+      "desconhecido",
+    );
+  }
   if (!res.ok) {
     const detalhe = await res.text().catch(() => "");
-    throw new Error(`Z-API send-button-list ${res.status}: ${detalhe.slice(0, 500)}`);
+    throw new ErroEnvioZapi(
+      `Z-API send-button-list ${res.status}: ${detalhe.slice(0, 500)}`,
+      "rejeitado",
+    );
   }
-  const json = (await res.json()) as { messageId?: string; zaapId?: string; id?: string };
+  let json: { messageId?: string; zaapId?: string; id?: string };
+  try {
+    json = (await res.json()) as { messageId?: string; zaapId?: string; id?: string };
+  } catch {
+    throw new ErroEnvioZapi("Z-API aceitou os botões, mas devolveu JSON inválido", "desconhecido");
+  }
   return { messageId: json.messageId ?? json.zaapId ?? json.id ?? null, raw: json };
 }
 
