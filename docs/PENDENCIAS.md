@@ -1029,6 +1029,15 @@ Aberta em: 2026-08-11 · Origem: teste real (Karina/Manu, 11:25–11:28)
   de código `842216e` recebeu PASSOU COM RESSALVAS e não encontrou novo P1;
   PEND-092 e a reconciliação com #149/#150 ainda impedem produção. A PEND-038
   permanece aberta e nada foi publicado.
+- **Reconciliação local das três frentes (29/10/2026):** Black Friday (#149),
+  qualidade da Ayla (#150) e V2A foram integradas apenas no worktree
+  `codex/ayla-v2-integracao`, HEAD `0d82ecf`. Typecheck, build, suíte completa
+  (4.372 aprovados, 7 pulados) e recorte comportamental (142/142) passaram. A
+  auditoria independente recebeu **PASSOU COM RESSALVAS**, sem P1: o health
+  ainda não comprova as duas chaves da V2A, e PEND-092 continua bloqueando
+  migrações. Pelo prazo, a ordem recomendada é #149 primeiro, #150 depois e
+  V2A por último, todas inicialmente desligadas. Relatório:
+  `docs/analises/INTEGRACAO-BF-QUALIDADE-V2A-2026-10-29.md`.
 - **Medir separadamente**, no caminho real, antes de otimizar qualquer coisa:
   tempo até começar a responder · tempo total · chamadas ao roteador · chamadas
   ao modelo · queries · geração do Plano · geração do PDF · envio ao WhatsApp ·
