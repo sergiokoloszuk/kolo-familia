@@ -157,7 +157,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-108](#pend-108) | Auditoria do Plano contra o documento aprovado | P1 | A INVESTIGAR |
 | [PEND-109](#pend-109) | Central de Avisos no Admin — Trial · Pós-Trial · Todos | P1 | PARCIAL — ESTRUTURA EXISTE; DISPARO SEGURO BLOQUEADO |
 | [PEND-110](#pend-110) | Satisfação no D3 — perguntar, guardar e usar | P2 | DEFINIDA — NÃO CONSTRUÍDA |
-| [PEND-111](#pend-111) | Indicação — não existe, e o D3 pressupõe que exista | P2 | DECISÃO DE PRODUTO PENDENTE |
+| [PEND-111](#pend-111) | Afiliados e indicação — o link existe, mas comissão, repasse e consentimento não fecham o ciclo | P2 | INVESTIGADA — FASE 1 NO CÓDIGO; PILOTO NÃO AUTORIZADO |
 | [PEND-112](#pend-112) | Recuperação dos Trials expirados | P1 | POPULAÇÃO MEDIDA — CAMPANHA NÃO DISPARADA |
 | [PEND-113](#pend-113) | Métricas completas do funil | P1 | A INVESTIGAR |
 | [PEND-114](#pend-114) | WhatsApp obrigatório antes de iniciar o Trial | P1 | AGUARDANDO DECISÃO COM A AGÊNCIA |
@@ -5659,17 +5659,57 @@ STATUS: **DEFINIDA — NÃO CONSTRUÍDA** · Aberta em: 2026-08-19
 ---
 
 ### PEND-111
-**Indicação — não existe, e o D3 pressupõe que exista**
-Bloco: **G · Comercial** · Prioridade: **P2** · **ORDEM DA FRENTE: —**
-STATUS: **DECISÃO DE PRODUTO PENDENTE** · Aberta em: 2026-08-19
+**Afiliados e indicação — o link existe, mas comissão, repasse e consentimento não fecham o ciclo**
+Bloco: **G · Comercial / H · Privacidade e governança** · Prioridade: **P2** · **ORDEM DA FRENTE: —**
+STATUS: **INVESTIGADA — FASE 1 NO CÓDIGO; PILOTO NÃO AUTORIZADO** · Aberta em: 2026-08-19 · Atualizada em: 2026-11-02
 
-- **Estado medido:** não há link de indicação, não há atribuição de origem por
-  família indicante, não há recompensa definida. A ideia apareceu ligada ao D3
-  e ficou sem dono.
-- **O que decidir primeiro (produto, não código):** o que a família ganha, o que
-  a indicada ganha, e se a Ayla chega a mencionar isso — uma Ayla que pede
-  indicação no meio de um teste de 7 dias custa confiança.
-- **CRITÉRIO DE BAIXA:** decisão de produto escrita. Só depois, código.
+- **Correção do diagnóstico antigo:** o código atual já possui `/admin/afiliados`,
+  criação e desativação de parceiro, link individual `/i/{codigo}`, cookie
+  `kolo_ref`, contagem de cliques e atribuição do cadastro a um afiliado. A
+  migração `0027_afiliados_fase1.sql` cria as colunas e a tabela de cliques. O
+  Admin também mostra a origem da família nos relatórios de jornada.
+- **O que isso ainda NÃO faz:** o checkout não carrega a atribuição do afiliado;
+  o webhook não calcula comissão; não existe razão de comissões, aprovação,
+  estorno, lote de pagamento ou comprovante; o Admin só mostra cliques e
+  cadastros; e o parceiro não possui extrato. Os campos de comissão e desconto
+  no formulário são configuração sem execução. O próprio Admin os identifica
+  como “Fase 2 (Stripe)”. O valor padrão de 50% na tela é placeholder técnico,
+  não decisão comercial aprovada.
+- **Falhas de confiabilidade medidas:** o registro do clique e a atribuição da
+  família são `best-effort`; erros são engolidos e a escrita da atribuição não
+  confere o resultado. Um cadastro pode, portanto, parecer normal e perder a
+  origem sem alerta. Cliques guardam IP e user-agent brutos, sem prazo de
+  retenção documentado, deduplicação ou proteção contra robôs. Não há teste
+  específico do fluxo de afiliado.
+- **Conflito jurídico/técnico atual:** a Política de Cookies publicada afirma
+  “Não usamos cookies de afiliados”, enquanto `/i/{codigo}` grava `kolo_ref`
+  imediatamente, antes da escolha no banner. O piloto não pode ser ativado até
+  política, banner e comportamento real dizerem a mesma coisa. A indicação não
+  autoriza publicidade nem muda o consentimento promocional da família.
+- **Decisão de produto proposta:** separar (a) indicação espontânea de famílias,
+  sem promessa automática de dinheiro, e (b) programa fechado de afiliados,
+  com pessoas selecionadas, aceite de regulamento, material e alegações
+  aprovados e identificação clara de conteúdo comercial. A Ayla não pede
+  indicação durante o trial; uma oferta futura só pode aparecer após sinal
+  positivo de valor e fora de conversas sensíveis.
+- **Mínimo para um piloto fechado:** regra aprovada de comissão e atribuição;
+  política/banner corrigidos; cadastro fiscal e de pagamento minimizado;
+  ledger idempotente por fatura paga; estados `pendente`, `aprovada`, `paga`,
+  `estornada` e `rejeitada`; espera para arrependimento/reembolso; relatório no
+  Admin com clique → cadastro → trial → pagamento → comissão; antifraude e
+  autoindicação; envio manual e controlado do link; termo do afiliado e guia de
+  divulgação; testes de pagamento, duplicata, cancelamento, reembolso e edição
+  posterior da regra sem alterar o passado.
+- **Dependências:** qualidade da Ayla comprovada antes da divulgação; revisão
+  jurídica e contábil do regulamento e do pagamento; PEND-244 antes de dar a
+  terceiros qualquer acesso administrativo. Parceiro não deve receber acesso ao
+  Admin geral.
+- **CRITÉRIO DE BAIXA:** regra comercial e documentos aprovados; implementação
+  idempotente; suíte e build verdes; política e banner publicados; migração
+  aplicada; smoke com afiliado e família de QA; uma compra de teste controlada
+  gerando comissão correta sem duplicata; estorno comprovado; SHA e health de
+  produção registrados. Até lá: nenhum link divulgado e nenhuma comissão
+  prometida.
 
 ---
 
