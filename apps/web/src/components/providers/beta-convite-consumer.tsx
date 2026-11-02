@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
+import {
+  MARKETING_PENDENTE_KEY,
+  TERMOS_PENDENTES_KEY,
+} from "@/lib/privacy/aceites-cadastro";
 
 /**
  * Consome itens pendentes guardados em localStorage durante o signup:
@@ -12,8 +16,6 @@ import { useEffect } from "react";
  */
 
 const KEY_BETA = "beta_codigo_pendente";
-const KEY_TERMOS = "termos_aceitos_em_pendente";
-const KEY_MARKETING = "marketing_aceito_pendente";
 
 export function BetaConviteConsumer() {
   useEffect(() => {
@@ -24,8 +26,8 @@ export function BetaConviteConsumer() {
     let marketingRaw: string | null = null;
     try {
       codigo = localStorage.getItem(KEY_BETA);
-      termosTs = localStorage.getItem(KEY_TERMOS);
-      marketingRaw = localStorage.getItem(KEY_MARKETING);
+      termosTs = localStorage.getItem(TERMOS_PENDENTES_KEY);
+      marketingRaw = localStorage.getItem(MARKETING_PENDENTE_KEY);
     } catch {
       return;
     }
@@ -65,8 +67,8 @@ export function BetaConviteConsumer() {
           });
           if (!cancelled && r.ok) {
             try {
-              localStorage.removeItem(KEY_TERMOS);
-              localStorage.removeItem(KEY_MARKETING);
+              localStorage.removeItem(TERMOS_PENDENTES_KEY);
+              localStorage.removeItem(MARKETING_PENDENTE_KEY);
             } catch {
               /* ignora */
             }

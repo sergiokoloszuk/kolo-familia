@@ -12,6 +12,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createClient } from "@/lib/supabase/client";
 import { emailCampo } from "@/lib/auth/email-campo";
+import {
+  MARKETING_PENDENTE_KEY,
+  TERMOS_PENDENTES_KEY,
+  persistirAceitesDoCadastro,
+} from "@/lib/privacy/aceites-cadastro";
 import { confirmarEmailAutomatico } from "./actions";
 
 const BETA_GATE = process.env.NEXT_PUBLIC_BETA_GATE_ENABLED === "true";
@@ -144,8 +149,8 @@ export default function SignupPage() {
     // Aceite de termos: guarda timestamp pra ser persistido após login
     const aceitoEm = new Date().toISOString();
     try {
-      localStorage.setItem("termos_aceitos_em_pendente", aceitoEm);
-      localStorage.setItem("marketing_aceito_pendente", String(values.aceito_marketing === true));
+      localStorage.setItem(TERMOS_PENDENTES_KEY, aceitoEm);
+      localStorage.setItem(MARKETING_PENDENTE_KEY, String(values.aceito_marketing === true));
     } catch {
       // privacy mode bloqueia; aceito é tentado de novo via banner pós-login
     }
@@ -176,27 +181,11 @@ export default function SignupPage() {
         setNeedsConfirm(values.email);
         return;
       }
-      try {
-        await fetch("/api/me/aceitar-termos", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ aceitos_em: aceitoEm, marketing: values.aceito_marketing === true }),
-        });
-      } catch {
-        /* consumer cuida */
-      }
+      await persistirAceitesDoCadastro(aceitoEm, values.aceito_marketing === true);
       router.replace("/onboarding");
     } else {
       // Tenta persistir agora (best-effort; consumer também tenta)
-      try {
-        await fetch("/api/me/aceitar-termos", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ aceitos_em: aceitoEm, marketing: values.aceito_marketing === true }),
-        });
-      } catch {
-        /* consumer cuida */
-      }
+      await persistirAceitesDoCadastro(aceitoEm, values.aceito_marketing === true);
       router.replace("/onboarding");
     }
   }

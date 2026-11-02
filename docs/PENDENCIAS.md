@@ -167,7 +167,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-119](#pend-119) | Aplicar migração é manual, e o PostgREST não recarrega o schema sozinho | P1 | PROVADA — NÃO CORRIGIDA |
 | [PEND-120](#pend-120) | .env.local de desenvolvimento aponta para preços que não valem mais | P3 | ABERTA |
 | [PEND-121](#pend-121) | Migração 0076 espera o branch do Plano Kolo | P2 | AGUARDANDO BRANCH |
-| [PEND-122](#pend-122) | Termos e Privacidade não descrevem a política real de cancelamento e retenção | P1 | PUBLICADA E PROVADA COM RESSALVA — HISTÓRICO DO CADASTRO DUPLICADO |
+| [PEND-122](#pend-122) | Termos e Privacidade não descrevem a política real de cancelamento e retenção | P1 | CORREÇÃO PREPARADA E TESTADA — MIGRAÇÃO/DEPLOY PENDENTES |
 | [PEND-123](#pend-123) | Assinatura anômala: active com cancel_at_period_end e período vencido | P2 | MEDIDA — NÃO DIAGNOSTICADA |
 | [PEND-124](#pend-124) | configuracao_geral não existe em produção — migração 0068 nunca aplicada | P2 | MEDIDA — IMPACTO NÃO PROVADO |
 | [PEND-125](#pend-125) | 31% dos cadastros nunca confirmam o e-mail e nunca entram | P0 | MEDIDA — CAUSA NÃO ISOLADA |
@@ -6440,7 +6440,7 @@ STATUS: **AGUARDANDO BRANCH** · Aberta em: 2026-08-20
 ### PEND-122
 **Termos e Privacidade não descrevem a política real de cancelamento e retenção**
 Bloco: **F · Limites** · Prioridade: **P1**
-STATUS: **PUBLICADA E PROVADA COM RESSALVA — HISTÓRICO DO CADASTRO DUPLICADO** · Aberta em: 2026-08-20
+STATUS: **CORREÇÃO PREPARADA E TESTADA — MIGRAÇÃO/DEPLOY PENDENTES** · Aberta em: 2026-08-20
 
 - **O QUE OS DOCUMENTOS DIZEM HOJE — VI NO CÓDIGO.** Termos §7
   (`app/(public)/termos/page.tsx`) diz apenas que o usuário poderá solicitar o
@@ -6504,6 +6504,22 @@ STATUS: **PUBLICADA E PROVADA COM RESSALVA — HISTÓRICO DO CADASTRO DUPLICADO*
   ficou correta; o rastro de auditoria é que ficou duplicado. A tentativa de
   executar os testes locais nesta auditoria falhou antes da suíte por erro de
   certificado ao resolver pacotes; não foi contabilizada como teste verde.
+- **Correção local em 02/11/2026, ainda sem publicação:** o cadastro agora
+  remove o retry local somente depois de receber `2xx`; erro HTTP ou de rede
+  preserva o pedido para a tentativa seguinte. Cadastro e consumer passaram a
+  compartilhar as mesmas chaves, eliminando divergência silenciosa. A migração
+  `0099_aceites_idempotentes.sql` remove apenas cópias exatas do mesmo evento,
+  cria uma chave única que inclui o timestamp usado como idempotency key e faz
+  a RPC usar `on conflict do nothing`; novo aceite ou revogação em outro
+  momento continua gerando histórico próprio. A numeração `0098` foi evitada
+  porque já pertence a `0098_ayla_turnos_v2.sql` em outra frente. Prova local:
+  **5/5 testes novos** e **11/11 no pacote de regressão** (incluindo cookies e
+  governança da Black Friday), lint dos cinco arquivos, typecheck e build
+  completo das **108 páginas** passaram. A primeira tentativa de build falhou só no
+  download das fontes; repetida com a autoridade de certificados do Windows,
+  compilou e gerou todas as páginas. **Não aplicada:** falta revisão, CI,
+  execução controlada da 0099, deploy e um novo QA sintético que demonstre 3
+  eventos no cadastro — não 6 — com limpeza ao final.
 - **CRITÉRIO DE CONCLUSÃO:** Termos e Privacidade descrevendo cancelamento, fim
   do período pago, exclusão, retenção após trial, retenção após falha de
   pagamento e os registros técnicos que permanecem.
