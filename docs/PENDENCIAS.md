@@ -167,7 +167,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-119](#pend-119) | Aplicar migração é manual, e o PostgREST não recarrega o schema sozinho | P1 | PROVADA — NÃO CORRIGIDA |
 | [PEND-120](#pend-120) | .env.local de desenvolvimento aponta para preços que não valem mais | P3 | ABERTA |
 | [PEND-121](#pend-121) | Migração 0076 espera o branch do Plano Kolo | P2 | AGUARDANDO BRANCH |
-| [PEND-122](#pend-122) | Termos e Privacidade não descrevem a política real de cancelamento e retenção | P1 | REDAÇÃO E FLUXOS PREPARADOS LOCALMENTE · VALIDAÇÃO JURÍDICA/PRODUÇÃO PENDENTE |
+| [PEND-122](#pend-122) | Termos e Privacidade não descrevem a política real de cancelamento e retenção | P1 | PUBLICADA E PROVADA COM RESSALVA — HISTÓRICO DO CADASTRO DUPLICADO |
 | [PEND-123](#pend-123) | Assinatura anômala: active com cancel_at_period_end e período vencido | P2 | MEDIDA — NÃO DIAGNOSTICADA |
 | [PEND-124](#pend-124) | configuracao_geral não existe em produção — migração 0068 nunca aplicada | P2 | MEDIDA — IMPACTO NÃO PROVADO |
 | [PEND-125](#pend-125) | 31% dos cadastros nunca confirmam o e-mail e nunca entram | P0 | MEDIDA — CAUSA NÃO ISOLADA |
@@ -6440,7 +6440,7 @@ STATUS: **AGUARDANDO BRANCH** · Aberta em: 2026-08-20
 ### PEND-122
 **Termos e Privacidade não descrevem a política real de cancelamento e retenção**
 Bloco: **F · Limites** · Prioridade: **P1**
-STATUS: **REDAÇÃO E FLUXOS PREPARADOS LOCALMENTE · VALIDAÇÃO JURÍDICA/PRODUÇÃO PENDENTE** · Aberta em: 2026-08-20
+STATUS: **PUBLICADA E PROVADA COM RESSALVA — HISTÓRICO DO CADASTRO DUPLICADO** · Aberta em: 2026-08-20
 
 - **O QUE OS DOCUMENTOS DIZEM HOJE — VI NO CÓDIGO.** Termos §7
   (`app/(public)/termos/page.tsx`) diz apenas que o usuário poderá solicitar o
@@ -6477,6 +6477,33 @@ STATUS: **REDAÇÃO E FLUXOS PREPARADOS LOCALMENTE · VALIDAÇÃO JURÍDICA/PROD
   A prova automática do commit `dee8638` ficou verde, mas não elimina essa
   dependência de banco. Merge, migração e deploy precisam ser uma sequência
   coordenada após o gate da PEND-092.
+- **Reauditoria de produção em 01/11/2026, sem conta de família real:** Termos
+  de Uso, Política de Privacidade, Política de Cookies e Regulamento da Black
+  Friday abriram publicamente no SHA de produção `d4c99e3`, com os dados da
+  Kolo, as regras comerciais aprovadas e links cruzados. O aviso de cookies
+  mostrou `Recusar opcionais` e `Aceitar opcionais`; ao recusar, desapareceu e
+  continuou oculto em nova abertura no mesmo navegador. O código só injeta GTM
+  após aceite positivo. No cadastro, Termos/Privacidade são obrigatórios e o
+  marketing é uma escolha separada e opcional; a RPC
+  `registrar_meus_aceites_kolo` grava data, versões `2026-10-23` e histórico em
+  `aceites_documentos`, e Configurações carregou em produção o controle
+  revogável de novidades e promoções.
+- **QA ponta a ponta em produção em 02/11/2026, somente com conta sintética:**
+  Termos e Privacidade foram gravados com data e versão `2026-10-23`; marketing
+  nasceu recusado, com data da recusa e a mesma versão; aceitar em seguida
+  gravou o consentimento e limpou a revogação; revogar novamente removeu o
+  consentimento, datou a revogação e acrescentou os dois eventos corretos ao
+  histórico. A conta fictícia e seu histórico foram apagados ao final, com
+  contagem zero confirmada. Nenhum WhatsApp, criança real ou cobrança foi
+  usado. **Ressalva encontrada:** o cadastro criou **6 eventos de histórico**
+  onde eram esperados 3 — dois de Termos, dois de Privacidade e dois de
+  marketing. A causa está no fluxo: o signup chama `/api/me/aceitar-termos`
+  diretamente e deixa o mesmo pedido no `localStorage`; o consumer global o
+  executa novamente. A RPC preserva os timestamps principais, mas insere o
+  histórico outra vez, apesar do comentário de idempotência. A escolha efetiva
+  ficou correta; o rastro de auditoria é que ficou duplicado. A tentativa de
+  executar os testes locais nesta auditoria falhou antes da suíte por erro de
+  certificado ao resolver pacotes; não foi contabilizada como teste verde.
 - **CRITÉRIO DE CONCLUSÃO:** Termos e Privacidade descrevendo cancelamento, fim
   do período pago, exclusão, retenção após trial, retenção após falha de
   pagamento e os registros técnicos que permanecem.
