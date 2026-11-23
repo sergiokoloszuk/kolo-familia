@@ -141,12 +141,12 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-092](#pend-092) | Não existe rotina de backup do banco de produção | P1 | ABERTA |
 | [PEND-093](#pend-093) | ✅ BIA-1 · Motor da Biblioteca na main, atrás de flag desligada | P1 | CONCLUÍDA · PUBLICADA E INERTE |
 | [PEND-094](#pend-094) | BIA-3 · Cautela científica: separar conhecimento estável de fato datável | P1 | DECISÃO PENDENTE |
-| [PEND-095](#pend-095) | BIA-4 · Importar e validar os 1.120 chunks | P1 | PRONTA PARA IMPLEMENTAR |
+| [PEND-095](#pend-095) | BIA-4 · Importar e validar os 1.120 chunks | P1 | BLOQUEADA · ASSETS/DEPENDÊNCIAS A RECONCILIAR |
 | [PEND-096](#pend-096) | BIA-6 · Ativação controlada e medição | P2 | A INVESTIGAR |
 | [PEND-097](#pend-097) | Boas Práticas × BIA: o que cada uma acrescenta, e onde se sobrepõem | P2 | A INVESTIGAR |
 | [PEND-098](#pend-098) | Crenças, evidências e mudança de perspectiva | P1 | A INVESTIGAR |
 | [PEND-099](#pend-099) | Plano Kolo — transformar compreensão em evolução | P2 | A INVESTIGAR |
-| [PEND-100](#pend-100) | Entrada contínua de material no Admin — a BIA sem depender do VS Code | P2 | A INVESTIGAR |
+| [PEND-100](#pend-100) | Entrada contínua de material no Admin — a BIA sem depender do VS Code | P2 | INVESTIGADA · CONTRATOS PROPOSTOS · INTEGRAÇÃO BLOQUEADA |
 | [PEND-101](#pend-101) | Legislação federal brasileira — primeira etapa das Fontes Vivas | P2 | INVESTIGADA · DECISÃO PENDENTE |
 | [PEND-102](#pend-102) | Whitelist de sites de referência em neurodivergência | P3 | A INVESTIGAR |
 | [PEND-103](#pend-103) | Higiene da fila de pendências | P1 | PARCIAL — índice e guarda de CI testados; reconciliação legada pendente |
@@ -5142,7 +5142,19 @@ STATUS: **DECISÃO PENDENTE** · Aberta em: 2026-08-18
 ### PEND-095
 **BIA-4 · Importar e validar os 1.120 chunks**
 Bloco: **B · Conhecimento** · Prioridade: **P1** · **ORDEM DA FRENTE: 5**
-STATUS: **PRONTA PARA IMPLEMENTAR** · Aberta em: 2026-08-18
+STATUS: **BLOQUEADA · ASSETS/DEPENDÊNCIAS A RECONCILIAR** · Aberta em: 2026-08-18
+
+**RECONCILIAÇÃO DE 23/11/2026, `origin/main` `5003f3c`.** O importador
+`scripts/bia/importar-bia.mjs` e o corpus
+`data/bia/corpus-volume-1-2026-07-30.json` citados nesta ficha e na PEND-100
+**não existem na `main` atual**. O importador permanece recuperável no commit
+histórico `1936335`/branch `bia/ciclo-tecnico`; a `main` contém
+`data/bia/corpus-pos-v1.json`, que não deve ser tratado como o mesmo pacote sem
+reconciliação de hash, contagem e finalidade. PEND-094 continua com decisão
+pendente e PEND-092 continua bloqueando gravação em massa. Portanto “pronta
+para implementar” não descrevia o estado observável. Nenhum corpus foi
+importado, nenhuma migração aplicada e nenhuma família foi alcançada nesta
+reconciliação. Plano e contratos: `docs/analises/AYLA-BIBLIOTECA-CONHECIMENTO-G0-2026-11-23.md`.
 
 - **Problema:** a tabela existe e está vazia. O conteúdo está versionado desde
   30/07 e nunca foi importado.
@@ -5324,7 +5336,32 @@ STATUS: **A INVESTIGAR**
 ### PEND-100
 **Entrada contínua de material no Admin — a BIA sem depender do VS Code**
 Bloco: **H · Governança** · Prioridade: **P2** · **ORDEM DA FRENTE: 10**
-STATUS: **A INVESTIGAR** · Aberta em: 2026-08-18
+STATUS: **INVESTIGADA · CONTRATOS PROPOSTOS · INTEGRAÇÃO BLOQUEADA** · Aberta em: 2026-08-18
+
+**INVESTIGAÇÃO DE 23/11/2026, `origin/main` `5003f3c`.** Inventário, arquivos
+compartilhados, estados do Admin, erros, contratos de publicação/uso e formato
+portátil estão registrados em
+`docs/analises/AYLA-BIBLIOTECA-CONHECIMENTO-G0-2026-11-23.md`. Foi criado apenas
+o módulo puro `lib/biblioteca/contratos.ts`, sem importador no produto e sem
+alterar Core, catálogo ativo, recuperador, banco, rota ou navegação.
+
+- **Divergência comprovada:** o importador e o corpus de 1.120 chunks citados
+  abaixo não estão na `main`; ver reconciliação da PEND-095.
+- **Skills:** material pode enriquecer skill existente ou gerar uma candidata
+  versionada. Exportar candidata mantém `ativacao = nao_autorizada`; ativação
+  exige revisão humana, corpus e gates por produto.
+- **Ecossistema:** o acervo canônico deve ser portátil para Kolo Família, Kolo
+  Escola, Kolo Terapeuta e plataformas futuras, com publicação separada e sem
+  dados de família/conversa/credenciais.
+- **Aplicabilidade obrigatória:** criança, adolescente, transversal (com
+  condições) ou adulto/cuidador. Tema coincidente não autoriza atravessar faixa
+  etária ou atribuir conteúdo da mãe à criança.
+- **Utilização:** PEND-106 é dependência do painel, porque o caminho
+  experimental do WhatsApp ainda não produz rastro representativo. Recuperado
+  e enviado continuam diferentes de aplicado corretamente.
+- **Gates:** não há IDs literais `G01`/`G04` no repositório; o plano principal
+  encontrado define G0, G1 e G4. Até alinhamento, esta frente depende de G0+G1
+  para desenho/privacidade e G4 para prova integrada/revisão humana.
 
 - **Problema:** hoje importar conhecimento exige `.docx` local, script e
   desenvolvedor. A Karina não consegue acrescentar material sozinha.
@@ -5332,11 +5369,18 @@ STATUS: **A INVESTIGAR** · Aberta em: 2026-08-18
   que será incorporado** → aprovação humana → importar/versionar.
 - **Investigar também:** atualização, substituição e **retirada** de conteúdo —
   o `hash` dá idempotência, mas não existe caminho para despublicar um chunk.
-- **O que já existe para reusar:** `scripts/bia/importar-bia.mjs`, o campo
-  `revisao_pendente` e a tela de Documentos da Ayla (versiona sem deploy).
-- **Dependências:** 093, 095.
-- **CRITÉRIO DE BAIXA:** a Karina importa e publica um material do começo ao
-  fim sem desenvolvedor, com revisão humana antes de qualquer chunk ficar ativo.
+- **O que já existe para reusar:** o commit histórico de
+  `scripts/bia/importar-bia.mjs` (depois de reconciliado, não copiado às cegas),
+  o campo `revisao_pendente`, o motor inerte da BIA e a tela de Documentos da
+  Ayla (versiona sem deploy).
+- **Dependências:** 093, 094, 095, 105 e 106; G0/G1/G4 da missão principal no
+  alcance correspondente. PEND-092 bloqueia gravação em massa/DDL.
+- **CRITÉRIO DE BAIXA:** a Karina importa, revisa, testa, aprova, publica por
+  produto, retira e exporta um material do começo ao fim sem desenvolvedor; há
+  revisão humana antes de qualquer unidade ficar ativa; criança/adolescente/
+  transversal/adulto estão explícitos; nenhuma skill candidata é ativada
+  automaticamente; e consulta, recuperação, envio e aplicação correta são
+  comprovados separadamente.
 
 ---
 
