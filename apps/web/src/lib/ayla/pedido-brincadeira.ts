@@ -1,6 +1,8 @@
 /** Pedido explícito de jogo compartilhado, não toda menção casual a brincar. */
 export function pedidoExplicitoDeBrincadeira(texto: string): boolean {
   const t = texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  // Adaptar algo que já existe não é autorização para inventar outro jogo.
+  if (/\b(?:aproveitar|adaptar|usar|continuar)\b[\s\S]{0,100}\b(?:brincadeira|jogo|brincar|ja existe|ja fazemos)\b/.test(t)) return false;
   return /\b(?:quero|queria|gostaria|preciso|me (?:de|da|mostre|sugira|ensine)|pode (?:me )?(?:dar|sugerir|ensinar|passar)|sugira|indique|invente|crie|monte|tem (?:alguma|uma))\b.{0,110}\b(?:brincadeiras?|brincar|jogos?|atividade ludica)\b/.test(t);
 }
 

@@ -1,3 +1,5 @@
+import { encaminhamentoRiscoAtual, segurancaAberta } from "./estado-seguranca";
+import { inferirDisponibilidadeAdulto, blocoDisponibilidadeAdulto, type DisponibilidadeAdulto } from "@/lib/conducao/continuidade";
 /**
  * ╔══════════════════════════════════════════════════════════════════════════╗
  * ║  AYLA OFICIAL DE PRODUÇÃO — É ESTE ARQUIVO QUE ATENDE AS FAMÍLIAS.       ║
@@ -266,6 +268,7 @@ type Fala = {
 };
 
 export type TurnoExperimental = {
+  disponibilidadeAdulto?: DisponibilidadeAdulto;
   texto: string;
   membroId: string | null;
   /**
@@ -311,7 +314,7 @@ export type TurnoExperimental = {
      */
     natureza: NaturezaDoTurno;
     /** `admin` = documento publicado; `fallback` = Core do código. */
-    coreOrigem: "admin" | "fallback";
+    coreOrigem: "admin" | "fallback" | "nao_consultado";
     coreVersao: number | null;
     /**
      * ⚠️ AS TRÊS CAMADAS DO ACERVO, SEPARADAS DE PROPÓSITO.
@@ -440,6 +443,7 @@ export type ModoTurno = "normal" | "pos_trial";
  * passava a valer nada sem ninguém perceber.
  */
 type ContextoDoTurno = {
+  disponibilidadeAdulto: DisponibilidadeAdulto;
   bloco: string;
   /** A decisão de lacuna do turno — sobe ao orquestrador, nunca ao prompt. */
   decisaoLacuna: DecisaoDeLacuna | null;
@@ -818,7 +822,16 @@ async function montarContexto(
       .map((f) => ({ direcao: f.direcao, texto: f.texto })),
   });
 
-  const bloco = [...partes, continuidade, blocoDeEstado(estado)].filter(Boolean).join(SEP);
+  let disponibilidadeAdulto = inferirDisponibilidadeAdulto({mensagem:"", papelMensagem:"desconhecido"});
+  // Mesma consulta existente; carry em metadata, restrito ao alvo em foco.
+  for (const fala of [...((falas ?? []) as Fala[])].reverse()) {
+    if (fala.membro_atipico_id !== (emFoco[0]?.id ?? null)) continue;
+    const meta = fala.metadata as {disponibilidade_adulto?: DisponibilidadeAdulto} | null;
+    if (fala.direcao === "outbound" && meta?.disponibilidade_adulto?.origem === "familia") disponibilidadeAdulto = meta.disponibilidade_adulto;
+    if (fala.direcao === "inbound") disponibilidadeAdulto = inferirDisponibilidadeAdulto({mensagem:fala.texto ?? "", papelMensagem:"familia", anterior:disponibilidadeAdulto});
+  }
+  disponibilidadeAdulto = inferirDisponibilidadeAdulto({mensagem, papelMensagem:"familia", anterior:disponibilidadeAdulto});
+  const bloco = [...partes, continuidade, blocoDeEstado(estado), blocoDisponibilidadeAdulto(disponibilidadeAdulto)].filter(Boolean).join(SEP);
   // A decisão do turno viaja junto — o orquestrador precisa dela para gravar o
   // `metadata.lacuna` e para o rastro. Ela NÃO volta ao prompt.
   const decisaoDoTurno = decisaoLacuna;
@@ -858,6 +871,7 @@ async function montarContexto(
     fatos: fatosDoTurno,
     nomeCrianca: emFoco.length === 1 ? (emFoco[0]?.nome ?? null) : null,
     // ⚠️ SÓ COM UMA CRIANÇA EM FOCO. Ver o comentário do campo no tipo.
+    disponibilidadeAdulto,
     idadeFoco:
       emFoco.length === 1
         ? idadeAnos(lista.find((x) => x.id === emFoco[0]?.id)?.data_nascimento ?? null)
@@ -969,6 +983,8 @@ export async function responderExperimental(
   },
 ): Promise<TurnoExperimental | null> {
   const t0 = Date.now();
+  const encaminhamento = encaminhamentoRiscoAtual(params.mensagem) ?? (encaminhamentoRiscoAtual(params.mensagem,true) && (await segurancaAberta(supabase,params.familyId)).aberta ? encaminhamentoRiscoAtual(params.mensagem,true) : null);
+  if (encaminhamento) return {texto:encaminhamento,membroId:null,campoInvestigado:null,metrica:{consultasBanco:0,chamadasLLM:0,tokensEntrada:0,tokensSaida:0,msContexto:0,msModelo:0,msInspecao:0,msTotal:Date.now()-t0,modelo:"encaminhamento_deterministico",provider:"nao_utilizado",fronteiraBarrou:false,foco:"indeterminado",natureza:"simples",coreOrigem:"nao_consultado",coreVersao:null,bpRecuperadas:0,bpInjetadas:0,bpChars:0,msBp:0,msParalelo:0,msCtx:0,msCore:0,msTrial:0,msOnda1:0,msFoco:0,msOnda3:0}};
   try {
     // O Core e o contexto não dependem um do outro: vão juntos, então a
     // leitura do documento não acrescenta espera nenhuma ao turno.
@@ -1257,7 +1273,7 @@ export async function responderExperimental(
     const formato = [
       FORMATO_WHATSAPP,
       proporcao,
-      ...(entrega
+      ...(entrega && ctxTurno.disponibilidadeAdulto.status !== "reduzida"
         ? [
             formasDeEntrega({ canal: "whatsapp", tema: params.turnoClassificado?.tema }),
             INTERESSE_COMO_VEICULO,
@@ -1370,7 +1386,7 @@ export async function responderExperimental(
          * a arena não o testou. Injetar aqui uma instrução de entrega mudaria
          * uma conversa que ninguém mediu.
          */
-        posTrial ? "" : BLOCO_DNA,
+        posTrial || ctxTurno.disponibilidadeAdulto.status === "reduzida" ? "" : BLOCO_DNA,
         posTrial ? "" : REGRA_BRINCADEIRA_SE_SURGIR,
         repertorio,
         !posTrial && !params.entregarHistoriaNoWhatsapp && !params.prepararObjetivosHistoria &&
@@ -1631,6 +1647,7 @@ export async function responderExperimental(
     return {
       texto,
       membroId: membroDoTurno,
+      disponibilidadeAdulto: ctxTurno.disponibilidadeAdulto,
       decisaoLacuna: ctxTurno.decisaoLacuna ?? null,
       miniInvestigacao: ctxTurno.miniInvestigacao,
       camposInvestigados,

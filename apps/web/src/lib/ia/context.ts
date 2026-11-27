@@ -118,6 +118,7 @@ export type ContextoSkillResposta = {
   base2: readonly SecaoBase2[];
   /** FASE 4A.1 · perfil campo a campo, com estado. `null` fora do piloto. */
   perfilConsultavel: PerfilConsultavel | null;
+  disponibilidadeAdulto?: import("@/lib/conducao/continuidade").DisponibilidadeAdulto;
   historico: Array<{ papel: "user" | "assistant"; conteudo: string }>;
 };
 

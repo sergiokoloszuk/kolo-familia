@@ -1,3 +1,4 @@
+import { blocoDisponibilidadeAdulto } from "@/lib/conducao/continuidade";
 import type Anthropic from "@anthropic-ai/sdk";
 import type { ContextoSkillResposta } from "./context";
 import type { SkillRow } from "./router";
@@ -9,7 +10,7 @@ import { DIRETRIZES_BRINCADEIRA, REGRA_BRINCADEIRA_SE_SURGIR } from "@/lib/condu
 // NÚCLEO DE CONDUÇÃO — fonte única compartilhada com a Ayla (WhatsApp):
 // identidade + norte, princípios, regra de sequência, exemplos, piso e tom.
 // Ver lib/conducao/diretrizes.ts. A mesma "cabeça" nos dois canais.
-import { nucleoConducao, FRONTEIRA_DIAGNOSTICO } from "@/lib/conducao/diretrizes";
+import { nucleoConducao, FRONTEIRA_DIAGNOSTICO, SEGURANCA_COMPARTILHADA } from "@/lib/conducao/diretrizes";
 import { blocoBoasPraticas } from "@/lib/conhecimento/recuperar";
 import {
   ANCORA_PERFIL,
@@ -87,7 +88,7 @@ export const VOZ_E_LIMITES = `# Voz do produto (PRD §6)
 # Limites duros
 
 - Não copie literalmente texto das Boas Práticas — integre as ideias com suas próprias palavras.
-- Em caso de dúvida sobre risco real (auto-lesão, ideação suicida, abuso), responda APENAS: "Isso precisa de apoio profissional agora. Procure um profissional de saúde mental ou ligue para o CVV: 188." e pare.`;
+${SEGURANCA_COMPARTILHADA}`;
 
 /**
  * VOZ_E_LIMITES PODADO — a versão do MODO CONVERSA, que já carrega o núcleo.
@@ -203,11 +204,12 @@ export function buildSystemTextConversa(
   skills: SkillRow[],
   intencao?: Intencao,
   tema?: string | null,
+  exigenciaReduzida = false,
 ): string {
   // ENTREGA = desafio. É a mesma regra do WhatsApp (`ehEntrega`): crise,
   // desabafo e dúvida pontual continuam em texto corrido, porque título em
   // cima de desabafo é frieza.
-  const entrega = intencao === "desafio";
+  const entrega = intencao === "desafio" && !exigenciaReduzida;
   return `${nucleoConducao()}
 
 # ${FATOS_COMERCIAIS}
@@ -227,7 +229,7 @@ ${VOZ_CONVERSA}\n\n${REGRA_BRINCADEIRA_SE_SURGIR}${intencao ? `\n\n${blocoIntenc
 # Como responder (formato da web)
 
 Você conversa DENTRO do app (não é WhatsApp) — pode usar markdown leve. Seguindo os princípios acima:
-- Entregue orientação prática suficiente para o pedido, usando as Boas Práticas pertinentes e o contexto disponível. Ações complementares podem caber na mesma orientação; não reduza tudo a uma única ideia. Se couber, ofereça uma frase pronta pro adulto usar${entrega ? " — a seção de Formatação abaixo diz como destacá-la" : ", em itálico (*frase*)"}.
+- Entregue orientação prática suficiente para o pedido, usando as Boas Práticas pertinentes e o contexto disponível. Uma ação principal pode vir com explicação e exemplo; isso não autoriza acrescentar outras obrigações. Se couber, ofereça uma frase pronta pro adulto usar${entrega ? " — a seção de Formatação abaixo diz como destacá-la" : ", em itálico (*frase*)"}.
 - NÃO escreva nenhum bloco de "registrar este papo" nem liste opções de registro — a interface já oferece esses botões abaixo da resposta.
 
 # Formatação (markdown)
@@ -512,7 +514,7 @@ export function assemblePrompt(params: {
 
   const systemText =
     modo.kind === "conversa"
-      ? buildSystemTextConversa(skills, intencao, tema)
+      ? buildSystemTextConversa(skills, intencao, tema, ctx.disponibilidadeAdulto?.status === "reduzida")
       : buildSystemTextOutputType(skills, modo.outputType);
 
   const system: Anthropic.TextBlockParam[] = [
@@ -523,7 +525,7 @@ export function assemblePrompt(params: {
     },
   ];
 
-  const contextoBloco = buildContextBlock(ctx);
+  const contextoBloco = [buildContextBlock(ctx), ctx.disponibilidadeAdulto ? blocoDisponibilidadeAdulto(ctx.disponibilidadeAdulto) : ""].filter(Boolean).join("\n\n");
 
   const messages: Anthropic.MessageParam[] = [];
 

@@ -131,3 +131,94 @@ export function blocoDeContinuidade(params: {
 
   return `<continuidade>\n${linhas.join("\n")}\n</continuidade>`;
 }
+
+
+/** Estado conversacional de capacidade; não é Perfil nem registro de tentativa. */
+export type DisponibilidadeAdulto = {
+  status: "reduzida" | "aberta";
+  /** Fala familiar literal que mudou o estado; null é ausência de sinal registrado. */
+  fraseOrigem: string | null;
+  origem: "familia" | null;
+  /** Transitório: não reutilizar como evidência de uma mudança em outro turno. */
+  mudancaNesteTurno: "reduziu" | "reabriu" | null;
+};
+
+export type DisponibilidadeAdultoPersistida = Pick<
+  DisponibilidadeAdulto,
+  "status" | "fraseOrigem" | "origem"
+>;
+
+/**
+ * Usa exclusivamente a mensagem familiar atual e o estado anterior já carregado.
+ * Não lê histórico, banco ou interpretação da Ayla. Redução não expira por turnos:
+ * persiste até reabertura afirmativa explícita. O chamador mantém o escopo da
+ * conversa/membro e persiste o estado na metadata existente, sem nova leitura.
+ * `aberta` sem origem é ausência de restrição registrada, não energia presumida.
+ */
+export function inferirDisponibilidadeAdulto(params: {
+  mensagem: string;
+  papelMensagem: "familia" | "ayla" | "desconhecido";
+  anterior?: DisponibilidadeAdultoPersistida | null;
+}): DisponibilidadeAdulto {
+  const anterior = params.anterior;
+  let estado: DisponibilidadeAdulto =
+    anterior?.origem === "familia" &&
+    (anterior.status === "reduzida" || anterior.status === "aberta") &&
+    typeof anterior.fraseOrigem === "string" &&
+    anterior.fraseOrigem.trim()
+      ? {
+          status: anterior.status,
+          fraseOrigem: anterior.fraseOrigem.slice(0, 240),
+          origem: "familia",
+          mudancaNesteTurno: null,
+        }
+      : { status: "aberta", fraseOrigem: null, origem: null, mudancaNesteTurno: null };
+
+  if (params.papelMensagem !== "familia" || typeof params.mensagem !== "string") {
+    return estado;
+  }
+
+  // Citação de outra fala não vira declaração do adulto. Não interpretamos
+  // condições, perguntas, terceiros nem negações como prontidão afirmativa.
+  const semCitacoes = params.mensagem.replace(
+    /["“«]([^"”»]*)["”»]/g,
+    " ",
+  );
+  for (const frase of semCitacoes.match(/[^.!?;\n]+[.!?;\n]?/g) ?? []) {
+    for (const trecho of frase.split(/,|\bmas\b|\bporém\b/iu)) {
+      const literal = trecho.trim();
+      if (!literal || literal.endsWith("?")) continue;
+      const normal = literal
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .replace(/^(?:(?:eu|hoje|agora)\s+){0,3}/, "");
+
+      const reduziu = /^(?:nao tenho (?:energia|paciencia)\b|(?:estou|to) sem (?:energia|paciencia)\b|(?:estou|to) (?:exaust[ao]|cansad[ao])\b|ainda parece dificil\b|perco a paciencia\b)/.test(normal);
+      const reabriu = /^(?:pode voltar (?:a )?(?:licao|tarefa)\b|quero tentar\b|tenho energia(?:\s*(?:[.!;]|$)|\s+(?:agora|hoje|para (?:tentar|voltar))\b))/.test(normal);
+      if (!reduziu && !reabriu) continue;
+      estado = {
+        status: reduziu ? "reduzida" : "aberta",
+        fraseOrigem: literal.slice(0, 240),
+        origem: "familia",
+        mudancaNesteTurno: reduziu ? "reduziu" : "reabriu",
+      };
+    }
+  }
+  return estado;
+}
+
+/** Contexto curto, sem fala pronta, tarefa nova ou conclusão de tentativa. */
+export function blocoDisponibilidadeAdulto(
+  estado: DisponibilidadeAdultoPersistida | null | undefined,
+): string {
+  if (estado?.status !== "reduzida" || estado.origem !== "familia" || !estado.fraseOrigem) {
+    return "";
+  }
+  const frase = estado.fraseOrigem
+    .slice(0, 240)
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+  return `<disponibilidade_adulto>\nDisponibilidade reduzida por fala da família: ${JSON.stringify(frase)}. Preserve a redução de exigência enquanto a família não reabrir explicitamente a possibilidade. Resposta neutra, vínculo ou pedido de explicação não reabrem capacidade. Oferecer ou querer tentar não significa tentativa realizada, aceite de uma estratégia ou resultado. Não recoloque a tarefa retirada em passos menores sem essa reabertura; continue ajudando a compreender com o contexto disponível.\n</disponibilidade_adulto>`;
+}

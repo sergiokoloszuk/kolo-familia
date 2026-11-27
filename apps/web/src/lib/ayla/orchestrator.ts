@@ -1,3 +1,4 @@
+import { encaminhamentoRiscoAtual } from "./estado-seguranca";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { classificarInteresses, lerMencoesRecentes } from "./memoria-temporal";
 import { hojeLocalISO, idadeAnos } from "@/lib/idade";
@@ -2765,6 +2766,12 @@ async function processInboundInterno(
     }
   }
   marco(rastro, "persistencia_inbound_fim");
+  const encaminhamentoAtual = encaminhamentoRiscoAtual(inbound.texto) ?? (encaminhamentoRiscoAtual(inbound.texto,true) && (await segurancaAberta(supabase,family.id,inbound.recebidaEm)).aberta ? encaminhamentoRiscoAtual(inbound.texto,true) : null);
+  if (encaminhamentoAtual) {
+    await descartarTurnoPendente(supabase, family.id);
+    const resposta = await enviarEPersistir(supabase,{family_account_id:family.id,membro_atipico_id:null,phone:family.whatsapp_e164 ?? inbound.phoneE164,texto:encaminhamentoAtual,category:"reativa",tipo:"seguranca"});
+    return {tratada:true,familia:family.id,resposta};
+  }
 
   // O clique é uma continuação explícita, não uma fala a reclassificar. Ele
   // entra depois da trava de idempotência e antes de comando/lote/decisor.
@@ -2979,7 +2986,7 @@ async function processInboundInterno(
     // Duas portas, e a ordem entre elas é de custo: o estado já aberto é uma
     // consulta que só acontece quando a triagem de texto não pegou nada.
     const emRisco =
-      mensagemPedeSeguranca(inbound.texto) ||
+      Boolean(encaminhamentoRiscoAtual(inbound.texto)) ||
       (await segurancaAberta(supabase, family.id, inbound.recebidaEm)).aberta;
 
     if (emRisco && ctxA?.whatsapp_e164) {
@@ -4603,9 +4610,10 @@ async function processInboundInterno(
               // ⚠️ CHAVE NOVA, e o nome carrega a semântica. `lacuna` legado fica
               // legível no histórico e NÃO é migrado: seriam afirmações diferentes
               // sobre o passado.
-              ...(lacunaSugerida || campoInvestigado || camposMini.length || historiaEntregue
+              ...(exp.disponibilidadeAdulto || lacunaSugerida || campoInvestigado || camposMini.length || historiaEntregue
                 ? {
                     metadataMensagem: {
+                      ...(exp.disponibilidadeAdulto ? { disponibilidade_adulto: exp.disponibilidadeAdulto } : {}),
                       ...(lacunaSugerida ? { lacuna_sugerida: lacunaSugerida } : {}),
                       ...(campoInvestigado ? { campo_investigado: campoInvestigado } : {}),
                       ...(camposMini.length && mini?.tema

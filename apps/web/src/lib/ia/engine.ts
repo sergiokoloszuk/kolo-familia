@@ -90,6 +90,7 @@ export async function prepararRespostaStream(params: {
   membroAtipicoId: string | null;
   conversaId: string;
   userInput: string;
+  disponibilidadeAdulto?: import("@/lib/conducao/continuidade").DisponibilidadeAdulto;
 }) {
   const { supabase, telemetria, familyId, membroAtipicoId, conversaId, userInput } = params;
 
@@ -139,6 +140,8 @@ export async function prepararRespostaStream(params: {
       ctx.historico = ctx.historico.slice(0, -1);
     }
   }
+
+  ctx.disponibilidadeAdulto = params.disponibilidadeAdulto;
 
   const { system, messages } = assemblePrompt({
     skills: roteadas.map((r) => r.skill),

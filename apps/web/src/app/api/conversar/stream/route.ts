@@ -1,3 +1,5 @@
+import { encaminhamentoRiscoAtual } from "@/lib/ayla/estado-seguranca";
+import { inferirDisponibilidadeAdulto } from "@/lib/conducao/continuidade";
 import type { NextRequest } from "next/server";
 import { createClient, createServiceRoleClient } from "@/lib/supabase/server";
 import {
@@ -42,11 +44,7 @@ export async function POST(req: NextRequest) {
       .maybeSingle();
     if (!conversa) return new Response("Conversa não encontrada", { status: 404 });
 
-    try {
-      await requireActiveWrite(family.id);
-    } catch {
-      return new Response("Assinatura inativa", { status: 402 });
-    }
+
 
     // Responde a última mensagem do usuário.
     const { data: msgs } = await supabase
@@ -60,6 +58,21 @@ export async function POST(req: NextRequest) {
       return new Response("Nada a responder", { status: 409 });
     }
     const userInput = ultima.conteudo as string;
+    const riscoJaEncaminhado = all.filter(f=>f.papel === "assistant").slice(-1).some(f=>/Ligue (192|188)/.test(String(f.conteudo)) && Date.now()-new Date(String(f.created_at)).getTime()<12*60*60*1000);
+    const encaminhamento = encaminhamentoRiscoAtual(userInput, riscoJaEncaminhado);
+    if (encaminhamento) {
+      const {error} = await supabase.from("mensagens_skill").insert({conversa_id:conversaId,family_account_id:family.id,papel:"assistant",conteudo:encaminhamento,metadata:{encaminhamento_risco_atual:true}});
+      if (error) await logEvent({kind:"encaminhamento_web_persistencia_falhou",severity:"error",family_account_id:family.id,payload:{conversa_id:conversaId}}).catch(()=>{});
+      return new Response(encaminhamento,{headers:{"Content-Type":"text/plain; charset=utf-8"}});
+    }
+    try {
+      await requireActiveWrite(family.id);
+    } catch {
+      return new Response("Assinatura inativa", { status: 402 });
+    }
+    // A consulta já existente traz a conversa inteira: não expira por janela.
+    let disponibilidadeAdulto = inferirDisponibilidadeAdulto({mensagem:"",papelMensagem:"desconhecido"});
+    for (const fala of all) if (fala.papel === "user") disponibilidadeAdulto = inferirDisponibilidadeAdulto({mensagem:String(fala.conteudo ?? ""),papelMensagem:"familia",anterior:disponibilidadeAdulto});
 
     const { system, messages, roteadas, intencao, tema, ctx } = await prepararRespostaStream({
       supabase,
@@ -71,6 +84,7 @@ export async function POST(req: NextRequest) {
       membroAtipicoId: conversa.membro_atipico_id as string | null,
       conversaId,
       userInput,
+      disponibilidadeAdulto,
     });
 
     // O PROVIDER É UMA VARIÁVEL DE AMBIENTE, e o modelo vem dele — nunca uma

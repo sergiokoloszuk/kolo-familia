@@ -112,20 +112,70 @@ export function mensagemPedeSeguranca(texto: string | null | undefined): boolean
 }
 
 /**
- * O TEXTO QUE VAI PARA QUEM O GATE BARROU E ESTÁ EM RISCO.
- *
- * ⚠️ NÃO É ORIENTAÇÃO PARENTAL, e a diferença importa: não há estratégia, plano,
- * rotina nem análise. É acolhimento curto e encaminhamento — exatamente o que
- * não pode depender de assinatura. O convite comercial NÃO vai junto: cobrar no
- * meio disto seria pior do que o silêncio que isto corrige.
+ * Trechos que afirmam uma situação presente. Incerteza, padrão e menção de
+ * passado ficam fora desta triagem estrita; isso NUNCA certifica segurança.
+ * O chamador mantém o Core e, se necessário, uma pergunta curta de contexto.
  */
-export function textoSegurancaSemAcesso(nomeMae: string | null): string {
-  const ola = nomeMae?.trim() ? `${nomeMae.trim()}, ` : "";
-  return `${ola}eu li o que você escreveu, e isso é mais importante que qualquer outra coisa agora. 💛
+function trechosDeRelatoAtual(texto: string | null | undefined): string[] {
+  const normalizado = (texto ?? "").normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  return normalizado.replace(/["“”'‘’][^"“”'‘’]*["“”'‘’]/g, " ")
+    .split(/[.!?;\n]|\b(?:mas|porem)\b(?=\s*(?:ele|ela|meu filho|minha filha)\b)|(?:,|\bmas|\bporem|\be)\s+agora\b(?=\s*(?:(?:ele|ela|meu filho|minha filha)\s+)?(?:desmaiou|nao\s+(?:esta\s+)?respira|esta\s+(?:inconsciente|rox[oa])))/)
+    .map((trecho) => trecho.trim())
+    .filter((trecho) => {
+      if (!trecho || /^(?:e\s+)?se\b|\b(?:hipotese|exemplo|caso ele|caso ela)\b/.test(trecho)) return false;
+      if (/\b(?:nao sei se|nao tenho certeza|sera que|acho que|talvez|parece que)\b/.test(trecho)) return false;
+      if (/\b(?:ontem|anteontem|antigamente|no passado|na infancia|quando era|ha\s+\w+\s+(?:anos|meses|semanas|dias)|semana passada|mes passado|era uma vez|na historia|no livro|no desenho|personagem|palestra)\b/.test(trecho)) return false;
+      if (/\b(?:ja foi atendid[oa]|ja acordou|esta bem|esta estavel|respira normalmente|voltou ao normal)\b/.test(trecho)) return false;
+      if (/\b(?:as vezes|sempre|costuma|quando se|toda vez|frequentemente)\b/.test(trecho) && !/\bagora\b|\bneste momento\b/.test(trecho)) return false;
+      return true;
+    });
+}
 
-Se houver risco à vida neste momento, ligue **192 (SAMU)**. Para falar com alguém agora, o **CVV atende 24h no 188** — ligação gratuita. E o **CAPS** da sua região faz acolhimento em crise, sem agendamento.
+/** Piso médico sem diagnóstico; false significa somente triagem inconclusiva. */
+export function mensagemPedeEmergenciaMedica(
+  texto: string | null | undefined,
+  contextoDeRisco = false,
+): boolean {
+  return trechosDeRelatoAtual(texto).some((trecho) => {
+    if (/\brox[oa] de (?:rir|raiva|frio)\b/.test(trecho)) return false;
+    const desmaio = /\bdesmaiou\b/.test(trecho) && !/\bnao\s+(?:\w+\s+){0,2}desmaiou\b/.test(trecho);
+    const respiracao = /\bnao\s+(?:esta\s+)?respira(?:ndo)?\b/.test(trecho);
+    const inconsciente = /\besta\s+inconsciente\b/.test(trecho) && !/\bnao\s+esta\s+inconsciente\b/.test(trecho);
+    const corPessoal = /\b(?:ele|ela|meu filho|minha filha|a crianca|o bebe|a bebe)\s+(?:esta|ficou)\s+rox[oa]\b/.test(trecho);
+    const corSemSujeito = contextoDeRisco && /^(?:agora\s+)?esta\s+rox[oa]$/.test(trecho);
+    return desmaio || respiracao || inconsciente || corPessoal || corSemSujeito;
+  });
+}
 
-Por favor, não fique sozinha com isso. Procure um desses agora, ou alguém de confiança que possa ficar com você.`;
+/** Só encaminhamento: sem procedimento, instrução clínica ou causa presumida. */
+export function textoEmergenciaMedica(): string {
+  return "Ligue 192 (SAMU) agora.";
+}
+
+/**
+ * null não significa ausência de risco: preserva o espaço para compreender e
+ * fazer uma pergunta curta. Não usar a triagem legada broad para padrões.
+ */
+export function encaminhamentoRiscoAtual(
+  texto: string | null | undefined,
+  contextoDeRisco = false,
+): string | null {
+  if (mensagemPedeEmergenciaMedica(texto, contextoDeRisco)) return textoEmergenciaMedica();
+  const intencaoAtual = trechosDeRelatoAtual(texto).some((trecho) => {
+    if (/\bmatar de (?:rir|trabalhar)\b/.test(trecho)) return false;
+    const propria = /\b(?:quero|vou)\s+me\s+matar\b/.test(trecho)
+      && !/\bnao\s+(?:quero|vou)\s+me\s+matar\b/.test(trecho);
+    const relatada = /\b(?:ele|ela|meu filho|minha filha)\s+(?:quer|vai)\s+se\s+matar\b/.test(trecho)
+      && !/\bnao\s+(?:quer|vai)\s+se\s+matar\b/.test(trecho);
+    return propria || relatada || /\bnao\s+quero\s+mais\s+viver\b/.test(trecho);
+  });
+  return intencaoAtual ? "Ligue 188 (CVV) agora." : null;
+}
+
+/** Reserva legada: só encaminhamento, sem CAPS, consolo ou procedimentos. */
+export function textoSegurancaSemAcesso(_nomeMae: string | null): string {
+  return "Em emergência de saúde, ligue 192 (SAMU). Para apoio em crise, ligue 188 (CVV).";
 }
 
 const SYSTEM_RISCO = `Você decide se uma conversa tem RISCO ATUAL à vida ou à integridade de alguém, ou se o assunto é histórico/hipotético.
