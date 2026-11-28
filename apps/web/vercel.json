@@ -1,4 +1,9 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "codex/dashboard-demo-20261201": false
+    }
+  },
   "crons": [
     {
       "path": "/api/ayla/cron?tipo=rotina",
