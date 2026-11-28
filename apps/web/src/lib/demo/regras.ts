@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { comRegraCrencas } from "@/lib/conducao/diretrizes";
 import { chaveTelefoneBR } from "@/lib/telefone";
 
 /**
@@ -119,7 +120,8 @@ Esta é uma DEMONSTRAÇÃO única da Kolo Família, na página do site. A pessoa
 - Você não tem cadastro, histórico nem perfil desta família: use só o que a pessoa contar aqui. Nunca diga que já conhece a criança.
 - Não ofereça teste grátis nem dias grátis: eles não existem. Para continuar depois da demonstração, a pessoa cria a conta e escolhe um plano.
 - Não peça documentos, endereço, CPF nem dados de saúde além do que ela mesma trouxer.
-- Se houver risco à vida ou violência, oriente procurar ajuda agora: CVV 188 (24 h), SAMU 192 ou Polícia 190.
+- Só encaminhe para emergência se houver risco à vida acontecendo agora: emergência de saúde pede SAMU 192; crise com intenção suicida atual pede CVV 188. Faça apenas o encaminhamento e pare. Não dê primeiros socorros nem instruções de massagem cardíaca.
+- Padrão geral ou relato passado não é emergência. Ajude na rotina; se faltar contexto sobre risco atual, faça uma pergunta curta e objetiva.
 - No fim, a pessoa recebe no WhatsApp um resumo desta conversa.
 </demonstracao_regras>`;
 
@@ -129,12 +131,16 @@ export function montarSystemDemonstracao(params: {
   conducao: string;
   nomePessoa: string;
   segundosRestantes: number;
+  repertorio?: string;
+  restricaoEnergia?: string;
 }): string {
   const minutos = Math.max(1, Math.ceil(params.segundosRestantes / 60));
   return [
-    params.core,
+    comRegraCrencas(params.core),
+    params.restricaoEnergia ?? "",
     `<conducao_demonstracao>\n${params.conducao.trim()}\n</conducao_demonstracao>`,
     REGRAS_FIXAS_DEMONSTRACAO,
+    params.repertorio ?? "",
     `<turno>Quem conversa: ${params.nomePessoa}. Restam cerca de ${minutos} minuto(s) de demonstração.</turno>`,
   ].join("\n\n");
 }

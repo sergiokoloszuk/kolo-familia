@@ -47,9 +47,12 @@ export type BoaPraticaRecuperada = {
   /**
    * A crença do adulto que precisa mudar para a prática funcionar ("birra é
    * manipulação" → "é sobrecarga"). Também em 367, também nunca lida.
-   * Não é para ser dita à família: é para a Ayla saber contra o que fala.
+   * Possibilidade do acervo: não é informação sobre o que a família pensa.
    */
   crenca_adulto: string | null;
+  faixa_etaria_min?: number | null;
+  faixa_etaria_max?: number | null;
+  aplicabilidade_etaria?: "compativel" | "incompativel" | "incerta";
 };
 
 type Linha = {
@@ -114,11 +117,15 @@ export function idadeElegivel(
   min: number | null,
   max: number | null,
 ): boolean {
-  if (min == null && max == null) return true;
-  if (idade == null) return true;
-  if (min != null && idade < min) return false;
-  if (max != null && idade > max) return false;
-  return true;
+  return aplicabilidadeEtaria(idade, min, max) !== "incompativel";
+}
+
+export function aplicabilidadeEtaria(
+  idade: number | null | undefined, min: number | null, max: number | null,
+): "compativel" | "incompativel" | "incerta" {
+  if (idade == null || !Number.isFinite(idade) || idade < 0 || (min == null && max == null)) return "incerta";
+  if (min != null && idade < min || max != null && idade > max) return "incompativel";
+  return "compativel";
 }
 
 export type ParamsRecuperar = {
@@ -309,6 +316,9 @@ export async function recuperarBoasPraticas(
       return {
         id: String(bp.id),
         titulo: String(bp.titulo ?? "").trim(),
+        faixa_etaria_min: bp.faixa_etaria_min,
+        faixa_etaria_max: bp.faixa_etaria_max,
+        aplicabilidade_etaria: aplicabilidadeEtaria(p.idade, bp.faixa_etaria_min, bp.faixa_etaria_max),
         // `versao_curta` só entra quando não há `versao_conversa` — mandar as duas
         // seria repetir a mesma orientação com outras palavras dentro do prompt.
         versao_conversa: (bp.versao_conversa ?? bp.versao_curta ?? null)?.trim() || null,
@@ -353,6 +363,7 @@ export function blocoBoasPraticas(bps: readonly BoaPraticaRecuperada[]): string 
       const linhas = [`${i + 1}. ${b.titulo}`];
       if (b.versao_conversa) linhas.push(`   ${b.versao_conversa}`);
       if (b.quando_usar) linhas.push(`   QUANDO SERVE: ${b.quando_usar}`);
+      if (b.aplicabilidade_etaria) linhas.push(`   APLICABILIDADE ETÁRIA: ${b.aplicabilidade_etaria}; limites informados: ${b.faixa_etaria_min ?? "não informado"} a ${b.faixa_etaria_max ?? "não informado"}. Incerta não confirma adequação a toda idade: use só o conteúdo independente de idade ou esclareça a lacuna se ela mudar a orientação.`);
       if (b.erros_comuns.length) linhas.push(`   EVITE: ${b.erros_comuns.join(" · ")}`);
       if (b.passos_praticos.length)
         linhas.push(`   DÁ PRA FAZER: ${b.passos_praticos.join(" · ")}`);
@@ -360,8 +371,8 @@ export function blocoBoasPraticas(bps: readonly BoaPraticaRecuperada[]): string 
       // da oferta ("quer que eu monte…"), não o raciocínio que a antecede.
       if (b.atividades_praticas.length)
         linhas.push(`   ATIVIDADES: ${b.atividades_praticas.join(" · ")}`);
-      // A crença do adulto NÃO é para ser dita à família — é contra o que a
-      // Ayla está falando. Por isso o rótulo diz "desfazer", não "explicar".
+      // Conhecimento do acervo, não crença atribuída à família. A diretriz
+      // compartilhada permite reflexão respeitosa quando há relato que a sustente.
       if (b.crenca_adulto) linhas.push(`   CRENÇA A DESFAZER: ${b.crenca_adulto}`);
       return linhas.join("\n");
     })
@@ -374,7 +385,7 @@ Isto é REPERTÓRIO da Kolo pra você raciocinar — não é roteiro e não se c
 - "EVITE" é o que NÃO recomendar. Não vire isso em aula sobre erros.
 - "DÁ PRA FAZER" é o que a família consegue executar hoje — adapte à idade e aos interesses da criança que você já conhece, em vez de repetir o passo literal.
 - "ATIVIDADES" são brincadeiras e atividades concretas já validadas. Prefira ADAPTAR uma delas ao interesse da criança a inventar uma do zero — mas nunca cite a lista, e nunca proponha uma que não caiba na idade ou no momento.
-- "CRENÇA A DESFAZER" é o que o adulto provavelmente pensa e que atrapalha. NÃO diga isso a ela, não a corrija e não a acuse de pensar assim: use só para escolher como falar, e para não reforçar a crença sem querer.
+- "CRENÇA A DESFAZER" é uma possibilidade do acervo, nunca informação sobre o que este adulto pensa. Só considere quando o relato e QUANDO SERVE sustentarem sua pertinência. Se a família expressou a crença, pode trabalhá-la em voz alta com delicadeza, sem acusar, culpar ou corrigir de forma seca. Não atribua essa crença à criança; não imponha reflexão ou atividade diante de cansaço.
 - NUNCA escreva "quando usar", "erros comuns", "passos", "atividades" ou "crença" como seções da resposta, e nunca despeje as ${bps.length} entradas. Escolha o que ajuda AGORA e transforme em conversa.
 
 ${itens}

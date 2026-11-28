@@ -58,7 +58,7 @@ describe("as atividades chegam ao modelo", () => {
   });
 });
 
-describe("a crença do adulto chega — e vem rotulada para NÃO ser dita", () => {
+describe("a crença do adulto chega como hipótese editorial, sem atribuição à família", () => {
   it("emite a linha quando existe", () => {
     const bloco = blocoBoasPraticas([
       bp({ crenca_adulto: '"Birra é manipulação." É sobrecarga.' }),
@@ -69,13 +69,15 @@ describe("a crença do adulto chega — e vem rotulada para NÃO ser dita", () =
 
   it("a instrução proíbe explicitamente acusar a família de pensar assim", () => {
     const bloco = blocoBoasPraticas([bp({ crenca_adulto: "x" })]);
-    expect(bloco).toMatch(/NÃO diga isso a ela/);
-    expect(bloco).toMatch(/não a acuse de pensar assim/);
+    expect(bloco).not.toMatch(/NÃO diga isso a ela/);
+    expect(bloco).toContain("nunca informação sobre o que este adulto pensa");
+    expect(bloco).toContain("se a família expressou".replace("se", "Se"));
+    expect(bloco).toContain("sem acusar, culpar ou corrigir de forma seca");
   });
 
   /**
    * ⚠️ Contar, e não `not.toContain`: o rótulo aparece SEMPRE no cabeçalho de
-   * instruções ("CRENÇA A DESFAZER é o que o adulto provavelmente pensa…").
+   * instruções ("CRENÇA A DESFAZER é uma possibilidade do acervo…").
    * A primeira versão deste teste falhou por isso — media o bloco inteiro
    * quando o que importa é a entrada da BP.
    */

@@ -3,6 +3,11 @@ import type { EntradaConversacional, SaidaConversacional } from "@/lib/ia/provid
 import { MODELO_CONVERSA } from "@/lib/ia/provider";
 import { resolverDocumento, lerRascunho } from "@/lib/ayla/documentos";
 import { logEvent } from "@/lib/log";
+import { loadActiveSkills, routeSkills } from "@/lib/ia/router";
+import { recuperarBoasPraticas, blocoBoasPraticas } from "@/lib/conhecimento/recuperar";
+import { montarRastro, registrarRastroConhecimento, type RastroConhecimento } from "@/lib/conhecimento/rastro";
+import { inferirDisponibilidadeAdulto, blocoRestricaoEnergia } from "@/lib/conducao/continuidade";
+import { encaminhamentoRiscoAtual } from "@/lib/ayla/estado-seguranca";
 import {
   COOLDOWN_REENVIO_SEG,
   DURACAO_MIN,
@@ -280,6 +285,47 @@ export async function confirmarCodigo(
 
 type MensagemHistorico = { papel: "pessoa" | "ayla"; texto: string };
 
+/** Temas existentes, usados só se não houver skill clara no catálogo ativo. */
+export const TEMAS_TRANSVERSAIS_DEMO = ["comunicacao", "emocional", "rotina", "sensorial"] as const;
+
+/** Idade relatada explicitamente; não calcula nascimento nem escolhe entre irmãos. */
+export function idadeInformadaNaDemo(falas: readonly string[]): number | null {
+  const relato = falas.join("\n");
+  const normalizar = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if (/\b(?:irmaos?|irmas?|filhos|filhas|criancas|adolescentes|outro filho|outra filha)\b/.test(normalizar(relato))) return null;
+  const idades: number[] = [];
+  for (const frase of relato.split(/[.!?;\n]/)) {
+    const m = frase.match(/\b(?:meu filho|minha filha|a criança|o adolescente|a adolescente)(?:\s+[\p{L}]+){0,2}\s+tem\s+(\d{1,2})\s+anos\b/iu);
+    if (!m) continue;
+    // Uma negação posterior sobre o desafio não nega a idade já relatada.
+    const trechoEtario = normalizar(frase.slice(0, (m.index ?? 0) + m[0].length));
+    if (/\b(?:nao|quase|aproximadamente|por volta|acho|talvez|quando|tinha|se)\b/.test(trechoEtario)) continue;
+    idades.push(Number(m[1]));
+  }
+  const unicas = [...new Set(idades)];
+  return unicas.length === 1 ? unicas[0] : null;
+}
+
+/** Adaptador da demo para o recuperador existente; nenhuma classificação por LLM. */
+async function conhecimentoDaDemo(deps: Dependencias, historico: MensagemHistorico[], texto: string) {
+  const falas = [...historico.filter(m => m.papel === "pessoa").map(m => m.texto), texto];
+  let disponibilidade = inferirDisponibilidadeAdulto({ mensagem: "", papelMensagem: "desconhecido" });
+  for (const mensagem of falas) disponibilidade = inferirDisponibilidadeAdulto({ mensagem, papelMensagem: "familia", anterior: disponibilidade });
+  const idade = idadeInformadaNaDemo(falas);
+  let catalogoIndisponivel = false, erroNaConsulta = false;
+  const catalogo = await loadActiveSkills(deps.admin).catch(() => { catalogoIndisponivel = true; return []; });
+  const relato = falas.slice(-10).join("\n");
+  const claras = routeSkills(relato, catalogo).filter(s => s.matchedKeywords.length > 0);
+  const selecionadas = claras.length ? claras.map(s => s.skill) : catalogo.filter(s => TEMAS_TRANSVERSAIS_DEMO.some(t => t === s.name));
+  const skills = selecionadas.map(s => s.name);
+  const tags = [...new Set(selecionadas.flatMap(s => s.knowledge_tags ?? []))];
+  const recuperadas = await recuperarBoasPraticas({ supabase: deps.admin, skills, tags, idade, relato, limite: 3, aoFalhar: () => { erroNaConsulta = true; } });
+  // Cansaço restringe estratégias, não exclui o conhecimento para compreender.
+  const enviadas = disponibilidade.status === "reduzida" ? recuperadas.map(bp => ({ ...bp, atividades_praticas: [], passos_praticos: [] })) : recuperadas;
+  const rastro = montarRastro({ canal: "web", familyId: null, membroId: null, skills, tags: tags.length, idade, recuperadas, enviadas, catalogoIndisponivel, erroNaConsulta });
+  return { repertorio: blocoBoasPraticas(enviadas), restricaoEnergia: blocoRestricaoEnergia(disponibilidade), rastro };
+}
+
 export type ResultadoConversa =
   | { ok: true; resposta: string; segundosRestantes: number; estado: EstadoSessao }
   | { ok: false; motivo: "token_invalido" | "mensagem_invalida" | "indisponivel" | "concorrente" | "erro" }
@@ -301,7 +347,13 @@ async function lerSessao(admin: SupabaseClient, token: unknown): Promise<LinhaDe
 async function gerarResposta(
   deps: Dependencias,
   params: { conducao: string; nome: string; historico: MensagemHistorico[]; texto: string; segundos: number },
-): Promise<string> {
+): Promise<{ resposta: string; conhecimento: RastroConhecimento }> {
+  const riscoAberto = params.historico.filter(m => m.papel === "ayla").slice(-1).some(m => /Ligue (192|188)/.test(m.texto));
+  const encaminhamento = encaminhamentoRiscoAtual(params.texto, riscoAberto);
+  if (encaminhamento) {
+    return { resposta: encaminhamento, conhecimento: montarRastro({ canal: "web", familyId: null, membroId: null, skills: [], recuperadas: [], enviadas: [] }) };
+  }
+  const conhecimento = await conhecimentoDaDemo(deps, params.historico, params.texto);
   const core = await resolverDocumento(deps.admin, "core");
   const saida = await deps.gerar({
     provider: PROVIDER,
@@ -311,6 +363,8 @@ async function gerarResposta(
       conducao: params.conducao,
       nomePessoa: params.nome,
       segundosRestantes: params.segundos,
+      repertorio: conhecimento.repertorio,
+      restricaoEnergia: conhecimento.restricaoEnergia,
     }),
     messages: [
       ...params.historico.map((m) => ({
@@ -324,7 +378,8 @@ async function gerarResposta(
   });
   const resposta = (saida.texto ?? "").trim();
   if (!resposta) throw new Error("resposta vazia do modelo");
-  return resposta;
+  await registrarRastroConhecimento(conhecimento.rastro);
+  return { resposta, conhecimento: conhecimento.rastro };
 }
 
 export async function conversar(
@@ -370,13 +425,14 @@ export async function conversar(
     const segundos = segundosRestantes(linha.expira_em, agora);
     let resposta: string;
     try {
-      resposta = await gerarResposta(deps, {
+      const geracao = await gerarResposta(deps, {
         conducao: conducao.conteudo,
         nome: linha.nome,
         historico: (hist ?? []) as MensagemHistorico[],
         texto,
         segundos,
       });
+      resposta = geracao.resposta;
     } catch (e) {
       await registrar("demo_modelo_falhou", "error", "modelo indisponível na demonstração", {
         demo_id: linha.id,
@@ -510,19 +566,19 @@ export async function encerrar(
 export async function simularNoAdmin(
   deps: Dependencias,
   entrada: { historico: MensagemHistorico[]; texto: string; nome?: string; usarRascunho?: boolean },
-): Promise<{ ok: true; resposta: string; versao: number | null; origem: "rascunho" | "ativo" } | { ok: false; motivo: "sem_documento" | "indisponivel" }> {
+): Promise<{ ok: true; resposta: string; versao: number | null; origem: "rascunho" | "ativo"; conhecimento: RastroConhecimento } | { ok: false; motivo: "sem_documento" | "indisponivel" }> {
   const rascunho = entrada.usarRascunho !== false ? await lerRascunho(deps.admin, "demonstracao") : null;
   const doc = await resolverDocumento(deps.admin, "demonstracao", rascunho);
   if (!doc.conteudo.trim()) return { ok: false, motivo: "sem_documento" };
   try {
-    const resposta = await gerarResposta(deps, {
+    const geracao = await gerarResposta(deps, {
       conducao: doc.conteudo,
       nome: entrada.nome?.trim() || "Visitante",
       historico: entrada.historico.slice(-40),
       texto: entrada.texto.slice(0, MAX_CHARS_MENSAGEM),
       segundos: DURACAO_MIN * 60,
     });
-    return { ok: true, resposta, versao: doc.versao, origem: rascunho ? "rascunho" : "ativo" };
+    return { ok: true, resposta: geracao.resposta, conhecimento: geracao.conhecimento, versao: doc.versao, origem: rascunho ? "rascunho" : "ativo" };
   } catch {
     return { ok: false, motivo: "indisponivel" };
   }

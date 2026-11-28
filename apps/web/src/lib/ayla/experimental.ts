@@ -37,6 +37,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { idadeAnos } from "@/lib/idade";
+import { comRegraCrencas } from "@/lib/conducao/diretrizes";
 import { gerarConversacional, MODELO_CONVERSA } from "@/lib/ia/provider";
 import { BLOCO_DNA } from "@/lib/conducao/dna-especialistas";
 import { apurarEstadoDoTurno, blocoDeEstado } from "@/lib/conducao/estado-do-turno";
@@ -1342,7 +1343,7 @@ export async function responderExperimental(
       // `core.conteudo`, que não muda. `bloco` já varia a cada turno desde
       // sempre; acrescentar depois dele não custa cache nenhum a mais.
       system: [
-        core.conteudo,
+        comRegraCrencas(core.conteudo),
         bloco,
         jornada,
         conducaoTrial,

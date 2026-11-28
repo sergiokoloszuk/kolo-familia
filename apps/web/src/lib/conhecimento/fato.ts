@@ -142,6 +142,9 @@ export type Procedencia = {
 // 3 · O FATO
 // ─────────────────────────────────────────────────────────────────────────────
 
+export const NATUREZAS_INFORMACAO = ["relato_sobre_si", "observacao_familia", "interpretacao_familia", "hipotese_ayla"] as const;
+export type NaturezaInformacao = typeof NATUREZAS_INFORMACAO[number];
+
 /** O que o modelo devolve, antes de qualquer julgamento. */
 export type FatoCandidato = {
   camada: "camada1" | "camada2";
@@ -160,6 +163,8 @@ export type FatoCandidato = {
   citacao?: string | null;
   /** `true` = leitura da Ayla. `false` = a família afirmou. */
   inferido?: boolean;
+  /** Opcional para compatibilidade. Nunca confundir interpretação familiar com hipótese da Ayla. */
+  natureza?: NaturezaInformacao;
 };
 
 /** O que sobreviveu às guardas e pode ser aplicado. */
@@ -173,6 +178,7 @@ export type FatoAceito = {
   citacao: string | null;
   inferido: boolean;
   procedencia: Procedencia;
+  natureza?: NaturezaInformacao;
 };
 
 /**
@@ -202,7 +208,10 @@ export type MotivoRejeicao =
   | "subcampo_incompativel_com_o_estado"
   | "citacao_ausente"
   | "citacao_nao_comprovada"
-  | "inferencia_sem_ancora";
+  | "inferencia_sem_ancora"
+  | "natureza_incompativel_com_sujeito"
+  | "natureza_incompativel_com_campo"
+  | "interpretacao_nao_sobrescreve_fato";
 
 export const CAMPOS_CAMADA2 = ["composicao", "rotina", "recursos", "dinamica"] as const;
 
@@ -368,6 +377,20 @@ export function avaliarFatos(params: {
       }
     }
 
+    // Natureza só restringe candidatos que a declaram; legado sem campo mantém contrato.
+    if (c.natureza === "relato_sobre_si" && c.camada !== "camada2") {
+      reject(c, "natureza_incompativel_com_sujeito", "Relato do adulto sobre si não pertence ao perfil da criança."); continue;
+    }
+    if (c.natureza != null && c.natureza !== "hipotese_ayla" && c.inferido === true) {
+      reject(c, "natureza_incompativel_com_sujeito", "Relato, observação e interpretação familiar não podem ter autoria da Ayla."); continue;
+    }
+    if (c.natureza === "interpretacao_familia" && def?.opcoes) {
+      reject(c, "natureza_incompativel_com_campo", "Interpretação familiar não é inferência da Ayla nem valor factual de seletor."); continue;
+    }
+    if (c.natureza === "interpretacao_familia" && c.operacao === "reescrever") {
+      reject(c, "interpretacao_nao_sobrescreve_fato", "Preservar informação anterior; interpretação só pode ser anexada com ressalva."); continue;
+    }
+
     // 8. citação e inferência
     const citacao = (c.citacao ?? "").trim() || null;
     const inferido = c.inferido === true;
@@ -381,7 +404,7 @@ export function avaliarFatos(params: {
       continue;
     }
 
-    if (modo === "estrito") {
+    if (modo === "estrito" || c.natureza != null) {
       if (citacao == null) {
         reject(c, "citacao_ausente", habilidadeId(c.campo, subcampo));
         continue;
@@ -390,6 +413,11 @@ export function avaliarFatos(params: {
         reject(c, "inferencia_sem_ancora", habilidadeId(c.campo, subcampo));
         continue;
       }
+    }
+
+    // Mesmo ancorada, uma hipótese da Ayla não passa à memória como fato.
+    if (c.natureza === "hipotese_ayla") {
+      hipoteses.push({ ...c, inferido: true }); continue;
     }
 
     // Classe C: inferência sem âncora não entra no perfil. Sai pelo lado, viva
@@ -404,7 +432,10 @@ export function avaliarFatos(params: {
       camada: c.camada,
       campo: c.campo,
       subcampo,
-      valor: valorFinal,
+      valor: c.natureza === "interpretacao_familia"
+        ? `Interpretação relatada pela família (não confirmada): ${valorFinal} [relato em ${procedenciaBase.em}; citação familiar: ${JSON.stringify(citacao)}]`
+        : c.natureza === "relato_sobre_si" ? `Relato do adulto sobre si: ${valorFinal} [relato em ${procedenciaBase.em}; citação familiar: ${JSON.stringify(citacao)}]` : valorFinal,
+      ...(c.natureza ? { natureza: c.natureza } : {}),
       operacao: c.operacao === "reescrever" ? "reescrever" : "adicionar",
       citacao,
       inferido,

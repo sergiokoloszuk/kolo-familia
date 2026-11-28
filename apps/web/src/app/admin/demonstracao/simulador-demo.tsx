@@ -2,8 +2,9 @@
 
 import { useState, useTransition } from "react";
 import { simularDemonstracao } from "./actions";
+import type { RastroConhecimento } from "@/lib/conhecimento/rastro";
 
-type Mensagem = { papel: "pessoa" | "ayla"; texto: string };
+type Mensagem = { papel: "pessoa" | "ayla"; texto: string; conhecimento?: RastroConhecimento };
 
 export function SimuladorDemo() {
   const [historico, setHistorico] = useState<Mensagem[]>([]);
@@ -26,7 +27,7 @@ export function SimuladorDemo() {
         );
         return;
       }
-      setHistorico((h) => [...h, { papel: "pessoa", texto: t }, { papel: "ayla", texto: r.resposta }]);
+      setHistorico((h) => [...h, { papel: "pessoa", texto: t }, { papel: "ayla", texto: r.resposta, conhecimento: r.conhecimento }]);
       setTexto("");
       setAviso(`Condução usada: ${r.origem === "rascunho" ? "rascunho" : "versão ativa"}${r.versao ? ` v${r.versao}` : ""}.`);
     });
@@ -53,6 +54,16 @@ export function SimuladorDemo() {
               }
             >
               {m.texto}
+              {m.conhecimento ? (
+                <details className="mt-3 border-t pt-2 text-xs">
+                  <summary>Referências enviadas ao modelo · auditoria interna</summary>
+                  <p>Skills: {m.conhecimento.skills.join(", ") || "nenhuma"}</p>
+                  <p>Recuperadas: {m.conhecimento.recuperados.join(", ") || "nenhuma"}</p>
+                  <p>Enviadas: {m.conhecimento.enviados.join(", ") || "nenhuma"}</p>
+                  {m.conhecimento.motivoVazio ? <p>Contexto vazio: {m.conhecimento.motivoVazio}</p> : null}
+                  <p>Estar no contexto não comprova uso na resposta.</p>
+                </details>
+              ) : null}
             </div>
           ))
         )}

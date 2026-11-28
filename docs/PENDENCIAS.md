@@ -11594,6 +11594,30 @@ pessoais (nome, e-mail, telefone, conversa).
 **Critério:** demonstração completa com número de QA, segunda tentativa
 bloqueada, Admin livre, resumo recebido, e passagem para cadastro sem teste.
 
+**28/11/2026 — integração local de repertório e crenças; sem baixa.** Na
+branch `codex/dashboard-demo-20261201`, base `31ef2a2b`, a demo passa a chamar
+o recuperador existente de `boas_praticas`, com catálogo ativo, temas
+transversais somente quando a skill não está clara e IDs recuperados/enviados
+no simulador interno. A mesma diretriz de crenças foi conciliada com a Web e
+o WhatsApp oficial por mudanças pontuais, preservando as outras diferenças
+das frentes. A regra antiga de emergência ampla da demo foi substituída pela
+distinção aprovada entre risco atual e relato de rotina. Evidências em
+`outputs/crencas-diretriz-20261128/`; ver `ARQUIVOS-POR-BRANCH.md` e manifesto
+de hashes. Fixtures e modelo falsos não comprovam acervo real, aplicação
+semântica, runtime Preview nem produção. A conversa integral com modelo real
+no Preview continua pendente; nenhuma publicação ou gravação real decorre
+destes testes. Ver também PEND-100, PEND-229 e PEND-018.
+
+**Contexto de irmãos — diagnóstico local relacionado à PEND-018.** Já há
+`perfil_vivo_familia.composicao.irmaos` no onboarding e leitura pela Web e
+pelo WhatsApp oficial. O formulário existente exige nascimento exato, portanto
+não representa fielmente idade apenas aproximada. O bloco oficial achata o
+JSON e limita cada seção a 300 caracteres; isso não comprova entrega completa
+de todos os irmãos. Ajuste do onboarding e prova ponta a ponta ficam
+pendentes, sem alterar esta porta na integração da demo. Preservar os dois
+membros já acompanhados da Karina; não introduzir seleção arbitrária, reduzir
+acessos nem converter idade aproximada em nascimento exato.
+
 ---
 
 ---
