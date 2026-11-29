@@ -17,6 +17,7 @@ import {
   avisarFamiliaNaoResolvida,
 } from "@/lib/stripe/acesso";
 import { BLACK_FRIDAY_2026 } from "@/lib/billing/black-friday-2026";
+import { trackEventServer } from "@/lib/analytics/track";
 
 /**
  * Webhook do Stripe — recebe eventos de assinatura e atualiza
@@ -223,6 +224,21 @@ async function onCheckoutSessionCompleted(
         campos: ["checkout_concluido_em", "convertido_em"],
       },
     );
+  }
+
+  // FUNIL (29/11/2026): "acesso liberado" para o dashboard, ao lado do
+  // `checkout_iniciado`. Só depois da escrita conferida. O Stripe reenvia
+  // eventos: conte por `stripe_event_id` ou por família, nunca por linha.
+  if (pago || emTrialPromocional) {
+    await trackEventServer(admin, {
+      familyId,
+      evento: "acesso_liberado",
+      detalhe: {
+        stripe_event_id: event.id,
+        status: emTrialPromocional ? "trialing" : "active",
+        black_friday_2026: blackFriday,
+      },
+    });
   }
 
   // ⚠️ A AYLA RECEBE A FAMÍLIA — 27/08/2026. Depois da escrita CONFERIDA, e
@@ -450,6 +466,19 @@ async function onInvoiceSucceeded(
   // Escrita crítica: sem a pendência, uma cobrança paga some da emissão.
   // Falhar faz o Stripe reenviar o evento idempotente.
   if (alertaError) throw alertaError;
+
+  // FUNIL: "pagou" = fatura com valor efetivamente paga (a primeira e as
+  // renovações; `billing_reason` separa as duas no dashboard).
+  await trackEventServer(admin, {
+    familyId,
+    evento: "pagamento_confirmado",
+    detalhe: {
+      stripe_event_id: event.id,
+      invoice_id: invoice.id,
+      valor_centavos: invoice.amount_paid,
+      billing_reason: invoice.billing_reason ?? null,
+    },
+  });
 }
 
 async function onInvoiceFailed(

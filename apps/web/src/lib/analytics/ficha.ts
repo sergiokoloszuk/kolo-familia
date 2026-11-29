@@ -27,6 +27,8 @@ const EVENTO_LABEL: Record<string, string> = {
   relatorio_gerado: "Gerou relatório",
   tela_visitada: "Abriu tela",
   checkout_iniciado: "Clicou em assinar",
+  pagamento_confirmado: "Pagou",
+  acesso_liberado: "Acesso liberado",
 };
 
 export type FichaFamilia = {
