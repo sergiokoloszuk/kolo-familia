@@ -53,6 +53,7 @@ export default async function AdminAylaPage() {
         <p className="text-sm text-muted-foreground">
           KPIs próprios da Ayla nos últimos {kpis.janelaDias} dias.
         </p>
+        <Link className="text-brand-purple underline" href="/admin/mensagens">Abrir mensagens da Ayla</Link>
       </header>
 
       <Card>

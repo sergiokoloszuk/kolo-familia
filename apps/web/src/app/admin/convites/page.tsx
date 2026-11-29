@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { format, formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import {
@@ -35,6 +36,7 @@ export default async function AdminConvitesPage() {
           <strong>{gateAtivo ? "ATIVO" : "DESATIVADO"}</strong>{" "}
           (controlado pela env <code>BETA_GATE_ENABLED</code>).
         </p>
+        <Link className="text-brand-purple underline" href="/admin/beta">Acompanhar participantes do Beta</Link>
       </header>
 
       <Card>

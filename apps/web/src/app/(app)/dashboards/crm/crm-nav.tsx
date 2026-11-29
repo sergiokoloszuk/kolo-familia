@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 const SUB = [
-  { href: "/dashboards/crm", label: "Abordar", exact: true },
-  { href: "/dashboards/crm/ayla", label: "Ayla" },
-  { href: "/dashboards/crm/config", label: "Configuração" },
+  { href: "/admin/crm", label: "Abordar", exact: true },
+  { href: "/admin/crm/ayla", label: "Ayla" },
+  { href: "/admin/crm/config", label: "Configuração" },
 ];
 
 /** Sub-abas dentro do CRM. */

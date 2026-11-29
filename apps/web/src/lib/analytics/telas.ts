@@ -1,13 +1,9 @@
-/**
- * Mapeia um pathname → rótulo de TELA legível pro dashboard de comportamento.
- * Agrupa rotas relacionadas (ex.: /conversar e /estrategias → "estrategias";
- * /historias e /ludico → "ludico"). Rota desconhecida cai no 1º segmento.
- */
+/** Chaves de tela para novos eventos; o histórico conserva a chave original. */
 const MAP: Record<string, string> = {
   painel: "home",
   "kolo-vivo": "perfil",
-  estrategias: "estrategias",
-  conversar: "estrategias",
+  estrategias: "plano_v51",
+  conversar: "conversa_web",
   planos: "planos",
   evolucao: "evolucao",
   ludico: "ludico",
@@ -23,6 +19,9 @@ const MAP: Record<string, string> = {
 
 export function telaDeRota(path: string): string {
   if (path === "/" || path === "/painel") return "home";
+  if (/^\/planos\/desenvolvimento(?:\/|$)/.test(path)) return "plano_v51";
+  if (/^\/ludico\/timer(?:\/|$)/.test(path)) return "timer";
+  if (/^\/configuracoes\/avatar(?:\/|$)/.test(path)) return "avatar";
   const seg = path.split("/").filter(Boolean)[0] ?? "home";
-  return MAP[seg] ?? seg;
+  return MAP[seg] ?? "outras";
 }

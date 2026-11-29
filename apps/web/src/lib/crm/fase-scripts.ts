@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { FaseTrial } from "@/lib/analytics/jornada";
 
 const MS_DIA = 86_400_000;
-const NAO_USO = new Set(["tela_visitada", "checkout_iniciado", "form_submit"]);
+const NAO_USO = new Set(["tela_visitada", "clicou_assinar", "checkout_iniciado", "form_submit"]);
 
 /** Fase de UM lead (mesma lógica do funil/jornada). Pra mostrar a sugestão da fase. */
 export async function faseDoLead(admin: SupabaseClient, familyId: string): Promise<FaseTrial> {

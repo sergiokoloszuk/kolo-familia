@@ -25,8 +25,7 @@ export default async function DashboardsLayout({
         <Eyebrow>Equipe de tráfego</Eyebrow>
         <h1 className="mt-1 font-heading text-3xl text-foreground md:text-4xl">Dashboards</h1>
         <p className="mt-2 max-w-2xl text-muted-foreground">
-          Visão agregada e anônima — sem nome ou conteúdo de criança. Telas e features enchem
-          com o uso; o resto é histórico (90 dias).
+          Aquisição, uso e feedback em números. Cada indicador informa o período que cobre.
         </p>
       </header>
 

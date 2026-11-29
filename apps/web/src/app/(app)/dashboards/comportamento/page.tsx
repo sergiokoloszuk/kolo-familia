@@ -1,9 +1,7 @@
-import { Suspense } from "react";
+import { rotulosTrafego } from "@/lib/analytics/rotulos-trafego";
 import { createServiceRoleClient } from "@/lib/supabase/server";
-import { carregarComportamento, type FamRow } from "@/lib/analytics/dashboard";
-import { Bloco, BarList, Stat, TabelaFamilias, Vazio } from "@/components/dashboard/blocos";
-import { ehAdmin } from "@/lib/auth/require-admin";
-import { AnalisePlanos } from "./analise-planos";
+import { carregarComportamento } from "@/lib/analytics/dashboard";
+import { Bloco, BarList, Stat, Vazio } from "@/components/dashboard/blocos";
 import { requireDashboard } from "@/lib/auth/require-dashboard";
 
 /**
@@ -17,12 +15,7 @@ export default async function ComportamentoUsoPage() {
   // Guarda AQUI, antes de qualquer consulta: o layout roda em paralelo e não
   // impede esta página de buscar dados (ver lib/auth/require-dashboard.ts).
   await requireDashboard();
-  const [d, isAdmin] = await Promise.all([
-    carregarComportamento(createServiceRoleClient()),
-    ehAdmin(),
-  ]);
-  const labelFam = (f: FamRow) =>
-    f.nome?.trim() || f.email || `Família #${f.id.slice(0, 6)}`;
+  const d = await carregarComportamento(createServiceRoleClient());
 
   return (
     <div className="flex flex-col gap-8">
@@ -38,10 +31,10 @@ export default async function ComportamentoUsoPage() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Bloco titulo="Features mais usadas" desc="Registro, conversa, lúdico, plano…">
-          {d.featureRank.length ? <BarList items={d.featureRank} /> : <Vazio />}
+          {d.featureRank.length ? <BarList items={rotulosTrafego(d.featureRank)} /> : <Vazio />}
         </Bloco>
         <Bloco titulo="Telas mais visitadas" desc="Do tracking — enche com o uso.">
-          {d.telaRank.length ? <BarList items={d.telaRank} /> : <Vazio />}
+          {d.telaRank.length ? <BarList items={rotulosTrafego(d.telaRank)} /> : <Vazio />}
         </Bloco>
         <Bloco titulo="Kolo Vivo — temas preenchidos" desc="Domínios com conteúdo (agregado).">
           <BarList items={d.domRank} />
@@ -49,15 +42,6 @@ export default async function ComportamentoUsoPage() {
         <Bloco titulo="Desafios mais recorrentes" desc="Áreas dos desafios registrados (90d).">
           <BarList items={d.desafioRank} />
         </Bloco>
-        <Suspense
-          fallback={
-            <Bloco titulo="Planos por área" desc="Sobre o que as famílias pedem plano.">
-              <p className="text-sm text-muted-foreground">Analisando os pedidos por IA…</p>
-            </Bloco>
-          }
-        >
-          <AnalisePlanos isAdmin={isAdmin} />
-        </Suspense>
         <Bloco titulo="Lúdico — o que e quanto" desc="Total gerado e quantas famílias usaram.">
           <ul className="flex flex-col gap-2">
             {d.ludico.map((l) => (
@@ -72,9 +56,6 @@ export default async function ComportamentoUsoPage() {
         </Bloco>
       </div>
 
-      <Bloco titulo="Leads mais engajados" desc="Top 20 por volume combinado. Nome da mãe (ou e-mail, quando ainda sem nome).">
-        <TabelaFamilias linhas={d.topEngajadas} labelFam={labelFam} />
-      </Bloco>
     </div>
   );
 }

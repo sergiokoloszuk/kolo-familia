@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { track } from "@/lib/analytics/track-client";
 import { Button } from "@/components/ui/button";
 import { abrirPortal } from "./actions";
 import { DadosFiscaisForm } from "./dados-fiscais-form";
@@ -32,6 +33,11 @@ export function AssinaturaActions({
 
   const [planoFiscal, setPlanoFiscal] = useState<"mensal" | "anual" | null>(null);
 
+  function escolherPlano(plano: "mensal" | "anual") {
+    setPlanoFiscal(plano);
+    track("clicou_assinar", { tela: "assinatura", plano });
+  }
+
   function portal() {
     setErro(null);
     setPendingAcao("portal");
@@ -59,12 +65,12 @@ export function AssinaturaActions({
 
       {podeAssinar && (
         <div className="flex flex-wrap gap-2">
-          <Button onClick={() => setPlanoFiscal("mensal")} disabled={pending}>
+          <Button onClick={() => escolherPlano("mensal")} disabled={pending}>
             {precoMensal
                 ? `Assinar mensal — ${precoMensal}/mês`
                 : "Assinar mensal"}
           </Button>
-          {mostrarAnual && <Button variant="outline" onClick={() => setPlanoFiscal("anual")} disabled={pending}>
+          {mostrarAnual && <Button variant="outline" onClick={() => escolherPlano("anual")} disabled={pending}>
             {precoAnual
                 ? `Assinar anual — ${precoAnual}/ano`
                 : "Assinar anual (com desconto)"}

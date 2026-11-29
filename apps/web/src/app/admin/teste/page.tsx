@@ -7,6 +7,10 @@ import { TesteClient } from "./teste-client";
 
 export default async function AdminTestePage() {
   const { user } = await requireAdmin();
+  const previewIsolado = process.env.VERCEL_ENV === "preview" &&
+    process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "") === "https://bufljbmabfknzynvgoti.supabase.co";
+  const destino = previewIsolado ? "Banco de testes do Preview" :
+    process.env.VERCEL_ENV === "production" ? "Banco de produção" : "Banco conectado · isolamento sem confirmação";
   const admin = createServiceRoleClient();
 
   const { data: fam } = await admin
@@ -31,10 +35,14 @@ export default async function AdminTestePage() {
         <p className="text-sm text-muted-foreground">
           Ferramentas pra testar o fluxo da família: zerar a conta e refazer o
           onboarding, ou preencher com dados de exemplo pra ver como o app fica
-          cheio. As ações escrevem direto no banco de <strong>produção</strong> —
-          são escopadas por conta, não existe &ldquo;apagar todo mundo&rdquo;.
+          cheio.
         </p>
       </header>
+
+      <aside role="alert" className="rounded-xl border-2 border-amber-700 bg-amber-50 p-4 text-amber-950">
+        <strong>{destino}</strong>
+        <p>Estas ações gravam dados na conta conectada. Zerar a conta apaga os dados da família vinculada, inclusive o histórico. Em produção, a alteração é definitiva.</p>
+      </aside>
 
       <Card>
         <CardHeader>

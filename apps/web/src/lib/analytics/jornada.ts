@@ -109,7 +109,7 @@ function origemDetalhe(
 }
 
 /** desafio_area → rótulo amigável (dor principal). Fallback: o próprio valor. */
-const AREA_LABEL: Record<string, string> = {
+export const AREA_LABEL: Record<string, string> = {
   sono: "Sono",
   nutricional: "Alimentação",
   alimentacao: "Alimentação",
@@ -129,7 +129,7 @@ const AREA_LABEL: Record<string, string> = {
 
 const MS_DIA = 24 * 60 * 60 * 1000;
 /** Eventos que NÃO contam como "uso/orientação" (pageview e intenção). */
-const NAO_USO = new Set(["tela_visitada", "checkout_iniciado", "form_submit"]);
+const NAO_USO = new Set(["tela_visitada", "clicou_assinar", "checkout_iniciado", "form_submit"]);
 
 type EventoJornada = {
   family_account_id: string | null;
@@ -631,7 +631,7 @@ export async function carregarJornadaTrial(admin: SupabaseClient): Promise<Jorna
     if (internas.has(d.family_account_id as string)) continue;
     const area = (d.desafio_area as string | null)?.trim();
     if (!area) continue;
-    const label = AREA_LABEL[area] ?? area;
+    const label = Object.hasOwn(AREA_LABEL, area) ? AREA_LABEL[area] : "Outros temas";
     dorMap.set(label, (dorMap.get(label) ?? 0) + 1);
   }
   const dorRank = [...dorMap.entries()]

@@ -17,12 +17,13 @@ export type FeedbackItem = {
 };
 
 export async function carregarFeedbacks(admin: SupabaseClient): Promise<FeedbackItem[]> {
-  const { data } = await admin
+  const { data, error } = await admin
     .from("feedbacks")
     .select("id, family_account_id, tipo, texto, status, created_at")
     .order("created_at", { ascending: false })
     .limit(300);
 
+  if (error) throw new Error("Erro ao consultar o feedback recebido.");
   if (!data || data.length === 0) return [];
 
   const ids = [...new Set(data.map((f) => f.family_account_id as string | null).filter(Boolean))] as string[];

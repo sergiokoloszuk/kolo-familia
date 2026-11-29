@@ -20,7 +20,7 @@ import { resolve } from "node:path";
  * Nada de deduplicar — deduplicar esconderia um comportamento correto.
  */
 
-const PAGE = readFileSync(resolve(__dirname, "page.tsx"), "utf8");
+const PAGE = readFileSync(resolve(__dirname, "../../admin/aquisicao/page.tsx"), "utf8");
 const JORNADA = readFileSync(resolve(__dirname, "../../../lib/analytics/jornada.ts"), "utf8");
 
 /** O trecho do arquivo entre duas âncoras — pra afirmar o que está DENTRO de quê. */
@@ -59,26 +59,26 @@ describe("dá pra voltar", () => {
     expect(PAGE).not.toMatch(/limpar seleção/);
   });
 
-  it("volta pra /dashboards sem segmento — é o que traz a lista geral de volta", () => {
+  it("volta pra /admin/aquisicao sem segmento — é o que traz a lista geral de volta", () => {
     const recorte = entre(PAGE, "titulo={`Quem está em:", "</Bloco>");
-    expect(recorte).toMatch(/<Link href="\/dashboards"/);
+    expect(recorte).toMatch(/<Link href="\/admin\/aquisicao"/);
   });
 
   it("trocar de segmento é só trocar o ?seg= — o estado vive na URL", () => {
-    expect(PAGE).toMatch(/`\/dashboards\?seg=\$\{SEG_CHECKOUT\}`/);
+    expect(PAGE).toMatch(/`\/admin\/aquisicao\?seg=\$\{SEG_CHECKOUT\}`/);
     expect(PAGE).toMatch(/const ativo = segAtivo === f\.key/);
-    expect(PAGE).toMatch(/`\/dashboards\?seg=\$\{f\.key\}`/);
+    expect(PAGE).toMatch(/`\/admin\/aquisicao\?seg=\$\{f\.key\}`/);
   });
 
   it("clicar no estágio já ativo desliga o recorte", () => {
-    expect(PAGE).toMatch(/segAtivo === SEG_CHECKOUT \? "\/dashboards" :/);
-    expect(PAGE).toMatch(/segAtivo === "em_risco" \? "\/dashboards" :/);
+    expect(PAGE).toMatch(/segAtivo === SEG_CHECKOUT \? "\/admin\/aquisicao" :/);
+    expect(PAGE).toMatch(/segAtivo === "em_risco" \? "\/admin\/aquisicao" :/);
   });
 });
 
 describe("nada além da tela mudou", () => {
   it("as contagens do funil ficam FORA do condicional — aparecem sempre", () => {
-    const iFunil = PAGE.indexOf("segAtivo === SEG_CHECKOUT ? \"/dashboards\"");
+    const iFunil = PAGE.indexOf("segAtivo === SEG_CHECKOUT ? \"/admin/aquisicao\"");
     const iRecorte = PAGE.indexOf("{segDef && (");
     const iGeral = PAGE.indexOf("{!segDef && (");
     expect(iFunil).toBeGreaterThan(0);

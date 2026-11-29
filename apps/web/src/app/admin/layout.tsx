@@ -10,7 +10,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
       {/* Header institucional — roxo deep (Kolo Inclusão, Manual §02). */}
       <header
         data-app-chrome
-        className="sticky top-0 z-10 bg-gradient-to-br from-brand-purple-deep via-brand-purple-dark to-brand-purple text-white print:hidden"
+        className="relative z-10 bg-gradient-to-br from-brand-purple-deep via-brand-purple-dark to-brand-purple text-white print:hidden"
       >
         <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-6">
           <Link

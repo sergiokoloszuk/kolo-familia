@@ -1,3 +1,4 @@
+import { AREA_LABEL } from "./jornada";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { familiasInternas } from "./internos";
 import { idadeAnos } from "@/lib/idade";
@@ -107,7 +108,7 @@ export async function carregarPublico(admin: SupabaseClient): Promise<PublicoDat
   const fams = (accounts ?? []).filter((a) => real(a.id as string));
   const origemDe = (utm: string | null | undefined): string => {
     if (!utm) return "Direto";
-    return ORIGEM_LABEL[utm.toLowerCase()] ?? utm;
+    return ORIGEM_LABEL[utm.toLowerCase()] ?? "Outras origens";
   };
   const origemPorFam = new Map<string, string>();
   const statusPorFam = new Map<string, string>();
@@ -131,7 +132,7 @@ export async function carregarPublico(admin: SupabaseClient): Promise<PublicoDat
     bump(filhosPorFam, fid);
 
     const perfil = (m.perfil as string) ?? "Outro";
-    bump(perfilC, PERFIL_LABEL[perfil] ?? perfil);
+    bump(perfilC, PERFIL_LABEL[perfil] ?? "Outro");
 
     const diag = m.diagnosticos_formais;
     const temLaudo = Array.isArray(diag) && diag.length > 0;
@@ -145,7 +146,7 @@ export async function carregarPublico(admin: SupabaseClient): Promise<PublicoDat
     bump(generoC, g === "masculino" ? "Menino" : g === "feminino" ? "Menina" : "Não informado");
 
     const origem = origemPorFam.get(fid) ?? "Direto";
-    bump(origemPerfilC, `${origem}||${PERFIL_LABEL[perfil] ?? perfil}`);
+    bump(origemPerfilC, `${origem}||${PERFIL_LABEL[perfil] ?? "Outro"}`);
   }
 
   const filhosBucket = new Map<string, number>();
@@ -190,7 +191,8 @@ export async function carregarPublico(admin: SupabaseClient): Promise<PublicoDat
   const dorC = new Map<string, number>();
   for (const d of diarios ?? []) {
     if (!real(d.family_account_id as string)) continue;
-    bump(dorC, (d.desafio_area as string) ?? "outro");
+    const area = String(d.desafio_area ?? "");
+    bump(dorC, Object.hasOwn(AREA_LABEL, area) ? AREA_LABEL[area] : "Outros temas");
   }
 
   // ── Faixa etária (1º filho) × conversão ────────────────

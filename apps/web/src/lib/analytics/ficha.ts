@@ -26,7 +26,8 @@ const EVENTO_LABEL: Record<string, string> = {
   rotina: "Rotina visual",
   relatorio_gerado: "Gerou relatório",
   tela_visitada: "Abriu tela",
-  checkout_iniciado: "Clicou em assinar",
+  checkout_iniciado: "Sessão de checkout criada",
+  clicou_assinar: "Clicou em Assinar",
 };
 
 export type FichaFamilia = {
