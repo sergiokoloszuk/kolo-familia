@@ -9,6 +9,7 @@ import { Eyebrow } from "@/components/brand/eyebrow";
 import { CriarRotinaVisual } from "./criar-rotina-visual";
 import { interessesDaCrianca, avatarDaCrianca } from "@/lib/ludico/interesses";
 import { SeletorCrianca } from "../../seletor-crianca";
+import { ConteudoDaCrianca } from "./conteudo-crianca";
 
 export default async function RotinasPage() {
   const { supabase, family } = await loadFamilyContext();
@@ -112,12 +113,14 @@ export default async function RotinasPage() {
         </div>
       )}
 
+      <ConteudoDaCrianca membroId={ativaId} criancasIds={membrosList.map((m) => m.id)}>
       {membrosList.length === 0 ? (
         <p className="text-base text-muted-foreground">
           Cadastre uma pessoa no Perfil pra criar uma rotina.
         </p>
       ) : (
         <CriarRotinaVisual
+          key={ativaId}
           membroId={ativaId ?? membrosList[0]!.id}
           nomeMembro={nomePorMembro.get(ativaId ?? membrosList[0]!.id)?.nome ?? ""}
           interesses={interesses}
@@ -170,6 +173,7 @@ export default async function RotinasPage() {
           🗓️ Ver a rotina da semana que você já montou
         </Link>
       )}
+      </ConteudoDaCrianca>
     </div>
   );
 }

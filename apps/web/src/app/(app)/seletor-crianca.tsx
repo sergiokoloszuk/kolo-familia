@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { selecionarCriancaAtiva } from "./crianca-actions";
+import { cancelarTrocaCrianca, confirmarCookieDaTroca, confirmarTelaDaCrianca, escopoDasCriancas, iniciarTrocaCrianca, useTrocaCrianca } from "./crianca-em-troca";
 
 type Crianca = { id: string; nome: string };
 
@@ -29,7 +30,14 @@ export function SeletorCrianca({
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [pending, start] = useTransition();
+  const [erro, setErro] = useState<string | null>(null);
   const ref = useRef<HTMLDivElement>(null);
+  const troca = useTrocaCrianca();
+  const escopo = escopoDasCriancas(criancas.map((c) => c.id));
+
+  useEffect(() => {
+    confirmarTelaDaCrianca(escopo, ativaId);
+  }, [escopo, ativaId, troca.versao, troca.gravada]);
 
   useEffect(() => {
     function onDoc(e: MouseEvent) {
@@ -45,9 +53,18 @@ export function SeletorCrianca({
   function escolher(id: string) {
     setOpen(false);
     if (id === ativa.id) return;
+    const versao = iniciarTrocaCrianca(escopo, id);
+    if (versao == null) return;
+    setErro(null);
     start(async () => {
-      await selecionarCriancaAtiva(id);
-      router.refresh();
+      try {
+        await selecionarCriancaAtiva(id);
+        router.refresh();
+        confirmarCookieDaTroca(versao);
+      } catch {
+        cancelarTrocaCrianca(versao, ativa.id);
+        setErro("Não foi possível trocar agora. Tente novamente.");
+      }
     });
   }
 
@@ -58,7 +75,7 @@ export function SeletorCrianca({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        disabled={pending}
+        disabled={pending || (troca.pendente && troca.escopo === escopo)}
         aria-haspopup="listbox"
         aria-expanded={open}
         className={cn(
@@ -101,6 +118,7 @@ export function SeletorCrianca({
                 type="button"
                 role="option"
                 aria-selected={ativo}
+                disabled={pending || (troca.pendente && troca.escopo === escopo)}
                 onClick={() => escolher(c.id)}
                 className={cn(
                   "flex w-full items-center gap-2 px-3 py-2 text-left text-sm transition-colors hover:bg-kolo-lilas-bg-2/60",
@@ -120,6 +138,7 @@ export function SeletorCrianca({
           })}
         </div>
       )}
+      {erro && <p role="alert" className="mt-2 text-sm text-destructive">{erro}</p>}
     </div>
   );
 }
