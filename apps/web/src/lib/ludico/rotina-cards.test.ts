@@ -20,9 +20,42 @@ class BancoCards {
  get falhamAoEscrever(){return this.base.falhamAoEscrever;}
  semear(tabela:string,linhas:Parameters<BancoMemoria['semear']>[1]){this.base.semear(tabela,linhas);return this;}
  linhas(tabela:string){return this.base.linhas(tabela);}
+ /** Duplo do CONTRATO RPC, não executa SQL/locks/RLS reais. */
+ async rpc(nome:string,p:Record<string,unknown>){
+  if(nome!=='persistir_cartao_rotina_v1')return{data:null,error:{message:'RPC desconhecida no duplo'}};
+  const r=this.linhas('rotinas').find(r=>r.id===p.p_rotina_id&&r.family_account_id===p.p_family_account_id);
+  const saida=(estado:string)=>({data:{estado,gravou:false},error:null});
+  if(!r||r.membro_atipico_id!==p.p_membro_atipico_id||r.tema!==p.p_tema)return saida('alvo_invalido');
+  if(r.cards_status!=='gerando'||r.updated_at!==p.p_versao_geracao)return saida('geracao_obsoleta');
+  if(r.membro_atipico_id&&!this.linhas('membros_atipicos').some(m=>m.id===r.membro_atipico_id&&m.family_account_id===p.p_family_account_id))return saida('alvo_invalido');
+  if(p.p_operacao==='finalizar'){
+   if(this.falhaConclusao)return{data:null,error:{message:'Conclusão recusada (fixture)'}};
+   const lista=this.linhas('rotina_tarefas').filter(t=>t.rotina_id===r.id);
+   const esperado=p.p_tarefas_esperadas as Array<Record<string,unknown>>;
+   const campos=['id','texto','cena','nome_tematico','imagem_url'];
+   if(!esperado||lista.length!==esperado.length||lista.some(t=>!t.imagem_url||!esperado.some(e=>campos.every(c=>e[c]===t[c]))))return saida('tarefas_divergentes');
+   Object.assign(r,{cards_status:'pronto',updated_at:new Date(Date.parse(versao)+ ++this.ticks).toISOString()});
+   this.escritas.push({tabela:'rotinas',op:'update',linha:r});
+   return{data:{estado:'finalizado',gravou:true,rotina_id:r.id,versao_anterior:p.p_versao_geracao,versao_confirmada:r.updated_at,cards_status:'pronto'},error:null};
+  }
+  const t=this.linhas('rotina_tarefas').find(t=>t.id===p.p_tarefa_id&&t.rotina_id===r.id);
+  if(!t)return saida('tarefa_divergente');
+  const snapshot=p.p_snapshot as Record<string,unknown>,patch=p.p_patch as Record<string,unknown>;
+  const campos=['texto','cena','nome_tematico','imagem_url'];
+  const atual=()=>Object.fromEntries(campos.map(c=>[c,t[c]]));
+  const esperado={...snapshot,...patch};
+  if(t.imagem_url&&'imagem_url'in patch&&patch.imagem_url!==t.imagem_url)return saida('tarefa_divergente');
+  const retorno=(estado:'salvo'|'ja_salvo')=>({data:{estado,gravou:estado==='salvo',tarefa_id:t.id,versao_confirmada:p.p_versao_geracao,campos:atual()},error:null});
+  if(campos.every(c=>t[c]===esperado[c]))return retorno('ja_salvo');
+  if(campos.some(c=>t[c]!==snapshot[c]))return saida('tarefa_divergente');
+  if(this.falhamAoEscrever.has('rotina_tarefas'))return{data:null,error:{message:'Falha de escrita simulada'}};
+  // Esta seção síncrona representa a indivisibilidade do contrato; não prova Postgres.
+  Object.assign(t,patch);this.escritas.push({tabela:'rotina_tarefas',op:'update',linha:t});
+  return retorno('salvo');
+ }
  cliente():SupabaseClient {
   const base=this.base.cliente() as SupabaseClient;
-  return {from:(tabela:string)=>{
+  return {rpc:(nome:string,p:Record<string,unknown>)=>this.rpc(nome,p),from:(tabela:string)=>{
    const consulta=base.from(tabela);let patch:Record<string,unknown>|null=null;
    const proxy:typeof consulta=new Proxy(consulta,{get:(alvo,chave)=>{
     if(chave==='then')return async(resolve:(v:unknown)=>unknown,reject?:(e:unknown)=>unknown)=>{

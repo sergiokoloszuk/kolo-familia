@@ -6,6 +6,8 @@ import {
   CalendarDays,
   Palette,
   Smile,
+  Timer,
+  Wind,
   type LucideIcon,
 } from "lucide-react";
 import { Eyebrow } from "@/components/brand/eyebrow";
@@ -65,7 +67,24 @@ const CARDS: Card[] = [
     href: "/ludico/desenhos",
     tone: { bar: "bg-cat-emocao", chip: "bg-cat-emocao-soft text-cat-emocao" },
   },
-  // Timer e Meditação mantêm suas rotas, mas não ganham oferta nova nesta fase.
+  {
+    titulo: "Acompanhar o tempo",
+    ferramenta: "Timer",
+    desc: "Escolha uma duração e o que vem depois. Você pode pausar e recomeçar; a contagem não fica salva ao sair.",
+    icone: Timer,
+    href: "/ludico/timer",
+    tone: { bar: "bg-cat-foco", chip: "bg-cat-foco-soft text-cat-foco" },
+    destaque: "Versão simples",
+  },
+  {
+    titulo: "Ler uma pausa juntos",
+    ferramenta: "Meditação",
+    desc: "Um roteiro em texto para ler em voz alta e reencontrar depois. Escolha para quem é o roteiro dentro desta ferramenta.",
+    icone: Wind,
+    href: "/ludico/meditacao",
+    tone: { bar: "bg-cat-emocao", chip: "bg-cat-emocao-soft text-cat-emocao" },
+    destaque: "Versão simples",
+  },
 ];
 
 export default async function LudicoPage() {

@@ -162,6 +162,23 @@ export async function gerarEConfirmarCardsRotina(
     if (error || !data?.updated_at) throw new Error("Não consegui confirmar a gravação da rotina.");
     versao = String(data.updated_at);
   }
+  async function finalizarRotina(tarefas: readonly TarefaSalva[]) {
+    if (typeof supabase.rpc !== "function") throw new Error("A conclusão atômica da rotina não está disponível.");
+    const { data, error } = await supabase.rpc("persistir_cartao_rotina_v1", {
+      p_rotina_id: params.rotinaId, p_family_account_id: params.familyAccountId,
+      p_membro_atipico_id: membroDaGeracao, p_versao_geracao: versao, p_tema: temaDaGeracao,
+      p_tarefa_id: null, p_snapshot: null, p_patch: { cards_status: "pronto" },
+      p_operacao: "finalizar", p_tarefas_esperadas: tarefas.map((t) => ({
+        id: t.id, texto: t.texto, cena: t.cena, nome_tematico: t.nome_tematico, imagem_url: t.imagem_url,
+      })),
+    });
+    const r = data as { estado?: string; gravou?: boolean; rotina_id?: string; versao_anterior?: string; versao_confirmada?: string; cards_status?: string } | null;
+    if (error || !r || r.estado !== "finalizado" || r.gravou !== true || r.rotina_id !== params.rotinaId
+      || r.versao_anterior !== versao || !r.versao_confirmada || r.versao_confirmada === versao || r.cards_status !== "pronto") {
+      throw new Error("A gravação da rotina não foi confirmada. Os cartões salvos foram preservados.");
+    }
+    versao = r.versao_confirmada;
+  }
 
   function conferirImagemDaFamilia(url: string) {
     const path = pathDeImagem(url);
@@ -191,7 +208,7 @@ export async function gerarEConfirmarCardsRotina(
       !t.imagem_url && (!params.tarefaAlvoId || params.tarefaAlvoId === t.id) ? [i] : []);
     if (!indices.length) {
       if (tarefas.every(t => t.imagem_url)) {
-        await gravarRotina({ cards_status: "pronto" });
+        await finalizarRotina(tarefas);
         return;
       }
       throw new Error("O cartão selecionado já está salvo. Os outros cartões foram preservados.");
@@ -230,15 +247,23 @@ export async function gerarEConfirmarCardsRotina(
     };
 
     async function alterarTarefa(i: number, patch: Record<string, unknown>) {
-      await conferirGeracao();
       const tarefa = tarefas[i];
-      let consulta = supabase.from("rotina_tarefas").update(patch)
-        .eq("id", tarefa.id).eq("rotina_id", params.rotinaId).eq("texto", tarefa.texto);
-      for (const campo of ["cena", "nome_tematico", "imagem_url"] as const) {
-        consulta = tarefa[campo] == null ? consulta.is(campo, null) : consulta.eq(campo, tarefa[campo]);
+      // A RPC confere pai e tarefa na mesma transação. Ausência ou erro nunca
+      // reabre o UPDATE separado, vulnerável entre SELECT e escrita.
+      if (typeof supabase.rpc !== "function") throw new Error("A gravação atômica dos cartões não está disponível.");
+      const { data, error } = await supabase.rpc("persistir_cartao_rotina_v1", {
+        p_rotina_id: params.rotinaId, p_family_account_id: params.familyAccountId,
+        p_membro_atipico_id: membroDaGeracao, p_versao_geracao: versao, p_tema: temaDaGeracao,
+        p_tarefa_id: tarefa.id,
+        p_snapshot: { texto: tarefa.texto, cena: tarefa.cena, nome_tematico: tarefa.nome_tematico, imagem_url: tarefa.imagem_url },
+        p_patch: patch,
+      });
+      const r = data as { estado?: string; gravou?: boolean; tarefa_id?: string; versao_confirmada?: string; campos?: Record<string, unknown> } | null;
+      if (error || !r || !["salvo", "ja_salvo"].includes(r.estado ?? "") || r.tarefa_id !== tarefa.id
+        || r.versao_confirmada !== versao || r.gravou !== (r.estado === "salvo") || !r.campos
+        || Object.entries(patch).some(([campo, valor]) => r.campos![campo] !== valor)) {
+        throw new Error("O cartão mudou ou sua gravação atômica não foi confirmada. Os cartões salvos foram preservados.");
       }
-      const { data, error } = await consulta.select("id").maybeSingle();
-      if (error || !data) throw new Error("O cartão mudou ou não pôde ser salvo. A versão anterior foi preservada.");
       Object.assign(tarefa, patch);
     }
     for (const i of indices) {
@@ -313,7 +338,7 @@ export async function gerarEConfirmarCardsRotina(
       }
       throw new Error(`cartões incompletos: ${tarefas.length - faltam}/${tarefas.length}`);
     }
-    await gravarRotina({ cards_status: "pronto" });
+    await finalizarRotina(gravadas);
   } catch (erro) {
     if (etapasConferidas) await marcarGeracaoCardsComoErro(supabase, {
       rotinaId: params.rotinaId,
