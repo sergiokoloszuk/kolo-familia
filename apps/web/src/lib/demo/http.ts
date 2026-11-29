@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServiceRoleClient } from "@/lib/supabase/server";
 import { enviarTexto } from "@/lib/ayla/whatsappSender";
-import { gerarConversacional } from "@/lib/ia/provider";
+import { geradorDemoComMedicao } from "@/lib/demo/uso-api";
 import { appUrlPublica } from "@/lib/auth/acesso-link";
 import type { Dependencias } from "./servico";
 
@@ -68,10 +68,11 @@ export function linkCadastro(): string {
 }
 
 export function dependenciasReais(): Dependencias {
+  const admin = createServiceRoleClient();
   return {
-    admin: createServiceRoleClient(),
+    admin,
     enviarWhatsApp: ({ phoneE164, texto }) => enviarTexto({ phoneE164, texto, delaySegundos: 1 }),
-    gerar: gerarConversacional,
+    gerar: geradorDemoComMedicao(admin, "landing"),
   };
 }
 

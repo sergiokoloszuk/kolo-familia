@@ -6,7 +6,7 @@ const rotulos: Record<string, string> = {
   aprender: "Aprender", apoio: "Apoio", registro_dia: "Registro do Diário (histórico)",
   clicou_assinar: "Clique em Assinar", checkout_iniciado: "Sessão de checkout criada",
   conversa_mensagem: "Mensagem na conversa", plano_solicitado: "Pedido de plano (fluxo anterior)",
-  ludico_gerado: "Criação no Lúdico", relatorio_gerado: "Relatório gerado",
+  timer_iniciado: "Timer iniciado", ludico_gerado: "Criação no Lúdico", relatorio_gerado: "Relatório gerado",
 };
 
 /** O endpoint de tracking aceita texto livre. Só os rótulos do produto saem para o tráfego. */

@@ -1,5 +1,7 @@
 "use client";
 
+import { track } from "@/lib/analytics/track-client";
+
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -111,6 +113,7 @@ export function TimerClient() {
   }, [fase, totalMs]);
 
   function comecar() {
+    track("timer_iniciado", { tela: "timer" });
     setElapsed(0);
     baseRef.current = 0;
     inicioRef.current = Date.now();
@@ -126,6 +129,7 @@ export function TimerClient() {
     setFase("rodando");
   }
   function recomecar() {
+    track("timer_iniciado", { tela: "timer" });
     setElapsed(0);
     baseRef.current = 0;
     inicioRef.current = Date.now();

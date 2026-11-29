@@ -1,3 +1,5 @@
+import { comportamentoAtual } from "@/lib/analytics/uso-comportamento-admin";
+import { rotulosTrafego } from "@/lib/analytics/rotulos-trafego";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { createServiceRoleClient } from "@/lib/supabase/server";
 import { capitalizarNome } from "@/lib/nome";
@@ -13,7 +15,8 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminComportamentoPage() {
   await requireAdmin();
-  const d = await carregarComportamento(createServiceRoleClient());
+  const db = createServiceRoleClient();
+  const [d, uso] = await Promise.all([carregarComportamento(db), comportamentoAtual(db, new Date())]);
   const labelFam = (f: FamRow) => (f.nome ? capitalizarNome(f.nome) : `${f.id.slice(0, 8)}…`);
 
   return (
@@ -65,11 +68,23 @@ export default async function AdminComportamentoPage() {
         </div>
       </Bloco>
 
+      <Bloco titulo="Uso e retorno" desc="Contagens deste ambiente, incluindo contas de teste. O retorno considera visitas autenticadas em dois dias distintos, no horário de Brasília.">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <Stat label="Voltaram à Web (90 dias)" value={uso.retorno.voltaram} sub={`De ${uso.retorno.visitaram} famílias com visita registrada`} />
+          <Stat label="Timer iniciado (90 dias)" value={uso.timer} sub="Partidas registradas desde a instrumentação do botão Iniciar" />
+          <Stat label="Avatares com imagem" value={uso.avatares} sub="Avatares salvos neste momento" />
+          <Stat label="Demonstrações iniciadas (90 dias)" value={uso.demos} sub="Código verificado e sessão iniciada" />
+          <Stat label="Planos V5.1 salvos" value={uso.v51} />
+          <Stat label="Planos anteriores salvos" value={uso.antigos} />
+          <Stat label="Planos V5.1 com combinado confirmado" value={uso.combinados} sub="Confirmado pela família, inclusive em planos já encerrados" />
+        </div>
+      </Bloco>
+
       <div className="grid gap-6 lg:grid-cols-2">
         <Bloco titulo="Kolo Vivo — temas preenchidos" desc="Quantos membros têm cada domínio com conteúdo.">
           <BarList items={d.domRank} />
         </Bloco>
-        <Bloco titulo="Desafios mais recorrentes" desc="Áreas dos desafios registrados no diário (90d).">
+        <Bloco titulo="Desafios do Diário · histórico" desc="Áreas dos desafios registrados no diário (90d).">
           <BarList items={d.desafioRank} />
         </Bloco>
         <Bloco titulo="Lúdico — o que e quanto" desc="Total gerado e quantas famílias usaram.">
@@ -88,10 +103,10 @@ export default async function AdminComportamentoPage() {
           <BarList items={d.planoRank} />
         </Bloco>
         <Bloco titulo="Telas mais visitadas" desc="Do tracking novo — enche a partir do deploy.">
-          {d.telaRank.length ? <BarList items={d.telaRank} /> : <Vazio />}
+          {d.telaRank.length ? <BarList items={rotulosTrafego(d.telaRank)} /> : <Vazio />}
         </Bloco>
         <Bloco titulo="Features mais usadas" desc="Eventos de feature (registro, conversa, lúdico, plano…).">
-          {d.featureRank.length ? <BarList items={d.featureRank} /> : <Vazio />}
+          {d.featureRank.length ? <BarList items={rotulosTrafego(d.featureRank)} /> : <Vazio />}
         </Bloco>
       </div>
 

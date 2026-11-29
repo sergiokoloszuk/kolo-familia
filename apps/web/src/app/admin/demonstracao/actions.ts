@@ -2,7 +2,7 @@
 
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { createServiceRoleClient } from "@/lib/supabase/server";
-import { gerarConversacional } from "@/lib/ia/provider";
+import { geradorDemoComMedicao } from "@/lib/demo/uso-api";
 import { simularNoAdmin } from "@/lib/demo/servico";
 
 /**
@@ -17,14 +17,15 @@ export async function simularDemonstracao(entrada: {
   usarRascunho: boolean;
 }) {
   await requireAdmin();
+  const admin = createServiceRoleClient();
   return simularNoAdmin(
     {
-      admin: createServiceRoleClient(),
+      admin,
       // A simulação nunca envia WhatsApp: qualquer tentativa é erro de código.
       enviarWhatsApp: async () => {
         throw new Error("simulação do Admin não envia WhatsApp");
       },
-      gerar: gerarConversacional,
+      gerar: geradorDemoComMedicao(admin, "simulador"),
     },
     {
       historico: entrada.historico.filter((m) => m.papel === "pessoa" || m.papel === "ayla"),

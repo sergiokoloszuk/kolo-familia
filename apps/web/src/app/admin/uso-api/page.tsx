@@ -1,3 +1,4 @@
+import { ALERTA_ORCAMENTO, agruparCustos, diaBrasilia, lerChamadas, primeiroDiaMesBR } from "@/lib/analytics/uso-custos-admin";
 import { revalidatePath } from "next/cache";
 import { Eyebrow } from "@/components/brand/eyebrow";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -33,10 +34,6 @@ function fmtUSDCompact(v: number): string {
   });
 }
 
-function inicioDoMes(d: Date): Date {
-  return new Date(d.getFullYear(), d.getMonth(), 1);
-}
-
 function diasAtras(d: Date, n: number): Date {
   return new Date(d.getTime() - n * 86400_000);
 }
@@ -46,7 +43,7 @@ export default async function UsoApiPage() {
   const admin = createServiceRoleClient();
 
   const agora = new Date();
-  const inicioMes = inicioDoMes(agora);
+  const inicioMes = primeiroDiaMesBR(agora);
   const trintaDiasAtras = diasAtras(agora, 30);
   const seteDiasAtras = diasAtras(agora, 7);
 
@@ -55,7 +52,7 @@ export default async function UsoApiPage() {
     { data: snapshotsMes },
     { data: snapshots7d },
     { data: budgets },
-    { data: callsTrintaDias },
+    chamadas,
     { count: familiasTotal },
   ] = await Promise.all([
     admin
@@ -72,16 +69,15 @@ export default async function UsoApiPage() {
       .from("api_budgets")
       .select("provider, valor_usd")
       .eq("mes", inicioMes.toISOString().slice(0, 10)),
-    admin
-      .from("api_calls")
-      .select("provider, model, feature, family_account_id, custo_usd, created_at")
-      .gte("created_at", trintaDiasAtras.toISOString())
-      .order("created_at", { ascending: false })
-      .limit(50000),
+    lerChamadas(admin, new Date(Math.min(inicioMes.getTime(), trintaDiasAtras.getTime())), agora),
     admin
       .from("family_accounts")
       .select("id", { count: "exact", head: true }),
   ]);
+
+  const callsTrintaDias = chamadas.filter(c => Date.parse(c.created_at) >= trintaDiasAtras.getTime());
+  const mes = diaBrasilia(agora).slice(0, 7);
+  const grupos = agruparCustos(chamadas, mes, process.env.VERCEL_ENV === "preview");
 
   // Resumo por provider — gasto MTD + nosso (api_calls MTD) + budget
   const resumoProvider = new Map<
@@ -103,7 +99,7 @@ export default async function UsoApiPage() {
     const r = resumoProvider.get(b.provider as ProviderKey);
     if (r) r.budgetMes = Number(b.valor_usd ?? 0);
   }
-  for (const c of callsTrintaDias ?? []) {
+  for (const c of chamadas) {
     if (new Date(c.created_at as string) < inicioMes) continue;
     const r = resumoProvider.get(c.provider as ProviderKey);
     if (r) r.gastoNossoMtd += Number(c.custo_usd ?? 0);
@@ -206,11 +202,14 @@ export default async function UsoApiPage() {
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="font-heading text-3xl text-foreground">
-                  {fmtUSD(r.gastoProviderMtd)}
+                  {snapshotsMes?.some(s => s.provider === p.key) ? fmtUSD(r.gastoProviderMtd) : "Sem leitura do provedor"}
                 </div>
                 <div className="text-sm text-muted-foreground">
                   Nossa soma (api_calls): {fmtUSD(r.gastoNossoMtd)}
                 </div>
+                {r.budgetMes > 0 && Math.max(r.gastoNossoMtd, r.gastoProviderMtd) >= r.budgetMes * ALERTA_ORCAMENTO / 100 && (
+                  <p role="alert" className="rounded-lg bg-amber-100 p-2 font-semibold">Alerta de orçamento · o gasto registrado atingiu pelo menos {ALERTA_ORCAMENTO}% do orçamento mensal.</p>
+                )}
                 {sinalBudget ? (
                   <p className="text-xs text-muted-foreground">
                     Sem orçamento mensal cadastrado — use o formulário abaixo.
@@ -234,6 +233,17 @@ export default async function UsoApiPage() {
           );
         })}
       </section>
+
+      <Card><CardHeader><CardTitle>Tokens e custo por atividade e canal</CardTitle>
+        <CardDescription>Mês corrente e detalhe diário em Brasília. Valores estimados a partir das chamadas registradas. Chamadas sem marca de ambiente ficam separadas. Sem registro de demo, o custo dela ainda não está medido.</CardDescription>
+      </CardHeader><CardContent>
+        {["Mês", "Dias"].map(nivel => <details key={nivel} open={nivel === "Mês"}><summary className="cursor-pointer py-2 font-semibold">{nivel}</summary>
+          {grupos.length === 0 ? <p>Sem chamadas registradas neste mês.</p> : <div className="overflow-auto"><table className="w-full text-left text-sm">
+            <thead><tr>{["Período", "Recurso", "Origem", "Chamadas", "Tokens de entrada", "Tokens de saída", "Custo estimado"].map(col => <th key={col}>{col}</th>)}</tr></thead>
+            <tbody>{grupos.filter(g => (g.periodo === mes) === (nivel === "Mês")).map(g =>
+              <tr key={[g.periodo,g.recurso,g.fonte].join("|")} className="border-t"><td>{g.periodo}</td><td>{g.recurso}</td><td>{g.fonte}</td><td>{g.chamadas}</td><td>{g.entrada}</td><td>{g.saida}</td><td>{fmtUSDCompact(g.usd)}</td></tr>)}</tbody>
+          </table></div>}</details>)}
+      </CardContent></Card>
 
       {/* Custo médio por família */}
       <Card className="rounded-3xl">
@@ -419,7 +429,7 @@ async function salvarBudget(formData: FormData) {
   if (!["anthropic", "openai"].includes(provider)) return;
   if (!Number.isFinite(valor) || valor < 0) return;
 
-  const mes = inicioDoMes(new Date()).toISOString().slice(0, 10);
+  const mes = primeiroDiaMesBR(new Date()).toISOString().slice(0, 10);
   await admin.from("api_budgets").upsert(
     { provider, mes, valor_usd: valor },
     { onConflict: "provider,mes" },
