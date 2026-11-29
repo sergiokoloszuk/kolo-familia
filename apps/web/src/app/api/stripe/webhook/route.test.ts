@@ -39,6 +39,7 @@ function criarBanco(
     assinaturas: [],
     fiscal_alertas: [],
     black_friday_2026_participacoes: participacoesBlackFriday,
+    user_events: [],
   };
   let erroProgramado: { tabela: string; restantes: number; erro: ErroFalso } | null = null;
 
@@ -92,6 +93,11 @@ function criarBanco(
           tabelas[tabela].push({ ...novo });
         }
         return { data: novos.map((n) => ({ family_account_id: n.family_account_id })), error: null };
+      }
+      if (acao.tipo === "insert" && tabela === "user_events") {
+        // Analítico: sem chave única, cada insert é uma linha.
+        for (const novo of acao.novos ?? []) tabelas[tabela].push({ ...novo });
+        return { data: null, error: null };
       }
       if (acao.tipo === "insert" || acao.tipo === "upsert") {
         const novos = acao.novos ?? [];
@@ -663,6 +669,49 @@ describe("jornada sem teste: quem paga sem nunca ter tido linha ganha acesso", (
 // ============================================================
 // 12, 16. QUEM NÃO PAGOU, E QUEM NÃO DÁ PARA IDENTIFICAR
 // ============================================================
+
+describe("funil do dashboard: checkout aberto → pagou → acesso liberado", () => {
+  const eventos = (nome: string) => banco.tabelas.user_events.filter((e) => e.evento === nome);
+
+  it("checkout pago registra 'acesso_liberado'; a fatura registra 'pagamento_confirmado'", async () => {
+    banco = criarBanco([]);
+    registrarNoStripe("active");
+
+    await entregar(eventoCheckout({ id: "evt_ck" }));
+    await entregar(eventoFatura("invoice.payment_succeeded", 5490));
+
+    expect(eventos("acesso_liberado")).toHaveLength(1);
+    expect(eventos("acesso_liberado")[0]).toMatchObject({
+      family_account_id: FAMILIA,
+      detalhe: { stripe_event_id: "evt_ck", status: "active" },
+    });
+    expect(eventos("pagamento_confirmado")).toHaveLength(1);
+    expect(eventos("pagamento_confirmado")[0]).toMatchObject({
+      family_account_id: FAMILIA,
+      detalhe: { valor_centavos: 5490 },
+    });
+  });
+
+  it("checkout sem pagamento e fatura zerada não contam como pagou nem liberou", async () => {
+    banco = criarBanco([]);
+    registrarNoStripe("incomplete");
+
+    await entregar(eventoCheckout({ pago: false }));
+    await entregar(eventoFatura("invoice.payment_succeeded", 0));
+
+    expect(eventos("acesso_liberado")).toHaveLength(0);
+    expect(eventos("pagamento_confirmado")).toHaveLength(0);
+  });
+
+  it("escrita do acesso recusada: nada de 'acesso_liberado'", async () => {
+    banco.falharProxima("subscription_accesses", { message: "falha simulada" }, 5);
+
+    const r = await entregar(eventoCheckout());
+
+    expect(r.status).toBe(500);
+    expect(eventos("acesso_liberado")).toHaveLength(0);
+  });
+});
 
 describe("acesso não sai de graça", () => {
   it("sessão concluída sem pagamento não concede acesso", async () => {
