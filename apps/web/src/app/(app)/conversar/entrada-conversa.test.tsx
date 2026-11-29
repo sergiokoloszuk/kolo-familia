@@ -51,6 +51,8 @@ vi.mock("next/cache", () => ({ revalidatePath: () => undefined }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => { throw Error("Navegação não executada em SSR"); } }) }));
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => estado.cookieId ? { value: estado.cookieId } : undefined }) }));
 vi.mock("@/lib/auth/require-user", () => ({ loadFamilyContext: async () => ({ supabase: cliente(), family: { id: estado.familyId } }) }));
+vi.mock("@/lib/auth/require-admin", () => ({ requireAdmin: async () => ({ role: "admin_suporte" }) }));
+vi.mock("@/lib/plano-v51/repositorio", () => ({ listarPlanosV51: async () => [] }));
 vi.mock("@/components/video-guia", () => ({ VideoAjuda: () => null }));
 vi.mock("@/lib/analytics/track", () => ({ trackFeature: () => { throw Error("Analytics externo fora da prova"); } }));
 
@@ -78,30 +80,30 @@ beforeEach(() => {
 describe("entrada Web pelo chamador real Estratégias", () => {
   it("dois membros e nenhum contexto explícito não entram como primeiro filho", async () => {
     const html = renderToStaticMarkup(await EstrategiasPage({ searchParams: Promise.resolve({}) }));
-    expect(html).not.toContain(`value="${a}" selected=""`);
-    expect(html).toContain('value="" disabled="" selected=""');
+    expect(html).toContain("Escolha a criança para começar");
+    expect(html).not.toContain("Conversando sobre");
   });
   it("cookie inválido não escolhe o primeiro filho", async () => {
     estado.cookieId = novoId("cookie-antigo");
     const html = renderToStaticMarkup(await EstrategiasPage({ searchParams: Promise.resolve({}) }));
-    expect(html).not.toContain(`value="${a}" selected=""`);
-    expect(html).toContain('value="" disabled="" selected=""');
+    expect(html).toContain("Escolha a criança para começar");
+    expect(html).not.toContain("Conversando sobre");
   });
   it("cookie de membro válido continua sendo contexto explícito", async () => {
     estado.cookieId = b;
     const html = renderToStaticMarkup(await EstrategiasPage({ searchParams: Promise.resolve({}) }));
-    expect(html).toContain(`value="${b}" selected=""`);
+    expect(html).toContain("Conversando sobre Cais.");
   });
   it("deep link válido vence o cookie de outro membro", async () => {
     estado.cookieId = a;
     const html = renderToStaticMarkup(await EstrategiasPage({ searchParams: Promise.resolve({ membro: b }) }));
-    expect(html).toContain(`value="${b}" selected=""`);
-    expect(html).not.toContain(`value="${a}" selected=""`);
+    expect(html).toContain("Conversando sobre Cais.");
+    expect(html).not.toContain("Conversando sobre Brisa.");
   });
   it("membro único sem contexto continua legítimo no chamador real", async () => {
     estado.db!.linhas("membros_atipicos").splice(1);
     const html = renderToStaticMarkup(await EstrategiasPage({ searchParams: Promise.resolve({}) }));
-    expect(html).toContain(`value="${a}" selected=""`);
+    expect(html).toContain("Conversando sobre Brisa.");
   });
 });
 afterEach(() => { vi.unstubAllGlobals(); expect(estado.fetches).toBe(0); });

@@ -16,6 +16,8 @@ export default async function DesenvolvimentoPage({ searchParams }: { searchPara
   ]);
   if (error || erroPerfil) return <p>Não foi possível carregar o contexto. Tente novamente.</p>;
   const { plano, membro, tema } = await searchParams;
-  const membroInicialId = membro || await lerCriancaAtivaId() || undefined;
+  const solicitado = membro || await lerCriancaAtivaId();
+  const membroInicialId = membros?.find(m => m.id === solicitado)?.id ??
+    (membros?.length === 1 ? membros[0].id : undefined);
   return <><p className="mb-4 rounded-xl bg-amber-50 p-4 text-sm">Prévia do Plano de Desenvolvimento · acesso da equipe</p><PlanoConectado familyId={family.id} nome={perfil?.como_chamar || perfil?.nome_mae || "vamos conversar"} membros={(membros ?? []).map(m => ({ id: m.id, nome: m.nome, cadastro: m.perfil?.trim() ? [{ texto: m.perfil, origem: "Cadastro do membro" }] : [] }))} planos={planos} planoInicialId={plano} membroInicialId={membroInicialId} temaInicial={tema} /></>;
 }
