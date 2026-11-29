@@ -1,0 +1,33 @@
+"use client";
+
+import { PlanoV51, type ServicosPlanoV51 } from "@/components/plano-v51/plano-v51";
+import type { MembroPlano, PlanoV51 as Plano } from "@/lib/plano-v51/dominio";
+import { iniciarPlanoAction, registrarEventosAction, conversarNoPlanoAction } from "./actions";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { selecionarCriancaAtiva } from "../../crianca-actions";
+import { escopoDasCriancas, useTrocaCrianca } from "../../crianca-em-troca";
+
+const servicos: ServicosPlanoV51 = {
+  preparar: async () => { throw new Error("A criação deve ser confirmada pelo servidor."); },
+  iniciar: iniciarPlanoAction,
+  persistir: registrarEventosAction,
+  conversar: p => conversarNoPlanoAction({ membroId: p.membroId, planoId: p.plano?.id, texto: p.texto, mensagens: p.mensagens }),
+};
+export function PlanoConectado(props: { familyId: string; nome: string; membros: MembroPlano[]; planos: Plano[]; planoInicialId?: string; membroInicialId?: string; temaInicial?: string }) {
+  const troca = useTrocaCrianca();
+  const [versaoDeEntrada] = useState(troca.versao);
+  const router = useRouter();
+  const trocaDaFamilia = troca.escopo === escopoDasCriancas(props.membros.map(m => m.id));
+  if (trocaDaFamilia && troca.pendente) return <p role="status">Carregando os planos da criança escolhida…</p>;
+  const trocouNaBarra = trocaDaFamilia && troca.gravada && troca.versao !== versaoDeEntrada;
+  return <PlanoV51 {...props} key={trocouNaBarra ? troca.versao : versaoDeEntrada}
+    membroInicialId={trocouNaBarra ? troca.destinoId ?? undefined : props.membroInicialId}
+    planoInicialId={trocouNaBarra ? undefined : props.planoInicialId}
+    temaInicial={trocouNaBarra ? undefined : props.temaInicial}
+    planosIniciais={props.planos} servicos={servicos}
+    selecionarMembro={async id => {
+      await selecionarCriancaAtiva(id);
+      if (window.location.search) router.replace("/planos/desenvolvimento");
+    }} />;
+}
