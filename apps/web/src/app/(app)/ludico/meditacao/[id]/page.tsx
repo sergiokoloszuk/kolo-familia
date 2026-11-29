@@ -65,7 +65,7 @@ export default async function MeditacaoView({
       <AjustarMeditacao meditacaoId={med.id as string} />
 
       <article className="whitespace-pre-wrap font-heading text-lg leading-relaxed text-foreground md:text-xl">
-        {med.roteiro as string}
+        {(med.roteiro as string).replace(/\b([Cc])ostas(inhas)\b/g, "$1ost$2")}
       </article>
 
       <div className="flex items-center justify-between border-t border-foreground/[0.06] pt-4 print:hidden">

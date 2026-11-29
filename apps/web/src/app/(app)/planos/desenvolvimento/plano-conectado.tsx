@@ -6,7 +6,7 @@ import { iniciarPlanoAction, registrarEventosAction, conversarNoPlanoAction } fr
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { selecionarCriancaAtiva } from "../../crianca-actions";
-import { escopoDasCriancas, useTrocaCrianca } from "../../crianca-em-troca";
+import { cancelarTrocaCrianca, confirmarCookieDaTroca, escopoDasCriancas, iniciarTrocaCrianca, useTrocaCrianca } from "../../crianca-em-troca";
 
 const servicos: ServicosPlanoV51 = {
   preparar: async () => { throw new Error("A criação deve ser confirmada pelo servidor."); },
@@ -18,7 +18,8 @@ export function PlanoConectado(props: { familyId: string; nome: string; membros:
   const troca = useTrocaCrianca();
   const [versaoDeEntrada] = useState(troca.versao);
   const router = useRouter();
-  const trocaDaFamilia = troca.escopo === escopoDasCriancas(props.membros.map(m => m.id));
+  const escopo = escopoDasCriancas(props.membros.map(m => m.id));
+  const trocaDaFamilia = troca.escopo === escopo;
   if (trocaDaFamilia && troca.pendente) return <p role="status">Carregando os planos da criança escolhida…</p>;
   const trocouNaBarra = trocaDaFamilia && troca.gravada && troca.versao !== versaoDeEntrada;
   return <PlanoV51 {...props} key={trocouNaBarra ? troca.versao : versaoDeEntrada}
@@ -27,7 +28,16 @@ export function PlanoConectado(props: { familyId: string; nome: string; membros:
     temaInicial={trocouNaBarra ? undefined : props.temaInicial}
     planosIniciais={props.planos} servicos={servicos}
     selecionarMembro={async id => {
-      await selecionarCriancaAtiva(id);
-      if (window.location.search) router.replace("/planos/desenvolvimento");
+      const versao = iniciarTrocaCrianca(escopo, id);
+      if (versao === null) return;
+      try {
+        await selecionarCriancaAtiva(id);
+        confirmarCookieDaTroca(versao);
+        if (window.location.search) router.replace("/planos/desenvolvimento");
+        else router.refresh();
+      } catch (erro) {
+        cancelarTrocaCrianca(versao, props.membroInicialId ?? "");
+        throw erro;
+      }
     }} />;
 }

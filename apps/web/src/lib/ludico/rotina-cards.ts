@@ -53,7 +53,7 @@ export type GerarCardsRotinaParams = {
   /** Identidade e versão devolvidas pela reserva do chamador. */
   membroAtipicoId?: string | null;
   geracaoIniciadaEm?: string;
-  /** Retry usa somente o desenho/cena já persistidos, nunca o avatar atual. */
+  /** Retry conserva a referência original; um passo novo pode ainda não ter cena. */
   tarefaAlvoId?: string;
   retomar?: boolean;
 };
@@ -216,33 +216,39 @@ export async function gerarEConfirmarCardsRotina(
 
     const temArte = tarefas.some(t => t.imagem_url);
     const estrito = Boolean(params.tarefaAlvoId || (params.retomar && temArte));
-    const cenasDisponiveis = tarefas.every(t => t.cena?.trim() && t.nome_tematico?.trim());
-    if (estrito && (!rotina.mascote_url || !cenasDisponiveis)) {
+    const cenasDisponiveis = indices.every(i => tarefas[i].cena?.trim() && tarefas[i].nome_tematico?.trim());
+    if (estrito && !rotina.mascote_url) {
       throw new Error("Falta a referência original deste cartão. Confira o tema da rotina antes de tentar novamente.");
     }
     if (rotina.mascote_url) conferirImagemDaFamilia(rotina.mascote_url);
     if (params.referenciaUrl) conferirImagemDaFamilia(params.referenciaUrl);
     const reutilizarRoteiro = Boolean(cenasDisponiveis && (params.retomar || params.preservarArte || params.tarefaAlvoId));
+    // Complementar uma rotina pronta não recria os cartões já salvos. Somente
+    // passos sem cena/nome recebem roteiro; a referência visual continua a mesma.
+    const indicesRoteiro = estrito
+      ? indices.filter(i => !tarefas[i].cena?.trim() || !tarefas[i].nome_tematico?.trim())
+      : tarefas.map((_t, i) => i);
     const gerado = reutilizarRoteiro ? null : await runtime.gerarRoteiro(
       {
         tema: params.tema,
-        atividades: params.atividades,
+        atividades: indicesRoteiro.map(i => params.atividades[i]),
         idade: membroDaGeracao ? params.idade : null,
         nomeRotina: params.nomeRotina,
         usarAvatar: Boolean(membroDaGeracao && params.usarAvatar),
       },
       { supabase, family_account_id: params.familyAccountId },
     );
-    if (gerado && (gerado.cards.length !== tarefas.length || gerado.cards.some((c, i) => c.atividade !== tarefas[i].texto))) {
+    if (gerado && (gerado.cards.length !== indicesRoteiro.length || gerado.cards.some((c, i) => c.atividade !== tarefas[indicesRoteiro[i]].texto))) {
       throw new Error("O roteiro não corresponde às etapas desta rotina.");
     }
+    const cardsNovos = new Map(indicesRoteiro.map((i, j) => [i, gerado?.cards[j]]));
     const roteiro = {
-      historia: reutilizarRoteiro ? (rotina.historia ?? "") : gerado!.historia,
-      mascote: reutilizarRoteiro ? "personagem já salvo na rotina" : gerado!.mascote,
+      historia: reutilizarRoteiro || estrito ? (rotina.historia ?? "") : gerado!.historia,
+      mascote: reutilizarRoteiro || estrito ? "personagem já salvo na rotina" : gerado!.mascote,
       cards: tarefas.map((t, i) => ({
         atividade: t.texto,
-        nome_tematico: t.nome_tematico?.trim() || gerado!.cards[i].nome_tematico,
-        cena: t.cena?.trim() || gerado!.cards[i].cena,
+        nome_tematico: t.nome_tematico?.trim() || cardsNovos.get(i)?.nome_tematico || t.texto,
+        cena: t.cena?.trim() || cardsNovos.get(i)?.cena || "",
       })),
     };
 

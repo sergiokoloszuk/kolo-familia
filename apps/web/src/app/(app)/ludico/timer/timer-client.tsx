@@ -7,7 +7,7 @@ import { Pause, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const DURACOES = [5, 10, 15, 20, 30];
+const DURACOES = [1, 2, 3, 5, 10, 15, 20, 30];
 const DEPOIS_SUGESTOES = ["jantar", "dormir", "tomar banho", "guardar os brinquedos", "ir pra escola"];
 
 type Fase = "setup" | "antecipacao" | "rodando" | "pausado" | "fim";

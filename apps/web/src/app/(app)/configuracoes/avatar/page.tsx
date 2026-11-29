@@ -29,7 +29,7 @@ export default async function AvataresIndexPage() {
   const { data: membros } = await supabase
     .from("membros_atipicos")
     .select(
-      "id, nome, data_nascimento, perfil, avatares_membros_atipicos(id, imagem_url, estilo, descricao_textual, selecionado, created_at)",
+      "id, nome, data_nascimento, idade, perfil, avatares_membros_atipicos(id, imagem_url, estilo, descricao_textual, selecionado, created_at)",
     )
     .eq("family_account_id", familyId)
     .eq("ativo", true)
@@ -52,7 +52,8 @@ export default async function AvataresIndexPage() {
         selecionado: Boolean(a.selecionado),
       }));
 
-      const idade = idadeAnos(m.data_nascimento);
+      const idadeRegistrada = typeof m.idade === "number" && Number.isInteger(m.idade) && m.idade >= 0 && m.idade <= 120 ? m.idade : null;
+      const idade = idadeAnos(m.data_nascimento) ?? idadeRegistrada;
       const base = avs[0];
       const d = (base?.descricao_textual ?? {}) as Partial<AvatarDescricao>;
 
@@ -84,7 +85,7 @@ export default async function AvataresIndexPage() {
       return {
         id: m.id as string,
         nome: m.nome as string,
-        subtitulo: `${idade} anos · ${m.perfil}`,
+        subtitulo: [idade !== null ? `${idade} anos` : null, m.perfil].filter(Boolean).join(" · "),
         avatares,
         inicialCriar,
         inicialEditar,

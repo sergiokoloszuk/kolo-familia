@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Check, ChevronDown, LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { selecionarCriancaAtiva } from "./crianca-actions";
@@ -28,6 +28,7 @@ export function SeletorCrianca({
   variant?: "screen" | "sidebar";
 }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [pending, start] = useTransition();
   const [erro, setErro] = useState<string | null>(null);
@@ -59,7 +60,11 @@ export function SeletorCrianca({
     start(async () => {
       try {
         await selecionarCriancaAtiva(id);
-        router.refresh();
+        if (/^\/ludico\/rotinas\/[\da-f-]{36}\/?$/i.test(pathname)) {
+          router.replace("/ludico/rotinas");
+        } else {
+          router.refresh();
+        }
         confirmarCookieDaTroca(versao);
       } catch {
         cancelarTrocaCrianca(versao, ativa.id);

@@ -686,9 +686,11 @@ export async function gerarCardsVisuais(
       return { ok: true };
     }
     const mascoteSalvo = (rotina.mascote_url as string | null) ?? null;
-    const retomar = Boolean(tarefaId) || (mesmoTema && rotina.cards_status === "erro" && Boolean(mascoteSalvo));
+    const complementar = mesmoTema && !usarAvatar && !avatarId && Boolean(mascoteSalvo)
+      && tarefas.some((t) => t.imagem_url) && tarefas.some((t) => !t.imagem_url);
+    const retomar = Boolean(tarefaId) || complementar || (mesmoTema && rotina.cards_status === "erro" && Boolean(mascoteSalvo));
     const temaParaRoteiro = retomar ? temaSalvo : tema.trim() || (usarAvatar ? "do dia a dia" : "");
-    if (retomar && (!mascoteSalvo || !temaParaRoteiro || (alvo && !alvo.cena))) {
+    if (retomar && (!mascoteSalvo || !temaParaRoteiro)) {
       return { ok: false, error: "Faltou salvar o personagem ou a cena desta geração. Confira o tema e gere os cartões da rotina para recuperar esse contexto." };
     }
     if (!retomar && !usarAvatar && temaParaRoteiro.length < 2) {

@@ -5,7 +5,7 @@ import {BancoMemoria} from '@/lib/ayla/__harness/banco-memoria';
 
 // Harness de handlers e snapshots cliente, sem DOM/hidratação ou banco externo.
 const h=vi.hoisted(()=>({slots:[] as unknown[],cursor:0,pendentes:[] as Promise<unknown>[],
-  refresh:vi.fn(),push:vi.fn(),criar:vi.fn(),selecionar:vi.fn(),
+  refresh:vi.fn(),push:vi.fn(),replace:vi.fn(),pathname:'/ludico/rotinas',criar:vi.fn(),selecionar:vi.fn(),
   db:null as unknown as BancoMemoria,ativa:'qa-a'}));
 vi.mock('react',async()=>{const real=await vi.importActual<typeof import('react')>('react');return {...real,
   useState:(initial:unknown)=>{const i=h.cursor++;if(!(i in h.slots))h.slots[i]=typeof initial==='function'?(initial as ()=>unknown)():initial;return[h.slots[i],(value:unknown)=>{h.slots[i]=typeof value==='function'?(value as (v:unknown)=>unknown)(h.slots[i]):value;}];},
@@ -13,7 +13,7 @@ vi.mock('react',async()=>{const real=await vi.importActual<typeof import('react'
   useTransition:()=>[false,(fn:()=>Promise<unknown>)=>{h.pendentes.push(fn());}],
   useSyncExternalStore:(_subscribe:unknown,getSnapshot:()=>unknown)=>getSnapshot(),
 };});
-vi.mock('next/navigation',()=>({useRouter:()=>({refresh:h.refresh,push:h.push})}));
+vi.mock('next/navigation',()=>({useRouter:()=>({refresh:h.refresh,push:h.push,replace:h.replace}),usePathname:()=>h.pathname}));
 vi.mock('@/app/(app)/crianca-actions',()=>({selecionarCriancaAtiva:h.selecionar}));
 vi.mock('@/app/(app)/ludico/rotinas/actions',()=>({criarRotinaVisual:h.criar}));
 vi.mock('@/lib/auth/require-user',()=>({loadFamilyContext:async()=>({supabase:h.db.cliente(),family:{id:'qa-family'}})}));
@@ -25,6 +25,7 @@ import {SeletorCrianca} from '@/app/(app)/seletor-crianca';
 import RotinasPage from '@/app/(app)/ludico/rotinas/page';
 import {cancelarTrocaCrianca,confirmarCookieDaTroca,confirmarTelaDaCrianca,escopoDasCriancas,iniciarTrocaCrianca,useTrocaCrianca} from '@/app/(app)/crianca-em-troca';
 import {ConteudoDaCrianca} from '@/app/(app)/ludico/rotinas/conteudo-crianca';
+import DetalheDaRotina from '@/app/(app)/ludico/rotinas/[id]/layout';
 
 type Node={type?:unknown;props?:Record<string,unknown>};
 function all(v:unknown):Node[]{if(!v||typeof v!=='object')return[];if(Array.isArray(v))return v.flatMap(all);const n=v as Node;return[n,...all(n.props?.children)];}
@@ -49,6 +50,28 @@ beforeEach(()=>{cancelarTrocaCrianca(useTrocaCrianca().versao,'qa-a');h.slots=[]
  h.db.semear('rotina_tarefas',[]);vi.stubGlobal('fetch',vi.fn(()=>{throw Error('REDE_PROIBIDA');}));});
 
 describe('regressões reportadas no Preview',()=>{
+ it('oculta o detalhe imediatamente e sai para a lista após gravar a criança escolhida',async()=>{
+   h.pathname='/ludico/rotinas/01234567-89ab-4cde-8123-456789abcdef';
+   let gravou!:()=>void;
+   h.selecionar.mockImplementation(()=>new Promise<void>(resolve=>{gravou=resolve;}));
+   const detalhe=()=>{h.cursor=0;return renderToStaticMarkup(DetalheDaRotina({children:'Rotina A'}));};
+   try {
+     expect(detalhe()).toContain('Rotina A');
+     const estadoDetalhe=h.slots;
+     selecionar('qa-b','sidebar');
+     h.slots=estadoDetalhe;
+     expect(detalhe()).not.toContain('Rotina A');
+     expect(h.replace).not.toHaveBeenCalled();
+     gravou();
+     await Promise.all(h.pendentes);
+     expect(h.replace).toHaveBeenCalledWith('/ludico/rotinas');
+     confirmarTelaDaCrianca(escopoDasCriancas(criancas.map(c=>c.id)),'qa-b');
+     expect(detalhe()).toContain('Carregando');
+   } finally {
+     h.pathname='/ludico/rotinas';
+     h.replace.mockClear();
+   }
+ });
  it('colar onze linhas no primeiro campo envia onze etapas, não uma linha truncada',async()=>{colar(form(),passos.join('\n'));const enviado=await gerar();expect(enviado.passos).toEqual(passos);});
  it('enquanto troca A por B, o payload ainda de A não mostra sua lista nem seu formulário',async()=>{selecionar('qa-b');const html=await pagina();expect(html).not.toContain('ROTINA_PRIVADA_A');expect(html).not.toContain('id="rv-passo-0"');expect(html).toContain('Carregando');});
 });
