@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
 import { inserirPlanoV51, gravarEventosPlano, lerPlano, listarPlanosV51 } from "./repositorio";
 import { conteudoDemonstrativo } from "./demonstracao";
@@ -37,7 +37,7 @@ function banco() {
     };
     const query = {
       select() { return query; }, eq(k: string, v: unknown) { filtros.push(["eq", k, v]); return query; },
-      contains(k: string, v: unknown) { filtros.push(["contains", k, v]); return query; }, order() { return query; }, limit() { return query; },
+      contains(k: string, v: string) { filtros.push(["contains", k, JSON.parse(v)]); return query; }, order() { return query; }, limit() { return query; },
       insert(p: Row) { op = "insert"; payload = p; return query; }, update(p: Row) { op = "update"; payload = p; return query; },
       maybeSingle: async () => executar(true), single: async () => executar(true),
       then(resolve: (r: ReturnType<typeof executar>) => unknown) { return Promise.resolve(executar(false)).then(resolve); },
@@ -52,6 +52,18 @@ async function novo(b: ReturnType<typeof banco>, id = randomUUID(), child = memb
 const lote = (id: string, revisao = 0) => ({ planoId: id, membroId, revisao, eventos: [{ id: randomUUID(), acao: { tipo: "avancar" } }] });
 
 describe("Plano V5.1 — escrita e leitura controladas, sem produção", () => {
+  it("envia ao PostgREST um filtro de contenção JSONB válido na listagem", async () => {
+    let filtro: string | null = null;
+    const db = createClient("http://localhost:54321", "teste-sem-valor", {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: { fetch: async (input) => {
+        filtro = new URL(String(input)).searchParams.get("secoes");
+        return Response.json([]);
+      } },
+    });
+    await listarPlanosV51(db, familyId);
+    expect(filtro).toBe("cs." + JSON.stringify([{ tipo: MARCADOR_V51 }]));
+  });
   it("grava em planos.secoes existente, lê de volta e retoma estado", async () => {
     const b = banco(), p = await novo(b), a = lote(p.id);
     const salvo = await gravarEventosPlano(b.db, familyId, a, agora);

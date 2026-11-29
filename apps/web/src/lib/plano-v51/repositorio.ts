@@ -15,7 +15,7 @@ export async function lerPlano(db: SupabaseClient, familyId: string, membroId: s
   return conferir(data as Linha, familyId, membroId);
 }
 export async function listarPlanosV51(db: SupabaseClient, familyId: string): Promise<PlanoV51[]> {
-  const { data, error } = await db.from("planos").select(CAMPOS).eq("family_account_id", familyId).contains("secoes", [{ tipo: MARCADOR_V51 }]).order("created_at", { ascending: false }).limit(100);
+  const { data, error } = await db.from("planos").select(CAMPOS).eq("family_account_id", familyId).contains("secoes", JSON.stringify([{ tipo: MARCADOR_V51 }])).order("created_at", { ascending: false }).limit(100);
   if (error) throw new Error("Não foi possível carregar seus planos. Tente novamente.");
   return ((data ?? []) as Linha[]).map(l => conferir(l, familyId));
 }
@@ -48,7 +48,7 @@ export async function gravarEventosPlano(db: SupabaseClient, familyId: string, i
   proximo = { ...proximo, revisao: anterior.revisao + 1 };
   const { data, error } = await db.from("planos").update({ secoes: secoesDoPlano(proximo) })
     .eq("id", lote.planoId).eq("family_account_id", familyId).eq("membro_atipico_id", lote.membroId)
-    .contains("secoes", [{ tipo: MARCADOR_V51, revisao: anterior.revisao }]).select("id").maybeSingle();
+    .contains("secoes", JSON.stringify([{ tipo: MARCADOR_V51, revisao: anterior.revisao }])).select("id").maybeSingle();
   if (error) throw new Error("Não consegui confirmar a gravação. Sua tentativa não foi marcada como salva.");
   const lido = await lerPlano(db, familyId, lote.membroId, lote.planoId);
   if (!data && lote.eventos.every(e => lido.eventos.some(a => a.id === e.id))) return lido;
