@@ -212,6 +212,17 @@ export function CriarRotinaVisual({
               <input
                 value={valor}
                 onChange={(e) => escrever(i, e.target.value)}
+                onPaste={(e) => {
+                  const texto = e.clipboardData.getData("text/plain");
+                  if (passosDoTexto(texto).length <= 1) return;
+                  // O input remove quebras e trunca antes do onChange. Leia o
+                  // clipboard original para manter cada etapa e a seleção.
+                  e.preventDefault();
+                  const campo = e.currentTarget;
+                  const inicio = campo.selectionStart ?? campo.value.length;
+                  const fim = campo.selectionEnd ?? inicio;
+                  escrever(i, campo.value.slice(0, inicio) + texto + campo.value.slice(fim));
+                }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
                     e.preventDefault();

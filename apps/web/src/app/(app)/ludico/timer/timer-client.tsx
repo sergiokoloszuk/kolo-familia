@@ -1,11 +1,13 @@
 "use client";
 
+import { track } from "@/lib/analytics/track-client";
+
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const DURACOES = [5, 10, 15, 20, 30];
+const DURACOES = [1, 2, 3, 5, 10, 15, 20, 30];
 const DEPOIS_SUGESTOES = ["jantar", "dormir", "tomar banho", "guardar os brinquedos", "ir pra escola"];
 
 type Fase = "setup" | "antecipacao" | "rodando" | "pausado" | "fim";
@@ -111,6 +113,7 @@ export function TimerClient() {
   }, [fase, totalMs]);
 
   function comecar() {
+    track("timer_iniciado", { tela: "timer" });
     setElapsed(0);
     baseRef.current = 0;
     inicioRef.current = Date.now();
@@ -126,6 +129,7 @@ export function TimerClient() {
     setFase("rodando");
   }
   function recomecar() {
+    track("timer_iniciado", { tela: "timer" });
     setElapsed(0);
     baseRef.current = 0;
     inicioRef.current = Date.now();

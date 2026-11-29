@@ -188,3 +188,18 @@ export async function loadActiveSkills(
   if (error) throw new Error(`Falha ao carregar skills: ${error.message}`);
   return (data ?? []) as SkillRow[];
 }
+
+/** Reaproveita a classificação existente; na lacuna, lentes transversais reais. */
+export function selecionarSkillsParaConversa(
+  input: string,
+  skills: readonly SkillRow[],
+  nomesClassificados: readonly string[] = [],
+): SkillRow[] {
+  const porNome = new Map(skills.map((skill) => [skill.name, skill]));
+  const classificadas = [...new Set(nomesClassificados)]
+    .flatMap((nome) => porNome.has(nome) ? [porNome.get(nome)!] : []);
+  if (classificadas.length) return classificadas;
+  const claras = routeSkills(input, [...skills]).filter((s) => s.matchedKeywords.length > 0);
+  if (claras.length) return claras.map((s) => s.skill);
+  return skills.filter((s) => ["comunicacao", "emocional", "rotina", "sensorial"].includes(s.name));
+}

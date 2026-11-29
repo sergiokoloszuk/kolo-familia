@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
-import { Check, ChevronDown } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { Check, ChevronDown, LoaderCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { selecionarCriancaAtiva } from "./crianca-actions";
+import { cancelarTrocaCrianca, confirmarCookieDaTroca, confirmarTelaDaCrianca, escopoDasCriancas, iniciarTrocaCrianca, useTrocaCrianca } from "./crianca-em-troca";
 
 type Crianca = { id: string; nome: string };
 
@@ -27,9 +28,17 @@ export function SeletorCrianca({
   variant?: "screen" | "sidebar";
 }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [pending, start] = useTransition();
+  const [erro, setErro] = useState<string | null>(null);
   const ref = useRef<HTMLDivElement>(null);
+  const troca = useTrocaCrianca();
+  const escopo = escopoDasCriancas(criancas.map((c) => c.id));
+
+  useEffect(() => {
+    confirmarTelaDaCrianca(escopo, ativaId);
+  }, [escopo, ativaId, troca.versao, troca.gravada]);
 
   useEffect(() => {
     function onDoc(e: MouseEvent) {
@@ -45,24 +54,40 @@ export function SeletorCrianca({
   function escolher(id: string) {
     setOpen(false);
     if (id === ativa.id) return;
+    const versao = iniciarTrocaCrianca(escopo, id);
+    if (versao == null) return;
+    setErro(null);
     start(async () => {
-      await selecionarCriancaAtiva(id);
-      router.refresh();
+      try {
+        await selecionarCriancaAtiva(id);
+        if (/^\/ludico\/rotinas\/[\da-f-]{36}\/?$/i.test(pathname)) {
+          router.replace("/ludico/rotinas");
+        } else {
+          router.refresh();
+        }
+        confirmarCookieDaTroca(versao);
+      } catch {
+        cancelarTrocaCrianca(versao, ativa.id);
+        setErro("Não foi possível trocar agora. Tente novamente.");
+      }
     });
   }
 
   const isSidebar = variant === "sidebar";
+  const carregando = pending || (troca.pendente && troca.escopo === escopo);
+  const destino = troca.escopo === escopo ? criancas.find((c) => c.id === troca.destinoId) : null;
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative min-w-0 max-w-full">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        disabled={pending}
+        disabled={carregando}
+        aria-busy={carregando}
         aria-haspopup="listbox"
         aria-expanded={open}
         className={cn(
-          "flex w-full items-center gap-2.5 rounded-2xl transition-colors disabled:opacity-60",
+          "flex min-h-11 min-w-11 w-full items-center gap-2.5 rounded-2xl transition-colors disabled:opacity-60",
           isSidebar
             ? "bg-kolo-lilas-bg-2/60 px-3 py-2.5 hover:bg-kolo-lilas-bg-2"
             : "border border-brand-purple/20 bg-white px-3 py-1.5 hover:border-brand-purple/40",
@@ -81,12 +106,17 @@ export function SeletorCrianca({
           {!isSidebar && (
             <span className="mr-1 text-xs text-muted-foreground">Sobre:</span>
           )}
-          <span className={cn("font-semibold text-foreground", isSidebar ? "text-sm" : "text-sm")}>
+          <span className="whitespace-normal break-words text-sm font-semibold text-foreground">
             {ativa.nome}
           </span>
         </span>
-        <ChevronDown className="size-3.5 shrink-0 text-muted-foreground/70" aria-hidden />
+        {carregando
+          ? <LoaderCircle className="size-4 shrink-0 animate-spin text-brand-purple motion-reduce:animate-none" aria-hidden />
+          : <ChevronDown className="size-3.5 shrink-0 text-muted-foreground/70" aria-hidden />}
       </button>
+      {carregando && <p role="status" aria-live="polite" className="mt-1 whitespace-normal break-words text-xs text-brand-purple">
+        {destino ? `Carregando ${destino.nome}…` : "Carregando…"}
+      </p>}
 
       {open && (
         <div
@@ -101,9 +131,10 @@ export function SeletorCrianca({
                 type="button"
                 role="option"
                 aria-selected={ativo}
+                disabled={carregando}
                 onClick={() => escolher(c.id)}
                 className={cn(
-                  "flex w-full items-center gap-2 px-3 py-2 text-left text-sm transition-colors hover:bg-kolo-lilas-bg-2/60",
+                  "flex min-h-11 min-w-11 w-full items-center gap-2 px-3 py-2 text-left text-sm transition-colors hover:bg-kolo-lilas-bg-2/60",
                   ativo ? "font-semibold text-brand-purple" : "text-foreground",
                 )}
               >
@@ -113,13 +144,14 @@ export function SeletorCrianca({
                 >
                   {c.nome[0]?.toUpperCase() ?? "?"}
                 </span>
-                <span className="flex-1">{c.nome}</span>
+                <span className="min-w-0 flex-1 whitespace-normal break-words">{c.nome}</span>
                 {ativo && <Check className="size-4 text-brand-purple" aria-hidden />}
               </button>
             );
           })}
         </div>
       )}
+      {erro && <p role="alert" className="mt-2 text-sm text-destructive">{erro}</p>}
     </div>
   );
 }

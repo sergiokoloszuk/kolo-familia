@@ -1,0 +1,278 @@
+{
+  "base": "5e160b82a26f47dc3ab74228fd682358a89038cf",
+  "branch": "codex/release-ludico-plano-familia",
+  "arquivos": [
+    {
+      "arquivo": "apps/web/src/app/(app)/configuracoes/avatar/[id]/page.tsx",
+      "sha256": "3d6b82e15a4517a8714c2a21b417a1643b3b45567bf5a14566ce30a457d972ef"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/configuracoes/avatar/page.tsx",
+      "sha256": "0a0b37f77de8599ec7737437def60e20986a37f76b3f3dbe4d5c0c390e7f5a40"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/estrategias/page.tsx",
+      "sha256": "753ee3c3f3e22798a85aeb2552258cba1a366914a0ca834e1e8e7965d754384a"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/evolucao/registros/page.tsx",
+      "sha256": "9cee56ffebb7c85b7187461d547f64dec3e160106bb818937d5694e728c2db19"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/meditacao/[id]/page.tsx",
+      "sha256": "c28bdede0bafc67e7c520ef69a5b4781b1c048f0076e9775ccad9359bacba115"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/page.tsx",
+      "sha256": "60dc4cf5ec2e9c3e0c94853af8a8b96ed8adeda1ba9b59e790417c3688b0a77d"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/rotinas/[id]/page.tsx",
+      "sha256": "a75e390c6b3960e64b7420e08985c0f1a6f5a6eb83fd563ce6f2c6b6aec1cf54"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/rotinas/[id]/rotina-editor.tsx",
+      "sha256": "369d2bae0a88dd153365d06c2e9477a68be0fe52b9ab0fb4de2ab3c8e6f0ae59"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/rotinas/actions.ts",
+      "sha256": "c391964b62613500cefecc6d7cdd44e5eba47a29fabe4113b3c470e58f5758c8"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/rotinas/criar-rotina-visual.tsx",
+      "sha256": "f1a447b222d6bfef72c74a8698a91cec621018b10bc08ec23cfc530f659c3fd8"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/rotinas/page.tsx",
+      "sha256": "9093f65dc03ac4aad8fa820d9b7ce5388d5ddaf5f792a392ae81b9a15a1b493a"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/timer/timer-client.tsx",
+      "sha256": "f2da56ec2c28f21e98676ac4a85a25e9b87a4fe823602fb56cea794f366a13f5"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/painel/atalhos-kolo.tsx",
+      "sha256": "b8405fb6e429e2a889be580eb3d2a3632572fafe5e7c908a7bd28455d0ebad0f"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/painel/page.tsx",
+      "sha256": "c00bb2fb3fcc17e483ed8a272682992e15fd05d8acb3c75b913ee46b98f582ad"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/planos/[id]/page.tsx",
+      "sha256": "8b45a86bb0f53040ffd65d810f9999f2c4d680f00ace1a3da8d94cc795fad381"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/planos/page.tsx",
+      "sha256": "936e9f937ad01b44aaa6183ff96f4e9273ce1ba71d4c68244e2febeba1ae5053"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/registrar/diario/page.tsx",
+      "sha256": "adec60e96bb03928f3c89f810f0abbcb364cdb86c5a373d239b69c09b3aeca88"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/seletor-crianca.tsx",
+      "sha256": "f5fe100ca20a1b1cc6f7dbcb5152ba825d8daa2161126162c70f3ac00913184c"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/sidebar.tsx",
+      "sha256": "7b3463d3702555a21ff3e438ee8a6f021fc1b74a6211efa4750745d78554d303"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/tour-guiado.tsx",
+      "sha256": "80b4f7e7b873598072886a9fe1b6a7c3302c4fd65c9a30799af1abeac415b7fb"
+    },
+    {
+      "arquivo": "apps/web/src/app/api/ludico/gerar-rotina/route.ts",
+      "sha256": "8f242f2088a591bf7fcfd2aa9d887ef35955e7cea275ae3cef1be4e36f6dbcb9"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/continuidade.ts",
+      "sha256": "b8ce4dd34b77e114937b209adab2d303b1537a8982ef47b71aff2ea8d7dcc91c"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/router.ts",
+      "sha256": "01ac11be4c267f8c395cb8c1b6c77fec3c65897f3549d60aee87548645949b22"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/gerar.ts",
+      "sha256": "480a67e8f53567d9e22a24c0f1c9685d89ed5eff884cc26361b367401873b85c"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/meditacao.ts",
+      "sha256": "dbc7f7f5cd152ec5d895eb3a384ba8a2b1eddffda8a4aa0fc9dcb0592318d3e6"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-cards.test.ts",
+      "sha256": "a7a766bcaf06089ca70f5ae08c4d63097d0139820302187bca3a1f3f1f27c9ba"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-cards.ts",
+      "sha256": "6217d12bec290145ff14b17ae0e2bc9d1170377c201f23b00ea1609b4959873c"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-visual.test.ts",
+      "sha256": "3993188ae21384f47861aa8df965ee3a1e7adaf1581da60c3427a81cfe3d0de7"
+    },
+    {
+      "arquivo": "docs/PENDENCIAS.md",
+      "sha256": "505ba445d9f6d6b19a9304767f7e36e0af5462679fb7efcd575c59ef8fa35873"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/crianca-em-troca.ts",
+      "sha256": "4a36ee4568971af710694be45eb232f2dd3ced5507c41363b8739a7773803ceb"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/historicos-plano.test.tsx",
+      "sha256": "c25cd1e9c3efcdab553d38208f8005b97d0341cf4eacc7ea12e3508a78a765b5"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/rotinas/[id]/layout.tsx",
+      "sha256": "d84c6ef0fe7d89dba0b1848639df5110041417113cea67ec2f0238f04c8de2e1"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/rotinas/conteudo-crianca.tsx",
+      "sha256": "243272628becd83ffadf2c5cf688a774f9779a87adbf3e91a2a9bc1639764a3c"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/navegacao-familia.test.tsx",
+      "sha256": "5a94ac7622ccb15b943b688a43bb06aea22db6705707ef85c45994d60dffcf06"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/painel/entrada-plano.test.tsx",
+      "sha256": "1e7ef8f2ed6d714b8037b655ab16f2c69f6d9765922cfb6da46170d3b828b476"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/painel/entrada-plano.tsx",
+      "sha256": "6a3fd0060c7fbda430d50a12c24c5098571e499a7c14ea44982038e02da5c495"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/planos/desenvolvimento/actions.test.ts",
+      "sha256": "cc0c2655b053f0d76eb4006eb8889cc92c947f45cd9add2ec94db586aa145c3c"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/planos/desenvolvimento/actions.ts",
+      "sha256": "0eb5d16f0590fb1cdb75441e762292d937b2792169cd8991e828f94dcea63ebc"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/planos/desenvolvimento/page.tsx",
+      "sha256": "097549eb5b7390afc3d84e47c5efa829b56c6a31b518608b5ce37de296ad8587"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/planos/desenvolvimento/plano-conectado.tsx",
+      "sha256": "0984eec5697bd798d6e9f4bb926d4d6491ba431b6a66a9bcb45fb0f98f9fcc01"
+    },
+    {
+      "arquivo": "apps/web/src/components/plano-v51/plano-v51.css",
+      "sha256": "1a5dde3d48996e88c41aaa998207163d7015bff5da6c41a9c3b6acef90a527db"
+    },
+    {
+      "arquivo": "apps/web/src/components/plano-v51/plano-v51.tsx",
+      "sha256": "d8cd22f2c4ea9c1eb360067544952c5bda5d11aeecfeeefb5fba5caffe86a1a4"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/risco-atual.ts",
+      "sha256": "2dbcb5cfc657b434e57cfda9465b50c67211ade3eeaf534c386a77aedfc541a5"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/gerar-persistencia.test.ts",
+      "sha256": "8dfbc03b148c9c44f96403846333a41e1b7efb375bec69dc2061352b1ef44c13"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-colagem-troca.test.tsx",
+      "sha256": "e24e2e093eb26f37a582d6e06715f20e99205658aff5025bfdb30ffd330f8cfc"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-edicao.test.tsx",
+      "sha256": "ff0d45008693571e7627428f19e28219186bba6eb78b98930343d6ad190fa84a"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-identidade.test.ts",
+      "sha256": "afcc1eb5a22b58690561e7f5410400a8579bf92a5eb0d1515781d87e07bb5451"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-tema-ui.test.tsx",
+      "sha256": "b1ed8dc931cd9dd813032283a53e57428053399b6e01510042bbd310a7f291d0"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-titulo-polling.test.tsx",
+      "sha256": "27329366d61675c5e2864b56b763feb324d44677c6eaa7a0c26e3fcbc16b0ed7"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/acesso.test.ts",
+      "sha256": "07103fa8c6be5b30894143972714adb445b672010c9c7bda9c16370ae27d1c9e"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/acesso.ts",
+      "sha256": "93ac713bc30c6b0550f6fbb6f1533647aa47f12cbd1a5e665dcf88aaaddb3cef"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/contrato.ts",
+      "sha256": "dbe51654080812b278e5b66e48e29b6c4d9da2b247d2fcf95b10ddeb126af38a"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/conversa.test.ts",
+      "sha256": "a778d24077a7b16768d426784b9e6e019f449e43a86deffdae8f2dd02ec014ca"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/conversa.ts",
+      "sha256": "cfc73dc5618d7a3a278490806687676d6d026095ad7d424e56cbaf628608ffe4"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/demonstracao.ts",
+      "sha256": "0cb79eabf430902e4d0393a9bbf73ca8dcd8ac51148d0df545d5803fddcffd54"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/dominio.test.ts",
+      "sha256": "67f849ce151c7182760d51220bf11aa6f2bb5f9d2e0830d8229e13c5fe32f594"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/dominio.ts",
+      "sha256": "6614e77f610f6004010717f56b2b7262614dabb4fff97b5c987778e0ac09c2a9"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/entrada.test.ts",
+      "sha256": "567fdc444fa6ba7514b6838266e5ea11469b3e6790507ba5e708c8eaddd5c283"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/entrada.ts",
+      "sha256": "a8593f87f56c65c5b7a38efd1385a0e7ac978f6d882b592795167ec9661c380f"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/gerador-integracao.test.ts",
+      "sha256": "9d90c92ad8ca18b3f4f81f5576a89dc7b2f14d74243bf71c025df45feab3e204"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/gerador.test.ts",
+      "sha256": "51379ee015c2dda45d958fc92330d544e6e5ded69564a3e65ebcbee25e6057b4"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/gerador.ts",
+      "sha256": "f1f48c05370fdc2a43c5f46643ed48135c45604ddadfacc2ca7d7cf08911ccb1"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/repositorio.test.ts",
+      "sha256": "775a921affb16ca0e75e8b75bc1ec0447ebf85ac9eecc012a99c873f11a4e3d9"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/repositorio.ts",
+      "sha256": "91032d7712180372b91a5aafec60f74993f7c6e16e9c9014602c30d270013602"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/seguranca-contraste.test.ts",
+      "sha256": "cafd41c822eac531e8c68d3317527b62ee30483eaa94b7d5bcb05a64818cebe6"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/servico.ts",
+      "sha256": "c620c37a0988d2cbc04a6d6b19f40ef0af52eeab9c5aada10f13b71125e334d9"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/transporte-conversa.test.ts",
+      "sha256": "3ca21135033889dba58bdba125f4fe487f2b22199e6586075297b299d17ff7b1"
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano-v51/transporte-conversa.ts",
+      "sha256": "549258d9434f1b3545b42da5e12ff6faa493de0312ee4c7d641ff5c4cfad7432"
+    }
+  ]
+}

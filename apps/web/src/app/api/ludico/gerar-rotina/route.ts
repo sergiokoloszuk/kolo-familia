@@ -4,6 +4,7 @@ import { createServiceRoleClient } from "@/lib/supabase/server";
 import {
   gerarEConfirmarCardsRotina,
   marcarGeracaoCardsComoErro,
+  reservarGeracaoCardsRotina,
 } from "@/lib/ludico/rotina-cards";
 import { idadeAnos } from "@/lib/idade";
 
@@ -69,31 +70,36 @@ export async function POST(request: NextRequest) {
   const svc = createServiceRoleClient();
   const { data: rotina } = await svc
     .from("rotinas")
-    .select("id, nome, family_account_id, membro_atipico_id, cards_status, mascote_url, membros_atipicos(data_nascimento)")
+    .select("id, nome, tema, family_account_id, membro_atipico_id, cards_status, updated_at, mascote_url, membros_atipicos(data_nascimento)")
     .eq("id", rotinaId)
     .maybeSingle();
   if (!rotina) return NextResponse.json({ error: "rotina não encontrada" }, { status: 404 });
 
   // Idempotência: não refaz se já está a caminho ou pronto.
   const status = (rotina.cards_status as string | null) ?? "nenhum";
-  if (status === "gerando" || status === "pronto") {
+  if (status === "gerando") {
     return NextResponse.json({ ok: true, skipped: status });
   }
 
   const familyId = rotina.family_account_id as string;
-  const { data: tarefasData } = await svc
+  const { data: tarefasData, error: tarefasErro } = await svc
     .from("rotina_tarefas")
     .select("id, texto, ordem, nome_tematico, cena, imagem_url")
     .eq("rotina_id", rotinaId)
     .order("ordem", { ascending: true });
   const tarefas = tarefasData ?? [];
+  if (tarefasErro) return NextResponse.json({ error: "não conseguiu ler os cartões salvos" }, { status: 500 });
   if (!tarefas.length) return NextResponse.json({ error: "rotina sem tarefas" }, { status: 400 });
+  if (status === "pronto" && tarefas.every((t) => t.imagem_url)) {
+    return NextResponse.json({ ok: true, skipped: "pronto" });
+  }
 
   // EDIÇÃO pela Ayla: a arte que já existe fica. Só os passos novos são
   // desenhados, com o MESMO mascote de antes como referência — assim mudar um
   // passo não torra a rotina inteira nem muda o personagem no meio do caminho.
   const mascoteAtual = (rotina.mascote_url as string | null) ?? null;
-  const preservar = body.preservarArte === true && !!mascoteAtual;
+  const preservar = !!mascoteAtual && (body.preservarArte === true || (status === "erro" && tema === rotina.tema));
+  const retomar = preservar && status === "erro" && tarefas.every((t) => Boolean(t.cena));
   const arteExistente = preservar
     ? tarefas.map((t) => (t.imagem_url as string | null) ?? null)
     : undefined;
@@ -132,19 +138,22 @@ export async function POST(request: NextRequest) {
   const usarAvatar = Boolean(avatarUrl);
   if (usarAvatar) console.log("[rotina:cards] avatar da criança como personagem");
 
-  const { data: iniciou, error: inicioErro } = await svc
-    .from("rotinas")
-    .update({ tema, cards_status: "gerando" })
-    .eq("id", rotinaId)
-    .eq("family_account_id", familyId)
-    .select("id")
-    .maybeSingle();
-  if (inicioErro || !iniciou) {
-    console.error(
-      "[ludico:gerar-rotina] falha ao iniciar geração:",
-      inicioErro?.message ?? "rotina não encontrada",
-    );
+  let reserva: { iniciada: boolean; updatedAt: string | null };
+  try {
+    reserva = await reservarGeracaoCardsRotina(svc, {
+      rotinaId,
+      familyAccountId: familyId,
+      statusAnterior: (rotina.cards_status as string | null) ?? null,
+      updatedAtAnterior: rotina.updated_at as string,
+      tema,
+    });
+  } catch {
     return NextResponse.json({ error: "não iniciou geração" }, { status: 500 });
+  }
+  if (!reserva.iniciada || !reserva.updatedAt) {
+    // O condutor WhatsApp considera todo 2xx como geração iniciada. CAS
+    // perdido não pode confirmar uma operação que não foi reservada.
+    return NextResponse.json({ error: "estado_alterado" }, { status: 409 });
   }
 
   after(async () => {
@@ -161,6 +170,9 @@ export async function POST(request: NextRequest) {
         referenciaUrl: preservar ? (mascoteAtual ?? undefined) : (avatarUrl ?? undefined),
         arteExistente,
         preservarArte: preservar,
+        membroAtipicoId: membroId,
+        geracaoIniciadaEm: reserva.updatedAt!,
+        retomar,
       });
     } catch (e) {
       await marcarGeracaoCardsComoErro(svc, {
@@ -168,6 +180,7 @@ export async function POST(request: NextRequest) {
         familyAccountId: familyId,
         origem: "api gerar-rotina",
         erro: e,
+        geracaoIniciadaEm: reserva.updatedAt!,
       });
     }
   });

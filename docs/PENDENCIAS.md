@@ -1770,6 +1770,27 @@ conflito. Esta ficha é o registro de estado; o laudo é a prova.
 Categoria: Produto · Prioridade: **P2** · Estado: **AGUARDANDO VALIDAÇÃO**
 Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
 
+- **Inspeção de produção em 29/11/2026, após ajuste de infraestrutura.** A
+  consulta de catálogo foi executada pelo console do contêiner PostgreSQL
+  do serviço Supabase, em transação `BEGIN READ ONLY` encerrada por
+  `ROLLBACK`. Confirmados `rotinas_set_updated_at`, habilitado (`O`), e
+  `public.set_updated_at()`. As funções `rotinas_updated_at_monotonico()` e
+  `persistir_cartao_rotina_v1` de dez parâmetros estavam ausentes.
+  Evidência local em `outputs/liberacao-20261129/gatilho-producao-somente-leitura.jpg`.
+  A inspeção não aplicou a correção nem publicou a aplicação. A prova de
+  produção após publicação continua pendente. Branch de preparação
+  `codex/release-ludico-plano-familia`, base `5e160b82`.
+- **SQL de concorrência aplicado em produção em 29/11/2026, autorizado por
+  Karina no momento da ação.** Os dois arquivos conferidos por SHA-256
+  retornaram `COMMIT`. Uma consulta de catálogo posterior confirmou o gatilho
+  habilitado chamando `rotinas_updated_at_monotonico`, RPC de dez parâmetros
+  com `SECURITY INVOKER`, execução permitida a `service_role` e negada a
+  `anon`/`authenticated`. Evidência local
+  `outputs/liberacao-20261129/sql-producao-aplicado-verificado.jpg`.
+  **Ainda não baixar:** publicação do aplicativo e teste humano de geração,
+  reabertura, retry e troca de criança continuam pendentes. A aplicação do SQL
+  não é prova de funcionamento ponta a ponta.
+
 - **Incidente real e causa raiz do zero cartão da Manu (16/11/2026).** A
   rotina `804ca251-fbc8-4d79-9e28-2800e9ed139f`, tema Cozinha e cinco passos,
   gerou o roteiro textual e terminou corretamente em `cards_status=erro`, sem

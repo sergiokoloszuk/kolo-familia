@@ -131,3 +131,82 @@ export function blocoDeContinuidade(params: {
 
   return `<continuidade>\n${linhas.join("\n")}\n</continuidade>`;
 }
+
+export type DisponibilidadeAdulto = {
+  status: "reduzida" | "aberta";
+  /** Fala familiar literal que mudou o estado; null é ausência de sinal registrado. */
+  fraseOrigem: string | null;
+  origem: "familia" | null;
+  /** Transitório: não reutilizar como evidência de uma mudança em outro turno. */
+  mudancaNesteTurno: "reduziu" | "reabriu" | null;
+};
+
+export type DisponibilidadeAdultoPersistida = Pick<
+  DisponibilidadeAdulto,
+  "status" | "fraseOrigem" | "origem"
+>;
+
+/**
+ * Usa exclusivamente a mensagem familiar atual e o estado anterior já carregado.
+ * Não lê histórico, banco ou interpretação da Ayla. Redução não expira por turnos:
+ * persiste até reabertura afirmativa explícita. O chamador mantém o escopo da
+ * conversa/membro e persiste o estado na metadata existente, sem nova leitura.
+ * `aberta` sem origem é ausência de restrição registrada, não energia presumida.
+ */
+export function inferirDisponibilidadeAdulto(params: {
+  mensagem: string;
+  papelMensagem: "familia" | "ayla" | "desconhecido";
+  anterior?: DisponibilidadeAdultoPersistida | null;
+}): DisponibilidadeAdulto {
+  const anterior = params.anterior;
+  let estado: DisponibilidadeAdulto =
+    anterior?.origem === "familia" &&
+    (anterior.status === "reduzida" || anterior.status === "aberta") &&
+    typeof anterior.fraseOrigem === "string" &&
+    anterior.fraseOrigem.trim()
+      ? {
+          status: anterior.status,
+          fraseOrigem: anterior.fraseOrigem.slice(0, 240),
+          origem: "familia",
+          mudancaNesteTurno: null,
+        }
+      : { status: "aberta", fraseOrigem: null, origem: null, mudancaNesteTurno: null };
+
+  if (params.papelMensagem !== "familia" || typeof params.mensagem !== "string") {
+    return estado;
+  }
+
+  // Citação de outra fala não vira declaração do adulto. Não interpretamos
+  // condições, perguntas, terceiros nem negações como prontidão afirmativa.
+  const semCitacoes = params.mensagem.replace(
+    /["“«]([^"”»]*)["”»]/g,
+    " ",
+  );
+  for (const frase of semCitacoes.match(/[^.!?;\n]+[.!?;\n]?/g) ?? []) {
+    for (const trecho of frase.split(/,|\bmas\b|\bporém\b/iu)) {
+      const literal = trecho.trim();
+      if (!literal || literal.endsWith("?")) continue;
+      const normal = literal
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .replace(/^(?:(?:eu|hoje|agora)\s+){0,3}/, "");
+
+      const reduziu = /^(?:nao tenho (?:energia|paciencia)\b|(?:estou|to) sem (?:energia|paciencia)\b|(?:estou|to) (?:exaust[ao]|cansad[ao])\b|ainda parece dificil\b|perco a paciencia\b)/.test(normal);
+      // Disponibilidade para vínculo/conversa não reabre toda a demanda.
+      const oracao = frase.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      const tentativaRestrita = /\b(?:so|somente|apenas|nao|sem)\b/.test(oracao);
+      const tentarTarefa = /^quero tentar(?:\s*[.!;]?$|\s+(?:retomar|fazer|voltar a fazer)\s+(?:a\s+)?(?:licao|tarefa|exercicio)\b)/.test(normal) && !tentativaRestrita;
+      const reabriu = /^(?:pode voltar (?:a )?(?:licao|tarefa)\b|tenho energia(?:\s*(?:[.!;]|$)|\s+(?:agora|hoje|para (?:tentar|voltar))\b))/.test(normal) || tentarTarefa;
+      if (!reduziu && !reabriu) continue;
+      estado = {
+        status: reduziu ? "reduzida" : "aberta",
+        fraseOrigem: literal.slice(0, 240),
+        origem: "familia",
+        mudancaNesteTurno: reduziu ? "reduziu" : "reabriu",
+      };
+    }
+  }
+  return estado;
+}

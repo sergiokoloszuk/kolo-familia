@@ -8,6 +8,7 @@ import { idadeAnos } from "@/lib/idade";
 import {
   gerarEConfirmarCardsRotina,
   marcarGeracaoCardsComoErro,
+  reservarGeracaoCardsRotina,
 } from "@/lib/ludico/rotina-cards";
 import { resolveFamily } from "@/lib/auth/current-family";
 import { gravarResultadoDaRotina } from "@/lib/ludico/rotina-resultado";
@@ -458,14 +459,28 @@ export async function editarTarefa(
     if (!(await rotinaDaFamilia(supabase, family.id, rotinaId)))
       return { ok: false, error: "Rotina não encontrada." };
     // hora undefined = não mexe (edição de texto não apaga a hora já salva).
+    const { data: anterior, error: leituraErro } = await supabase
+      .from("rotina_tarefas")
+      .select("id, texto")
+      .eq("id", tarefaId)
+      .eq("rotina_id", rotinaId)
+      .maybeSingle();
+    if (leituraErro || !anterior) return { ok: false, error: "Não consegui conferir esta etapa. Atualize a página e tente novamente." };
     const patch: Record<string, unknown> = { texto, icone: icone || null };
+    // O título ilustrado foi derivado do texto antigo. A edição passa a ser
+    // o título visível; conserva imagem e cena, sem geração paga automática.
+    if (anterior.texto !== texto) patch.nome_tematico = null;
     if (hora !== undefined) patch.hora = hora || null;
-    const { error } = await supabase
+    const { data: gravada, error } = await supabase
       .from("rotina_tarefas")
       .update(patch)
       .eq("id", tarefaId)
-      .eq("rotina_id", rotinaId);
+      .eq("rotina_id", rotinaId)
+      .eq("texto", anterior.texto)
+      .select("id")
+      .maybeSingle();
     if (error) return { ok: false, error: error.message };
+    if (!gravada) return { ok: false, error: "A etapa mudou durante a edição. Atualize a página para conferir." };
     revalidatePath(`/ludico/rotinas/${rotinaId}`);
     return { ok: true };
   } catch (e) {
@@ -624,6 +639,7 @@ export async function resetarRotina(input: { rotinaId: string }): Promise<Ok | F
 
 const gerarSchema = z.object({
   rotinaId: z.string().uuid(),
+  tarefaId: z.string().uuid().optional(),
   // Quando usarAvatar=true, o tema é opcional (só ambienta a cena).
   tema: z.string().trim().max(60).optional().default(""),
   usarAvatar: z.boolean().optional().default(false),
@@ -637,26 +653,53 @@ const gerarSchema = z.object({
  * tela faz polling pelo cards_status. NÃO muda as atividades — usa as que existem.
  */
 export async function gerarCardsVisuais(
-  input: z.infer<typeof gerarSchema>,
+  input: z.input<typeof gerarSchema>,
 ): Promise<Ok | Fail> {
   try {
-    const { rotinaId, tema, usarAvatar, avatarId } = gerarSchema.parse(input);
-    if (!usarAvatar && tema.trim().length < 2) {
-      return { ok: false, error: "Escolha um tema (ou use o avatar)." };
-    }
+    const { rotinaId, tarefaId, tema, usarAvatar, avatarId } = gerarSchema.parse(input);
     const { supabase, family } = await requireFamily();
 
     const { data: rotina } = await supabase
       .from("rotinas")
-      .select("id, nome, membro_atipico_id, membros_atipicos(data_nascimento)")
+      .select("id, nome, tema, mascote_url, cards_status, updated_at, membro_atipico_id, membros_atipicos(data_nascimento)")
       .eq("id", rotinaId)
       .eq("family_account_id", family.id)
       .maybeSingle();
     if (!rotina) return { ok: false, error: "Rotina não encontrada." };
+    if (rotina.cards_status === "gerando") return { ok: true };
+
+    const { data: tarefasData, error: tarefasErro } = await supabase
+      .from("rotina_tarefas")
+      .select("id, texto, ordem, imagem_url, cena, nome_tematico")
+      .eq("rotina_id", rotinaId)
+      .order("ordem", { ascending: true });
+    if (tarefasErro) return { ok: false, error: "Não consegui ler os cartões salvos. Tente novamente." };
+    const tarefas = tarefasData ?? [];
+    if (!tarefas.length) return { ok: false, error: "Adicione os passos antes de gerar os cards." };
+    const alvo = tarefaId ? tarefas.find((t) => t.id === tarefaId) : null;
+    if (tarefaId && !alvo) return { ok: false, error: "Esse cartão não pertence a esta rotina." };
+    // Uma URL salva com problema de acesso pede renovação na leitura, não outra imagem paga.
+    if (alvo?.imagem_url) return { ok: true };
+    const temaSalvo = (rotina.tema as string | null)?.trim() ?? "";
+    const mesmoTema = !tema || tema === temaSalvo;
+    if (rotina.cards_status === "pronto" && tarefas.every((t) => t.imagem_url) && mesmoTema && !avatarId && !usarAvatar) {
+      return { ok: true };
+    }
+    const mascoteSalvo = (rotina.mascote_url as string | null) ?? null;
+    const complementar = mesmoTema && !usarAvatar && !avatarId && Boolean(mascoteSalvo)
+      && tarefas.some((t) => t.imagem_url) && tarefas.some((t) => !t.imagem_url);
+    const retomar = Boolean(tarefaId) || complementar || (mesmoTema && rotina.cards_status === "erro" && Boolean(mascoteSalvo));
+    const temaParaRoteiro = retomar ? temaSalvo : tema.trim() || (usarAvatar ? "do dia a dia" : "");
+    if (retomar && (!mascoteSalvo || !temaParaRoteiro)) {
+      return { ok: false, error: "Faltou salvar o personagem ou a cena desta geração. Confira o tema e gere os cartões da rotina para recuperar esse contexto." };
+    }
+    if (!retomar && !usarAvatar && temaParaRoteiro.length < 2) {
+      return { ok: false, error: "Escolha um tema (ou use o avatar)." };
+    }
 
     // #2: usar o avatar da criança como personagem dos cards.
     let avatarUrl: string | null = null;
-    if (usarAvatar) {
+    if (usarAvatar && !retomar) {
       const membroId = rotina.membro_atipico_id as string | null;
       if (!membroId) return { ok: false, error: "Esta rotina não tem ninguém vinculado." };
       // Avatar escolhido (se veio avatarId válido do membro); senão, o "em uso".
@@ -692,15 +735,6 @@ export async function gerarCardsVisuais(
       }
     }
 
-    const { data: tarefasData } = await supabase
-      .from("rotina_tarefas")
-      .select("id, texto, ordem")
-      .eq("rotina_id", rotinaId)
-      .order("ordem", { ascending: true });
-    const tarefas = tarefasData ?? [];
-    if (tarefas.length === 0)
-      return { ok: false, error: "Adicione os passos antes de gerar os cards." };
-
     const rel = rotina.membros_atipicos as
       | { data_nascimento: string | null }
       | { data_nascimento: string | null }[]
@@ -708,14 +742,14 @@ export async function gerarCardsVisuais(
     const membro = rel ? (Array.isArray(rel) ? rel[0] ?? null : rel) : null;
     const idade = idadeAnos(membro?.data_nascimento ?? null);
 
-    const { data: iniciou, error: inicioErro } = await supabase
-      .from("rotinas")
-      .update({ tema, cards_status: "gerando" })
-      .eq("id", rotinaId)
-      .eq("family_account_id", family.id)
-      .select("id")
-      .maybeSingle();
-    if (inicioErro || !iniciou) {
+    const reserva = await reservarGeracaoCardsRotina(supabase, {
+      rotinaId,
+      familyAccountId: family.id,
+      statusAnterior: (rotina.cards_status as string | null) ?? null,
+      updatedAtAnterior: rotina.updated_at as string,
+      tema: temaParaRoteiro,
+    });
+    if (!reserva.iniciada || !reserva.updatedAt) {
       return { ok: false, error: "Não consegui iniciar os cartões agora. Tente de novo daqui a pouco." };
     }
     revalidatePath(`/ludico/rotinas/${rotinaId}`);
@@ -727,9 +761,7 @@ export async function gerarCardsVisuais(
     const nomeRotina = rotina.nome as string;
     const atividades = tarefas.map((t) => t.texto as string);
     const tarefaIds = tarefas.map((t) => t.id as string);
-    // Sem tema (caso avatar sem tema): um cenário neutro pro roteiro.
-    const temaParaRoteiro = tema.trim() || "do dia a dia";
-    const referenciaUrl = avatarUrl ?? undefined;
+    const referenciaUrl = (retomar ? mascoteSalvo : avatarUrl) ?? undefined;
 
     after(async () => {
       const svc = createServiceRoleClient();
@@ -744,6 +776,12 @@ export async function gerarCardsVisuais(
           usarAvatar,
           tarefaIds,
           referenciaUrl,
+          membroAtipicoId: rotina.membro_atipico_id as string | null,
+          geracaoIniciadaEm: reserva.updatedAt!,
+          tarefaAlvoId: tarefaId,
+          retomar,
+          arteExistente: retomar ? tarefas.map((t) => (t.imagem_url as string | null) ?? null) : undefined,
+          preservarArte: retomar,
         });
       } catch (e) {
         await marcarGeracaoCardsComoErro(svc, {
@@ -751,6 +789,7 @@ export async function gerarCardsVisuais(
           familyAccountId: familyId,
           origem: "gerarCardsVisuais",
           erro: e,
+          geracaoIniciadaEm: reserva.updatedAt!,
         });
       }
     });
@@ -823,14 +862,14 @@ export async function criarRotinaVisual(
         // dia_semana null = rotina avulsa. A tabela da semana continua
         // existindo pra quem já montou lá, mas nada novo nasce nela.
         dia_semana: null,
-        tema: tema.trim() || null,
+        tema: temaParaRoteiro || null,
         modo_exibicao: "cartoes",
         // A intenção de gerar nasce atomicamente com a rotina. Assim não há
         // janela em que o formulário responde sucesso, mas falha ao marcar o
         // trabalho como iniciado.
         cards_status: temaParaRoteiro ? "gerando" : "nenhum",
       })
-      .select("id")
+      .select("id, updated_at")
       .single();
     if (insErr || !nova) return { ok: false, error: "Não consegui criar a rotina agora." };
     const rotinaId = nova.id as string;
@@ -889,6 +928,8 @@ export async function criarRotinaVisual(
             usarAvatar: Boolean(avatarUrl),
             tarefaIds: linhas.map((linha) => linha.id as string),
             referenciaUrl: avatarUrl ?? undefined,
+            membroAtipicoId,
+            geracaoIniciadaEm: nova.updated_at as string,
           });
         } catch (e) {
           await marcarGeracaoCardsComoErro(svc, {
@@ -896,6 +937,7 @@ export async function criarRotinaVisual(
             familyAccountId: familyId,
             origem: "criarRotinaVisual",
             erro: e,
+            geracaoIniciadaEm: nova.updated_at as string,
           });
         }
       });

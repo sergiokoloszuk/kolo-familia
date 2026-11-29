@@ -10,17 +10,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 type Passo = { target: string; titulo: string; texto: string };
 
 const PASSOS: Passo[] = [
-  { target: "/painel", titulo: "Home", texto: "Onde o dia começa: o resumo do que está acontecendo e dois ou três caminhos pra seguir agora." },
-  { target: "/registrar/diario", titulo: "Registro Diário", texto: "Conte em 30 segundos como foi o dia — humor, sono, o que pegou. Cada registro vira um ponto na Evolução." },
-  { target: "/kolo-vivo", titulo: "Perfil", texto: "Conte a socialização, a comunicação, o foco — as orientações saem daqui." },
-  { target: "/estrategias", titulo: "Estratégias", texto: "Conte um desafio e receba um plano prático." },
-  { target: "/evolucao", titulo: "Evolução", texto: "Conforme você registra os dias, o que mudou vai aparecendo aqui." },
-  { target: "/ludico", titulo: "Lúdico", texto: "Histórias, rotina visual, leitura dos desenhos e avatar." },
+  { target: "/painel", titulo: "Home", texto: "Quando voltar, comece por aqui para retomar seu combinado ou escolher o que quer fazer hoje." },
+  { target: "/kolo-vivo", titulo: "Perfil", texto: "Guarde o que sua criança gosta, como se comunica e o que já faz. Você pode atualizar só o que mudou." },
+  { target: "/planos/desenvolvimento", titulo: "Plano", texto: "Escolha um desafio e combine o que quer experimentar. É aqui que você volta para contar como foi e reencontrar seus planos." },
+  { target: "/evolucao", titulo: "Evolução", texto: "Relembre o caminho da sua família. Seus registros anteriores continuam disponíveis para consulta." },
+  { target: "/ludico", titulo: "Lúdico", texto: "Escolha o que ajuda agora: montar uma rotina visual, criar uma história ou usar o timer para avisar que a brincadeira vai terminar." },
 ];
 
-const STORAGE_KEY = "kolo-tour-v1";
+const STORAGE_KEY = "kolo-tour-menu-plano-v51";
 /** Quantas vezes a pessoa já abriu a Home — pro convite de rever sumir sozinho. */
-const VISITAS_KEY = "kolo-home-visitas";
+const VISITAS_KEY = "kolo-tour-menu-plano-v51-visitas";
 /** Até esta visita à Home o botão "ver de novo" aparece. Depois, some. */
 const VISITAS_COM_CONVITE = 3;
 /** Pedido de reabrir o tour. Evento em vez de navegação: a sidebar não remonta. */

@@ -1,0 +1,18 @@
+{
+  "estado": "APLICADO_E_CONFERIDO_EM_PRODUCAO",
+  "origem": "SQL testado no Preview, preservado integralmente",
+  "arquivos": [
+    {
+      "file": "01-funcao-persistencia.sql",
+      "sha256": "b625dfd05a10df1bff09508e37bdbf6c5cfdc35af46ca1f21fa61dd934aa8167"
+    },
+    {
+      "file": "02-trigger-rotinas-monotonico.sql",
+      "sha256": "345b2fee30c263ef8fa72b273ec099593ccab08dfa5ad8c6b081368c493179e6"
+    },
+    {
+      "file": "ROLLBACK-NAO-EXECUTADO.sql",
+      "sha256": "ba456e8d89d47bc6ac4a3f54b46b66e6229e70f202d9d7c9031c560e97ac7616"
+    }
+  ]
+}

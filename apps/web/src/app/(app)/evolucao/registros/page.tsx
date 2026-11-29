@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { Eyebrow } from "@/components/brand/eyebrow";
 import { loadFamilyContext } from "@/lib/auth/require-user";
-import { resolverCriancaAtivaId } from "@/lib/crianca-ativa";
+import { lerCriancaAtivaId } from "@/lib/crianca-ativa";
 import { SeletorCrianca } from "../../seletor-crianca";
 
 /**
@@ -39,34 +39,37 @@ function dataCurta(iso: string): string {
   return `${d}/${m}`;
 }
 
-export default async function RegistrosPage() {
+export default async function RegistrosPage({ searchParams }: { searchParams?: Promise<{ membro?: string }> }) {
   const { supabase, family } = await loadFamilyContext();
-  const familyId = family!.id;
+  if (!family) return <p>Família não inicializada.</p>;
+  const familyId = family.id;
 
-  const { data: membros } = await supabase
+  const { data: membros, error: erroMembros } = await supabase
     .from("membros_atipicos")
     .select("id, nome")
     .eq("family_account_id", familyId)
     .eq("ativo", true)
     .order("created_at", { ascending: true });
 
-  const ativaId = (await resolverCriancaAtivaId(membros ?? [])) ?? null;
+  if (erroMembros) return <p role="alert">Não foi possível carregar as crianças desta família.</p>;
+  const solicitado = (await searchParams)?.membro || await lerCriancaAtivaId();
+  const ativaId = solicitado ? membros?.find(m => m.id === solicitado)?.id ?? null : membros?.length === 1 ? membros[0].id : null;
   const criancas = (membros ?? []).map((m) => ({
     id: m.id as string,
     nome: m.nome as string,
   }));
 
-  const diarios: Registro[] = ativaId
-    ? (((
-        await supabase
+  const consulta = ativaId
+    ? await supabase
           .from("diarios")
           .select("id, data, conquista, desafio, observacao_livre, possivel_gatilho")
           .eq("family_account_id", familyId)
           .eq("membro_atipico_id", ativaId)
           .order("data", { ascending: false })
           .order("created_at", { ascending: false })
-      ).data ?? []) as Registro[])
-    : [];
+    : { data: [], error: null };
+  if (consulta.error) return <p role="alert">Não foi possível confirmar seus registros. Tente novamente.</p>;
+  const diarios = (consulta.data ?? []) as Registro[];
 
   // Agrupa por mês (YYYY-MM), preservando a ordem (já vem do mais recente).
   const porMes = new Map<string, Registro[]>();
@@ -92,6 +95,7 @@ export default async function RegistrosPage() {
         <p className="mt-2 max-w-2xl text-muted-foreground">
           Cada dia que você anotou, do mais recente ao mais antigo.
         </p>
+        {!ativaId && <div className="flex flex-col gap-2 text-sm"><p>Escolha a criança para consultar os registros anteriores.</p>{criancas.map(c => <Link className="inline-flex min-h-11 items-center underline" key={c.id} href={`?membro=${encodeURIComponent(c.id)}`}>{c.nome}</Link>)}</div>}
         {criancas.length > 1 && ativaId && (
           <div className="mt-4 w-fit">
             <SeletorCrianca criancas={criancas} ativaId={ativaId} variant="screen" />
@@ -99,7 +103,7 @@ export default async function RegistrosPage() {
         )}
       </header>
 
-      {diarios.length === 0 ? (
+      {!ativaId ? null : diarios.length === 0 ? (
         <p className="text-muted-foreground">
           Você ainda não registrou nenhum dia.{" "}
           <Link href="/registrar/diario" className="font-medium text-brand-purple hover:underline">

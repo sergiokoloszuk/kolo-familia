@@ -29,7 +29,7 @@ export default async function AvatarMembroPage(
   const [{ data: membro }, { data: avatares }] = await Promise.all([
     supabase
       .from("membros_atipicos")
-      .select("id, nome, data_nascimento, perfil")
+      .select("id, nome, data_nascimento, idade, perfil")
       .eq("id", id)
       .eq("family_account_id", familyId)
       .maybeSingle(),
@@ -61,10 +61,12 @@ export default async function AvatarMembroPage(
   // Defaults do formulário: parte da descrição do avatar selecionado (ou do
   // mais recente), pra facilitar criar uma variação.
   const base = (avatares ?? [])[0];
+  const idadeRegistrada = typeof membro.idade === "number" && Number.isInteger(membro.idade) && membro.idade >= 0 && membro.idade <= 120 ? membro.idade : null;
+  const idade = idadeAnos(membro.data_nascimento) ?? idadeRegistrada;
   const descricao = (base?.descricao_textual ?? {}) as Partial<AvatarDescricao>;
   const inicial: AvatarDescricao = {
     estilo: coerceEstilo(base?.estilo),
-    idade: descricao.idade ?? idadeAnos(membro.data_nascimento),
+    idade: descricao.idade ?? idade,
     generoVisual: descricao.generoVisual ?? null,
     tomPele: descricao.tomPele ?? null,
     cabeloCor: descricao.cabeloCor ?? null,
@@ -93,7 +95,7 @@ export default async function AvatarMembroPage(
         <p className="text-sm text-muted-foreground">
           {origemWhatsapp
             ? "Trouxemos o que já sabemos. Confira, ajuste se quiser e gere quando estiver tudo certo."
-            : `${idadeAnos(membro.data_nascimento)} anos · ${membro.perfil}`}
+            : [idade !== null ? `${idade} anos` : null, membro.perfil].filter(Boolean).join(" · ")}
         </p>
       </header>
 
