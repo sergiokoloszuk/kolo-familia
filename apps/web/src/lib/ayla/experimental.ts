@@ -38,6 +38,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { idadeAnos } from "@/lib/idade";
 import { comRegraCrencas } from "@/lib/conducao/diretrizes";
+import { lerDisponibilidadeInbound, atualizarDisponibilidadeDoTurno, politicaDisponibilidadeInbound, dadosDisponibilidadeInbound, type DisponibilidadeInbound } from "./disponibilidade-inbound";
 import { gerarConversacional, MODELO_CONVERSA } from "@/lib/ia/provider";
 import { BLOCO_DNA } from "@/lib/conducao/dna-especialistas";
 import { apurarEstadoDoTurno, blocoDeEstado } from "@/lib/conducao/estado-do-turno";
@@ -442,6 +443,7 @@ export type ModoTurno = "normal" | "pos_trial";
  */
 type ContextoDoTurno = {
   bloco: string;
+  disponibilidade: DisponibilidadeInbound;
   /** A decisão de lacuna do turno — sobe ao orquestrador, nunca ao prompt. */
   decisaoLacuna: DecisaoDeLacuna | null;
   miniInvestigacao: MiniInvestigacao;
@@ -572,10 +574,18 @@ async function montarContexto(
   // inútil para quem cria sozinha. O Legacy já lia isto; era a última lacuna
   // real de contexto do caminho novo.
   const tOnda3 = Date.now();
-  const [perfis, eventos] = await Promise.all([
+  const [perfis, eventos, disponibilidadeAnterior] = await Promise.all([
     Promise.all(emFoco.map((m) => lerPerfilVivo(supabase, m.id))),
     lerEventos(supabase, familyId, emFoco.map((m) => m.id)),
+    emFoco.length === 1
+      ? lerDisponibilidadeInbound(supabase, { familyId, membroId: emFoco[0].id })
+      : Promise.resolve({ estado: null, fonte: null, indisponivel: true, consultas: 0 } as DisponibilidadeInbound),
   ]);
+  let disponibilidade = disponibilidadeAnterior;
+  for (const fala of simulados) {
+    if (fala.quem === "mae") disponibilidade = atualizarDisponibilidadeDoTurno(disponibilidade, fala.texto);
+  }
+  disponibilidade = atualizarDisponibilidadeDoTurno(disponibilidade, mensagem);
   const msOnda3 = Date.now() - tOnda3;
 
   const nomeResponsavelBruto =
@@ -849,12 +859,13 @@ async function montarContexto(
 
   return {
     bloco,
+    disponibilidade,
     /** A decisão de lacuna deste turno — para o metadata e para o rastro. */
     decisaoLacuna: decisaoDoTurno,
     miniInvestigacao,
     foco,
     diagnosticoRegistrado,
-    consultas: 3 + emFoco.length + 2,
+    consultas: 3 + emFoco.length + 2 + disponibilidade.consultas,
     rotulos: [...new Set(rotulosPorMembro)],
     fatos: fatosDoTurno,
     nomeCrianca: emFoco.length === 1 ? (emFoco[0]?.nome ?? null) : null,
@@ -962,6 +973,9 @@ export async function responderExperimental(
     objetivoHistoria?: EscolhaObjetivoHistoria | null;
     /** Alvo já provado pela oferta que originou este clique. */
     membroPreferidoId?: string | null;
+    /** Falha de atribuição não pode se transformar em disponibilidade aberta. */
+    identidadeInboundNaoConfirmada?: boolean;
+    onDisponibilidadeIndisponivel?: () => void;
     /**
      * ⚠️ SÓ O SIMULADOR PASSA ISTO — e existe porque `null` era uma resposta
      * mentirosa. Três causas completamente diferentes (modelo devolveu vazio ·
@@ -976,6 +990,7 @@ export async function responderExperimental(
   },
 ): Promise<TurnoExperimental | null> {
   const t0 = Date.now();
+  let continuidadeVerificada: Promise<void> | null = null;
   try {
     // O Core e o contexto não dependem um do outro: vão juntos, então a
     // leitura do documento não acrescenta espera nenhuma ao turno.
@@ -1072,6 +1087,10 @@ export async function responderExperimental(
         params.membroPreferidoId,
       ),
     );
+    continuidadeVerificada = ctxP.then((ctx) => {
+      if (params.identidadeInboundNaoConfirmada) ctx.disponibilidade.indisponivel = true;
+      if (ctx.disponibilidade.indisponivel) params.onDisponibilidadeIndisponivel?.();
+    });
     const [ctxTurno, core, bps, estadoTrial, evidencias, docTrial, fatosComerciais] = await Promise.all([
       ctxP,
       cron("core", resolverDocumento(supabase, "core", params.rascunhoCore ?? null)),
@@ -1209,6 +1228,7 @@ export async function responderExperimental(
       .filter(Boolean)
       .join("\n\n");
 
+    await continuidadeVerificada;
     const natureza = naturezaDoTurno(params.mensagem, ctxTurno.jaHouveOrientacao);
     const entrega = pedeEntregaEstruturada({
       intencao: params.turnoClassificado?.intencao ?? null,
@@ -1344,6 +1364,7 @@ export async function responderExperimental(
       // sempre; acrescentar depois dele não custa cache nenhum a mais.
       system: [
         comRegraCrencas(core.conteudo),
+        politicaDisponibilidadeInbound(ctxTurno.disponibilidade),
         bloco,
         jornada,
         conducaoTrial,
@@ -1417,7 +1438,7 @@ export async function responderExperimental(
       ]
         .filter(Boolean)
         .join("\n\n"),
-      messages: [{ role: "user", content: params.mensagem }],
+      messages: [{ role: "user", content: [dadosDisponibilidadeInbound(ctxTurno.disponibilidade), params.mensagem].filter(Boolean).join("\n\n") }],
       maxTokens: 1200,
       cacheSystem: true,
       // A resposta comum usa o mesmo GPT leve já provado no aprofundamento.
@@ -1709,6 +1730,7 @@ export async function responderExperimental(
       },
     };
   } catch (e) {
+    await continuidadeVerificada?.catch(() => params.onDisponibilidadeIndisponivel?.());
     // Qualquer erro no experimento devolve a conversa para a Ayla atual.
     console.warn(
       "[ayla:experimental] falhou, caindo pro fluxo atual:",

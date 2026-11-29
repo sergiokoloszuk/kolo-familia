@@ -112,6 +112,8 @@ const dormir = (ms: number) => new Promise((r) => setTimeout(r, ms));
 type LinhaInbound = { id: string; texto: string | null; created_at: string };
 
 export type Lote = {
+  /** Fontes individuais, antes da concatenação; não atribuir um único alvo ao lote. */
+  linhas?: LinhaInbound[];
   /** Texto único do turno — as mensagens da mãe na ordem em que ela escreveu. */
   texto: string;
   /** Quantas mensagens entraram (1 = turno normal). */
@@ -224,7 +226,7 @@ export async function aguardarTurnoDaMae(
     if (textos.length > 1) {
       console.log(`[ayla:turno] agrupando ${textos.length} mensagens num turno só`);
     }
-    return { texto: textos.join("\n"), quantidade: textos.length, controle };
+    return { texto: textos.join("\n"), quantidade: textos.length, controle, linhas };
   } catch (e) {
     console.warn("[ayla:turno] erro inesperado, seguindo sem agrupar:", e instanceof Error ? e.message : e);
     return { texto: params.textoAtual, quantidade: 1, controle };

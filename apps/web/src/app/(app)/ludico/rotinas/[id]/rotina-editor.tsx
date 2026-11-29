@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -112,11 +112,9 @@ function StepBadge({ n }: { n: number }) {
 function CardGerando({ total }: { total: number }) {
   return (
     <div role="status" aria-live="polite" className="flex flex-col items-center gap-3 rounded-2xl border-2 border-brand-yellow/60 bg-brand-yellow/[0.1] px-4 py-8 text-center shadow-[0_4px_20px_rgba(230,180,40,0.15)] print:hidden">
-      <span className="animate-bounce text-4xl" aria-hidden>
-        ⏳
-      </span>
+      <Sparkles className="size-9 animate-pulse text-brand-purple" aria-hidden />
       <p className="font-heading text-lg text-brand-purple-dark">
-        Gerando as imagens {total > 0 ? `das ${total} etapas` : "da rotina"}…
+        {total > 0 ? `Preparando ${total} cart${total === 1 ? "ão" : "ões"}…` : "Finalizando a rotina…"}
       </p>
       <div className="flex gap-1.5" aria-hidden>
         <span className="size-2 animate-bounce rounded-full bg-brand-yellow" style={{ animationDelay: "0ms" }} />
@@ -125,7 +123,7 @@ function CardGerando({ total }: { total: number }) {
       </div>
       <p className="max-w-sm text-sm text-muted-foreground">
         Pode levar alguns minutos. Você pode sair e voltar. Esta página se atualiza
-        sozinha e mostrará os cartões quando todos estiverem prontos.
+        sozinha. Os cartões aparecem conforme ficam prontos.
       </p>
     </div>
   );
@@ -140,6 +138,29 @@ type Tarefa = {
   nomeTematico: string | null;
   imagemUrl: string | null;
 };
+
+/** Atualiza só a mídia do polling; preserva texto, ordem e marcações locais. */
+export function atualizarMidiasDosCartoes(
+  locais: readonly Tarefa[],
+  servidor: readonly Tarefa[],
+  removidas: readonly string[] = [],
+): Tarefa[] {
+  const porId = new Map(servidor.map((t) => [t.id, t]));
+  const idsLocais = new Set(locais.map((t) => t.id));
+  const removidos = new Set(removidas);
+  return [
+    ...locais.filter((t) => !removidos.has(t.id)).map((t) => {
+      const atual = porId.get(t.id);
+      return atual ? {
+        ...t,
+        imagemUrl: atual.imagemUrl,
+        // Props atrasadas não restauram o título derivado do texto antigo.
+        nomeTematico: atual.texto === t.texto ? atual.nomeTematico : t.nomeTematico,
+      } : t;
+    }),
+    ...servidor.filter((t) => !idsLocais.has(t.id) && !removidos.has(t.id)),
+  ];
+}
 
 type AvatarMini = { id: string; url: string; selecionado: boolean };
 
@@ -191,10 +212,34 @@ export function RotinaEditor({
   }, [cardsStatus, router]);
   const [nome, setNome] = useState(nomeInicial);
   const [tarefas, setTarefas] = useState<Tarefa[]>(tarefasIniciais);
+  const [removidas, setRemovidas] = useState<string[]>([]);
+  const [cartoesTentando, setCartoesTentando] = useState<string[]>([]);
+  const [errosCartoes, setErrosCartoes] = useState<Record<string, string>>({});
+  const [acessosFalhos, setAcessosFalhos] = useState<Record<string, string>>({});
   const [erro, setErro] = useState<string | null>(null);
   // Tela do dia = só RESULTADO quando já tem passos; edição fica atrás de "Editar".
   const [editando, setEditando] = useState(tarefasIniciais.length === 0);
   const [, start] = useTransition();
+  const tarefasExibidas = atualizarMidiasDosCartoes(tarefas, tarefasIniciais, removidas);
+  const faltantes = tarefasExibidas.filter((t) => !t.imagemUrl).length;
+  const mostrarCartoes = visual && (["gerando", "erro", "pronto"].includes(cardsStatus) || tarefasExibidas.some((t) => Boolean(t.imagemUrl)));
+
+  function tentarCartao(tarefaId: string) {
+    if (cardsStatus === "gerando" || cartoesTentando.includes(tarefaId)) return;
+    setCartoesTentando((ids) => [...ids, tarefaId]);
+    setErrosCartoes((atual) => ({ ...atual, [tarefaId]: "" }));
+    start(async () => {
+      try {
+        const r = await gerarCardsVisuais({ rotinaId, tarefaId });
+        if (!r.ok) setErrosCartoes((atual) => ({ ...atual, [tarefaId]: r.error }));
+        else router.refresh();
+      } catch {
+        setErrosCartoes((atual) => ({ ...atual, [tarefaId]: "Não consegui iniciar este cartão. Tente novamente." }));
+      } finally {
+        setCartoesTentando((ids) => ids.filter((id) => id !== tarefaId));
+      }
+    });
+  }
 
   // Próximo dia da semana (só quando é uma rotina de dia). Domingo → volta à semana.
   const proximoDia = diaSemana != null && diaSemana < 6 ? diaSemana + 1 : null;
@@ -216,17 +261,17 @@ export function RotinaEditor({
   }
 
   function toggle(id: string) {
-    const alvo = tarefas.find((t) => t.id === id);
+    const alvo = tarefasExibidas.find((t) => t.id === id);
     if (!alvo) return;
     const novo = !alvo.concluida;
-    setTarefas((ts) => ts.map((t) => (t.id === id ? { ...t, concluida: novo } : t)));
+    setTarefas(tarefasExibidas.map((t) => (t.id === id ? { ...t, concluida: novo } : t)));
     start(async () => setErroFrom(await toggleTarefa({ rotinaId, tarefaId: id, concluida: novo })));
   }
 
   function mover(i: number, dir: -1 | 1) {
     const j = i + dir;
-    if (j < 0 || j >= tarefas.length) return;
-    const copia = tarefas.slice();
+    if (j < 0 || j >= tarefasExibidas.length) return;
+    const copia = tarefasExibidas.slice();
     [copia[i], copia[j]] = [copia[j], copia[i]];
     setTarefas(copia);
     start(async () =>
@@ -235,8 +280,17 @@ export function RotinaEditor({
   }
 
   function remover(id: string) {
-    setTarefas((ts) => ts.filter((t) => t.id !== id));
-    start(async () => setErroFrom(await excluirTarefa({ rotinaId, tarefaId: id })));
+    const anteriores = tarefasExibidas;
+    setRemovidas((ids) => [...ids, id]);
+    setTarefas(anteriores.filter((t) => t.id !== id));
+    start(async () => {
+      const r = await excluirTarefa({ rotinaId, tarefaId: id });
+      if (!r.ok) {
+        setRemovidas((ids) => ids.filter((atual) => atual !== id));
+        setTarefas(anteriores);
+        setErroFrom(r);
+      }
+    });
   }
 
   /**
@@ -245,18 +299,22 @@ export function RotinaEditor({
    * corrigir o texto. A mãe que escreveu "tomar banho" e queria "hora do banho"
    * tinha que apagar e escrever de novo.
    *
-   * Otimista na tela e salvo no servidor — se falhar, o erro aparece e o texto
-   * dela continua ali pra tentar de novo.
+   * Confirma no servidor antes de mostrar o título novo. Se falhar, informa
+   * o erro sem apresentar uma edição não gravada como concluída.
    */
   function renomearPasso(id: string, texto: string) {
     const t = texto.trim();
     if (!t) return;
-    const atual = tarefas.find((x) => x.id === id);
+    const atual = tarefasExibidas.find((x) => x.id === id);
     if (!atual || atual.texto === t) return;
-    setTarefas((ts) => ts.map((x) => (x.id === id ? { ...x, texto: t } : x)));
-    start(async () =>
-      setErroFrom(await editarTarefa({ rotinaId, tarefaId: id, texto: t, icone: atual.icone })),
-    );
+    start(async () => {
+      const r = await editarTarefa({ rotinaId, tarefaId: id, texto: t, icone: atual.icone });
+      if (!r.ok) { setErroFrom(r); return; }
+      setTarefas((lista) => lista.map((x) =>
+        x.id === id && x.texto === atual.texto ? { ...x, texto: t, nomeTematico: null } : x,
+      ));
+      router.refresh();
+    });
   }
 
   function adicionar(texto: string, icone: string | null, hora: string | null, repeteDias: number[]) {
@@ -266,8 +324,8 @@ export function RotinaEditor({
         setErro(r.error);
         return;
       }
-      setTarefas((ts) => [
-        ...ts,
+      setTarefas([
+        ...tarefasExibidas,
         { id: r.tarefaId, texto, icone, hora, concluida: false, nomeTematico: null, imagemUrl: null },
       ]);
       // "Repete em": grava a mesma atividade nos outros dias marcados.
@@ -291,7 +349,7 @@ export function RotinaEditor({
   }
 
   function resetar() {
-    setTarefas((ts) => ts.map((t) => ({ ...t, concluida: false })));
+    setTarefas(tarefasExibidas.map((t) => ({ ...t, concluida: false })));
     start(async () => setErroFrom(await resetarRotina({ rotinaId })));
   }
 
@@ -303,7 +361,7 @@ export function RotinaEditor({
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex min-w-0 flex-col gap-6 [&_button]:min-h-11 [&_button]:min-w-11">
       {erro && (
         <p className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
           {erro}
@@ -344,7 +402,7 @@ export function RotinaEditor({
         </div>
       </div>
 
-      {visual && cardsStatus !== "pronto" && cardsStatus !== "gerando" && (
+      {visual && ["nenhum", "aguardando", "revisao"].includes(cardsStatus) && (
         <section className="flex flex-col gap-4 rounded-2xl border-2 border-brand-purple/25 bg-white p-4 shadow-sm print:hidden">
           <div>
             <h2 className="font-heading text-xl text-foreground">1. Confira a sequência</h2>
@@ -353,9 +411,9 @@ export function RotinaEditor({
               Faça isso antes de gerar as imagens.
             </p>
           </div>
-          {tarefas.length > 0 && (
+          {tarefasExibidas.length > 0 && (
             <ol className="space-y-2" aria-label="Etapas desta rotina">
-              {tarefas.map((t, i) => (
+              {tarefasExibidas.map((t, i) => (
                 <li key={t.id} className="flex gap-3 rounded-xl bg-kolo-lilas-bg-2/50 px-3 py-2 text-sm">
                   <span className="font-bold text-brand-purple">{i + 1}.</span>
                   <span>{t.texto}</span>
@@ -374,25 +432,25 @@ export function RotinaEditor({
           )}
           {editando && (
             <>
-              {tarefas.length > 0 && (
-                <ListaEditavel tarefas={tarefas} onRenomear={renomearPasso} onMover={mover} onRemover={remover} />
+              {tarefasExibidas.length > 0 && (
+                <ListaEditavel tarefas={tarefasExibidas} onRenomear={renomearPasso} onMover={mover} onRemover={remover} />
               )}
               <AddTarefa
                 rotinaId={rotinaId}
                 visual={visual}
-                temPassos={tarefas.length > 0}
+                temPassos={tarefasExibidas.length > 0}
                 diaSemana={diaSemana}
                 onAdd={adicionar}
                 onAddVarios={adicionarVarios}
               />
-              {tarefas.length > 0 && (
+              {tarefasExibidas.length > 0 && (
                 <button type="button" onClick={() => setEditando(false)} className="w-fit rounded-full border border-brand-purple px-4 py-2 text-sm font-semibold text-brand-purple">
                   Concluir edição ✓
                 </button>
               )}
             </>
           )}
-          {!editando && tarefas.length > 0 && (
+          {!editando && tarefasExibidas.length > 0 && (
             <GerarCards
               rotinaId={rotinaId}
               membroAtipicoId={membroAtipicoId}
@@ -404,14 +462,14 @@ export function RotinaEditor({
           )}
         </section>
       )}
-      {cardsStatus === "gerando" && <CardGerando total={tarefas.length} />}
+      {cardsStatus === "gerando" && <CardGerando total={faltantes} />}
       {cardsStatus === "erro" && (
         <p className="rounded-2xl border border-amber-300/60 bg-amber-50 px-4 py-3 text-sm text-amber-800 print:hidden">
-          Algo falhou ao montar os cards. Dá pra tentar de novo abaixo.
+          {faltantes > 0 ? "Alguns cartões ainda não ficaram prontos. Os que já estão salvos continuam aqui; tente novamente só os que faltam." : "As imagens estão disponíveis. Não consegui concluir a atualização da rotina; atualize a página para conferir."}
         </p>
       )}
 
-      {(!visual || cardsStatus === "pronto") && <ProgressoDaRotina tarefas={tarefas} />}
+      {tarefasExibidas.length > 0 && (!visual || mostrarCartoes) && <ProgressoDaRotina tarefas={tarefasExibidas} />}
 
       {((visual && cardsStatus === "pronto") || !visual) && (
         <div className="flex flex-wrap gap-2 print:hidden">
@@ -424,18 +482,28 @@ export function RotinaEditor({
         </div>
       )}
 
-      {visual && cardsStatus === "pronto" ? (
+      {mostrarCartoes ? (
         <ViewCartoes
-          tarefas={tarefas}
-          agoraId={progressoDaRotina(tarefas).agoraId}
+          tarefas={tarefasExibidas}
+          agoraId={progressoDaRotina(tarefasExibidas).agoraId}
           onToggle={toggle}
           onMover={mover}
           onRemover={remover}
+          cardsStatus={cardsStatus}
+          tentando={cartoesTentando}
+          erros={errosCartoes}
+          acessosFalhos={acessosFalhos}
+          onTentar={tentarCartao}
+          onFalhaAcesso={(id, url) => setAcessosFalhos((atual) => ({ ...atual, [id]: url }))}
+          onAtualizarAcesso={(id) => {
+            setAcessosFalhos((atual) => ({ ...atual, [id]: "" }));
+            router.refresh();
+          }}
         />
       ) : !visual ? (
         <ViewChecklist
-          tarefas={tarefas}
-          agoraId={progressoDaRotina(tarefas).agoraId}
+          tarefas={tarefasExibidas}
+          agoraId={progressoDaRotina(tarefasExibidas).agoraId}
           onToggle={toggle}
           onMover={mover}
           onRemover={remover}
@@ -448,7 +516,7 @@ export function RotinaEditor({
       {/* "ESSA ROTINA AJUDOU?" — depois da sequência, nunca antes: perguntar
           se ajudou acima do quadro é pedir opinião sobre algo que ela ainda
           não olhou. Só aparece quando há o que avaliar. */}
-      {tarefas.length > 0 && (!visual || cardsStatus === "pronto") && (
+      {tarefasExibidas.length > 0 && (!visual || cardsStatus === "pronto") && (
         <FeedbackRotina
           rotinaId={rotinaId}
           resultadoInicial={resultadoInicial}
@@ -456,11 +524,11 @@ export function RotinaEditor({
         />
       )}
 
-      {(cardsStatus === "pronto" || !visual) && editando ? (
+      {(cardsStatus === "pronto" || cardsStatus === "erro" || !visual) && editando ? (
         <>
-          {tarefas.length > 0 && (
+          {tarefasExibidas.length > 0 && (
             <ListaEditavel
-              tarefas={tarefas}
+              tarefas={tarefasExibidas}
               onRenomear={renomearPasso}
               onMover={mover}
               onRemover={remover}
@@ -470,13 +538,13 @@ export function RotinaEditor({
           <AddTarefa
             rotinaId={rotinaId}
             visual={visual}
-            temPassos={tarefas.length > 0}
+            temPassos={tarefasExibidas.length > 0}
             diaSemana={diaSemana}
             onAdd={adicionar}
             onAddVarios={adicionarVarios}
           />
 
-          {visual && (
+          {visual && cardsStatus !== "erro" && (
             <GerarCards
               rotinaId={rotinaId}
               membroAtipicoId={membroAtipicoId}
@@ -487,7 +555,7 @@ export function RotinaEditor({
             />
           )}
 
-          {tarefas.length > 0 && (
+          {tarefasExibidas.length > 0 && (
             <button
               type="button"
               onClick={() => setEditando(false)}
@@ -497,7 +565,7 @@ export function RotinaEditor({
             </button>
           )}
         </>
-      ) : cardsStatus === "pronto" || !visual ? (
+      ) : cardsStatus === "pronto" || cardsStatus === "erro" || !visual ? (
         <>
           <div className="flex flex-wrap items-center gap-3 print:hidden">
             <button
@@ -864,6 +932,13 @@ function ViewCartoes({
   onToggle,
   onMover,
   onRemover,
+  cardsStatus,
+  tentando,
+  erros,
+  acessosFalhos,
+  onTentar,
+  onFalhaAcesso,
+  onAtualizarAcesso,
 }: {
   tarefas: Tarefa[];
   /** A etapa de AGORA. Ganha destaque na tela e nenhum no papel. */
@@ -871,6 +946,13 @@ function ViewCartoes({
   onToggle: (id: string) => void;
   onMover: (i: number, dir: -1 | 1) => void;
   onRemover: (id: string) => void;
+  cardsStatus: CardsStatus;
+  tentando: readonly string[];
+  erros: Readonly<Record<string, string>>;
+  acessosFalhos: Readonly<Record<string, string>>;
+  onTentar: (id: string) => void;
+  onFalhaAcesso: (id: string, url: string) => void;
+  onAtualizarAcesso: (id: string) => void;
 }) {
   if (tarefas.length === 0) return <Vazio />;
   return (
@@ -878,6 +960,8 @@ function ViewCartoes({
       {tarefas.map((t, i) => {
         const Icon = IconeDe(t.icone);
         const agora = t.id === agoraId;
+        const falhaDeAcesso = Boolean(t.imagemUrl && acessosFalhos[t.id] === t.imagemUrl);
+        const preparando = cardsStatus === "gerando" || tentando.includes(t.id);
         return (
           <li key={t.id} className="group relative print:break-inside-avoid">
             <button
@@ -904,24 +988,23 @@ function ViewCartoes({
               <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
                 {i + 1}º
               </span>
-              {t.imagemUrl ? (
+              {t.imagemUrl && !falhaDeAcesso ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={t.imagemUrl}
                   alt={t.texto}
+                  onError={() => onFalhaAcesso(t.id, t.imagemUrl!)}
                   className={cn(
                     "aspect-square w-full rounded-2xl object-cover",
                     t.concluida && "opacity-50 grayscale",
                   )}
                 />
               ) : (
-                <span
-                  className={cn(
-                    "flex size-20 items-center justify-center rounded-2xl",
-                    t.concluida ? "bg-foreground/5 text-foreground/40" : "bg-brand-yellow/20 text-[#8B5A00]",
-                  )}
-                >
-                  <Icon className="size-10" strokeWidth={1.6} />
+                <span className="flex aspect-square w-full flex-col items-center justify-center gap-3 rounded-2xl bg-brand-yellow/10 px-3 text-muted-foreground">
+                  <Icon className="size-10" strokeWidth={1.6} aria-hidden />
+                  <span className="text-sm font-normal">
+                    {falhaDeAcesso ? "Não consegui abrir a imagem salva." : preparando ? "Preparando este cartão…" : cardsStatus === "erro" ? "A imagem deste cartão não ficou pronta." : "Este cartão ainda não tem imagem."}
+                  </span>
                 </span>
               )}
               <span
@@ -949,6 +1032,21 @@ function ViewCartoes({
                 <Check className="size-4" strokeWidth={3} />
               </span>
             </button>
+            {falhaDeAcesso ? (
+              <div className="mt-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-sm print:hidden">
+                <p>A imagem está registrada. Vamos atualizar o acesso, sem gerar outra.</p>
+                <button type="button" onClick={() => onAtualizarAcesso(t.id)} className="mt-2 min-h-11 rounded-full border border-brand-purple/30 px-4 py-2 font-semibold text-brand-purple">
+                  Atualizar acesso à imagem
+                </button>
+              </div>
+            ) : !t.imagemUrl && (cardsStatus === "erro" || cardsStatus === "pronto") ? (
+              <div className="mt-2 rounded-2xl border border-amber-200 bg-amber-50 p-3 text-sm print:hidden">
+                <p role={erros[t.id] ? "alert" : undefined}>{erros[t.id] || "Os outros cartões continuam salvos."}</p>
+                <button type="button" onClick={() => onTentar(t.id)} disabled={preparando} className="mt-2 min-h-11 rounded-full bg-brand-purple px-4 py-2 font-semibold text-white disabled:opacity-50">
+                  {preparando ? "Iniciando este cartão…" : "Tentar de novo este cartão"}
+                </button>
+              </div>
+            ) : null}
             <div className="mt-1.5 flex justify-center gap-1 print:hidden">
               <Mini icone={ArrowUp} onClick={() => onMover(i, -1)} disabled={i === 0} label="Subir" />
               <Mini icone={ArrowDown} onClick={() => onMover(i, 1)} disabled={i === tarefas.length - 1} label="Descer" />
@@ -1029,6 +1127,41 @@ function Vazio() {
   );
 }
 
+type RascunhoEditado = { chave: string; texto: string } | null;
+
+export function lerRascunhoDaRotina(chave: string): string {
+  try {
+    const valor = localStorage.getItem(chave);
+    return typeof valor === "string" ? valor : "";
+  } catch {
+    return "";
+  }
+}
+
+export function gravarRascunhoDaRotina(chave: string, texto: string): void {
+  try {
+    if (texto.trim()) localStorage.setItem(chave, texto);
+    else localStorage.removeItem(chave);
+  } catch {
+    // Armazenamento indisponível não impede continuar digitando nesta tela.
+  }
+}
+
+export function textoDoRascunhoDaRotina(chave: string, salvo: string, editado: RascunhoEditado): string {
+  return editado?.chave === chave ? editado.texto : salvo;
+}
+
+function observarRascunho(chave: string, notificar: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const receber = (evento: StorageEvent) => {
+    if (evento.key === null || evento.key === chave) notificar();
+  };
+  window.addEventListener("storage", receber);
+  return () => window.removeEventListener("storage", receber);
+}
+
+const rascunhoNoServidor = () => "";
+
 function AddTarefa({
   rotinaId,
   visual,
@@ -1047,27 +1180,22 @@ function AddTarefa({
   const [texto, setTexto] = useState("");
   const [icone, setIcone] = useState<string | null>(null);
   const [hora, setHora] = useState("");
-  const [varios, setVarios] = useState("");
+  const [rascunhoEditado, setRascunhoEditado] = useState<RascunhoEditado>(null);
   const [repeteDias, setRepeteDias] = useState<number[]>([]);
 
   // Não perder a lista digitada se sair da tela (ex.: foi criar um avatar e voltou).
   const draftKey = `rotina-lista-${rotinaId}`;
-  useEffect(() => {
-    try {
-      const s = localStorage.getItem(draftKey);
-      if (s) setVarios(s);
-    } catch {
-      /* localStorage indisponível */
-    }
-  }, [draftKey]);
-  useEffect(() => {
-    try {
-      if (varios.trim()) localStorage.setItem(draftKey, varios);
-      else localStorage.removeItem(draftKey);
-    } catch {
-      /* ignore */
-    }
-  }, [varios, draftKey]);
+  const rascunhoSalvo = useSyncExternalStore(
+    useCallback((notificar: () => void) => observarRascunho(draftKey, notificar), [draftKey]),
+    useCallback(() => lerRascunhoDaRotina(draftKey), [draftKey]),
+    rascunhoNoServidor,
+  );
+  const varios = textoDoRascunhoDaRotina(draftKey, rascunhoSalvo, rascunhoEditado);
+
+  function setVarios(textoAtual: string) {
+    setRascunhoEditado({ chave: draftKey, texto: textoAtual });
+    gravarRascunhoDaRotina(draftKey, textoAtual);
+  }
 
   function add() {
     const t = texto.trim();
@@ -1277,7 +1405,10 @@ function GerarCards({
   const [avatarId, setAvatarId] = useState(
     () => (avatares.find((a) => a.selecionado) ?? avatares[0])?.id ?? "",
   );
-  const [tema, setTema] = useState(temaInicial ?? "");
+  // Sugestão visível, só usada depois da escolha de gerar. O valor salvo
+  // atualizado prevalece até a pessoa editar; não troca um rascunho digitado.
+  const [temaEditado, setTemaEditado] = useState<{ rotinaId: string; valor: string } | null>(null);
+  const tema = temaEditado?.rotinaId === rotinaId ? temaEditado.valor : temaInicial?.trim() || "dia a dia";
   const [erro, setErro] = useState<string | null>(null);
   const [pending, start] = useTransition();
 
@@ -1376,7 +1507,7 @@ function GerarCards({
           {!temAvatar && (
             <p className="mt-2 text-xs text-muted-foreground">
               Quer usar a carinha de {nome}?{" "}
-              <Link href={`/configuracoes/avatar/${membroAtipicoId}`} className="font-semibold text-brand-purple underline-offset-2 hover:underline">
+              <Link href={`/configuracoes/avatar/${membroAtipicoId}`} className="inline-flex min-h-11 items-center font-semibold text-brand-purple underline-offset-2 hover:underline">
                 Criar avatar de {nome}
               </Link>{" "}
               (sua lista fica salva — é só voltar).
@@ -1393,7 +1524,7 @@ function GerarCards({
             <Input
               id={`tema-rotina-${rotinaId}`}
               value={tema}
-              onChange={(e) => setTema(e.target.value)}
+              onChange={(e) => setTemaEditado({ rotinaId, valor: e.target.value })}
               onKeyDown={(e) => e.key === "Enter" && gerar()}
               placeholder={
                 usarAvatar ? "Tema (opcional) — ex.: praia, espaço…" : "Tema (ex.: carros, dinossauros, espaço…)"

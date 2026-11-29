@@ -12,6 +12,7 @@ import { montarRastro, registrarRastroConhecimento } from "@/lib/conhecimento/ra
 import { idadeAnos } from "@/lib/idade";
 import { descricaoCuidador, type Genero } from "@/lib/ayla/pronomes";
 import { resumirComposicao } from "@/lib/familia/composicao";
+import type { DisponibilidadeAdultoPersistida } from "@/lib/conducao/continuidade";
 
 // Campos jsonb top-level em perfil_vivo_membro (legados, mantidos)
 const KOLO_VIVO_FIELDS_MEMBRO_TOPLEVEL = [
@@ -119,6 +120,8 @@ export type ContextoSkillResposta = {
   /** FASE 4A.1 · perfil campo a campo, com estado. `null` fora do piloto. */
   perfilConsultavel: PerfilConsultavel | null;
   historico: Array<{ papel: "user" | "assistant"; conteudo: string }>;
+  /** Derivado no servidor; não é fato novo no Perfil nem estado aceito do body. */
+  disponibilidadeAdulto?: DisponibilidadeAdultoPersistida;
 };
 
 /**
@@ -163,6 +166,8 @@ export async function buildContext(
   }
   // Sempre incluir essencial — identidade básica do membro.
   camposMembroAcionados.add("essencial");
+  // Comunicação adapta a ajuda em qualquer tema; já vem na mesma leitura do Perfil.
+  camposMembroAcionados.add("comunicacao");
 
   const tagsConhecimento = new Set<string>();
   for (const s of skills) {

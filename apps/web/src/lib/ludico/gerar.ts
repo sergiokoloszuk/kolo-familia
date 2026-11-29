@@ -152,6 +152,12 @@ export async function ilustrarCards(
      *  redesenhado — é o caminho da edição pela Ayla, onde só os passos novos
      *  precisam de imagem (o resto já custou geração e a mãe já viu). */
     arteExistente?: Array<string | null>;
+    /** Retry individual: os outros índices não são enviados ao gerador. */
+    indicesParaGerar?: readonly number[];
+    /** Persiste o personagem antes das chamadas de ilustração. */
+    aoMascotePronto?: (url: string) => Promise<void>;
+    /** Persiste cada sucesso antes de iniciar o próximo cartão da fila. */
+    aoCardPronto?: (indice: number, url: string) => Promise<void>;
   },
 ): Promise<{ mascoteUrl: string; imagens: Array<string | null> }> {
   // 1. Personagem de referência: o avatar da criança (se veio referenciaUrl) ou
@@ -168,6 +174,15 @@ export async function ilustrarCards(
     });
     mascoteUrl = mascoteRes.url;
   }
+  await params.aoMascotePronto?.(mascoteUrl);
+
+  const permitidos = params.indicesParaGerar == null ? null : new Set(params.indicesParaGerar);
+  const haPendente = params.cards.some((_, i) =>
+    !params.arteExistente?.[i] && (permitidos == null || permitidos.has(i)),
+  );
+  if (!haPendente) {
+    return { mascoteUrl, imagens: params.cards.map((_, i) => params.arteExistente?.[i] ?? null) };
+  }
   const mascoteBytes = await baixarBytes(supabase, mascoteUrl);
 
   // 2. Ilustra cada card com o mascote como referência (2 paralelas, 1 retry).
@@ -181,7 +196,7 @@ export async function ilustrarCards(
     while (true) {
       const i = cursor++;
       if (i >= params.cards.length) return;
-      if (imagens[i]) continue; // já ilustrado
+      if (imagens[i] || (permitidos != null && !permitidos.has(i))) continue;
       const prompt = montarPromptCard(params.tema, params.cards[i].cena);
       imagens[i] = await ilustrarComRetry(
         supabase,
@@ -189,9 +204,14 @@ export async function ilustrarCards(
         mascoteBytes,
         params.familyAccountId,
       );
+      if (imagens[i]) await params.aoCardPronto?.(i, imagens[i]!);
     }
   }
-  await Promise.all(Array.from({ length: PARALELAS }, () => worker()));
+  // Um erro de persistência não encerra a espera enquanto outro worker ainda
+  // pode entregar um sucesso. Nenhum callback fica correndo depois do retorno.
+  const workers = await Promise.allSettled(Array.from({ length: PARALELAS }, () => worker()));
+  const falhou = workers.find((r): r is PromiseRejectedResult => r.status === "rejected");
+  if (falhou) throw falhou.reason;
 
   return { mascoteUrl, imagens };
 }

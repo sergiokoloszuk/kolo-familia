@@ -51,6 +51,7 @@ export default async function RotinaPage({
       .from("avatares_membros_atipicos")
       .select("id, imagem_url, selecionado, created_at")
       .eq("membro_atipico_id", membroId)
+      .eq("family_account_id", family!.id)
       .order("selecionado", { ascending: false })
       .order("created_at", { ascending: false });
     const urls = await assinarImagens(supabase, (avs ?? []).map((a) => (a.imagem_url as string | null) ?? null));
@@ -63,11 +64,28 @@ export default async function RotinaPage({
       .filter((a) => a.url);
   }
 
-  const { data: tarefas } = await supabase
+  const { data: tarefas, error: erroTarefas } = await supabase
     .from("rotina_tarefas")
     .select("id, texto, icone, hora, concluida, nome_tematico, imagem_url")
     .eq("rotina_id", rotina.id)
     .order("ordem", { ascending: true });
+
+  if (erroTarefas) {
+    return (
+      <div className="flex max-w-xl flex-col gap-4">
+        <Link href="/ludico/rotinas" className="inline-flex min-h-11 w-fit items-center gap-1 text-sm font-semibold text-brand-purple">
+          <ChevronLeft aria-hidden className="size-4" /> Suas rotinas
+        </Link>
+        <div role="alert" className="rounded-2xl border border-amber-300/60 bg-amber-50 p-5 text-amber-900">
+          <h1 className="font-heading text-xl">Não consegui carregar os cartões salvos.</h1>
+          <p className="mt-2 text-sm">Não pedi novas imagens nem alterei o estado da rotina. Vamos tentar abrir de novo.</p>
+          <a href={`/ludico/rotinas/${rotina.id}`} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-brand-purple px-5 py-2 text-sm font-semibold text-white">
+            Tentar carregar de novo
+          </a>
+        </div>
+      </div>
+    );
+  }
 
   // `after()` pode ser interrompido pelo runtime. Além disso, versões antigas
   // marcavam `pronto` mesmo com imagem nula. Na visita, esses dois estados
@@ -86,6 +104,7 @@ export default async function RotinaPage({
       .eq("id", rotina.id)
       .eq("family_account_id", family!.id)
       .eq("cards_status", statusPersistido)
+      .eq("updated_at", rotina.updated_at)
       .select("id")
       .maybeSingle();
     // Se outra execução terminou no intervalo, a escrita condicional não toca
@@ -121,7 +140,7 @@ export default async function RotinaPage({
       </div>
 
       <RotinaEditor
-        key={cardsStatus}
+        key={rotina.id as string}
         rotinaId={rotina.id as string}
         membroAtipicoId={membroId as string}
         diaSemana={(rotina.dia_semana as number | null) ?? null}

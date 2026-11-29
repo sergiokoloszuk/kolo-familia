@@ -14,19 +14,11 @@ import { loadFamilyContext } from "@/lib/auth/require-user";
 import { resolverCriancaAtivaId } from "@/lib/crianca-ativa";
 import { SeletorCrianca } from "../seletor-crianca";
 
-/**
- * Lúdico — seção que agrupa as ferramentas visuais/experienciais com o avatar
- * no centro: Histórias, Rotinas visuais e leitura de desenhos. Apoio pelo
- * brincar e imaginar.
- *
- * OCULTOS TEMPORARIAMENTE (decisão de produto, jun/2026): "Meditação guiada"
- * (/ludico/meditacao) e "Timer lúdico" (/ludico/timer). As rotas e todo o
- * código seguem intactos — só removemos os cards daqui. Pra retomar, basta
- * recolocar as entradas no array CARDS abaixo (ícones Wind e Timer da lucide).
- */
+/** Entrada por necessidade, com destinos reais e as rotas anteriores preservadas. */
 
 type Card = {
   titulo: string;
+  ferramenta: string;
   desc: string;
   icone: LucideIcon;
   href?: string;
@@ -40,52 +32,40 @@ type Card = {
 
 const CARDS: Card[] = [
   {
-    titulo: "Avatar",
-    desc: "O personagem de tudo: crie uma vez (vários estilos 3D) e use nas Histórias e nas Rotinas. Você escolhe qual fica em uso.",
-    icone: Smile,
-    href: "/configuracoes/avatar",
-    tone: { bar: "bg-cat-social", chip: "bg-cat-social-soft text-cat-social" },
-    destaque: "comece por aqui",
+    titulo: "Organizar o dia",
+    ferramenta: "Rotina Visual",
+    desc: "Coloque os próximos passos em cartões ou lista. Você pode montar uma sequência nova ou voltar às suas rotinas.",
+    icone: CalendarDays,
+    href: "/ludico/rotinas",
+    tone: { bar: "bg-cat-foco", chip: "bg-cat-foco-soft text-cat-foco" },
+    destaque: "monte ou retome",
   },
   {
-    titulo: "Histórias",
-    desc: "Uma história ilustrada pra antecipar um momento, ensaiar uma situação ou celebrar uma conquista.",
+    titulo: "Preparar um momento",
+    ferramenta: "Histórias",
+    desc: "Uma história ilustrada para conversar sobre uma situação, antecipar o que vai acontecer ou imaginar juntos.",
     icone: BookOpen,
     href: "/historias",
     tone: { bar: "bg-cat-sensorial", chip: "bg-cat-sensorial-soft text-cat-sensorial" },
     usaAvatar: true,
   },
   {
-    titulo: "Rotina Visual",
-    desc: "A sequência do dia em cartões (ou lista) — previsibilidade e autonomia. Monte a semana toda, um dia específico (dia do dentista, do parque…) ou peça pra Kolo montar.",
-    icone: CalendarDays,
-    href: "/ludico/rotinas",
-    tone: { bar: "bg-cat-foco", chip: "bg-cat-foco-soft text-cat-foco" },
-    usaAvatar: true,
+    titulo: "Criar um personagem",
+    ferramenta: "Avatar",
+    desc: "Escolha o personagem que poderá acompanhar as histórias e as rotinas. Usar um avatar é opcional.",
+    icone: Smile,
+    href: "/configuracoes/avatar",
+    tone: { bar: "bg-cat-social", chip: "bg-cat-social-soft text-cat-social" },
   },
   {
-    titulo: "O que o desenho conta?",
-    desc: "Envie a foto de um desenho e receba uma leitura cuidadosa (sem rótulos) — o que aparece, possíveis leituras e perguntas pra explorar. Fica guardado com a data.",
+    titulo: "Explorar um desenho",
+    ferramenta: "Desenhos",
+    desc: "Guarde o desenho e converse sobre o que a criança contou. O significado vem dela; não é um diagnóstico.",
     icone: Palette,
     href: "/ludico/desenhos",
     tone: { bar: "bg-cat-emocao", chip: "bg-cat-emocao-soft text-cat-emocao" },
   },
-  // OCULTOS (jun/2026) — ver comentário no topo. Mantidos aqui comentados pra
-  // retomar fácil:
-  // {
-  //   titulo: "Meditação guiada",
-  //   desc: "Escolha uma intenção (acalmar, ensaiar um momento, dormir…) e a Kolo escreve uma meditação curta pra ler em voz alta — no jeito dela.",
-  //   icone: Wind,
-  //   href: "/ludico/meditacao",
-  //   tone: { bar: "bg-cat-sono", chip: "bg-cat-sono-soft text-cat-sono" },
-  // },
-  // {
-  //   titulo: "Timer lúdico",
-  //   desc: "O tempo vira uma jornada: o personagem avança até o destino e a criança sabe, desde o início, como vai ser o fim e o que vem depois.",
-  //   icone: Timer,
-  //   href: "/ludico/timer",
-  //   tone: { bar: "bg-cat-rotina", chip: "bg-cat-rotina-soft text-cat-rotina" },
-  // },
+  // Timer e Meditação mantêm suas rotas, mas não ganham oferta nova nesta fase.
 ];
 
 export default async function LudicoPage() {
@@ -100,22 +80,24 @@ export default async function LudicoPage() {
   const ativaId = (await resolverCriancaAtivaId(criancas)) ?? "";
 
   return (
-    <div className="flex flex-col gap-10">
-      <header className="max-w-2xl">
-        <Eyebrow>Lúdico</Eyebrow>
-        <h1 className="mt-1 font-heading text-3xl text-foreground md:text-4xl">
-          Apoio pelo <em className="not-italic text-brand-purple">brincar e imaginar</em>
+    <div className="flex min-w-0 flex-col gap-8 [&_button]:min-h-11 [&_button]:min-w-11">
+      <header className="rounded-3xl bg-brand-purple px-5 py-7 text-white sm:px-8 sm:py-9">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/75">Lúdico · brincar e imaginar</p>
+        <h1 className="mt-3 max-w-xl font-heading text-3xl leading-tight md:text-4xl">
+          Do que vocês precisam agora?
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Recursos visuais pra preparar o dia, contar histórias e imaginar — com o avatar
-          de cada um.
+        <p className="mt-3 max-w-xl text-base leading-relaxed text-white/85">
+          Escolha o que faz sentido para este momento. As rotinas e histórias que vocês já criaram continuam aqui.
         </p>
+      </header>
+
+      <div>
         {criancas.length > 1 && (
-          <div className="mt-4 w-fit">
+          <div className="w-fit max-w-full">
             <SeletorCrianca criancas={criancas} ativaId={ativaId} variant="screen" />
           </div>
         )}
-      </header>
+      </div>
 
       {/* Ajuda contextual — invisível enquanto não houver URL em lib/video-ajuda. */}
       <VideoAjuda area="ludico" />
@@ -147,14 +129,15 @@ export default async function LudicoPage() {
                   </span>
                 )}
               </div>
-              <h3 className="mt-3 font-heading text-xl font-medium leading-snug text-foreground">
+              <Eyebrow className="mt-4">{c.ferramenta}</Eyebrow>
+              <h2 className="mt-1 font-heading text-xl font-medium leading-snug text-foreground">
                 {c.titulo}
-              </h3>
+              </h2>
               <div className="mt-2 flex flex-1 flex-col gap-2">
                 <p className="text-sm leading-relaxed text-muted-foreground">{c.desc}</p>
                 {c.usaAvatar && (
                   <span className="inline-flex w-fit items-center gap-1 rounded-full bg-cat-social-soft px-2 py-0.5 text-[11px] font-medium text-cat-social">
-                    <Smile className="size-3" aria-hidden /> Usa o avatar escolhido
+                    <Smile className="size-3" aria-hidden /> Avatar opcional
                   </span>
                 )}
               </div>

@@ -26,6 +26,7 @@ import {
   linkAssinatura,
 } from "@/lib/billing/destino-comercial";
 import { angulosUsados, blocoProgressao } from "@/lib/conducao/angulos";
+import { inferirDisponibilidadeAdulto, blocoRestricaoEnergia, blocoDisponibilidadeAdulto } from "@/lib/conducao/continuidade";
 import {
   formasDeEntrega,
   INTERESSE_COMO_VEICULO,
@@ -531,7 +532,25 @@ export function assemblePrompt(params: {
     },
   ];
 
-  const contextoBloco = buildContextBlock(ctx);
+  let disponibilidadeAdulto = ctx.disponibilidadeAdulto;
+  if (modo.kind === "conversa" && !disponibilidadeAdulto) {
+    // Compatibilidade para montadores diretos: só o histórico recebido.
+    // O streaming real passa o estado da conversa inteira; não depende desta janela.
+    let estado = inferirDisponibilidadeAdulto({ mensagem: "", papelMensagem: "desconhecido" });
+    for (const fala of ctx.historico) {
+      if (fala.papel !== "user") continue;
+      estado = inferirDisponibilidadeAdulto({ mensagem: fala.conteudo, papelMensagem: "familia", anterior: estado });
+    }
+    disponibilidadeAdulto = inferirDisponibilidadeAdulto({ mensagem: userInput, papelMensagem: "familia", anterior: estado });
+  }
+  const restricaoEnergia = modo.kind === "conversa" ? blocoRestricaoEnergia(disponibilidadeAdulto) : "";
+  // A regra é canônica e fixa no system; a fala-fonte é dado no contexto.
+  // Preserva o texto-base e seu contrato comercial/cache, sem copiar outra voz.
+  if (restricaoEnergia) system.push({ type: "text", text: restricaoEnergia });
+  const contextoBloco = [
+    buildContextBlock(ctx),
+    modo.kind === "conversa" ? blocoDisponibilidadeAdulto(disponibilidadeAdulto) : "",
+  ].filter(Boolean).join("\n\n");
 
   const messages: Anthropic.MessageParam[] = [];
 

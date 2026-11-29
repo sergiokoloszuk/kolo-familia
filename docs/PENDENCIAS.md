@@ -72,7 +72,7 @@ PEND-092 → 017 → 098 → 093 → 094 → 095 → 039 → 042 → 097 → 099
 substitui a prioridade atual de segurança nem a análise de produção.
 
 <!-- PENDENCIAS-INDEX:START -->
-Índice completo gerado de 196 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
+Índice completo gerado de 197 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
 
 | ID | Pendência | Prioridade | Estado da ficha |
 |---|---|---|---|
@@ -272,6 +272,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-257](#pend-257) | Chat web da Ayla ainda recebe o fato comercial "teste grátis de 7 dias" depois da virada | P2 | IMPLEMENTADA — o chat da web usa o fato da jornada; vale ao publicar |
 | [PEND-258](#pend-258) | A migração 0084 perdeu a checagem do ledger por e-mail que a 0081 fazia | P2 | ABERTA — medida só por leitura do SQL |
 | [PEND-259](#pend-259) | Demonstração única da Ayla na landing (20 min, código no WhatsApp, resumo, 1 por número) | P1 | PARCIAL — código em produção (3b9f53a4), desligado; falta aplicar a 0101, ligar DEMO_AYLA_HABILITADA, ativar o documento e integrar a landing |
+| [PEND-260](#pend-260) | Adicionar criança acompanhada fora do onboarding — estado vazio sem caminho na Web | P1 | PENDENTE |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -1769,6 +1770,75 @@ conflito. Esta ficha é o registro de estado; o laudo é a prova.
 **Rotina/Sequência Visual — auditar o fluxo atual antes de redesenhar**
 Categoria: Produto · Prioridade: **P2** · Estado: **AGUARDANDO VALIDAÇÃO**
 Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
+
+- **29/11/2026 — baseline real do Preview passou; candidata nova ainda local.**
+  Grok/usuária reportaram três cartões temáticos gerados e reabertos, Lista,
+  edição/feito persistidos e rotina de Teo ausente na seleção de Lia, na base
+  `31ef2a2b`. Rotina fictícia externa `b79d579a-09f8-4fc3-9a49-c98c99e9e445`.
+  Integrador reproduziu criação pelo caminho real e observou `pronto` e URLs
+  assinadas na resposta após aproximadamente 65 s, n=1; isso não é latência
+  de conversa nem teste do caso de 11 etapas/avatar. Registro em
+  `outputs/etapas-preview-20261129/BASELINE-ROTINA-PREVIEW.json`.
+  Dois defeitos reportados: tema vazio e título derivado antigo após editar
+  etapa. Patch local retira título derivado apenas quando o texto muda,
+  preserva imagem/cena/horário e exige linha gravada; a UI confirma antes de
+  anunciar edição. Sem tema salvo, sugere “dia a dia”, editável, sem gerar
+  automaticamente nem atribuir preferência inventada à criança. Nove testes
+  congelados: 4/9 antes, 9/9 depois; regressões focais 148/148, callers 13/13,
+  editor 23/23 e Comunicação transversal 12/12 reexecutadas.
+  Ainda sem deployment da candidata; Preview anterior aprovado não valida o
+  patch novo. Corrida entre tabelas já reproduzida permanece aberta, sem
+  migração/RPC autorizada. Produção não foi alterada; investigação da rotina
+  específica foi adiada a pedido da usuária. A aba já aberta exibiu erro, mas
+  banco/Storage/provider do incidente não foram consultados nem diagnosticados.
+  Próxima prova: congelar candidata, build/regressões e publicar somente no
+  Preview autorizado, depois repetir o mesmo percurso. Nenhum gate baixado.
+
+- **Ciclo local posterior de 28/11/2026 — sem publicação.** Corrigido o efeito
+  do rascunho de passos que causava erro de lint: mantém chave/formato existentes,
+  leitura com snapshot SSR vazio e escrita somente pela ação do usuário, sem
+  gravar vazio antes de recuperar o rascunho. Editor revisado pelo integrador:
+  23/23 testes focais, zero pulados. Lint do pacote: zero erros e quatro avisos
+  herdados; build sintético e TypeScript passaram na repetição fora do sandbox
+  (a tentativa restrita falhou por DNS de fontes/EPERM). Não é hidratação real.
+  **Concorrência não homologada:** repetição independente preservou 25 controles
+  e a mesma falha entre SELECT da rotina e PATCH da tarefa (26 casos, uma falha).
+  Contrato mínimo transacional e 12 interleavings propostos, sem migração/RPC
+  implementada ou aplicada. Ver `outputs/ludico-concorrencia-20261128/` e
+  `outputs/ludico-preferencia-20261128/`. G05/G06: auditoria por leitura também
+  encontrou pedido de ajuste convertido em resultado negativo e caminho WA
+  sem confirmação da escrita; vinculados à PEND-023, sem correção silenciosa.
+  Preview continua na base anterior e bloqueado pela autenticação da Vercel;
+  nenhum reteste de produção, geração real ou nova etapa do Lúdico liberada.
+
+- **28/11/2026 — Hub e retomada de cartões, somente candidato local/Preview.**
+  Autorizada a entrada por necessidade e correção da Rotina Visual, preservando
+  rotas WhatsApp, seletor de criança, interesses/avatar/tema, edição, Lista e
+  Suas rotinas. Diagnóstico novo em
+  `outputs/ludico-diagnostico-20261128/DIAGNOSTICO-ROTINA-SOMENTE-LEITURA.md`:
+  falha parcial lançava erro antes de associar imagens bem-sucedidas às tarefas;
+  UI escondia imagens em erro/gerando e retry Web podia regenerar o conjunto.
+  A causa específica do incidente relatado de produção não foi comprovada.
+  Implementação local salva progresso, reusa cenas/mascote/arte e oferece retry
+  por cartão. Falha de acesso à imagem pede renovação, não nova geração paga.
+  A reserva CAS é compartilhada pelas entradas Web/API existente, sem migração.
+  Baselines e resultados novos preservados nos outputs das três frentes.
+  Regressão integrada focal: 295/295; chamadas Web/API: 13/13; SSR 5/5;
+  sincronização 7/7 e leitura/CAS da página 2/2. Comunicação transversal segue
+  separada, com 12/12. Esses testes não encerram o gate nem comprovam produção.
+  **Bloqueio técnico mantido:** o negativo de interleaving entre a conferência
+  da versão da rotina e o PATCH de tarefa ainda vazia continua reprovado.
+  Sem transação entre tabelas, callback antigo pode ganhar esse intervalo.
+  Nenhuma RPC/schema/quarta memória foi criada; menor solução transacional
+  proposta separadamente, sem aplicação. Lint tem erro herdado em AddTarefa;
+  build com parâmetros sintéticos passou. Não declarar homologação integral.
+  Preflight real do banco exclusivo `bufljbmabfknzynvgoti` encontrou um QA,
+  zero crianças/rotinas/objetos. Karina autorizou papel `admin_suporte` e
+  onboarding técnico desse único ator; transação e escrita confirmadas na UI,
+  sem assinatura nem alteração de produção. Login e fluxo real ainda pendentes.
+  Matriz 36/17 histórica localizada; HTML ludico5 original ausente no caminho
+  histórico, portanto fidelidade visual ainda não conferida. Histórias,
+  Desenho e novas ferramentas ficam em etapas seguintes. Ver PEND-176.
 
 - **Incidente real e causa raiz do zero cartão da Manu (16/11/2026).** A
   rotina `804ca251-fbc8-4d79-9e28-2800e9ed139f`, tema Cozinha e cinco passos,
@@ -3672,6 +3742,98 @@ Bloco: **C · Memória** · Prioridade: **P1** · Estado: **ABERTA**
 Aberta em: 2026-08-08 · Origem: consolidação da PEND-010 +
 `docs/perfil-vivo-fatos-versionados.md`
 
+- **29/11/2026 — cansaço oficial, candidata local sem fechar memória integral.**
+  Fonte inbound passou a ser lida por família/membro antes do limite de
+  histórico, paginando até o último sinal reconhecido. O lote conserva as
+  linhas originais, e o aplicador atribui cada ID individualmente antes do
+  caminho oficial, sem sobrescrever membro já confirmado incompatível.
+  Política canônica fica no system; citação familiar e id/data verificados
+  ficam no contexto de dados. Erro não equivale a energia aberta e não cria
+  falsa fala familiar. Baseline congelada 3/4; depois 35/35 no laboratório.
+  Custo observado no duplo: leitor próximo 2 consultas; após 120 neutras 4;
+  atribuição ordinária acrescenta 2. Não há medição de latência real.
+  OFFSET sob exclusão concorrente, lotes de worker cancelado, webhook completo
+  e todos os writers C2 permanecem sem homologação. Evidências em
+  `outputs/cansaco-oficial-correcao-20261129/`; não fechar G02/E2 por esta fatia.
+
+- **Complemento focal de 28/11/2026 — energia na Web, somente local.**
+  A rota de streaming deriva a disponibilidade das falas familiares da conversa
+  completa que já carregava, antes dos cortes, e transmite ao engine/montador.
+  Reutiliza o helper canônico; não cria fato no Perfil, writer, consulta ou
+  chamada ao modelo. Regra fixa no system e fala literal no contexto de dados.
+  Bancada congelada: 8/13 antes, 13/13 depois; argumento comercial preservado.
+  Os 13 negativos antigos passam de 6 para 9 aprovados: três falhas oficiais e
+  uma saída defeituosa sintética na demo permanecem. Prova oficial separada:
+  3/4, com perda da fonte após 12 mensagens da irmã. O inbound do oficial é
+  gravado sem membro e o update localizado está depois do retorno oficial,
+  no Legacy; não mover cegamente a atribuição de um lote inteiro. Proposta:
+  resolver os IDs/alvos individuais e ler último sinal inbound válido fora da
+  janela, preservando correções/exclusões. Runtime WhatsApp não alterado.
+  Evidências: `outputs/cansaco-web-20261128/` e
+  `outputs/cansaco-oficial-diagnostico-20261128/RELATORIO.md`. Sem prova nova
+  de RLS, voz, persistência entre canais ou produção; ficha continua aberta.
+  Limite adicional observado na leitura Web existente: SELECT sem paginação
+  nem conferência explícita de erro. A prova cobre as linhas devolvidas, não
+  garante completude acima de limites do servidor ou ordem de timestamps
+  empatados. Conciliar esses casos na validação G02, sem tratá-los como
+  corrigidos pela derivação local do estado.
+
+- **Auditoria focal posterior de 28/11/2026 — sem editar writers.** Montadores
+  Web e oficial recebem Comunicação da criança escolhida no tema Autonomia,
+  sem o Perfil da irmã, em prova sintética. Restrição canônica de energia ainda
+  não chega ao system desses dois caminhos nesta branch: seis negativos em
+  três turnos reproduzidos. A candidata de voz possui transporte/metadata,
+  porém copiá-la integralmente muda a assinatura que hoje recebe fatos
+  comerciais (PEND-257). Contexto Web tem janela de seis mensagens; oficial
+  lê 12 da família e projeta dez. Carry em metadata dos últimos 12 pode perder
+  o alvo quando a irmã ocupa a janela; esse caso ainda não foi executado na
+  candidata e não é uma falha de produção comprovada. Não integrar somente
+  uma frase transitória e declarar persistência corrigida. Plano de conciliação
+  e hashes em `outputs/ayla-contexto-consolidado-20261128/RELATORIO.md`.
+  Auditoria dos resultados/combinados da PEND-023 preserva seleção, tentativa,
+  resultado, conquista e nota como naturezas distintas; não houve alteração
+  de origem, Perfil, memória ou dados de famílias neste ciclo.
+
+- **Direção de produto confirmada em 28/11/2026 — por skill, sem mandar preencher ficha.**
+  Consultar os campos existentes do Kolo Vivo associados à skill
+  (`kolo_vivo_fields`) e o histórico relevante; usar os rótulos de
+  `SUBCAMPOS_DOMINIO` como referência para lacunas, não como questionário fixo.
+  Agrupar apenas perguntas que mudem a orientação; aceitar resposta livre e
+  áudio somente em canal que o ofereça. Card vazio não comprova tema nunca
+  conversado. Cansaço reduz a coleta, sem adiar apoio imediato. Novidade ou
+  divergência exige distinguir mudança, contexto e correção; celebrar somente
+  evolução confirmada e perguntar desde quando se isso for relevante. Guardar
+  origem, natureza, datas por informação e histórico sem recarimbar fatos
+  antigos. Confirmar a escrita antes de afirmar que atualizou. A estrutura de
+  campos e escritores já existe em código, mas a condução adaptativa integrada,
+  a data por fato e a prova de leitura posterior nos dois canais não estão
+  comprovadas nesta missão. Relacionada à PEND-247. Não construir outra memória.
+- **28/11/2026 — comunicação transversal, auditoria local sem modelo.**
+  `outputs/crencas-diretriz-20261128/AUDITORIA-COMUNICACAO-TRANSVERSAL.json`:
+  12 testes, oito aprovados e quatro reprovados. Nos quatro temas sintéticos
+  (autonomia, sono, alimentação e rotina), o montador do WhatsApp oficial
+  preserva a comunicação. Na Web, `buildContext` só garante `essencial` fora
+  dos campos pedidos pelas skills; configuração que pede apenas o próprio
+  tema deixa comunicação fora do contexto, mesmo existente no perfil. Controle
+  positivo com `comunicacao` explícita passa; ausência e isolamento entre
+  crianças também passam. Isto prova uma lacuna do contrato em código, não
+  quais configurações ativas a reproduzem em produção. Proposta mínima ainda
+  não aplicada: resumo de comunicação transversal, reutilizando a leitura
+  existente; depois comprovar aplicação pelo modelo em contrastes por tema e
+  comunicação, sem inferir compreensão a partir da fala nem exigir oralidade.
+- **28/11/2026 — correção mínima transversal autorizada e aplicada localmente.**
+  Após inventariar os 16 arquivos da branch em relação à main confirmada
+  `37d61eab`, foi alterado somente `lib/ia/context.ts`: Comunicação passa a ser
+  incluída junto de Essencial, independentemente dos campos pedidos pela skill.
+  Reutiliza o JSON já carregado, sem consulta ou chamada de modelo adicional.
+  Os mesmos 12 testes passaram (antes: oito aprovados, quatro reprovados), com
+  arquivo de teste e critérios preservados. Evidência em
+  `outputs/crencas-diretriz-20261128/COMUNICACAO-TRANSVERSAL-DEPOIS.json`.
+  A lista anterior e os hashes estão em `LISTA-16-ANTES-DA-CORRECAO.md` e
+  `CONFERENCIA-16-ANTES.json`; o contexto Web torna-se o 17º arquivo da branch.
+  Não equivale a comprovação de uso pelo modelo, Preview ou produção. Manter
+  pendentes a prova semântica, a data por fato e o fechamento integral de G02.
+
 - **Impacto:** é o que faz a orientação ser *daquela* criança. Sem separar fato,
   relato de terceiro e inferência da IA, tudo vira "a Kolo disse" — e um
   relatório para escola ou médico não pode nascer assim.
@@ -4046,6 +4208,20 @@ Aberta em: 2026-08-08 · Origem: consolidação da PEND-010
 **Feedback da família e aprendizado**
 Bloco: **E · Feedback** · Prioridade: **P2** · Estado: **ABERTA**
 Aberta em: 2026-08-08 · Origem: consolidação da PEND-010
+
+- **28/11/2026 — inventário G05/G06, sem mudança funcional.** Reutilizáveis:
+  planos/rotinas com resultado, diários/Evolução, feedbacks da Ajuda e NPS
+  separados. Por leitura, `rotina-resultado.ts:34` converte `quero_ajustar` em
+  `nao_funcionou`, sem comprovar tentativa; `rotina-guiada.ts:3446–3455` possui
+  gravação paralela sem conferir o erro. Plano confere error, mas não linha;
+  Ajuda também carece de confirmação suficiente. O feedback WA escolhe a
+  última rotina do membro, insuficiente com múltiplos alvos. Estes são achados
+  por leitura, não incidentes reproduzidos nem correções concluídas. Relatório,
+  30 fontes com hashes e 18 casos de aceite **não executados** em
+  `outputs/combinados-feedback-20261128/`. Conciliar com a V5.1 separada antes
+  de alterar contratos; não duplicar tabelas nem confundir resultado observado,
+  conquista confirmada, avaliação da orientação e NPS. G05/G06 seguem em
+  preparação; não bloqueiam uma prévia G08 expressamente não homologada.
 
 - **Impacto:** sem isto, a Ayla recomenda amanhã a mesma coisa que não funcionou
   ontem — e a família percebe antes da gente.
@@ -5329,6 +5505,27 @@ STATUS: **A INVESTIGAR**
 **Entrada contínua de material no Admin — a BIA sem depender do VS Code**
 Bloco: **H · Governança** · Prioridade: **P2** · **ORDEM DA FRENTE: 10**
 STATUS: **A INVESTIGAR** · Aberta em: 2026-08-18
+
+- **28/11/2026 — prontidão local do pacote recebido, sem ativação.** Auditoria
+  encontrou as 78 unidades e 30 patches: 12 BPs existentes enriquecidas para
+  23 K-IDs e 18 novas candidatas para 36 K-IDs. Todos os patches continuam
+  `rascunho`. Overlay E3 retém K-SEG-01 a 07, N17/N18 e a contribuição K-EVO-03
+  contida no grupo retido. O harness histórico monta todos os patches como
+  ativos no duplo e não aplica esse overlay: preflight por análise de código
+  e IDs reprovou a montagem antiga (390 linhas, dois grupos retidos) e aprovou
+  somente a exclusão com overlay (388 linhas, 28 patches, 372 IDs-base
+  preservados). Isso não aprova conteúdo, recuperação, modelo ou produção.
+  Nenhum corpus novo persistido, script com modelo executado ou BP real
+  ativada. Fontes, hashes e denominadores em
+  `outputs/conhecimento-prontidao-20261128/`. Recomendar reuso do overlay
+  existente antes de executar a bancada; não outra Biblioteca/recuperador.
+  Há ainda incompatibilidade local com o esquema versionado: 18 novas BPs
+  usam `peso_relevancia=100`, mas `0001_init.sql:352` limita o campo a 0–1.
+  Não foi consultado o esquema efetivo de produção nem normalizado peso por
+  suposição. Material v04 referencia K-CONV-10, K-CONV-11, K-EST-26 e K-EST-28
+  sem identidade comprovada entre os 78 IDs recebidos; isso não prova que
+  inexistam em todo o acervo. De-para editorial/UUID e minutas E3 continuam
+  pendentes. Não declarar prontidão para banco ou publicação por teste em mock.
 
 - **Problema:** hoje importar conhecimento exige `.docx` local, script e
   desenvolvedor. A Karina não consegue acrescentar material sozinha.
@@ -7825,6 +8022,34 @@ STATUS: **CONTORNO NO AR · VIRAR A ENV ESTÁ EM DÚVIDA (ver revisão abaixo)**
 Bloco: **G · Segurança** · Prioridade: **—**
 STATUS: **CANCELADA POR DECISÃO (31/08/2026)** · Aberta em: 2026-08-31
 
+- **Atualização posterior de 28/11/2026 — rascunho Google suspenso.** A direção
+  mudou para usar acesso temporário fictício pelo mecanismo existente, sem
+  exigir Google. Cinco fontes da preparação foram preservadas com hashes em
+  `outputs/google-preview-20261128/rascunho-suspenso/`; os dois arquivos
+  preexistentes foram restaurados byte a byte e os três novos retirados da
+  fonte ativa. Nenhuma configuração de Auth ou produção alterada. O link QA
+  foi confirmado no banco exclusivo em etapa anterior; o login segue
+  **BLOQUEADO antes do app** pela autenticação de deployment da Vercel,
+  reproduzida independentemente pelo Grok e por HTTP 302 para o SSO. Não
+  interpretar a gravação da credencial como sessão validada. Não desligar
+  proteção geral de Preview/produção; compartilhamento restrito ainda pendente.
+
+- **28/11/2026 — preparação exclusiva do Preview, sem reabrir Google em produção.**
+  Karina autorizou preparar entrada com sua conta Google somente no ambiente
+  isolado. A lista real de provedores de `bufljbmabfknzynvgoti` mostrou Google
+  **DISABLED**. Nenhuma configuração de Auth, credencial, identidade ou papel
+  foi alterado nesta preparação. Botão existente reaproveitado localmente,
+  restrito conjuntamente a `VERCEL_ENV=preview`, à branch autorizada e ao
+  identificador público do banco exclusivo; produção e outros previews seguem
+  sem botão. Conta pessoal não foi fixada no código nem ligada ao QA anterior.
+  Testes locais simulados: 17/17; não provam OAuth, permissões ou mitigação do
+  vínculo de identidades no serviço. A associação por e-mail descrita abaixo
+  permanece uma condição a conferir com teste negativo antes da ativação; o
+  diagnóstico histórico não comprova comportamento da versão hospedada atual.
+  Credenciais e URLs de retorno precisam ser configuradas pela responsável na
+  interface, sem enviar valores ao agente. Publicação do botão e smoke real
+  continuam pendentes. Evidência: `outputs/google-preview-20261128/RELATORIO.md`.
+
 - **DECISÃO DO SÉRGIO (31/08):** *"não vamos ter Google."* O botão fica fora de
   tela, o vetor não existe, e esta pendência não tem trabalho a fazer. Fica
   registrada, e não arquivada, porque o risco **volta inteiro** no dia em que
@@ -8301,6 +8526,16 @@ preservado, e um teste prende que a transicao nao apaga tarefa nem imagem.
 **Duas rotinas em `erro` nunca investigadas — e nada alerta sobre elas**
 Bloco: **B · Ayla** · Prioridade: **P2**
 STATUS: **ABERTA** · Aberta em: 2026-09-08
+
+**28/11/2026 — investigação local adicional, sem baixa.** A nova reclamação
+foi analisada por código e fixtures fictícias, sem abrir rotina de família real.
+A leitura da página pode reconciliar e escrever estado, portanto não serve
+como auditoria puramente de leitura em produção. Foram reproduzidas perda de
+referência em falha parcial, ocultação por status global e repetição do conjunto.
+Há também risco de assinatura de URL privada e concorrência. Correções locais
+e bloqueios estão na PEND-004 e em `outputs/ludico-preview-20261128/`.
+Nenhuma conclusão sobre as duas ocorrências históricas decorre desses testes;
+alerta operacional e prova atual em produção permanecem pendentes.
 
 MEDIDO em 08/09/2026: das 92 rotinas, 2 estao em `cards_status='erro'`. Nenhuma
 foi investigada, e nao existe caminho que as traga a tona: nao ha alerta, nao ha
@@ -11065,6 +11300,31 @@ etapas, família ou criança. Esses totais não ligam tema, clique e cartões
 Bloco: **B · Ayla / A · Condução** · Prioridade: **P1**
 STATUS: **EM PRODUÇÃO — prova conversacional e latência ponta a ponta pendentes** · Aberta em: 2026-10-01
 
+**29/11/2026 — candidata oficial e revisão integrada, sem publicação em produção.**
+Cansaço por fonte inbound/identidade individual passou em 35 testes locais,
+incluindo irmã 12/120, neutros 12/120, três turnos, reabertura, fonte retirada
+e falhas de consulta. Não é prova de resposta do modelo real ou webhook inteiro.
+Regressão relacionada executou 244 testes: 243 passaram, um teste estrutural
+rejeita qualquer import de `conducao/diretrizes`. O import `comRegraCrencas`
+já existia no HEAD `488d52f5`; a falha é anterior ao patch de energia, e o
+oráculo não foi alterado para fabricar aprovação. A voz continua **baseline
+reprovada; candidata pendente** das sete conversas reais e segurança integrada.
+Evidências em `outputs/etapas-preview-20261129/` e
+`outputs/cansaco-oficial-correcao-20261129/`. Preview experimental não libera
+produção, e G07 não recebe baixa com esse resultado.
+
+**28/11/2026 — complemento local E2; sem publicação.** A restrição de energia
+chega ao gerador Web a partir das falas da conversa completa já carregada.
+Oráculos congelados: 8/13 antes, 13/13 depois; três turnos e reabertura explícita
+incluídos. Não houve alteração do Core nem cópia da assinatura incompatível da
+outra candidata; fatos comerciais preservados (2/2). Isto prova transporte,
+não obediência/voz: **G03 permanece baseline reprovada; candidata pendente**.
+No oficial, prova com provider falso reproduz a perda da fonte de A após
+mensagens de B (3/4); atribuição inbound e leitura durável dependem de G02.
+Relatórios em `outputs/cansaco-web-20261128/` e
+`outputs/cansaco-oficial-diagnostico-20261128/`. Sete conversas reais, segurança
+integrada e latência continuam pendentes, sem nova confirmação de produção.
+
 **Candidata de 18/11/2026 — sem publicação e sem baixa:** resposta natural
 autorizada em dois parágrafos foi comparada com o modelo real e contexto
 reconstruído congelado. A candidata troca as restrições de entrega por
@@ -11582,6 +11842,28 @@ decidir se restaura.
 Bloco: **F · Assinatura, cobrança e fiscal** · Prioridade: **P1**
 STATUS: **PARCIAL — código em produção (3b9f53a4), desligado; falta aplicar a 0101, ligar DEMO_AYLA_HABILITADA, ativar o documento e integrar a landing** · Aberta em: 2026-11-27
 
+- **Complemento local posterior de 28/11/2026.** Após corrigir o transporte
+  Web sem alterar a demo, a bancada anterior de 13 negativos tem nove
+  aprovados e quatro falhas: três oficiais e uma saída causal defeituosa
+  forçada pelo stub na demo. Oráculos anteriores preservados. Controle
+  comercial/crenças 2/2, sem substituir texto-base nem assinatura comercial.
+  Evidências em `outputs/cansaco-web-20261128/REGRESSAO-NEGATIVOS.json`.
+  Nenhuma conversa real, novo Preview, flag ou banco alterado nesta fatia.
+
+- **Ciclo focal local de 28/11/2026 — candidata não homologada.** Auditoria
+  do montador real com provider/DB fictícios: 13 casos, seis passaram e sete
+  falharam, repetidos pelo integrador. Demo preserva energia em três turnos e
+  transmite recusa/tentativa; Web/oficial desta branch não recebem o estado
+  canônico no system (seis falhas). Demo também entrega uma saída defeituosa
+  forçada pelo stub que afirma causa como fato (uma falha); não é conversa de
+  modelo real nem teste da segurança clínica. O revisor existente na candidata
+  de voz não foi copiado parcialmente. Novos controles de conciliação
+  preservam o quarto argumento de fatos comerciais e a regra de crenças
+  (2/2). Relatório em `outputs/ayla-contexto-consolidado-20261128/`.
+  O Preview base 31ef2a2b continua anterior à integração; Grok recebeu o roteiro
+  e reportou bloqueio Vercel antes de entrar na Kolo, confirmado por HTTP.
+  Nenhuma nova flag, conteúdo no banco, conversa real ou deploy neste ciclo.
+
 Backend pronto na branch comercial/virada-2026-12: migração 0101
 (`demonstracoes_ayla`, `demonstracao_mensagens`, 1 por número no índice único,
 RLS sem políticas), rotas `/api/demo/{codigo,confirmar,mensagem,encerrar}`
@@ -11620,9 +11902,46 @@ acessos nem converter idade aproximada em nascimento exato.
 
 ---
 
+### PEND-260
+**Adicionar criança acompanhada fora do onboarding — estado vazio sem caminho na Web**
+Bloco: **C · Memória** · Prioridade: **P1** · Estado: **PENDENTE**
+Aberta em: 2026-11-29 · Origem: teste externo autorizado do Grok no Preview
+
+- **Problema:** a conta QA concluiu o onboarding técnico sem criança e ficou
+  sem caminho de cadastro no Perfil/Membros. Relato externo confirmado pela
+  leitura local: `apps/web/src/app/(app)/configuracoes/membros/page.tsx:49`
+  mostra somente “Nenhum membro atípico cadastrado ainda”; o formulário e a
+  action `atualizarMembro` editam existentes. A criação localizada está em
+  `apps/web/src/app/onboarding/actions.ts:345`. A tela Mapa familiar adiciona
+  pessoas do círculo de cuidado, o que não equivale a uma criança acompanhada.
+- **Estado real:** não corrigido. O relato é do Preview; não declarar ausência
+  global de toda porta administrativa nem prova nova de produção.
+- **Desbloqueio QA autorizado:** somente em `bufljbmabfknzynvgoti`, foram
+  cadastradas duas fixtures distintas da conta `qa-admin-dashboard@example.invalid`:
+  Teo, cinco anos, dinossauros/carros; Lia, sete anos, desenho. Releitura após
+  commit confirmou IDs diferentes, Perfil Vivo/interesses e vínculo familiar.
+  Datas de nascimento ficaram nulas: idades informadas não viraram aniversário
+  inventado. Algumas telas calculam idade apenas pelo nascimento e podem
+  exibi-la vazia; limite relacionado à PEND-018. Não foram criadas rotinas,
+  assinaturas, conquistas ou dados de famílias reais. Isolamento de rotinas
+  entre essas crianças permanece NÃO TESTADO.
+- **Evidências:** `outputs/ludico-preview-20261128/QA-CRIANCAS-PREVIEW.sql` e
+  `QA-CRIANCAS-CONFIRMADAS.json`. Código observado na branch
+  `codex/dashboard-demo-20261201`, HEAD `488d52f5` + diff local; main remota
+  conferida `37d61eab` antes da edição. Nenhuma alteração funcional nesta ficha.
+- **Próxima ação:** desenhar a menor entrada fora do onboarding que reutilize
+  o escritor e os contratos existentes, com confirmação de escrita, idade
+  sem falsa precisão e isolamento por família/membro. Respeitar limites e
+  direitos comerciais já concedidos; as duas crianças QA não autorizam mudar
+  quantidade de crianças para clientes nem os acessos da Karina.
+- **Critério de conclusão:** criar criança pelo estado vazio autorizado,
+  reencontrá-la após novo login e provar ausência de acesso cruzado, duplicação
+  por retry e falso sucesso na falha. Para encerrar, exigir publicação
+  autorizada e prova operacional; teste local não dá baixa.
+
 ---
 
-**Proximo ID livre: PEND-260. *(PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+**Proximo ID livre: PEND-261. *(PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.

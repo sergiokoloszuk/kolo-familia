@@ -1,7 +1,7 @@
 {
   "git": {
     "deploymentEnabled": {
-      "codex/dashboard-demo-20261201": false
+      "codex/dashboard-demo-20261201": true
     }
   },
   "crons": [

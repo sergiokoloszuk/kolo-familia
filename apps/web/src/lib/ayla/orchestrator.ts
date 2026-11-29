@@ -119,6 +119,7 @@ import { dispararGeracao } from "./rotina-guiada";
 import { resolverRotinaOrfa, rotinaOrfaDaFamilia } from "./rotina-reconciliacao";
 import { pedeArtefatoImprimivel, apontaProRecente } from "./rotina-pdf-rota";
 import { resolverMembroAlvo, textoDoTurnoSemResposta } from "./membro-alvo";
+import { atribuirInboundsIndividuais } from "./disponibilidade-inbound";
 import {
   segurancaAberta,
   mensagemPedeSeguranca,
@@ -4295,11 +4296,27 @@ async function processInboundInterno(
     const membroPreferidoId = alvoDoTurno?.tipo === "resolvido"
       ? alvoDoTurno.membroId
       : null;
+    let disponibilidadeIndisponivel = false;
+    if (ctxExp) {
+      let linhasIndividuais = turno.linhas ?? [];
+      if (!linhasIndividuais.length && inboundMessageRowId) {
+        const fonte = await supabase.from("ayla_messages")
+          .select("id, texto, created_at").eq("id", inboundMessageRowId)
+          .eq("family_account_id", family.id).eq("direcao", "inbound").maybeSingle();
+        if (!fonte.error && fonte.data) linhasIndividuais = [fonte.data];
+      }
+      const atribuicao = linhasIndividuais.length
+        ? await atribuirInboundsIndividuais(supabase, { familyId: family.id, membros: ctxExp.membros, membroContexto: membroConversa, linhas: linhasIndividuais })
+        : { ok: false };
+      disponibilidadeIndisponivel = !atribuicao.ok;
+    }
     const exp = ctxExp
       ? await responderExperimental(supabase, {
           familyId: family.id,
           mensagem: inbound.texto,
           membroPreferidoId,
+          identidadeInboundNaoConfirmada: disponibilidadeIndisponivel,
+          onDisponibilidadeIndisponivel: () => { disponibilidadeIndisponivel = true; },
           // ⚠️ C2 · UM DONO PARA A DECISÃO. A classificação deste turno já
           // aconteceu acima; o experimental consome, nunca reclassifica.
           turnoClassificado,
@@ -4316,6 +4333,15 @@ async function processInboundInterno(
           onFalha: registrarQueda,
         })
       : null;
+    if (ctxExp && !exp && disponibilidadeIndisponivel) {
+      const resposta = await enviarEPersistir(supabase, {
+        family_account_id: family.id, membro_atipico_id: membroPreferidoId,
+        phone: ctxExp.whatsapp_e164, category: "reativa", tipo: "resposta_registro",
+        texto: "Não consegui conferir nosso contexto agora. Podemos continuar sem acrescentar tarefas. O que você precisa neste momento?",
+        controleTurno,
+      });
+      return { tratada: true, familia: family.id, resposta };
+    }
     marco(rastro, "geracao_resposta_fim");
     if (ofertaObjetivoHistoriaId && !exp) {
       await atualizarOfertaObjetivoHistoria(supabase, ofertaObjetivoHistoriaId, {

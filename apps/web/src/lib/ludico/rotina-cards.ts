@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { gerarRoteiroRotina, ilustrarCards } from "@/lib/ludico/gerar";
+import { pathDeImagem } from "@/lib/storage/imagens";
 
 type RuntimeCards = {
   gerarRoteiro: typeof gerarRoteiroRotina;
@@ -49,6 +50,56 @@ export type GerarCardsRotinaParams = {
   referenciaUrl?: string;
   arteExistente?: Array<string | null>;
   preservarArte?: boolean;
+  /** Identidade e versão devolvidas pela reserva do chamador. */
+  membroAtipicoId?: string | null;
+  geracaoIniciadaEm?: string;
+  /** Retry usa somente o desenho/cena já persistidos, nunca o avatar atual. */
+  tarefaAlvoId?: string;
+  retomar?: boolean;
+};
+
+/** Reserva no banco existente; dois chamadores não ganham a mesma versão. */
+export async function reservarGeracaoCardsRotina(
+  supabase: SupabaseClient,
+  params: {
+    rotinaId: string;
+    familyAccountId: string;
+    statusAnterior: string | null;
+    updatedAtAnterior: string;
+    tema?: string | null;
+  },
+): Promise<{ iniciada: boolean; updatedAt: string | null }> {
+  if (params.statusAnterior === "gerando") return { iniciada: false, updatedAt: null };
+  if (!params.updatedAtAnterior) throw new Error("Não consegui conferir a versão da rotina.");
+  let consulta = supabase.from("rotinas")
+    .update({ cards_status: "gerando", ...(params.tema !== undefined ? { tema: params.tema } : {}) })
+    .eq("id", params.rotinaId).eq("family_account_id", params.familyAccountId)
+    .eq("updated_at", params.updatedAtAnterior);
+  consulta = params.statusAnterior == null ? consulta.is("cards_status", null) : consulta.eq("cards_status", params.statusAnterior);
+  const { data, error } = await consulta.select("id, updated_at").maybeSingle();
+  if (error) throw new Error("Não consegui reservar a geração dos cartões.");
+  if (!data) return { iniciada: false, updatedAt: null };
+  if (!data.updated_at) throw new Error("A reserva não confirmou a versão da rotina.");
+  return { iniciada: true, updatedAt: String(data.updated_at) };
+}
+
+type TarefaSalva = {
+  id: string;
+  texto: string;
+  nome_tematico: string | null;
+  cena: string | null;
+  imagem_url: string | null;
+};
+
+type RotinaSalva = {
+  id: string;
+  family_account_id: string;
+  membro_atipico_id: string | null;
+  tema: string | null;
+  historia: string | null;
+  mascote_url: string | null;
+  cards_status: string;
+  updated_at: string;
 };
 
 /**
@@ -67,84 +118,211 @@ export async function gerarEConfirmarCardsRotina(
     throw new Error("tarefas da rotina inconsistentes");
   }
 
-  const roteiro = await runtime.gerarRoteiro(
-    {
-      tema: params.tema,
-      atividades: params.atividades,
-      idade: params.idade,
-      nomeRotina: params.nomeRotina,
-      usarAvatar: params.usarAvatar,
-    },
-    { supabase, family_account_id: params.familyAccountId },
-  );
-  const { mascoteUrl, imagens } = await runtime.ilustrar(supabase, {
-    familyAccountId: params.familyAccountId,
-    tema: params.tema,
-    mascoteDescricao: roteiro.mascote,
-    cards: roteiro.cards,
-    referenciaUrl: params.referenciaUrl,
-    arteExistente: params.arteExistente,
-  });
+  const { data: rotinaData, error: rotinaErro } = await supabase.from("rotinas")
+    .select("id, family_account_id, membro_atipico_id, tema, historia, mascote_url, cards_status, updated_at")
+    .eq("id", params.rotinaId).eq("family_account_id", params.familyAccountId).maybeSingle();
+  const rotina = rotinaData ? { ...rotinaData } as RotinaSalva : null;
+  if (rotinaErro || !rotina || rotina.cards_status !== "gerando" || !rotina.updated_at ||
+    (params.geracaoIniciadaEm != null && rotina.updated_at !== params.geracaoIniciadaEm) ||
+    (params.membroAtipicoId !== undefined && rotina.membro_atipico_id !== params.membroAtipicoId)) {
+    throw new Error("A rotina mudou ou não pertence à família e à criança desta geração.");
+  }
+  let versao = rotina.updated_at;
+  const membroDaGeracao = rotina.membro_atipico_id;
+  const temaDaGeracao = rotina.tema;
+  if (temaDaGeracao?.trim() && temaDaGeracao.trim() !== params.tema.trim()) {
+    throw new Error("O tema da rotina mudou. Confira a rotina antes de tentar novamente.");
+  }
+  if (membroDaGeracao) {
+    const { data: membro, error } = await supabase.from("membros_atipicos")
+      .select("id").eq("id", membroDaGeracao).eq("family_account_id", params.familyAccountId).maybeSingle();
+    if (error || !membro) throw new Error("A criança desta rotina não pertence à família.");
+  } else if (params.usarAvatar || params.referenciaUrl) {
+    throw new Error("Vincule a rotina à criança antes de usar o avatar dela.");
+  }
 
-  if (
-    roteiro.cards.length !== params.tarefaIds.length ||
-    imagens.length !== params.tarefaIds.length ||
-    imagens.some((url) => !url)
-  ) {
-    throw new Error(
-      `cartões incompletos: ${imagens.filter(Boolean).length}/${params.tarefaIds.length}`,
+  // A versão é atualizada somente com o valor devolvido pelo banco após cada
+  // escrita da rotina. Não usar relógio local nem reler a versão para adotá-la.
+  async function conferirGeracao() {
+    const { data, error } = await supabase.from("rotinas")
+      .select("id, membro_atipico_id, tema")
+      .eq("id", params.rotinaId).eq("family_account_id", params.familyAccountId)
+      .eq("cards_status", "gerando").eq("updated_at", versao).maybeSingle();
+    if (error || !data || data.membro_atipico_id !== membroDaGeracao || data.tema !== temaDaGeracao) {
+      throw new Error("A rotina foi alterada durante a geração. Os cartões salvos foram preservados.");
+    }
+  }
+  async function gravarRotina(patch: Record<string, unknown>) {
+    await conferirGeracao();
+    let consulta = supabase.from("rotinas").update(patch)
+      .eq("id", params.rotinaId).eq("family_account_id", params.familyAccountId)
+      .eq("cards_status", "gerando").eq("updated_at", versao);
+    consulta = membroDaGeracao == null ? consulta.is("membro_atipico_id", null) : consulta.eq("membro_atipico_id", membroDaGeracao);
+    const { data, error } = await consulta.select("id, updated_at").maybeSingle();
+    if (error || !data?.updated_at) throw new Error("Não consegui confirmar a gravação da rotina.");
+    versao = String(data.updated_at);
+  }
+
+  function conferirImagemDaFamilia(url: string) {
+    const path = pathDeImagem(url);
+    if (!path?.startsWith(`${params.familyAccountId}/`)) {
+      throw new Error("A imagem não pertence à família desta rotina.");
+    }
+  }
+
+  let etapasConferidas = false;
+  try {
+    const { data: tarefasData, error: tarefasErro } = await supabase.from("rotina_tarefas")
+      .select("id, texto, nome_tematico, cena, imagem_url, ordem")
+      .eq("rotina_id", params.rotinaId).order("ordem", { ascending: true });
+    const tarefas = ((tarefasData ?? []) as TarefaSalva[]).map(t => ({ ...t }));
+    if (tarefasErro || tarefas.length !== params.tarefaIds.length || tarefas.some((t, i) =>
+      t.id !== params.tarefaIds[i] || t.texto !== params.atividades[i])) {
+      throw new Error("As etapas da rotina mudaram. Confira a sequência antes de tentar novamente.");
+    }
+    if (params.tarefaAlvoId && !tarefas.some(t => t.id === params.tarefaAlvoId)) {
+      throw new Error("O cartão não pertence a esta rotina.");
+    }
+    etapasConferidas = true;
+    // O banco é a origem da arte existente. Um array recebido do chamador não
+    // autoriza adotar a imagem de outra rotina ou família.
+    for (const tarefa of tarefas) if (tarefa.imagem_url) conferirImagemDaFamilia(tarefa.imagem_url);
+    const indices = tarefas.flatMap((t, i) =>
+      !t.imagem_url && (!params.tarefaAlvoId || params.tarefaAlvoId === t.id) ? [i] : []);
+    if (!indices.length) {
+      if (tarefas.every(t => t.imagem_url)) {
+        await gravarRotina({ cards_status: "pronto" });
+        return;
+      }
+      throw new Error("O cartão selecionado já está salvo. Os outros cartões foram preservados.");
+    }
+
+    const temArte = tarefas.some(t => t.imagem_url);
+    const estrito = Boolean(params.tarefaAlvoId || (params.retomar && temArte));
+    const cenasDisponiveis = tarefas.every(t => t.cena?.trim() && t.nome_tematico?.trim());
+    if (estrito && (!rotina.mascote_url || !cenasDisponiveis)) {
+      throw new Error("Falta a referência original deste cartão. Confira o tema da rotina antes de tentar novamente.");
+    }
+    if (rotina.mascote_url) conferirImagemDaFamilia(rotina.mascote_url);
+    if (params.referenciaUrl) conferirImagemDaFamilia(params.referenciaUrl);
+    const reutilizarRoteiro = Boolean(cenasDisponiveis && (params.retomar || params.preservarArte || params.tarefaAlvoId));
+    const gerado = reutilizarRoteiro ? null : await runtime.gerarRoteiro(
+      {
+        tema: params.tema,
+        atividades: params.atividades,
+        idade: membroDaGeracao ? params.idade : null,
+        nomeRotina: params.nomeRotina,
+        usarAvatar: Boolean(membroDaGeracao && params.usarAvatar),
+      },
+      { supabase, family_account_id: params.familyAccountId },
     );
-  }
+    if (gerado && (gerado.cards.length !== tarefas.length || gerado.cards.some((c, i) => c.atividade !== tarefas[i].texto))) {
+      throw new Error("O roteiro não corresponde às etapas desta rotina.");
+    }
+    const roteiro = {
+      historia: reutilizarRoteiro ? (rotina.historia ?? "") : gerado!.historia,
+      mascote: reutilizarRoteiro ? "personagem já salvo na rotina" : gerado!.mascote,
+      cards: tarefas.map((t, i) => ({
+        atividade: t.texto,
+        nome_tematico: t.nome_tematico?.trim() || gerado!.cards[i].nome_tematico,
+        cena: t.cena?.trim() || gerado!.cards[i].cena,
+      })),
+    };
 
-  const escritas = await Promise.all(
-    params.tarefaIds.map(async (id, i) => {
-      if (params.preservarArte && params.arteExistente?.[i]) return { error: null };
+    async function alterarTarefa(i: number, patch: Record<string, unknown>) {
+      await conferirGeracao();
+      const tarefa = tarefas[i];
+      let consulta = supabase.from("rotina_tarefas").update(patch)
+        .eq("id", tarefa.id).eq("rotina_id", params.rotinaId).eq("texto", tarefa.texto);
+      for (const campo of ["cena", "nome_tematico", "imagem_url"] as const) {
+        consulta = tarefa[campo] == null ? consulta.is(campo, null) : consulta.eq(campo, tarefa[campo]);
+      }
+      const { data, error } = await consulta.select("id").maybeSingle();
+      if (error || !data) throw new Error("O cartão mudou ou não pôde ser salvo. A versão anterior foi preservada.");
+      Object.assign(tarefa, patch);
+    }
+    for (const i of indices) {
       const card = roteiro.cards[i];
-      if (!card) return { error: new Error("roteiro sem cartão correspondente") };
-      return supabase
-        .from("rotina_tarefas")
-        .update({
-          nome_tematico: card.nome_tematico,
-          cena: card.cena,
-          imagem_url: imagens[i],
-        })
-        .eq("id", id)
-        .eq("rotina_id", params.rotinaId);
-    }),
-  );
-  if (escritas.some((resultado) => resultado.error)) {
-    throw new Error("falha ao salvar imagem de cartão");
-  }
+      if (tarefas[i].cena !== card.cena || tarefas[i].nome_tematico !== card.nome_tematico) {
+        await alterarTarefa(i, { cena: card.cena, nome_tematico: card.nome_tematico });
+      }
+    }
+    if (roteiro.historia !== rotina.historia) await gravarRotina({ historia: roteiro.historia });
 
-  const { data: gravadas, error: leituraErro } = await supabase
-    .from("rotina_tarefas")
-    .select("id, imagem_url")
-    .eq("rotina_id", params.rotinaId);
-  const idsEsperados = new Set(params.tarefaIds);
-  if (
-    leituraErro ||
-    gravadas?.length !== params.tarefaIds.length ||
-    gravadas.some(
-      (tarefa) => !idsEsperados.has(tarefa.id as string) || !tarefa.imagem_url,
-    )
-  ) {
-    throw new Error("cartões salvos incompletos");
-  }
+    // Os workers podem terminar juntos. Encadear as escritas mantém uma única
+    // versão esperada da rotina e aguarda o resultado de cada callback.
+    let fila: Promise<void> = Promise.resolve();
+    const serializar = (tarefa: () => Promise<void>) => {
+      const atual = fila.then(tarefa);
+      fila = atual.catch(() => {});
+      return atual;
+    };
+    const salvarMascote = (url: string) => serializar(async () => {
+      conferirImagemDaFamilia(url);
+      if (rotina.mascote_url === url) { await conferirGeracao(); return; }
+      if (rotina.mascote_url && (temArte || params.retomar || params.preservarArte || params.tarefaAlvoId)) {
+        throw new Error("A referência original da rotina foi preservada.");
+      }
+      await gravarRotina({ mascote_url: url });
+      rotina.mascote_url = url;
+    });
+    const salvarCard = (i: number, url: string) => serializar(async () => {
+      if (!Number.isInteger(i) || i < 0 || i >= tarefas.length) throw new Error("Cartão fora da sequência.");
+      conferirImagemDaFamilia(url);
+      if (tarefas[i].imagem_url) {
+        if (tarefas[i].imagem_url !== url) throw new Error("O cartão pronto não será substituído.");
+        return;
+      }
+      if (!indices.includes(i)) throw new Error("Esta tentativa não inclui o cartão informado.");
+      await alterarTarefa(i, { imagem_url: url });
+    });
+    const { mascoteUrl, imagens } = await runtime.ilustrar(supabase, {
+      familyAccountId: params.familyAccountId,
+      tema: params.tema,
+      mascoteDescricao: roteiro.mascote,
+      cards: roteiro.cards,
+      referenciaUrl: rotina.mascote_url ?? params.referenciaUrl,
+      arteExistente: tarefas.map(t => t.imagem_url),
+      indicesParaGerar: indices,
+      aoMascotePronto: salvarMascote,
+      aoCardPronto: salvarCard,
+    });
+    await fila;
+    // Compatibilidade com runtimes de teste/legado que só devolvem o resultado.
+    await salvarMascote(mascoteUrl);
+    for (const i of indices) if (imagens[i]) await salvarCard(i, imagens[i]!);
 
-  const { data: concluida, error: conclusaoErro } = await supabase
-    .from("rotinas")
-    .update({
-      historia: roteiro.historia,
-      mascote_url: mascoteUrl,
-      cards_status: "pronto",
-    })
-    .eq("id", params.rotinaId)
-    .eq("family_account_id", params.familyAccountId)
-    .eq("cards_status", "gerando")
-    .select("id")
-    .maybeSingle();
-  if (conclusaoErro || !concluida) {
-    throw new Error("falha ao confirmar cartões da rotina");
+    const { data: gravadas, error: leituraErro } = await supabase
+      .from("rotina_tarefas")
+      .select("id, texto, nome_tematico, cena, imagem_url")
+      .eq("rotina_id", params.rotinaId);
+    const idsEsperados = new Set(params.tarefaIds);
+    if (leituraErro || gravadas?.length !== tarefas.length || gravadas.some(t => {
+      const esperada = tarefas.find(s => s.id === t.id);
+      return !idsEsperados.has(String(t.id)) || !esperada ||
+        t.texto !== esperada.texto || t.cena !== esperada.cena ||
+        t.nome_tematico !== esperada.nome_tematico || t.imagem_url !== esperada.imagem_url;
+    })) {
+      throw new Error("Não consegui conferir os cartões salvos.");
+    }
+    const faltam = gravadas.filter(t => !t.imagem_url).length;
+    if (faltam) {
+      if (params.tarefaAlvoId && gravadas.some(t => t.id === params.tarefaAlvoId && t.imagem_url)) {
+        await gravarRotina({ cards_status: "erro" });
+        return;
+      }
+      throw new Error(`cartões incompletos: ${tarefas.length - faltam}/${tarefas.length}`);
+    }
+    await gravarRotina({ cards_status: "pronto" });
+  } catch (erro) {
+    if (etapasConferidas) await marcarGeracaoCardsComoErro(supabase, {
+      rotinaId: params.rotinaId,
+      familyAccountId: params.familyAccountId,
+      origem: "gerarEConfirmarCardsRotina",
+      erro,
+      geracaoIniciadaEm: versao,
+    });
+    throw erro;
   }
 }
 
@@ -155,18 +333,25 @@ export async function marcarGeracaoCardsComoErro(
     familyAccountId: string;
     origem: string;
     erro: unknown;
+    /** Nunca marcar uma execução nova a partir do catch de uma anterior. */
+    geracaoIniciadaEm?: string;
   },
 ): Promise<void> {
   console.error(
     `[${params.origem}] geração de cartões falhou:`,
     params.erro instanceof Error ? params.erro.message : params.erro,
   );
+  if (!params.geracaoIniciadaEm) {
+    console.info(`[${params.origem}] sem versão da geração; estado preservado`);
+    return;
+  }
   const { data, error } = await supabase
     .from("rotinas")
     .update({ cards_status: "erro" })
     .eq("id", params.rotinaId)
     .eq("family_account_id", params.familyAccountId)
     .eq("cards_status", "gerando")
+    .eq("updated_at", params.geracaoIniciadaEm)
     .select("id")
     .maybeSingle();
   if (error) {

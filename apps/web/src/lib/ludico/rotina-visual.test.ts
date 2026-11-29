@@ -253,16 +253,21 @@ describe("reusa o que já funcionava", () => {
     expect(CRIAR_ROTINA_VISUAL).toMatch(/await gerarEConfirmarCardsRotina\(/);
     expect(CRIAR_ROTINA_VISUAL).not.toMatch(/cards_status: "pronto"/);
     expect(CARDS).toMatch(/cartões incompletos/);
-    expect(CARDS).toMatch(/escritas\.some\(\(resultado\) => resultado\.error\)/);
-    expect(CARDS).toMatch(/gravadas\?\.length !== params\.tarefaIds\.length/);
-    expect(CARDS.indexOf("gravadas?.length !== params.tarefaIds.length")).toBeLessThan(
-      CARDS.indexOf('cards_status: "pronto"'),
-    );
+    // Persistência parcial substitui a antiga escrita em lote. Falha de escrita,
+    // releitura e ausência de imagem são exercitadas em rotina-cards.test.ts.
+    // Aqui fica só o contrato das portas, sem exigir variáveis privadas do helper.
+    const API = readFileSync(resolve(__dirname, "../../app/api/ludico/gerar-rotina/route.ts"), "utf8");
+    expect(API).toMatch(/await gerarEConfirmarCardsRotina\(/);
+    const gerarExistente = ACTIONS.slice(ACTIONS.indexOf("export async function gerarCardsVisuais"), ACTIONS.indexOf("export async function criarRotinaVisual"));
+    expect(gerarExistente).toMatch(/await gerarEConfirmarCardsRotina\(/);
+    expect(gerarExistente).not.toMatch(/cards_status: "pronto"/);
   });
 
   it("não confirma início de geração se a escrita de gerando falhar", () => {
-    expect(ACTIONS).toMatch(/const \{ data: iniciou, error: inicioErro \} = await supabase/);
-    expect(ACTIONS).toMatch(/if \(inicioErro \|\| !iniciou\) \{[\s\S]{0,180}?Não consegui iniciar os cartões agora/);
+    // A reserva é compartilhada com a API; os casos executáveis de CAS perdido
+    // e escrita recusada ficam nas regressões do helper e dos chamadores.
+    expect(ACTIONS).toMatch(/const reserva = await reservarGeracaoCardsRotina\(/);
+    expect(ACTIONS).toMatch(/if \(!reserva\.iniciada \|\| !reserva\.updatedAt\) \{[\s\S]{0,180}?Não consegui iniciar os cartões agora/);
   });
 
   it("o formulário nasce gerando e confere a inserção dos passos", () => {
@@ -300,7 +305,7 @@ describe("editar devolve a lista com as palavras da mãe", () => {
   });
 
   it("a lista editável aparece em modo edição, antes de adicionar", () => {
-    expect(EDITOR).toMatch(/\{editando && \(\n\s*<>\n\s*\{tarefas\.length > 0 && \(\n\s*<ListaEditavel/);
+    expect(EDITOR).toMatch(/\{editando && \(\n\s*<>\n\s*\{(?:tarefas|tarefasExibidas)\.length > 0 && \(\n\s*<ListaEditavel/);
   });
 
   it("cada passo é um campo com o texto dela", () => {

@@ -11,6 +11,7 @@ import { logarUsoApi } from "@/lib/billing/logar";
 import { logEvent } from "@/lib/log";
 import { requireActiveWrite } from "@/lib/auth/require-active-write";
 import { resolveFamily } from "@/lib/auth/current-family";
+import { inferirDisponibilidadeAdulto } from "@/lib/conducao/continuidade";
 
 /**
  * Resposta da Kolo em STREAMING (texto token a token).
@@ -61,6 +62,19 @@ export async function POST(req: NextRequest) {
     }
     const userInput = ultima.conteudo as string;
 
+    // A conversa inteira já foi lida acima, depois de validar família/alvo.
+    // Calcular antes dos cortes do contexto preserva uma redução antiga.
+    // Somente a fala user é fonte; body e interpretação da Ayla não mudam estado.
+    let disponibilidadeAdulto = inferirDisponibilidadeAdulto({ mensagem: "", papelMensagem: "desconhecido" });
+    for (const fala of all) {
+      if (fala.papel !== "user") continue;
+      disponibilidadeAdulto = inferirDisponibilidadeAdulto({
+        mensagem: typeof fala.conteudo === "string" ? fala.conteudo : "",
+        papelMensagem: "familia",
+        anterior: disponibilidadeAdulto,
+      });
+    }
+
     const { system, messages, roteadas, intencao, tema, ctx } = await prepararRespostaStream({
       supabase,
       // O MESMO privilégio pontual do billing lá embaixo, pela mesma razão:
@@ -71,6 +85,7 @@ export async function POST(req: NextRequest) {
       membroAtipicoId: conversa.membro_atipico_id as string | null,
       conversaId,
       userInput,
+      disponibilidadeAdulto,
     });
 
     // O PROVIDER É UMA VARIÁVEL DE AMBIENTE, e o modelo vem dele — nunca uma

@@ -92,6 +92,8 @@ export async function prepararRespostaStream(params: {
   membroAtipicoId: string | null;
   conversaId: string;
   userInput: string;
+  /** Estado derivado no servidor da conversa completa já carregada. */
+  disponibilidadeAdulto?: ContextoSkillResposta["disponibilidadeAdulto"];
 }) {
   const { supabase, telemetria, familyId, membroAtipicoId, conversaId, userInput } = params;
 
@@ -137,6 +139,9 @@ export async function prepararRespostaStream(params: {
       temaAnterior: anterior.tema,
     }),
   ]);
+
+  // Não reler nem persistir estado: a fonte continua sendo a fala da conversa.
+  if (params.disponibilidadeAdulto) ctx.disponibilidadeAdulto = params.disponibilidadeAdulto;
 
   // O histórico já inclui a última mensagem do usuário (= userInput);
   // remover pra não duplicar no prompt.
