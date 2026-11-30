@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { procedenciaDaFeature, rotuloCanal } from "@/lib/billing/procedencia";
 
 export const ALERTA_ORCAMENTO = 80;
 export const diaBrasilia = (data: Date) => new Intl.DateTimeFormat("sv-SE", {
@@ -14,12 +15,18 @@ type Chamada = {
   ambiente: string | null; origem: string | null; canal: string | null;
 };
 export function classificarUso(c: Pick<Chamada,"feature" | "ambiente" | "origem" | "canal">, _preview: boolean) {
-  // Parâmetro mantido por compatibilidade; o leitor não define a origem da chamada.
+  // O segundo argumento não redefine a origem: o painel aberto no Preview
+  // não transforma uma chamada antiga em teste.
   void _preview;
   const f = c.feature;
-  const fonte = f.includes("simulador") || c.origem === "simulador" ? "Simulador" :
-    ["teste","qa","preview"].includes(c.ambiente ?? "") ? "Teste" :
-    (c.ambiente === "production" && c.origem === "landing") || c.origem === "real" ? "Uso real identificado" : "Origem sem confirmação";
+  const canal = rotuloCanal(c.canal) ?? procedenciaDaFeature(f)?.rotulo ?? null;
+  const simulador = f.includes("simulador") || c.origem === "simulador";
+  const teste = ["teste", "qa", "preview"].includes(c.ambiente ?? "");
+  const real = (c.ambiente === "production" && c.origem === "landing") || c.origem === "real";
+  const fonte = simulador ? "Simulador"
+    : teste ? (canal ? `Teste · ${canal}` : "Teste")
+    : real ? (canal ? `Uso real identificado · ${canal}` : "Uso real identificado")
+    : (canal ?? "Origem sem confirmação");
   let recurso = "Outros recursos";
   if (/^(historias?|rotina|meditacao|desenho|avatar)_/.test(f) || f === "ludico_rotina_ia") {
     const atividade = f === "ludico_rotina_ia" ? "rotina" : f.split("_")[0];
@@ -33,17 +40,63 @@ export function classificarUso(c: Pick<Chamada,"feature" | "ambiente" | "origem"
   return { fonte, recurso };
 }
 
+function textoMeta(v: unknown): string | null {
+  return typeof v === "string" && v.trim() ? v : null;
+}
+
+/** Lê canal/origem do objeto meta. O alias PostgREST `meta->>campo` não é a fonte. */
+export function normalizarChamada(row: {
+  id: string; feature: string; provider: string; created_at: string;
+  family_account_id: string | null; custo_usd: number; input_tokens: number; output_tokens: number;
+  ambiente?: string | null; origem?: string | null; canal?: string | null;
+  meta?: Record<string, unknown> | null;
+}): Chamada {
+  const meta = row.meta && typeof row.meta === "object" ? row.meta : {};
+  return {
+    id: row.id,
+    feature: row.feature,
+    provider: row.provider,
+    created_at: row.created_at,
+    family_account_id: row.family_account_id,
+    custo_usd: Number(row.custo_usd),
+    input_tokens: Number(row.input_tokens),
+    output_tokens: Number(row.output_tokens),
+    ambiente: textoMeta(row.ambiente) ?? textoMeta(meta.ambiente),
+    origem: textoMeta(row.origem) ?? textoMeta(meta.origem),
+    canal: textoMeta(row.canal) ?? textoMeta(meta.canal),
+  };
+}
+
 export async function lerChamadas(db: SupabaseClient, de: Date, ate: Date) {
   const resultado: Chamada[] = [];
   for (let offset = 0; ; offset += 500) {
     const { data, error } = await db.from("api_calls")
-      .select("id,feature,provider,family_account_id,created_at,input_tokens,output_tokens,custo_usd,ambiente:meta->>ambiente,origem:meta->>origem,canal:meta->>canal")
+      .select("id,feature,provider,family_account_id,created_at,input_tokens,output_tokens,custo_usd,meta")
       .gte("created_at", de.toISOString()).lte("created_at", ate.toISOString())
       .order("created_at").order("id").range(offset, offset + 499);
     if (error || !data) throw new Error("Erro ao consultar o uso de API.");
-    resultado.push(...data as unknown as Chamada[]);
+    resultado.push(...(data as unknown as Parameters<typeof normalizarChamada>[0][]).map(normalizarChamada));
     if (data.length < 500) return resultado;
   }
+}
+
+export function avaliarOrcamento(gastoUsd: number, orcamentoUsd: number) {
+  if (!(orcamentoUsd > 0) || !Number.isFinite(gastoUsd)) {
+    return { configurado: false, percentual: null as number | null, alerta: false };
+  }
+  const percentual = (gastoUsd / orcamentoUsd) * 100;
+  return { configurado: true, percentual, alerta: percentual >= ALERTA_ORCAMENTO };
+}
+
+export const ORCAMENTO_QA = { provider: "openai" as const, valorUsd: 1, marca: "QA-GROK-20261130" };
+
+export async function gravarOrcamento(
+  db: SupabaseClient,
+  linha: { provider: string; mes: string; valor_usd: number },
+): Promise<{ ok: true } | { ok: false; erro: string }> {
+  const { error } = await db.from("api_budgets").upsert(linha, { onConflict: "provider,mes" });
+  if (error) return { ok: false, erro: error.message };
+  return { ok: true };
 }
 
 export function agruparCustos(chamadas: Chamada[], mes: string, preview: boolean) {

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { agruparCustos, classificarUso, diaBrasilia, lerChamadas, primeiroDiaMesBR } from "./uso-custos-admin";
+import { agruparCustos, avaliarOrcamento, classificarUso, diaBrasilia, gravarOrcamento, lerChamadas, normalizarChamada, ORCAMENTO_QA, primeiroDiaMesBR } from "./uso-custos-admin";
 import { retornoWeb } from "./uso-comportamento-admin";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
@@ -16,9 +16,10 @@ describe("Uso, custos e recorrência", () => {
   it("separa simulador, teste, marca explícita e legado sem origem", () => {
     expect(classificarUso({...amostra,feature:"demo_simulador"},true).fonte).toBe("Simulador");
     // A origem pertence à chamada, não ao ambiente que abriu este painel.
-    expect(classificarUso({...amostra,ambiente:"preview"},true).fonte).toBe("Teste");
-    expect(classificarUso(amostra,false).fonte).toBe("Origem sem confirmação");
-    expect(classificarUso({...amostra,ambiente:"production",origem:"landing"},false).fonte).toBe("Uso real identificado");
+    expect(classificarUso({...amostra,ambiente:"preview"},true).fonte).toBe("Teste · Lúdico");
+    expect(classificarUso(amostra,false).fonte).toBe("Lúdico");
+    expect(classificarUso({...amostra,feature:"coisa_desconhecida"},false).fonte).toBe("Origem sem confirmação");
+    expect(classificarUso({...amostra,ambiente:"production",origem:"landing"},false).fonte).toBe("Uso real identificado · Lúdico");
   });
   it("soma mês e dia com corte em Brasília e sem somar janelas entre si", () => {
     expect(diaBrasilia(new Date("2026-12-01T01:00:00Z"))).toBe("2026-11-30");
@@ -32,6 +33,17 @@ describe("Uso, custos e recorrência", () => {
     const args = [new Date("2026-11-01"),new Date("2026-12-02")] as const;
     expect((await lerChamadas(paginado([rows,[amostra]]).db,...args))).toHaveLength(501);
     await expect(lerChamadas(paginado([rows,[]],500).db,...args)).rejects.toThrow();
+  });
+  it("lê o canal dentro de meta e alerta aos 80% de um orçamento fictício", async () => {
+    expect(normalizarChamada({ ...amostra, meta: { canal: "web", origem: "conversa_web" } }).canal).toBe("web");
+    expect(classificarUso(normalizarChamada({ ...amostra, meta: { canal: "web" } }), false).fonte).toBe("Web");
+    expect(avaliarOrcamento(0.8, ORCAMENTO_QA.valorUsd)).toMatchObject({ configurado: true, alerta: true });
+    expect(avaliarOrcamento(0.79, 1).alerta).toBe(false);
+    expect(avaliarOrcamento(5, 0)).toEqual({ configurado: false, percentual: null, alerta: false });
+    const ok = await gravarOrcamento({ from: () => ({ upsert: async () => ({ error: null }) }) } as never, { provider: "openai", mes: "2026-11-01", valor_usd: 1 });
+    expect(ok).toEqual({ ok: true });
+    const ruim = await gravarOrcamento({ from: () => ({ upsert: async () => ({ error: { message: "falhou" } }) }) } as never, { provider: "openai", mes: "2026-11-01", valor_usd: 1 });
+    expect(ruim).toEqual({ ok: false, erro: "falhou" });
   });
   it("retorno exige outra data de Brasília na mesma conta", async () => {
     const db = paginado([[{family_account_id:"a",created_at:"2026-12-01T23:59:00Z"},{family_account_id:"a",created_at:"2026-12-02T01:00:00Z"},{family_account_id:"b",created_at:"2026-12-02T04:00:00Z"},{family_account_id:"a",created_at:"2026-12-02T05:00:00Z"}]]).db;

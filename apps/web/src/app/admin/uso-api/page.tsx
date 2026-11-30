@@ -1,4 +1,4 @@
-import { ALERTA_ORCAMENTO, agruparCustos, completarAtividadesMes, deltaValidacao, diaBrasilia, lerChamadas, primeiroDiaMesBR } from "@/lib/analytics/uso-custos-admin";
+import { agruparCustos, avaliarOrcamento, completarAtividadesMes, deltaValidacao, diaBrasilia, gravarOrcamento, lerChamadas, ORCAMENTO_QA, primeiroDiaMesBR } from "@/lib/analytics/uso-custos-admin";
 import { revalidatePath } from "next/cache";
 import { Eyebrow } from "@/components/brand/eyebrow";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -195,9 +195,10 @@ export default async function UsoApiPage() {
         {PROVIDERS.map((p) => {
           const r = resumoProvider.get(p.key)!;
           const gastoReferencia = Math.max(r.gastoProviderMtd, r.gastoNossoMtd);
-          const restante = Math.max(0, r.budgetMes - gastoReferencia);
-          const pct = r.budgetMes > 0 ? Math.min(100, (gastoReferencia / r.budgetMes) * 100) : 0;
-          const sinalBudget = r.budgetMes === 0;
+          const sinal = avaliarOrcamento(gastoReferencia, r.budgetMes);
+          const restante = sinal.configurado ? Math.max(0, r.budgetMes - gastoReferencia) : 0;
+          const pct = sinal.percentual == null ? 0 : Math.min(100, sinal.percentual);
+          const sinalBudget = !sinal.configurado;
           return (
             <Card key={p.key} className="rounded-3xl">
               <CardHeader>
@@ -213,8 +214,8 @@ export default async function UsoApiPage() {
                 <div className="text-sm text-muted-foreground">
                   Nossa soma (api_calls): {fmtUSD(r.gastoNossoMtd)}
                 </div>
-                {r.budgetMes > 0 && Math.max(r.gastoNossoMtd, r.gastoProviderMtd) >= r.budgetMes * ALERTA_ORCAMENTO / 100 && (
-                  <p role="alert" className="rounded-lg bg-amber-100 p-2 font-semibold">Alerta de orçamento · o gasto registrado atingiu pelo menos {ALERTA_ORCAMENTO}% do orçamento mensal.</p>
+                {sinal.alerta && (
+                  <p role="alert" className="rounded-lg bg-amber-100 p-2 font-semibold">Alerta de orçamento · o gasto registrado atingiu pelo menos 80% do orçamento mensal.</p>
                 )}
                 {sinalBudget ? (
                   <p className="text-xs text-muted-foreground">
@@ -241,7 +242,7 @@ export default async function UsoApiPage() {
       </section>
 
       <Card><CardHeader><CardTitle>Tokens e custo por atividade e canal</CardTitle>
-        <CardDescription>Mês corrente e detalhe diário em Brasília. Valores estimados pelas chamadas registradas, não pela conclusão de recursos. Zero significa sem chamadas registradas, não uso gratuito comprovado. Origem vem do registro, não do ambiente desta tela. Metadados ausentes ficam como Origem sem confirmação.</CardDescription>
+        <CardDescription>Mês corrente e detalhe diário em Brasília. Valores estimados pelas chamadas registradas, não pela conclusão de recursos. Zero significa sem chamadas registradas, não uso gratuito comprovado. A origem é o canal gravado na chamada; se a chamada antiga não gravou canal, aparece o canal da feature (Web, WhatsApp, Lúdico, Plano V5.1, Demonstração). Sem canal e sem feature conhecida, fica Origem sem confirmação. Abrir esta tela no Preview não reclassifica a chamada.</CardDescription>
       </CardHeader><CardContent>
         {["Mês", "Dias"].map(nivel => <details key={nivel} open={nivel === "Mês"}><summary className="cursor-pointer py-2 font-semibold">{nivel}</summary>
           {grupos.length === 0 ? <p>Sem chamadas registradas neste mês.</p> : <div className="overflow-auto"><table className="w-full text-left text-sm">
@@ -418,6 +419,16 @@ export default async function UsoApiPage() {
               </button>
             </div>
           </form>
+          {process.env.VERCEL_ENV === "preview" && (
+            <form action={semearOrcamentoQa} className="mt-4">
+              <button type="submit" className="rounded-md border border-kolo-linha px-4 py-2 text-sm font-semibold">
+                Semear orçamento fictício de QA ({ORCAMENTO_QA.marca}: OpenAI US$ {ORCAMENTO_QA.valorUsd})
+              </button>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Só neste Preview. Não cobra, não chama o Stripe e não altera produção. Com gasto registrado de US$ 0,80 ou mais, o alerta de 80% aparece no card da OpenAI.
+              </p>
+            </form>
+          )}
         </CardContent>
       </Card>
     </div>
@@ -435,9 +446,22 @@ async function salvarBudget(formData: FormData) {
   if (!Number.isFinite(valor) || valor < 0) return;
 
   const mes = primeiroDiaMesBR(new Date()).toISOString().slice(0, 10);
-  await admin.from("api_budgets").upsert(
-    { provider, mes, valor_usd: valor },
-    { onConflict: "provider,mes" },
-  );
+  const gravado = await gravarOrcamento(admin, { provider, mes, valor_usd: valor });
+  if (!gravado.ok) throw new Error(gravado.erro);
+  revalidatePath("/admin/uso-api");
+}
+
+async function semearOrcamentoQa() {
+  "use server";
+  await requireAdmin();
+  if (process.env.VERCEL_ENV !== "preview") return;
+  const admin = createServiceRoleClient();
+  const mes = primeiroDiaMesBR(new Date()).toISOString().slice(0, 10);
+  const gravado = await gravarOrcamento(admin, {
+    provider: ORCAMENTO_QA.provider,
+    mes,
+    valor_usd: ORCAMENTO_QA.valorUsd,
+  });
+  if (!gravado.ok) throw new Error(gravado.erro);
   revalidatePath("/admin/uso-api");
 }

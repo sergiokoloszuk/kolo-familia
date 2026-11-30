@@ -3,10 +3,11 @@ import { classificarUso, completarAtividadesMes, deltaValidacao } from "./uso-cu
 const c = { id: "ficticio", family_account_id: null, feature: "conversa_web", provider: "openai", created_at: "2026-11-29T10:00:00Z", input_tokens: 3, output_tokens: 4, custo_usd: 0.01, ambiente: null, origem: null, canal: null };
 describe("Custos no Preview", () => {
   it("não reclassifica origem explícita de produção pelo ambiente da tela", () => {
-    expect(classificarUso({ ...c, ambiente: "production", origem: "real" }, true).fonte).toBe("Uso real identificado");
+    expect(classificarUso({ ...c, ambiente: "production", origem: "real" }, true).fonte).toBe("Uso real identificado · Web");
   });
-  it("não trata origem desconhecida como teste comprovado", () => {
-    expect(classificarUso(c, true).fonte).toBe("Origem sem confirmação");
+  it("mostra o canal da feature sem chamar a chamada de teste só porque a tela é Preview", () => {
+    expect(classificarUso(c, true).fonte).toBe("Web");
+    expect(classificarUso({ ...c, feature: "recurso_sem_canal" }, true).fonte).toBe("Origem sem confirmação");
   });
   it("mantém todas as atividades visíveis sem inventar chamadas", () => {
     const linhas = completarAtividadesMes([], "2026-11");

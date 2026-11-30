@@ -77,6 +77,22 @@ describe("Admin restaurado", () => {
     expect(m.jornada).toHaveBeenCalledWith({}, { incluirTestes: ambiente === "preview" });
     expect(html.includes("Excluir contas de teste")).toBe(ambiente === "preview");
   });
+  it("card e tabela mostram a mesma contagem de Cadastrou", async () => {
+    m.jornada.mockResolvedValue({
+      funil: [{ key: "cadastrou", label: "Cadastrou", desc: "Criou a conta", n: 0 }],
+      porFase: {
+        cadastrou: [{
+          id: "qa-1", nomeMae: "QA", nomeCrianca: null, whatsapp: null, diaTrial: 1,
+          criadoEm: "2026-11-29T12:00:00Z", origem: "Sem origem", origemCanal: "Sem origem identificada",
+          campanha: null, criativo: null, ultimoUsoDias: null, dor: null, fase: "cadastrou", interno: false,
+        }],
+      },
+    });
+    const html = renderToStaticMarkup(await Jornada({ searchParams: Promise.resolve({}) }));
+    expect(html).toContain("Cadastrou · 1");
+    expect(html).toContain(">1<");
+    expect(html).not.toContain(">0<");
+  });
 });
 
 describe("rotas individuais antigas", () => {

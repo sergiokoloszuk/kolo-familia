@@ -72,7 +72,7 @@ PEND-092 → 017 → 098 → 093 → 094 → 095 → 039 → 042 → 097 → 099
 substitui a prioridade atual de segurança nem a análise de produção.
 
 <!-- PENDENCIAS-INDEX:START -->
-Índice completo gerado de 198 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
+Índice completo gerado de 199 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
 
 | ID | Pendência | Prioridade | Estado da ficha |
 |---|---|---|---|
@@ -273,7 +273,8 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-258](#pend-258) | A migração 0084 perdeu a checagem do ledger por e-mail que a 0081 fazia | P2 | ABERTA — medida só por leitura do SQL |
 | [PEND-259](#pend-259) | Demonstração única da Ayla na landing (20 min, código no WhatsApp, resumo, 1 por número) | P1 | PARCIAL — código em produção (3b9f53a4), desligado; falta aplicar a 0101, ligar DEMO_AYLA_HABILITADA, ativar o documento e integrar a landing |
 | [PEND-261](#pend-261) | Duas migrações de branches diferentes disputam o número 0098 | P1 | BLOQUEADO |
-| [PEND-262](#pend-262) | A branch de Admin importa Atribuição em arquivos que não estão no destino certo | P1 | BLOQUEADO |
+| [PEND-262](#pend-262) | A branch de Admin importa Atribuição em arquivos que não estão no destino certo | P1 | ARQUIVOS NO DESTINO · PREVIEW AINDA SEM PROVA |
+| [PEND-263](#pend-263) | Preview da Vercel falha em commits fora de main e o log não foi lido | P1 | BLOQUEADO |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -6831,6 +6832,9 @@ STATUS: **PUBLICADA · CTA BASE44 E PROVA DE NOVOS CADASTROS PENDENTES** · Aber
   Consultas herdadas sem paginação, erros ignorados em `familiasInternas` e
   `salvarBudget` e correlação demo→conta seguem lacunas; esta entrega não
   comprova medição completa de conversão nem altera o fluxo de pagamentos.
+- **30/11/2026, branch da publicação:** `salvarBudget` e a semente de
+  orçamento de QA passam a conferir o erro do upsert. O restante desta nota
+  continua válido. Sem prova de Preview.
 
 ---
 
@@ -11702,29 +11706,56 @@ STATUS: **BLOQUEADO** · Aberta em: 2026-11-30
 ### PEND-262
 **A branch de Admin importa Atribuição em arquivos que não estão no destino certo**
 Bloco: **H · Governança** · Prioridade: **P1**
-STATUS: **BLOQUEADO** · Aberta em: 2026-11-30
+STATUS: **ARQUIVOS NO DESTINO · PREVIEW AINDA SEM PROVA** · Aberta em: 2026-11-30
 
 - **Problema:** `codex/admin-trafego-previa-20261130` em `5e7965b1` importa
   `@/components/dashboard/atribuicao` em `apps/web/src/app/admin/aquisicao/page.tsx`
   e aponta `/dashboards/atribuicao` em `apps/web/src/app/(app)/dashboards/page.tsx`.
-  Os arquivos nesse destino não estão na branch. O repasse deixou de fora
+  Os arquivos nesse destino não estavam na branch. O repasse deixou de fora
   `apps/web/apps/web/src/components/dashboard/atribuicao.tsx` e
   `apps/web/apps/web/src/app/(app)/dashboards/atribuicao/page.tsx`
   (`EXCLUSOES.json`: cópia de caminho duplicado). Esse conteúdo não está no git.
-- **Onde o destino certo existe:** `codex/dashboard-demo-20261201` tem
+- **Onde o destino certo existe:** `codex/dashboard-demo-20261201` em
+  `613a2bf80126a5ca4e7f6cedff58398093091fb3` tem
   `apps/web/src/components/dashboard/atribuicao.tsx` e
   `apps/web/src/app/(app)/dashboards/atribuicao/page.tsx`. Não foi comparado
   com a cópia excluída, porque a cópia excluída não está no repositório.
-- **Quem desbloqueia:** a frente Admin, ao conciliar esses dois arquivos no
-  destino sem o `apps/web/` repetido, com teste, antes do build integrado.
-  Não copiar às cegas por nome de arquivo.
+- **30/11/2026, esta frente:** os dois arquivos foram lidos nessa branch e
+  copiados para o caminho que o import já usa, sem o `apps/web/` repetido.
+  O teste `apps/web/src/lib/analytics/atribuicao-pend262.test.tsx` renderiza
+  o componente. `npx tsc --noEmit` e `npx next build --webpack` com os
+  placeholders do CI passaram nesta branch. Isso não é Preview nem produção.
 - **Critério de conclusão:** a branch de Admin typechecka com a página e o
-  componente no caminho que o import já usa, e o teste estrutural que a
-  frente interrompeu passa.
+  componente no caminho que o import já usa, e o teste estrutural passa.
+  Falta o Preview desta branch servir `/dashboards/atribuicao`. Não baixar
+  por teste local.
 
 ---
 
-**Proximo ID livre: PEND-263. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+### PEND-263
+**Preview da Vercel falha em commits fora de main e o log não foi lido**
+Bloco: **H · Governança** · Prioridade: **P1**
+STATUS: **BLOQUEADO** · Aberta em: 2026-11-30
+
+- **Problema:** o status do GitHub para `887a0c228c44a2636a2e6d084571b46cfbffa5db`
+  está `failure`, contexto Vercel, com o texto para rodar
+  `npx vercel inspect dpl_5RnJFJizCbRFYdytzaPgX2RujX4K --logs`.
+  O status de `9f293507f981d11172841c95501ee4dd42c3bbf4` também é `failure`,
+  deployment `dpl_BQHhQC6kKgKo9rAxnQAtGSU8AbwG`. Esta sessão não tem token da
+  Vercel; o log não foi lido.
+- **O que o repositório mostra:** `git diff 5a9bc579..887a0c22` não altera
+  `vercel.json`, `next.config.ts`, `package.json` nem o `next/font` de
+  `apps/web/src/app/layout.tsx`. O build local desta branch, que contém o
+  gate 0 e a Atribuição, passou com os placeholders do CI
+  (`npx next build --webpack`, exit 0). A ausência dos arquivos de Atribuição
+  quebraria o build da branch de Admin; não explica o failure de `887a0c22`,
+  que não importa esses arquivos.
+- **Bloqueio:** alguém com acesso ao projeto `kolo-familia-web` precisa ler
+  o log desse deployment. Esta ficha não afirma a causa.
+- **Critério de conclusão:** o erro do log está registrado, e um Preview de
+  branch que não é `main` fica Ready. Não promover a produção daqui.
+
+**Proximo ID livre: PEND-264. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.

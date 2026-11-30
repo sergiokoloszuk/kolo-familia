@@ -255,6 +255,15 @@ const VETOS_FALLBACK: VetoEntry[] = [
   { regex: /\b(siegel|bryson|greene|delahooke|prizant|grandin|shanker|barkley)\b/i, categoria: "autor de neurodivergência" },
 ];
 
+/** Lista somente leitura do fallback. Não muda getVetos nem a montagem do prompt. */
+export function vetosAbsolutosDoCodigo(): { categoria: string; padrao: string; flags: string }[] {
+  return VETOS_FALLBACK.map((v) => ({
+    categoria: v.categoria,
+    padrao: v.regex.source,
+    flags: v.regex.flags,
+  }));
+}
+
 // Cache em memória pros vetos lidos do DB. TTL curto pra refletir edições
 // rápidas via /admin/vetos sem precisar restart do serverless.
 let vetosCache: VetoEntry[] | null = null;

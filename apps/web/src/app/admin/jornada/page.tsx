@@ -65,9 +65,11 @@ export default async function AdminJornadaPage({
   searchParams: Promise<{ testes?: string }>;
 }) {
   await requireAdmin();
+  const d = await carregarJornadaAdmin(createServiceRoleClient(), {
+    incluirTestes: process.env.VERCEL_ENV === "preview" && (await searchParams).testes === "1",
+  });
   const preview = process.env.VERCEL_ENV === "preview";
-  const incluirTestes = preview && (await searchParams)?.testes === "1";
-  const d = await carregarJornadaAdmin(createServiceRoleClient(), { incluirTestes });
+  const incluirTestes = preview && (await searchParams).testes === "1";
 
   return (
     <div className="flex flex-col gap-8">
@@ -85,13 +87,16 @@ export default async function AdminJornadaPage({
 
       {/* Funil resumido */}
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {d.funil.map((f) => (
+        {d.funil.map((f) => {
+          const n = d.porFase[f.key]?.length ?? 0;
+          return (
           <div key={f.key} className="rounded-2xl border border-foreground/[0.08] bg-white px-4 py-3">
             <p className="text-xs uppercase tracking-wide text-muted-foreground">{f.label}</p>
-            <p className="font-heading text-2xl text-foreground">{f.n}</p>
+            <p className="font-heading text-2xl text-foreground">{n}</p>
             <p className="text-[11px] text-muted-foreground">{f.desc}</p>
           </div>
-        ))}
+          );
+        })}
       </section>
 
       {/* Fases acionáveis com nomes + WhatsApp */}

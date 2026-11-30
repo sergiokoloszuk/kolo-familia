@@ -18,7 +18,7 @@ describe("procedência das próximas chamadas de API", () => {
     const { db, from, insert } = banco();
     await logarUsoApi(db, { ...entrada, meta: { origem: "conversa", conversa_id: "qa-conversa" } });
     expect(from).toHaveBeenCalledExactlyOnceWith("api_calls");
-    expect(insert.mock.calls[0][0]).toMatchObject({ meta: { ambiente: "preview", ambiente_execucao: "preview", origem: "conversa", conversa_id: "qa-conversa" } });
+    expect(insert.mock.calls[0][0]).toMatchObject({ meta: { ambiente: "preview", ambiente_execucao: "preview", origem: "conversa", canal: "web", conversa_id: "qa-conversa" } });
   });
   it("Preview não pode ser registrado como uso real por um metadado conflitante", async () => {
     vi.stubEnv("VERCEL_ENV", "preview");
@@ -38,6 +38,8 @@ describe("procedência das próximas chamadas de API", () => {
     await logarUsoApi(db, entrada);
     const row = insert.mock.calls[0][0] as { meta: Record<string, unknown> };
     expect(row.meta.ambiente).not.toBe("production");
+    expect(row.meta.origem).toBe("conversa_web");
+    expect(row.meta.canal).toBe("web");
     expect(row.meta.origem).not.toBe("real");
     expect(from).toHaveBeenCalledTimes(1);
   });
