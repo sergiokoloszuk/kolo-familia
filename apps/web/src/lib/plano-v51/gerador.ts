@@ -12,6 +12,7 @@ import { fronteiraAtravessada } from "@/lib/conducao/fronteiras";
 import { validateAntiCopy } from "@/lib/ia/validators";
 import { logarUsoApi } from "@/lib/billing/logar";
 import { lerConteudoGerado } from "./contrato";
+import { blocoFontesAtivas } from "@/lib/ayla/fontes";
 import type { MembroPlano, PlanoV51 } from "./dominio";
 
 const FORMATO = `Formato desta entrega Web V5.1: devolva apenas JSON, sem cercas de código.
@@ -19,7 +20,8 @@ const FORMATO = `Formato desta entrega Web V5.1: devolva apenas JSON, sem cercas
 Esta é uma devolutiva de plano, com conteúdo desenvolvido e não apenas uma mensagem breve.
 Use o conhecimento pertinente já fornecido no contexto, sem inventar referências. Não exiba as fontes à família.
 Perguntas só quando a resposta puder mudar a orientação e não estiver no Perfil/histórico/respostas.
-Não crie um roteiro fixo. A interface apresenta uma pergunta de cada vez e aceita não sei.
+Não crie um roteiro fixo. A interface mostra uma pergunta por vez, com o rótulo PERGUNTA X DE N, duas ou três opções curtas e texto livre.
+Se o pedido trouxer um interesse confirmado, a primeira estratégia parte desse interesse.
 Cada olhar é HIPÓTESE: ancore em uma frase EXATA do relato de hoje ou na lista explícita de cadastro fornecida.
 Histórico e interesses ajudam INTERNAMENTE a personalizar e evitar repetições. Não narre episódios antigos,
 semanas, conquistas ou tentativas como se tivessem sido trazidos hoje. Não atribua intenção, sentimento,
@@ -71,11 +73,15 @@ export async function gerarParaPlano(p: {
     return { ctx: { ...ctx, historico: historico.slice(-40).map(m => ({ papel: m.papel, conteudo: m.texto })) }, roteadas: skills.map(skill => ({ skill })), restricaoEnergia };
   })() : await montarContextoDeSecoes(p.db, { familyId: p.familyId, membroAtipicoId: p.membro.id, pedido });
   if (contexto.ctx.membroFoco?.id !== p.membro.id) throw new Error("Não foi possível confirmar o membro no contexto da Ayla.");
-  const prompt = assemblePrompt({ skills: contexto.roteadas.map(r => r.skill), ctx: contexto.ctx, userInput: chat ? texto : pedido, modo: { kind: "conversa" } });
+  const fontes = await blocoFontesAtivas(p.db);
+  const prompt = assemblePrompt({ skills: contexto.roteadas.map(r => r.skill), ctx: contexto.ctx, userInput: chat ? texto : pedido, modo: { kind: "conversa" }, fontes });
+  const abertura = chat && historico.length === 0
+    ? "ABERTURA DO PLANO: acolha e oriente em cerca de quatro frases e feche com UMA pergunta simples. Não entregue a ficha inteira nem peça um título antes de entender."
+    : "";
   const contextoPlano = chat ? `<contexto_deste_plano>\nDados internos, somente se ajudarem no pedido atual. Não transformam escolha em tentativa ou eficácia. Não são uma pauta obrigatória.\n${pedido.replace(/</g,"\\u003c").replace(/>/g,"\\u003e")}\n</contexto_deste_plano>` : "";
   const chamadaId = p.chamadaId ?? randomUUID();
   const r = await gerarConversacional({ provider: "openai", model: MODELO_CONVERSA.openai,
-    system: [...prompt.system.map(s => s.text), chat ? "Use o contexto do plano apenas se pertinente. Não afirme que salvou, enviou, confirmou uma conquista ou ativou lembretes. Responda à fala atual, sem repetir a ficha." : FORMATO, contextoPlano, "restricaoEnergia" in contexto ? contexto.restricaoEnergia : ""].filter(Boolean).join("\n\n"),
+    system: [...prompt.system.map(s => s.text), chat ? "Use o contexto do plano apenas se pertinente. Não afirme que salvou, enviou, confirmou uma conquista ou ativou lembretes. Responda à fala atual, sem repetir a ficha." : FORMATO, abertura, contextoPlano, "restricaoEnergia" in contexto ? contexto.restricaoEnergia : ""].filter(Boolean).join("\n\n"),
     messages: prompt.messages, maxTokens: chat ? 2048 : 6000, cacheSystem: true, esforcoRaciocinio: "low" }).catch(async()=>{
       await logEvent({kind:"plano_v51_geracao_sem_uso_confirmado",severity:"error",family_account_id:p.familyId,
         message:"A chamada falhou sem devolver uso; custo desconhecido, não registrado como zero.",

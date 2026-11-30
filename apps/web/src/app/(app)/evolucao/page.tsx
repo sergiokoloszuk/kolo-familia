@@ -12,6 +12,7 @@ import { primeiroNome, deNome } from "@/lib/nome";
 import { cn } from "@/lib/utils";
 import { SeletorCrianca } from "../seletor-crianca";
 import { DOMINIOS } from "../kolo-vivo/dominios";
+import { leiturasDoPlanoV51 } from "@/lib/plano-v51/evolucao-leitura";
 
 // Leitura por área (Passo 3): conquistas/desafios agrupados pela etiqueta
 // conquista_area/desafio_area que o Passo 1 grava.
@@ -184,6 +185,7 @@ export default async function EvolucaoPage() {
     { data: conversas },
     { data: perfis },
     { data: planos },
+    { data: planosV51 },
   ] = await Promise.all([
     supabase
       .from("diarios")
@@ -233,6 +235,13 @@ export default async function EvolucaoPage() {
       .eq("membro_atipico_id", filtroMembro)
       .not("resultado", "is", null)
       .order("resultado_em", { ascending: false })
+      .limit(30),
+    supabase
+      .from("planos")
+      .select("id, secoes, created_at")
+      .eq("family_account_id", familyId)
+      .eq("membro_atipico_id", filtroMembro)
+      .order("created_at", { ascending: false })
       .limit(30),
   ]);
 
@@ -323,6 +332,17 @@ export default async function EvolucaoPage() {
       resultado: p.resultado as string,
       membro_nome: nomeFromRel(p.membros_atipicos),
     });
+  }
+
+  for (const linha of planosV51 ?? []) {
+    for (const leitura of leiturasDoPlanoV51(String(linha.id), linha.secoes)) {
+      eventos.push({
+        tipo: "registro",
+        data: leitura.data,
+        titulo: `${leitura.titulo}. ${leitura.detalhe}`,
+        membro_nome: null,
+      });
+    }
   }
 
   for (const c of conversas ?? []) {

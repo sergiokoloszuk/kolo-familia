@@ -86,6 +86,10 @@ import {
 import { linkComercialAutenticado } from "@/lib/billing/link-comercial";
 import { logarUsoApi } from "@/lib/billing/logar";
 import { resolverDocumento } from "./documentos";
+import { blocoFontesAtivas } from "./fontes";
+import { provarPrompt, type ProvaDePrompt } from "./prova-prompt";
+import { CONTRATO_RELACAO_KARINA, notaDeRitmo } from "@/lib/conducao/contrato-karina";
+import { anexarMemoriaSeparada, interpretarUtilidade, itemDeUtilidade } from "@/lib/conhecimento/memoria-separada";
 import {
   montarContextoBase,
   lerPerfilVivo,
@@ -919,6 +923,8 @@ export async function responderExperimental(
      * em lugar nenhum.
      */
     turnosSimulados?: readonly TurnoSimulado[];
+    /** Somente o laboratório passa este observador. Não devolve o texto do contexto. */
+    onPrompt?: (prova: ProvaDePrompt) => void;
     /**
      * ⚠️ C2 · A CLASSIFICAÇÃO JÁ FEITA NESTE TURNO — não se classifica de novo.
      *
@@ -1130,6 +1136,8 @@ export async function responderExperimental(
         ),
     );
     const repertorio = blocoBoasPraticas(bps);
+    const fontesBloco = await blocoFontesAtivas(supabase, process.env, skillsDoTurno);
+    const ritmoDesteTurno = notaDeRitmo(params.mensagem);
 
     // ── DISCIPLINA DE CANAL (PEND-145, 24/08/2026) ────────────────────────
     //
@@ -1295,6 +1303,18 @@ export async function responderExperimental(
     // NÃO se escolhe uma — carimbar seria transformar palpite em dado.
     const membroDoTurno =
       foco.tipo === "individual" || foco.tipo === "unica" ? (foco.membros[0]?.id ?? null) : null;
+    const utilidade = params.origem === "simulador" ? null : interpretarUtilidade(params.mensagem);
+    if (utilidade && membroDoTurno) {
+      try {
+        await anexarMemoriaSeparada(supabase, {
+          familyId: params.familyId,
+          membroId: membroDoTurno,
+          item: itemDeUtilidade(utilidade, new Date().toISOString()),
+        });
+      } catch {
+        /* a resposta não espera a memória; falha de escrita não vira silêncio */
+      }
+    }
     const msContexto = Date.now() - t0;
 
     // ⚠️ MESMO MODELO DA PRODUÇÃO. Trocar prompt E modelo ao mesmo tempo
@@ -1313,8 +1333,22 @@ export async function responderExperimental(
     // `instrucaoExtra` é o que a rede de fronteiras injeta na segunda passada.
     // Vazia no caminho normal: o turno saudável monta o mesmo `system` de antes,
     // byte a byte.
+    const enviarAoModelo = (payload: Parameters<typeof gerarConversacional>[0]) => {
+      const prova = params.onPrompt ? provarPrompt({ system: payload.system, provider, modelo: model, core,
+          contrato: CONTRATO_RELACAO_KARINA, fontes: fontesBloco, repertorio,
+          bpIds: bps.map(bp => bp.id) }) : null;
+      if (prova) params.onPrompt?.(prova);
+      return gerarConversacional(payload).then(r => {
+        if (prova) prova.resultado = { provider: r.provider, modelo: r.model,
+          tokensEntrada: r.tokensIn, tokensSaida: r.tokensOut, ms: r.ms };
+        return r;
+      }, erro => {
+        if (prova) prova.falha = true;
+        throw erro;
+      });
+    };
     const gerar = (instrucaoExtra?: string, semEnvelope = false) =>
-      gerarConversacional({
+      enviarAoModelo({
       provider,
       model,
       // ⚠️ A ORDEM É CORE → CONTEXTO → REPERTÓRIO, e ela importa. O Core diz
@@ -1343,6 +1377,7 @@ export async function responderExperimental(
       // sempre; acrescentar depois dele não custa cache nenhum a mais.
       system: [
         core.conteudo,
+        fontesBloco,
         bloco,
         jornada,
         conducaoTrial,
@@ -1396,6 +1431,8 @@ export async function responderExperimental(
         planosWhatsappLigados() ? "" : BLOCO_PLANO_WHATSAPP_SUSPENSO,
         conducaoPosTrial,
         comercial,
+        CONTRATO_RELACAO_KARINA,
+        ritmoDesteTurno,
         // ⚠️ ANTES DO FORMATO, E O MOTIVO É UMA REGRA QUE JÁ EXISTIA — PEND-187B.
         //
         // `formato` precisa continuar sendo o ÚLTIMO bloco nomeado, porque a

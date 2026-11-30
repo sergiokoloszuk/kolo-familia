@@ -2,6 +2,10 @@
 
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { createServiceRoleClient } from "@/lib/supabase/server";
+import { laboratorioAylaPermitido } from "@/lib/ayla/laboratorio-preview";
+import { SKILLS_CANONICAS } from "@/lib/ayla/skills-canonicas";
+import type { ProvaDePrompt } from "@/lib/ayla/prova-prompt";
+import { calcularCustoTokens, PRICE_TABLE } from "@/lib/billing/prices";
 import {
   responderExperimental,
   type TurnoSimulado,
@@ -73,6 +77,14 @@ export type ResultadoSimulacao =
       msContexto: number;
       msModelo: number;
       msTotal: number;
+      codigoVersao?: string;
+      modelo?: string;
+      provider?: string;
+      controleSkills?: string[];
+      controleMembroId?: string | null;
+      membroResolvidoId?: string | null;
+      provasPrompt?: ProvaDePrompt[];
+      custoEstimadoUSD?: number | null;
     }
   | { ok: false; error: string };
 
@@ -88,15 +100,33 @@ export async function simular(
   mensagem: string,
   versaoId: string | null,
   turnosAnteriores: readonly TurnoSimulado[] = [],
+  controle?: { skills: string[]; membroId?: string },
 ): Promise<ResultadoSimulacao> {
   try {
-    await requireAdmin();
+    const { user } = await requireAdmin();
     if (!mensagem.trim()) return { ok: false, error: "Escreva uma mensagem." };
     if (!familyId) return { ok: false, error: "Escolha uma família." };
 
     // ⚠️ Service-role: o simulador precisa enxergar a família como a Ayla
     // enxerga. A porta continua fechada — `requireAdmin` acima é o gate.
     const supabase = createServiceRoleClient();
+    const laboratorio = laboratorioAylaPermitido();
+    const skillsControle = [...new Set(controle?.skills ?? [])];
+    if (controle && (!laboratorio || skillsControle.length > 3 ||
+      skillsControle.some(s => !(SKILLS_CANONICAS as readonly string[]).includes(s)))) {
+      return { ok: false, error: "Controle de skills disponível somente no laboratório QA do Preview, com até três skills canônicas." };
+    }
+    if (laboratorio) {
+      const { data: dona, error } = await supabase.from("family_accounts")
+        .select("id").eq("user_id", user.id).eq("id", familyId).maybeSingle();
+      if (error || !dona) return { ok: false, error: "O laboratório aceita somente a família fictícia vinculada à sessão de teste." };
+      if (controle?.membroId) {
+        const { data: membro, error: erroMembro } = await supabase.from("membros_atipicos")
+          .select("id").eq("id", controle.membroId).eq("family_account_id", familyId).eq("ativo", true).maybeSingle();
+        if (erroMembro || !membro) return { ok: false, error: "O sujeito do caso não pertence à família fictícia desta sessão." };
+      }
+    }
+    const provasPrompt: ProvaDePrompt[] = [];
 
     let escolhida: { conteudo: string; versao: number } | null = null;
     let rotulo = "versão no ar";
@@ -132,6 +162,10 @@ export async function simular(
       // A conversa da sessão de QA. Vive no estado do navegador e viaja nesta
       // requisição — nenhuma linha dela é gravada.
       turnosSimulados: turnosAnteriores,
+      ...(laboratorio ? { onPrompt: (prova: ProvaDePrompt) => provasPrompt.push(prova) } : {}),
+      ...(controle ? { turnoClassificado: { intencao: "outro", tema: null, aceite: null,
+        skills: skillsControle, skillsAvaliadas: true } } : {}),
+      ...(laboratorio && controle?.membroId ? { membroPreferidoId: controle.membroId } : {}),
     });
     const msPontaAPonta = Date.now() - t0;
 
@@ -160,6 +194,11 @@ export async function simular(
       msContexto: r.metrica.msContexto,
       msModelo: r.metrica.msModelo,
       msTotal: msPontaAPonta,
+      ...(laboratorio ? { codigoVersao: process.env.VERCEL_GIT_COMMIT_SHA ?? "local",
+        modelo: r.metrica.modelo, provider: r.metrica.provider, controleSkills: skillsControle, provasPrompt,
+        controleMembroId: controle?.membroId ?? null, membroResolvidoId: r.membroId,
+        custoEstimadoUSD: provasPrompt.length && provasPrompt.every(p => p.resultado && !p.falha && PRICE_TABLE[p.resultado.modelo]?.kind === "token")
+          ? provasPrompt.reduce((s, p) => s + calcularCustoTokens(p.resultado!.modelo, p.resultado!.tokensEntrada, p.resultado!.tokensSaida), 0) : null } : {}),
     };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "Erro desconhecido" };

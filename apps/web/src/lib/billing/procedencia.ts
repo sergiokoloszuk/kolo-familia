@@ -28,6 +28,7 @@ const ROTULO: Record<string, string> = {
 };
 
 export function procedenciaDaFeature(feature: string): ProcedenciaFeature | null {
+  if (feature === "prova_voz") return { canal: "demo", origem: "prova-voz-preview", rotulo: "Prova de voz" };
   if (feature.includes("simulador")) return { canal: "demo", origem: "simulador", rotulo: "Simulador" };
   if (feature.startsWith("plano_v51")) return { canal: "plano", origem: feature, rotulo: "Plano V5.1" };
   if (feature.startsWith("demo_")) return { canal: "demo", origem: feature, rotulo: "Demonstração" };

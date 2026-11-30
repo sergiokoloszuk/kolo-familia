@@ -11,21 +11,30 @@ import {
   type SintaxeCrua,
 } from "@/lib/ayla/apresentacao";
 import { simular, type ResultadoSimulacao, type VersaoParaTeste } from "./actions";
+import { SKILLS_CANONICAS } from "@/lib/ayla/skills-canonicas";
+import { idadeAnos } from "@/lib/idade";
 
 type Aba = "cru" | "web" | "whatsapp";
 
 export function Simulador({
   familias,
   versoes,
+  laboratorio = false,
+  membrosQA = [],
 }: {
   familias: Array<{ id: string; nome: string }>;
   versoes: VersaoParaTeste[];
+  laboratorio?: boolean;
+  membrosQA?: { id: string; nome: string; nascimento: string | null }[];
 }) {
   const [familia, setFamilia] = useState(familias[0]?.id ?? "");
   const [versaoId, setVersaoId] = useState<string>("");
   const [msg, setMsg] = useState("");
   const [erro, setErro] = useState<string | null>(null);
   const [pendente, iniciar] = useTransition();
+  const [skillsControle, setSkillsControle] = useState<string[]>([]);
+  const [caso, setCaso] = useState("");
+  const [membroControle, setMembroControle] = useState("");
 
   /**
    * A CONVERSA DE QA — vive AQUI, no estado do componente, e em nenhum outro
@@ -70,7 +79,8 @@ export function Simulador({
         { quem: "mae" as const, texto: t.mae },
         { quem: "ayla" as const, texto: t.resposta.texto },
       ]);
-      const r = await simular(familia, texto, versaoId || null, anteriores);
+      const r = await simular(familia, texto, versaoId || null, anteriores,
+        laboratorio ? { skills: skillsControle, ...(membroControle ? { membroId: membroControle } : {}) } : undefined);
       if (r.ok) {
         setTurnos((t) => [...t, { mae: texto, resposta: r }]);
         setMsg("");
@@ -78,6 +88,19 @@ export function Simulador({
         setErro(r.error);
       }
     });
+  }
+
+  function exportarConversa() {
+    const registro = { schema: "kolo.prova-voz-preview@1", ensaio: "QA-GROK-20261130",
+      canal: "whatsapp-simulado", caso, geradoEm: new Date().toISOString(),
+      limite: "Geração pelo caminho oficial; skills escolhidas como controle. Não prova roteamento, envio WhatsApp, aprendizado nem qualidade da voz.",
+      turnos };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(registro, null, 2)], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `QA-GROK-20261130-${caso.replace(/[^a-zA-Z0-9_-]/g, "") || "sem-caso"}-conversa-ayla.json`;
+    link.click();
+    URL.revokeObjectURL(url);
   }
 
   const rotulo = (v: VersaoParaTeste) =>
@@ -119,6 +142,36 @@ export function Simulador({
         </label>
       </div>
 
+      {laboratorio ? (
+        <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
+          <strong>Laboratório QA · Preview isolado.</strong> As skills abaixo são controles do caso,
+          escolhidos pelo avaliador. Isso não prova o roteamento da conversa real.
+          <label className="mt-2 flex max-w-sm flex-col gap-1">Identificador do caso
+            <input aria-label="Identificador do caso de teste" value={caso}
+              onChange={e => trocarContexto(() => setCaso(e.target.value))}
+              placeholder="C01 a C22, conforme bancada congelada" className="rounded border bg-white p-2" />
+          </label>
+          <label className="mt-2 flex max-w-sm flex-col gap-1">Sujeito fictício do caso
+            <select aria-label="Sujeito fictício do caso" value={membroControle}
+              onChange={e => trocarContexto(() => setMembroControle(e.target.value))}
+              className="rounded border bg-white p-2">
+              <option value="">Sem alvo pré-selecionado (testar resolução de identidade)</option>
+              {membrosQA.map(m => <option key={m.id} value={m.id}>{m.nome}{idadeAnos(m.nascimento) != null ? ` · ${idadeAnos(m.nascimento)} anos` : " · idade desconhecida"}</option>)}
+            </select>
+          </label>
+          <label className="mt-2 flex flex-col gap-1">
+            Skills do caso (até três; Ctrl/Cmd permite várias)
+            <select multiple aria-label="Skills do caso de teste" value={skillsControle}
+              onChange={e => trocarContexto(() => setSkillsControle(
+                Array.from(e.target.selectedOptions, o => o.value).slice(0, 3)))}
+              className="min-h-36 max-w-sm rounded border bg-white p-2">
+              {SKILLS_CANONICAS.map(skill => <option key={skill} value={skill}>{skill}</option>)}
+            </select>
+          </label>
+          <p className="mt-2">O rastro mostra o que foi enviado ao provider. Receber material não prova que a resposta o aplicou bem.</p>
+        </div>
+      ) : null}
+
       {turnos.length > 0 ? (
         <div className="flex flex-col gap-6 border-t pt-4">
           {turnos.map((t, i) => (
@@ -145,6 +198,16 @@ export function Simulador({
                 <Metrica k="modelo" v={`${(t.resposta.msModelo / 1000).toFixed(1)} s`} />
                 <Metrica k="ponta a ponta" v={`${(t.resposta.msTotal / 1000).toFixed(1)} s`} />
               </dl>
+              {t.resposta.provasPrompt ? <details className="rounded border p-3 text-xs">
+                <summary>Prova do prompt enviado · {t.resposta.provasPrompt.length} tentativa(s)</summary>
+                <p className="my-2">Modelo: {t.resposta.provider}/{t.resposta.modelo} · Código: {t.resposta.codigoVersao}</p>
+                <p>Alvo escolhido: {t.resposta.controleMembroId ?? "nenhum"}; resolvido: {t.resposta.membroResolvidoId ?? "não resolvido"}.</p>
+                <p>Custo das tentativas observadas (estimativa pela tabela local): {t.resposta.custoEstimadoUSD == null
+                  ? "DESCONHECIDO — houve uso sem confirmação ou modelo sem preço cadastrado."
+                  : `US$ ${t.resposta.custoEstimadoUSD.toFixed(6)}`}.</p>
+                <p>As métricas antigas acima podem cobrir só a primeira geração. O rastro abaixo separa as tentativas e seu uso confirmado.</p>
+                <pre className="mt-2 overflow-auto whitespace-pre-wrap">{JSON.stringify(t.resposta.provasPrompt, null, 2)}</pre>
+              </details> : null}
             </div>
           ))}
 
@@ -181,6 +244,9 @@ export function Simulador({
             <Button variant="ghost" onClick={() => trocarContexto(() => setMsg(""))}>
               Nova conversa
             </Button>
+          ) : null}
+          {laboratorio && turnos.length > 0 ? (
+            <Button variant="outline" onClick={exportarConversa}>Exportar conversa QA e rastro</Button>
           ) : null}
           <span className="text-xs text-muted-foreground">
             Conversa temporária de QA — nada aqui é gravado.

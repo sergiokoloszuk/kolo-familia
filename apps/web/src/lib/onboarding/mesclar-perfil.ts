@@ -14,6 +14,7 @@ const CHAVES_RESERVADAS = new Set([
   "conflitos",
   "preferencias",
   "desafios_onboarding",
+  "memoria_separada",
 ]);
 
 export type PerfilExistente = {

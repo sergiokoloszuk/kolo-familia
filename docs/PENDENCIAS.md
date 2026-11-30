@@ -72,7 +72,7 @@ PEND-092 → 017 → 098 → 093 → 094 → 095 → 039 → 042 → 097 → 099
 substitui a prioridade atual de segurança nem a análise de produção.
 
 <!-- PENDENCIAS-INDEX:START -->
-Índice completo gerado de 199 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
+Índice completo gerado de 201 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
 
 | ID | Pendência | Prioridade | Estado da ficha |
 |---|---|---|---|
@@ -275,6 +275,8 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-261](#pend-261) | Duas migrações de branches diferentes disputam o número 0098 | P1 | BLOQUEADO |
 | [PEND-262](#pend-262) | A branch de Admin importa Atribuição em arquivos que não estão no destino certo | P1 | ARQUIVOS NO DESTINO · PREVIEW AINDA SEM PROVA |
 | [PEND-263](#pend-263) | Preview da Vercel falha em commits fora de main e o log não foi lido | P1 | CAUSA NO CÓDIGO · PREVIEW DESTA BRANCH AINDA NÃO PRONTO |
+| [PEND-264](#pend-264) | Fidelidade visual do Plano V5.1 ao protótipo | P1 | PARCIAL |
+| [PEND-265](#pend-265) | As 13 skills canônicas não têm conteúdo curado no banco | P1 | PENDENTE |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -11767,8 +11769,34 @@ STATUS: **CAUSA NO CÓDIGO · PREVIEW DESTA BRANCH AINDA NÃO PRONTO** · Aberta
 
 **Conferência Codex 30/11/2026:** a branch remota Admin9ee2d0d4 já contém4b5aa4e5. PreviewBddYGAkWVw6qEGmAdKtu3YVRp62f ficouReady às09h50BRT; não repetirrebase. A configuraçãoQA estava vinculada só a codex/dashboard-demo-20261201; buildReady não comprovava isolamento do Admin. Karina autorizou vincular as três variáveisQA somente à branch cursor/admin-publicacao-20261201-e6dc no Preview. Aplicação e teste autenticado ainda pendentes neste registro.
 
+### PEND-264
+**Fidelidade visual do Plano V5.1 ao protótipo**
+Bloco: **B · Ayla** · Prioridade: **P1**
+STATUS: **PARCIAL** · Aberta em: 2026-11-30
 
-**Proximo ID livre: PEND-264. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+- **Comparação local (30/11/2026):** laboratório `/previa-plano-v51?lab=QA-GROK-20261130` contra `prototipo-v51-ORIGINAL.html` (SHA256 `a7899a119ea91c2bdf1fe2ab0f07c3877aa759ee76f692a9ca0b85ec942c7a2d`). Capturas de cada etapa, desktop 1440 e mobile 390, app e protótipo. Dado fictício QA-GROK-20261130. Áudio visível como "Áudio em breve", sem gravar.
+- **O que coincide:** três áreas (jornada, conteúdo, Ayla); no celular, trilha some, cinco pontos e Ayla numa gaveta; um assunto por plano; ficha separa relato, cadastro, hipótese e resposta; os cinco estados proposto, escolhido, tentado, resultado observado e conquista confirmada, com escolher separado de tentar.
+- **O que ainda difere:** a etapa "O que já sabemos" mostra a ficha no miolo, e o protótipo mostra duas colunas com Certo/Mudou; a barra tem "Meus planos" em vez das abas Ayla/Plano; não há ciclo continuar/adaptar/mudar, lembrete real nem WhatsApp. Certo/Mudou não foi ligado para não reescrever o perfil.
+- **Por que não está concluída:** a regra de prova operacional pede SHA no ar. Esta comparação é de laboratório local.
+
+---
+
+### PEND-265
+**As 13 skills canônicas não têm conteúdo curado no banco**
+Bloco: **B · Ayla** · Prioridade: **P1**
+STATUS: **PENDENTE** · Aberta em: 2026-11-30
+
+- **Problema:** o prompt já recebe skill, crenças, brincadeiras e livros quando o documento em `ayla_documentos` tem texto. FACT: a migração `0003` cria 7 linhas em `specialist_prompt_templates` (`sensorial`, `regulacao_emocional`, `comunicacao`, `transicoes`, `sono`, `meu_bem_estar`, `comportamento_e_limites`). As 13 do catálogo do decisor são outras: `emocional`, `rotina`, `sensorial`, `comunicacao`, `sono`, `meu_bem_estar`, `aprendizado`, `foco`, `nutricional`, `socializacao`, `autonomia`, `motor`, `imitacao`. Sem documento com texto, a chave não entra no prompt. Registrar a chave não é usar a fonte.
+- **O que esta frente fez:** o bloco montado em `lib/ayla/fontes.ts` entra no system do caminho experimental, da web e do Plano. O teste `documentos-nao-injetados` prova a marca no prompt real quando há texto, e prova que trial, plano, cartões, fontes confiáveis e demonstração continuam de fora.
+- **O que falta:** conteúdo aprovado pela Karina para as skills vazias, crenças e brincadeiras. Não inventar texto clínico para preencher.
+- **Critério de conclusão:** cada skill que for publicada tem documento ativo com texto, e um turno de prova mostra esse texto no system. Skill sem texto continua declarada vazia.
+
+- **Conciliação PR174, 30/11/2026:** esta ficha usava PEND-263 no ramo ainda não integrado. O número oficial já pertence à falha do Preview; conteúdo preservado aqui como PEND-265. PEND-264 continua com fidelidade do Plano.
+- **Auditoria atual, sem concluir integração:** o seed prepara 14 rascunhos (13 documentos + Respiro), não o catálogo de 13 especialistas nem documentos próprios de crenças/brincadeiras. Web/Plano não passam skills do turno à leitura dos rascunhos. A projeção de 2.500 caracteres pode terminar antes das estratégias: ID no índice não prova unidade enviada.
+- **Prova mínima local:** simulador existente ganhou rastro opcional com hash do payload efetivamente entregue ao provider e IDs, exclusivo de Preview no host QA exato e família da sessão. Seleção de skills pelo avaliador é controle de aplicação, não prova de roteamento. Harness antigo de oito prompts isolados não aprova a Ayla integrada; exportações reais precisam de avaliação qualitativa das cinco provas.
+- **Segurança do seed QA:** cópia exclui cinco seções K-SEG retidas e o item 7 da Parte C do Respiro (encaminhamento amplo sem risco atual); originais e hashes preservados. Após revisão do responsável, carga manual somente no projeto `bufljbmabfknzynvgoti`: 14 rascunhos v1, zero ativações. A colagem Windows converteu LF em CRLF; SELECT provou equivalência dos 14 conteúdos e uma normalização limitada por chave/status/versão/hash devolveu os hashes congelados. Releitura independente conferiu 14/14. Manifesto e prova em `outputs/ayla-pr174-prova-20261130/SEED-MANIFESTO.json` e `SEED-QA-PROVA.json`. Isso não prova catálogo de 13 skills ativas nem aplicação das fontes. Conversas reais/modelo e publicação ainda não comprovados.
+
+**Próximo ID livre: PEND-268.** PEND-266 e PEND-267 reservadas pela frente Admin em 30/11/2026; não reutilizar. PEND-263 foi preservada como ficha oficial de Preview; a ficha de skills do PR #174 foi renumerada para PEND-265 ao conciliar a colisão antes do merge. PEND-264 continua com a fidelidade do Plano; demais reservas anteriores permanecem válidas.
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.

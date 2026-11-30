@@ -10,6 +10,7 @@ import { DIRETRIZES_BRINCADEIRA, REGRA_BRINCADEIRA_SE_SURGIR } from "@/lib/condu
 // identidade + norte, princípios, regra de sequência, exemplos, piso e tom.
 // Ver lib/conducao/diretrizes.ts. A mesma "cabeça" nos dois canais.
 import { nucleoConducao, FRONTEIRA_DIAGNOSTICO } from "@/lib/conducao/diretrizes";
+import { CONTRATO_RELACAO_KARINA } from "@/lib/conducao/contrato-karina";
 import { blocoBoasPraticas } from "@/lib/conhecimento/recuperar";
 import {
   ANCORA_PERFIL,
@@ -213,6 +214,8 @@ export function buildSystemTextConversa(
   // cima de desabafo é frieza.
   const entrega = intencao === "desafio";
   return `${nucleoConducao()}
+
+${CONTRATO_RELACAO_KARINA}
 
 # ${fatosComerciais}
 
@@ -510,11 +513,13 @@ export function assemblePrompt(params: {
   aceite?: string | null;
   /** Fato comercial da jornada; ver `buildSystemTextConversa`. */
   fatosComerciais?: string;
+  /** Documentos da Ayla já montados. Vazio quando o banco não tem conteúdo. */
+  fontes?: string;
 }): {
   system: Anthropic.TextBlockParam[];
   messages: Anthropic.MessageParam[];
 } {
-  const { skills, ctx, userInput, modo, intencao, tema, aceite, fatosComerciais } = params;
+  const { skills, ctx, userInput, modo, intencao, tema, aceite, fatosComerciais, fontes } = params;
 
   const systemText =
     modo.kind === "conversa"
@@ -524,7 +529,7 @@ export function assemblePrompt(params: {
   const system: Anthropic.TextBlockParam[] = [
     {
       type: "text",
-      text: systemText,
+      text: [systemText, fontes?.trim() ?? ""].filter(Boolean).join("\n\n"),
       cache_control: { type: "ephemeral" },
     },
   ];

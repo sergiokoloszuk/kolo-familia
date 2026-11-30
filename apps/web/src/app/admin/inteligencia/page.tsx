@@ -3,6 +3,7 @@ import { requireAdmin } from "@/lib/auth/require-admin";
 import { familiasExperimentais } from "@/lib/ayla/experimental";
 import { versoesDoCore } from "./actions";
 import { Simulador } from "./simulador";
+import { laboratorioAylaPermitido } from "@/lib/ayla/laboratorio-preview";
 
 /**
  * SIMULADOR DA AYLA — testar um Core antes de ativá-lo.
@@ -12,10 +13,18 @@ import { Simulador } from "./simulador";
  * duas coisas já se confundiram na prática.
  */
 export default async function SimuladorPage() {
-  const { supabase } = await requireAdmin();
+  const { supabase, user } = await requireAdmin();
   const versoes = await versoesDoCore();
 
-  const ids = familiasExperimentais();
+  const laboratorio = laboratorioAylaPermitido();
+  const { data: familiaQA } = laboratorio
+    ? await supabase.from("family_accounts").select("id").eq("user_id", user.id).maybeSingle()
+    : { data: null };
+  const ids = laboratorio ? (familiaQA ? [String(familiaQA.id)] : []) : familiasExperimentais();
+  const { data: membrosQA } = laboratorio && familiaQA
+    ? await supabase.from("membros_atipicos").select("id,nome,data_nascimento")
+      .eq("family_account_id", familiaQA.id).eq("ativo", true).order("created_at", { ascending: true })
+    : { data: [] };
   const { data: perfis } = ids.length
     ? await supabase
         .from("family_profiles")
@@ -58,7 +67,8 @@ export default async function SimuladorPage() {
         </div>
       ) : null}
 
-      <Simulador familias={familias} versoes={versoes} />
+      <Simulador familias={familias} versoes={versoes} laboratorio={laboratorio}
+        membrosQA={(membrosQA ?? []).map(m => ({ id: String(m.id), nome: String(m.nome), nascimento: m.data_nascimento as string | null }))} />
     </div>
   );
 }

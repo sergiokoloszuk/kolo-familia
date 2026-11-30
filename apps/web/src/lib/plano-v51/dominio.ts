@@ -143,8 +143,11 @@ export function aplicarPlano(p: PlanoV51, entrada: {
     n.alcance = Math.max(n.alcance, n.passo);
   } else if (a.tipo === "responder") {
     const q = p.conteudo.perguntas.find(q => q.id === a.perguntaId);
-    if (!q || ![...q.opcoes, "Não sei / não reparei"].includes(a.resposta)) return falha("Resposta não reconhecida.");
-    n.respostas[a.perguntaId] = a.resposta;
+    const resposta = a.resposta.trim();
+    const catalogo = q ? [...q.opcoes, "Não sei / não reparei"] : [];
+    const livre = resposta.length >= 2 && resposta.length <= 500;
+    if (!q || (!catalogo.includes(resposta) && !livre)) return falha("Resposta não reconhecida.");
+    n.respostas[a.perguntaId] = resposta;
   } else if (a.tipo === "contexto") n[a.campo] = a.valor.slice(0, 2000);
   else if (a.tipo === "escolher") {
     if (!p.conteudo.estrategias.some(e => e.id === a.estrategiaId)) return falha("Caminho não encontrado.");

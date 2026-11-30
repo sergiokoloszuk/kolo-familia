@@ -1,0 +1,22 @@
+{
+  "data": "2026-11-30",
+  "projeto": "bufljbmabfknzynvgoti",
+  "metodo": "SQL manual no painel QA; o script AYLA_SEED_ALVO nao executou a gravacao",
+  "documentos": 14,
+  "status": "rascunho",
+  "versao": 1,
+  "sqlHash": "2f33a2e17018cbeeb699f01fa3b9c7d45bc4b1fd3d40e3f1cf1673998b59a442",
+  "divergencia": "LF convertido em CRLF na colagem Windows. SELECT previo provou 14/14 hashes equivalentes por normalizacao.",
+  "compensacao": "UPDATE restrito a chave+rascunho+v1+SHA256 atual normalizou somente os 14 registros criados neste ensaio.",
+  "retornoUpdate": {
+    "atualizados": 14,
+    "hashesConferem": 14
+  },
+  "releituraIndependente": {
+    "encontrados": 14,
+    "normalizadosConferem": 14,
+    "jaLF": 14
+  },
+  "ativacoes": 0,
+  "limite": "14 documentos rascunhos nao provam catalogo13ativo, nem crencas/brincadeiras disponiveis ou usadas."
+}

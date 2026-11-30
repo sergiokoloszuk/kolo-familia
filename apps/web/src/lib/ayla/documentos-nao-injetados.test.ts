@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { BancoMemoria } from "./__harness/banco-memoria";
 import { esquecerCacheDeDocumentos, CHAVES_DOCUMENTO } from "./documentos";
+import { createHash } from "node:crypto";
+import type { ProvaDePrompt } from "./prova-prompt";
 
 /**
  * PROVA NEGATIVA — cadastrar e ATIVAR não coloca o documento na conversa.
@@ -57,13 +59,26 @@ beforeEach(() => {
       chave,
       versao: 1,
       status: "ativo",
-      conteudo: `${MARCA[chave]} — corpo do documento ${chave}`,
-      publicado_em: `2026-08-1${i}T00:00:00Z`,
+      conteudo: `${MARCA[chave] ?? `CONHECIMENTO-${chave}`} — corpo do documento ${chave}`,
+      publicado_em: `2026-08-1${String(i).padStart(2, "0")}T00:00:00Z`,
     })),
   );
 });
 
 describe("os cinco estão ativos no banco", () => {
+  it("o observador mede o mesmo payload entregue ao provider, sem devolver o relato", async () => {
+    const provas: ProvaDePrompt[] = [];
+    await responderExperimental(db.cliente(), { familyId: FAM, mensagem: "RELATO-QA-NAO-VAI-AO-RASTRO",
+      origem: "simulador", onPrompt: p => provas.push(p) });
+    expect(provas.length).toEqual(systems.length);
+    expect(provas[0].sha256).toEqual(createHash("sha256").update(systems[0]).digest("hex"));
+    expect(provas[0].documentos.filter(k => k.startsWith("skill:"))).toHaveLength(13);
+    expect(provas[0].documentos).toContain("crencas");
+    expect(provas[0].documentos).toContain("brincadeiras");
+    expect(provas[0].contratoPresente).toBe(true);
+    expect(provas.every(p => p.resultado?.tokensEntrada === 1 && p.resultado?.tokensSaida === 1)).toBe(true);
+    expect(JSON.stringify(provas)).not.toContain("RELATO-QA-NAO-VAI-AO-RASTRO");
+  });
   it("MORDE: com os cinco ATIVOS, só o Core chega ao modelo", async () => {
     const r = await responderExperimental(db.cliente(), {
       familyId: FAM,
@@ -80,6 +95,11 @@ describe("os cinco estão ativos no banco", () => {
         `o documento "${chave}" VAZOU para a conversa só por estar ativo`,
       ).not.toContain(MARCA[chave]);
     }
+    expect(s, "skill com texto não chegou ao prompt montado").toContain("CONHECIMENTO-skill:emocional");
+    expect(s, "crenças com texto não chegaram").toContain("CONHECIMENTO-crencas");
+    expect(s, "brincadeiras com texto não chegaram").toContain("CONHECIMENTO-brincadeiras");
+    expect(s, "livros da skill não chegaram").toContain("CONHECIMENTO-livros_pos:emocional");
+    expect(s, "Respiro não pode entrar fora de Preview").not.toContain("CONHECIMENTO-respiro_da_mae");
   });
 
   it("MORDE: nem mesmo o nome das chaves aparece no prompt", async () => {
