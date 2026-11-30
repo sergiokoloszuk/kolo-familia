@@ -40,6 +40,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { progressoDaRotina, resumoDoProgresso } from "@/lib/ludico/rotina-progresso";
+import { UsarAgora } from "./usar-agora";
 import {
   RESPOSTAS_FEEDBACK,
   type RespostaFeedback,
@@ -401,6 +402,15 @@ export function RotinaEditor({
           </button>
         </div>
       </div>
+
+      {visual && !editando && tarefasExibidas.length > 0 && (
+        <UsarAgora
+          nome={nome}
+          tarefas={tarefasExibidas.map((t) => ({ id: t.id, texto: t.texto, concluida: t.concluida, imagemUrl: t.imagemUrl }))}
+          onFeito={toggle}
+          onOrganizar={() => setEditando(true)}
+        />
+      )}
 
       {visual && ["nenhum", "aguardando", "revisao"].includes(cardsStatus) && (
         <section className="flex flex-col gap-4 rounded-2xl border-2 border-brand-purple/25 bg-white p-4 shadow-sm print:hidden">

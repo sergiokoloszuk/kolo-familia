@@ -81,20 +81,20 @@ export default async function RotinasPage() {
   );
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="-mx-6 -mt-8 flex flex-col gap-6 bg-[#4A2A78] px-4 py-6 text-white lg:-mx-10">
       <Link
         href="/ludico"
-        className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+        className="flex min-h-11 w-fit items-center gap-1 text-sm text-white/80"
       >
-        <ChevronLeft aria-hidden className="size-3" /> Lúdico
+        <ChevronLeft aria-hidden className="size-4" /> Lúdico
       </Link>
 
-      <header className="max-w-2xl">
-        <Eyebrow>Rotina Visual</Eyebrow>
-        <h1 className="mt-2 font-heading text-3xl leading-[1.1] text-foreground md:text-4xl">
+      <header className="mx-auto w-full max-w-xl">
+        <Eyebrow tone="dark">Rotina Visual</Eyebrow>
+        <h1 className="mt-2 font-heading text-3xl leading-[1.1] text-white md:text-4xl">
           Crie uma rotina visual
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+        <p className="mt-3 text-base leading-relaxed text-white/85">
           Escreva o que vai acontecer, na ordem. A Kolo transforma em cartões ilustrados
           {nomeAtivo ? ` pra ${nomeAtivo} acompanhar` : " pra criança acompanhar"}.
         </p>
@@ -115,7 +115,7 @@ export default async function RotinasPage() {
 
       <ConteudoDaCrianca membroId={ativaId} criancasIds={membrosList.map((m) => m.id)}>
       {membrosList.length === 0 ? (
-        <p className="text-base text-muted-foreground">
+        <p className="text-base text-white/80">
           Cadastre uma pessoa no Perfil pra criar uma rotina.
         </p>
       ) : (
@@ -130,9 +130,9 @@ export default async function RotinasPage() {
       )}
 
       {rotinasVisiveis.length > 0 && (
-        <section className="flex max-w-3xl flex-col gap-3 border-t border-kolo-linha pt-8">
-          <h2 className="font-heading text-xl text-foreground md:text-2xl">
-            Suas rotinas <span className="text-base font-normal text-muted-foreground">· {rotinasVisiveis.length}</span>
+        <section className="mx-auto flex w-full max-w-xl flex-col gap-3 border-t border-white/20 pt-8">
+          <h2 className="font-heading text-xl text-white md:text-2xl">
+            Rotinas guardadas <span className="text-base font-normal text-white/70">· {rotinasVisiveis.length}</span>
           </h2>
           <ul className="flex flex-col gap-3">
             {rotinasVisiveis.map((r) => {

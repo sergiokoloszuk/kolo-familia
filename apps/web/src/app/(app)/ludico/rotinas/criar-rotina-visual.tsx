@@ -1,25 +1,33 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Sparkles, Plus } from "lucide-react";
 import { criarRotinaVisual } from "./actions";
 import { passosDoTexto } from "@/lib/ludico/interesses";
 
 /**
- * A FÓRMULA ÚNICA da Rotina Visual.
+ * A FÓRMULA ÚNICA da Rotina Visual, no percurso do ludico5 (tela roxa, uma
+ * etapa por vez). O modelo preenche os passos; "Do zero" deixa a família
+ * escrever. não se pergunta o tipo — é sempre uma sequência.
  *
- * Antes existiam três portas — "Montar com a Kolo" (chat), "Rotina da semana" e
- * "Nova rotina" — e a mãe precisava entender a arquitetura do produto pra
- * escolher. Agora é uma coisa só: nome (opcional), os passos, o tema, gerar.
- *
- * "Segunda-feira", "Dia do dentista" e "brincar → guardar → banho → pijama" são
- * a mesma coisa pra ela: uma sequência que a criança precisa ENXERGAR. Por isso
- * não se pergunta o tipo.
+ * Uma rotina visual também prepara a criança pra uma experiência, não só
+ * representa a agenda do dia.
  *
  * Sem horário: era a maior fonte de rotina barrada, e a mãe não precisa saber a
  * que horas nada acontece pra a criança entender a ordem.
  */
+
+const MODELOS: { emoji: string; nome: string; passos: string[] }[] = [
+  { emoji: "🏫", nome: "Dia de escola", passos: ["Acordar", "Café da manhã", "Escovar os dentes", "Ir para a escola"] },
+  {
+    emoji: "🦷",
+    nome: "Ida ao dentista",
+    passos: ["Sair de casa", "Sala de espera", "Sentar na cadeira", "Abrir a boca", "Voltar para casa"],
+  },
+  { emoji: "🦁", nome: "Passeio", passos: ["Sair de casa", "Chegar ao zoológico", "Ver a cobra", "Lanchar", "Voltar para casa"] },
+  { emoji: "✏️", nome: "Hora da lição", passos: ["Brincar", "Aviso do sapinho", "Lição", "Brincar de novo"] },
+];
 
 const EXEMPLO = [
   "Estou em casa",
@@ -40,8 +48,6 @@ const EXEMPLO = [
  * quem não sabe abre e entende que a rotina visual também prepara pra uma
  * experiência, não só representa a agenda do dia.
  */
-const EXEMPLO_CURTO = 6;
-
 const LINHAS_INICIAIS = 4;
 
 /**
@@ -82,6 +88,7 @@ export function CriarRotinaVisual({
   const [temaLivre, setTemaLivre] = useState("");
   const [usarAvatar, setUsarAvatar] = useState(temAvatar);
   const [verExemplo, setVerExemplo] = useState(false);
+  const [etapa, setEtapa] = useState(0);
   const [erro, setErro] = useState<string | null>(null);
   const [enviando, iniciar] = useTransition();
 
@@ -97,6 +104,8 @@ export function CriarRotinaVisual({
     return [...interesses, ...TEMAS_POPULARES.filter((t) => !vistos.has(t.toLowerCase()))].slice(0, 9);
   }, [interesses]);
   const podeGerar = passos.length > 0 && !enviando;
+  const noFim = (etapa === 2 && usarAvatar) || etapa === 3;
+  const total = usarAvatar ? 3 : 4;
 
   /**
    * A mãe cola um bloco — foi o que ela fez em todos os testes reais. Colar em
@@ -111,7 +120,6 @@ export function CriarRotinaVisual({
       } else {
         novo[i] = valor;
       }
-      // Sempre uma linha vazia no fim, pra ela nunca precisar clicar em nada.
       while (novo.length && novo[novo.length - 1]?.trim() === "" && novo.length > i + 2) novo.pop();
       if (novo[novo.length - 1]?.trim() !== "") novo.push("");
       return novo;
@@ -138,193 +146,248 @@ export function CriarRotinaVisual({
     });
   }
 
-
+  function escolherModelo(passosModelo: string[]) {
+    setLinhas([...passosModelo, ""]);
+    setNome("");
+    setEtapa(1);
+  }
 
   return (
-    <div className="flex max-w-2xl flex-col gap-8">
-      {/* 1. NOME */}
-      <div className="flex flex-col gap-2">
-        <label htmlFor="rv-nome" className="text-[15px] font-semibold text-foreground">
-          Como vamos chamar essa rotina?
-        </label>
-        <input
-          id="rv-nome"
-          value={nome}
-          onChange={(e) => setNome(e.target.value)}
-          placeholder="Ex.: Dia do dentista"
-          maxLength={80}
-          className="rounded-xl border border-kolo-linha bg-white px-4 py-3 text-[15px] placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-brand-purple/30"
-        />
-        <p className="text-sm text-muted-foreground">
-          Se deixar em branco, eu dou um nome a partir do que você escrever.
-        </p>
+    <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
+      <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }} aria-hidden>
+        {Array.from({ length: total }, (_, k) => (
+          <i key={k} className={k <= etapa ? "h-1.5 rounded-full bg-[#F5B50E]" : "h-1.5 rounded-full bg-white/25"} />
+        ))}
       </div>
+      <p className="text-center text-sm text-white/80">Passo {Math.min(etapa + 1, total)} de {total}</p>
 
-      {/* 2. OS PASSOS */}
-      <div className="flex flex-col gap-3">
-        <p className="text-[15px] font-semibold text-foreground">O que vai acontecer?</p>
-        <p className="text-sm text-muted-foreground">
-          Coloque na ordem o que {nomeMembro} vai vivenciar — uma coisa por linha.
-        </p>
+      {etapa === 0 && (
+        <section className="flex flex-col gap-4">
+          <h2 className="text-center font-heading text-3xl font-semibold leading-tight md:text-4xl">Que rotina vamos montar?</h2>
+          <div className="grid grid-cols-2 gap-3">
+            {MODELOS.map((m) => (
+              <button
+                key={m.nome}
+                type="button"
+                onClick={() => escolherModelo(m.passos)}
+                className="flex min-h-11 flex-col items-center gap-1 rounded-3xl border-4 border-transparent bg-white px-3 py-4 text-center text-[#1E1433]"
+              >
+                <span className="text-4xl" aria-hidden>{m.emoji}</span>
+                <b className="text-[17px]">{m.nome}</b>
+                <small className="text-[13px] text-[#62586F]">{m.passos.length} passos</small>
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                setLinhas(["", "", ""]);
+                setEtapa(1);
+              }}
+              className="flex min-h-11 flex-col items-center gap-1 rounded-3xl border-4 border-transparent bg-white px-3 py-4 text-center text-[#1E1433]"
+            >
+              <span className="text-4xl" aria-hidden>＋</span>
+              <b className="text-[17px]">Do zero</b>
+              <small className="text-[13px] text-[#62586F]">Eu escrevo os passos</small>
+            </button>
+          </div>
+        </section>
+      )}
 
+      <section className={etapa === 1 ? "flex flex-col gap-3" : "hidden"}>
+        <h2 className="text-center font-heading text-3xl font-semibold">Os passos, na ordem</h2>
+        <div className="rounded-3xl bg-white p-3.5 text-[#1E1433]">
+          <label htmlFor="rv-nome" className="text-sm font-semibold">Como vamos chamar? <span className="font-normal text-[#62586F]">(opcional)</span></label>
+          <input
+            id="rv-nome"
+            value={nome}
+            onChange={(e) => setNome(e.target.value)}
+            placeholder="Ex.: Dia do dentista"
+            maxLength={80}
+            className="mt-1 w-full rounded-xl border border-[#E8DFD1] px-3 py-2 text-[15px]"
+          />
+          <div className="mt-3 flex flex-col gap-2">
+            {linhas.map((valor, i) => (
+              <div key={i} className="flex items-center gap-2">
+                <span className="w-6 shrink-0 text-sm font-bold text-[#6A1FB0]">{i + 1}</span>
+                <input
+                  value={valor}
+                  onChange={(e) => escrever(i, e.target.value)}
+                  onPaste={(e) => {
+                    const texto = e.clipboardData.getData("text/plain");
+                    if (passosDoTexto(texto).length <= 1) return;
+                    e.preventDefault();
+                    const campo = e.currentTarget;
+                    const inicio = campo.selectionStart ?? campo.value.length;
+                    const fim = campo.selectionEnd ?? inicio;
+                    escrever(i, campo.value.slice(0, inicio) + texto + campo.value.slice(fim));
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      const proximo = document.getElementById(`rv-passo-${i + 1}`);
+                      if (proximo instanceof HTMLInputElement) proximo.focus();
+                    }
+                  }}
+                  id={`rv-passo-${i}`}
+                  maxLength={120}
+                  placeholder={i === 0 ? "Estou em casa" : ""}
+                  aria-label={`Passo ${i + 1}`}
+                  className="min-h-11 flex-1 bg-transparent text-[15px] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  aria-label="Tirar"
+                  onClick={() => setLinhas((atual) => (atual.length <= 1 ? atual : atual.filter((_, j) => j !== i)))}
+                  className="inline-flex size-11 items-center justify-center rounded-full text-[#62586F]"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+          </div>
+          <button type="button" onClick={() => setLinhas((a) => [...a, ""])} className="mt-2 min-h-11 font-semibold text-[#6A1FB0]">
+            + Adicionar passo
+          </button>
+        </div>
         {!verExemplo ? (
-          <button
-            type="button"
-            onClick={() => setVerExemplo(true)}
-            className="w-fit text-sm font-semibold text-brand-purple hover:underline"
-          >
+          <button type="button" onClick={() => setVerExemplo(true)} className="min-h-11 w-fit text-sm font-semibold text-[#F5B50E]">
             Ver exemplo · Dia do dentista →
           </button>
         ) : (
-          <div className="flex flex-col gap-3 rounded-2xl border border-dashed border-brand-purple/50 bg-brand-purple/[0.05] p-4">
-            <p className="text-[11.5px] font-bold uppercase tracking-[0.1em] text-brand-purple-dark">
-              Exemplo · Dia do dentista
-            </p>
-            <ol className="flex flex-col gap-1 text-[15px] text-foreground">
+          <div className="rounded-2xl border border-dashed border-[#F5B50E] bg-white/10 p-4">
+            <p className="text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#F5B50E]">Exemplo · Dia do dentista</p>
+            <ol className="mt-2 flex flex-col gap-1 text-[15px]">
               {EXEMPLO.map((p) => (
                 <li key={p}>{p}</li>
               ))}
             </ol>
-            <p className="text-sm italic text-muted-foreground">
+            <p className="mt-2 text-sm italic text-white/80">
               Uma rotina visual também prepara {nomeMembro || "a criança"} pra uma experiência —
-              não é só a agenda do dia. Pense nos passos que ela precisa conhecer pra entender o
-              que vai acontecer do começo ao fim.
+              não é só a agenda do dia.
             </p>
-            <button
-              type="button"
-              onClick={() => setVerExemplo(false)}
-              className="w-fit text-sm font-semibold text-brand-purple hover:underline"
-            >
+            <button type="button" onClick={() => setVerExemplo(false)} className="min-h-11 text-sm font-semibold text-[#F5B50E]">
               Fechar exemplo
             </button>
           </div>
         )}
-
-        <div className="flex flex-col gap-2">
-          {linhas.map((valor, i) => (
-            <div
-              key={i}
-              className="flex items-center gap-3 rounded-xl border border-kolo-linha bg-white px-4 py-2.5 focus-within:ring-2 focus-within:ring-brand-purple/30"
-            >
-              <span className="w-5 shrink-0 text-sm font-bold tabular-nums text-brand-purple">
-                {i + 1}
-              </span>
-              <input
-                value={valor}
-                onChange={(e) => escrever(i, e.target.value)}
-                onPaste={(e) => {
-                  const texto = e.clipboardData.getData("text/plain");
-                  if (passosDoTexto(texto).length <= 1) return;
-                  // O input remove quebras e trunca antes do onChange. Leia o
-                  // clipboard original para manter cada etapa e a seleção.
-                  e.preventDefault();
-                  const campo = e.currentTarget;
-                  const inicio = campo.selectionStart ?? campo.value.length;
-                  const fim = campo.selectionEnd ?? inicio;
-                  escrever(i, campo.value.slice(0, inicio) + texto + campo.value.slice(fim));
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") {
-                    e.preventDefault();
-                    const proximo = document.getElementById(`rv-passo-${i + 1}`);
-                    if (proximo instanceof HTMLInputElement) proximo.focus();
-                  }
-                }}
-                id={`rv-passo-${i}`}
-                maxLength={120}
-                placeholder={i === 0 ? "Estou em casa" : ""}
-                aria-label={`Passo ${i + 1}`}
-                className="flex-1 bg-transparent text-[15px] placeholder:text-muted-foreground/50 focus:outline-none"
-              />
-            </div>
-          ))}
-        </div>
-
         <button
           type="button"
-          onClick={() => setLinhas((a) => [...a, ""])}
-          className="flex w-fit items-center gap-1.5 py-1 text-[15px] font-semibold text-brand-purple hover:underline"
+          disabled={passos.length < 2}
+          onClick={() => setEtapa(2)}
+          className="min-h-11 rounded-full bg-white/15 font-bold disabled:opacity-45"
         >
-          <Plus className="size-4" aria-hidden /> adicionar
+          {passos.length < 2 ? "Adicione pelo menos 2 passos" : "Próximo"}
         </button>
-        <p className="text-sm text-muted-foreground">
-          Pode colar tudo de uma vez — “café, escola, almoço, brincar, banho” vira uma linha pra
-          cada.
-        </p>
-      </div>
+      </section>
 
-      {/* 3. TEMA — o cenário dos cartões */}
-      <div className="flex flex-col gap-3">
-        <p className="text-[15px] font-semibold text-foreground">Escolha um tema</p>
-        <p className="text-sm text-muted-foreground">
-          {interesses.length
-            ? `É a cara dos cartões. Estes são os interesses que já conheço ${nomeMembro ? `d${nomeMembro.endsWith("a") ? "a" : "o"} ${nomeMembro}` : ""}.`
-            : "É a cara dos cartões."}
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {sugestoes.map((it) => (
-            <Chip key={it} sel={tema === it} onClick={() => setTema(tema === it ? "" : it)}>
-              {it}
-            </Chip>
-          ))}
-          <Chip sel={tema === "__outro"} onClick={() => setTema(tema === "__outro" ? "" : "__outro")}>
-            Outro tema
-          </Chip>
-        </div>
-        {tema === "__outro" && (
-          <label className="flex max-w-sm flex-col gap-1.5 text-sm text-muted-foreground">
-            Qual tema você quer?
-          <input
-            value={temaLivre}
-            onChange={(e) => setTemaLivre(e.target.value)}
-            placeholder="Ex.: fundo do mar, cavalos, trens, unicórnios…"
-            maxLength={40}
-            autoFocus
-            className="rounded-xl border border-kolo-linha bg-white px-4 py-2.5 text-[15px] text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-2 focus:ring-brand-purple/30"
-          />
-          </label>
-        )}
-      </div>
+      {etapa === 2 && (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-center font-heading text-3xl font-semibold">Quem aparece nos cartões?</h2>
+          {/* QUEM APARECE NOS CARTÕES — decisão diferente do tema (que é o cenário).
+              "Avatar" é palavra do produto, não da família. */}
+          {temAvatar ? (
+            <div className="flex flex-col gap-3">
+              <p className="text-center text-[15px] font-semibold">
+                Quer que {nomeMembro || "a criança"} apareça nos cartões?
+              </p>
+              <button
+                type="button"
+                onClick={() => setUsarAvatar(true)}
+                className={`grid min-h-11 grid-cols-[56px_1fr] items-center gap-x-3 rounded-3xl border-4 bg-white p-4 text-left text-[#1E1433] ${usarAvatar ? "border-[#F5B50E]" : "border-transparent"}`}
+              >
+                {avatarUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={avatarUrl} alt="" className="size-14 rounded-2xl object-cover" />
+                ) : (
+                  <span className="text-center text-3xl">✦</span>
+                )}
+                <span>
+                  <b className="block text-[19px]">Sim, usar {nomeMembro || "a criança"} como personagem</b>
+                  <small className="text-[#62586F]">Ajuda a se reconhecer.</small>
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setUsarAvatar(false)}
+                className={`min-h-11 rounded-3xl border-4 bg-white p-4 text-left text-[#1E1433] ${!usarAvatar ? "border-[#F5B50E]" : "border-transparent"}`}
+              >
+                <b className="block text-[19px]">Personagens de um tema</b>
+                <small className="text-[#62586F]">Bichos, princesas, dinossauros…</small>
+              </button>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-3">
+              <p className="rounded-3xl bg-white p-4 text-[#1E1433]">
+                Quer que {nomeMembro || "a criança"} seja personagem dos cartões?{" "}
+                <Link href="/configuracoes/avatar" className="font-semibold text-[#6A1FB0]">
+                  Criar personagem {nomeMembro ? `d${nomeMembro.endsWith("a") ? "a" : "o"} ${nomeMembro}` : ""} →
+                </Link>
+              </p>
+              <button
+                type="button"
+                onClick={() => setUsarAvatar(false)}
+                className="min-h-11 rounded-3xl border-4 border-[#F5B50E] bg-white p-4 text-left text-[#1E1433]"
+              >
+                <b className="block">Personagens de um tema</b>
+                <small className="text-[#62586F]">Bichos, princesas, dinossauros…</small>
+              </button>
+            </div>
+          )}
+          {!usarAvatar && (
+            <button type="button" onClick={() => setEtapa(3)} className="min-h-11 rounded-full bg-white/15 font-bold">
+              Próximo
+            </button>
+          )}
+          <button type="button" onClick={() => setEtapa(1)} className="min-h-11 text-sm text-white/80">
+            ← Voltar aos passos
+          </button>
+        </section>
+      )}
 
-      {/* QUEM APARECE NOS CARTÕES — decisão diferente do tema (que é o cenário).
-          "Avatar" é palavra do produto, não da família: quem nunca usou não sabe
-          o que é. A pergunta é pelo nome da criança. */}
-      {temAvatar ? (
-        <div className="flex flex-col gap-3">
-          <p className="text-[15px] font-semibold text-foreground">
-            Quer que {nomeMembro || "a criança"} apareça nos cartões?
-          </p>
-          <div className="flex flex-wrap items-center gap-2">
-            {avatarUrl && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={avatarUrl}
-                alt=""
-                className="size-12 shrink-0 rounded-full border border-kolo-linha object-cover"
-              />
-            )}
-            <Chip sel={usarAvatar} onClick={() => setUsarAvatar(true)}>
-              Sim, usar {nomeMembro || "a criança"} como personagem
-            </Chip>
-            <Chip sel={!usarAvatar} onClick={() => setUsarAvatar(false)}>
-              Não, usar personagens do tema
-            </Chip>
+      {etapa === 3 && (
+        <section className="flex flex-col gap-3">
+          <h2 className="text-center font-heading text-3xl font-semibold">Qual tema?</h2>
+          <div className="flex flex-wrap gap-2">
+            {sugestoes.map((it) => (
+              <button
+                key={it}
+                type="button"
+                aria-pressed={tema === it}
+                onClick={() => setTema(tema === it ? "" : it)}
+                className={tema === it ? "min-h-11 rounded-full bg-[#F5B50E] px-4 font-semibold text-[#1E1433]" : "min-h-11 rounded-full bg-white px-4 text-[#1E1433]"}
+              >
+                {it}
+              </button>
+            ))}
+            <button
+              type="button"
+              aria-pressed={tema === "__outro"}
+              onClick={() => setTema(tema === "__outro" ? "" : "__outro")}
+              className={tema === "__outro" ? "min-h-11 rounded-full bg-[#F5B50E] px-4 font-semibold text-[#1E1433]" : "min-h-11 rounded-full bg-white px-4 text-[#1E1433]"}
+            >
+              Outro tema
+            </button>
           </div>
-        </div>
-      ) : (
-        <p className="text-sm text-muted-foreground">
-          Quer que {nomeMembro || "a criança"} seja personagem dos cartões?{" "}
-          <a
-            href="/configuracoes/avatar"
-            className="font-semibold text-brand-purple hover:underline"
-          >
-            Criar personagem {nomeMembro ? `d${nomeMembro.endsWith("a") ? "a" : "o"} ${nomeMembro}` : ""} →
-          </a>
-        </p>
+          {tema === "__outro" && (
+            <label className="flex flex-col gap-1.5 text-sm">
+              Qual tema você quer?
+              <input
+                value={temaLivre}
+                onChange={(e) => setTemaLivre(e.target.value)}
+                placeholder="Ex.: fundo do mar, cavalos, trens, unicórnios…"
+                maxLength={40}
+                className="min-h-11 rounded-xl bg-white px-4 text-[15px] text-[#1E1433]"
+              />
+            </label>
+          )}
+          <button type="button" onClick={() => setEtapa(2)} className="min-h-11 text-sm text-white/80">
+            ← Voltar
+          </button>
+        </section>
       )}
 
       {erro && (
-        <p role="alert" className="text-sm font-medium text-destructive">
+        <p role="alert" className="text-sm font-medium text-[#F5B50E]">
           {erro}
         </p>
       )}
@@ -333,36 +396,14 @@ export function CriarRotinaVisual({
         type="button"
         onClick={gerar}
         disabled={!podeGerar}
-        className="flex w-full items-center justify-center gap-2 rounded-2xl bg-brand-purple px-6 py-4 text-[17px] font-bold text-white transition-colors hover:bg-brand-purple-dark disabled:opacity-40"
+        className={
+          noFim
+            ? "min-h-[60px] w-full rounded-full bg-[#F5B50E] px-6 text-[19px] font-extrabold text-[#1E1433] disabled:opacity-45"
+            : "hidden"
+        }
       >
-        <Sparkles className="size-5" aria-hidden />
-        {enviando ? "Criando…" : "Gerar minha rotina visual"}
+        {enviando ? "Criando…" : "Criar a rotina"}
       </button>
     </div>
-  );
-}
-
-function Chip({
-  sel,
-  onClick,
-  children,
-}: {
-  sel: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={sel}
-      className={
-        sel
-          ? "rounded-full border border-brand-purple bg-brand-purple px-4 py-2 text-[14.5px] font-semibold text-white"
-          : "rounded-full border border-kolo-linha bg-white px-4 py-2 text-[14.5px] text-foreground transition-colors hover:border-brand-purple/50"
-      }
-    >
-      {children}
-    </button>
   );
 }

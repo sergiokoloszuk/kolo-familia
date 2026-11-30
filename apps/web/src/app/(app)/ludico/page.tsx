@@ -2,6 +2,7 @@ import Link from "next/link";
 import { VideoAjuda } from "@/components/video-guia";
 import {
   ArrowRight,
+  Backpack,
   BookOpen,
   CalendarDays,
   Palette,
@@ -66,6 +67,22 @@ const CARDS: Card[] = [
     icone: Palette,
     href: "/ludico/desenhos",
     tone: { bar: "bg-cat-emocao", chip: "bg-cat-emocao-soft text-cat-emocao" },
+  },
+  {
+    titulo: "Ver o que vem agora",
+    ferramenta: "Primeiro e depois",
+    desc: "Dois cartões: o que vem agora e o que vem em seguida. Dá para trocar as figuras e marcar quando o primeiro acabou.",
+    icone: Timer,
+    href: "/ludico/primeiro-depois",
+    tone: { bar: "bg-cat-foco", chip: "bg-cat-foco-soft text-cat-foco" },
+  },
+  {
+    titulo: "Levar para a espera",
+    ferramenta: "Kit de espera",
+    desc: "Para consultório, fila ou restaurante: o cronômetro da lagarta, uma brincadeira e cartões para pedir.",
+    icone: Backpack,
+    href: "/ludico/kit-espera",
+    tone: { bar: "bg-cat-sensorial", chip: "bg-cat-sensorial-soft text-cat-sensorial" },
   },
   {
     titulo: "Acompanhar o tempo",
