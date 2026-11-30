@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { BancoMemoria } from "./__harness/banco-memoria";
 import { esquecerCacheDeDocumentos, CHAVES_DOCUMENTO } from "./documentos";
+import { createHash } from "node:crypto";
+import type { ProvaDePrompt } from "./prova-prompt";
 
 /**
  * PROVA NEGATIVA — cadastrar e ATIVAR não coloca o documento na conversa.
@@ -64,6 +66,19 @@ beforeEach(() => {
 });
 
 describe("os cinco estão ativos no banco", () => {
+  it("o observador mede o mesmo payload entregue ao provider, sem devolver o relato", async () => {
+    const provas: ProvaDePrompt[] = [];
+    await responderExperimental(db.cliente(), { familyId: FAM, mensagem: "RELATO-QA-NAO-VAI-AO-RASTRO",
+      origem: "simulador", onPrompt: p => provas.push(p) });
+    expect(provas.length).toEqual(systems.length);
+    expect(provas[0].sha256).toEqual(createHash("sha256").update(systems[0]).digest("hex"));
+    expect(provas[0].documentos.filter(k => k.startsWith("skill:"))).toHaveLength(13);
+    expect(provas[0].documentos).toContain("crencas");
+    expect(provas[0].documentos).toContain("brincadeiras");
+    expect(provas[0].contratoPresente).toBe(true);
+    expect(provas.every(p => p.resultado?.tokensEntrada === 1 && p.resultado?.tokensSaida === 1)).toBe(true);
+    expect(JSON.stringify(provas)).not.toContain("RELATO-QA-NAO-VAI-AO-RASTRO");
+  });
   it("MORDE: com os cinco ATIVOS, só o Core chega ao modelo", async () => {
     const r = await responderExperimental(db.cliente(), {
       familyId: FAM,

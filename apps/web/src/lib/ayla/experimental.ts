@@ -87,6 +87,7 @@ import { linkComercialAutenticado } from "@/lib/billing/link-comercial";
 import { logarUsoApi } from "@/lib/billing/logar";
 import { resolverDocumento } from "./documentos";
 import { blocoFontesAtivas } from "./fontes";
+import { provarPrompt, type ProvaDePrompt } from "./prova-prompt";
 import { CONTRATO_RELACAO_KARINA, notaDeRitmo } from "@/lib/conducao/contrato-karina";
 import { anexarMemoriaSeparada, interpretarUtilidade, itemDeUtilidade } from "@/lib/conhecimento/memoria-separada";
 import {
@@ -922,6 +923,8 @@ export async function responderExperimental(
      * em lugar nenhum.
      */
     turnosSimulados?: readonly TurnoSimulado[];
+    /** Somente o laboratório passa este observador. Não devolve o texto do contexto. */
+    onPrompt?: (prova: ProvaDePrompt) => void;
     /**
      * ⚠️ C2 · A CLASSIFICAÇÃO JÁ FEITA NESTE TURNO — não se classifica de novo.
      *
@@ -1330,8 +1333,22 @@ export async function responderExperimental(
     // `instrucaoExtra` é o que a rede de fronteiras injeta na segunda passada.
     // Vazia no caminho normal: o turno saudável monta o mesmo `system` de antes,
     // byte a byte.
+    const enviarAoModelo = (payload: Parameters<typeof gerarConversacional>[0]) => {
+      const prova = params.onPrompt ? provarPrompt({ system: payload.system, provider, modelo: model, core,
+          contrato: CONTRATO_RELACAO_KARINA, fontes: fontesBloco, repertorio,
+          bpIds: bps.map(bp => bp.id) }) : null;
+      if (prova) params.onPrompt?.(prova);
+      return gerarConversacional(payload).then(r => {
+        if (prova) prova.resultado = { provider: r.provider, modelo: r.model,
+          tokensEntrada: r.tokensIn, tokensSaida: r.tokensOut, ms: r.ms };
+        return r;
+      }, erro => {
+        if (prova) prova.falha = true;
+        throw erro;
+      });
+    };
     const gerar = (instrucaoExtra?: string, semEnvelope = false) =>
-      gerarConversacional({
+      enviarAoModelo({
       provider,
       model,
       // ⚠️ A ORDEM É CORE → CONTEXTO → REPERTÓRIO, e ela importa. O Core diz
