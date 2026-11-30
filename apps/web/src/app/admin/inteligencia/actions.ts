@@ -81,6 +81,8 @@ export type ResultadoSimulacao =
       modelo?: string;
       provider?: string;
       controleSkills?: string[];
+      controleMembroId?: string | null;
+      membroResolvidoId?: string | null;
       provasPrompt?: ProvaDePrompt[];
       custoEstimadoUSD?: number | null;
     }
@@ -98,7 +100,7 @@ export async function simular(
   mensagem: string,
   versaoId: string | null,
   turnosAnteriores: readonly TurnoSimulado[] = [],
-  controle?: { skills: string[] },
+  controle?: { skills: string[]; membroId?: string },
 ): Promise<ResultadoSimulacao> {
   try {
     const { user } = await requireAdmin();
@@ -118,6 +120,11 @@ export async function simular(
       const { data: dona, error } = await supabase.from("family_accounts")
         .select("id").eq("user_id", user.id).eq("id", familyId).maybeSingle();
       if (error || !dona) return { ok: false, error: "O laboratório aceita somente a família fictícia vinculada à sessão de teste." };
+      if (controle?.membroId) {
+        const { data: membro, error: erroMembro } = await supabase.from("membros_atipicos")
+          .select("id").eq("id", controle.membroId).eq("family_account_id", familyId).eq("ativo", true).maybeSingle();
+        if (erroMembro || !membro) return { ok: false, error: "O sujeito do caso não pertence à família fictícia desta sessão." };
+      }
     }
     const provasPrompt: ProvaDePrompt[] = [];
 
@@ -158,6 +165,7 @@ export async function simular(
       ...(laboratorio ? { onPrompt: (prova: ProvaDePrompt) => provasPrompt.push(prova) } : {}),
       ...(controle ? { turnoClassificado: { intencao: "outro", tema: null, aceite: null,
         skills: skillsControle, skillsAvaliadas: true } } : {}),
+      ...(laboratorio && controle?.membroId ? { membroPreferidoId: controle.membroId } : {}),
     });
     const msPontaAPonta = Date.now() - t0;
 
@@ -188,6 +196,7 @@ export async function simular(
       msTotal: msPontaAPonta,
       ...(laboratorio ? { codigoVersao: process.env.VERCEL_GIT_COMMIT_SHA ?? "local",
         modelo: r.metrica.modelo, provider: r.metrica.provider, controleSkills: skillsControle, provasPrompt,
+        controleMembroId: controle?.membroId ?? null, membroResolvidoId: r.membroId,
         custoEstimadoUSD: provasPrompt.length && provasPrompt.every(p => p.resultado && !p.falha && PRICE_TABLE[p.resultado.modelo]?.kind === "token")
           ? provasPrompt.reduce((s, p) => s + calcularCustoTokens(p.resultado!.modelo, p.resultado!.tokensEntrada, p.resultado!.tokensSaida), 0) : null } : {}),
     };

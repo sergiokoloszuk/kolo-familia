@@ -13,6 +13,8 @@ beforeEach(() => {
   vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://bufljbmabfknzynvgoti.supabase.co");
   const db = new BancoMemoria();
   db.semear("family_accounts", [{ id: "qa-familia", user_id: "qa-admin" }, { id: "outra", user_id: "outro" }]);
+  db.semear("membros_atipicos", [{ id: "qa-membro", family_account_id: "qa-familia", ativo: true },
+    { id: "outro-membro", family_account_id: "outra", ativo: true }]);
   mocks.admin.mockResolvedValue({ user: { id: "qa-admin" }, supabase: db.cliente() });
   mocks.db.mockReturnValue(db.cliente());
   mocks.responder.mockResolvedValue({ texto: "Resposta fictícia de teste.", metrica: {
@@ -56,5 +58,11 @@ describe("prova no simulador existente, sem ampliar acesso", () => {
     expect(mocks.responder).toHaveBeenCalledTimes(1);
     expect(mocks.responder.mock.calls[0][1]).not.toHaveProperty("onPrompt");
     expect(mocks.responder.mock.calls[0][1]).not.toHaveProperty("turnoClassificado");
+  });
+  it("o alvo fictício de outra família é recusado antes do modelo", async () => {
+    expect((await simular("qa-familia", "Fala QA", null, [], { skills: ["sono"], membroId: "outro-membro" })).ok).toBe(false);
+    expect(mocks.responder).not.toHaveBeenCalled();
+    expect((await simular("qa-familia", "Fala QA", null, [], { skills: ["sono"], membroId: "qa-membro" })).ok).toBe(true);
+    expect(mocks.responder.mock.calls[0][1].membroPreferidoId).toBe("qa-membro");
   });
 });

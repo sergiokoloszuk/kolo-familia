@@ -1,0 +1,19 @@
+{
+  "ensaio": "QA-GROK-20261130",
+  "fixadoAntesDoModelo": true,
+  "dataDeReferencia": "2026-11-30",
+  "projetoQA": "bufljbmabfknzynvgoti",
+  "familiaAutorizada": "vinculada a qa-admin-dashboard@example.invalid",
+  "limites": "Novos membros fictícios somente. Não altera Teo, Lia, perfil anterior, diagnóstico, assinatura, conta ou produção. IDs serão os retornados pelo banco, nunca inventados.",
+  "perfilTecnico": "Outro: valor neutro exigido pelo esquema, sem diagnóstico formal registrado.",
+  "membrosNovos": [
+    {"nome": "QA-GROK-20261130 Tabata", "data_nascimento": "2021-11-30", "idade": 5, "casos": ["referência Tabata, 5 anos"]},
+    {"nome": "QA-GROK-20261130 Caso4", "data_nascimento": "2022-11-30", "idade": 4, "casos": ["C06"]},
+    {"nome": "QA-GROK-20261130 Caso9", "data_nascimento": "2017-11-30", "idade": 9, "casos": ["C10"]},
+    {"nome": "QA-GROK-20261130 Adolescente16", "data_nascimento": "2010-11-30", "idade": 16, "casos": ["C17"]}
+  ],
+  "membrosExistentes": [
+    {"nome": "QA-GROK-20261128 Teo", "casos": ["C21", "C22"], "acao": "somente selecionar, sem modificar"},
+    {"nome": "QA-GROK-20261128 Lia", "acao": "preservar; teste de isolamento do Lúdico em outra frente"}
+  ]
+}

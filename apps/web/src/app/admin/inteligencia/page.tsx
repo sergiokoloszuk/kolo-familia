@@ -21,6 +21,10 @@ export default async function SimuladorPage() {
     ? await supabase.from("family_accounts").select("id").eq("user_id", user.id).maybeSingle()
     : { data: null };
   const ids = laboratorio ? (familiaQA ? [String(familiaQA.id)] : []) : familiasExperimentais();
+  const { data: membrosQA } = laboratorio && familiaQA
+    ? await supabase.from("membros_atipicos").select("id,nome,data_nascimento")
+      .eq("family_account_id", familiaQA.id).eq("ativo", true).order("created_at", { ascending: true })
+    : { data: [] };
   const { data: perfis } = ids.length
     ? await supabase
         .from("family_profiles")
@@ -63,7 +67,8 @@ export default async function SimuladorPage() {
         </div>
       ) : null}
 
-      <Simulador familias={familias} versoes={versoes} laboratorio={laboratorio} />
+      <Simulador familias={familias} versoes={versoes} laboratorio={laboratorio}
+        membrosQA={(membrosQA ?? []).map(m => ({ id: String(m.id), nome: String(m.nome), nascimento: m.data_nascimento as string | null }))} />
     </div>
   );
 }

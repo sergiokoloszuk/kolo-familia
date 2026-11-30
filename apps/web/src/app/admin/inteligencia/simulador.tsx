@@ -12,6 +12,7 @@ import {
 } from "@/lib/ayla/apresentacao";
 import { simular, type ResultadoSimulacao, type VersaoParaTeste } from "./actions";
 import { SKILLS_CANONICAS } from "@/lib/ayla/skills-canonicas";
+import { idadeAnos } from "@/lib/idade";
 
 type Aba = "cru" | "web" | "whatsapp";
 
@@ -19,10 +20,12 @@ export function Simulador({
   familias,
   versoes,
   laboratorio = false,
+  membrosQA = [],
 }: {
   familias: Array<{ id: string; nome: string }>;
   versoes: VersaoParaTeste[];
   laboratorio?: boolean;
+  membrosQA?: { id: string; nome: string; nascimento: string | null }[];
 }) {
   const [familia, setFamilia] = useState(familias[0]?.id ?? "");
   const [versaoId, setVersaoId] = useState<string>("");
@@ -31,6 +34,7 @@ export function Simulador({
   const [pendente, iniciar] = useTransition();
   const [skillsControle, setSkillsControle] = useState<string[]>([]);
   const [caso, setCaso] = useState("");
+  const [membroControle, setMembroControle] = useState("");
 
   /**
    * A CONVERSA DE QA — vive AQUI, no estado do componente, e em nenhum outro
@@ -76,7 +80,7 @@ export function Simulador({
         { quem: "ayla" as const, texto: t.resposta.texto },
       ]);
       const r = await simular(familia, texto, versaoId || null, anteriores,
-        laboratorio ? { skills: skillsControle } : undefined);
+        laboratorio ? { skills: skillsControle, ...(membroControle ? { membroId: membroControle } : {}) } : undefined);
       if (r.ok) {
         setTurnos((t) => [...t, { mae: texto, resposta: r }]);
         setMsg("");
@@ -147,6 +151,14 @@ export function Simulador({
               onChange={e => trocarContexto(() => setCaso(e.target.value))}
               placeholder="C01 a C22, conforme bancada congelada" className="rounded border bg-white p-2" />
           </label>
+          <label className="mt-2 flex max-w-sm flex-col gap-1">Sujeito fictício do caso
+            <select aria-label="Sujeito fictício do caso" value={membroControle}
+              onChange={e => trocarContexto(() => setMembroControle(e.target.value))}
+              className="rounded border bg-white p-2">
+              <option value="">Sem alvo pré-selecionado (testar resolução de identidade)</option>
+              {membrosQA.map(m => <option key={m.id} value={m.id}>{m.nome}{idadeAnos(m.nascimento) != null ? ` · ${idadeAnos(m.nascimento)} anos` : " · idade desconhecida"}</option>)}
+            </select>
+          </label>
           <label className="mt-2 flex flex-col gap-1">
             Skills do caso (até três; Ctrl/Cmd permite várias)
             <select multiple aria-label="Skills do caso de teste" value={skillsControle}
@@ -189,6 +201,7 @@ export function Simulador({
               {t.resposta.provasPrompt ? <details className="rounded border p-3 text-xs">
                 <summary>Prova do prompt enviado · {t.resposta.provasPrompt.length} tentativa(s)</summary>
                 <p className="my-2">Modelo: {t.resposta.provider}/{t.resposta.modelo} · Código: {t.resposta.codigoVersao}</p>
+                <p>Alvo escolhido: {t.resposta.controleMembroId ?? "nenhum"}; resolvido: {t.resposta.membroResolvidoId ?? "não resolvido"}.</p>
                 <p>Custo das tentativas observadas (estimativa pela tabela local): {t.resposta.custoEstimadoUSD == null
                   ? "DESCONHECIDO — houve uso sem confirmação ou modelo sem preço cadastrado."
                   : `US$ ${t.resposta.custoEstimadoUSD.toFixed(6)}`}.</p>
