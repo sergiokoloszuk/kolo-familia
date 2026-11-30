@@ -358,7 +358,15 @@ export async function decidirTurno(params: {
       ? `<temas_do_cadastro>${params.temasOnboarding.slice(0, 8).join(", ")}</temas_do_cadastro>`
       : "",
     catalogo.length
-      ? `<catalogo_de_skills>\n${catalogo.map((s) => `- ${s.name}: ${(s.routing_keywords ?? []).slice(0, 8).join(", ")}`).join("\n")}\n</catalogo_de_skills>`
+      ? `<catalogo_de_skills>\n${catalogo.map((s) => {
+          // O objetivo distingue finalidade e sujeito; não é o prompt completo
+          // da skill. Limitar o texto mantém o orçamento do catálogo previsível.
+          const objetivo = typeof s.objective === "string"
+            ? s.objective.trim().replace(/\s+/g, " ").slice(0, 240)
+            : "";
+          const descricao = objetivo ? `${s.name} — ${objetivo}` : s.name;
+          return `- ${descricao}: ${(s.routing_keywords ?? []).slice(0, 8).join(", ")}`;
+        }).join("\n")}\n</catalogo_de_skills>`
       : "",
   ]
     .filter(Boolean)

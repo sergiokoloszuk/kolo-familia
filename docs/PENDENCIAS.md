@@ -10845,6 +10845,107 @@ etapas, família ou criança. Esses totais não ligam tema, clique e cartões
 Bloco: **B · Ayla / A · Condução** · Prioridade: **P1**
 STATUS: **EM PRODUÇÃO — prova conversacional e latência ponta a ponta pendentes** · Aberta em: 2026-10-01
 
+**Complemento candidato de 30/10/2026, sem baixa e sem nova publicação:** no
+caso da viagem, a bancada do produtor com dados pessoais ausentes escolheu
+`meu_bem_estar` para o cansaço da filha e recuperou zero BPs. O A/B de concisão
+preservou modelo/contexto e removeu apenas as duas frases do limite de 1–3:
+seis respostas terminaram normalmente, sem demonstrar melhora consistente de
+profundidade. Na sondagem do catálogo, a seleção indevida de bem-estar da
+cuidadora ocorreu em 2/3 controles e 0/3 com os objetivos já cadastrados.
+Amostra pequena, sem prova de efeito geral ou de melhora da resposta final.
+A branch isolada `codex/ayla-catalogo-objetivos`, baseada em `1cb11c5`, leva
+`objective` pela mesma consulta/cache ao decisor, com limite editorial de
+240 caracteres e compatibilidade quando o campo não existe. Preserva Core,
+skills, perfil, memória, biblioteca, trial, Black Friday e a separação do
+logger introduzida pela frente de latência. [Escopo, evidências e portões](auditorias/ayla-catalogo-objetivos-2026-10-30.md).
+Não equivale à publicação da PR #152 nem à integração da PR #150. A ficha
+permanece aberta; CI, Preview, publicação e prova operacional são portões
+distintos e devem constar no fechamento antes de qualquer baixa.
+
+**Validação posterior de 30/10/2026 — candidata não liberada:** os testes de
+contrato passaram (suíte local: 4.214 aprovados, sete pulados; build aprovado),
+mas a bancada com modelo real manteve a seleção de bem-estar da cuidadora para
+a filha adulta; uma tentativa adicional de instrução também falhou no relato
+da viagem e foi retirada. Veredito para publicação: **FALHOU**, sem merge ou
+deploy. O replay do produtor recuperou materiais sobre separação ao dormir e
+mudanças do sono, sem pertinência demonstrada para o cansaço no passeio; isso
+não comprova uso útil da Pós. Recuperação e Core não foram alterados.
+A auditoria independente da escolha explícita executou 28 cenários offline:
+na main `1cb11c5`, área do formulário não governa a skill; na PR #150
+`014580e`, com sua flag ligada, governa a área primária; no WhatsApp das duas
+versões, uma lista não vazia do decisor pode contrariar o menu escolhido.
+É prova de ramificação com providers controlados, não de acerto semântico ou
+incidente de família. Artefatos `tema-escolhido-prioridade-20261030-*` e as
+duas bancadas `ayla-catalogo-regressao-real-resultados-20261030*.json` foram
+preservados no diretório de visualizações de 24/10/2026. Correção de prioridade
+do menu permanece somente proposta; não integra o escopo funcional aprovado.
+
+**Decisão de entrega progressiva de 30/10/2026:** começar por Foco; após
+aprovação humana do pacote, implementar e validar área/conversa, publicar e
+comprovar o caminho servido antes de repetir para a próxima especialidade.
+Risco CRÍTICO (IA decidindo orientação à família); os portões P1–P8 continuam
+exigidos. Não aguardar a revisão das outras 12 áreas para entregar Foco.
+Pacote editorial v4: abertura personalizada e três respostas completas de
+provedor real (escola, apoio em casa e três brincadeiras), com crenças e
+continuação naturais e estrutura específica Kolo Brinca. Contexto fictício
+da Manu, núcleo Web existente mais candidata temática; sem acesso à conta,
+recuperação real, gravação de perfil ou envio. Fontes: cânone de Foco,
+prompt original Base44, síntese curada do Manual da Pós e critérios do lote
+v6; não houve aprovação/importação de itens em rascunho. Arquivos
+`ayla-foco-piloto-v4-20261030-*` e `foco-conversa-aprovacao-v4.html` no
+diretório de visualizações de 24/10/2026. A prévia do cartão é isolada, não
+é página publicada. **Conteúdo aguarda avaliação humana; integração,
+Preview do aplicativo e prova operacional em produção não validadas.**
+Não encerra esta ficha, não libera a candidata anterior de roteamento e
+não altera trial/Black Friday/latência ou as demais especialidades.
+
+**Documento-mestre de Foco em 30/10/2026, sem publicação:** localizada a fonte
+`data/import/Kolo_Familia_Boas_Praticas_FASE3_AJUSTADO (1).xlsx` no checkout
+original, lida sem alteração. O anexo contém 35 fichas relacionadas a Foco
+(28 de Foco e sete complementares), incluindo idade, crenças do adulto,
+atividades e todos os campos originais. O mestre inclui ainda seis pares de
+crenças do exemplo FocoTEA da conversa (não presentes no JSON do agente),
+prompt original e perguntas de `RoboChat.jsx`, 10 fichas da curadoria da pós,
+seis brincadeiras nela referidas, os dois textos canônicos integrais da pós,
+35 sementes do catálogo mapeadas/categorizadas para Foco, 28 fichas históricas
+do PDF e 37 BPs ativas consultadas somente para leitura. São conjuntos com
+sobreposição, não uma soma de atividades únicas. O lote v6 não tem atividade
+classificada como Foco; não foi importado nem aprovado por esta consolidação.
+Karina informou que a base de conteúdo já foi validada por ela. Essa validação
+foi registrada separadamente dos status históricos, sem reabrir uma auditoria
+de segurança ou editar as fontes. Novas redações e exemplos aguardam aprovação.
+O prompt v5 explicita quem fala, quem apresenta cada necessidade e a separação
+de necessidades de cuidador/pessoa apoiada. Vários temas devem ser tratados
+naturalmente, em sequência, consultando conteúdo próprio; não há combinação
+fixa de domínios. O pacote tem itens, origem, captura e hash para uma futura
+visão do Admin sem outra cópia editorial. Nenhuma aba do Admin foi criada.
+Três gerações reais v5 mantiveram desvios de entrega: orientação escolar
+voltou à professora e brincadeiras condensaram o padrão pedido. Isso ficou
+visível no mestre e **não libera publicação**. Arquivos no diretório
+`foco-documento-mestre-v1` da visualização de 24/10; inclui HTML navegável e
+JSON estruturado. A main avançou por outra frente para `d6a0040` (Black Friday),
+confirmada no health em 30/10/2026; esta frente não publicou código de Foco.
+
+**Complemento editorial de 30/10/2026, sem baixa:** por solicitação da Karina,
+as 35 sementes de Foco ganharam fichas completas em redação separada das fontes,
+com preparo, convite, primeira ação, quatro momentos, vínculo, cinco eixos de
+adaptação e diferencial. O mestre passou a conter 36 brincadeiras completas
+(inclui criação contextual com a letra R), cinco experiências breves, 12
+orientações aplicáveis e 12 perspectivas saudáveis com pequenas ações.
+Mecânicas de velocidade, espera forçada e perguntas de prova foram substituídas;
+originais e gerações anteriores permanecem em anexos históricos. Explicar uma
+ação de cada vez, demonstrar, dar tempo para responder, dividir etapas e usar
+pausas com pista de retomada estão explícitos nas orientações. O pacote
+`foco-consulta-v1.json` organiza itens integrais e facetas por necessidade,
+contexto, idade e áreas relacionadas; é preparação editorial, não integração
+do recuperador. Conferências de preservação, índice, leitura desktop/móvel e
+exportação local de parecer passaram; isso não mede eficácia, latência ou
+qualidade conversacional em produção. Artefatos em `foco-documento-mestre-v1`
+no diretório de visualizações de 24/10, versão `mestre-completo-v4-20261030`.
+Os três atendimentos novos exibidos são referências editoriais, não novas
+gerações do aplicativo. Novas redações seguem sem aprovação/publicação. Não
+altera o código funcional, as outras especialidades ou o estado desta ficha.
+
 O Core ativo v11 orienta aprofundamento progressivo, amostra no primeiro turno
 e convites como “se quiser, eu explico”. Isso conflita com a experiência
 aprovada: primeira ajuda curta e completa, uma forma escolhida pela Ayla, dois

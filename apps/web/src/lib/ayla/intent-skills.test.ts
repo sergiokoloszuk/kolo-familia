@@ -201,7 +201,7 @@ describe("intenção, tema e aceite não podem regredir", () => {
   });
 });
 
-describe("o classificador recebe só nome e keywords", () => {
+describe("o classificador Legacy preserva nome e keywords", () => {
   it("nunca a Camada 1 — objective, tone, scope e limits ficam de fora", () => {
     const bloco = SRC.slice(
       SRC.indexOf("function blocoSkills"),
@@ -219,7 +219,7 @@ describe("o classificador recebe só nome e keywords", () => {
     // Vive em `catalogo-skills.ts`, e não em `intent.ts`, porque o classificador
     // é livre de banco por contrato (`entrega.test.ts` trava isso desde 02/08).
     const CAT = readFileSync(resolve(__dirname, "catalogo-skills.ts"), "utf8");
-    expect(CAT).toMatch(/\.select\("name, routing_keywords"\)/);
+    expect(CAT).toMatch(/\.select\("name, objective, routing_keywords"\)/);
     expect(CAT).toMatch(/\.eq\("ativo", true\)/);
     // E a separação tem que continuar valendo: nada de `from(` no classificador.
     expect(SRC).not.toMatch(/\.from\(/);

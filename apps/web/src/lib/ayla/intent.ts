@@ -37,11 +37,10 @@ export type TurnoClassificado = {
    * complementar. `[]` quando não há catálogo, quando o modelo não teve
    * confiança, ou quando o campo veio inválido.
    *
-   * ⚠️ Isto NÃO é a Camada 1 da skill. Aqui só se decide ONDE buscar; o
-   * `objective`/`tone`/`scope`/`limits` entram depois, na conversa, quando a
-   * skill já foi escolhida. Por isso o classificador recebe apenas
-   * `name` + `routing_keywords` — mandar a filosofia inteira seria pagar
-   * raciocínio de domínio para uma decisão de roteamento.
+   * ⚠️ Isto NÃO é a Camada 1 da skill. Aqui só se decide ONDE buscar.
+   * Tom, escopo e limites detalhados não são o catálogo do roteador. O decisor
+   * recebe um objetivo curto já cadastrado para distinguir a finalidade e o
+   * sujeito de cada skill, junto do nome e dos exemplos de relato.
    */
   skills: string[];
 };
@@ -49,6 +48,8 @@ export type TurnoClassificado = {
 /** O que o classificador precisa saber de cada skill — e nada além disso. */
 export type SkillDoCatalogo = {
   name: string;
+  /** Opcional para preservar catálogos históricos e chamadores sem esse campo. */
+  objective?: string;
   routing_keywords: string[];
 };
 
@@ -244,8 +245,8 @@ export async function classificarIntencao(params: {
   /** O que a família marcou no cadastro — o tema costuma nascer daqui. */
   temasOnboarding?: string[];
   /**
-   * As skills que este turno PODE escolher — `name` + `routing_keywords`, e
-   * nada além disso.
+   * As skills que este turno PODE escolher. Este classificador Legacy usa
+   * nome e exemplos; o decisor oficial também usa o objetivo curto opcional.
    *
    * Em runtime o chamador passa só as `ativo=true`: uma skill desligada nem
    * chega ao prompt, então não há como ser roteada pra família real. Em teste,
