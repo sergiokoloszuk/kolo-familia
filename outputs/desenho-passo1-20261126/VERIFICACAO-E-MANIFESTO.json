@@ -1,0 +1,337 @@
+{
+  "em": "2026-11-26T16:07:45.690Z",
+  "escopo": "Integridade documental; sem teste funcional ou prova nova de produção.",
+  "vereditoIntegridade": "PASSOU",
+  "vereditoDesenho": "PASSOU COM RESSALVAS",
+  "testesFuncionaisExecutadosNestaEtapa": 0,
+  "chamadasModelo": 0,
+  "checks": [
+    {
+      "tipo": "arquivo_compartilhado",
+      "copia": "auditoria",
+      "arquivo": "apps/web/src/lib/conhecimento/recuperar.ts",
+      "esperado": "6ff661b2783a952471e28742124d212eef73d87291c9a9ed091813d1a7d21c81",
+      "atual": "6ff661b2783a952471e28742124d212eef73d87291c9a9ed091813d1a7d21c81",
+      "igual": true
+    },
+    {
+      "tipo": "arquivo_compartilhado",
+      "copia": "candidata",
+      "arquivo": "apps/web/src/lib/conhecimento/recuperar.ts",
+      "esperado": "4fccf48cd5cfce8f73875c708e44afa83e7d8697442fa00e1fda0bddf41bd78b",
+      "atual": "4fccf48cd5cfce8f73875c708e44afa83e7d8697442fa00e1fda0bddf41bd78b",
+      "igual": true
+    },
+    {
+      "tipo": "arquivo_compartilhado",
+      "copia": "auditoria",
+      "arquivo": "apps/web/src/lib/conhecimento/aderencia.ts",
+      "esperado": "136f00ae94e31b74e1676bf98fc0d20075124ab4095e8d2613d2c1a749caa854",
+      "atual": "136f00ae94e31b74e1676bf98fc0d20075124ab4095e8d2613d2c1a749caa854",
+      "igual": true
+    },
+    {
+      "tipo": "arquivo_compartilhado",
+      "copia": "candidata",
+      "arquivo": "apps/web/src/lib/conhecimento/aderencia.ts",
+      "esperado": "35021b371ae32570930899a0ca31d77dc28f7983f91a6853e2d7897efb0e37d7",
+      "atual": "35021b371ae32570930899a0ca31d77dc28f7983f91a6853e2d7897efb0e37d7",
+      "igual": true
+    },
+    {
+      "tipo": "arquivo_compartilhado",
+      "copia": "auditoria",
+      "arquivo": "apps/web/src/lib/ia/context.ts",
+      "esperado": "c60dc2b8c1c9d9beaac681da173ef620db98f65f7f6d83b125e624732b268d65",
+      "atual": "c60dc2b8c1c9d9beaac681da173ef620db98f65f7f6d83b125e624732b268d65",
+      "igual": true
+    },
+    {
+      "tipo": "arquivo_compartilhado",
+      "copia": "candidata",
+      "arquivo": "apps/web/src/lib/ia/context.ts",
+      "esperado": "7a971be001a0252aa7e5f888efbbdd9e91b43c58f8251c383427a59a809356ab",
+      "atual": "7a971be001a0252aa7e5f888efbbdd9e91b43c58f8251c383427a59a809356ab",
+      "igual": true
+    },
+    {
+      "tipo": "arquivo_compartilhado",
+      "copia": "auditoria",
+      "arquivo": "apps/web/src/lib/ayla/experimental.ts",
+      "esperado": "13962f88b9c16e0d6fb6959d230dea008d9af64b417394cefcc83ce2b51904dd",
+      "atual": "13962f88b9c16e0d6fb6959d230dea008d9af64b417394cefcc83ce2b51904dd",
+      "igual": true
+    },
+    {
+      "tipo": "arquivo_compartilhado",
+      "copia": "candidata",
+      "arquivo": "apps/web/src/lib/ayla/experimental.ts",
+      "esperado": "9aafa5a270edd6a039b8cbaf978dc7020b07c6aacd7357c5bbdacde3df564ac2",
+      "atual": "9aafa5a270edd6a039b8cbaf978dc7020b07c6aacd7357c5bbdacde3df564ac2",
+      "igual": true
+    },
+    {
+      "tipo": "arquivo_compartilhado",
+      "copia": "auditoria",
+      "arquivo": "apps/web/src/lib/ayla/orchestrator.ts",
+      "esperado": "af15f5256c2fc03f872436542f805e30035a7b6633bea59ea920a8a418050c7a",
+      "atual": "af15f5256c2fc03f872436542f805e30035a7b6633bea59ea920a8a418050c7a",
+      "igual": true
+    },
+    {
+      "tipo": "arquivo_compartilhado",
+      "copia": "candidata",
+      "arquivo": "apps/web/src/lib/ayla/orchestrator.ts",
+      "esperado": "778f8c977c2e62b8fd62f45125812bb0f4eddfcd81d956618c0c5672e261d3c6",
+      "atual": "778f8c977c2e62b8fd62f45125812bb0f4eddfcd81d956618c0c5672e261d3c6",
+      "igual": true
+    },
+    {
+      "tipo": "arquivo_compartilhado",
+      "copia": "auditoria",
+      "arquivo": "apps/web/src/lib/ia/engine.ts",
+      "esperado": "cda8f0a24c2859aa40a8b95d96ef417e2bed016150ac0fc41ec69f6e4f0da5a2",
+      "atual": "cda8f0a24c2859aa40a8b95d96ef417e2bed016150ac0fc41ec69f6e4f0da5a2",
+      "igual": true
+    },
+    {
+      "tipo": "arquivo_compartilhado",
+      "copia": "candidata",
+      "arquivo": "apps/web/src/lib/ia/engine.ts",
+      "esperado": "cda8f0a24c2859aa40a8b95d96ef417e2bed016150ac0fc41ec69f6e4f0da5a2",
+      "atual": "cda8f0a24c2859aa40a8b95d96ef417e2bed016150ac0fc41ec69f6e4f0da5a2",
+      "igual": true
+    },
+    {
+      "tipo": "arquivo_compartilhado",
+      "copia": "auditoria",
+      "arquivo": "apps/web/src/lib/ia/plano.ts",
+      "esperado": "40a122b2eb645b273354de89a97f6c876c097895844a29e13fe30f64e7d63552",
+      "atual": "40a122b2eb645b273354de89a97f6c876c097895844a29e13fe30f64e7d63552",
+      "igual": true
+    },
+    {
+      "tipo": "arquivo_compartilhado",
+      "copia": "candidata",
+      "arquivo": "apps/web/src/lib/ia/plano.ts",
+      "esperado": "40a122b2eb645b273354de89a97f6c876c097895844a29e13fe30f64e7d63552",
+      "atual": "40a122b2eb645b273354de89a97f6c876c097895844a29e13fe30f64e7d63552",
+      "igual": true
+    },
+    {
+      "tipo": "entrada_preservada",
+      "arquivo": "C:/Users/karin/Downloads/06-LS-F12-V03-INTEGRAL.md",
+      "esperado": "32525bc3ad3f7d4b6cc0a4119796e894f7b03ea9729ffa3ecca04f76b4cd6486",
+      "atual": "32525bc3ad3f7d4b6cc0a4119796e894f7b03ea9729ffa3ecca04f76b4cd6486",
+      "igual": true
+    },
+    {
+      "tipo": "entrada_preservada",
+      "arquivo": "C:/Users/karin/Downloads/02-AUDITORIA-LS-F12.md",
+      "esperado": "646ec58e7c43769b8ff4f80ff1915d899ab765bd436deb58d666358fac6cf214",
+      "atual": "646ec58e7c43769b8ff4f80ff1915d899ab765bd436deb58d666358fac6cf214",
+      "igual": true
+    },
+    {
+      "tipo": "entrada_preservada",
+      "arquivo": "C:/Users/karin/.codex/attachments/f397ebb7-bf23-47fb-b7b1-2b8047723dd6/Texto colado.txt",
+      "esperado": "f896b5fa09815260545852979dd4300502d1e0d8e55cbb7f89a6359e5f8249fd",
+      "atual": "f896b5fa09815260545852979dd4300502d1e0d8e55cbb7f89a6359e5f8249fd",
+      "igual": true
+    },
+    {
+      "tipo": "entrada_preservada",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\bancada-ayla-v03-20261126\\entradas-congeladas.json",
+      "esperado": "84a84f635ddc1b4e80c3746a63e0cb308b585154cd073c7e6b3af458f55f004f",
+      "atual": "84a84f635ddc1b4e80c3746a63e0cb308b585154cd073c7e6b3af458f55f004f",
+      "igual": true
+    },
+    {
+      "tipo": "entrada_preservada",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\bancada-ayla-v03-20261126\\resultados.json",
+      "esperado": "314c3563230530cfe4032e9e61b31dcc5358f225fb1487e7b4ab0e9f86fe5882",
+      "atual": "314c3563230530cfe4032e9e61b31dcc5358f225fb1487e7b4ab0e9f86fe5882",
+      "igual": true
+    },
+    {
+      "tipo": "documento_KBC_preservado",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\kbc-f1-acervo\\Kolo Família\\docs\\pacotes\\kbc-curadoria-cientifica-2026-11-26\\README.md",
+      "esperado": "5bbd54b6259ce6667e70ddfa1deff1c672a6065251606b42318f68bbbed37576",
+      "atual": "5bbd54b6259ce6667e70ddfa1deff1c672a6065251606b42318f68bbbed37576",
+      "igual": true
+    },
+    {
+      "tipo": "documento_KBC_preservado",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\kbc-f1-acervo\\Kolo Família\\docs\\pacotes\\kbc-curadoria-cientifica-2026-11-26\\MANIFESTO.md",
+      "esperado": "9180dc19154d699eb72570c828744d5ef18d899fb17d48b3f4ad0808ad630928",
+      "atual": "9180dc19154d699eb72570c828744d5ef18d899fb17d48b3f4ad0808ad630928",
+      "igual": true
+    },
+    {
+      "tipo": "documento_KBC_preservado",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\kbc-f1-acervo\\Kolo Família\\docs\\pacotes\\kbc-curadoria-cientifica-2026-11-26\\CONTRATO-EDITORIAL-VIGENTE.md",
+      "esperado": "6ec4091b6cbb3c7c615b50dc9cb5fcd45ec3b99a1a494aa0efbec95743f9b565",
+      "atual": "6ec4091b6cbb3c7c615b50dc9cb5fcd45ec3b99a1a494aa0efbec95743f9b565",
+      "igual": true
+    },
+    {
+      "tipo": "documento_KBC_preservado",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\kbc-f1-acervo\\Kolo Família\\docs\\pacotes\\kbc-curadoria-cientifica-2026-11-26\\INVENTARIO-E-CONCILIACAO.md",
+      "esperado": "41fe9f35ba2c299477d8aa8388a15d304507a978a3b02a8ecf97c2c9e60fb1f6",
+      "atual": "41fe9f35ba2c299477d8aa8388a15d304507a978a3b02a8ecf97c2c9e60fb1f6",
+      "igual": true
+    },
+    {
+      "tipo": "documento_KBC_preservado",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\kbc-f1-acervo\\Kolo Família\\docs\\pacotes\\kbc-curadoria-cientifica-2026-11-26\\RECUPERACAO-COMPACTA-E-LATENCIA.md",
+      "esperado": "f18d33830c8f0283248a744b3899fa851a70524772cff631297b814278049aec",
+      "atual": "f18d33830c8f0283248a744b3899fa851a70524772cff631297b814278049aec",
+      "igual": true
+    },
+    {
+      "tipo": "documento_KBC_preservado",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\kbc-f1-acervo\\Kolo Família\\docs\\pacotes\\kbc-curadoria-cientifica-2026-11-26\\VALIDACAO-RESPONSABILIDADES-E-GATES.md",
+      "esperado": "183f548abf592b8b5b92fbdf1e6de9fa5d837afa280f59564664ace92d689ad6",
+      "atual": "183f548abf592b8b5b92fbdf1e6de9fa5d837afa280f59564664ace92d689ad6",
+      "igual": true
+    },
+    {
+      "tipo": "dependencia_tecnica_preservada",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\apps\\web\\src\\lib\\biblioteca\\contratos.ts",
+      "esperado": null,
+      "atual": null,
+      "igual": true
+    },
+    {
+      "tipo": "dependencia_tecnica_preservada",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\kbc-f1-acervo\\Kolo Família\\apps\\web\\src\\lib\\biblioteca\\contratos.ts",
+      "esperado": "54e30427fa6358c1f2a4b6983a0b9db68a25ce2a5a07e0e11033c3b6cfa1c02c",
+      "atual": "54e30427fa6358c1f2a4b6983a0b9db68a25ce2a5a07e0e11033c3b6cfa1c02c",
+      "igual": true
+    },
+    {
+      "tipo": "dependencia_tecnica_preservada",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conversa-manual-20261123\\Kolo Família\\apps\\web\\src\\lib\\biblioteca\\contratos.ts",
+      "esperado": null,
+      "atual": null,
+      "igual": true
+    },
+    {
+      "tipo": "dependencia_tecnica_preservada",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\apps\\web\\src\\lib\\biblioteca\\contratos.test.ts",
+      "esperado": null,
+      "atual": null,
+      "igual": true
+    },
+    {
+      "tipo": "dependencia_tecnica_preservada",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\kbc-f1-acervo\\Kolo Família\\apps\\web\\src\\lib\\biblioteca\\contratos.test.ts",
+      "esperado": "f9f9c5e1f8dd2bfc0c8fc455078dfa9a129dcfa79d10a7cb020d005899a44775",
+      "atual": "f9f9c5e1f8dd2bfc0c8fc455078dfa9a129dcfa79d10a7cb020d005899a44775",
+      "igual": true
+    },
+    {
+      "tipo": "dependencia_tecnica_preservada",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conversa-manual-20261123\\Kolo Família\\apps\\web\\src\\lib\\biblioteca\\contratos.test.ts",
+      "esperado": null,
+      "atual": null,
+      "igual": true
+    },
+    {
+      "tipo": "dependencia_tecnica_preservada",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\supabase\\migrations\\0089_pos_neurodesenvolvimento_cirurgica.sql",
+      "esperado": "f22be72a9d10e7cd74f5cecaa2611bb6af83426d5e5790dbf8ffa9817ffddb52",
+      "atual": "f22be72a9d10e7cd74f5cecaa2611bb6af83426d5e5790dbf8ffa9817ffddb52",
+      "igual": true
+    },
+    {
+      "tipo": "dependencia_tecnica_preservada",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\kbc-f1-acervo\\Kolo Família\\supabase\\migrations\\0089_pos_neurodesenvolvimento_cirurgica.sql",
+      "esperado": "f22be72a9d10e7cd74f5cecaa2611bb6af83426d5e5790dbf8ffa9817ffddb52",
+      "atual": "f22be72a9d10e7cd74f5cecaa2611bb6af83426d5e5790dbf8ffa9817ffddb52",
+      "igual": true
+    },
+    {
+      "tipo": "dependencia_tecnica_preservada",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conversa-manual-20261123\\Kolo Família\\supabase\\migrations\\0089_pos_neurodesenvolvimento_cirurgica.sql",
+      "esperado": "f22be72a9d10e7cd74f5cecaa2611bb6af83426d5e5790dbf8ffa9817ffddb52",
+      "atual": "f22be72a9d10e7cd74f5cecaa2611bb6af83426d5e5790dbf8ffa9817ffddb52",
+      "igual": true
+    },
+    {
+      "tipo": "dependencia_tecnica_preservada",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\data\\bia\\corpus-pos-v1.json",
+      "esperado": "1b2d8609badbf42e5cd987bf979a11a4341e600af8067d9d51c193587db01f6b",
+      "atual": "1b2d8609badbf42e5cd987bf979a11a4341e600af8067d9d51c193587db01f6b",
+      "igual": true
+    },
+    {
+      "tipo": "dependencia_tecnica_preservada",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\kbc-f1-acervo\\Kolo Família\\data\\bia\\corpus-pos-v1.json",
+      "esperado": "1b2d8609badbf42e5cd987bf979a11a4341e600af8067d9d51c193587db01f6b",
+      "atual": "1b2d8609badbf42e5cd987bf979a11a4341e600af8067d9d51c193587db01f6b",
+      "igual": true
+    },
+    {
+      "tipo": "dependencia_tecnica_preservada",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conversa-manual-20261123\\Kolo Família\\data\\bia\\corpus-pos-v1.json",
+      "esperado": "1b2d8609badbf42e5cd987bf979a11a4341e600af8067d9d51c193587db01f6b",
+      "atual": "1b2d8609badbf42e5cd987bf979a11a4341e600af8067d9d51c193587db01f6b",
+      "igual": true
+    }
+  ],
+  "links": [
+    {
+      "documento": "DESENHO-PASSO-1.md",
+      "destino": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\desenho-passo1-20261126\\fotografia-conciliacao.json",
+      "existe": true
+    },
+    {
+      "documento": "DESENHO-PASSO-1.md",
+      "destino": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\desenho-passo1-20261126\\TESTES-CONTRASTIVOS-PROPOSTOS.md",
+      "existe": true
+    },
+    {
+      "documento": "DESENHO-PASSO-1.md",
+      "destino": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\bancada-ayla-v03-20261126\\RELATORIO.md",
+      "existe": true
+    },
+    {
+      "documento": "DESENHO-PASSO-1.md",
+      "destino": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\desenho-passo1-20261126\\TESTES-CONTRASTIVOS-PROPOSTOS.md",
+      "existe": true
+    },
+    {
+      "documento": "TESTES-CONTRASTIVOS-PROPOSTOS.md",
+      "destino": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\desenho-passo1-20261126\\DESENHO-PASSO-1.md",
+      "existe": true
+    }
+  ],
+  "artifacts": [
+    {
+      "arquivo": "DESENHO-PASSO-1.md",
+      "sha256": "b331a13bb4bcbe500f68256a4c77fc9fb4638f4673ac0ea7da2a5cd15ab42d37",
+      "bytes": 41655
+    },
+    {
+      "arquivo": "TESTES-CONTRASTIVOS-PROPOSTOS.md",
+      "sha256": "22c03a6abafcf474d217db1f0de60a465d1b559ae0ca79c2ac2e50a17937d4c1",
+      "bytes": 12714
+    },
+    {
+      "arquivo": "fotografia-conciliacao.json",
+      "sha256": "bb0c2b1e9c6b0a611cd938ccb812a85f78c5466185c20baf020335665b4745df",
+      "bytes": 60621
+    },
+    {
+      "arquivo": "conferir-fontes.mjs",
+      "sha256": "080ece6a0117e562d7c480aa71bb1ac2a4c021f14b185da76e474c896209965b",
+      "bytes": 3612
+    },
+    {
+      "arquivo": "verificar-entrega.mjs",
+      "sha256": "fd80da60d8c7ed84fa49ca8f45a11b515b4537613ed9a3871620c6e82d1f7dbd",
+      "bytes": 3438
+    }
+  ]
+}

@@ -146,7 +146,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-097](#pend-097) | Boas Práticas × BIA: o que cada uma acrescenta, e onde se sobrepõem | P2 | A INVESTIGAR |
 | [PEND-098](#pend-098) | Crenças, evidências e mudança de perspectiva | P1 | A INVESTIGAR |
 | [PEND-099](#pend-099) | Plano Kolo — transformar compreensão em evolução | P2 | A INVESTIGAR |
-| [PEND-100](#pend-100) | Entrada contínua de material no Admin — a BIA sem depender do VS Code | P2 | A INVESTIGAR |
+| [PEND-100](#pend-100) | Entrada contínua de material no Admin — a BIA sem depender do VS Code | P2 | PARCIAL — auditoria KBC/LS-F12 local; integração Admin pendente |
 | [PEND-101](#pend-101) | Legislação federal brasileira — primeira etapa das Fontes Vivas | P2 | INVESTIGADA · DECISÃO PENDENTE |
 | [PEND-102](#pend-102) | Whitelist de sites de referência em neurodivergência | P3 | A INVESTIGAR |
 | [PEND-103](#pend-103) | Higiene da fila de pendências | P1 | PARCIAL — índice e guarda de CI testados; reconciliação legada pendente |
@@ -5324,7 +5324,7 @@ STATUS: **A INVESTIGAR**
 ### PEND-100
 **Entrada contínua de material no Admin — a BIA sem depender do VS Code**
 Bloco: **H · Governança** · Prioridade: **P2** · **ORDEM DA FRENTE: 10**
-STATUS: **A INVESTIGAR** · Aberta em: 2026-08-18
+STATUS: **PARCIAL — auditoria KBC/LS-F12 local; integração Admin pendente** · Aberta em: 2026-08-18
 
 - **Problema:** hoje importar conhecimento exige `.docx` local, script e
   desenvolvedor. A Karina não consegue acrescentar material sozinha.
@@ -5335,6 +5335,124 @@ STATUS: **A INVESTIGAR** · Aberta em: 2026-08-18
 - **O que já existe para reusar:** `scripts/bia/importar-bia.mjs`, o campo
   `revisao_pendente` e a tela de Documentos da Ayla (versiona sem deploy).
 - **Dependências:** 093, 095.
+- **Auditoria de 26/11/2026 (somente leitura e bancada local):**
+  [relatório e evidências](../outputs/ls-f12-auditoria-20261126/RELATORIO.md).
+  Contrato `kolo.knowledge-package@1.0.0` localizado em worktree da Biblioteca;
+  publicação/transformação para `boas_praticas` não demonstrada. A/B de 16
+  casos, 64 condições e repetição com seleções/tokens iguais reproduziu
+  incompatibilidade com negação/idade aproximada, falta de abstenção e perda de
+  fontes pertinentes no corte 2. Contrato puro: 8/11 expectativas atendidas;
+  lacunas de tipo etário, catálogo de skills e destino `rejeitar` registradas.
+  Veredito **FALHOU para integração pela cadeia atual**, sem correção funcional.
+  Parecer externo por skill analisado; recomendações não equivalem a aprovação.
+  Produção confirmada apenas por GET health/SHA `8a18707` e metadados da BP
+  `4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35` ativa v2; identidade LS-F12→BP,
+  consulta em turno real e ingestão autônoma continuam sem prova. Nenhuma escrita
+  em produção, família consultada, chamada ao modelo ou nova Biblioteca/RAG.
+- **Complemento de 26/11/2026 — parecer v02 e bancada v01:**
+  [revisão documental](../outputs/ls-f12-auditoria-20261126/REVISAO-PARECER-V02-E-BANCADA.md).
+  Proposta **PASSOU COM RESSALVAS**; planilha tem 13 casos e resultados vazios,
+  sem nova medição. C10 pode aprovar retorno vazio por ausência de skill/tag sem
+  exercitar abstenção; separar controle de entrada de rota válida sem fonte
+  pertinente. Definir A/B, manifesto, oráculos por papel, controles positivos,
+  fonte de contraste e critérios de Aplicação antes de executar. Preservar os
+  16 casos/resultados anteriores; não transferir notas entre relatos diferentes.
+  Não altera o veredito de integração anterior nem autoriza implementação.
+- **Repasse documental de 26/11/2026:** pacote
+  `outputs/ls-f12-auditoria-20261126/PACOTE-GROK-BANCADA-V02` reúne revisão,
+  16 casos/oráculos anteriores, 64 resultados de condição preservados, fichas
+  reais, controles fictícios rotulados e manifesto SHA256. Um GET editorial às
+  10:09 BRT confirmou texto/status ativo/v2 da BP 4f7 para contraste; sem uso em
+  conversa comprovado. Unidade adolescente aprovada e contrastes reais ainda
+  não fixados, registrados como dependências. Nenhuma nova execução de bancada,
+  alteração funcional, escrita em produção ou envio automático ao Grok.
+- **Avaliação da bancada v02 de 26/11/2026:**
+  [decisões e evidências](../outputs/ls-f12-auditoria-20261126/AVALIACAO-BANCADA-V02-E-DECISOES.md).
+  Histórico conferido: 16 relatos/oráculos e 64 condições de resultado iguais;
+  resultados novos e manifesto vazios. Proposta **PASSOU COM RESSALVAS**;
+  execução integral **BLOQUEADO**. Encontradas chaves duplicadas P04-Variação
+  (linhas 44/46 e 45/47), pares P03/P05 com mudança de skills e positivo de
+  cartões que pode passar mesmo com exclusão global. Decisões recomendadas
+  para transição, idade e abstenção C09 documentadas; fonte adolescente,
+  atribuição por afirmação e contrastes reais continuam dependências. Sem
+  alteração do XLSX original, código funcional, produção ou execução de casos.
+- **Rodada autorizada v03 em 26/11/2026:**
+  [relatório, veredito por caso e evidências](../outputs/bancada-ayla-v03-20261126/RELATORIO.md).
+  Manifesto/corpus/oráculos e hashes congelados antes da execução; banco em
+  memória, rede/providers bloqueados, sem env de produção. Histórico de 16
+  casos e resultados anteriores preservados, XLSX recebido continua vazio.
+  Executados 21 cenários/variações, 84 condições A/B/limite, n=30 por condição;
+  10 variações não executadas por dependência/oráculo. Seleção: 30 PASSOU,
+  3 PASSOU COM RESSALVAS e 51 FALHOU; Projeção: 2 PASSOU, 74 FALHOU,
+  8 não julgadas. Tablet preparado apenas como fixture sintético sob D6.
+  Reproduzidos veto ausente para cartões/tablet, falta de abstenção, aplicação
+  etária incerta tratada como elegível e rótulos de projeção inadequados;
+  falso positivo lexical C10b B pontua 14, mostrando que só elevar piso não basta.
+  Veredito **FALHOU para aprovar recuperação/projeção**; correção mínima no
+  recuperador existente apenas proposta, aguardando aprovação. Aplicação e
+  requisito positivo de segurança/encaminhamento não avaliados. Zero modelo,
+  rede real, consulta de produção ou escrita em banco; sem mudança funcional.
+- **Passo 0 de conciliação em 26/11/2026:**
+  [diagnóstico, responsáveis funcionais e plano técnico](../outputs/revisao-correcao-recuperador-20261126/PASSO-0-CONCILIACAO-E-PLANO.md).
+  **PASSOU COM RESSALVAS** apenas para investigação/proposta. Cinco de sete
+  arquivos diferem da candidata principal; hashes/diffs preservados, sem merge.
+  Conflitos: rejeição de idade nula e corte por score da candidata versus
+  política de incerteza e preservação de positivos. Separados conhecimento
+  pertinente, informação incompleta e estratégia incompatível/adaptável;
+  estado negativo do Perfil não equivale a recusa. Mapeado lastro do Plano
+  entrando no ranking. Flags efetivas, contagem do piloto e prova de uso real
+  continuam não comprovadas. Nenhum Passo 1–3 implementado; aguarda avaliação
+  explícita da próxima etapa. Sem alteração de candidata, banco, flags ou produção.
+- **Desenho autorizado do Passo 1 em 26/11/2026 (sem implementação):**
+  [matriz de conciliação e proposta técnica](../outputs/desenho-passo1-20261126/DESENHO-PASSO-1.md)
+  e [contraprovas propostas](../outputs/desenho-passo1-20261126/TESTES-CONTRASTIVOS-PROPOSTOS.md).
+  **PASSOU COM RESSALVAS** somente para o desenho. Sete arquivos da auditoria
+  iguais por bytes à base Git 8a18707; cinco diferem na candidata principal.
+  Preservar C2, revisão/retirada e telemetria; conciliar idade incerta e corte
+  por score. Propostos contexto qualificado, elegibilidade por contribuição,
+  adaptação sem veto global e consulta do Plano separada do lastro. Contrato
+  KBC 1.0 não tem requisito executável por estratégia nem publicação para BP
+  demonstrada; extensão compacta e mapeamento são dependências, sem nova Biblioteca.
+  Adendo KBC recebido foi considerado como contexto; não produzido como .2 aqui.
+  V03/resultados anteriores preservados; nenhuma nova execução funcional ou
+  chamada ao modelo. Sem código funcional, merge, banco, flags, candidata ou
+  produção alterados; implementação aguarda aprovação. Nenhum gate encerrado.
+- **Revisão do desenho após auditoria independente em 26/11/2026:**
+  [proposta reduzida e ressalvas ao prompt](../outputs/passo1-minimo-proposta-20261126/PROPOSTA-FINAL-FATIA-MINIMA.md),
+  [T01–T24 revisados](../outputs/passo1-minimo-proposta-20261126/TESTES-CONTRASTIVOS-PROPOSTOS.md)
+  e snapshot seletivo com manifesto/hash por arquivo. Copiados 377 arquivos da
+  candidata sem alteração da origem; 17 suspeitos excluídos pela triagem,
+  incluindo orchestrator.ts por telefone literal de fallback. Preservação
+  integral não comprovada; nenhum valor sensível exposto e nenhum código corrigido.
+  Fatia mínima proposta sobre base 8a18707: campos opcionais, requisitos somente
+  sintéticos, veto por unidade antes do ranking/corte e idade em três estados;
+  ausência de novos campos preserva a base. Sem dependência de publicação KBC.
+  Limitação do veto por unidade registrada; contribuições de segurança pertinentes
+  não são suprimidas por recusa/indisponibilidade/tentativa. Vocabulário fechado
+  de três chaves proposto, aguardando aprovação; 39 variações preparadas e cinco
+  especificações adiadas, zero testes funcionais executados. Legacy confirmado:
+  Perfil Consultável do piloto é aguardado depois da BP, sem reordenação nesta
+  etapa e sem estimar acréscimo de 700 ms como medição atual. Três conflitos da
+  candidata isolados em proposta, sem revertê-los. Sem merge, push, banco,
+  flags, Core, Stripe, Web V5 ou produção alterados. Aprovação de implementação
+  continua pendente; nenhum gate ou pendência encerrado.
+- **Laboratório autorizado da fatia mínima em 26/11/2026:**
+  [comparação, tokens por cenário, privacidade e gates](../outputs/laboratorio-passo1-minimo-20261126/RELATORIO-COMPARATIVO.md).
+  Patch somente em cópia isolada sobre 8a18707, sem módulos ativos/candidata
+  principal alterados. 332 condições medidas (30 amostras e 3 aquecimentos),
+  257 asserções mecânicas/compatibilidade/positivos sem falha. Replay das 84
+  condições antigas coincide por IDs e bloco; nenhum positivo obrigatório V03
+  perdido. Avaliação dos critérios congelados de seleção: 42 PASSOU, 8 com
+  ressalvas, 34 FALHOU; P02-NEG mantém principal inadequada nas quatro condições.
+  Doze comparações excedem +10% de tokens (14,23% a 269,41%), individualizadas;
+  sem aprovação de integração. Idade incerta/duas crianças e Core disponível
+  na montagem real de recusa/aceite testados; sem Aplicação. Typecheck/lint
+  focais passaram; zero modelo, rede real, banco real ou escrita em banco.
+  Backup privado local dos 17 excluídos + tmp/ayla-build.env adicional, cifrado
+  DPAPI/ACL e restaurado em memória. Env não estava entre os 17 alertas; fallback
+  ALERTA_WHATSAPP e logs do remetente são ocorrências distintas. Nenhum valor
+  privado reproduzido, pacote integral compartilhável criado ou arquivo-fonte
+  corrigido por privacidade. G04 integral não encerrado; publicação proibida.
 - **CRITÉRIO DE BAIXA:** a Karina importa e publica um material do começo ao
   fim sem desenvolvedor, com revisão humana antes de qualquer chunk ficar ativo.
 

@@ -1,0 +1,104 @@
+{
+  "source": "C:/Users/karin/.codex/worktrees/kbc-f1-acervo/Kolo Família/apps/web/src/lib/biblioteca/contratos.ts",
+  "sha256": "54e30427fa6358c1f2a4b6983a0b9db68a25ce2a5a07e0e11033c3b6cfa1c02c",
+  "schema": "kolo.knowledge-package@1.0.0",
+  "results": [
+    {
+      "id": "fixture-valida",
+      "expectedOk": true,
+      "actualOk": true,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "alias-editorial-maiusculo",
+      "expectedOk": false,
+      "actualOk": false,
+      "errors": [
+        "unidade LS-F12: id inválido"
+      ],
+      "pass": true
+    },
+    {
+      "id": "exclusao-ausente",
+      "expectedOk": false,
+      "actualOk": false,
+      "errors": [
+        "unidade audit.unidade: sem quando não aplicar"
+      ],
+      "pass": true
+    },
+    {
+      "id": "faixa-transversal-sem-condicoes",
+      "expectedOk": false,
+      "actualOk": false,
+      "errors": [
+        "unidade audit.unidade: aplicabilidade etária inconclusiva"
+      ],
+      "pass": true
+    },
+    {
+      "id": "publicacao-sem-aprovacao",
+      "expectedOk": false,
+      "actualOk": false,
+      "errors": [
+        "unidade audit.unidade: publicação sem aprovação rastreável"
+      ],
+      "pass": true
+    },
+    {
+      "id": "tipo-etario-desconhecido",
+      "expectedOk": false,
+      "actualOk": true,
+      "errors": [],
+      "pass": false
+    },
+    {
+      "id": "slug-nao-e-skill-existente",
+      "expectedOk": false,
+      "actualOk": true,
+      "errors": [],
+      "pass": false
+    },
+    {
+      "id": "privacidade-chave-proibida",
+      "expectedOk": false,
+      "actualOk": false,
+      "errors": [
+        "pacote.dadosFamilia não pode ser exportado"
+      ],
+      "pass": true
+    },
+    {
+      "id": "gate-rascunho-sem-aprovacao",
+      "expectedOk": false,
+      "actualOk": false,
+      "errors": [
+        "curadoria_incompleta",
+        "aprovacao_humana_ausente",
+        "teste_de_conteudo_ausente"
+      ],
+      "pass": true
+    },
+    {
+      "id": "gate-fixture-teste-aprovada",
+      "expectedOk": true,
+      "actualOk": true,
+      "errors": [],
+      "pass": true
+    },
+    {
+      "id": "gate-destino-rejeitar",
+      "expectedOk": false,
+      "actualOk": true,
+      "errors": [],
+      "pass": false
+    }
+  ],
+  "summary": {
+    "total": 11,
+    "pass": 8,
+    "fail": 3
+  },
+  "limite": "Contrato puro localizado em outro worktree; não está demonstrado no publicador/runtime. Expectativas negativas são critérios de auditoria, não promessa de testes já existentes. Fonte/autor/hash/licença são explicitamente sintéticos. Nenhuma publicação."
+}

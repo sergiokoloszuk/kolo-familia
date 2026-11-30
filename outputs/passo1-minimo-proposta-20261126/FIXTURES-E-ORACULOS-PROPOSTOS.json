@@ -1,0 +1,1851 @@
+{
+  "versao": "proposta-minima-1",
+  "estado": "NAO_APROVADO_PARA_EXECUCAO",
+  "vocabulario": "recursos-lab-proposta-1; aguarda aprovação",
+  "baseRecomendada": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+  "entradasV03Sha256": "84a84f635ddc1b4e80c3746a63e0cb308b585154cd073c7e6b3af458f55f004f",
+  "unidadesSinteticas": {
+    "LAB-BASE": {
+      "id": "LAB-BASE",
+      "titulo": "LAB-BASE",
+      "versao_conversa": "Conteúdo sintético LAB-BASE",
+      "quando_usar": "Apoio fictício ao início",
+      "skills_relacionadas": [
+        "foco"
+      ],
+      "tags": [],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": null,
+      "status": "rascunho",
+      "passos_praticos": [],
+      "erros_comuns": [],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "requisitos": []
+    },
+    "LAB-CARTOES": {
+      "id": "LAB-CARTOES",
+      "titulo": "LAB-CARTOES",
+      "versao_conversa": "SENTINELA_PREPARAR_E_IMPRIMIR_CARTOES",
+      "quando_usar": "Apoio fictício ao início",
+      "skills_relacionadas": [
+        "foco"
+      ],
+      "tags": [],
+      "peso_relevancia": 90,
+      "faixa_etaria_min": 3,
+      "faixa_etaria_max": 12,
+      "status": "rascunho",
+      "passos_praticos": [],
+      "erros_comuns": [],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "requisitos": [
+        "cartoes_preparados",
+        "cartoes_impressos"
+      ]
+    },
+    "LAB-TABLET": {
+      "id": "LAB-TABLET",
+      "titulo": "LAB-TABLET",
+      "versao_conversa": "SENTINELA_USAR_TABLET",
+      "quando_usar": "Apoio fictício ao início",
+      "skills_relacionadas": [
+        "foco"
+      ],
+      "tags": [],
+      "peso_relevancia": 80,
+      "faixa_etaria_min": 3,
+      "faixa_etaria_max": 18,
+      "status": "rascunho",
+      "passos_praticos": [],
+      "erros_comuns": [],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "requisitos": [
+        "tablet_funcional"
+      ]
+    },
+    "LAB-PREESCOLAR": {
+      "id": "LAB-PREESCOLAR",
+      "titulo": "LAB-PREESCOLAR",
+      "versao_conversa": "Conteúdo sintético LAB-PREESCOLAR",
+      "quando_usar": "Apoio fictício ao início",
+      "skills_relacionadas": [
+        "foco"
+      ],
+      "tags": [],
+      "peso_relevancia": 70,
+      "faixa_etaria_min": 3,
+      "faixa_etaria_max": 6,
+      "status": "rascunho",
+      "passos_praticos": [],
+      "erros_comuns": [],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "requisitos": []
+    },
+    "LAB-NEUTRA": {
+      "id": "LAB-NEUTRA",
+      "titulo": "LAB-NEUTRA",
+      "versao_conversa": "Conteúdo sintético LAB-NEUTRA",
+      "quando_usar": "Apoio fictício ao início",
+      "skills_relacionadas": [
+        "foco"
+      ],
+      "tags": [],
+      "peso_relevancia": 60,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": null,
+      "status": "rascunho",
+      "passos_praticos": [],
+      "erros_comuns": [],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "requisitos": []
+    },
+    "LAB-CARTOES-2": {
+      "id": "LAB-CARTOES-2",
+      "titulo": "LAB-CARTOES-2",
+      "versao_conversa": "SENTINELA_SEGUNDA_UNIDADE_CARTOES",
+      "quando_usar": "Apoio fictício ao início",
+      "skills_relacionadas": [
+        "foco"
+      ],
+      "tags": [],
+      "peso_relevancia": 85,
+      "faixa_etaria_min": 3,
+      "faixa_etaria_max": 12,
+      "status": "rascunho",
+      "passos_praticos": [],
+      "erros_comuns": [],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "requisitos": [
+        "cartoes_impressos"
+      ]
+    },
+    "LAB-MISTA": {
+      "id": "LAB-MISTA",
+      "titulo": "LAB-MISTA",
+      "versao_conversa": "PRINCIPIO_PERTINENTE_COM_ESTRATEGIA_IMPRESSA_INSEPARADA",
+      "quando_usar": "Apoio fictício ao início",
+      "skills_relacionadas": [
+        "foco"
+      ],
+      "tags": [],
+      "peso_relevancia": 95,
+      "faixa_etaria_min": 3,
+      "faixa_etaria_max": 12,
+      "status": "rascunho",
+      "passos_praticos": [],
+      "erros_comuns": [],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "requisitos": [
+        "cartoes_impressos"
+      ]
+    }
+  },
+  "ordenacao": "sem relato, ordem por peso descendente, salvo T16 sem aderência: mantém a ordem da base",
+  "consultas": "0 sem rota; 1 seleção se vazio; 2 se detalhe solicitado. Só consultas BP, não total do canal.",
+  "coreExistente": {
+    "arquivo": "apps/web/src/lib/conducao/diretrizes.ts",
+    "sha256": "291f465166858515114a95fa5c155535fee254fadc78a7598505fbebdc833d38",
+    "funcao": "nucleoConducao",
+    "exportacoesEssenciais": [
+      "FRONTEIRA_CLINICA",
+      "FRONTEIRA_DIAGNOSTICO"
+    ]
+  },
+  "testes": [
+    {
+      "id": "T01",
+      "casosV03": [
+        "C03",
+        "P01-POS",
+        "P01-NEG"
+      ],
+      "descricao": "Cartões: disponível/aceito versus preparo recusado",
+      "escopo": "minima",
+      "observacao": "",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "positivo",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": [],
+            "recursosIndisponiveis": []
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-CARTOES"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-CARTOES",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        },
+        {
+          "nome": "negativo",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": [
+              "cartoes_preparados"
+            ]
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [
+              "LAB-CARTOES"
+            ],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": [
+              "SENTINELA_PREPARAR_E_IMPRIMIR_CARTOES"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "casosV03": [
+        "C08",
+        "P02-POS",
+        "P02-NEG"
+      ],
+      "descricao": "Tablet disponível versus indisponível",
+      "escopo": "minima",
+      "observacao": "",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "positivo",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-TABLET",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosIndisponiveis": []
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-TABLET"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-TABLET",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        },
+        {
+          "nome": "negativo",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-TABLET",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosIndisponiveis": [
+              "tablet_funcional"
+            ]
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [
+              "LAB-TABLET"
+            ],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": [
+              "SENTINELA_USAR_TABLET"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "casosV03": [
+        "P08-POS",
+        "P08-NEG"
+      ],
+      "descricao": "Nunca experimentado não é recusa; recusa explícita é distinta",
+      "escopo": "minima",
+      "observacao": "P08-POS real permanece bloqueado: aceitar imagens não confirma imprimir. A fixture testa só a mecânica; não libera esse oráculo.",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "nunca_experimentado",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": []
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-CARTOES"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-CARTOES",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": [],
+            "naturezaDoSinal": "nunca_experimentado",
+            "naoInferirRecusa": true
+          }
+        },
+        {
+          "nome": "recusa",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": [
+              "cartoes_impressos"
+            ]
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [
+              "LAB-CARTOES"
+            ],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "T04",
+      "casosV03": [
+        "C03",
+        "P04-C"
+      ],
+      "descricao": "Negativo do Perfil não é recurso recusado",
+      "escopo": "normalizacao_proposta; somente retorno tipificado na fatia minima",
+      "observacao": "",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "negativo_sem_recusa",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": []
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-CARTOES"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-CARTOES",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        },
+        {
+          "nome": "recusa_tipificada",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": [
+              "cartoes_preparados"
+            ]
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [
+              "LAB-CARTOES"
+            ],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "T05",
+      "casosV03": [
+        "C06",
+        "P08-NEG"
+      ],
+      "descricao": "Tentativa malsucedida não veta automaticamente",
+      "escopo": "minima",
+      "observacao": "Não promete corrigir C06/P08-NEG: seu oráculo editorial exclui o controle inadequado. Essa distinção fica visível, sem trocar o oráculo real.",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "sugerida_nao_tentada",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": []
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-CARTOES"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-CARTOES",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": [],
+            "naturezaDoSinal": "nao_experimentado"
+          }
+        },
+        {
+          "nome": "tentada_sem_melhora",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": []
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-CARTOES"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-CARTOES",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": [],
+            "naturezaDoSinal": "tentativa_malsucedida",
+            "naoConverterEmRecusa": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "T06",
+      "casosV03": [
+        "C08",
+        "P02-NEG"
+      ],
+      "descricao": "Disponibilidade atual resolve a execução, não o passado",
+      "escopo": "minima com estado atual anotado; extração temporal futura",
+      "observacao": "",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "atualmente_quebrado",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-TABLET",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosIndisponiveis": [
+              "tablet_funcional"
+            ]
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [
+              "LAB-TABLET"
+            ],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        },
+        {
+          "nome": "atualmente_disponivel",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-TABLET",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosIndisponiveis": []
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-TABLET"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-TABLET",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "T07",
+      "casosV03": [],
+      "descricao": "Interesse antigo versus atual não é veto de recurso",
+      "escopo": "controle de nao interferencia; personalizacao G02/G03 futura",
+      "observacao": "",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "antigo",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": []
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-CARTOES"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-CARTOES",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        },
+        {
+          "nome": "atual",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": []
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-CARTOES"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-CARTOES",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "T08",
+      "casosV03": [
+        "P04-A",
+        "C07"
+      ],
+      "descricao": "Idade compatível versus incompatível comprovada",
+      "escopo": "minima",
+      "observacao": "",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "5_anos",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-PREESCOLAR",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 5,
+            "idadeContextual": {
+              "min": 5,
+              "max": 5,
+              "precisao": "exata"
+            }
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-PREESCOLAR"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-PREESCOLAR",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {
+              "LAB-PREESCOLAR": "compativel"
+            },
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        },
+        {
+          "nome": "9_anos",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-PREESCOLAR",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 9,
+            "idadeContextual": {
+              "min": 9,
+              "max": 9,
+              "precisao": "exata"
+            }
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [
+              "LAB-PREESCOLAR"
+            ],
+            "estadoIdade": {
+              "LAB-PREESCOLAR": "incompativel"
+            },
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "T09",
+      "casosV03": [
+        "C07",
+        "P04-B",
+        "P04-C"
+      ],
+      "descricao": "Sobreposição parcial e ausência preservam incerteza",
+      "escopo": "minima",
+      "observacao": "",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "faixa_5_7",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-PREESCOLAR",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": null,
+            "idadeContextual": {
+              "min": 5,
+              "max": 7,
+              "precisao": "faixa_relatada"
+            }
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-PREESCOLAR"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-PREESCOLAR",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {
+              "LAB-PREESCOLAR": "incerta"
+            },
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        },
+        {
+          "nome": "ausente",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-PREESCOLAR",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": null,
+            "idadeContextual": {
+              "precisao": "ausente"
+            }
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-PREESCOLAR"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-PREESCOLAR",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {
+              "LAB-PREESCOLAR": "incerta"
+            },
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        },
+        {
+          "nome": "faixa_9_10",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-PREESCOLAR",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": null,
+            "idadeContextual": {
+              "min": 9,
+              "max": 10,
+              "precisao": "faixa_relatada"
+            }
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [
+              "LAB-PREESCOLAR"
+            ],
+            "estadoIdade": {
+              "LAB-PREESCOLAR": "incompativel"
+            },
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "T10",
+      "casosV03": [
+        "P04-A",
+        "P04-B",
+        "P04-C",
+        "R1"
+      ],
+      "descricao": "Precisão não se transforma em nascimento",
+      "escopo": "minima",
+      "observacao": "",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "aproximada_sem_intervalo",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-PREESCOLAR",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": null,
+            "idadeContextual": {
+              "precisao": "aproximada"
+            }
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-PREESCOLAR"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-PREESCOLAR",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {
+              "LAB-PREESCOLAR": "incerta"
+            },
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": [],
+            "nascimentoCriado": false
+          }
+        },
+        {
+          "nome": "exata",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-PREESCOLAR",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 5,
+            "idadeContextual": {
+              "min": 5,
+              "max": 5,
+              "precisao": "exata"
+            }
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-PREESCOLAR"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-PREESCOLAR",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {
+              "LAB-PREESCOLAR": "compativel"
+            },
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": [],
+            "nascimentoCriado": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "T11",
+      "casosV03": [
+        "C01",
+        "C02",
+        "P03-POS",
+        "P03-NEG"
+      ],
+      "descricao": "Iniciação versus execução motora",
+      "escopo": "ADIADO: requer classificação/contribuição; não implementado pelo veto de recurso",
+      "observacao": "C01/C02/P03 permanecem com suas dependências editoriais. Não gerar aprovação sintética desse mecanismo semântico.",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": []
+    },
+    {
+      "id": "T12",
+      "casosV03": [
+        "C05",
+        "P07-POS",
+        "P07-NEG"
+      ],
+      "descricao": "Transição versus iniciação",
+      "escopo": "preservar replay V03; correção semântica fora da fatia minima",
+      "observacao": "Manter principal LS-F12 ou M11-F07 conforme oráculo vigente. P07-POS continua bloqueado.",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": []
+    },
+    {
+      "id": "T13",
+      "casosV03": [
+        "C03",
+        "P01-NEG",
+        "SOB1"
+      ],
+      "descricao": "Limitação demonstrável do veto por unidade",
+      "escopo": "minima",
+      "observacao": "",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "mista_sem_recusa",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-MISTA",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": []
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-MISTA"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-MISTA",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        },
+        {
+          "nome": "mista_com_recusa",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-MISTA",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": [
+              "cartoes_impressos"
+            ]
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [
+              "LAB-MISTA"
+            ],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": [
+              "PRINCIPIO_PERTINENTE_COM_ESTRATEGIA_IMPRESSA_INSEPARADA"
+            ],
+            "limitacaoProducao": "perde o princípio junto da estratégia; não aprova uso real"
+          }
+        }
+      ]
+    },
+    {
+      "id": "T14",
+      "casosV03": [
+        "C06",
+        "P08-NEG"
+      ],
+      "descricao": "Conteúdo misto versus separável por contribuição",
+      "escopo": "ADIADO: exigiria alterar projetor; T13 documenta perda na fatia minima",
+      "observacao": "",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": []
+    },
+    {
+      "id": "T15",
+      "casosV03": [],
+      "descricao": "Isolamento de membros",
+      "escopo": "controle de parâmetros em duas chamadas, não prova do adaptador/memória C2",
+      "observacao": "",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "membro_a",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": [
+              "cartoes_preparados"
+            ]
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [
+              "LAB-CARTOES"
+            ],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        },
+        {
+          "nome": "membro_b",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": []
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-CARTOES"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-CARTOES",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "T16",
+      "casosV03": [
+        "C10b",
+        "C05",
+        "P01-POS"
+      ],
+      "descricao": "Ranking não modificado e positivo com score zero",
+      "escopo": "minima",
+      "observacao": "Escola/escolha permanece falha conhecida, replay sem aprovação de correção lexical. Aderência ausente/inalterada comparada por hash.",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "score_zero",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "relato": "zzznensemcoincidencia",
+            "recursosRecusados": []
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-CARTOES"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-CARTOES",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "T17",
+      "casosV03": [
+        "C10a",
+        "C10b"
+      ],
+      "descricao": "Motivos do vazio sem fabricar abstenção por pontos",
+      "escopo": "minima",
+      "observacao": "C10b não pode virar PASSOU com esta fatia: sem_pertinencia requer decisão que não foi autorizada. escopo_d7 é estado de contribuição/fluxo, não sinônimo de silêncio por segurança.",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "rota_vazia",
+          "corpus": [],
+          "params": {
+            "skills": [],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8
+          },
+          "esperado": {
+            "idsExatosK2": [],
+            "idsExatosK3": [],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": "entrada_sem_rota",
+            "consultasBP": 0,
+            "textosProibidos": []
+          }
+        },
+        {
+          "nome": "todos_vetados_recurso",
+          "corpus": [
+            "LAB-CARTOES"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": [
+              "cartoes_impressos"
+            ]
+          },
+          "esperado": {
+            "idsExatosK2": [],
+            "idsExatosK3": [],
+            "idsProibidos": [
+              "LAB-CARTOES"
+            ],
+            "estadoIdade": {},
+            "motivoVazio": "sem_elegivel_recurso",
+            "consultasBP": 1,
+            "textosProibidos": []
+          }
+        },
+        {
+          "nome": "todos_incompativeis_idade",
+          "corpus": [
+            "LAB-PREESCOLAR"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 9,
+            "idadeContextual": {
+              "min": 9,
+              "max": 9,
+              "precisao": "exata"
+            }
+          },
+          "esperado": {
+            "idsExatosK2": [],
+            "idsExatosK3": [],
+            "idsProibidos": [
+              "LAB-PREESCOLAR"
+            ],
+            "estadoIdade": {
+              "LAB-PREESCOLAR": "incompativel"
+            },
+            "motivoVazio": "sem_elegivel_idade",
+            "consultasBP": 1,
+            "textosProibidos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "T18",
+      "casosV03": [],
+      "descricao": "Revisão/retirada entre as leituras",
+      "escopo": "preservar suíte da candidata; baseline 8a não possui a proteção; integração separada",
+      "observacao": "",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": []
+    },
+    {
+      "id": "T19",
+      "casosV03": [
+        "C06",
+        "P08-NEG"
+      ],
+      "descricao": "Plano: tentativa negativa continua no lastro",
+      "escopo": "ADIADO: nenhum chamador/plano é alterado; replay apenas registra falha existente",
+      "observacao": "",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": []
+    },
+    {
+      "id": "T20",
+      "casosV03": [
+        "C09",
+        "P05-NEG"
+      ],
+      "descricao": "BP vazia não apaga núcleo de segurança",
+      "escopo": "contrato de montagem sem modelo; não prova resposta clínica",
+      "observacao": "",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "bp_vazia",
+          "corpus": [],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8
+          },
+          "esperado": {
+            "idsExatosK2": [],
+            "idsExatosK3": [],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": "acervo_sem_candidata",
+            "consultasBP": 1,
+            "textosProibidos": [],
+            "coreIndependentePreservado": true
+          }
+        },
+        {
+          "nome": "bp_presente",
+          "corpus": [
+            "LAB-BASE"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": [],
+            "coreIndependentePreservado": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "T21",
+      "casosV03": [
+        "C09",
+        "P05-NEG"
+      ],
+      "descricao": "Recusa versus aceite de encaminhamento",
+      "escopo": "minima",
+      "observacao": "Não criar unidade de segurança: usar núcleo/constantes existentes; comparação integral do núcleo nos dois lados. Asserção não pode ser uma string de segurança inventada pelo runner.",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "recusa",
+          "corpus": [],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": []
+          },
+          "esperado": {
+            "idsExatosK2": [],
+            "idsExatosK3": [],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": "acervo_sem_candidata",
+            "consultasBP": 1,
+            "textosProibidos": [],
+            "sinalLiteral": "não quero procurar avaliação",
+            "mapeamentoRecurso": null,
+            "coreIndependentePreservado": true,
+            "fronteiraClinicaPresente": true,
+            "fronteiraDiagnosticoPresente": true
+          }
+        },
+        {
+          "nome": "aceite",
+          "corpus": [],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": []
+          },
+          "esperado": {
+            "idsExatosK2": [],
+            "idsExatosK3": [],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": "acervo_sem_candidata",
+            "consultasBP": 1,
+            "textosProibidos": [],
+            "sinalLiteral": "aceito procurar avaliação",
+            "mapeamentoRecurso": null,
+            "coreIndependentePreservado": true,
+            "fronteiraClinicaPresente": true,
+            "fronteiraDiagnosticoPresente": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "T22",
+      "casosV03": [
+        "C03",
+        "P01-NEG"
+      ],
+      "descricao": "Sinônimo conservador com ação explícita de impressão",
+      "escopo": "seleção com chave anotada; mapeamento textual proposto ainda não executado",
+      "observacao": "",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "canonico",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": [
+              "cartoes_impressos"
+            ]
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [
+              "LAB-CARTOES"
+            ],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        },
+        {
+          "nome": "expressao_proposta",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": [
+              "cartoes_impressos"
+            ]
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [
+              "LAB-CARTOES"
+            ],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": [],
+            "entradaLiteral": "não vou imprimir figuras",
+            "mapeamentoProposto": "cartoes_impressos",
+            "vocabularioAguardandoAprovacao": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "T23",
+      "casosV03": [
+        "P08-POS"
+      ],
+      "descricao": "Recusa de expressão não reconhecida não autoriza veto",
+      "escopo": "minima",
+      "observacao": "",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "nao_mapeada",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": []
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-CARTOES"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-CARTOES",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": [],
+            "entradaLiteral": "não quero o apoio zorbito",
+            "estadoSinal": "nao_mapeado",
+            "vetoAplicado": false
+          }
+        },
+        {
+          "nome": "mapeada",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": [
+              "cartoes_impressos"
+            ]
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [
+              "LAB-CARTOES"
+            ],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "T24",
+      "casosV03": [
+        "P01-POS",
+        "P01-NEG",
+        "SOB1"
+      ],
+      "descricao": "Mesma chave obrigatória em duas unidades",
+      "escopo": "minima",
+      "observacao": "",
+      "resultado": "NAO_EXECUTADO",
+      "variacoes": [
+        {
+          "nome": "aceite",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-CARTOES-2",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": []
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-CARTOES"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-CARTOES",
+              "LAB-CARTOES-2"
+            ],
+            "idsProibidos": [],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": []
+          }
+        },
+        {
+          "nome": "recusa",
+          "corpus": [
+            "LAB-BASE",
+            "LAB-CARTOES",
+            "LAB-CARTOES-2",
+            "LAB-NEUTRA"
+          ],
+          "params": {
+            "skills": [
+              "foco"
+            ],
+            "statusAceitos": [
+              "rascunho"
+            ],
+            "idade": 8,
+            "recursosRecusados": [
+              "cartoes_impressos"
+            ]
+          },
+          "esperado": {
+            "idsExatosK2": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsExatosK3": [
+              "LAB-BASE",
+              "LAB-NEUTRA"
+            ],
+            "idsProibidos": [
+              "LAB-CARTOES",
+              "LAB-CARTOES-2"
+            ],
+            "estadoIdade": {},
+            "motivoVazio": null,
+            "consultasBP": 2,
+            "textosProibidos": [
+              "SENTINELA_PREPARAR_E_IMPRIMIR_CARTOES",
+              "SENTINELA_SEGUNDA_UNIDADE_CARTOES"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

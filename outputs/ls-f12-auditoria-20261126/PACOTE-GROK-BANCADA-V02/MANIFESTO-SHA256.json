@@ -1,0 +1,155 @@
+{
+  "criadoEm": "2026-11-26T13:11:30.343Z",
+  "nota": "Repasse documental sem nova execução de recuperação/aplicação; fontes originais e resultados preservados.",
+  "files": [
+    {
+      "arquivo": "00-LEIA-ME.md",
+      "bytes": 2797,
+      "sha256": "6eb41c029bf21a70278eafea9149c9dba2515d4bf51ca4b46663e5f9f7373f9f"
+    },
+    {
+      "arquivo": "01-REVISAO-DA-BANCADA.md",
+      "bytes": 16033,
+      "sha256": "89bc08a39309ff2770b12dff0f7a4ce25bf6b801cfcaf265a7763376b9aad751"
+    },
+    {
+      "arquivo": "02-AUDITORIA-LS-F12.md",
+      "bytes": 40537,
+      "sha256": "646ec58e7c43769b8ff4f80ff1915d899ab765bd436deb58d666358fac6cf214"
+    },
+    {
+      "arquivo": "03-CASOS-ANTERIORES-16.md",
+      "bytes": 16729,
+      "sha256": "21d30e938cec62a183c859885cada8d4e4ab8a48d3f760d634cc34cae3b9be80"
+    },
+    {
+      "arquivo": "04-CASOS-ANTERIORES-16.json",
+      "bytes": 11043,
+      "sha256": "5848411a71ce38edc2dc18e08f2fdd63b41968d2fc163a73292e6d87893f38b6"
+    },
+    {
+      "arquivo": "05-UNIDADES-E-CONTRASTES.md",
+      "bytes": 26163,
+      "sha256": "b07abc158d520f2240a17d60e355251615fc18b7207a14358c04faeb93751f22"
+    },
+    {
+      "arquivo": "06-LS-F12-V03-INTEGRAL.md",
+      "bytes": 22439,
+      "sha256": "32525bc3ad3f7d4b6cc0a4119796e894f7b03ea9729ffa3ecca04f76b4cd6486"
+    },
+    {
+      "arquivo": "07-CORPUS-E-ORACULOS-R2.json",
+      "bytes": 39039,
+      "sha256": "f13352e58b08ff9d3c249c8433b4d91e5308a8d4ed07f5305b82ca3690db6b28"
+    },
+    {
+      "arquivo": "08-RESULTADOS-RECUPERACAO-R2.json",
+      "bytes": 624992,
+      "sha256": "19c30d0c2ecc9e567bb9d3ad4e0987dbee2637457bf58ac5bd3611710715bc59"
+    },
+    {
+      "arquivo": "09-RESULTADOS-PRIMEIRA-EXECUCAO.json",
+      "bytes": 624548,
+      "sha256": "46c26029effcaf44a73cf074e209da6ca295867ed90a46839557d88bc8955a91"
+    },
+    {
+      "arquivo": "10-RESULTADOS-CONTRATO.json",
+      "bytes": 2623,
+      "sha256": "42ab0c8fbae1955ccfb9e5af0473033047af09a74fca0710edb30095bffec0c9"
+    },
+    {
+      "arquivo": "11-BP-4F7-SNAPSHOT-REAL.json",
+      "bytes": 2690,
+      "sha256": "4238ee3091cc2a5cda3b66e96ab5be16177aa0b95b431387737b6330ab5ca3ed"
+    },
+    {
+      "arquivo": "12-DEVOLUTIVA-TECNICA.md",
+      "bytes": 8823,
+      "sha256": "16db9094a1db6cb964aaf18618c2f10cdd2076a3944faae285476f5b5357cdb7"
+    },
+    {
+      "arquivo": "13-CODIGO-RECUPERADOR.txt",
+      "bytes": 30523,
+      "sha256": "fa396fa22e0692a2358cbe3e86ede4eafcb2deb48c0eaa53bf29978a77d4c8e3"
+    },
+    {
+      "arquivo": "14-CONTRATO-KBC-INTERNO.txt",
+      "bytes": 13440,
+      "sha256": "348a742a24e5a1595ce5592b0eb5f3b9e43c0816e2194e1b5cde9d1b829c424f"
+    }
+  ],
+  "sources": [
+    {
+      "arquivo": "01-REVISAO-DA-BANCADA.md",
+      "origem": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\ls-f12-auditoria-20261126\\REVISAO-PARECER-V02-E-BANCADA.md",
+      "sha256": "89bc08a39309ff2770b12dff0f7a4ce25bf6b801cfcaf265a7763376b9aad751",
+      "modo": "copia_binaria_sem_alteracao"
+    },
+    {
+      "arquivo": "02-AUDITORIA-LS-F12.md",
+      "origem": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\ls-f12-auditoria-20261126\\RELATORIO.md",
+      "sha256": "646ec58e7c43769b8ff4f80ff1915d899ab765bd436deb58d666358fac6cf214",
+      "modo": "copia_binaria_sem_alteracao"
+    },
+    {
+      "arquivo": "07-CORPUS-E-ORACULOS-R2.json",
+      "origem": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\ls-f12-auditoria-20261126\\corpus-e-oraculos-r2.json",
+      "sha256": "f13352e58b08ff9d3c249c8433b4d91e5308a8d4ed07f5305b82ca3690db6b28",
+      "modo": "copia_binaria_sem_alteracao"
+    },
+    {
+      "arquivo": "08-RESULTADOS-RECUPERACAO-R2.json",
+      "origem": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\ls-f12-auditoria-20261126\\resultados-recuperacao-r2.json",
+      "sha256": "19c30d0c2ecc9e567bb9d3ad4e0987dbee2637457bf58ac5bd3611710715bc59",
+      "modo": "copia_binaria_sem_alteracao"
+    },
+    {
+      "arquivo": "09-RESULTADOS-PRIMEIRA-EXECUCAO.json",
+      "origem": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\ls-f12-auditoria-20261126\\resultados-recuperacao.json",
+      "sha256": "46c26029effcaf44a73cf074e209da6ca295867ed90a46839557d88bc8955a91",
+      "modo": "copia_binaria_sem_alteracao"
+    },
+    {
+      "arquivo": "10-RESULTADOS-CONTRATO.json",
+      "origem": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\ls-f12-auditoria-20261126\\resultados-contrato.json",
+      "sha256": "42ab0c8fbae1955ccfb9e5af0473033047af09a74fca0710edb30095bffec0c9",
+      "modo": "copia_binaria_sem_alteracao"
+    },
+    {
+      "arquivo": "11-BP-4F7-SNAPSHOT-REAL.json",
+      "origem": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\ls-f12-auditoria-20261126\\bp-4f7-snapshot-repasse.json",
+      "sha256": "4238ee3091cc2a5cda3b66e96ab5be16177aa0b95b431387737b6330ab5ca3ed",
+      "modo": "copia_binaria_sem_alteracao"
+    },
+    {
+      "arquivo": "12-DEVOLUTIVA-TECNICA.md",
+      "origem": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\ls-f12-auditoria-20261126\\DEVOLUTIVA-AO-GROK.md",
+      "sha256": "16db9094a1db6cb964aaf18618c2f10cdd2076a3944faae285476f5b5357cdb7",
+      "modo": "copia_binaria_sem_alteracao"
+    },
+    {
+      "arquivo": "06-LS-F12-V03-INTEGRAL.md",
+      "origem": "C:/Users/karin/Downloads/KBC_LS-F12_V03_Consolidado.md",
+      "sha256": "32525bc3ad3f7d4b6cc0a4119796e894f7b03ea9729ffa3ecca04f76b4cd6486",
+      "modo": "copia_binaria_sem_alteracao"
+    },
+    {
+      "arquivo": "13-CODIGO-RECUPERADOR.txt",
+      "origem": "apps/web/src/lib/conhecimento/recuperar.ts",
+      "sha256": "6ff661b2783a952471e28742124d212eef73d87291c9a9ed091813d1a7d21c81",
+      "modo": "snapshot_em_documento"
+    },
+    {
+      "arquivo": "13-CODIGO-RECUPERADOR.txt",
+      "origem": "apps/web/src/lib/conhecimento/aderencia.ts",
+      "sha256": "136f00ae94e31b74e1676bf98fc0d20075124ab4095e8d2613d2c1a749caa854",
+      "modo": "snapshot_em_documento"
+    },
+    {
+      "arquivo": "14-CONTRATO-KBC-INTERNO.txt",
+      "origem": "C:/Users/karin/.codex/worktrees/kbc-f1-acervo/Kolo Família/apps/web/src/lib/biblioteca/contratos.ts",
+      "sha256": "54e30427fa6358c1f2a4b6983a0b9db68a25ce2a5a07e0e11033c3b6cfa1c02c",
+      "modo": "snapshot_em_documento"
+    }
+  ]
+}

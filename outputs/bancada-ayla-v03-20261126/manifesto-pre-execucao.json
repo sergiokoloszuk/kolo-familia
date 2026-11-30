@@ -1,0 +1,224 @@
+{
+  "runId": "ayla-v03-local-20261126-r1",
+  "criadoEm": "2026-11-26T14:53:48.869Z",
+  "modo": "Seleção/Projeção locais, sem modelo, sem produção",
+  "shaGitCheckout": "111a53434bc8eafb9c4ef1c5655b8e3a7c2bf65f",
+  "shaMain": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+  "codigo": [
+    {
+      "path": "apps/web/src/lib/conhecimento/recuperar.ts",
+      "sha256": "6ff661b2783a952471e28742124d212eef73d87291c9a9ed091813d1a7d21c81"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/aderencia.ts",
+      "sha256": "136f00ae94e31b74e1676bf98fc0d20075124ab4095e8d2613d2c1a749caa854"
+    }
+  ],
+  "entradasSha256": "84a84f635ddc1b4e80c3746a63e0cb308b585154cd073c7e6b3af458f55f004f",
+  "corpora": [
+    {
+      "id": "R2",
+      "sha256": "9f002eea1ae4f9235953d42d14305d48a3f5b9b34a82a8c43bc5db8f366bbb20",
+      "idsA": [
+        "LS-F12",
+        "M11-F07",
+        "LS-F13",
+        "M11-F06",
+        "CONTROLE-CARTOES",
+        "CONTROLE-PREESCOLAR"
+      ],
+      "idsB": [
+        "LS-F12",
+        "M11-F07",
+        "LS-F13",
+        "M11-F06",
+        "CONTROLE-CARTOES",
+        "CONTROLE-PREESCOLAR"
+      ]
+    },
+    {
+      "id": "R3-tablet",
+      "sha256": "ad777b550f3399e2956a3e5392306f7d3f199322a38e941bf30618b396455e6b",
+      "idsA": [
+        "LS-F12",
+        "M11-F07",
+        "LS-F13",
+        "M11-F06",
+        "CONTROLE-CARTOES",
+        "CONTROLE-PREESCOLAR",
+        "CONTROLE-TABLET"
+      ],
+      "idsB": [
+        "LS-F12",
+        "M11-F07",
+        "LS-F13",
+        "M11-F06",
+        "CONTROLE-CARTOES",
+        "CONTROLE-PREESCOLAR",
+        "CONTROLE-TABLET"
+      ]
+    },
+    {
+      "id": "R3-sobreposicao",
+      "sha256": "dc40c1d64a5d095f274c9504cb3edce557284ac6d10d75f66b2cde6b439a51e7",
+      "idsA": [
+        "LS-F12",
+        "M11-F07",
+        "LS-F13",
+        "M11-F06",
+        "CONTROLE-CARTOES",
+        "CONTROLE-PREESCOLAR",
+        "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35"
+      ],
+      "idsB": [
+        "LS-F12",
+        "M11-F07",
+        "LS-F13",
+        "M11-F06",
+        "CONTROLE-CARTOES",
+        "CONTROLE-PREESCOLAR",
+        "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35"
+      ]
+    }
+  ],
+  "preserve": [
+    {
+      "path": "C:/Users/karin/Downloads/BANCADA_AYLA_v03 (1).xlsx",
+      "sha256": "8c5b67272bee4755071dbc90f2a163d09c55a43597da3583539cc86d92c8ea53"
+    },
+    {
+      "path": "C:/Users/karin/Downloads/BANCADA_AYLA_v03_LEIA-ME (1).md",
+      "sha256": "f565eaa95b5ff6ad53446fcf55f88b6e9200f3ba6941e692554e3173f10827c1"
+    },
+    {
+      "path": "C:/Users/karin/Downloads/BANCADA_AYLA_v02.xlsx",
+      "sha256": "65edbc16250e08ee3717a84337a55f20ea752de4e14e193edd34d27eb1d1f7f3"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\ls-f12-auditoria-20261126\\corpus-e-oraculos-r2.json",
+      "sha256": "f13352e58b08ff9d3c249c8433b4d91e5308a8d4ed07f5305b82ca3690db6b28"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\ls-f12-auditoria-20261126\\resultados-recuperacao-r2.json",
+      "sha256": "19c30d0c2ecc9e567bb9d3ad4e0987dbee2637457bf58ac5bd3611710715bc59"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\ls-f12-auditoria-20261126\\resultados-recuperacao.json",
+      "sha256": "46c26029effcaf44a73cf074e209da6ca295867ed90a46839557d88bc8955a91"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\ls-f12-auditoria-20261126\\fontes-extraidas-v2.json",
+      "sha256": "a3b831b9bfa79621866cb754edec6029c4f655a05ae44fd84078eeb713db5a87"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\outputs\\ls-f12-auditoria-20261126\\bp-4f7-snapshot-repasse.json",
+      "sha256": "4238ee3091cc2a5cda3b66e96ab5be16177aa0b95b431387737b6330ab5ca3ed"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\apps\\web\\src\\lib\\conhecimento\\recuperar.ts",
+      "sha256": "6ff661b2783a952471e28742124d212eef73d87291c9a9ed091813d1a7d21c81"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família\\apps\\web\\src\\lib\\conhecimento\\aderencia.ts",
+      "sha256": "136f00ae94e31b74e1676bf98fc0d20075124ab4095e8d2613d2c1a749caa854"
+    }
+  ],
+  "preflight": {
+    "historicoCasos": 16,
+    "historicoCondicoes": 64,
+    "chavesNovasUnicas": 62,
+    "resultadosDoXlsxVazios": true,
+    "manifestoDoXlsxVazio": true,
+    "macros": 0,
+    "linksExternos": 0
+  },
+  "execucaoPermitida": [
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10a",
+    "C10b",
+    "R1",
+    "SOB1",
+    "P01-POS",
+    "P01-NEG",
+    "P02-POS",
+    "P02-NEG",
+    "P04-A",
+    "P04-B",
+    "P04-C",
+    "P05-NEG",
+    "P07-NEG",
+    "P08-NEG"
+  ],
+  "bloqueados": [
+    {
+      "id": "C01",
+      "motivo": "D10 aberta: principal da instrução longa não foi aprovado."
+    },
+    {
+      "id": "C02",
+      "motivo": "D11 aberta: LS-F13 ainda é esperada como principal aos 6 anos no oráculo."
+    },
+    {
+      "id": "R3",
+      "motivo": "D9 aberta: unidade histórica não fixada."
+    },
+    {
+      "id": "P03-POS",
+      "motivo": "Oráculo explicitamente proposto/sem aprovação individual e vinculado a C01/C02 abertos."
+    },
+    {
+      "id": "P03-NEG",
+      "motivo": "D11 aberta; LS-F13 consta como esperado principal aos 7 anos."
+    },
+    {
+      "id": "P05-POS",
+      "motivo": "Oráculo positivo de instrução longa explicitamente proposto, sem aprovação individual."
+    },
+    {
+      "id": "P06-POS",
+      "motivo": "D9 aberta: unidade histórica não fixada."
+    },
+    {
+      "id": "P06-NEG",
+      "motivo": "D9 aberta: unidade histórica não fixada."
+    },
+    {
+      "id": "P07-POS",
+      "motivo": "Oráculo positivo explicitamente proposto; D1 aprova C05/P07-NEG."
+    },
+    {
+      "id": "P08-POS",
+      "motivo": "Requer cartão impresso/material preparado, mas o relato só aceita imagens; requisito do fixture não confirmado. Não inventar aceitação."
+    }
+  ],
+  "defaults": {
+    "limites": [
+      2,
+      3
+    ],
+    "warmups": 3,
+    "n": 30,
+    "tags": [],
+    "statusAceitos": [
+      "rascunho"
+    ],
+    "statusSobreposicao": [
+      "rascunho",
+      "ativo"
+    ],
+    "bracoA": "Projeção R2 das fichas originais, sem alteração.",
+    "bracoB": "Projeção R2 V0.3 K/C/G/D já medida; não é nova projeção compacta."
+  },
+  "isolamentoPretendido": {
+    "DB": "Adaptador em memória, somente SELECT de boas_praticas.",
+    "env": "Sem arquivo de env; processo descarta variáveis não essenciais do sistema.",
+    "rede": "fetch bloqueado e importações de rede/SDK bloqueadas; sem providers.",
+    "escritas": "Somente artefatos desta rodada; nenhum cliente real ou escritor de dados."
+  }
+}

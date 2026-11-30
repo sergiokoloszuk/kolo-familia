@@ -1,0 +1,104 @@
+{
+  "em": "2026-11-26T15:42:21.433Z",
+  "checkout": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-entrada-release-20261125\\Kolo Família",
+  "candidata": "C:/Users/karin/.codex/worktrees/ayla-conversa-manual-20261123/Kolo Família",
+  "rows": [
+    {
+      "file": "apps/web/src/lib/conhecimento/recuperar.ts",
+      "atual": "6ff661b2783a952471e28742124d212eef73d87291c9a9ed091813d1a7d21c81",
+      "candidata": "4fccf48cd5cfce8f73875c708e44afa83e7d8697442fa00e1fda0bddf41bd78b",
+      "iguais": false
+    },
+    {
+      "file": "apps/web/src/lib/conhecimento/aderencia.ts",
+      "atual": "136f00ae94e31b74e1676bf98fc0d20075124ab4095e8d2613d2c1a749caa854",
+      "candidata": "35021b371ae32570930899a0ca31d77dc28f7983f91a6853e2d7897efb0e37d7",
+      "iguais": false
+    },
+    {
+      "file": "apps/web/src/lib/ia/context.ts",
+      "atual": "c60dc2b8c1c9d9beaac681da173ef620db98f65f7f6d83b125e624732b268d65",
+      "candidata": "7a971be001a0252aa7e5f888efbbdd9e91b43c58f8251c383427a59a809356ab",
+      "iguais": false
+    },
+    {
+      "file": "apps/web/src/lib/ayla/experimental.ts",
+      "atual": "13962f88b9c16e0d6fb6959d230dea008d9af64b417394cefcc83ce2b51904dd",
+      "candidata": "9aafa5a270edd6a039b8cbaf978dc7020b07c6aacd7357c5bbdacde3df564ac2",
+      "iguais": false
+    },
+    {
+      "file": "apps/web/src/lib/ayla/orchestrator.ts",
+      "atual": "af15f5256c2fc03f872436542f805e30035a7b6633bea59ea920a8a418050c7a",
+      "candidata": "778f8c977c2e62b8fd62f45125812bb0f4eddfcd81d956618c0c5672e261d3c6",
+      "iguais": false
+    },
+    {
+      "file": "apps/web/src/lib/ia/engine.ts",
+      "atual": "cda8f0a24c2859aa40a8b95d96ef417e2bed016150ac0fc41ec69f6e4f0da5a2",
+      "candidata": "cda8f0a24c2859aa40a8b95d96ef417e2bed016150ac0fc41ec69f6e4f0da5a2",
+      "iguais": true
+    },
+    {
+      "file": "apps/web/src/lib/ia/plano.ts",
+      "atual": "40a122b2eb645b273354de89a97f6c876c097895844a29e13fe30f64e7d63552",
+      "candidata": "40a122b2eb645b273354de89a97f6c876c097895844a29e13fe30f64e7d63552",
+      "iguais": true
+    }
+  ],
+  "hashes": [
+    {
+      "file": "outputs/bancada-ayla-v03-20261126/entradas-congeladas.json",
+      "sha256": "84a84f635ddc1b4e80c3746a63e0cb308b585154cd073c7e6b3af458f55f004f"
+    },
+    {
+      "file": "outputs/bancada-ayla-v03-20261126/executar.mjs",
+      "sha256": "3b6c2ca9d144e965e26b636a4c6a85fe6112fba43aa39fc6d29d6decc4dc312c"
+    },
+    {
+      "file": "outputs/bancada-ayla-v03-20261126/manifesto-pre-execucao.json",
+      "sha256": "fb11e743c20c38fc4b58e2fc515ba75018c4512ec4cce2ea9f9464ba4a4b7524"
+    },
+    {
+      "file": "outputs/bancada-ayla-v03-20261126/resultados.json",
+      "sha256": "314c3563230530cfe4032e9e61b31dcc5358f225fb1487e7b4ab0e9f86fe5882"
+    },
+    {
+      "file": "apps/web/src/lib/conhecimento/recuperar.test.ts",
+      "sha256": "d1545b63c02b8d7ae80954ac0a132cdc0cd3746a21e388b98f13da1f9803a56a"
+    },
+    {
+      "file": "apps/web/src/lib/conhecimento/aderencia.test.ts",
+      "sha256": "e21ae93151c7777ab28c7553e2f512bdd0d39d8b7c8b4b704196f8f6bdf91fba"
+    },
+    {
+      "file": "apps/web/src/lib/ia/plano-aprendizado.test.ts",
+      "sha256": "bdd3949577172cca2d0badc1faccf77ca6d715e6abdc63e7b2c4c4e5ca2ec890"
+    },
+    {
+      "file": "apps/web/src/lib/ia/plano-contexto-unico.test.ts",
+      "sha256": "93256195bde5ef87c270896533770ef85d55ee8c1d635b9f3b4ae6620e2d7ccb"
+    },
+    {
+      "file": "apps/web/src/lib/ayla/experimental.test.ts",
+      "sha256": "5560c84ad5e377fee0eed08c864c7cf040500b950bdfd2832d8d5a1878c32c4f"
+    },
+    {
+      "file": "apps/web/src/lib/ayla/experimental-contexto.test.ts",
+      "sha256": "092b0422a95e6c2388530fdd38a9c5d541a83eef2846ee42a5f2e2e6cd9b8ef6"
+    },
+    {
+      "file": "apps/web/src/lib/ayla/ponte-plano-caminho-novo.test.ts",
+      "sha256": "7cf437b43d90d251e37efe8fea693d7b904ee6c3e06dee4a67f8b787904027d6"
+    },
+    {
+      "file": "apps/web/src/lib/conducao/piloto.ts",
+      "sha256": "6e36f7fe3d91d940c36e7d1974ddeb5ce0c5e25ec34adb5bfb163ea1f5b9f5c7"
+    },
+    {
+      "file": "apps/web/src/lib/kolo-vivo/consultar.ts",
+      "sha256": "d122b5f11f540f4961f3ef44782653175de3f5aec6e3301486815edb93a65927"
+    }
+  ],
+  "limite": "Comparação de conteúdo e dependências locais; não é autoria exclusiva, integração, teste funcional ou prova de produção."
+}

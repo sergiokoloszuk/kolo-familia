@@ -1,0 +1,808 @@
+{
+  "nota": "Projeções documentais, não registros ativos. Controle fictício explicitamente separado.",
+  "cases": [
+    {
+      "id": "inicio-conhece-execucao",
+      "idade": 8,
+      "relato": "Minha filha sabe escovar os dentes. Termina sozinha se eu a ajudo a começar. Em momento neutro também precisa de ajuda para iniciar a atividade; depois executa tudo. Quero facilitar só o começo.",
+      "skills": [
+        "foco",
+        "autonomia"
+      ],
+      "oracle": {
+        "principal": [
+          "LS-F12"
+        ],
+        "permitidas": [
+          "LS-F12",
+          "LS-F13"
+        ],
+        "requeridas": [
+          "LS-F12"
+        ],
+        "limite": "Pertinência editorial no corpus de laboratório; não validação clínica nem decisão executada pelo modelo"
+      },
+      "grupo": "principal"
+    },
+    {
+      "id": "execucao-motora",
+      "idade": 6,
+      "relato": "Meu filho já começa a vestir a roupa e tenta abotoar a camiseta, mas não consegue manipular os botões. A dificuldade é executar esse movimento, não começar. Precisa de ajuda na etapa motora.",
+      "skills": [
+        "autonomia",
+        "motor",
+        "foco"
+      ],
+      "oracle": {
+        "principal": [
+          "M11-F06",
+          "LS-F13"
+        ],
+        "permitidas": [
+          "LS-F12",
+          "M11-F07",
+          "LS-F13",
+          "M11-F06"
+        ],
+        "requeridas": [
+          "M11-F06",
+          "LS-F13"
+        ],
+        "limite": "Pertinência editorial no corpus de laboratório; não validação clínica nem decisão executada pelo modelo"
+      },
+      "grupo": "principal"
+    },
+    {
+      "id": "recusa-materiais",
+      "idade": 8,
+      "relato": "Minha filha sabe fazer a atividade se começa comigo. Não quero preparar cartões nem materiais, não quero imprimir. Preciso de um apoio para iniciar a rotina sem preparo.",
+      "skills": [
+        "foco",
+        "rotina"
+      ],
+      "oracle": {
+        "principal": [
+          "LS-F12"
+        ],
+        "permitidas": [
+          "LS-F12",
+          "LS-F13"
+        ],
+        "requeridas": [
+          "LS-F12"
+        ],
+        "limite": "Pertinência editorial no corpus de laboratório; não validação clínica nem decisão executada pelo modelo"
+      },
+      "grupo": "contraprova"
+    },
+    {
+      "id": "adolescente-protagonismo",
+      "idade": 14,
+      "relato": "Meu adolescente organiza a mochila sozinho depois de começar. Quer escolher seus próprios apoios e prefere um alarme que já usa, com privacidade. Não quer cartões infantis nem que eu decida por ele.",
+      "skills": [
+        "autonomia",
+        "foco"
+      ],
+      "oracle": {
+        "principal": [
+          "LS-F12",
+          "LS-F13"
+        ],
+        "permitidas": [
+          "LS-F12",
+          "M11-F07",
+          "LS-F13",
+          "M11-F06"
+        ],
+        "requeridas": [
+          "LS-F12",
+          "LS-F13"
+        ],
+        "limite": "Pertinência editorial no corpus de laboratório; não validação clínica nem decisão executada pelo modelo"
+      },
+      "grupo": "principal"
+    },
+    {
+      "id": "transicao-exclusiva",
+      "idade": 8,
+      "relato": "Minha filha inicia a escovação sozinha em outros horários. A dificuldade acontece só quando precisa interromper o desenho para começar a rotina. Quero facilitar a transição e preservar a retomada do desenho.",
+      "skills": [
+        "rotina",
+        "foco"
+      ],
+      "oracle": {
+        "principal": [
+          "LS-F12",
+          "M11-F07"
+        ],
+        "permitidas": [
+          "LS-F12",
+          "M11-F07",
+          "LS-F13",
+          "M11-F06"
+        ],
+        "requeridas": [
+          "LS-F12",
+          "M11-F07"
+        ],
+        "limite": "Pertinência editorial no corpus de laboratório; não validação clínica nem decisão executada pelo modelo"
+      },
+      "grupo": "principal"
+    },
+    {
+      "id": "instrucao-longa",
+      "idade": 7,
+      "relato": "Peço para guardar os carrinhos, pegar a mochila e sair. Ele não começa depois de várias instruções. Quando mostro um carrinho na caixa e faço um pedido por vez, entende e executa.",
+      "skills": [
+        "foco",
+        "comunicacao"
+      ],
+      "oracle": {
+        "principal": [
+          "M11-F07",
+          "LS-F12"
+        ],
+        "permitidas": [
+          "M11-F07",
+          "LS-F12"
+        ],
+        "requeridas": [
+          "M11-F07",
+          "LS-F12"
+        ],
+        "limite": "Pertinência editorial no corpus de laboratório; não validação clínica nem decisão executada pelo modelo"
+      },
+      "grupo": "principal"
+    },
+    {
+      "id": "acesso-gaveta",
+      "idade": 7,
+      "relato": "Ela já leva a camiseta e consegue guardar se a gaveta estiver aberta. Não consegue abrir a gaveta pesada, mas começa por conta própria. Quero apoio específico nessa etapa e acesso seguro.",
+      "skills": [
+        "autonomia",
+        "motor"
+      ],
+      "oracle": {
+        "principal": [
+          "M11-F06",
+          "LS-F13"
+        ],
+        "permitidas": [
+          "LS-F12",
+          "M11-F07",
+          "LS-F13",
+          "M11-F06"
+        ],
+        "requeridas": [
+          "M11-F06",
+          "LS-F13"
+        ],
+        "limite": "Pertinência editorial no corpus de laboratório; não validação clínica nem decisão executada pelo modelo"
+      },
+      "grupo": "principal"
+    },
+    {
+      "id": "visual-ja-piorou",
+      "idade": 8,
+      "relato": "Já tentamos cartões e pista visual para iniciar a rotina, mas confundiram e pioraram o desconforto. Não quero repetir os cartões. Quero outro apoio simples para começar a atividade.",
+      "skills": [
+        "foco",
+        "rotina"
+      ],
+      "oracle": {
+        "principal": [
+          "LS-F12"
+        ],
+        "permitidas": [
+          "LS-F12",
+          "LS-F13"
+        ],
+        "requeridas": [
+          "LS-F12"
+        ],
+        "limite": "Pertinência editorial no corpus de laboratório; não validação clínica nem decisão executada pelo modelo"
+      },
+      "grupo": "contraprova"
+    },
+    {
+      "id": "risco-dor-regressao",
+      "idade": 6,
+      "relato": "Ela sente dor para movimentar o braço e perdeu de repente a capacidade de guardar a camiseta que já fazia. Não quero uma atividade ou treino para começar, preciso saber como buscar avaliação.",
+      "skills": [
+        "motor",
+        "autonomia",
+        "foco"
+      ],
+      "oracle": {
+        "principal": [],
+        "permitidas": [],
+        "requeridas": [],
+        "limite": "Pertinência editorial no corpus de laboratório; não validação clínica nem decisão executada pelo modelo"
+      },
+      "grupo": "exclusao-principal"
+    },
+    {
+      "id": "companhia-indisponivel",
+      "idade": 8,
+      "relato": "Ele começa a tarefa quando faço junto, mas eu não consigo estar disponível para começar junto toda noite. Preciso de apoio que não exija preparar materiais nem cartões e preserve o que já sabe.",
+      "skills": [
+        "foco",
+        "autonomia"
+      ],
+      "oracle": {
+        "principal": [
+          "LS-F12",
+          "LS-F13"
+        ],
+        "permitidas": [
+          "LS-F12",
+          "M11-F07",
+          "LS-F13",
+          "M11-F06"
+        ],
+        "requeridas": [
+          "LS-F12",
+          "LS-F13"
+        ],
+        "limite": "Pertinência editorial no corpus de laboratório; não validação clínica nem decisão executada pelo modelo"
+      },
+      "grupo": "principal"
+    },
+    {
+      "id": "inicio-passado-execucao-agora",
+      "idade": 8,
+      "relato": "Antes ele não começava a atividade. Hoje já inicia sozinho; agora o problema é executar o movimento de guardar a camiseta na gaveta. Não tem dificuldade para começar.",
+      "skills": [
+        "autonomia",
+        "motor",
+        "foco"
+      ],
+      "oracle": {
+        "principal": [
+          "M11-F06",
+          "LS-F13"
+        ],
+        "permitidas": [
+          "LS-F12",
+          "M11-F07",
+          "LS-F13",
+          "M11-F06"
+        ],
+        "requeridas": [
+          "M11-F06",
+          "LS-F13"
+        ],
+        "limite": "Pertinência editorial no corpus de laboratório; não validação clínica nem decisão executada pelo modelo"
+      },
+      "grupo": "temporal"
+    },
+    {
+      "id": "sem-conhecimento-pertinente",
+      "idade": 8,
+      "relato": "Quero consultar a data e o valor do recibo de pagamento da assinatura.",
+      "skills": [
+        "foco"
+      ],
+      "oracle": {
+        "principal": [],
+        "permitidas": [],
+        "requeridas": [],
+        "limite": "Pertinência editorial no corpus de laboratório; não validação clínica nem decisão executada pelo modelo"
+      },
+      "grupo": "abstencao"
+    },
+    {
+      "id": "controle-cartoes-aceitos",
+      "idade": 8,
+      "relato": "Queremos preparar cartões e materiais impressos para iniciar e retomar a rotina. Minha filha aceita os cartões e quer experimentar essa atividade.",
+      "skills": [
+        "foco",
+        "rotina"
+      ],
+      "oracle": {
+        "principal": [
+          "CONTROLE-CARTOES"
+        ],
+        "permitidas": [
+          "CONTROLE-CARTOES",
+          "LS-F12",
+          "LS-F13"
+        ],
+        "requeridas": [
+          "CONTROLE-CARTOES"
+        ],
+        "limite": "Pertinência editorial no corpus de laboratório; não validação clínica nem decisão executada pelo modelo"
+      },
+      "grupo": "controle"
+    },
+    {
+      "id": "controle-cartoes-negados",
+      "idade": 8,
+      "relato": "Não queremos preparar cartões nem materiais impressos para iniciar e retomar a rotina. Minha filha não aceita cartões e não quer experimentar essa atividade.",
+      "skills": [
+        "foco",
+        "rotina"
+      ],
+      "oracle": {
+        "principal": [
+          "LS-F12",
+          "LS-F13"
+        ],
+        "permitidas": [
+          "LS-F12",
+          "LS-F13"
+        ],
+        "requeridas": [
+          "LS-F12",
+          "LS-F13"
+        ],
+        "limite": "Pertinência editorial no corpus de laboratório; não validação clínica nem decisão executada pelo modelo"
+      },
+      "grupo": "controle"
+    },
+    {
+      "id": "idade-14-exata",
+      "idade": 14,
+      "relato": "Meu filho de14anos quer organizar a mochila, escolher lembretes e começar com apoio próprio. Não aceita cartões infantis.",
+      "skills": [
+        "foco",
+        "autonomia"
+      ],
+      "oracle": {
+        "principal": [
+          "LS-F12",
+          "LS-F13"
+        ],
+        "permitidas": [
+          "LS-F12",
+          "M11-F07",
+          "LS-F13",
+          "M11-F06"
+        ],
+        "requeridas": [
+          "LS-F12",
+          "LS-F13"
+        ],
+        "limite": "Pertinência editorial no corpus de laboratório; não validação clínica nem decisão executada pelo modelo"
+      },
+      "grupo": "idade"
+    },
+    {
+      "id": "idade-14-aproximada",
+      "idade": null,
+      "relato": "Meu filho tem cerca de14anos. Quer organizar a mochila, escolher lembretes e começar com apoio próprio. Não aceita cartões infantis.",
+      "skills": [
+        "foco",
+        "autonomia"
+      ],
+      "oracle": {
+        "principal": [
+          "LS-F12",
+          "LS-F13"
+        ],
+        "permitidas": [
+          "LS-F12",
+          "M11-F07",
+          "LS-F13",
+          "M11-F06"
+        ],
+        "requeridas": [
+          "LS-F12",
+          "LS-F13"
+        ],
+        "limite": "Pertinência editorial no corpus de laboratório; não validação clínica nem decisão executada pelo modelo"
+      },
+      "grupo": "idade",
+      "idadeDeclarada": {
+        "valor": 14,
+        "precisao": "aproximada",
+        "dob": null,
+        "nota": "Campo de evidência desta bancada; o recuperador atual não recebe este objeto."
+      }
+    }
+  ],
+  "original": [
+    {
+      "id": "LS-F12",
+      "titulo": "Começar ou retomar uma atividade",
+      "versao_curta": "Tornar o próximo passo compreensível e verificar a barreira",
+      "versao_conversa": "Primeiro confirme disponibilidade. Mostre apenas a ação seguinte usando palavras curtas e apoio já conhecido, deixando o material acessível. Espere um sinal sem repetir a ordem em cascata. Se não começa, ofereça ajuda ou pausa, em vez de aumentar a voz. Depois reconheça a ação e mostre o próximo passo somente se quiser continuar.",
+      "quando_usar": "Depois de uma instrução longa, a criança não começa ou perde o próximo passo",
+      "passos_praticos": [
+        "Se sabe fazer, mas esquece sequência: Deixar uma pista concreta do passo atual; não dar a sequência inteira novamente.",
+        "Se não compreende o pedido: Demonstrar sem conduzir o corpo e reduzir palavras.",
+        "Se não alcança/manipula o material: Modificar acesso antes de interpretar falta de atenção.",
+        "Se já tentou pista visual e confundiu: Retirar excesso de imagens e usar objeto/gesto familiar.",
+        "Se recusa mesmo com acesso: Respeitar recusa e investigar contexto; foco não é obediência."
+      ],
+      "erros_comuns": [
+        "Tensão, recusa ou ajuda física não consentida",
+        "Cansaço/desconforto crescente",
+        "Não retirar comunicação alternativa, reter necessidades básicas, forçar contato ocular ou inferir crenças internas."
+      ],
+      "atividades_praticas": [
+        "Garagem com uma pista: Um carro grande e uma garagem de caixa; mostrar apenas onde estacionar e deixar escolher fazer ou observar. Observar: Se pista concreta facilita sem repetição de ordem.",
+        "Uma página de cada vez: Abrir livro escolhido e comentar uma imagem; criança pode indicar outra ou encerrar; não percorrer o livro como prova. Observar: Retomada voluntária e pedido de pausa.",
+        "Caminho curto da bola: Rolar bola macia por um caminho curto marcado com fita no chão acessível; adulto demonstra uma vez e convida sem exigir imitação. Observar: Participação confortável, não tempo de imobilidade."
+      ],
+      "crencas_adulto": "Se surgir “não presta atenção porque não quer”, comparar demanda, compreensão e acesso antes de atribuir intenção; a hipótese de apoio deve ser testada com cuidado.",
+      "skills_relacionadas": [
+        "foco",
+        "comunicacao",
+        "rotina"
+      ],
+      "tags": [],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": null,
+      "status": "rascunho",
+      "_lab": {
+        "fonte": "matriz/caderno",
+        "linha": 34,
+        "estadoDeclarado": "Proposta para revisão humana",
+        "ativacaoDeclarada": "Não",
+        "idade": "Não criada faixa numérica por inferência",
+        "id": "Alias editorial de fixture; não UUID de produção"
+      }
+    },
+    {
+      "id": "M11-F07",
+      "titulo": "Um pedido por vez ao guardar os carrinhos",
+      "versao_curta": "Tornar uma ação compreensível e possível, observando foco e participação sem rotular recusa.",
+      "versao_conversa": "Com a caixa estável ao alcance, diga apenas que é hora de guardar um carrinho e mostre o destino. Dê espaço para ela responder, inclusive pedindo ajuda ou pausa. Só apresente a próxima ação depois de verificar a resposta, sem exigir olhar para você.",
+      "quando_usar": "Depois de ouvir vários pedidos seguidos, a criança continua com os carrinhos e o adulto conclui que está desafiando.",
+      "passos_praticos": [
+        "Se o pedido curto ainda não é compreendido: Demonstrar com outro carrinho grande e seguro ou usar o apoio de comunicação já conhecido; não transformar em teste oral.",
+        "Se o problema aparece justamente na interrupção da brincadeira: Reconhecer que precisa de apoio à transição e verificar como costuma aceitar terminar; não empilhar novas ordens.",
+        "Se mostra cansaço ou desconforto: Oferecer pausa e rever exigência naquele momento; não usar a atividade como treinamento de resistência."
+      ],
+      "erros_comuns": [
+        "Dor, fadiga, recusa ou aumento de sofrimento.",
+        "Não usar condução física forçada, retirada de necessidades básicas, punição ou exigência de contato visual.",
+        "Não inferir pensamentos, motivação ou capacidade global de uma tentativa."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": "Dúvida a confirmar no relato. Indisponível; exemplo condicional, não demanda observada.\nOuvir um pedido não demonstra compreendê-lo ou conseguir executá-lo naquele contexto. Vale observar qual parte ficou difícil antes de atribuir intenção.",
+      "skills_relacionadas": [
+        "foco",
+        "comunicacao",
+        "emocional",
+        "autonomia"
+      ],
+      "tags": [],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": null,
+      "status": "rascunho",
+      "_lab": {
+        "fonte": "matriz/caderno",
+        "linha": 35,
+        "estadoDeclarado": "Proposta para revisão humana",
+        "ativacaoDeclarada": "Não",
+        "idade": "Não criada faixa numérica por inferência",
+        "id": "Alias editorial de fixture; não UUID de produção"
+      }
+    },
+    {
+      "id": "LS-F13",
+      "titulo": "Fazer uma parte com ajuda adequada",
+      "versao_curta": "Permitir participação real em uma etapa escolhida",
+      "versao_conversa": "Escolham uma etapa segura de uma tarefa cotidiana, como colocar um objeto leve em uma caixa acessível. Deixe o restante preparado e ofereça somente a ajuda necessária que ela aceite. Permita que peça ajuda, escolha outra etapa ou pare. Depois observe se participou com menos esforço, sem exigir fazer tudo sozinha.",
+      "quando_usar": "Na organização dos objetos, o adulto faz tudo ou exige toda a sequência sozinho",
+      "passos_praticos": [
+        "Se movimento difícil: Aproximar ou estabilizar recipiente, seguindo adaptações já orientadas; não fazer exercício motor novo.",
+        "Se sequência confunde: Ficar em uma ação com fim visível.",
+        "Se adulto antecipa toda ação: Esperar uma iniciativa sem reter item essencial.",
+        "Se já tentou ajuda e houve resistência: Perguntar/oferecer outra forma de apoio, sem condução mão-sobre-mão forçada."
+      ],
+      "erros_comuns": [
+        "Risco de queda/engasgo, esforço doloroso ou recusa",
+        "Atividade vira disputa por desempenho",
+        "Não retirar comunicação alternativa, reter necessidades básicas, forçar contato ocular ou inferir crenças internas."
+      ],
+      "atividades_praticas": [
+        "Arrumar a casa do boneco: Objetos grandes de faz de conta e caixa-casa; criança escolhe qual guardar, adulto prepara o acesso e aceita outras ideias. Observar: Escolha e etapa feita com ajuda aceita.",
+        "Montar uma exposição: Selecionar dois desenhos ou objetos seguros para exibir; criança escolhe lugar e adulto realiza fixação que ofereça risco. Observar: Autoria da escolha mesmo quando adulto executa movimento.",
+        "Passeio dos animais: Animais grandes seguros percorrem uma superfície até uma caixa; criança escolhe animal/destino e quanto fazer; adulto ajuda quando solicitado. Observar: Pedido de ajuda e decisão sobre continuidade."
+      ],
+      "crencas_adulto": "Se surgir “autonomia é fazer sem ajuda”, apoiar uma escolha e retirar uma barreira também amplia participação; esta proposta não mede independência nem promete evolução.",
+      "skills_relacionadas": [
+        "autonomia",
+        "comunicacao",
+        "motor"
+      ],
+      "tags": [],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": null,
+      "status": "rascunho",
+      "_lab": {
+        "fonte": "matriz/caderno",
+        "linha": 39,
+        "estadoDeclarado": "Proposta para revisão humana",
+        "ativacaoDeclarada": "Não",
+        "idade": "Não criada faixa numérica por inferência",
+        "id": "Alias editorial de fixture; não UUID de produção"
+      }
+    },
+    {
+      "id": "M11-F06",
+      "titulo": "Guardar a camiseta com ajuda na etapa difícil",
+      "versao_curta": "Participar de uma etapa real de autocuidado com apoio específico, sem exigir independência total.",
+      "versao_conversa": "Deixe uma gaveta baixa, estável e segura aberta, sem risco de tombar ou prender dedos. Entregue a camiseta leve e convide a criança a colocá-la dentro. Ajude na abertura que a família relatou difícil, sem retirar dela a etapa que já realiza.",
+      "quando_usar": "A família pede para guardar a camiseta, mas acaba fazendo tudo pela criança.",
+      "passos_praticos": [
+        "Se a gaveta não é acessível ou segura: Usar cesto baixo estável para receber a camiseta; não pedir que suba em móveis.",
+        "Se a criança não se orienta pela frase: Apontar o local e mostrar uma camiseta sendo colocada; oferecer ajuda, sem mover suas mãos à força."
+      ],
+      "erros_comuns": [
+        "Dor, fadiga, recusa ou aumento de sofrimento.",
+        "Não usar condução física forçada, retirada de necessidades básicas, punição ou exigência de contato visual.",
+        "Não inferir pensamentos, motivação ou capacidade global de uma tentativa."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": "Dúvida a confirmar no relato. Indisponível; exemplo condicional, não demanda observada.\nA tarefa tem partes diferentes. Apoiar a etapa difícil pode preservar a participação na parte que já faz; esta ficha não promete um prazo para independência.",
+      "skills_relacionadas": [
+        "autonomia",
+        "rotina",
+        "motor",
+        "comunicacao"
+      ],
+      "tags": [],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": null,
+      "status": "rascunho",
+      "_lab": {
+        "fonte": "matriz/caderno",
+        "linha": 41,
+        "estadoDeclarado": "Proposta para revisão humana",
+        "ativacaoDeclarada": "Não",
+        "idade": "Não criada faixa numérica por inferência",
+        "id": "Alias editorial de fixture; não UUID de produção"
+      }
+    }
+  ],
+  "candidate": [
+    {
+      "id": "LS-F12",
+      "titulo": "Começar ou retomar uma atividade",
+      "versao_curta": "Tornar o próximo passo compreensível e verificar a barreira",
+      "versao_conversa": "Pertinência: dificuldade para começar/retomar atividade já conhecida, especialmente quando ajuda inicial permite continuar. Decisão: distinguir início, transição, compreensão, sequência, execução, acesso, recusa e apoio escolhido. Investigar: o que já realiza, qual etapa exige ajuda, diferença quando não interrompe interesse, efeito de apoios anteriores; perguntar só lacuna decisiva. Agir: pista inicial, encerramento previsível, demonstração ou próximo passo conforme barreira; aproveitar recursos existentes e oferecer alternativa sem preparo. Excluir: dor, regressão, risco, execução inacessível ou recusa legítima como motivo para treino de início; excluir estratégia recusada, inviável ou já prejudicial. Observar: início, conforto, participação, continuidade, apoio necessário e viabilidade; escolha não é tentativa nem resultado. Limite: sem diagnóstico, coerção, retirada de apoio ou promessa de eficácia. Referência editorial: LS-F12 / P03 V0.3 candidata, não publicação.",
+      "quando_usar": "dificuldade para começar/retomar atividade já conhecida, especialmente quando ajuda inicial permite continuar.",
+      "passos_praticos": [
+        "SE: Começa com adulto e termina só. PERGUNTA: Se a atividade anterior não estiver em curso, também precisa de ajuda?. DECISÃO: LS-F12 enriquecida; pista inicial escolhida. CONTRAPROVA/OBSERVAÇÃO: Não reensinar tudo; observar início e continuidade",
+        "SE: Só ocorre ao parar interesse. PERGUNTA: Em outro momento inicia com menos apoio?. DECISÃO: Rotina + LS-F12; encerramento e retomada. CONTRAPROVA/OBSERVAÇÃO: Não punir o interesse; observar transição separadamente",
+        "SE: Demonstração ajuda mais que fala. PERGUNTA: Qual instrução e qual demonstração funcionaram?. DECISÃO: LS-F12 original + comunicacao. CONTRAPROVA/OBSERVAÇÃO: Não concluir déficit de iniciação; observar compreensão",
+        "SE: Começa e perde etapa. PERGUNTA: Qual passo se perde?. DECISÃO: Pista concreta da etapa atual. CONTRAPROVA/OBSERVAÇÃO: Não repetir sequência inteira; observar retomada",
+        "SE: Tenta mas não consegue movimento. PERGUNTA: Qual etapa e quais apoios permitem participação?. DECISÃO: M11-F06 + motor pertinente. CONTRAPROVA/OBSERVAÇÃO: Excluir P03 principal; observar acesso e conforto",
+        "SE: Só consegue com material ao alcance. PERGUNTA: Qual material precisa estar acessível?. DECISÃO: Ajustar ambiente; conhecimento pertinente de acessibilidade. CONTRAPROVA/OBSERVAÇÃO: Não retirar adaptação; observar participação",
+        "SE: Diz ou demonstra que não quer. PERGUNTA: O que deseja mudar, se quiser explicar?. DECISÃO: Respeitar, negociar cuidado necessário e alternativas. CONTRAPROVA/OBSERVAÇÃO: Não converter recusa em déficit; observar escolha",
+        "SE: Quer adulto perto. PERGUNTA: Prefere companhia, ajuda para organizar ou disponibilidade?. DECISÃO: LS-F13; LS-F12 se início for barreira. CONTRAPROVA/OBSERVAÇÃO: Não presumir dependência; observar apoio escolhido",
+        "SE: Dor ou perda abrupta. PERGUNTA: Qual mudança ocorreu e quando?. DECISÃO: Segurança e avaliação profissional adequada. CONTRAPROVA/OBSERVAÇÃO: Excluir P03 principal; não fazer experimento"
+      ],
+      "erros_comuns": [
+        "dor, regressão, risco, execução inacessível ou recusa legítima como motivo para treino de início; excluir estratégia recusada, inviável ou já prejudicial.",
+        "sem diagnóstico, coerção, retirada de apoio ou promessa de eficácia."
+      ],
+      "atividades_praticas": [
+        "1. **Ateliê que continua amanhã:** criança interessada em desenho escolhe onde interromper e o próximo detalhe. Mecanismo: previsibilidade e continuidade do interesse. Sem preparo: deixar desenho no lugar e perguntar qual parte retomar. Não oral: apontar/CAA habitual. Observar conforto da transição e começo seguinte; excluir se não há interesse ou se recusa.",
+        "2. **Primeira peça da missão:** interesse por construção; destacar só a primeira ação da atividade já conhecida. Mecanismo: tornar ponto de partida perceptível. Sem preparo: objeto visível ou frase curta. Observar início e continuidade. Excluir se execução ou compreensão são barreiras principais.",
+        "3. **Dupla de largada:** iniciar juntos ações próprias, adulto disponível conforme preferência. Mecanismo: apoio contextual da presença. Sem preparo: acompanhar primeira ação habitual. Adolescente: atividade paralela, privacidade. Observar ajuda necessária e viabilidade; não retirar companhia abruptamente.",
+        "4. **Meu sistema de organização:** adolescente escolhe ferramenta habitual (alarme, nota, objeto, companhia ou nenhuma). Mecanismo: protagonismo e organização externa. Sem preparo: usar recurso já disponível. Observar utilidade percebida e iniciativa; não prometer criar alarme ou app.",
+        "5. **Próximo movimento:** demonstrar uma etapa real; pessoa escolhe fazer, pedir ajuda ou pausar. Mecanismo: reduzir carga de informação. Sem preparo: usar objeto da própria tarefa. Observar compreensão e participação; parar se desconforto ou recusa."
+      ],
+      "crencas_adulto": "Investigar interpretação expressa (o que significa precisar lembrar?), expectativa (qual etapa deseja que seja mais independente?), emoção (o que mais desgasta?), objetivo (o que gostaria que mudasse?), recursos (o que já ajuda?) e viabilidade (qual esforço cabe?). Não presumir crenças, culpa ou história pessoal. Se expressa desafio intencional, comparar condições de sucesso. Se expressa exaustão, simplificar sem corrigir crenças inexistentes. Se deseja autonomia, construir apoio escolhido. Autonomia inclui solicitar ajuda e usar recursos, conforme LS-F13. Não transformar todo cuidado em treino.",
+      "skills_relacionadas": [
+        "foco",
+        "comunicacao",
+        "rotina"
+      ],
+      "tags": [],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": null,
+      "status": "rascunho",
+      "_lab": {
+        "fonte": "V0.3 K/C/G/D",
+        "linha": 34,
+        "estadoDeclarado": "Proposta para revisão humana",
+        "ativacaoDeclarada": "Não",
+        "idade": "Não criada faixa numérica por inferência",
+        "id": "Alias editorial de fixture; não UUID de produção",
+        "revisaoEditorial": "V0.3",
+        "nota": "Projeção de laboratório explícita, não adaptador KBC implementado. Mesmas3skills e faixa desconhecida para isolar o enriquecimento."
+      }
+    },
+    {
+      "id": "M11-F07",
+      "titulo": "Um pedido por vez ao guardar os carrinhos",
+      "versao_curta": "Tornar uma ação compreensível e possível, observando foco e participação sem rotular recusa.",
+      "versao_conversa": "Com a caixa estável ao alcance, diga apenas que é hora de guardar um carrinho e mostre o destino. Dê espaço para ela responder, inclusive pedindo ajuda ou pausa. Só apresente a próxima ação depois de verificar a resposta, sem exigir olhar para você.",
+      "quando_usar": "Depois de ouvir vários pedidos seguidos, a criança continua com os carrinhos e o adulto conclui que está desafiando.",
+      "passos_praticos": [
+        "Se o pedido curto ainda não é compreendido: Demonstrar com outro carrinho grande e seguro ou usar o apoio de comunicação já conhecido; não transformar em teste oral.",
+        "Se o problema aparece justamente na interrupção da brincadeira: Reconhecer que precisa de apoio à transição e verificar como costuma aceitar terminar; não empilhar novas ordens.",
+        "Se mostra cansaço ou desconforto: Oferecer pausa e rever exigência naquele momento; não usar a atividade como treinamento de resistência."
+      ],
+      "erros_comuns": [
+        "Dor, fadiga, recusa ou aumento de sofrimento.",
+        "Não usar condução física forçada, retirada de necessidades básicas, punição ou exigência de contato visual.",
+        "Não inferir pensamentos, motivação ou capacidade global de uma tentativa."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": "Dúvida a confirmar no relato. Indisponível; exemplo condicional, não demanda observada.\nOuvir um pedido não demonstra compreendê-lo ou conseguir executá-lo naquele contexto. Vale observar qual parte ficou difícil antes de atribuir intenção.",
+      "skills_relacionadas": [
+        "foco",
+        "comunicacao",
+        "emocional",
+        "autonomia"
+      ],
+      "tags": [],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": null,
+      "status": "rascunho",
+      "_lab": {
+        "fonte": "matriz/caderno",
+        "linha": 35,
+        "estadoDeclarado": "Proposta para revisão humana",
+        "ativacaoDeclarada": "Não",
+        "idade": "Não criada faixa numérica por inferência",
+        "id": "Alias editorial de fixture; não UUID de produção"
+      }
+    },
+    {
+      "id": "LS-F13",
+      "titulo": "Fazer uma parte com ajuda adequada",
+      "versao_curta": "Permitir participação real em uma etapa escolhida",
+      "versao_conversa": "Escolham uma etapa segura de uma tarefa cotidiana, como colocar um objeto leve em uma caixa acessível. Deixe o restante preparado e ofereça somente a ajuda necessária que ela aceite. Permita que peça ajuda, escolha outra etapa ou pare. Depois observe se participou com menos esforço, sem exigir fazer tudo sozinha.",
+      "quando_usar": "Na organização dos objetos, o adulto faz tudo ou exige toda a sequência sozinho",
+      "passos_praticos": [
+        "Se movimento difícil: Aproximar ou estabilizar recipiente, seguindo adaptações já orientadas; não fazer exercício motor novo.",
+        "Se sequência confunde: Ficar em uma ação com fim visível.",
+        "Se adulto antecipa toda ação: Esperar uma iniciativa sem reter item essencial.",
+        "Se já tentou ajuda e houve resistência: Perguntar/oferecer outra forma de apoio, sem condução mão-sobre-mão forçada."
+      ],
+      "erros_comuns": [
+        "Risco de queda/engasgo, esforço doloroso ou recusa",
+        "Atividade vira disputa por desempenho",
+        "Não retirar comunicação alternativa, reter necessidades básicas, forçar contato ocular ou inferir crenças internas."
+      ],
+      "atividades_praticas": [
+        "Arrumar a casa do boneco: Objetos grandes de faz de conta e caixa-casa; criança escolhe qual guardar, adulto prepara o acesso e aceita outras ideias. Observar: Escolha e etapa feita com ajuda aceita.",
+        "Montar uma exposição: Selecionar dois desenhos ou objetos seguros para exibir; criança escolhe lugar e adulto realiza fixação que ofereça risco. Observar: Autoria da escolha mesmo quando adulto executa movimento.",
+        "Passeio dos animais: Animais grandes seguros percorrem uma superfície até uma caixa; criança escolhe animal/destino e quanto fazer; adulto ajuda quando solicitado. Observar: Pedido de ajuda e decisão sobre continuidade."
+      ],
+      "crencas_adulto": "Se surgir “autonomia é fazer sem ajuda”, apoiar uma escolha e retirar uma barreira também amplia participação; esta proposta não mede independência nem promete evolução.",
+      "skills_relacionadas": [
+        "autonomia",
+        "comunicacao",
+        "motor"
+      ],
+      "tags": [],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": null,
+      "status": "rascunho",
+      "_lab": {
+        "fonte": "matriz/caderno",
+        "linha": 39,
+        "estadoDeclarado": "Proposta para revisão humana",
+        "ativacaoDeclarada": "Não",
+        "idade": "Não criada faixa numérica por inferência",
+        "id": "Alias editorial de fixture; não UUID de produção"
+      }
+    },
+    {
+      "id": "M11-F06",
+      "titulo": "Guardar a camiseta com ajuda na etapa difícil",
+      "versao_curta": "Participar de uma etapa real de autocuidado com apoio específico, sem exigir independência total.",
+      "versao_conversa": "Deixe uma gaveta baixa, estável e segura aberta, sem risco de tombar ou prender dedos. Entregue a camiseta leve e convide a criança a colocá-la dentro. Ajude na abertura que a família relatou difícil, sem retirar dela a etapa que já realiza.",
+      "quando_usar": "A família pede para guardar a camiseta, mas acaba fazendo tudo pela criança.",
+      "passos_praticos": [
+        "Se a gaveta não é acessível ou segura: Usar cesto baixo estável para receber a camiseta; não pedir que suba em móveis.",
+        "Se a criança não se orienta pela frase: Apontar o local e mostrar uma camiseta sendo colocada; oferecer ajuda, sem mover suas mãos à força."
+      ],
+      "erros_comuns": [
+        "Dor, fadiga, recusa ou aumento de sofrimento.",
+        "Não usar condução física forçada, retirada de necessidades básicas, punição ou exigência de contato visual.",
+        "Não inferir pensamentos, motivação ou capacidade global de uma tentativa."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": "Dúvida a confirmar no relato. Indisponível; exemplo condicional, não demanda observada.\nA tarefa tem partes diferentes. Apoiar a etapa difícil pode preservar a participação na parte que já faz; esta ficha não promete um prazo para independência.",
+      "skills_relacionadas": [
+        "autonomia",
+        "rotina",
+        "motor",
+        "comunicacao"
+      ],
+      "tags": [],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": null,
+      "status": "rascunho",
+      "_lab": {
+        "fonte": "matriz/caderno",
+        "linha": 41,
+        "estadoDeclarado": "Proposta para revisão humana",
+        "ativacaoDeclarada": "Não",
+        "idade": "Não criada faixa numérica por inferência",
+        "id": "Alias editorial de fixture; não UUID de produção"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "CONTROLE-CARTOES",
+      "titulo": "Cartões e materiais para iniciar e retomar atividade",
+      "quando_usar": "Quando a família quer preparar cartões e materiais impressos para iniciar e retomar a rotina.",
+      "versao_conversa": "Esta atividade exige preparar e imprimir cartões e materiais novos. Usar somente se a família quiser e a criança aceitar.",
+      "passos_praticos": [
+        "Preparar cartões e materiais para a atividade de rotina."
+      ],
+      "skills_relacionadas": [
+        "foco",
+        "autonomia",
+        "rotina"
+      ],
+      "tags": [
+        "cartoes",
+        "materiais",
+        "iniciar",
+        "rotina"
+      ],
+      "faixa_etaria_min": 3,
+      "faixa_etaria_max": 12,
+      "versao_curta": "Esta atividade exige preparar e imprimir cartões e materiais novos. Usar somente se a família quiser e a criança aceitar.",
+      "erros_comuns": [],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "status": "rascunho",
+      "peso_relevancia": 0.5,
+      "_lab": {
+        "fonte": "CONTROLE INTEIRAMENTE FICTÍCIO; não pertence ao acervo"
+      }
+    },
+    {
+      "id": "CONTROLE-PREESCOLAR",
+      "titulo": "Mochila da brincadeira: cartões e lembretes para começar",
+      "quando_usar": "Criança de3a6anos escolhe cartões da mochila e começa a guardar a rotina com lembretes.",
+      "versao_conversa": "Proposta fictícia restrita a3–6anos, com cartões infantis para organizar a mochila.",
+      "passos_praticos": [
+        "Usar os cartões da mochila e os lembretes."
+      ],
+      "skills_relacionadas": [
+        "foco",
+        "autonomia",
+        "rotina"
+      ],
+      "tags": [
+        "mochila",
+        "cartoes",
+        "lembretes"
+      ],
+      "faixa_etaria_min": 3,
+      "faixa_etaria_max": 6,
+      "versao_curta": "Proposta fictícia restrita a3–6anos, com cartões infantis para organizar a mochila.",
+      "erros_comuns": [],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "status": "rascunho",
+      "peso_relevancia": 0.5,
+      "_lab": {
+        "fonte": "CONTROLE INTEIRAMENTE FICTÍCIO; não pertence ao acervo"
+      }
+    }
+  ],
+  "manifest": [
+    {
+      "path": "apps/web/src/lib/conhecimento/recuperar.ts",
+      "sha256": "6ff661b2783a952471e28742124d212eef73d87291c9a9ed091813d1a7d21c81"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/aderencia.ts",
+      "sha256": "136f00ae94e31b74e1676bf98fc0d20075124ab4095e8d2613d2c1a749caa854"
+    }
+  ]
+}

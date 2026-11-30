@@ -1,0 +1,96 @@
+{
+  "em": "2026-11-26T17:26:08.118Z",
+  "runId": "lab-passo1-minimo-20261126-r1",
+  "base": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+  "modo": "Somente cópia do módulo no laboratório; nenhum arquivo de apps alterado",
+  "metricas": {
+    "amostras": 30,
+    "aquecimentos": 3,
+    "percentil": "nearest-rank: ceil(p*n)-1",
+    "estimador": "ceil(Array.from(texto).length/4)",
+    "limiteCrescimentoTokensPercent": 10
+  },
+  "oraculosFixadosAntesDeExecutar": true,
+  "arquivos": [
+    {
+      "arquivo": "outputs/bancada-ayla-v03-20261126/entradas-congeladas.json",
+      "sha256": "84a84f635ddc1b4e80c3746a63e0cb308b585154cd073c7e6b3af458f55f004f"
+    },
+    {
+      "arquivo": "outputs/passo1-minimo-proposta-20261126/FIXTURES-E-ORACULOS-PROPOSTOS.json",
+      "sha256": "9c37627b03ebab24fc7c40f4ccfb5ef237cd9362e5b2c415583d2a75603fc164"
+    },
+    {
+      "arquivo": "outputs/bancada-ayla-v03-20261126/resultados.json",
+      "sha256": "314c3563230530cfe4032e9e61b31dcc5358f225fb1487e7b4ab0e9f86fe5882"
+    },
+    {
+      "arquivo": "outputs/bancada-ayla-v03-20261126/executar.mjs",
+      "sha256": "3b6c2ca9d144e965e26b636a4c6a85fe6112fba43aa39fc6d29d6decc4dc312c"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conhecimento/recuperar.ts",
+      "sha256": "6ff661b2783a952471e28742124d212eef73d87291c9a9ed091813d1a7d21c81"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conhecimento/aderencia.ts",
+      "sha256": "136f00ae94e31b74e1676bf98fc0d20075124ab4095e8d2613d2c1a749caa854"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/prompt.ts",
+      "sha256": "4af540a357b26266e110e3c583d169bdf7403753bbae33503aeb206d092c2c2c"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/context.ts",
+      "sha256": "c60dc2b8c1c9d9beaac681da173ef620db98f65f7f6d83b125e624732b268d65"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/orchestrator.ts",
+      "sha256": "af15f5256c2fc03f872436542f805e30035a7b6633bea59ea920a8a418050c7a"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/experimental.ts",
+      "sha256": "13962f88b9c16e0d6fb6959d230dea008d9af64b417394cefcc83ce2b51904dd"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/engine.ts",
+      "sha256": "cda8f0a24c2859aa40a8b95d96ef417e2bed016150ac0fc41ec69f6e4f0da5a2"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/plano.ts",
+      "sha256": "40a122b2eb645b273354de89a97f6c876c097895844a29e13fe30f64e7d63552"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/diretrizes.ts",
+      "sha256": "291f465166858515114a95fa5c155535fee254fadc78a7598505fbebdc833d38"
+    },
+    {
+      "arquivo": "outputs/laboratorio-passo1-minimo-20261126/base/recuperar.ts",
+      "sha256": "6ff661b2783a952471e28742124d212eef73d87291c9a9ed091813d1a7d21c81"
+    },
+    {
+      "arquivo": "outputs/laboratorio-passo1-minimo-20261126/base/aderencia.ts",
+      "sha256": "136f00ae94e31b74e1676bf98fc0d20075124ab4095e8d2613d2c1a749caa854"
+    },
+    {
+      "arquivo": "outputs/laboratorio-passo1-minimo-20261126/candidata/recuperar.ts",
+      "sha256": "a857860598b41d257e3b36950b1eeae320959132f501b49375c0209cc9e792ad"
+    },
+    {
+      "arquivo": "outputs/laboratorio-passo1-minimo-20261126/candidata/aderencia.ts",
+      "sha256": "136f00ae94e31b74e1676bf98fc0d20075124ab4095e8d2613d2c1a749caa854"
+    },
+    {
+      "arquivo": "outputs/laboratorio-passo1-minimo-20261126/executar-laboratorio.mjs",
+      "sha256": "54e922412e9cf167a2c29f2c9e9ea6dcfc43f1845e937b27c94d16fa437c43f8"
+    },
+    {
+      "arquivo": "outputs/laboratorio-passo1-minimo-20261126/ENTRADAS-E-ORACULOS-CONGELADOS.json",
+      "sha256": "198faca296caa791296de7a2a0b91a07286d857865d1556bf81b8135f338c146"
+    },
+    {
+      "arquivo": "outputs/laboratorio-passo1-minimo-20261126/POSITIVOS-V03-CONGELADOS.json",
+      "sha256": "b1856fd6939a57d2a622d37691edb62ae1a4db4a1151a727b1733f53d542fe19"
+    }
+  ]
+}
