@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { calcularCustoTokens, calcularCustoPorChamada } from "./prices";
+import { procedenciaDaFeature } from "./procedencia";
 import { logEvent } from "@/lib/log";
 
 /**
@@ -62,6 +63,23 @@ export async function logarUsoApi(
       custo = calcularCustoTokens(params.model, inputTokens, outputTokens);
     }
 
+    // Procedência registrada na chamada nova, sem reclassificar o histórico.
+    // Estar em Production não basta para afirmar que uma família é real.
+    const execucao = process.env.VERCEL_ENV;
+    const ambienteConhecido = execucao === "preview" || execucao === "production" || execucao === "development";
+    const meta: Record<string, unknown> = { ...params.meta, telemetria_versao: 1 };
+    const procedencia = procedenciaDaFeature(params.feature);
+    if (procedencia && (meta.origem == null || meta.origem === "")) meta.origem = procedencia.origem;
+    if (meta.canal == null || meta.canal === "") {
+      const canal = meta.origem === "simulador" ? "demo" : procedencia?.canal;
+      if (canal) meta.canal = canal;
+    }
+    if (ambienteConhecido) {
+      meta.ambiente_execucao = execucao;
+      const testeDeclarado = ["teste", "qa", "preview"].includes(String(meta.ambiente ?? ""));
+      if (execucao === "preview" || !testeDeclarado) meta.ambiente = execucao;
+    }
+
     const { error } = await supabase.from("api_calls").insert({
       family_account_id: params.family_account_id ?? null,
       provider: params.provider,
@@ -70,7 +88,7 @@ export async function logarUsoApi(
       input_tokens: inputTokens,
       output_tokens: outputTokens,
       custo_usd: custo,
-      meta: params.meta ?? null,
+      meta,
     });
 
     if (error) await naoGravou(params, error.message);

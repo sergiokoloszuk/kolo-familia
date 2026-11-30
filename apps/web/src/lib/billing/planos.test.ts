@@ -512,3 +512,23 @@ describe("nenhum número comercial volta a viver em texto", () => {
     expect(ofensores).toEqual([]);
   });
 });
+
+describe("Preview não chama o Stripe", () => {
+  it("não lê price, não grava planos_sync_falhou e o checkout continua fechado", async () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    try {
+      priceRetrieve.mockClear();
+      logEventMock.mockClear();
+      const info = await lerPlanoNoStripe("mensal");
+      expect(info.ok).toBe(false);
+      expect(info.problema).toMatch(/Preview não consulta o Stripe/);
+      const r = await sincronizarPlanos({ from() { throw new Error("banco"); } } as never);
+      expect(r).toEqual({ atualizados: [], problemas: [] });
+      expect(priceRetrieve).not.toHaveBeenCalled();
+      expect(logEventMock).not.toHaveBeenCalled();
+      await expect(exigirPlanoCobravel("anual")).rejects.toThrow(/Preview não consulta o Stripe/);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+});

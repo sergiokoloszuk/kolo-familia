@@ -1,5 +1,15 @@
 # Conferência do catálogo de produção
 
+PUBLICAÇÃO CONFIRMADA: commit `5a9bc579ef273a6e8e70d9863023e05ee688c7da`,
+deployment `Az6aJ3Wdj9nT3BBbw144QgwatzR6`, Ready, Production,
+`app.kolofamilia.com.br`, confirmado às 16h28 BRT em 29/11/2026. As referências
+a publicação pendente nas seções anteriores registram o estado histórico.
+Prova visual `vercel-producao-5a9bc579.jpg`. Quatro GETs sem login retornaram
+HTTP 200 para Lúdico, Plano V5.1, Estratégias e Diário. A validação autenticada
+será feita por Karina em sua família. Nenhum teste com gravação em registros
+familiares foi feito pelo agente. Nenhum gate foi encerrado como consequência
+automática desse deployment.
+
 ATUALIZAÇÃO POSTERIOR: os dois SQLs foram aplicados e conferidos em produção
 após confirmação explícita de Karina. A seção de inspeção abaixo preserva o
 estado anterior. A RPC tem dez parâmetros, SECURITY INVOKER e execução

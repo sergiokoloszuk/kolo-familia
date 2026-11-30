@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getStripeClient, STRIPE_PRICE, type PlanoTipo } from "@/lib/stripe/client";
 import { logEvent, logServerError } from "@/lib/log";
+import { ambientePreview } from "./preview-stripe";
 
 /**
  * NENHUM SEGREDO ENTRA NO LOG, nem por acidente.
@@ -116,6 +117,13 @@ export async function lerPlanoNoStripe(plano: PlanoTipo): Promise<PlanoNoStripe>
     ok: false,
     problema: null,
   };
+
+  if (ambientePreview()) {
+    return {
+      ...base,
+      problema: "Preview não consulta o Stripe. O preço mostrado, se houver, é o espelho já gravado.",
+    };
+  }
 
   if (!priceId) {
     return { ...base, problema: `STRIPE_PRICE_ID_${plano.toUpperCase()} não está configurada.` };
@@ -327,6 +335,9 @@ export type ResultadoSincronizacao = {
  * apagar o último valor bom que as telas ainda estão mostrando. Ele vira aviso.
  */
 export async function sincronizarPlanos(admin: AdminClient): Promise<ResultadoSincronizacao> {
+  if (ambientePreview()) {
+    return { atualizados: [], problemas: [] };
+  }
   const doStripe = await lerPlanosNoStripe();
   const atualizados: PlanoTipo[] = [];
   const problemas: string[] = [];
