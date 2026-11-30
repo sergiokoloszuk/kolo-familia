@@ -1792,6 +1792,32 @@ Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
   **Ainda não baixar:** publicação do aplicativo e teste humano de geração,
   reabertura, retry e troca de criança continuam pendentes. A aplicação do SQL
   não é prova de funcionamento ponta a ponta.
+- **Aplicativo publicado em 29/11/2026 às 16h28 BRT.** Commit
+  `5a9bc579ef273a6e8e70d9863023e05ee688c7da`, deployment Vercel
+  `Az6aJ3Wdj9nT3BBbw144QgwatzR6`, Ready, ambiente Production e domínio
+  `app.kolofamilia.com.br` conferidos na interface. O pacote inclui o Lúdico,
+  Plano V5.1 e menu Home/Perfil/Plano/Evolução/Lúdico. Foram preservados os
+  arquivos comerciais da base `5e160b82`; o WhatsApp e a demo não receberam
+  a candidata de voz. Testes locais relacionados: **288 passaram**. Build e
+  TypeScript passaram com valores fictícios do CI. O lint dos arquivos
+  alterados mantém cinco erros e um aviso em trechos preexistentes.
+  Prova visual local `outputs/liberacao-20261129/vercel-producao-5a9bc579.jpg`.
+  As quatro rotas públicas consultadas retornaram HTTP 200 sem login. Isso
+  não substitui o teste autenticado da família. **Manter em validação:**
+  Karina realizará os testes reais em sua família. Evolução integrada,
+  memória transversal e WhatsApp gravando V5.1 continuam fora da prova.
+- **Reprovação de abrangência e visual por Karina após a publicação
+  (29/11/2026).** O pacote `5a9bc579` disponibilizou seis entradas e
+  reaproveitou as telas antigas, sem entregar a direção visual integral do
+  `ludico5.html` nem as atividades previstas nos 17 módulos do plano P2.
+  O timer do print é o anel de reserva de `timer-client.tsx`; os três vídeos
+  apontados no componente não existem em `public/video` (somente `.gitkeep`).
+  Não considerar o Lúdico5 completo ou visualmente aprovado em produção.
+  O plano de 36 itens/17 módulos foi recuperado em
+  `C:/Users/karin/.codex/visualizations/2026/11/23/01a2072a-7294-7d60-9ffa-553f2e30788b/p2-auditoria-cruzada-20261127/PLANO-COMPLETO-36-17.md`.
+  O HTML original não foi encontrado em Downloads, attachments ou worktrees.
+  A busca pelo conector Drive falhou na inicialização. Recuperar o HTML/link
+  original para conferir fidelidade visual antes da correção das telas.
 
 - **Incidente real e causa raiz do zero cartão da Manu (16/11/2026).** A
   rotina `804ca251-fbc8-4d79-9e28-2800e9ed139f`, tema Cozinha e cinco passos,
@@ -6788,6 +6814,23 @@ STATUS: **PUBLICADA · CTA BASE44 E PROVA DE NOVOS CADASTROS PENDENTES** · Aber
 - **CRITÉRIO DE CONCLUSÃO:** código publicado e comprovado no domínio principal;
   CTA da Base44 preserva UTMs recebidas e só usa `base44` quando não existe canal;
   novos cadastros controlados provam pago, direto, indicação e landing sem UTM.
+
+- **30/11/2026 — correções de Admin/tráfego preparadas, ainda sem Preview.**
+  Branch `codex/admin-trafego-previa-20261130`, commit `23a9fe34`, base de
+  produção `5a9bc579`. Os 11 arquivos do manifesto de 29/11 foram conferidos
+  por SHA/bytes; CRM, Público e dependências de Analytics conciliados sem
+  alterar Stripe, webhooks, banco, Plano ou Lúdico. Rodada específica atual:
+  73/73 testes, build webpack, typecheck e lint focal aprovados. Relatório e
+  inventário em `outputs/admin-fechamento-20261130/`. O pacote oferece filtro
+  QA somente no Preview, linhas fixas de custo por recurso/canal, tokens,
+  origem não confirmada e CRM agregado. Não baixar por prova local.
+  Faltam deployment isolado, acesso de QA, reteste humano e latência real do
+  Admin. A CLI da Vercel está desconectada; a autenticação está aguardando
+  confirmação. As três variáveis exclusivas do banco de testes continuam
+  restritas à branch `codex/dashboard-demo-20261201`, sem modificação.
+  Consultas herdadas sem paginação, erros ignorados em `familiasInternas` e
+  `salvarBudget` e correlação demo→conta seguem lacunas; esta entrega não
+  comprova medição completa de conversão nem altera o fluxo de pagamentos.
 
 ---
 
