@@ -5,7 +5,7 @@ import { createServiceRoleClient } from "@/lib/supabase/server";
 import { capitalizarNome } from "@/lib/nome";
 import { assinaturaLiberada } from "@/lib/auth/assinatura";
 import { BloquearBtn } from "./bloquear-btn";
-import { resumoTrialAdmin } from "@/lib/admin/resumo-trial";
+import { descricaoTrialAdmin, resumoTrialAdmin } from "@/lib/admin/resumo-trial";
 
 /**
  * Famílias / Leads — lista única com origem, momento do trial, e se assinou.
@@ -153,14 +153,12 @@ export default async function AdminFamiliasPage() {
           : status === "trialing"
             ? "trial vencido, mas liberado"
             : `status ${status} liberado`;
-    const resumoTrial = trialEnds
-      ? resumoTrialAdmin({
+    const resumoTrial = resumoTrialAdmin({
           inicioPadrao: f.created_at as string,
           fim: trialEnds,
           hoje,
           participacaoBlackFriday: participacaoBfPorFam.get(id) ?? null,
-        })
-      : null;
+        });
     const diasUsados = resumoTrial?.diasUsados ?? 1;
     const diasRestantes = resumoTrial?.diasRestantes ?? null;
     const duracaoTrial = resumoTrial?.duracaoDias ?? null;
@@ -192,7 +190,8 @@ export default async function AdminFamiliasPage() {
       nome: nome ? capitalizarNome(nome) : null,
       email,
       status,
-      trialing: status === "trialing",
+      trialing: status === "trialing" && resumoTrial.regime === "historico",
+      trial: resumoTrial,
       diasUsados,
       diasRestantes,
       duracaoTrial,
@@ -215,7 +214,7 @@ export default async function AdminFamiliasPage() {
   linhas.sort((a, b) => Number(b.irregular) - Number(a.irregular));
 
   const total = linhas.length;
-  const emTrial = linhas.filter((l) => l.status === "trialing").length;
+  const emTrial = linhas.filter((l) => l.trialing).length;
   const assinantes = linhas.filter((l) => l.status === "active").length;
   const irregulares = linhas.filter((l) => l.irregular);
 
@@ -227,7 +226,7 @@ export default async function AdminFamiliasPage() {
           Famílias <em className="not-italic text-brand-purple">e leads</em>
         </h1>
         <p className="mt-2 max-w-2xl text-muted-foreground">
-          Quem entrou, em que ponto do período de teste está, quem já assinou e de onde
+          Quem entrou, o prazo histórico individual quando aplicável, quem já assinou e de onde
           veio. {total} família(s) · {emTrial} em trial · {assinantes} assinante(s).
         </p>
       </header>
@@ -299,26 +298,11 @@ export default async function AdminFamiliasPage() {
                 <td className="px-4 py-3 text-muted-foreground">{l.email ?? "—"}</td>
                 <td className="px-4 py-3">
                   <Badge variant={STATUS_VARIANT[l.status] ?? "outline"}>
-                    {STATUS_LABEL[l.status] ?? l.status}
+                    {l.trial.regime === "sem_trial" && l.status === "trialing" ? "Cadastro sem assinatura ativa (registro legado)" : STATUS_LABEL[l.status] ?? l.status}
                   </Badge>
                 </td>
                 <td className="px-4 py-3 text-muted-foreground">
-                  {l.trialInfo ? (
-                    <span
-                      className={
-                        l.venceHoje
-                          ? "font-medium text-brand-purple"
-                          : l.venceu
-                            ? "font-medium text-destructive"
-                            : ""
-                      }
-                    >
-                      {l.trialing && l.duracaoTrial && `dia ${l.diasUsados}/${l.duracaoTrial} · `}
-                      {l.trialInfo}
-                    </span>
-                  ) : (
-                    "—"
-                  )}
+                  {descricaoTrialAdmin(l.trial)}
                 </td>
                 <td className="px-4 py-3">
                   {l.liberado ? (

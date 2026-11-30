@@ -1,3 +1,4 @@
+import { descricaoTrialAdmin, resumoTrialAdmin } from "@/lib/admin/resumo-trial";
 import { createServiceRoleClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import {
@@ -36,6 +37,7 @@ function mensagemDaFase(fase: FaseTrial, f: JornadaAdminFamilia): string | null 
   const mae = primeiroNome(f.nomeMae === "—" ? "" : f.nomeMae) || "oi";
   const c = f.nomeCrianca ? primeiroNome(f.nomeCrianca) : "seu filho(a)";
   const d = (f.dor ?? "a situação que você me contou").toLowerCase();
+  if (f.trial?.regime === "sem_trial" && (fase === "oportunidade" || fase === "expirado")) return `Oi, ${mae}! Quer continuar contando com a Kolo na rotina com ${c}? Posso te ajudar a encontrar a assinatura.`;
   switch (fase) {
     case "cadastrou":
     case "ativou_teste":
@@ -74,9 +76,9 @@ export default async function AdminJornadaPage({
   return (
     <div className="flex flex-col gap-8">
       <header>
-        <h1 className="font-heading text-2xl text-foreground">Jornada do Trial</h1>
+        <h1 className="font-heading text-2xl text-foreground">Jornada das famílias</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Em que fase cada família está — com nome e contato, pra você mandar uma mensagem
+          Entradas até 30/11/2026 mantêm a projeção histórica de 15 dias desde a entrada. A partir de 01/12/2026, assinatura direta, sem período gratuito. Os prazos registrados não são alterados. Em que fase cada família está — com nome e contato, pra você mandar uma mensagem
           personalizada.
         </p>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -143,7 +145,7 @@ export default async function AdminJornadaPage({
                           )}
                         </td>
                         <td className="px-3 py-2 text-muted-foreground">{dataBR(f.criadoEm)}</td>
-                        <td className="px-3 py-2 text-muted-foreground">{f.diaTrial}/7</td>
+                        <td className="px-3 py-2 text-muted-foreground">{descricaoTrialAdmin(f.trial ?? resumoTrialAdmin({ inicioPadrao: f.criadoEm, hoje: new Date() }))}</td>
                         <td className="px-3 py-2 text-muted-foreground">
                           {f.origemCanal}
                           {(f.campanha || f.criativo) && (

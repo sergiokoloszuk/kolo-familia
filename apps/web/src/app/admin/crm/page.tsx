@@ -1,3 +1,4 @@
+import { descricaoTrialAdmin } from "@/lib/admin/resumo-trial";
 import Link from "next/link";
 import { createServiceRoleClient } from "@/lib/supabase/server";
 import { ehAdmin } from "@/lib/auth/require-admin";
@@ -30,7 +31,7 @@ function LinhaLead({ l, isAdmin }: { l: RadarLead; isAdmin: boolean }) {
         )}
       </td>
       <td className="px-3 py-2 text-muted-foreground">
-        {l.faseLabel} · dia {l.diaTrial}/7
+        {l.faseLabel}{l.trial ? ` · ${descricaoTrialAdmin(l.trial)}` : ""}
       </td>
       <td className="px-3 py-2">
         {l.temPlano ? (

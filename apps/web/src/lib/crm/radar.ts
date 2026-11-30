@@ -1,3 +1,4 @@
+import type { ResumoTrialAdmin } from "@/lib/admin/resumo-trial";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { carregarJornadaTrial, type FaseTrial } from "@/lib/analytics/jornada";
 
@@ -20,6 +21,7 @@ export type RadarLead = {
   fase: FaseTrial;
   faseLabel: string;
   diaTrial: number;
+  trial?: ResumoTrialAdmin;
   aylaMsgs: number;
   aylaUltima: string | null;
   emAbordagem: boolean;
@@ -129,6 +131,7 @@ export async function carregarRadarCrm(admin: SupabaseClient): Promise<RadarData
       fase: f.fase,
       faseLabel: j.fases[f.fase]?.label ?? f.fase,
       diaTrial: f.diaTrial,
+      trial: f.trial,
       aylaMsgs: ayla.n,
       aylaUltima: ayla.ultima,
       emAbordagem: crm.em,

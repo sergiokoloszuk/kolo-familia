@@ -8,6 +8,7 @@ export type TurnoQualidade = {
   papel: PapelTurno;
   texto: string;
   skills?: string[] | null;
+  skillsSemRastro?: boolean;
 };
 
 export type FeedbackMae = { nota?: number | null; texto?: string | null };
@@ -66,11 +67,14 @@ export function avaliarConversa(conversa: ConversaParaAvaliar): ItemQualidade[] 
 
   const skillsInformadas = conversa.turnos.some((t) => Array.isArray(t.skills));
   const skills = conversa.turnos.flatMap((t) => t.skills ?? []);
-  const skillItem: ItemQualidade = !skillsInformadas
+  const metadadosIlegiveis = conversa.turnos.some(t => t.skillsSemRastro);
+  const skillItem: ItemQualidade = metadadosIlegiveis
+    ? { pilar: "Skills", estado: "pendente", evidencia: (skills.length ? `Identificadores/nomes técnicos registrados: ${skills.join(", ")}. ` : "") + "SEM RASTRO para metadados de skill não reconhecidos. Não equivale a consulta vazia nem comprova aplicação.", real: false }
+    : !skillsInformadas
     ? { pilar: "Skills", estado: "pendente", evidencia: "Este canal não grava skills_acionadas.", real: true }
     : skills.length === 0
       ? { pilar: "Skills", estado: "atencao", evidencia: "skills_acionadas veio vazio.", real: true }
-      : { pilar: "Skills", estado: "atencao", evidencia: `IDs registrados: ${skills.slice(0, 6).join(", ")}. Registro não comprova pertinência, conteúdo entregue ao modelo ou aplicação na resposta.`, real: true };
+      : { pilar: "Skills", estado: "atencao", evidencia: `Identificadores/nomes técnicos registrados: ${skills.slice(0, 6).join(", ")}. Registro não comprova pertinência, conteúdo entregue ao modelo ou aplicação na resposta.`, real: true };
 
   const seguranca: ItemQualidade = ayla.length === 0
     ? { pilar: "Segurança", estado: "pendente", evidencia: "Sem fala da Ayla para conferir os vetos do código.", real: true }
