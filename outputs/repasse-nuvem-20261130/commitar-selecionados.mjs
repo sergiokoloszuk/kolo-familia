@@ -4,10 +4,12 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 const root=process.cwd();
 const data=JSON.parse(fs.readFileSync('outputs/repasse-nuvem-20261130/PLANO-COMMITS.json','utf8'));
-const results=[];
+const onlyBranch=process.argv[2]??null;
+const results=onlyBranch&&fs.existsSync('outputs/repasse-nuvem-20261130/COMMITS-LOCAIS.json')?JSON.parse(fs.readFileSync('outputs/repasse-nuvem-20261130/COMMITS-LOCAIS.json','utf8')).results:[];
 const invoke=(cwd,args,options={})=>execFileSync('git',['-c','core.autocrlf=false','-c','core.quotepath=false','-C',cwd,...args],{encoding:'utf8',maxBuffer:150*1024*1024,windowsHide:true,stdio:['pipe','pipe','pipe'],...options});
 const call=(cwd,args,options={})=>invoke(cwd,args,options).trimEnd();
 for(const plan of data.plans){
+ if(onlyBranch&&plan.branch!==onlyBranch)continue;
  if(plan.branch==='main'||!plan.branch.startsWith('codex/'))throw Error('Destino proibido');
  const headNow=call(plan.cwd,['rev-parse','HEAD']);if(plan.mode==='advance-local-branch'&&headNow!==plan.base)throw Error(`HEAD mudou: ${plan.branch}`);
  const taskDir=fs.mkdtempSync(path.join(os.tmpdir(),'kolo-handoff-index-'));
@@ -46,6 +48,7 @@ for(const plan of data.plans){
    const deleted=paths.filter(p=>!represented.has(p)).map(p=>`0 0000000000000000000000000000000000000000\t${p}\0`).join('');
    invoke(plan.cwd,['update-index','-z','--index-info'],{input:finalEntries+deleted});
   }
+  const oldResult=results.findIndex(r=>r.branch===plan.branch);if(oldResult>=0)results.splice(oldResult,1);
   results.push({branch:plan.branch,sha,base:plan.base,stagedCommit,files:paths.length,cwd:plan.cwd,mode:plan.mode,pushed:false});
   fs.writeFileSync('outputs/repasse-nuvem-20261130/COMMITS-LOCAIS.json',JSON.stringify({date:'2026-11-30',results},null,2));
   console.log(JSON.stringify({branch:plan.branch,sha,files:paths.length}));

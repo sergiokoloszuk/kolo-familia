@@ -28873,6 +28873,491 @@
           "line": 146
         }
       ]
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-c1-formato-ensaio-2026-10-12.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-aceite-formato-2026-10-09.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-audio-2026-10-09.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-audio-2026-10-09.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-audio-devolutiva-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-audio-turno-modelo-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-botao-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-botao-brincar-modelo-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-botao-crencas-modelo-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-botao-repetido-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-comunicacao-crencas-2026-10-09.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-contexto-silencio-2026-10-09.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-decisoes-dificeis-2026-10-09.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-dois-filhos-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-dois-filhos-ambiguidade-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-estatico-2026-10-09.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-falhas-identidade-2026-10-09.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-links-2026-10-09.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-links-2026-10-09.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-menu-turno-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-menu-turno-modelo-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-menu-um-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-perfil-adulto-sono-2026-10-09.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-perfil-adulto-sono-2026-10-09.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-quatro-portas-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-replay-2026-10-09.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-retornos-2026-10-09.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-risco-2026-10-09.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-risco-2026-10-09.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-rotina-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-tarefa-erro-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-antes-tarefas-contrastes-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-baseline-lacunas-2026-10-09.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-baseline-lacunas-2026-10-09.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-baseline-links-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-baseline-semanal-2026-10-10.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-baseline-telemetria-2026-10-09.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-baseline-telemetria-2026-10-09.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-baseline-templates-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-baseline-utilidade-admin-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-caminhos-estaticos-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-contrato-correlacao-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-corpus-antes-cobertura-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-cron-inventario-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-dot-procedencia-2026-10-11.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-falhas-latencia-72h-2026-10-11.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-fotografia-2026-10-10.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-fotografia-operacional-parcial-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-g0-decisao-proposta-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-g0-g1-checkpoint-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-g0-instrumentacao-minima-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-g0-leitura-operacional-2026-10-11.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-g0-suficiencia-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-g1-corpus-menu-2026-10-11.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-g1-quatro-portas-crosswalk-2026-10-11.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-g1-temas-onboarding-2026-10-11.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-matriz-cobertura-2026-10-09.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-pends-g0-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-populacao-admin-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-populacao-web-artefatos-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-primeira-jornada-antes-depois-2026-10-09.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-prs-ci-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-resolucao-links-antes-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-conversa-continua-vinculo-turno-envio-2026-10-10.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/ayla-logs-privacidade-2026-10-11.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/black-friday-ativacao-producao-2026-10-30.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/black-friday-backup-restauracao-2026-10-29.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/boas-praticas-ativas-2026-09-18.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/catalogo-skills-ativo-2026-09-18.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/conversa-continua-missao-1-reconciliacao-2026-10-08.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/pend209-continuidade-2-turnos-2026-09-20.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/pend209-continuidade-local-2026-09-19.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/pend209-correcao-tablet-2026-09-19.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/pend209-gate2-2026-09-24.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/pend209-geracao-2026-09-19.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/pend209-geracao-efeito-2026-09-19.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/pend209-respostas-geracao-corrigida-2026-09-19.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/pend209-respostas-geracao-efeito-2026-09-19.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/pend209-respostas-tablet-corrigido-2026-09-19.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/pend209-tentativas-v2-qa-controlado-2026-09-20.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/pend209-traces-reais-2026-09-19.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/pend209-traces-tablet-corrigido-2026-09-19.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/pend209-validacao-real-2026-09-19.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/pos-conhecimento-producao-perfil-2026-09-24.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/pos-conhecimento-producao-regressao-pend209-2026-09-24.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/pos-conhecimento-producao-seis-casos-2026-09-24.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+      "path": "docs/auditorias/trace-recuperacao-curta-2026-09-18.json",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Users/karin/.codex/visualizations/2026/09/24/01a0d407-59f7-7af2-b5be-a8e8e721179e/acolhimento-release",
+      "path": "docs/auditorias/acolhimento-2026-09-29.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Users/karin/.codex/visualizations/2026/09/24/01a0d407-59f7-7af2-b5be-a8e8e721179e/historia-pendente",
+      "path": "docs/auditorias/ayla-experiencia-agencia-2026-09-26.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Users/karin/.codex/visualizations/2026/09/24/01a0d407-59f7-7af2-b5be-a8e8e721179e/historia-pendente",
+      "path": "docs/auditorias/repertorio-brincadeira-ab-2026-09-27.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Users/karin/.codex/worktrees/ayla-acolhimento-20261118/Kolo Família",
+      "path": "docs/auditorias/ayla-entrega-2026-11-18.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Users/karin/.codex/worktrees/ayla-acolhimento-20261118/Kolo Família",
+      "path": "docs/auditorias/ayla-conversas-seis-semanas-2026-11-19.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Users/karin/.codex/worktrees/ayla-catalogo-objetivos/Kolo Família",
+      "path": "docs/auditorias/ayla-catalogo-objetivos-2026-10-30.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Users/karin/.codex/worktrees/ayla-conversa-manual-20261123/Kolo Família",
+      "path": "apps/web/src/lib/ayla/caso-juliana-daniel.test.ts",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Users/karin/.codex/worktrees/ayla-conversa-manual-20261123/Kolo Família",
+      "path": "apps/web/src/lib/ayla/sujeito-samara.test.ts",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Users/karin/.codex/worktrees/ayla-qualidade-brincadeiras/Kolo Família",
+      "path": "docs/auditorias/ayla-entrega-conversa-2026-10-25.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
+    },
+    {
+      "cwd": "C:/Users/karin/.codex/worktrees/campanha-novembro-15-dias/Kolo Família",
+      "path": "docs/analises/campanha-15-dias-falas-para-validacao.md",
+      "reason": "laudo histórico ou caso identificado sem desidentificação comprovada; preservado local"
     }
   ]
 }
