@@ -274,7 +274,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-259](#pend-259) | Demonstração única da Ayla na landing (20 min, código no WhatsApp, resumo, 1 por número) | P1 | PARCIAL — código em produção (3b9f53a4), desligado; falta aplicar a 0101, ligar DEMO_AYLA_HABILITADA, ativar o documento e integrar a landing |
 | [PEND-261](#pend-261) | Duas migrações de branches diferentes disputam o número 0098 | P1 | BLOQUEADO |
 | [PEND-262](#pend-262) | A branch de Admin importa Atribuição em arquivos que não estão no destino certo | P1 | ARQUIVOS NO DESTINO · PREVIEW AINDA SEM PROVA |
-| [PEND-263](#pend-263) | Preview da Vercel falha em commits fora de main e o log não foi lido | P1 | BLOQUEADO |
+| [PEND-263](#pend-263) | Preview da Vercel falha em commits fora de main e o log não foi lido | P1 | CAUSA NO CÓDIGO · PREVIEW DESTA BRANCH AINDA NÃO PRONTO |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -11735,7 +11735,7 @@ STATUS: **ARQUIVOS NO DESTINO · PREVIEW AINDA SEM PROVA** · Aberta em: 2026-11
 ### PEND-263
 **Preview da Vercel falha em commits fora de main e o log não foi lido**
 Bloco: **H · Governança** · Prioridade: **P1**
-STATUS: **BLOQUEADO** · Aberta em: 2026-11-30
+STATUS: **CAUSA NO CÓDIGO · PREVIEW DESTA BRANCH AINDA NÃO PRONTO** · Aberta em: 2026-11-30
 
 - **Problema:** o status do GitHub para `887a0c228c44a2636a2e6d084571b46cfbffa5db`
   está `failure`, contexto Vercel, com o texto para rodar
@@ -11757,12 +11757,13 @@ STATUS: **BLOQUEADO** · Aberta em: 2026-11-30
   placeholders do CI, levou mais de um minuto e saiu 0. O intervalo curto
   não prova a causa; mostra que o painel encerrou antes de um build
   webpack completo como o daqui.
-- **Bloqueio:** alguém com acesso ao projeto `kolo-familia-web` precisa ler
-  o log desse deployment. Esta ficha não afirma a causa. Não há token
-  `VERCEL_TOKEN` nesta sessão, e a API de deployments do GitHub não
-  devolveu linha para esta branch.
-- **Critério de conclusão:** o erro do log está registrado, e um Preview de
-  branch que não é `main` fica Ready. Não promover a produção daqui.
+- **Causa, 30/11/2026:** não era configuração do painel. `conferirAcessoAoPlano`
+  em `apps/web/src/lib/plano-v51/acesso.ts` lançava durante o prerender
+  quando `VERCEL_ENV=preview`. O commit `3bae8abe` chama `connection()`
+  antes desse `throw`, e `4b5aa4e5` está em `integration/publicacao-20261201`
+  (PR #176). O log da Vercel desta sessão continua não lido.
+- **Esta branch** foi rebaseada em `4b5aa4e5`. O Preview Ready dela é a
+  prova que falta. Não promover a produção daqui.
 
 **Proximo ID livre: PEND-264. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
