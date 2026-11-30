@@ -1,0 +1,74 @@
+.heroImage {
+  animation: hero-breathe 18s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+.heroGlow {
+  animation: glow-drift 9s ease-in-out infinite alternate;
+}
+
+.floatingCardPrimary {
+  animation: card-float 6s ease-in-out infinite;
+}
+
+.floatingCardSecondary {
+  animation: card-float 7.5s ease-in-out 0.8s infinite reverse;
+}
+
+.spark {
+  animation: spark-pulse 4.8s ease-in-out infinite;
+}
+
+@keyframes hero-breathe {
+  from {
+    transform: scale(1.01);
+  }
+  to {
+    transform: scale(1.065);
+  }
+}
+
+@keyframes glow-drift {
+  from {
+    opacity: 0.32;
+    transform: translate3d(-2%, 1%, 0) scale(0.96);
+  }
+  to {
+    opacity: 0.58;
+    transform: translate3d(4%, -3%, 0) scale(1.08);
+  }
+}
+
+@keyframes card-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes spark-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroImage,
+  .heroGlow,
+  .floatingCardPrimary,
+  .floatingCardSecondary,
+  .spark {
+    animation: none;
+    transform: none;
+  }
+}
+

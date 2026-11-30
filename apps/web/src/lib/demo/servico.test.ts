@@ -10,7 +10,7 @@ import type { EntradaConversacional } from "@/lib/ia/provider";
  *   · código só sai para dados válidos, com cooldown e teto de reenvios;
  *   · o código não aparece em retorno, log nem banco (só o hash);
  *   · confirmação abre 20 minutos; número confirmado não faz outra;
- *   · conversa usa Core + condução do Admin; sem condução ativa não abre;
+ *   · conversa usa o núcleo compartilhado; documento antigo não interfere;
  *   · teto de mensagens e de tempo;
  *   · resumo sai UMA vez, para o número confirmado, com o link de cadastro;
  *   · a simulação do Admin não grava nada e não envia nada.
@@ -32,6 +32,7 @@ const {
   simularNoAdmin,
 } = await import("./servico");
 const { MAX_TURNOS, DURACAO_MIN, hash, whatsappParaE164, validarDados, estadoDaSessao } = await import("./regras");
+const { nucleoConducao, ABERTURA_CONVERSA } = await import("@/lib/conducao/diretrizes");
 
 type Envio = { phoneE164: string; texto: string };
 
@@ -46,6 +47,7 @@ function deps(extra: Partial<{ falharEnvio: boolean; falharModelo: boolean }> = 
     enviarWhatsApp: async (p: Envio) => {
       if (extra.falharEnvio) throw new Error("zapi fora");
       envios.push(p);
+      return { messageId: `qa-envio-${envios.length}` };
     },
     gerar: async (e: EntradaConversacional) => {
       prompts.push(e);
@@ -93,6 +95,97 @@ beforeEach(() => {
     { chave: "core", versao: 9, status: "ativo", conteudo: "CORE-DA-AYLA" },
     { chave: "demonstracao", versao: 2, status: "ativo", conteudo: "CONDUCAO-DA-KARINA" },
   ]);
+});
+
+describe("candidata integrada — contrato autorizado 29/11", () => {
+  it("transporte QA marca simulação sem código no retorno/log e sem afirmar WhatsApp enviado", async () => {
+    const r = await pedirCodigo({ ...deps(), enviosSimulados: true }, PESSOA);
+    expect(r).toMatchObject({ ok: true, simulado: true });
+    expect(r).not.toHaveProperty("codigo");
+    expect(logs.some(l => l.kind === "demo_codigo_enviado")).toBe(false);
+    expect(logs.some(l => l.kind === "demo_codigo_simulado")).toBe(true);
+    expect(JSON.stringify(logs)).not.toContain(codigoEnviado());
+  });
+
+  it("resumo QA fica na tela, nunca carimba envio físico e não regenera numa repetição", async () => {
+    const { token } = await demoConfirmada();
+    await conversar(deps(), { token, texto: "Dormir está difícil." });
+    const antes = prompts.length;
+    const d = { ...deps(), enviosSimulados: true };
+    const r = await encerrar(d, { token, linkCadastro: "/signup?de=demonstracao" });
+    expect(r).toMatchObject({ ok: true, resumo: "• Vocês falaram da hora de dormir.", resumoEnviado: false, resumoSimulado: true });
+    expect(db.linhas("demonstracoes_ayla")[0].resumo_enviado_em).toBeNull();
+    expect(logs.some(l => l.kind === "demo_resumo_enviado")).toBe(false);
+    expect(logs.some(l => l.kind === "demo_resumo_simulado")).toBe(true);
+    const repetido = await encerrar(d, { token, linkCadastro: "/signup?de=demonstracao" });
+    expect(repetido).toMatchObject({ ok: true, resumoEnviado: false, resumoSimulado: true });
+    expect(prompts.length - antes).toBe(1);
+  });
+  it("usa o núcleo compartilhado sem Core, documento ou rascunho antigos", async () => {
+    db.tabelas.set("ayla_documentos", []);
+    const r = await simularNoAdmin(deps(), { historico: [], texto: "Quero entender a rotina." });
+    expect(r).toMatchObject({ ok: true, origem: "integrada", versao: null });
+    expect(prompts[0].system).toContain(nucleoConducao());
+    expect(prompts[0].system).not.toContain("CONDUCAO-DA-KARINA");
+    expect(prompts[0].system).toContain("não grava Perfil");
+  });
+
+  it("bloqueia na terceira tentativa incorreta, sem exigir outras duas", async () => {
+    const p = await pedirCodigo(deps(), PESSOA);
+    if (!p.ok) throw Error("pedido fictício falhou");
+    const errado = codigoEnviado() === "000000" ? "111111" : "000000";
+    const motivos = [];
+    for (let i = 0; i < 3; i++) motivos.push(await confirmarCodigo(deps(), { demoId: p.demoId, codigo: errado }));
+    expect(motivos).toEqual([{ ok: false, motivo: "codigo_errado" }, { ok: false, motivo: "codigo_errado" }, { ok: false, motivo: "max_tentativas" }]);
+  });
+
+  it("incerteza de risco recebe uma pergunta determinística, sem BP nem modelo", async () => {
+    const r = await simularNoAdmin(deps(), { historico: [], texto: "Acho que ele desmaiou." });
+    expect(r.ok).toBe(true);
+    expect(prompts).toHaveLength(0);
+    if (r.ok) expect(r.resposta).toMatch(/agora|acontecendo/);
+  });
+
+  it("envio resolvido sem messageId não afirma que o código foi enviado", async () => {
+    const r = await pedirCodigo({ ...deps(), enviarWhatsApp: async () => ({ messageId: null }) }, PESSOA);
+    expect(r).toEqual({ ok: false, motivo: "envio_falhou" });
+  });
+
+  it("devolve o resumo textual na tela sem adicionar chamada ao modelo", async () => {
+    const { token } = await demoConfirmada();
+    await conversar(deps(), { token, texto: "Dormir está difícil." });
+    const antes = prompts.length;
+    const r = await encerrar(deps(), { token, linkCadastro: "https://example.invalid/signup" });
+    expect(r).toMatchObject({ ok: true, resumo: "• Vocês falaram da hora de dormir.", resumoEnviado: true });
+    expect(prompts.length - antes).toBe(1);
+  });
+
+  it("a abertura compartilhada entra só antes da primeira resposta, sem limitar a continuidade", async () => {
+    const { token } = await demoConfirmada();
+    await conversar(deps(), { token, texto: "Dormir está difícil." });
+    await conversar(deps(), { token, texto: "Isso começou esta semana." });
+    expect(prompts[0].system).toContain(ABERTURA_CONVERSA);
+    expect(prompts[1].system).not.toContain(ABERTURA_CONVERSA);
+    expect(prompts[1].system).toContain(nucleoConducao());
+    expect(prompts[1].messages.map(m => m.content)).toEqual(["Dormir está difícil.", "Resposta 1", "Isso começou esta semana."]);
+  });
+
+  it("resumo sem aceite do provedor não confirma envio nem grava enviado_em", async () => {
+    const { token } = await demoConfirmada();
+    await conversar(deps(), { token, texto: "Dormir está difícil." });
+    const r = await encerrar({ ...deps(), enviarWhatsApp: async () => ({ messageId: null }) }, { token, linkCadastro: "https://example.invalid/signup" });
+    expect(r).toEqual({ ok: false, motivo: "envio_falhou" });
+    expect(db.linhas("demonstracoes_ayla")[0].resumo_enviado_em).toBeNull();
+    expect(db.linhas("demonstracoes_ayla")[0].resumo_reservado_em).toBeNull();
+  });
+
+  it("resumo reservado por outro encerramento não vira falso envio concluído", async () => {
+    const { token } = await demoConfirmada();
+    db.linhas("demonstracoes_ayla")[0].resumo_reservado_em = new Date(agora).toISOString();
+    const r = await encerrar(deps(), { token, linkCadastro: "https://example.invalid/signup" });
+    expect(r).toMatchObject({ ok: true, resumoEnviado: false, resumoPendente: true });
+    expect(prompts).toHaveLength(0);
+  });
 });
 
 describe("regras puras", () => {
@@ -176,17 +269,17 @@ describe("2. confirmar e o 1 por número", () => {
     expect(Date.parse(linha.expira_em as string) - agora).toBe(DURACAO_MIN * 60 * 1000);
   });
 
-  it("código errado conta tentativa; na 5ª, bloqueia", async () => {
+  it("código errado conta tentativa; na 3ª, bloqueia", async () => {
     const p = await pedirCodigo(deps(), PESSOA);
     const demoId = (p as { demoId: string }).demoId;
     const certo = codigoEnviado();
     const errado = certo === "000000" ? "111111" : "000000";
     const motivos: string[] = [];
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 3; i++) {
       const r = await confirmarCodigo(deps(), { demoId, codigo: errado });
       motivos.push((r as { motivo: string }).motivo);
     }
-    expect(motivos).toEqual(["codigo_errado", "codigo_errado", "codigo_errado", "codigo_errado", "max_tentativas"]);
+    expect(motivos).toEqual(["codigo_errado", "codigo_errado", "max_tentativas"]);
     expect(await confirmarCodigo(deps(), { demoId, codigo: certo })).toEqual({ ok: false, motivo: "max_tentativas" });
   });
 
@@ -217,7 +310,7 @@ describe("2. confirmar e o 1 por número", () => {
         const updateOriginal = q.update.bind(q);
         q.update = (linha: unknown) => {
           if ((linha as Record<string, unknown>).verificado_em) {
-            const falha = { eq: () => falha, is: () => falha, select: async () => ({ data: null, error: { code: "23505", message: "duplicate key" } }) };
+            const falha = { eq: () => falha, gt: () => falha, is: () => falha, select: async () => ({ data: null, error: { code: "23505", message: "duplicate key" } }) };
             return falha;
           }
           return updateOriginal(linha);
@@ -234,16 +327,18 @@ describe("2. confirmar e o 1 por número", () => {
 });
 
 describe("3. conversar", () => {
-  it("a resposta vem do Core + condução do Admin + regras fixas, e a conversa é guardada", async () => {
+  it("a resposta vem do núcleo compartilhado + envelope da demo, e a conversa é guardada", async () => {
     const { token } = await demoConfirmada();
     const r = await conversar(deps(), { token, texto: "Meu filho não dorme" });
     expect(r.ok).toBe(true);
     const system = prompts[0].system;
-    expect(system.indexOf("CORE-DA-AYLA")).toBeLessThan(system.indexOf("CONDUCAO-DA-KARINA"));
+    expect(system).toContain(nucleoConducao());
+    expect(system).not.toContain("CORE-DA-AYLA");
+    expect(system).not.toContain("CONDUCAO-DA-KARINA");
     expect(system).toMatch(/<demonstracao_regras>/);
     expect(system).toMatch(/Não ofereça teste grátis/);
     expect(db.linhas("demonstracao_mensagens").map((m) => m.papel)).toEqual(["pessoa", "ayla"]);
-    expect(db.linhas("demonstracoes_ayla")[0].documento_versao).toBe(2);
+    expect(db.linhas("demonstracoes_ayla")[0].documento_versao).toBeNull();
   });
 
   it("o histórico entra nos turnos seguintes", async () => {
@@ -254,12 +349,12 @@ describe("3. conversar", () => {
     expect(msgs).toEqual(["primeira", "Resposta 1", "segunda"]);
   });
 
-  it("MORDE: sem documento `demonstracao` ativo, a demonstração não abre", async () => {
+  it("MORDE: sem documento antigo a demonstração mantém o mesmo núcleo canônico", async () => {
     const { token } = await demoConfirmada();
     db.tabelas.set("ayla_documentos", db.linhas("ayla_documentos").filter((d) => d.chave !== "demonstracao"));
     esquecerCacheDeDocumentos();
-    expect(await conversar(deps(), { token, texto: "oi" })).toEqual({ ok: false, motivo: "indisponivel" });
-    expect(prompts).toHaveLength(0);
+    expect((await conversar(deps(), { token, texto: "oi" })).ok).toBe(true);
+    expect(prompts[0].system).toContain(nucleoConducao());
   });
 
   it("token inválido, mensagem vazia ou longa demais", async () => {
@@ -292,7 +387,7 @@ describe("4. encerrar e o resumo", () => {
     const link = "https://app.exemplo.com/signup?de=demonstracao";
     const r1 = await encerrar(deps(), { token, linkCadastro: link });
     const r2 = await encerrar(deps(), { token, linkCadastro: link });
-    expect(r1).toEqual({ ok: true, resumoEnviado: true, linkCadastro: link });
+    expect(r1).toEqual({ ok: true, resumoEnviado: true, resumo: "• Vocês falaram da hora de dormir.", linkCadastro: link });
     expect(r2.ok).toBe(true);
     expect(envios).toHaveLength(1);
     expect(envios[0].phoneE164).toBe("+5511988887777");
@@ -327,21 +422,21 @@ describe("4. encerrar e o resumo", () => {
 });
 
 describe("Admin: simular à vontade", () => {
-  it("usa o rascunho quando houver, não grava nada e não envia nada", async () => {
+  it("ignora o rascunho antigo, não grava nada e não envia nada", async () => {
     db.semear("ayla_documentos", [{ chave: "demonstracao", versao: 3, status: "rascunho", conteudo: "RASCUNHO-NOVO" }]);
     const r = await simularNoAdmin(deps(), { historico: [], texto: "oi" });
-    expect(r).toMatchObject({ ok: true, origem: "rascunho", versao: 3 });
-    expect(prompts[0].system).toContain("RASCUNHO-NOVO");
+    expect(r).toMatchObject({ ok: true, origem: "integrada", versao: null });
+    expect(prompts[0].system).not.toContain("RASCUNHO-NOVO");
     expect(db.linhas("demonstracoes_ayla")).toHaveLength(0);
     expect(db.linhas("demonstracao_mensagens")).toHaveLength(0);
     expect(envios).toHaveLength(0);
   });
 
-  it("sem rascunho, usa a versão ativa; sem nenhuma, avisa", async () => {
+  it("com ou sem documento antigo usa a candidata integrada", async () => {
     const r = await simularNoAdmin(deps(), { historico: [], texto: "oi", usarRascunho: false });
-    expect(r).toMatchObject({ ok: true, origem: "ativo", versao: 2 });
+    expect(r).toMatchObject({ ok: true, origem: "integrada", versao: null });
     db.tabelas.set("ayla_documentos", db.linhas("ayla_documentos").filter((d) => d.chave !== "demonstracao"));
     esquecerCacheDeDocumentos();
-    expect(await simularNoAdmin(deps(), { historico: [], texto: "oi" })).toEqual({ ok: false, motivo: "sem_documento" });
+    expect(await simularNoAdmin(deps(), { historico: [], texto: "oi" })).toMatchObject({ ok: true, origem: "integrada", versao: null });
   });
 });

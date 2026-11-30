@@ -6,6 +6,7 @@ import { BetaConviteConsumer } from "@/components/providers/beta-convite-consume
 import { ErrorTracker } from "@/components/providers/error-tracker";
 import { ServiceWorkerRegister } from "@/components/providers/sw-register";
 import { Toaster } from "@/components/ui/sonner";
+import { previaIsolada } from "@/lib/demo/previa";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -74,8 +75,8 @@ export const metadata: Metadata = {
     canonical: APP_URL,
   },
   robots: {
-    index: true,
-    follow: true,
+    index: !previaIsolada(),
+    follow: !previaIsolada(),
   },
   // Desliga a tradução automática do navegador (Chrome/Edge). NÓS controlamos
   // o idioma (PT hoje; ES/EN via nossa própria tradução no futuro) — o navegador
@@ -105,10 +106,10 @@ export default function RootLayout({
       className={`${geistMono.variable} ${fraunces.variable} ${jakarta.variable} h-full antialiased notranslate`}
     >
       <body className="min-h-full flex flex-col">
-        <AuthProvider>{children}</AuthProvider>
-        <ErrorTracker />
-        <ServiceWorkerRegister />
-        <BetaConviteConsumer />
+        {previaIsolada() ? children : <AuthProvider>{children}</AuthProvider>}
+        {!previaIsolada() && <ErrorTracker />}
+        {!previaIsolada() && <ServiceWorkerRegister />}
+        {!previaIsolada() && <BetaConviteConsumer />}
         <Toaster richColors position="top-right" />
       </body>
     </html>

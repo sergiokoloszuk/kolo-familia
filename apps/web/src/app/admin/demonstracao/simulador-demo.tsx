@@ -2,13 +2,13 @@
 
 import { useState, useTransition } from "react";
 import { simularDemonstracao } from "./actions";
+import type { RastroConhecimento } from "@/lib/conhecimento/rastro";
 
-type Mensagem = { papel: "pessoa" | "ayla"; texto: string };
+type Mensagem = { papel: "pessoa" | "ayla"; texto: string; conhecimento?: RastroConhecimento };
 
 export function SimuladorDemo() {
   const [historico, setHistorico] = useState<Mensagem[]>([]);
   const [texto, setTexto] = useState("");
-  const [usarRascunho, setUsarRascunho] = useState(true);
   const [aviso, setAviso] = useState<string | null>(null);
   const [pendente, iniciar] = useTransition();
 
@@ -17,7 +17,7 @@ export function SimuladorDemo() {
     if (!t || pendente) return;
     setAviso(null);
     iniciar(async () => {
-      const r = await simularDemonstracao({ historico, texto: t, usarRascunho });
+      const r = await simularDemonstracao({ historico, texto: t });
       if (!r.ok) {
         setAviso(
           r.motivo === "sem_documento"
@@ -26,18 +26,15 @@ export function SimuladorDemo() {
         );
         return;
       }
-      setHistorico((h) => [...h, { papel: "pessoa", texto: t }, { papel: "ayla", texto: r.resposta }]);
+      setHistorico((h) => [...h, { papel: "pessoa", texto: t }, { papel: "ayla", texto: r.resposta, conhecimento: r.conhecimento }]);
       setTexto("");
-      setAviso(`Condução usada: ${r.origem === "rascunho" ? "rascunho" : "versão ativa"}${r.versao ? ` v${r.versao}` : ""}.`);
+      setAviso("Condução usada: núcleo compartilhado da candidata integrada. O documento antigo da demo não é utilizado.");
     });
   }
 
   return (
     <div className="space-y-4">
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={usarRascunho} onChange={(e) => setUsarRascunho(e.target.checked)} />
-        Usar o rascunho do documento, se houver (desmarque para testar a versão ativa)
-      </label>
+      <p className="text-sm text-muted-foreground">Mesma condução da candidata integrada, com referências rastreáveis por resposta.</p>
 
       <div className="space-y-3 rounded-2xl border bg-white p-4">
         {historico.length === 0 ? (
@@ -53,6 +50,16 @@ export function SimuladorDemo() {
               }
             >
               {m.texto}
+              {m.conhecimento ? (
+                <details className="mt-3 border-t pt-2 text-xs">
+                  <summary>Referências enviadas ao modelo · auditoria interna</summary>
+                  <p>Skills: {m.conhecimento.skills.join(", ") || "nenhuma"}</p>
+                  <p>Recuperadas: {m.conhecimento.recuperados.join(", ") || "nenhuma"}</p>
+                  <p>Enviadas: {m.conhecimento.enviados.join(", ") || "nenhuma"}</p>
+                  {m.conhecimento.motivoVazio ? <p>Contexto vazio: {m.conhecimento.motivoVazio}</p> : null}
+                  <p>Estar no contexto não comprova uso na resposta.</p>
+                </details>
+              ) : null}
             </div>
           ))
         )}
