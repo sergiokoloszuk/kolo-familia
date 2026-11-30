@@ -14,6 +14,11 @@ import { idadeAnos } from "@/lib/idade";
 
 const ADMIN_WHATSAPP = process.env.ADMIN_MONITOR_WHATSAPP || "+5511994770067";
 
+/** Destino operacional; nunca vem da mensagem ou do telefone da família. */
+export function whatsappAdministrativo(): string {
+  return ADMIN_WHATSAPP;
+}
+
 const ORIGEM_LABEL: Record<string, string> = {
   facebookads: "Meta Ads",
   facebook: "Meta Ads",

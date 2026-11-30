@@ -72,7 +72,7 @@ PEND-092 → 017 → 098 → 093 → 094 → 095 → 039 → 042 → 097 → 099
 substitui a prioridade atual de segurança nem a análise de produção.
 
 <!-- PENDENCIAS-INDEX:START -->
-Índice completo gerado de 185 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
+Índice completo gerado de 187 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
 
 | ID | Pendência | Prioridade | Estado da ficha |
 |---|---|---|---|
@@ -150,7 +150,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-101](#pend-101) | Legislação federal brasileira — primeira etapa das Fontes Vivas | P2 | INVESTIGADA · DECISÃO PENDENTE |
 | [PEND-102](#pend-102) | Whitelist de sites de referência em neurodivergência | P3 | A INVESTIGAR |
 | [PEND-103](#pend-103) | Higiene da fila de pendências | P1 | PARCIAL — índice e guarda de CI testados; reconciliação legada pendente |
-| [PEND-104](#pend-104) | Material da pós — LOCALIZADO, em auditoria, NÃO ATIVO | P1 | MATERIAL LOCALIZADO — EM AUDITORIA / NÃO ATIVO |
+| [PEND-104](#pend-104) | Material da pós — integração completa pendente; incorporação parcial comprovada | P1 | PARCIAL — RECORTES ATIVOS; MATERIAL COMPLETO NÃO INTEGRADO |
 | [PEND-105](#pend-105) | Conhecimento Especializado — uma camada só, e a BIA como mecanismo | P1 | PROPOSTA — AGUARDANDO DECISÃO |
 | [PEND-106](#pend-106) | O rastro do conhecimento não cobre o WhatsApp desde o rollout de 17/08 | P1 | MEDIDA — CORREÇÃO NÃO IMPLEMENTADA |
 | [PEND-107](#pend-107) | Auditoria da Rotina contra o documento aprovado | P1 | A INVESTIGAR |
@@ -261,6 +261,8 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-244](#pend-244) | Cargos do Admin são apenas rótulos e não limitam o acesso | P1 | MEDIDA EM PRODUÇÃO · NÃO CORRIGIDA |
 | [PEND-245](#pend-245) | Black Friday permite checkout duplicado, aviso incoerente e ativação por fatura de R$ 0 | P0 | CORRIGIDA LOCALMENTE · PUBLICAÇÃO E PROVA EM PRODUÇÃO PENDENTES |
 | [PEND-246](#pend-246) | Decidir se R$ 39,90 vira preço oficial para novas adesões depois da Black Friday | P1 | DECISÃO DE PRODUTO PENDENTE · ASSINATURAS JÁ CONTRATADAS PRESERVADAS |
+| [PEND-247](#pend-247) | Proativas não retomam relato recente de autoagressão e usam gênero inconsistente | P1 | PENDENTE — baseline observado; causa e correção não concluídas |
+| [PEND-248](#pend-248) | Pedido natural para parar recebe confirmação, mas não interrompe envios nem avisa a administradora | P1 | FALHOU — CASO HISTÓRICO RECONSTRUÍDO; CORREÇÃO NÃO IMPLEMENTADA |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -3998,6 +4000,35 @@ Aberta em: 2026-08-08 · Origem: consolidação da PEND-010 (itens 23, 24, 25) +
 Bloco: **F · Limites** · Prioridade: **P2** · **ORDEM DA FRENTE: 11**
 STATUS: **INVESTIGADA · DECISÃO PENDENTE**
 
+**Escalonamento operacional, 19/11/2026:** usuária pediu aviso no WhatsApp
+administrativo quando a família relatar falha no app. A função
+`notificarFeedback` existe em `lib/admin/notificacoes.ts`, mas seu chamador
+de feedback está na Ajuda do app; não foi encontrado encaminhamento de
+reclamação no caminho principal de `processInbound`. No caso autorizado de
+cards, o WhatsApp orientou procurar o suporte e a consulta de `feedbacks`
+da família não retornou registro. Foi enviado aviso pontual ao destino
+explicitamente indicado, aceito pela Z-API; após conferir as datas, foi
+enviada atualização esclarecendo que o relato antecedia a correção. Entrega
+no aparelho não verificada. Isso não implementa o alerta automático.
+Especificar detecção de reclamação, registro durável, deduplicação, envio
+conferido e falha observável antes de ligar esse fluxo. Não prometer
+escalonamento à família enquanto a operação não estiver comprovada.
+
+**Aviso de falha no app, 19/11/2026 — autorizado e testado localmente:**
+fluxo de `processInbound` ligado a feedback durável e aviso administrativo,
+com deduplicação, escrita conferida e cron de recuperação. 43 testes
+específicos aprovados; regressão: 4.378 aprovados/7 ignorados; TypeScript e
+build aprovados. Nenhum Core, skill, perfil, memória ou cobrança alterado.
+CI, Preview, publicação e prova operacional ainda pendentes. Sem baixa da
+ficha guarda-chuva; o escopo é só reclamação de falha do app no WhatsApp.
+Contrato e limites: [SPEC](specs/aviso-falha-app-whatsapp-SPEC.md).
+
+**Continuação em 19/11:** commit recusado na autorização da ferramenta;
+nenhuma publicação desse aviso realizada. O pedido posterior inclui avisar
+a administradora também sobre pedidos naturais de interrupção e sinais de
+insatisfação, para acompanhar melhorias. Essa ampliação está proposta na
+PEND-248; não está coberta pelo detector local de falha técnica.
+
 > **INVESTIGAÇÃO COMPLETA ENTREGUE EM 17/08.** O que ficou provado: o Core
 > v9 **já autoriza** a camada (*"informações gerais provenientes de Fontes
 > Confiáveis, quando essa camada estiver disponível"*); a chave
@@ -5422,9 +5453,22 @@ Esta prova de PR não basta para baixar a ficha: conferir a integração em
 ---
 
 ### PEND-104
-**Material da pós — LOCALIZADO, em auditoria, NÃO ATIVO**
+**Material da pós — integração completa pendente; incorporação parcial comprovada**
 Bloco: **B · Conhecimento** · Prioridade: **P1** · **ORDEM DA FRENTE: 2b**
-STATUS: **MATERIAL LOCALIZADO — EM AUDITORIA / NÃO ATIVO** · Aberta em: 2026-08-19
+STATUS: **PARCIAL — RECORTES ATIVOS; MATERIAL COMPLETO NÃO INTEGRADO** · Aberta em: 2026-08-19
+
+**Auditoria de 19/11/2026, sem baixa:** na janela 08/10–19/11, quinze rastros
+não internos incluem IDs de três das quatro BPs da migração 0089, derivadas
+da Pós canônica. As quatro BPs estão ativas, com última atualização de
+24/09. Rastro de injeção não comprova uso efetivo na resposta; eventos podem
+se repetir no mesmo atendimento. Há também regras de ordenação da Pós em
+`lacuna-decisiva.ts`. A leitura atual de `bia_chunks` retornou zero linhas.
+As 301 chamadas não internas de `ayla_experimental` têm `meta=null`;
+o caminho principal não persiste o mesmo rastro de fontes do legado.
+O contexto compartilhado fixa canal `web`, inclusive ao servir aprofundamento
+do WhatsApp. Não calcular percentual de consulta usando esses rótulos.
+Integração parcial não significa consulta ao documento completo.
+Ver [auditoria](auditorias/ayla-conversas-seis-semanas-2026-11-19.md).
 
 > **LOCALIZADO EM 19/08.** Karina entregou `kolo-familia-ia-library(2).md`.
 > Guardado sem uma palavra alterada, com o encoding corrigido, em
@@ -8047,6 +8091,20 @@ domínios** do Mario. Os 6 podados incluíam `foco`, `rotina` e `motor`.
 Bloco: **B · Ayla** · Prioridade: **P2**
 STATUS: **ABERTA** · Aberta em: 2026-09-05
 
+**Nova medição, 19/11/2026:** entre 659 saídas para contas não identificadas
+como internas, 367 são proativas e 279 têm tipo `rotina`. Das 355 proativas
+com janela completa, 77 tiveram entrada em até 24h antes da próxima proativa;
+isso não mede satisfação. As 52 preferências consultadas são `diaria`;
+`podeEnviarProativa` não lê `frequencia`. Não houve duas `rotina` no mesmo
+dia/conta nem repetição textual exata; há repetição do propósito entre dias.
+Em 30/10, uma chamada `ayla_espontanea`/Haiku 4.5 (`explorar_temas`) precedeu
+payload com “cêlembra” e “travaça”, já antes da formatação. Outra saída de
+01/11 contém “arrrumar”; uma de 18/11, “esporços”. Pelo menos quatro formas
+em três mensagens, não revisão ortográfica exaustiva. O gerador não recebe
+o Core e valida só texto não vazio; prompt histórico completo não está salvo.
+Não atribuir a causa a Markdown nem prometer que trocar modelo sozinho resolve.
+Ver [auditoria](auditorias/ayla-conversas-seis-semanas-2026-11-19.md).
+
 **MEDI (conta interna, 25/08 a 04/09):** quatro proativas das 22:00 quase
 idênticas — *"você conseguiu testar o plano com a Manu? Fico curiosa…"* em 25/08,
 28/08, 30/08 e 03/09. **Nenhuma respondida.**
@@ -8278,6 +8336,20 @@ preservado, e um teste prende que a transicao nao apaga tarefa nem imagem.
 **Duas rotinas em `erro` nunca investigadas — e nada alerta sobre elas**
 Bloco: **B · Ayla** · Prioridade: **P2**
 STATUS: **ABERTA** · Aberta em: 2026-09-08
+
+**Cronologia de relato de suporte, 19/11/2026, sem baixa:** família indicada
+pela usuária reclamou dos cards em 11/11 às 08h47 BRT. A rotina foi criada
+em 10/11 e sua última atualização é 11/11 às 08h47 BRT; continua marcada
+`erro`. As PRs #157 e #160 foram publicadas em 16/11. O gerador central do
+commit `0ae4a8d` não difere do servido em `cfd5f19`; health atual confirmou
+esse SHA, produção e banco saudável. Não foram encontrados eventos ou
+chamadas de imagem posteriores à correção nos registros consultados dessa
+família. **É evidência anterior à correção, não prova de falha atual.**
+O log do erro original dessa família não foi localizado; não atribuir sua
+causa individual ao modelo removido apenas por semelhança. Não houve retry,
+alteração da rotina ou envio à família real. Aviso pontual e atualização ao
+WhatsApp administrativo autorizados e aceitos pelo provedor; faltam reteste
+humano do artefato e encaminhamento automático (PEND-022).
 
 MEDIDO em 08/09/2026: das 92 rotinas, 2 estao em `cards_status='erro'`. Nenhuma
 foi investigada, e nao existe caminho que as traga a tona: nao ha alerta, nao ha
@@ -11054,6 +11126,42 @@ e a apresentação no canal real ainda dependem de avaliação humana.
 Preview, CI, merge e produção são portões separados. A ficha continua aberta.
 Detalhes e limites: [relatório](auditorias/ayla-entrega-2026-11-18.md).
 
+**Publicação autorizada em 19/11/2026 — sem baixa:** PR #162 integrada em
+`cfd5f19cb33341e88a47f541bca974035b8751d8`. Vercel confirmou deploy;
+health sem cache em `2026-11-19T15:44:18.734Z`: HTTP 200, `MISS`, `age=0`,
+SHA exato, `main`, `production`, banco saudável. Core v12 e trial v5
+relidos, com hashes idênticos ao baseline; flags e trial de 15 dias
+preservados. CI da candidata aprovado antes do merge; CI repetido na main
+ainda executava nessa captura. A usuária foi liberada para testar no seu
+WhatsApp. Nenhum envio automatizado de QA; falta reconstruir o novo turno
+humano e avaliar utilidade e apresentação no canal real. Publicação
+técnica comprovada não equivale à aprovação conversacional.
+
+**Revisão de conversa autorizada em 19/11/2026 — investigação, sem mudança
+funcional:** relato de 17/11 descreveu automordida, dor de cabeça e impactos
+da cabeça na parede. O encaminhamento imediato não deve ser removido nesse
+contexto. Falta condução após confirmar segurança/atendimento: apoio prático,
+observação antes/durante/depois e hipóteses distintas sem atribuir causa.
+Fontes localizadas: Manual da Pós §6 (co-regulação), Compêndio diretriz
+transversal/Tema 4 (dor e contexto sensorial), skill Emocional (escalada e
+comunicação). Disponibilidade dessas fontes não comprova recuperação no turno.
+Os três outbounds reativos observados são `resposta_registro`, não
+`seguranca`; portanto o bloqueio por estado aberto é hipótese não comprovada
+para esse caso. Rastro completo/versão consumida ainda faltam. O caso antecede
+a PR #162; não constitui teste da nova publicação. Continuidade proativa e
+tratamento de gênero registrados separadamente em PEND-247.
+
+**Retorno humano autorizado, 19/11/2026:** leitura da conta fictícia encontrou
+dois turnos posteriores ao horário de confirmação do deploy (preparação de
+viagem e sono). Os textos de saída têm, respectivamente, nove e três bullets,
+com chamadas em negrito e linhas em branco. Metadados registram uma mensagem
+aceita pela Z-API por turno; aceitação não prova exibição no aparelho. O
+último turno usou o contexto da viagem, mas encerrou em observação sem checar
+a viabilidade da estratégia. Usuária pediu pergunta sobre aplicação e
+obstáculos: proposta registrada na PEND-231. Esses metadados não trazem o SHA
+e Core consumidos; rastro completo e validação visual humana continuam
+pendentes. Nenhuma baixa nesta ficha.
+
 O Core ativo v11 orienta aprofundamento progressivo, amostra no primeiro turno
 e convites como “se quiser, eu explico”. Isso conflita com a experiência
 aprovada: primeira ajuda curta e completa, uma forma escolhida pela Ayla, dois
@@ -11160,6 +11268,47 @@ e [SPEC](specs/qualidade-conversa-ayla-v12-SPEC.md).
 **Condução adaptativa no WhatsApp: descobrir possibilidades, perguntar o mínimo e aprender com o retorno**
 Bloco: **A · Condução / C · Memória / E · Feedback / G · Trial** · Prioridade: **P1**
 STATUS: **PENDENTE — missão de desenho; nenhuma oferta nova ou cadência de avaliação implementada** · Aberta em: 2026-10-06
+
+**Varredura autorizada de seis semanas em 19/11:** 1.142 mensagens WhatsApp
+e 30 Web coletadas; após exclusão de internos identificados, 975 WhatsApp
+e 24 Web. Das 38 contas com inbound, 34 estavam há sete dias sem entrada;
+26 delas receberam proativas depois e 18 receberam fechamento do trial.
+Não inferir churn nem causa do silêncio. Não há captura correlacionada de
+reação nativa; feedbacks/NPS zerados na janela. Agradecimento por promessa
+de parar não equivale a satisfação com atendimento. O aprofundamento já
+registra 12 ofertas e oito escolhas não internas. Proposta: menu por intenção
+de ajuda, dados conhecidos antes de perguntar, recursos realmente entregues,
+retorno por acordo e fontes rastreáveis. Preservar conversa livre e as
+descobertas espontâneas pertinentes; não reintroduzir botão permanente de
+ideias de perguntas. [Relatório completo](auditorias/ayla-conversas-seis-semanas-2026-11-19.md).
+
+**Proposta e bancada de 19/11/2026 — não implementadas:** condução natural
+ao mudar de assunto; tema prioritário por acordo, sem prender a conversa;
+experiência pequena com convite ao retorno, sem data/lembrete automático;
+mudança de compreensão registrada somente quando expressa pela família.
+Separar relato, hipótese, sugestão, tentativa e resultado; permitir corrigir
+ou encerrar. O acompanhamento atual apurado em `estado-do-turno.ts` lê
+`planos`; não equivale a um tema combinado independente desse artefato.
+
+Bancada com conta fictícia autorizada: sete turnos atuais e sete com rascunho
+de condução, `gpt-5.6-luna`, contexto/idade do produtor existente, duas BPs
+injetadas em cada turno. Histórico de teste isolado em memória, skills
+fixadas por caso (não testa classificador), sem jornada comercial do
+simulador. O braço proposto recebeu estado de acompanhamento fornecido pela
+bancada: **não prova extração, persistência ou retomada desse estado no
+produto**. Zero envio e zero escrita remota; catorze chamadas de modelo.
+As duas conversas retomaram o tema e reconheceram participação com apoio,
+mas o rascunho não demonstrou ganho suficiente: ambos os braços orientaram
+manter alimento no prato após recusa. Pacote **FALHOU para aprovação**;
+origem dessa orientação exige rastrear material recuperado/injetado, sem
+presumir causa no prompt. Artefatos privados locais preservam saídas integrais.
+
+**Refinamento solicitado nesta discussão:** depois de propor experiência,
+checar aplicação/obstáculo com pergunta específica como padrão proposto,
+variando a formulação; não acrescentar pergunta ritual a agradecimento ou
+encerramento. Menu adaptativo continua proposta: até duas opções úteis de
+continuação, quando pertinentes, depois da ajuda, sem competir com a checagem
+nem simular clique onde não há integração. Nenhuma mudança funcional publicada.
 
 **PEDIDO DE PRODUTO (06/10).** A família não sabe todos os temas em que a Kolo
 pode ajudar. Os botões clicáveis do WhatsApp podem revelar uma próxima ajuda
@@ -11343,7 +11492,74 @@ antes de produção.
 
 ---
 
-**Proximo ID livre: PEND-247. *(PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+### PEND-247
+**Proativas não retomam relato recente de autoagressão e usam gênero inconsistente**
+Bloco: **A · Condução / B · Ayla** · Prioridade: **P1**
+STATUS: **PENDENTE — baseline observado; causa e correção não concluídas** · Aberta em: 2026-11-19
+
+**Baseline autorizado, somente leitura:** três respostas reativas de 17/11
+orientaram atendimento por automordida, dor de cabeça e impactos na parede;
+persistiram como `resposta_registro`. Nos dias 18 e 19, as proativas voltaram
+a perguntas genéricas sobre conquistas/emoções, sem retomar o desfecho do
+episódio. Usaram referência feminina apesar de a responsável ter dito
+“meu filho”/“ele”. Conteúdo identificável, IDs e horários exatos ficam no
+artefato privado local, sem telefone ou dados clínicos de família no commit.
+Código atualmente servido na investigação: `cfd5f19`, confirmado no health;
+o episódio original antecede esse deploy e seu SHA consumido não foi provado.
+
+**Investigar, sem correção nesta missão:** contexto efetivo das proativas,
+fonte de gênero, consumo do histórico, integração entre o caminho oficial e
+`estado-seguranca.ts`, janela de acompanhamento e eventuais registros de
+encaminhamento em outros destinos. Tipo de mensagem sozinho não prova o
+caminho inteiro nem que o estado de segurança causou a orientação restrita.
+Não ampliar indiscriminadamente a janela nem inferir que o risco permanece
+ativo hoje; verificar o desfecho antes de propor retomada.
+
+**Critério de conclusão:** causa demonstrada no caminho real; retomada
+pertinente após risco sem mensagem comercial/genérica concorrente;
+referência pessoal coerente com o relato confirmado; regressões de episódio
+resolvido, histórico, mudança de pessoa e duas crianças; prova em produção
+com conta de QA autorizada, sem disparo para família real. PEND-229 continua
+dona da profundidade da resposta e do ensino de observação de gatilhos.
+
+---
+
+### PEND-248
+**Pedido natural para parar recebe confirmação, mas não interrompe envios nem avisa a administradora**
+Bloco: **A · Condução / E · Feedback / G · Contato** · Prioridade: **P1**
+STATUS: **FALHOU — CASO HISTÓRICO RECONSTRUÍDO; CORREÇÃO NÃO IMPLEMENTADA** · Aberta em: 2026-11-19
+
+**Baseline, somente leitura:** pedido “Não qro mais receber informações” em
+05/11 recebeu “Não vou mais te enviar informações”; oito proativas depois,
+até 13/11 (cinco `rotina`, três de trial). Preferência atual continua
+`desativada=false`. IDs e contato estão em artefato privado; não há prova de
+envio novo depois de 13/11. Outro pedido de parar em 21/10, acompanhado de
+relato de não saber ler, foi seguido por respostas e três proativas.
+
+**Causa demonstrada:** `detectarComando` aceita formas exatas, não o pedido
+natural. A resposta semântica não aciona persistência. Risco adicional:
+`processarComando` escreve preferências sem conferir `error`. Não atribuir
+o caso reconstruído a uma falha de banco: ele não passou pelo comando.
+
+**Pedido de produto:** reconhecer linguagem livre, abreviada e áudio;
+executar e conferir antes de confirmar; avisar a administradora com contato,
+motivo relatado e estado aplicado. Distinguir opt-out, pausa, frequência,
+encerramento da sessão, recusa de recurso e pedido sobre a criança.
+Um agradecimento não reativa contato. Retorno deve ser resolvido junto da
+PEND-131; aviso operacional reaproveita PEND-022, sem fila duplicada.
+
+**Critério de conclusão:** fluxo real com conta fictícia autorizada prova
+pedido → ação persistida/relida → confirmação → bloqueio de todos os emissores
+pertinentes → aviso administrativo aceito e conferido. Cobrir concorrência,
+reentrega, falha de banco/provedor, retorno e falso positivo (a criança não
+quer sair; a mãe não quer uma brincadeira). SHA/health e teste de canal em
+produção antes da baixa. Nenhuma alteração de conta real nesta auditoria.
+
+Detalhes: [auditoria](auditorias/ayla-conversas-seis-semanas-2026-11-19.md).
+
+---
+
+**Proximo ID livre: PEND-249. *(PEND-248 registra recusa de contato sem ação; PEND-247 registra continuidade proativa e gênero; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.

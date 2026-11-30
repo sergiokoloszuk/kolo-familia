@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { avisarFalhaRelatada } from "@/lib/admin/alerta-suporte";
 import { hojeLocalISO, idadeAnos } from "@/lib/idade";
 import { chaveTelefoneBR } from "@/lib/telefone";
 import { enviarListaBotoes, enviarTexto, type InboundWhatsApp } from "./whatsappSender";
@@ -2007,6 +2008,11 @@ export async function processInbound(
       registrarPrimeiraResposta(rastro, r.resposta.metrica);
       registrarDetalhe(rastro, "persistencia_apos_provedor", r.resposta.metrica.persistenciaMs);
     }
+    // A resposta à família já terminou; o suporte usa uma fila administrativa
+    // própria, sem ocupar a cadência nem modificar o conteúdo da conversa.
+    if (r.familia) await avisarFalhaRelatada(supabase, {
+      familyId: r.familia, messageId: inboundRecebido.messageId, texto: inboundRecebido.texto ?? "",
+    });
     return r;
   } catch (e) {
     rastro.saida = "null_excecao";

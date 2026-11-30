@@ -33,6 +33,7 @@ import { familiasDeStaff } from "@/lib/auth/acesso";
 import { createHash, randomBytes } from "node:crypto";
 import { enviarLinksFiscais } from "@/lib/fiscal/notificacao";
 import { cronAutorizado } from "@/lib/auth/segredo";
+import { reprocessarAvisosSuporte } from "@/lib/admin/alerta-suporte";
 
 /**
  * Cron da Ayla — chamado por scheduler externo (n8n, Vercel Cron, etc.).
@@ -76,6 +77,7 @@ async function handle(request: NextRequest) {
   const supabase = createServiceRoleClient();
 
   try {
+    if (tipo === "suporte") return NextResponse.json(await reprocessarAvisosSuporte(supabase));
     if (tipo === "rotina") return await runRotina(supabase);
     if (tipo === "inatividade") return await runInatividade(supabase);
     if (tipo === "comercial") return await runComercial(supabase);

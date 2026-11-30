@@ -43,7 +43,7 @@ export default async function FeedbackPage() {
   return (
     <div className="flex flex-col gap-8">
       <p className="-mt-2 text-sm text-muted-foreground">
-        O que as famílias falam pela ajuda do app (e, em breve, pela Ayla). Elogio, sugestão e reclamação.
+        Feedbacks da ajuda do app e relatos de falha recebidos pela Ayla no WhatsApp.
       </p>
 
       {feedbacks.length === 0 ? (
