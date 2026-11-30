@@ -78,10 +78,13 @@ describe("na Home, o vídeo é secundário", () => {
   it("entra depois das boas-vindas e antes dos sinais", () => {
     const iVideo = PAINEL.indexOf("<CardVideoGuia />");
     const iSinais = PAINEL.indexOf("TIRA DE SINAIS");
-    const iRegistro = PAINEL.indexOf("REGISTRO DO DIA");
+    // A Home tem variantes: comparar a EntradaPlano da mesma variante que contém o vídeo.
+    const iPlano = PAINEL.indexOf("<EntradaPlano ", iVideo);
     expect(iVideo).toBeGreaterThan(0);
     expect(iVideo).toBeLessThan(iSinais);
-    expect(iVideo).toBeLessThan(iRegistro);
+    expect(iSinais).toBeGreaterThan(0);
+    expect(iPlano).toBeGreaterThan(0);
+    expect(iVideo).toBeLessThan(iPlano);
   });
 
   it("é card discreto, não hero — abre em modal sem tirar ninguém da plataforma", () => {

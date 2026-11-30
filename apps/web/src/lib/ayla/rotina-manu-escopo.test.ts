@@ -5,6 +5,7 @@ import { destinoPermitido } from "@/lib/auth/destino-link";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { ProntidaoRotina } from "./prontidao-rotina";
 import { readFileSync } from "node:fs";
+import { statusSeguroDosCards } from "@/lib/ludico/rotina-cards";
 
 const pedido = "Quero montar uma rotina visual para a Manu\nCafé\nBanho\nEscola\nCasa da vó";
 const audioReal = "Eu quero criar uma rotina visual para a Manu, para ajudar ela a ir na casa da amiga. Então, ela primeiro precisa arrumar a malinha dela, precisa escovar o dente, entrar no carro, chegar lá falar oi, brincar bastante, e é isso.";
@@ -136,10 +137,14 @@ describe("Manu: sequência ditada já define o recorte da rotina", () => {
 
   it("não marca pronta uma rotina com qualquer cartão sem imagem", () => {
     const rota = readFileSync(new URL("../../app/api/ludico/gerar-rotina/route.ts", import.meta.url), "utf8");
-    const portao = readFileSync(new URL("../ludico/rotina-cards.ts", import.meta.url), "utf8");
     expect(rota).toContain("gerarEConfirmarCardsRotina");
-    expect(portao).toContain("imagens.some((url) => !url)");
-    expect(portao).toContain("!tarefa.imagem_url");
-    expect(portao.indexOf("!tarefa.imagem_url")).toBeLessThan(portao.indexOf('cards_status: "pronto"'));
+    const updatedAt = "2026-11-30T12:00:00Z", agoraMs = Date.parse(updatedAt) + 1000;
+    const status = (status: string, imagens: Array<string | null>) => statusSeguroDosCards({ status, imagens, updatedAt, agoraMs });
+    expect(status("pronto", ["/qa/cartao-a.png", null])).toBe("erro");
+    expect(status("pronto", [])).toBe("erro");
+    expect(status("pronto", ["/qa/cartao-a.png", "/qa/cartao-b.png"])).toBe("pronto");
+    // Uma geração atual ainda é gerando, mesmo com imagens de uma geração anterior.
+    expect(status("gerando", ["/qa/cartao-a.png", null])).toBe("gerando");
+    expect(status("gerando", ["/qa/cartao-a.png", "/qa/cartao-b.png"])).toBe("gerando");
   });
 });
