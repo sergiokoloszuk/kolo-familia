@@ -162,9 +162,14 @@ export async function resolverFoco(
 ): Promise<Foco> {
   const ativos = membros.filter((m) => (m.nome ?? "").trim());
   if (ativos.length === 0) return { tipo: "ambiguo", membros: [] };
-  if (ativos.length === 1) return { tipo: "unica", membros: ativos };
-
   const nomes = citados(texto, ativos);
+  // PEND-209: um único cadastro não prova que toda fala seja sobre ele.
+  // Só sinais explícitos; "eu queria ajuda para minha filha" não é autorrelato.
+  const outroAlvo = /\b(?:eu (?:estou|ando|tenho me sentido)|(?:meu marido|minha esposa|minha m[ãa]e|meu pai) (?:est[áa]|anda|tem))(?![a-zà-ÿ])/i;
+  if (!nomes.length && !FILHA.test(texto) && !FILHO.test(texto) && outroAlvo.test(texto)) {
+    return { tipo: "ambiguo", membros: [] };
+  }
+  if (ativos.length === 1) return { tipo: "unica", membros: ativos };
   if (nomes.length >= 2) return { tipo: "compartilhado", membros: nomes };
   if (PLURAL_IRMAOS.test(texto)) return { tipo: "compartilhado", membros: ativos };
   if (nomes.length === 1) return { tipo: "individual", membros: nomes };
@@ -206,8 +211,10 @@ export function blocoDeFoco(foco: Foco): string {
     case "individual":
       return `<sobre_quem>A conversa é sobre ${nomes}.</sobre_quem>`;
     case "compartilhado":
-      return `<sobre_quem>A conversa é sobre ${nomes} — as duas crianças. Considere as características de cada uma; o que vale para uma pode não valer para a outra.</sobre_quem>`;
+      return `<sobre_quem>A conversa é sobre ${nomes}. Considere as características de cada pessoa; o que vale para uma pode não valer para a outra.</sobre_quem>`;
     case "ambiguo":
-      return `<sobre_quem>Ainda NÃO se sabe de qual criança a pessoa está falando: ${nomes}. NÃO escolha por conta própria e NÃO use informação de uma como se fosse da outra — pergunte de qual delas se trata, de forma natural.</sobre_quem>`;
+      return nomes
+        ? `<sobre_quem>Ainda NÃO se sabe de qual pessoa está falando: ${nomes}. NÃO escolha por conta própria e NÃO use informação de uma como se fosse da outra — pergunte de qual delas se trata, de forma natural.</sobre_quem>`
+        : `<sobre_quem>Não há pessoa cadastrada confirmada como alvo. Use quem a mensagem identifica, inclusive quem escreve; só pergunte quem é se isso estiver realmente ambíguo. Não atribua o relato ao único cadastro nem suponha idade ou vínculo.</sobre_quem>`;
   }
 }

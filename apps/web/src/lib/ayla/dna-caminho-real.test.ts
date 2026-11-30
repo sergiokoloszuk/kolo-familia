@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { createHash } from "node:crypto";
 import { montarMundo, inboundDe, passouPeloExperimental, type Mundo } from "./__harness/cenario";
 import { clienteFalso, type Registro } from "./__harness/modelo";
-import { BLOCO_DNA } from "@/lib/conducao/dna-especialistas";
+import { BLOCO_ATIVIDADE_PERSONALIZADA, BLOCO_DNA } from "@/lib/conducao/dna-especialistas";
 
 /**
  * O DNA DOS ESPECIALISTAS CHEGA AO MODELO — provado pelo TURNO, não pelo arquivo.
@@ -65,6 +65,7 @@ vi.mock("./anthropic", async (orig) => {
 });
 
 const { processInbound } = await import("./orchestrator");
+const { pediuAtividadeExplicita } = await import("./experimental");
 
 const ENV = process.env.AYLA_EXPERIMENTAL_FAMILY_IDS;
 beforeEach(() => {
@@ -96,6 +97,40 @@ async function turno(mundo: Mundo, texto: string) {
 const systemDaResposta = () => systems.slice().sort((a, b) => b.length - a.length)[0] ?? "";
 
 // ─────────────────────────────────────────────────────────────────────────────
+describe("PEND-208 — pedido explícito recebe a instrução certa", () => {
+  it("reconhece pedidos de brincadeira/atividade, sem depender de acento", () => {
+    for (const texto of [
+      "Me dá uma brincadeira para fazer agora",
+      "Pode me passar uma atividade?",
+      "Quero um jogo pra ele",
+      "Preciso de uma atividade para hoje",
+    ]) expect(pediuAtividadeExplicita(texto), texto).toBe(true);
+  });
+
+  it("não confunde relato ou gosto com pedido", () => {
+    for (const texto of [
+      "Ele gosta de jogar bola",
+      "A brincadeira da escola foi boa",
+      "Hoje ele fez uma atividade diferente",
+      "Como foi a atividade?",
+    ]) expect(pediuAtividadeExplicita(texto), texto).toBe(false);
+  });
+
+  it("o pedido explícito leva a instrução ao modelo e ela vem antes do repertório", async () => {
+    const mundo = familia();
+    await turno(mundo, "Me dá uma brincadeira para fazer com o Bento agora");
+    const sys = systemDaResposta();
+    expect(sys).toContain(BLOCO_ATIVIDADE_PERSONALIZADA);
+    expect(sys.indexOf(BLOCO_ATIVIDADE_PERSONALIZADA)).toBeGreaterThan(sys.indexOf(BLOCO_DNA));
+    expect(sys.indexOf(BLOCO_ATIVIDADE_PERSONALIZADA)).toBeLessThan(sys.lastIndexOf("# Idioma"));
+  }, 30000);
+
+  it("uma conversa comum não altera o prompt vencedor da PEND-207", async () => {
+    const mundo = familia();
+    await turno(mundo, "O Bento se irrita quando perde um jogo");
+    expect(systemDaResposta()).not.toContain(BLOCO_ATIVIDADE_PERSONALIZADA);
+  }, 30000);
+});
 describe("o DNA chega ao modelo, no turno real", () => {
   it("0. o turno roda pelo motor novo — sem isto, nada abaixo prova nada", async () => {
     const mundo = familia();

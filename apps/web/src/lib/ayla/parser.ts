@@ -4,6 +4,8 @@ import { getSystemPrompt } from "@/lib/ai/prompts";
 import { logarUsoApi } from "@/lib/billing/logar";
 import type { UsageTracking } from "./responder";
 import type { ParserResult } from "./types";
+import { CONTRATO_PERMANENCIA, motivoParaNaoIncorporar } from "@/lib/conhecimento/fato";
+import { logEvent } from "@/lib/log";
 
 const ParserSchema = z.object({
   membro_atipico_id: z.string().uuid().nullable(),
@@ -31,6 +33,8 @@ const ParserSchema = z.object({
   // derrubava TODO parse no fallback → "não consegui entender".
   campo_kolo_vivo_sugerido: z.string().nullish(),
   texto_kolo_vivo_sugerido: z.string().nullish(),
+  natureza_kolo_vivo: z.enum(["padrao_confirmado", "episodio", "hipotese"]).nullish(),
+  citacao_kolo_vivo: z.string().nullish(),
   // Expansão de repertório (Fatia 3.3): algo NOVO que a criança experimentou.
   experimentou: z.string().nullish(),
   experimentou_resultado: z
@@ -131,7 +135,9 @@ IMPORTANTE — use a <conversa_recente> pra ENTENDER a mensagem em contexto: res
 
 Devolva o JSON.`;
 
-  const systemPrompt = await getSystemPrompt("parser_ayla", SYSTEM_PROMPT_FALLBACK);
+  const systemPrompt = (await getSystemPrompt("parser_ayla", SYSTEM_PROMPT_FALLBACK))
+    + CONTRATO_PERMANENCIA
+    + '\nInclua "natureza_kolo_vivo" (padrao_confirmado|episodio|hipotese|null) e "citacao_kolo_vivo" (trecho literal|null). sugestao_kolo_vivo só pode ser true para padrao_confirmado com citação.';
 
   // Tenta o modelo leve; se falhar (erro, JSON ou schema inválido) tenta o
   // principal antes de desistir — o Haiku às vezes vacila em produção.
@@ -169,6 +175,20 @@ Devolva o JSON.`;
 
     const parsed = ParserSchema.safeParse(json);
     if (!parsed.success) return null;
+
+    if (parsed.data.sugestao_kolo_vivo) {
+      const motivo = motivoParaNaoIncorporar({ natureza: parsed.data.natureza_kolo_vivo,
+        citacao: parsed.data.citacao_kolo_vivo, entrada: params.texto });
+      if (motivo) {
+        parsed.data.sugestao_kolo_vivo = false;
+        parsed.data.texto_kolo_vivo_sugerido = null;
+        parsed.data.campo_kolo_vivo_sugerido = null;
+        await logEvent({ kind: "perfil_fato_recusado", severity: "info",
+          family_account_id: tracking?.family_account_id ?? undefined,
+          message: "Proposta sem evidência para perfil permanente",
+          payload: { motivo } });
+      }
+    }
 
     // Defesa: se o ID retornado pela IA não existe na lista de membros, anula.
     if (

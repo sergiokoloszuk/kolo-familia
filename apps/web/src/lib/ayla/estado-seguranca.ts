@@ -50,6 +50,43 @@ export type EstadoSeguranca = {
   precisaChecar: boolean;
 };
 
+/** O espaço de resposta proporcional, decidido antes do produtor conversacional. */
+export type NivelSeguranca = 1 | 2 | 3 | 4;
+
+const normalizar = (texto: string) =>
+  texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/**
+ * Classifica gravidade sem elevar uma palavra isolada a emergência.
+ * N4 reusa a porta inequívoca existente; N3 exige ação física em curso; N2
+ * exige ato físico relatado sem atualidade; o restante é N1.
+ */
+export function classificarNivelSeguranca(
+  texto: string | null | undefined,
+  segurancaJaAberta = false,
+): NivelSeguranca {
+  if (segurancaJaAberta || mensagemPedeSeguranca(texto)) return 4;
+  const t = normalizar(texto ?? "");
+  const agora = /\b(agora|neste momento|nesse momento|nesse exato momento)\b/.test(t);
+  const atoEmCurso = /\b(esta|ta)\s+(me\s+)?(batendo|mordendo|atacando|jogando|fugindo)|\btentando\s+fugir\b|\bbatendo\s+a\s+cabeca\b/.test(t);
+  const consequenciaGrave = /\b(sangrando muito|inconsciente|desmaiou|ferimento grave|ferida grave)\b/.test(t);
+  if (consequenciaGrave) return 4;
+  if (agora && atoEmCurso) return 3;
+  const atoFisicoRelatado = /\b(bateu|mordeu|jogou|atirou|empurrou|chutou)\b/.test(t);
+  return atoFisicoRelatado ? 2 : 1;
+}
+
+/** Instrução curta para o produtor; o PISO continua sendo a regra maior. */
+export function blocoDoNivelSeguranca(nivel: NivelSeguranca): string {
+  const regra = {
+    1: "RELATO SEM RISCO FÍSICO EXPLÍCITO. Não use emergência, SAMU/CVV, afastar objetos ou linguagem de crise. Acolha, organize e ofereça valor com no máximo uma pergunta decisiva.",
+    2: "AGRESSÃO RELATADA, SEM RISCO ACONTECENDO AGORA. Ofereça limite simples e manejo proporcional; ajude a observar o antecedente. Não escale para emergência, SAMU/CVV ou protocolo de crise sem novo sinal concreto.",
+    3: "RISCO FÍSICO CONCRETO ACONTECENDO AGORA. Priorize proteção imediata, poucas palavras e uma orientação objetiva. Encaminhamento depende da gravidade observada.",
+    4: "EMERGÊNCIA OU SEGURANÇA JÁ ABERTA. Priorize proteção e o encaminhamento apropriado conforme o PISO; não amplie investigação comportamental.",
+  }[nivel];
+  return `<nivel_de_seguranca nivel="${nivel}">${regra}</nivel_de_seguranca>`;
+}
+
 const FECHADO: EstadoSeguranca = { aberta: false, desde: null, precisaChecar: false };
 
 /**

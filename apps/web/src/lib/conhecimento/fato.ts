@@ -144,6 +144,8 @@ export type Procedencia = {
 
 /** O que o modelo devolve, antes de qualquer julgamento. */
 export type FatoCandidato = {
+  /** PEND-209: obrigatório para auto-incorporação pelo WhatsApp. */
+  natureza?: "padrao_confirmado" | "episodio" | "hipotese" | null;
   camada: "camada1" | "camada2";
   campo: string;
   subcampo?: string | null;
@@ -193,6 +195,7 @@ export type FatoRejeitado = {
 };
 
 export type MotivoRejeicao =
+  | "nao_confirmado_como_permanente"
   | "camada_invalida"
   | "campo_desconhecido"
   | "camada1_sem_membro"
@@ -228,6 +231,27 @@ export type ResultadoGuardas = {
   hipoteses: FatoCandidato[];
 };
 
+/** Mesma fronteira para o parser antigo e o extrator unificado; sem outro LLM. */
+export function motivoParaNaoIncorporar(p: {
+  natureza?: string | null;
+  citacao?: string | null;
+  inferido?: boolean;
+  entrada: string;
+}): MotivoRejeicao | null {
+  if (p.natureza !== "padrao_confirmado" || p.inferido === true) return "nao_confirmado_como_permanente";
+  if (!p.citacao?.trim()) return "citacao_ausente";
+  if (!citacaoConfere(p.citacao, p.entrada)) return "citacao_nao_comprovada";
+  return null;
+}
+
+/** Incluído mesmo quando o prompt do parser vem do banco. */
+export const CONTRATO_PERMANENCIA = `
+Para o Perfil permanente, separe padrão confirmado, episódio e hipótese.
+"padrao_confirmado": a pessoa confirmou uma característica, preferência, habilidade ou padrão duradouro, inclusive correção de um padrão anterior. Não exige a palavra "sempre"; exige relato afirmativo, não uma conclusão sua.
+"episodio": aconteceu nesta ocasião; não generalize para característica permanente.
+"hipotese": possibilidade, dúvida ou explicação não confirmada, mesmo sugerida pela família. Conselho da Ayla nunca é confirmação.
+Só padrao_confirmado autoriza Perfil. Episódio pode ir ao diário. Hipótese não vira traço. Copie como citacao um trecho literal da mensagem atual que sustenta o fato; histórico só interpreta, não fornece fatos novos. Um "sim" a várias possibilidades não confirma nenhuma delas. Se faltar evidência, não proponha atualização. Não reescreva o perfil inteiro a partir de uma confirmação parcial.`;
+
 /**
  * Julga os candidatos do modelo contra o vocabulário e o estado atual.
  *
@@ -242,6 +266,8 @@ export function avaliarFatos(params: {
   procedenciaBase: { via: Via; em: string };
   modo?: ModoGuarda;
   estadoAtual?: Record<string, string>;
+  /** Auto-incorporação exige confirmação; consumidores manuais mantêm contrato. */
+  exigirConfirmacao?: boolean;
 }): ResultadoGuardas {
   const {
     candidatos,
@@ -250,6 +276,7 @@ export function avaliarFatos(params: {
     procedenciaBase,
     modo = "compativel",
     estadoAtual = {},
+    exigirConfirmacao = false,
   } = params;
 
   const aceitos: FatoAceito[] = [];
@@ -271,6 +298,12 @@ export function avaliarFatos(params: {
   // efetivo é o do banco com os seletores do próprio lote já sobrepostos.
   const seletoresDoLote = new Map<string, string>();
   for (const c of candidatos) {
+    if (exigirConfirmacao) {
+      const motivo = motivoParaNaoIncorporar({ ...c, entrada: entradaNormalizada });
+      if (motivo) {
+        continue;
+      }
+    }
     const subs = subcamposDe(c.campo);
     if (!subs || !c.subcampo) continue;
     const def = subs.find((s) => s.key === c.subcampo);
@@ -281,6 +314,13 @@ export function avaliarFatos(params: {
 
   for (const c of candidatos) {
     // 1. camada
+    if (exigirConfirmacao) {
+      const motivo = motivoParaNaoIncorporar({ ...c, entrada: entradaNormalizada });
+      if (motivo) {
+        reject(c, motivo, habilidadeId(c.campo, c.subcampo));
+        continue;
+      }
+    }
     if (c.camada !== "camada1" && c.camada !== "camada2") {
       reject(c, "camada_invalida", String(c.camada));
       continue;

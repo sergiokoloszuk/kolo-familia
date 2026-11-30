@@ -106,6 +106,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
         precoMensal={formatarBRL(mensalCent)}
         precoAnual={formatarBRL(anualCent)}
         economiaAnual={economia}
+        emailFiscalInicial={user.email ?? ""}
       />
     );
   }

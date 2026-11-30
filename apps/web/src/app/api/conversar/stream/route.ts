@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
     }
     const userInput = ultima.conteudo as string;
 
-    const { system, messages, roteadas, intencao, tema, ctx } = await prepararRespostaStream({
+    const { system, messages, roteadas, intencao, tema, ctx, tentativaCandidata } = await prepararRespostaStream({
       supabase,
       // O MESMO privilégio pontual do billing lá embaixo, pela mesma razão:
       // `api_calls` é auditoria e a sessão da família não a escreve. Tudo o
@@ -180,6 +180,9 @@ export async function POST(req: NextRequest) {
               // escreveu o quê — e a avaliação da troca fica sem chão.
               provider: r.provider,
               model: r.model,
+              ...(tentativaCandidata
+                ? { tentativa_acompanhada: tentativaCandidata }
+                : {}),
             },
             tokens_input: r.tokensIn,
             tokens_output: r.tokensOut,

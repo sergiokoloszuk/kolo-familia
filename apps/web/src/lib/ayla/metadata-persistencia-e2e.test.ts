@@ -179,7 +179,7 @@ describe("PEND-182 · a âncora e o registro de entrega convivem no banco", () =
     expect(meta?.pedido).toBe("x");
   });
 
-  it("cada uma das três âncoras conhecidas sobrevive", async () => {
+  it("cada uma das quatro âncoras conhecidas sobrevive", async () => {
     // O conjunto FECHADO do que atravessa `metadataMensagem` hoje. Se um dia
     // nascer uma quarta, ela entra aqui — e o autor é obrigado a provar que
     // sobrevive antes de confiar nela.
@@ -187,6 +187,15 @@ describe("PEND-182 · a âncora e o registro de entrega convivem no banco", () =
       ["pedido", "monta a rotina"],
       ["proposta", [{ texto: "Acordar", hora: null }]],
       ["plano_id", "plano-123"],
+      ["tentativa_acompanhada", {
+        versao: 1,
+        bp_id: "bp-transicao",
+        tema: "tela",
+        mecanismo: "Uma ponte concreta marca a troca.",
+        observar: "Observe a saída do tablet.",
+        limite: null,
+        base_usada: ["Pós — transição"],
+      }],
     ] as const) {
       const meta = await gravar({ [chave]: valor });
       expect(meta?.[chave], `${chave} não sobreviveu ao insert`).toEqual(valor);

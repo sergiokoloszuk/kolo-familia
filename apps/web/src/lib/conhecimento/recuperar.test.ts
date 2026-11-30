@@ -203,3 +203,22 @@ describe("guardas de estrutura — o que já custou caro uma vez", () => {
     expect(blocoBoasPraticas([])).toBe("");
   });
 });
+
+describe("BP como condução prática", () => {
+  it("exige explicação, efeito e leitura antes de uma pergunta discriminativa", () => {
+    const bloco = blocoBoasPraticas([bp({ passos_praticos: ["Avise antes"] })]);
+    expect(bloco).toMatch(/microexplicação/);
+    expect(bloco).toMatch(/DEPOIS da ação/);
+    expect(bloco).toMatch(/se melhorar/);
+    expect(bloco).toMatch(/se não mudar/);
+    expect(bloco).toMatch(/não apenas o que vinha antes/);
+    expect(bloco).toMatch(/Entregue esse valor antes de perguntar/);
+    expect(bloco).toMatch(/UMA pergunta de contraste/);
+  });
+
+  it("MORDE: o bloco continua proibindo checklist e seções literais", () => {
+    const bloco = blocoBoasPraticas([bp()]);
+    expect(bloco).toMatch(/nunca um questionário/);
+    expect(bloco).toMatch(/NUNCA escreva "quando usar"/);
+  });
+});

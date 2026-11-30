@@ -43,6 +43,50 @@ export type CatalogoSkills =
   | { estado: "ok"; skills: SkillDoCatalogo[] }
   | { estado: "indisponivel"; motivo: string };
 
+/**
+ * Palavras de entrada para conhecimentos que JÁ vivem sob uma skill ativa.
+ *
+ * `tela_midia` e `transicoes` são temas do Perfil, não skills ativas do
+ * recuperador. Oferecê-los como skill criaria uma rota sem BPs. Em vez disso,
+ * eles chegam ao decisor como vocabulário de `rotina`, que é onde o acervo
+ * existente de telas, previsibilidade e passagem entre atividades está.
+ *
+ * A emoção continua uma segunda skill somente quando o relato traz uma reação
+ * emocional ou física; este mapa não a acrescenta por conta própria.
+ */
+const PALAVRAS_DE_ENTRADA_EXISTENTES: Record<string, readonly string[]> = {
+  rotina: [
+    "tela",
+    "tablet",
+    "celular",
+    "videogame",
+    "desligar",
+    "transição",
+    "transicao",
+    "mudança",
+    "mudanca",
+    "rigidez",
+    "rígido",
+    "rigido",
+    "inflexível",
+    "inflexivel",
+  ],
+};
+
+/** Exportada para o decisor e testes; não consulta nem classifica nada. */
+export function enriquecerCatalogoComEntradasExistentes(
+  skills: readonly SkillDoCatalogo[],
+): SkillDoCatalogo[] {
+  return skills.map((skill) => {
+    const extras = PALAVRAS_DE_ENTRADA_EXISTENTES[skill.name] ?? [];
+    if (extras.length === 0) return skill;
+    return {
+      ...skill,
+      routing_keywords: [...new Set([...(skill.routing_keywords ?? []), ...extras])],
+    };
+  });
+}
+
 let _cache: { em: number; skills: SkillDoCatalogo[] } | null = null;
 const TTL_MS = 5 * 60_000;
 
@@ -82,8 +126,9 @@ export async function carregarCatalogoSkills(
     // ⚠️ SÓ O SUCESSO É CACHEADO. Guardar uma falha por cinco minutos
     // multiplicaria por sessenta o estrago de uma indisponibilidade de um
     // segundo — que foi exatamente o risco que a PEND-184 expôs.
-    _cache = { em: Date.now(), skills };
-    return { estado: "ok", skills };
+    const enriquecido = enriquecerCatalogoComEntradasExistentes(skills);
+    _cache = { em: Date.now(), skills: enriquecido };
+    return { estado: "ok", skills: enriquecido };
   } catch (e) {
     const motivo = e instanceof Error ? e.message : String(e);
     console.warn("[ayla:catalogo] skills não carregaram:", motivo);

@@ -57,6 +57,9 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
   const planoOferecido =
     ofereceuPlano(ultimaResposta?.conteudo as string | undefined) ||
     pedeUmPlano(ultimaMensagemMae?.conteudo as string | undefined);
+  const tentativaAtiva = Boolean(
+    (ultimaResposta?.metadata as { tentativa_acompanhada?: unknown } | null)?.tentativa_acompanhada,
+  );
 
   const membrosRel = conversa.membros_atipicos as
     | { nome: string }
@@ -120,6 +123,7 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
         temResposta={temResposta}
         msgCount={msgs.length}
         planoOferecido={planoOferecido}
+        tentativaAtiva={tentativaAtiva}
       />
     </div>
   );

@@ -18,6 +18,7 @@ export function TrialGate({
   precoMensal = null,
   precoAnual = null,
   economiaAnual = null,
+  emailFiscalInicial = "",
 }: {
   vencido: boolean;
   /** O teste nasceu vencido: já foi usado antes com este e-mail/WhatsApp. */
@@ -27,6 +28,7 @@ export function TrialGate({
   precoAnual?: string | null;
   /** Quanto o anual economiza no ano, quando dá pra calcular. */
   economiaAnual?: string | null;
+  emailFiscalInicial?: string;
 }) {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-kolo-page px-6 py-12">
@@ -82,6 +84,7 @@ export function TrialGate({
             temCustomerId={false}
             precoMensal={precoMensal}
             precoAnual={precoAnual}
+            emailFiscalInicial={emailFiscalInicial}
           />
         </div>
 

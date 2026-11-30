@@ -54,15 +54,14 @@ describe("A · a regra de formato chegou ao caminho OFICIAL", () => {
     expect(itens[0]).toBe("core.conteudo");
   });
 
-  it("3. a proibição cobre o que o canal NÃO converte", () => {
-    // ⚠️ A REGRA MUDOU EM 05/09/2026, e este guarda mudou junto — mas não
-    // afrouxou. O que era "sem markdown" virou uma lista do que o WhatsApp
-    // realmente não renderiza. Títulos, citações e listas continuam proibidos
-    // porque `paraWhatsApp` NÃO os converte para nada.
+  it("3. o formato permite respiro e listas curtas sem markdown cru", () => {
     expect(FORMATO_WHATSAPP).toContain("##");
-    expect(FORMATO_WHATSAPP).toMatch(/sem títulos/i);
-    expect(FORMATO_WHATSAPP).toMatch(/sem citações/i);
-    expect(FORMATO_WHATSAPP).toMatch(/sem listas com - ou •/i);
+    expect(FORMATO_WHATSAPP).toMatch(/não use títulos markdown/i);
+    expect(FORMATO_WHATSAPP).toMatch(/citações/i);
+    expect(FORMATO_WHATSAPP).toMatch(/Dê respiro entre ideias/i);
+    expect(FORMATO_WHATSAPP).toMatch(/bullets curtos/i);
+    expect(FORMATO_WHATSAPP).toMatch(/Não force lista em resposta simples nem em desabafo/i);
+    expect(formasDeEntrega({ canal: "whatsapp" })).toMatch(/SEPARE ideias diferentes com respiro/);
   });
 
   it("3b. MORDE: negrito só é liberado porque o envio normaliza a marcação", () => {

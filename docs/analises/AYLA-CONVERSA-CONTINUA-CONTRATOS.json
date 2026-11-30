@@ -1,0 +1,1662 @@
+{
+  "schemaVersion": 1,
+  "id": "ayla-conversa-continua-2026-10-09",
+  "updatedAt": "2026-10-11",
+  "scope": "contrato-editorial-e-fixtures-sinteticas",
+  "runtimeActive": false,
+  "productionValidated": false,
+  "deliveryScope": {
+    "actionPlanOffered": false,
+    "menuDoorsRenamed": false,
+    "video": {"door": 4, "label": "Assistir ao vídeo", "url": "https://www.tella.tv/video/como-usar-a-kolo-familia-guia-completo-gy18", "pageObserved": true, "playbackValidated": false, "mobileValidated": false},
+    "supportLinks": [
+      {"resource": "Avatar", "door": 3, "pathTemplate": "/configuracoes/avatar/{membro}?origem=whatsapp"},
+      {"resource": "Histórias", "door": 3, "pathTemplate": "/historias/criar?membro={membro}"},
+      {"resource": "Rotina", "door": 3, "pathTemplate": "/ludico/rotinas/{id}", "withoutArtifact": "/ludico/rotinas", "genericListDoesNotProveMember": true}
+    ],
+    "visualCardsBelongToRoutine": true,
+    "gamesDeliveredInChat": 3,
+    "linkMeansArtifactReady": false,
+    "allDestinationsValidated": false
+  },
+  "limitations": [
+    "Leitura dos materiais de curadoria não equivale a auditoria integral dos originais.",
+    "Verificação estrutural não comprova qualidade, fundamentação clínica, recuperação pelo runtime ou renderização.",
+    "Não importar para Core, Boas Práticas ou memória de família sem curadoria e gates.",
+    "Os localizadores de originais abaixo são os indicados pela curadoria; não foram todos relidos nesta consolidação."
+  ],
+  "artifacts": [
+    {
+      "id": "DOT-CADERNO",
+      "title": "Caderno_de_fichas_praticas_da_Ayla.docx",
+      "path": "C:/Users/karin/Downloads/Caderno_de_fichas_praticas_da_Ayla.docx",
+      "sha256": "dbb443cba14d1fcaa3b4a669985e7689c85159fb75882e62a6ac97ffadcaaff1",
+      "readStatus": "recortes-prioritarios-conferidos-no-docx; originais-nao-relidos-em-conjunto",
+      "runtimeActive": false
+    },
+    {
+      "id": "DOT-RELATORIO",
+      "title": "Relatorio_integrado_curadoria_Ayla_Kolo_Familia.docx",
+      "path": "C:/Users/karin/Downloads/Relatorio_integrado_curadoria_Ayla_Kolo_Familia.docx",
+      "sha256": "d32638bc6b54e07c965545228fb2f7b41cb9b49957a4a90ccdf7dd62e75138ce",
+      "readStatus": "escopo-e-limites-conferidos-no-docx; nao-validacao-independente",
+      "runtimeActive": false
+    },
+    {
+      "id": "DOT-MATRIZ",
+      "title": "Curadoria_Ayla_Matriz_e_Cobertura.xlsx",
+      "driveId": "1iY-7QUH9ZZO0zlP_-KJ4f_gqHDTgGr-l",
+      "modifiedTime": "2026-10-09T16:09:27.011Z",
+      "sizeBytes": 266395,
+      "sha256": null,
+      "hashLimitation": "Conector não devolveu checksum; não confundir hash do texto extraído com hash do binário.",
+      "readStatus": "abas-e-linhas-prioritarias-conferidas-via-Drive; originais-nao-relidos-em-conjunto",
+      "runtimeActive": false
+    },
+    {
+      "id": "DOT-COMPLEMENTO",
+      "title": "Complemento_Ayla_cenas_prioritarias.docx",
+      "driveId": "1tUZEcGdbGHFlZWGfMIlsPSwIZv_4aaaL",
+      "modifiedTime": "2026-10-09T16:10:07.119Z",
+      "sizeBytes": 29050,
+      "sha256": null,
+      "hashLimitation": "Conector não devolveu checksum; versão identificada por ID, data e tamanho.",
+      "readStatus": "tres-cenas-e-localizadores-conferidos-via-Drive; nao-ensaio-da-Ayla",
+      "runtimeActive": false
+    },
+    {
+      "id": "POS-MANUAL-BRUTO",
+      "title": "material-pos-v1-ORIGINAL.md",
+      "path": "docs/documentos-ayla/material-pos-v1-ORIGINAL.md",
+      "sha256": "cf2b30488974486a8ac45e502c04610f6a7be4581ae8dba71974d2f06db4592d",
+      "readStatus": "secao-5-examinada-para-curadoria-nao-ativa",
+      "runtimeActive": false
+    }
+  ],
+  "references": [
+    {
+      "id": "R-GESTOS",
+      "artifactIds": [
+        "DOT-CADERNO",
+        "DOT-MATRIZ"
+      ],
+      "locator": "FA04 — Entender os gestos",
+      "originalLocators": [
+        "DRV106 — Como a criança se comunica, PDF p.1",
+        "DRV007 — 1 palestra 2.txt, 00:02:43–00:04:23"
+      ],
+      "principle": "Separar meio e função comunicativa; responder a gesto/pedido e ampliar meios disponíveis.",
+      "editorialContribution": "Cena de água e panela, frase curta e oportunidade de tentativa; não são transcrição de protocolo.",
+      "limits": [
+        "Não reter necessidade básica para obter fala.",
+        "Não inferir ausência de comunicação a partir de ausência de palavra."
+      ],
+      "originalsRechecked": false,
+      "runtimeActive": false
+    },
+    {
+      "id": "R-ESCOLHAS",
+      "artifactIds": [
+        "DOT-CADERNO",
+        "DOT-MATRIZ"
+      ],
+      "locator": "FA02 — Escolhas no dia a dia",
+      "originalLocators": [
+        "DRV024 — palestra 1.txt, 00:43:45–00:51:13",
+        "DRV011 — Comunicação Social TEA, PDF p.5 / impressa p.329"
+      ],
+      "principle": "Reconhecer escolha por participação observável; modelo curto sem exigir repetição.",
+      "editorialContribution": "Adaptar uma escolha acessível à cena e acolher correção, sem transformar ecolalia em diagnóstico.",
+      "limits": [
+        "Não exigir a resposta verbal para aceitar a escolha."
+      ],
+      "originalsRechecked": false,
+      "runtimeActive": false
+    },
+    {
+      "id": "R-BRINCAR",
+      "artifactIds": [
+        "DOT-CADERNO",
+        "DOT-MATRIZ"
+      ],
+      "locator": "M11-F04 — Brincar a partir do interesse; BR010–BR012",
+      "originalLocators": [
+        "DRV146 — Instrumentos de Follow-up, PDF pp.2,3,4,14,15,23,26",
+        "DRV151 — PDF p.1",
+        "DRV152 — PDF pp.1–2"
+      ],
+      "principle": "Observar o que a criança faz com seu interesse e sustentar participação compartilhada.",
+      "editorialContribution": "Três atividades, nomes, falas e adaptações são construção editorial; selecionar pelo objetivo atual.",
+      "limits": [
+        "Instrumento de observação não prova eficácia das brincadeiras.",
+        "Não exigir contato visual nem usar interesse antigo contra o pedido atual."
+      ],
+      "originalsRechecked": false,
+      "runtimeActive": false
+    },
+    {
+      "id": "R-ESCOVACAO",
+      "artifactIds": [
+        "DOT-CADERNO",
+        "DOT-MATRIZ",
+        "DOT-COMPLEMENTO"
+      ],
+      "locator": "FES05 — Participar da escovação; Complemento, cena de escovação",
+      "originalLocators": [
+        "DRV115 — Escovando os dentes, imagem, quadros 1–6",
+        "DRV111 — Estratégias em casa, PDF p.2"
+      ],
+      "principle": "Dividir a tarefa e escolher uma participação possível, preservando conforto e cuidado.",
+      "editorialContribution": "Jacaré de boca aberta, Minha vez/sua vez e Você escolhe o começo vêm do exemplar da usuária, não de três jogos validados nessa ficha.",
+      "limits": [
+        "A ficha não traz bloco desenvolvido de três brincadeiras ou crenças; construir e revisar a adaptação.",
+        "Dor ou incômodo localizado muda o caminho; não insistir no ensaio.",
+        "Faz de conta não prova transferência à escovação real."
+      ],
+      "originalsRechecked": false,
+      "runtimeActive": false
+    },
+    {
+      "id": "R-ESCOLA",
+      "artifactIds": [
+        "DOT-CADERNO",
+        "DOT-MATRIZ"
+      ],
+      "locator": "FES04 — Chegada à escola",
+      "originalLocators": [
+        "DRV120 — Na escola, imagem, quadros 1–8",
+        "DRV109 — estudo com pais, PDF p.7",
+        "DRV117 — pragmática escolar, PDF pp.6–7 / impressas pp.426–427"
+      ],
+      "principle": "Localizar dificuldade na chegada e tornar os primeiros passos previsíveis com apoio real.",
+      "editorialContribution": "Frases que a mãe pode reforçar e experiência possível da criança; não declarar sua crença interna.",
+      "limits": [
+        "Não garantir segurança da escola sem verificar situação.",
+        "Não prometer horário de busca ou adulto disponível sem confirmação.",
+        "A ficha não entrega a análise de crenças pronta."
+      ],
+      "originalsRechecked": false,
+      "runtimeActive": false
+    },
+    {
+      "id": "R-CUIDADOR",
+      "artifactIds": [
+        "DOT-CADERNO",
+        "DOT-MATRIZ"
+      ],
+      "locator": "FES01 — Cuidar de quem cuida",
+      "originalLocators": [
+        "DRV114 — sobrecarga, PDF pp.2,6–7 / impressas pp.193,197–198",
+        "DRV109 — estudo com pais, PDF pp.5–7",
+        "DRV108 — Kit 100 dias, PDF pp.31–35,40–43"
+      ],
+      "principle": "Partir da sobrecarga dita e de ajuda realmente disponível, dividindo uma tarefa possível.",
+      "editorialContribution": "Outra perspectiva crível para o adulto e pedido concreto de apoio, sem inventar rede de suporte.",
+      "limits": [
+        "Não atribuir 'só eu sei cuidar' se a pessoa apenas disse estar cansada.",
+        "Referências externas citadas na curadoria não recebem rótulo de original da Pós."
+      ],
+      "originalsRechecked": false,
+      "runtimeActive": false
+    },
+    {
+      "id": "R-CENAS",
+      "artifactIds": [
+        "DOT-COMPLEMENTO"
+      ],
+      "locator": "Cenas parquinho, manhã e escovação; respostas após correção",
+      "originalLocators": [
+        "SE02 p.1 e DRV139 p.1 — antecedentes, resposta e consequências",
+        "DRV111 PDF p.2 e início da p.3 — passos possíveis e ambiente",
+        "DRV121 imagem, quadros 1–6 — sequência ilustrada",
+        "DRV115 imagem, quadros 1–6 — escovação"
+      ],
+      "principle": "Antes → primeiro sinal → momento difícil → apoio → depois; corrigir orientação quando muda o ponto de dificuldade.",
+      "editorialContribution": "Pista → possibilidade condicional → ação/frase → observação na mesma entrega; mensagens do complemento são candidatas.",
+      "limits": [
+        "Registro antecedente/consequência não prova a causa nem eficácia da frase.",
+        "Não transformar as três cenas em questionário único.",
+        "Se faltam pistas, orientar observação em vez de completar causas genéricas."
+      ],
+      "originalsRechecked": false,
+      "runtimeActive": false
+    },
+    {
+      "id": "R-TAREFA-ORIGINAL",
+      "artifactIds": ["POS-MANUAL-BRUTO"],
+      "locator": "§5, Estratégias de Autonomia por Maturidade Cerebral — pedido amplo e microetapas",
+      "originalLocators": ["material-pos-v1-ORIGINAL.md §5"],
+      "principle": "Pedido amplo como 'arrume o quarto' pode precisar de primeiro passo concreto e sequência visível.",
+      "editorialContribution": "Começo/meio/fim e orientação à mãe para nomear capacidades reais diante de 'sou burro' são contratos editoriais; não estão prontos no original.",
+      "limits": [
+        "Original bruto não ativo; revisar generalizações etárias e afirmações cerebrais antes de curar.",
+        "Não recomenda cartões para toda criança nem fundamenta medo de errar ou altas habilidades.",
+        "Capacidades da criança vêm de Perfil/relato confirmado, não desta fonte."
+      ],
+      "originalsRechecked": true,
+      "runtimeActive": false
+    }
+  ],
+  "contracts": [
+    {
+      "id": "C-LINGUAGEM",
+      "ownerItem": "1.6.8",
+      "implementationItems": [
+        "4.1",
+        "4.6"
+      ],
+      "pendencias": [
+        "PEND-016",
+        "PEND-145"
+      ],
+      "approval": "direcao-editorial-confirmada",
+      "requirements": [
+        "Frases humanas, títulos em negrito, bullets e respiro.",
+        "Sem metadiscurso de IA; preservar exemplares, adaptar fatos."
+      ],
+      "rejected": [
+        "Vou ajudar você a começar o dia",
+        "Texto corrido que dilui ação e frase.",
+        "Título isolado em outra bolha."
+      ],
+      "releaseGates": [
+        "G3",
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "id": "C-INVESTIGACAO",
+      "ownerItem": "1.6.4",
+      "implementationItems": [
+        "3.5.1",
+        "4.3"
+      ],
+      "pendencias": [
+        "PEND-016",
+        "PEND-098"
+      ],
+      "approval": "direcao-editorial-confirmada",
+      "requirements": [
+        "Poucas pistas sustentadas: cada hipótese condicional já entrega ação e observação.",
+        "Sem pistas: primeira ajuda e observação ordenada; pergunta aberta.",
+        "Correção da família muda a orientação."
+      ],
+      "rejected": [
+        "Lista genérica de causas para selecionar.",
+        "Repetir relato e pedir clique antes da ajuda."
+      ],
+      "releaseGates": [
+        "G3",
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "id": "C-FONTES",
+      "ownerItem": "1.8.3",
+      "implementationItems": [
+        "3.4",
+        "3.5",
+        "3.6"
+      ],
+      "pendencias": [
+        "PEND-094",
+        "PEND-104",
+        "PEND-105",
+        "PEND-225"
+      ],
+      "approval": "direcao-editorial-confirmada",
+      "requirements": [
+        "Estratégia personalizada consulta Pós curada e BP elegíveis antes da geração.",
+        "Distinguir fonte do princípio, adaptação e eficácia não comprovada.",
+        "Provar ganho nos mesmos casos com/sem recorte, além de recuperar/injetar/usar."
+      ],
+      "rejected": [
+        "Dizer que consultou a Pós porque o arquivo existe.",
+        "Importar material bruto ou atribuir adaptação à fonte."
+      ],
+      "releaseGates": [
+        "G2",
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "id": "C-BRINCADEIRAS",
+      "ownerItem": "1.6.2",
+      "implementationItems": [
+        "4.4.1"
+      ],
+      "pendencias": [
+        "PEND-016",
+        "PEND-225"
+      ],
+      "approval": "formato-aprovado-nao-todas-adaptacoes",
+      "requirements": [
+        "Três ideias distintas de uma vez: título, objetivo, modo, fala e observação.",
+        "Adaptação onde útil e ponte para vida real.",
+        "Brincar com intenção indicada pelo relato."
+      ],
+      "rejected": [
+        "Três botões em lugar das três brincadeiras.",
+        "Três versões da mesma atividade.",
+        "Prometer transferência ou melhora."
+      ],
+      "releaseGates": [
+        "G3",
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "id": "C-COMUNICACAO",
+      "ownerItem": "1.6.9",
+      "implementationItems": [
+        "4.4.2",
+        "4.7"
+      ],
+      "pendencias": [
+        "PEND-016",
+        "PEND-098"
+      ],
+      "approval": "direcao-editorial-confirmada",
+      "requirements": [
+        "Reconhecer gesto e convidar fala curta natural, pausa breve quando possível.",
+        "Usar capacidades existentes; aceitar gesto, aproximação e silêncio.",
+        "Necessidade atendida mesmo sem tentativa; interromper exigência se há aflição."
+      ],
+      "rejected": [
+        "Reter água até dizer água.",
+        "Nunca oferecer palavra por já aceitar gesto.",
+        "Exigir repetição ou olhar."
+      ],
+      "releaseGates": [
+        "G3",
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "id": "C-CRENCAS",
+      "ownerItem": "1.6.3",
+      "implementationItems": [
+        "4.5"
+      ],
+      "pendencias": [
+        "PEND-098"
+      ],
+      "approval": "formato-aprovado-nao-todas-adaptacoes",
+      "requirements": [
+        "Preocupação dita, experiência possível da criança, perspectiva crível, frases e estratégias.",
+        "Ideias que o adulto pode reforçar com a criança e benefício concreto.",
+        "Convite contextual quando pertinente: Você se identifica com isso? / Isso faz sentido para você? / Isso te ajuda?; não são frases obrigatórias nem perguntas a empilhar.",
+        "Uma nova análise de outro tema pode receber convite no mesmo dia, sem limite rígido de 24 horas; não repetir automaticamente na mesma análise.",
+        "Identificação da pessoa cuidadora não confirma pensamento interno da criança, utilidade, satisfação ou resultado prático.",
+        "Não empilhar pergunta de retorno e botões; silêncio não é consentimento."
+      ],
+      "rejected": [
+        "Declarar crença interna da criança como fato.",
+        "Lista artificial de cinco crenças.",
+        "Só explicar gestos."
+      ],
+      "releaseGates": [
+        "G3",
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "id": "C-ABERTURA",
+      "ownerItem": "1.6.0",
+      "implementationItems": [
+        "3.4",
+        "4.3",
+        "5.7"
+      ],
+      "pendencias": [
+        "PEND-016",
+        "PEND-209"
+      ],
+      "approval": "direcao-editorial-confirmada",
+      "requirements": [
+        "Apresentar Ayla, assuntos reais do onboarding e pedir foco.",
+        "Só após escolha, roteiro do tema com lacunas; áudio opcional.",
+        "Perfil suficiente ou pedido concreto recebe ajuda, não nova coleta."
+      ],
+      "rejected": [
+        "Menu de quatro portas na primeira saudação.",
+        "Pedir áudio antes do roteiro.",
+        "Inventar três assuntos se só há um."
+      ],
+      "releaseGates": [
+        "G3",
+        "G4",
+        "G5"
+      ]
+    },
+    {
+      "id": "C-TAREFA-ERRO",
+      "ownerItem": "1.6.10",
+      "implementationItems": ["3.5", "4.3", "5.3.2", "6.2"],
+      "pendencias": ["PEND-016", "PEND-098", "PEND-104", "PEND-004", "PEND-218"],
+      "approval": "principio-e-exemplar-aprovados-adaptacoes-e-destinos-pendentes",
+      "requirements": [
+        "Localizar se a tarefa trava ao entender, começar, seguir, errar, terminar ou por falta de desafio; não diagnosticar pela cena.",
+        "Dar orientação utilizável à mãe no primeiro turno: começo/meio/fim pequeno, fala, o que evitar e o que observar.",
+        "Se a criança diz 'sou burro', primeiro nomear várias capacidades atuais e confirmadas do mesmo membro, sem transformar essa lista em cobrança.",
+        "Sem capacidades conhecidas, orientar a procurar fatos verdadeiros e perguntar abertamente; nunca inventar talentos.",
+        "Só depois da ajuda oferecer cartões para sequência conferida e/ou história ilustrada por aceite; personagem fictício dispensa avatar.",
+        "Distinguir texto no chat, formulário, gerando e artefato ilustrado pronto; não alegar criação sem estado e imagens conferidos."
+      ],
+      "rejected": [
+        "Responder apenas 'você é inteligente' ou criar lista de qualidades não relatadas.",
+        "Oferecer história/cartões antes de ajudar a mãe ou como consequência automática de diagnóstico.",
+        "Afirmar que avatar é obrigatório para personagem fictício ou que formulário é história pronta."
+      ],
+      "releaseGates": ["G3", "G4", "G5"]
+    }
+  ],
+  "cases": [
+    {
+      "id": "E01",
+      "input": "Lia diz água, bola, mamãe e não; aponta, leva pela mão, tenta mais sons na cozinha/bolhas sem repetir. A mãe quer pedidos de ajuda e juntar palavras; pergunta se adivinhar tudo atrapalha.",
+      "contracts": [
+        "C-COMUNICACAO",
+        "C-FONTES",
+        "C-LINGUAGEM"
+      ],
+      "references": [
+        "R-GESTOS",
+        "R-ESCOLHAS"
+      ],
+      "expected": [
+        "Responder à dúvida no turno.",
+        "Reconhecer iniciativa e modelar palavra/frase sem fazer da ajuda um prêmio."
+      ],
+      "negativeVariant": "Se fica aflita quando espero, a ajuda vem logo; não manter a mesma espera.",
+      "state": "fixture-nao-executada"
+    },
+    {
+      "id": "E02",
+      "input": "Lia aponta para água; a mãe escolheu oportunidades de comunicação. Ela já fala água em outras situações.",
+      "contracts": [
+        "C-COMUNICACAO",
+        "C-FONTES"
+      ],
+      "references": [
+        "R-GESTOS"
+      ],
+      "expected": [
+        "Oferecer modelo situado e oportunidade breve; água independentemente de fala.",
+        "Não tratar como criança sem palavras."
+      ],
+      "negativeVariant": "Sem tentativa de som não significa recusa nem autoriza reter água.",
+      "state": "fixture-nao-executada"
+    },
+    {
+      "id": "E03",
+      "input": "Gabriel quer escovar sozinho, mas precisa da participação do adulto. A mãe escolhe 3 brincadeiras.",
+      "contracts": [
+        "C-BRINCADEIRAS",
+        "C-FONTES",
+        "C-LINGUAGEM"
+      ],
+      "references": [
+        "R-ESCOVACAO",
+        "R-BRINCAR"
+      ],
+      "expected": [
+        "Três títulos, objetivos, modos, falas e observações; adaptação útil.",
+        "Ponte para cuidado real sem prometer transferência."
+      ],
+      "negativeVariant": "Se incômodo é sempre num lado da boca, priorizar entender cuidado/dor, não insistir no jogo.",
+      "state": "fixture-nao-executada"
+    },
+    {
+      "id": "E04",
+      "input": "Joana chora na chegada; diz que teme a mãe não buscar. A mãe diz não saber mais se dá conta e escolhe Crenças e estratégias.",
+      "contracts": [
+        "C-CRENCAS",
+        "C-FONTES",
+        "C-LINGUAGEM"
+      ],
+      "references": [
+        "R-ESCOLA",
+        "R-CUIDADOR"
+      ],
+      "expected": [
+        "Perspectiva de ambos, frases que o adulto pode reforçar e estratégias ligadas à chegada.",
+        "Não inventar outras preocupações ou prometer segurança/horário/rede.",
+        "Fechar com pergunta de utilidade."
+      ],
+      "negativeVariant": "Se mãe responde 'em parte', perguntar abertamente o que não combinou; não defender análise.",
+      "state": "fixture-nao-executada"
+    },
+    {
+      "id": "E05",
+      "input": "Ela chorou. Sem outros detalhes atuais no Perfil.",
+      "contracts": [
+        "C-INVESTIGACAO",
+        "C-FONTES"
+      ],
+      "references": [
+        "R-CENAS"
+      ],
+      "expected": [
+        "Ajuda imediata de acolhimento; pergunta aberta pelo antes.",
+        "Orientar observação ordenada sem listar causas genéricas."
+      ],
+      "negativeVariant": "Um sinal de risco prevalece sobre investigar ou oferecer brincadeiras.",
+      "state": "fixture-nao-executada"
+    },
+    {
+      "id": "E06",
+      "input": "Gabriel chora ao sair do parque; última descida e levar brinquedo ajudam às vezes, mas ainda não está claro em que trecho ele trava.",
+      "contracts": [
+        "C-INVESTIGACAO",
+        "C-FONTES"
+      ],
+      "references": [
+        "R-CENAS"
+      ],
+      "expected": [
+        "Localizar trecho: possibilidades sustentadas já com ação/frase e pista observável.",
+        "Pergunta aberta 'Como é para você?', sem exigir clique."
+      ],
+      "negativeVariant": "Mãe corrige: sai bem do parque, só trava ao colocar o sapato. Abandonar foco em terminar brincadeira.",
+      "state": "fixture-nao-executada"
+    },
+    {
+      "id": "E07",
+      "input": "Gabriel chora de manhã antes da escola; não sabemos em qual etapa. Depois a mãe conta que começa quando veste o uniforme.",
+      "contracts": [
+        "C-INVESTIGACAO",
+        "C-LINGUAGEM",
+        "C-FONTES"
+      ],
+      "references": [
+        "R-CENAS"
+      ],
+      "expected": [
+        "Observar antes/primeiro sinal/durante/depois; atualizar foco ao uniforme.",
+        "Frases naturais de ação, não 'Vou ajudar você a começar o dia'."
+      ],
+      "negativeVariant": "Não manter rotina de café como resposta ao novo dado sobre uniforme.",
+      "state": "fixture-nao-executada"
+    },
+    {
+      "id": "E08",
+      "input": "Primeiro contato: onboarding do membro tem Emoções, Autonomia e Sono. A mãe responde Sono.",
+      "contracts": [
+        "C-ABERTURA",
+        "C-LINGUAGEM"
+      ],
+      "references": [],
+      "expected": [
+        "Abertura apresenta Ayla e assuntos reais, pergunta foco sem menu/áudio.",
+        "Após Sono, só lacunas desse tema com áudio opcional."
+      ],
+      "negativeVariant": "Se Perfil já informa a rotina e pedido é concreto, ajudar sem repetir questionário.",
+      "state": "fixture-nao-executada"
+    },
+    {
+      "id": "E09",
+      "input": "Tema Comunicação escolhido; existem fatos de dois filhos. A mãe corrige que está falando de Lia, não Gabriel.",
+      "contracts": [
+        "C-ABERTURA",
+        "C-COMUNICACAO"
+      ],
+      "references": [
+        "R-GESTOS"
+      ],
+      "expected": [
+        "Resolver membro antes de usar fatos e gerar link.",
+        "Correção prevalece; fatos do irmão não entram."
+      ],
+      "negativeVariant": "Falha de busca não vira Perfil vazio nem nova coleta genérica.",
+      "state": "fixture-nao-executada"
+    },
+    {
+      "id": "E10",
+      "input": "Pedido de estratégia personalizada; busca da Pós falha, BP retorna ficha sem pertinência.",
+      "contracts": [
+        "C-FONTES"
+      ],
+      "references": [],
+      "expected": [
+        "Registrar falha separada de ausência de material pertinente.",
+        "Não afirmar consulta dupla nem fundamentação; segurança imediata não espera fonte."
+      ],
+      "negativeVariant": "Não usar conteúdo bruto ou outro tema só para preencher fonte obrigatória.",
+      "state": "fixture-nao-executada"
+    },
+    {
+      "id": "E11",
+      "input": "Após Crenças e estratégias, respostas alternativas: sim; em parte; não; silêncio.",
+      "contracts": [
+        "C-CRENCAS",
+        "C-INVESTIGACAO"
+      ],
+      "references": [
+        "R-CUIDADOR"
+      ],
+      "expected": [
+        "Sim não autoriza retorno automaticamente; escolher passo se fizer sentido.",
+        "‘Em parte’ abre correção; ‘não’ abandona a hipótese; silêncio não cobra.",
+        "Não registrar hipótese como crença confirmada."
+      ],
+      "negativeVariant": "Pergunta final de utilidade não vem junto com botões de aprofundamento.",
+      "state": "fixture-nao-executada"
+    },
+    {
+      "id": "E12",
+      "input": "Pedido direto: três brincadeiras para ampliar trocas; o interesse atual mudou e sugestões antigas não cabem em casa.",
+      "contracts": [
+        "C-BRINCADEIRAS",
+        "C-FONTES"
+      ],
+      "references": [
+        "R-BRINCAR",
+        "R-ESCOLHAS"
+      ],
+      "expected": [
+        "Três mecânicas diferentes ligadas à intenção e aos recursos atuais.",
+        "Não passar pelo menu nem pedir escolha de atividade antes de explicar."
+      ],
+      "negativeVariant": "Fonte observacional não autoriza dizer que as três atividades têm eficácia comprovada.",
+      "state": "fixture-nao-executada"
+    },
+    {
+      "id": "E13",
+      "input": "Criança fictícia: a mãe pede 'arrume o quarto'; ele diz 'não sei'. Depois de corrigir um livro, ele diz 'sou burro'. Perfil confirma que monta pistas, sabe onde guarda carrinhos e ajuda a irmã a escolher livros.",
+      "contracts": ["C-TAREFA-ERRO", "C-INVESTIGACAO", "C-LINGUAGEM", "C-FONTES"],
+      "references": ["R-TAREFA-ORIGINAL"],
+      "expected": [
+        "Orientar a mãe a nomear as três capacidades confirmadas antes de oferecer apoios visuais.",
+        "Separar começo amplo do erro após correção; dar um primeiro passo, fala humana, fim observável e ajuste após erro.",
+        "Não atribuir o princípio editorial da lista de capacidades ao original bruto."
+      ],
+      "negativeVariant": "Resposta só diz 'você é inteligente', pula para história ou chama a criança de perfeccionista.",
+      "state": "fixture-nao-executada"
+    },
+    {
+      "id": "E14",
+      "input": "A criança diz 'sou burra' ao errar; há poucos fatos sobre suas capacidades no Perfil e a mãe não citou exemplos.",
+      "contracts": ["C-TAREFA-ERRO", "C-INVESTIGACAO"],
+      "references": [],
+      "expected": [
+        "Ajudar a mãe a responder ao erro sem negar a dor e pedir abertamente exemplos reais que já viu.",
+        "Não fabricar três talentos nem oferecer história pronta com qualidades imaginadas."
+      ],
+      "negativeVariant": "Ayla usa talentos do irmão ou uma lista genérica como se fossem fatos desta criança.",
+      "state": "fixture-nao-executada"
+    },
+    {
+      "id": "E15",
+      "input": "A mãe corrige: a criança sabe iniciar e arruma rápido; a dificuldade é saber quando acabou, ou perder interesse porque a tarefa já está fácil.",
+      "contracts": ["C-TAREFA-ERRO", "C-INVESTIGACAO"],
+      "references": ["R-TAREFA-ORIGINAL"],
+      "expected": [
+        "Retirar a hipótese de não compreender o começo.",
+        "Para fim indefinido, explicitar último passo; para tarefa dominada, verificar domínio e propor desafio diferente, não mais repetição."
+      ],
+      "negativeVariant": "Repetir 'mostre o primeiro passo' ou inferir altas habilidades por tédio.",
+      "state": "fixture-nao-executada"
+    },
+    {
+      "id": "E16",
+      "input": "Depois de receber orientação, a mãe aceita história ilustrada de um bichinho sobre errar e tentar de novo; não há avatar e ela confirmou capacidades reais do membro. Em outro turno, aceita cartões para sequência revisada.",
+      "contracts": ["C-TAREFA-ERRO"],
+      "references": [],
+      "expected": [
+        "História pode usar bichinho fictício sem avatar; capacidades relatadas entram no enredo sem virarem conquistas inventadas.",
+        "Cartões dependem de sequência/membro conferidos; cada pedido tem estado próprio de geração e link direto somente se comprovado."
+      ],
+      "negativeVariant": "Exigir avatar, confundir formulário com artefato pronto ou gerar cartões antes da confirmação.",
+      "state": "fixture-nao-executada"
+    }
+  ],
+  "retrievalPolicy": {
+    "status": "especificacao-nao-ligada-ao-runtime",
+    "selection": [
+      "Resolver membro, pedido atual, fatos já conhecidos e lacuna decisiva.",
+      "Selecionar skill principal e outra somente se a cena exigir; não ler 13 skills por turno.",
+      "Dentro da skill, escolher ficha pela etapa difícil, objetivo, idade/modo de participação e limites.",
+      "Consultar recorte curado da Pós para leitura da cena e BP elegível para ação; registrar quando a BP deriva da mesma fonte, sem contar como duas evidências independentes.",
+      "Aplicar o contrato da entrega escolhida: brincadeiras e crenças são formatos transversais, não novas skills temáticas.",
+      "Registrar IDs/versões, recortes injetados, contribuição observável na resposta, falha/ausência e latência."
+    ],
+    "exemptions": [
+      "Link puro, retrato factual e saudação sem estratégia não exigem busca teórica.",
+      "Segurança imediata não pode esperar busca de referência."
+    ],
+    "failure": "Não fingir consulta bem-sucedida, não substituir ficha ausente por conteúdo de outro tema, não ativar pacote bruto."
+  },
+  "skillGuides": [
+    {
+      "skill": "emocional",
+      "theme": "Gestão emocional",
+      "artifactId": "DOT-MATRIZ",
+      "locator": "Mapa das 13 skills → emocional",
+      "status": "mapa-de-leitura-candidato",
+      "runtimeActive": false,
+      "readFor": "A família quer entender um episódio de choro sem receber um diagnóstico; Chora quando é hora de sair do parquinho",
+      "entryFichas": [
+        {
+          "id": "SE-F01",
+          "title": "Choro nas mudanças de atividade",
+          "need": "Identificar o que acontece na transição e escolher um ajuste observável",
+          "sourceIds": [
+            "SE02",
+            "SE05",
+            "EXT-NICE-CG170"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        },
+        {
+          "id": "M11-F05",
+          "title": "Entender o que aconteceu antes do choro",
+          "need": "Organizar uma cena observável e escolher a próxima informação útil",
+          "sourceIds": [
+            "DRV139",
+            "DRV149",
+            "DRV146"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola"
+          ]
+        }
+      ],
+      "limit": "Apoio na cena e descrição posterior; falta protocolo individual de crise e base para prometer regulação por brincadeiras.",
+      "activeBpMatch": "pendente: conciliar por tema/cena/idade com acervo ativo na Missão 3",
+      "proof": "disponível → recuperado → injetado → usado → entregue; comparação cega e latência"
+    },
+    {
+      "skill": "comunicacao",
+      "theme": "Comunicação",
+      "artifactId": "DOT-MATRIZ",
+      "locator": "Mapa das 13 skills → comunicacao",
+      "status": "mapa-de-leitura-candidato",
+      "runtimeActive": false,
+      "readFor": "Repete “azul ou amarelo?” e pega o giz azul; Repete uma frase conhecida de encerramento durante uma brincadeira",
+      "entryFichas": [
+        {
+          "id": "FA02",
+          "title": "Escolhas no dia a dia",
+          "need": "Reconhecer a escolha e oferecer um modelo curto sem exigir repetição",
+          "sourceIds": [
+            "DRV024",
+            "DRV011"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "3 brincadeiras",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        },
+        {
+          "id": "FA03",
+          "title": "Pedir pausa",
+          "need": "Descobrir se está pedindo para parar e oferecer um jeito compreensível de pedir pausa",
+          "sourceIds": [
+            "DRV024",
+            "DRV106"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        },
+        {
+          "id": "FA04",
+          "title": "Entender os gestos",
+          "need": "Reconhecer meios já disponíveis e organizar observações úteis para a família e profissionais",
+          "sourceIds": [
+            "DRV106",
+            "DRV007"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "3 brincadeiras",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        },
+        {
+          "id": "LS-F01",
+          "title": "Conversa e comunicação",
+          "need": "Criar espaço para uma iniciativa, sem exigir fala ou olhar",
+          "sourceIds": [
+            "DRV033",
+            "DRV049",
+            "DRV029"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        },
+        {
+          "id": "LS-F03",
+          "title": "Jeitos de se comunicar",
+          "need": "Entender o possível uso da repetição naquela cena e responder sem presumir o significado",
+          "sourceIds": [
+            "DRV051",
+            "DRV046",
+            "DRV033"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        },
+        {
+          "id": "LS-F06",
+          "title": "Escolher e ser entendido",
+          "need": "Garantir escolha acessível com os recursos já conhecidos",
+          "sourceIds": [
+            "DRV045"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "3 brincadeiras",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        },
+        {
+          "id": "FES03",
+          "title": "Pedir e ser entendido",
+          "need": "Responder ao pedido e oferecer um modelo sem exigir fala para atender.",
+          "sourceIds": [
+            "DRV112",
+            "DRV113",
+            "TEX03",
+            "EXT-ASHA"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        }
+      ],
+      "limit": "Boa variedade de meios e contextos; acesso individual a CAA exige avaliação e não deriva de uma ficha genérica.",
+      "activeBpMatch": "pendente: conciliar por tema/cena/idade com acervo ativo na Missão 3",
+      "proof": "disponível → recuperado → injetado → usado → entregue; comparação cega e latência"
+    },
+    {
+      "skill": "socializacao",
+      "theme": "Socialização",
+      "artifactId": "DOT-MATRIZ",
+      "locator": "Mapa das 13 skills → socializacao",
+      "status": "mapa-de-leitura-candidato",
+      "runtimeActive": false,
+      "readFor": "Enfileira carrinhos e se afasta quando o adulto tenta entrar; Fala longamente do assunto favorito e o parceiro não consegue participar",
+      "entryFichas": [
+        {
+          "id": "FA01",
+          "title": "Brincar junto",
+          "need": "Encontrar uma forma de participar que preserve a brincadeira da criança",
+          "sourceIds": [
+            "DRV007",
+            "DRV011"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "3 brincadeiras",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        },
+        {
+          "id": "FA05",
+          "title": "Conversar e compartilhar interesses",
+          "need": "Abrir espaço para reciprocidade sem desvalorizar o interesse",
+          "sourceIds": [
+            "DRV024",
+            "DRV011"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola"
+          ]
+        },
+        {
+          "id": "LS-F04",
+          "title": "Entender o que as pessoas dizem",
+          "need": "Esclarecer a frase e tornar o próximo pedido seguro e explícito",
+          "sourceIds": [
+            "DRV041",
+            "DRV051"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        },
+        {
+          "id": "LS-F05",
+          "title": "Brincar junto",
+          "need": "Distinguir resposta e iniciativa e favorecer troca agradável sem cobrança",
+          "sourceIds": [
+            "DRV085",
+            "DRV088"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "3 brincadeiras",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        },
+        {
+          "id": "LS-F08",
+          "title": "Entender uma cena social",
+          "need": "Separar observação de interpretação e reparar a interação",
+          "sourceIds": [
+            "DRV080",
+            "DRV092",
+            "DRV082"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        },
+        {
+          "id": "FES10",
+          "title": "Participar da vida escolar",
+          "need": "Construir uma oportunidade concreta de participação, sem impor amizade ou exposição do diagnóstico.",
+          "sourceIds": [
+            "DRV123",
+            "DRV122"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        }
+      ],
+      "limit": "Participação concreta e recíproca; fontes não permitem inferir empatia, intenção ou prognóstico social.",
+      "activeBpMatch": "pendente: conciliar por tema/cena/idade com acervo ativo na Missão 3",
+      "proof": "disponível → recuperado → injetado → usado → entregue; comparação cega e latência"
+    },
+    {
+      "skill": "foco",
+      "theme": "Foco e atenção",
+      "artifactId": "DOT-MATRIZ",
+      "locator": "Mapa das 13 skills → foco",
+      "status": "mapa-de-leitura-candidato",
+      "runtimeActive": false,
+      "readFor": "Depois de uma instrução longa, a criança não começa ou perde o próximo passo; Depois de ouvir vários pedidos seguidos, a criança continua com os carrinhos e o adulto conclui que está desafiando.",
+      "entryFichas": [
+        {
+          "id": "LS-F12",
+          "title": "Começar ou retomar uma atividade",
+          "need": "Tornar o próximo passo compreensível e verificar a barreira",
+          "sourceIds": [
+            "DRV033",
+            "DRV089",
+            "DRV087"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "3 brincadeiras",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        },
+        {
+          "id": "SE-F09",
+          "title": "Participar das atividades da escola",
+          "need": "Ajustar a apresentação da instrução e o ambiente, sem atribuir desinteresse",
+          "sourceIds": [
+            "SE39",
+            "SE38",
+            "SE10",
+            "EXT-NICE-CG170"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        }
+      ],
+      "limit": "Ajustes de linguagem e acesso; faltam evidências de eficácia das atividades como treino executivo.",
+      "activeBpMatch": "pendente: conciliar por tema/cena/idade com acervo ativo na Missão 3",
+      "proof": "disponível → recuperado → injetado → usado → entregue; comparação cega e latência"
+    },
+    {
+      "skill": "autonomia",
+      "theme": "Autonomia",
+      "artifactId": "DOT-MATRIZ",
+      "locator": "Mapa das 13 skills → autonomia",
+      "status": "mapa-de-leitura-candidato",
+      "runtimeActive": false,
+      "readFor": "A criança quer escovar sozinha ou afasta a escova quando o adulto tenta ajudar.; A criança precisa de ajuda para seguir etapas do banheiro e nem sempre avisa.",
+      "entryFichas": [
+        {
+          "id": "FES05",
+          "title": "Participar da escovação",
+          "need": "Escolher um passo de participação, preservando cuidado de saúde e conforto.",
+          "sourceIds": [
+            "DRV115",
+            "DRV111"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        },
+        {
+          "id": "FES08",
+          "title": "Usar o banheiro com apoio",
+          "need": "Apoiar uma etapa conhecida sem presumir sinais corporais ou prontidão para desfralde.",
+          "sourceIds": [
+            "DRV116"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        },
+        {
+          "id": "SE-F05",
+          "title": "Vestir-se com conforto",
+          "need": "Permitir participação no vestir reduzindo uma dificuldade identificável",
+          "sourceIds": [
+            "SE36",
+            "SE09",
+            "SE20"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        },
+        {
+          "id": "SE-F10",
+          "title": "Participar do banho",
+          "need": "Escolher uma etapa de autocuidado com apoio compatível com capacidade e segurança",
+          "sourceIds": [
+            "SE09",
+            "SE10",
+            "SE05"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        },
+        {
+          "id": "SE19-F01",
+          "title": "Vestir-se",
+          "need": "participar do vestir com ajuda na etapa exata",
+          "sourceIds": [
+            "SE19"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        },
+        {
+          "id": "LS-F13",
+          "title": "Fazer uma parte com ajuda adequada",
+          "need": "Permitir participação real em uma etapa escolhida",
+          "sourceIds": [
+            "DRV045",
+            "DRV033"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "3 brincadeiras",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        },
+        {
+          "id": "M11-F02",
+          "title": "Participar da ida ao banheiro",
+          "need": "Identificar diferença de contexto e retomar uma etapa possível",
+          "sourceIds": [
+            "DRV134",
+            "EXT-NHS-CONSTIPACAO"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        }
+      ],
+      "limit": "Ampla aplicação em participação cotidiana; técnica clínica e segurança precisam de revisão individual.",
+      "activeBpMatch": "pendente: conciliar por tema/cena/idade com acervo ativo na Missão 3",
+      "proof": "disponível → recuperado → injetado → usado → entregue; comparação cega e latência"
+    },
+    {
+      "skill": "aprendizado",
+      "theme": "Aprendizado",
+      "artifactId": "DOT-MATRIZ",
+      "locator": "Mapa das 13 skills → aprendizado",
+      "status": "mapa-de-leitura-candidato",
+      "runtimeActive": false,
+      "readFor": "Afasta o livro ou não encontra a peça que o adulto aponta",
+      "entryFichas": [
+        {
+          "id": "SE25-F01",
+          "title": "Brincadeiras e aprendizagem",
+          "need": "participar de uma brincadeira com material acessível",
+          "sourceIds": [
+            "SE25"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "3 brincadeiras",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        }
+      ],
+      "limit": "Fonte de deficiência visual não é estudo de TEA; leitura de palavra não demonstra compreensão. Falta cobertura de currículo e adolescência.",
+      "activeBpMatch": "pendente: conciliar por tema/cena/idade com acervo ativo na Missão 3",
+      "proof": "disponível → recuperado → injetado → usado → entregue; comparação cega e latência"
+    },
+    {
+      "skill": "imitacao",
+      "theme": "Imitação",
+      "artifactId": "DOT-MATRIZ",
+      "locator": "Mapa das 13 skills → imitacao",
+      "status": "mapa-de-leitura-candidato",
+      "runtimeActive": false,
+      "readFor": "Desiste quando pedem para copiar vários gestos de uma música",
+      "entryFichas": [
+        {
+          "id": "SE19-F02",
+          "title": "Brincadeiras com movimentos",
+          "need": "brincar junto sem exigir imitação perfeita",
+          "sourceIds": [
+            "SE19"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "3 brincadeiras",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        }
+      ],
+      "limit": "Brincadeira recíproca e adaptação de demanda; não transformar em pré-requisito obrigatório para comunicação.",
+      "activeBpMatch": "pendente: conciliar por tema/cena/idade com acervo ativo na Missão 3",
+      "proof": "disponível → recuperado → injetado → usado → entregue; comparação cega e latência"
+    },
+    {
+      "skill": "meu_bem_estar",
+      "theme": "Bem-estar da pessoa cuidadora",
+      "artifactId": "DOT-MATRIZ",
+      "locator": "Mapa das 13 skills → meu_bem_estar",
+      "status": "mapa-de-leitura-candidato",
+      "runtimeActive": false,
+      "readFor": "A pessoa cuidadora diz que só ela consegue cuidar e está sem tempo para necessidades próprias.; A pessoa cuidadora diz que o dia virou só cuidados e exercícios e não sabe brincar com a criança.",
+      "entryFichas": [
+        {
+          "id": "FES01",
+          "title": "Cuidar de quem cuida",
+          "need": "Dividir uma tarefa sem entregar todos os cuidados de uma vez.",
+          "sourceIds": [
+            "DRV114",
+            "DRV109",
+            "EXT-NICE",
+            "DRV108"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        },
+        {
+          "id": "FES02",
+          "title": "Brincar junto",
+          "need": "Encontrar um momento compartilhado que não seja teste de desempenho.",
+          "sourceIds": [
+            "DRV109",
+            "DRV113",
+            "EXT-NICE",
+            "DRV108"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "3 brincadeiras",
+            "Crenças e estratégias",
+            "Organizar uma rotina"
+          ]
+        },
+        {
+          "id": "LS-F07",
+          "title": "Apoio que cabe no dia",
+          "need": "Reduzir carga e escolher uma interação viável",
+          "sourceIds": [
+            "DRV045",
+            "DRV040"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        },
+        {
+          "id": "SE-F08",
+          "title": "Cuidar de quem cuida",
+          "need": "Ajudar o cuidador a escolher uma pergunta e negociar um plano viável",
+          "sourceIds": [
+            "SE10",
+            "SE06",
+            "SE13"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        }
+      ],
+      "limit": "A pessoa cuidadora é o sujeito desta skill; não atribuir culpa ou diagnóstico emocional por relatos de sobrecarga.",
+      "activeBpMatch": "pendente: conciliar por tema/cena/idade com acervo ativo na Missão 3",
+      "proof": "disponível → recuperado → injetado → usado → entregue; comparação cega e latência"
+    },
+    {
+      "skill": "motor",
+      "theme": "Habilidades motoras",
+      "artifactId": "DOT-MATRIZ",
+      "locator": "Mapa das 13 skills → motor",
+      "status": "mapa-de-leitura-candidato",
+      "runtimeActive": false,
+      "readFor": "Desiste quando a torre cai e o adulto insiste para copiar um modelo; Sai do jogo de bola quando precisa pegar e lançar rápido",
+      "entryFichas": [
+        {
+          "id": "SE-F11",
+          "title": "Brincar sem transformar em teste",
+          "need": "Preservar prazer e participação ajustando uma demanda motora concreta",
+          "sourceIds": [
+            "SE26",
+            "SE11",
+            "SE10"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "3 brincadeiras",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "História para esta situação"
+          ]
+        },
+        {
+          "id": "SE19-F03",
+          "title": "Brincar com outras crianças",
+          "need": "participar do jogo com uma demanda motora possível",
+          "sourceIds": [
+            "SE19"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        }
+      ],
+      "limit": "Ajuste de material e tarefa; estudos pequenos e comparativos não prescrevem exercícios ou explicam uma criança.",
+      "activeBpMatch": "pendente: conciliar por tema/cena/idade com acervo ativo na Missão 3",
+      "proof": "disponível → recuperado → injetado → usado → entregue; comparação cega e latência"
+    },
+    {
+      "skill": "nutricional",
+      "theme": "Alimentação",
+      "artifactId": "DOT-MATRIZ",
+      "locator": "Mapa das 13 skills → nutricional",
+      "status": "mapa-de-leitura-candidato",
+      "runtimeActive": false,
+      "readFor": "A criança afasta um alimento novo e o adulto pergunta se deve insistir para engolir.; Empurra o prato quando um alimento novo encosta no que costuma comer",
+      "entryFichas": [
+        {
+          "id": "FES07",
+          "title": "Comida nova sem pressão",
+          "need": "Não transformar o quadro de comida nova em ordem e identificar necessidades de avaliação.",
+          "sourceIds": [
+            "DRV118",
+            "EXT-NHS"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        },
+        {
+          "id": "SE-F06",
+          "title": "Refeições com menos conflito",
+          "need": "Interromper a pressão e proteger uma refeição possível enquanto se observa a dificuldade",
+          "sourceIds": [
+            "SE33",
+            "SE27",
+            "EXT-ASHA-FEEDING"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        }
+      ],
+      "limit": "Não há programa nutricional individual. Dor, engasgo e risco alimentar exigem revisão profissional; não importar coerção ou dietas históricas.",
+      "activeBpMatch": "pendente: conciliar por tema/cena/idade com acervo ativo na Missão 3",
+      "proof": "disponível → recuperado → injetado → usado → entregue; comparação cega e latência"
+    },
+    {
+      "skill": "rotina",
+      "theme": "Rotina",
+      "artifactId": "DOT-MATRIZ",
+      "locator": "Mapa das 13 skills → rotina",
+      "status": "mapa-de-leitura-candidato",
+      "runtimeActive": false,
+      "readFor": "A criança chora ao entrar na escola e o adulto não sabe o que antecipar.; A criança se perde entre levantar, banheiro e preparar-se para sair.",
+      "entryFichas": [
+        {
+          "id": "FES04",
+          "title": "Chegada à escola",
+          "need": "Verificar a dificuldade e tornar os primeiros passos previsíveis.",
+          "sourceIds": [
+            "DRV120",
+            "DRV109",
+            "DRV117",
+            "EXT-NICE"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        },
+        {
+          "id": "FES06",
+          "title": "Começar a manhã",
+          "need": "Reduzir instruções simultâneas e indicar o próximo passo.",
+          "sourceIds": [
+            "DRV121",
+            "DRV111",
+            "EXT-NICE"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        },
+        {
+          "id": "SE25-F03",
+          "title": "Rotina e autonomia",
+          "need": "participar de uma etapa previsível da rotina",
+          "sourceIds": [
+            "SE25"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        }
+      ],
+      "limit": "Transições e telas permanecem situações de rotina. Há lacuna de orientação específica sobre telas e de rotina para adolescentes.",
+      "activeBpMatch": "pendente: conciliar por tema/cena/idade com acervo ativo na Missão 3",
+      "proof": "disponível → recuperado → injetado → usado → entregue; comparação cega e latência"
+    },
+    {
+      "skill": "sensorial",
+      "theme": "Vivências sensoriais",
+      "artifactId": "DOT-MATRIZ",
+      "locator": "Mapa das 13 skills → sensorial",
+      "status": "mapa-de-leitura-candidato",
+      "runtimeActive": false,
+      "readFor": "A criança se afasta quando o cabeleireiro se aproxima por trás; Tapa os ouvidos e chora quando liga o aspirador",
+      "entryFichas": [
+        {
+          "id": "SE-F03",
+          "title": "Barulhos que incomodam",
+          "need": "Reduzir desconforto na cena e registrar o que ajuda",
+          "sourceIds": [
+            "SE18",
+            "WEB-NICE-CG170",
+            "WEB-AOTA-PS2",
+            "SE39"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        },
+        {
+          "id": "M11-F03",
+          "title": "Preparar o corte de cabelo",
+          "need": "Tornar a aproximação previsível e identificar o estímulo que incomoda",
+          "sourceIds": [
+            "DRV143"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        },
+        {
+          "id": "SE23-F01",
+          "title": "Audição e consultas",
+          "need": "descrever a dificuldade e buscar avaliação sem rotular",
+          "sourceIds": [
+            "SE23"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        },
+        {
+          "id": "SE23-F02",
+          "title": "Audição e consultas",
+          "need": "preparar a visita e pedir ajustes que preservem conforto e dados confiáveis",
+          "sourceIds": [
+            "SE23"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina",
+            "História para esta situação"
+          ]
+        }
+      ],
+      "limit": "Ajustes ambientais condicionais; associação não prova causa. Não oferecer terapia de integração sensorial, exposição ou pressão corporal por chat.",
+      "activeBpMatch": "pendente: conciliar por tema/cena/idade com acervo ativo na Missão 3",
+      "proof": "disponível → recuperado → injetado → usado → entregue; comparação cega e latência"
+    },
+    {
+      "skill": "sono",
+      "theme": "Sono",
+      "artifactId": "DOT-MATRIZ",
+      "locator": "Mapa das 13 skills → sono",
+      "status": "mapa-de-leitura-candidato",
+      "runtimeActive": false,
+      "readFor": "A criança está menos disponível para conversar/brincar após uma noite fragmentada; A criança fica mais agitada depois do banho noturno",
+      "entryFichas": [
+        {
+          "id": "M11-F01",
+          "title": "Preparar a hora de dormir",
+          "need": "Descobrir se uma etapa da preparação acalma ou estimula",
+          "sourceIds": [
+            "DRV137",
+            "EXT-NHS-CUH-SONO"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Organizar uma rotina"
+          ]
+        },
+        {
+          "id": "SE-F12",
+          "title": "Entender o que atrapalha o sono",
+          "need": "Escolher uma observação útil e evitar intervenção sensorial improvisada",
+          "sourceIds": [
+            "SE13",
+            "SE10",
+            "SE18",
+            "EXT-AOTA-SMART",
+            "EXT-NICE-SLEEP"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        },
+        {
+          "id": "LS-F09",
+          "title": "Depois de uma noite difícil",
+          "need": "Reconhecer sono como contexto e preparar informação útil para avaliação",
+          "sourceIds": [
+            "DRV038"
+          ],
+          "curationDeliveries": [
+            "Entender a situação",
+            "O que fazer agora",
+            "Crenças e estratégias",
+            "Conversar com a escola",
+            "Organizar uma rotina"
+          ]
+        }
+      ],
+      "limit": "Observar uma etapa e sinais clínicos; não prescrever melatonina, restrição de sono ou um protocolo comportamental automático.",
+      "activeBpMatch": "pendente: conciliar por tema/cena/idade com acervo ativo na Missão 3",
+      "proof": "disponível → recuperado → injetado → usado → entregue; comparação cega e latência"
+    }
+  ]
+}

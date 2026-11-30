@@ -832,7 +832,18 @@ export function lerEnvelope(bruto: string | null | undefined): {
  * mesmo turno; esta linha diz QUAL pergunta vale, não que perguntar é
  * obrigatório.
  */
-export function blocoDaLacuna(d: DecisaoDeLacuna): string {
-  if (!d.escolhida) return "";
-  return `<lacuna_decisiva>Se ainda faltar UMA coisa para orientar melhor, é esta: **${d.escolhida.label}**. Só pergunte se a resposta mudaria mesmo o que você vai sugerir — e, se perguntar, entregue uma orientação útil no MESMO turno. Nunca pergunte mais de uma coisa.</lacuna_decisiva>`;
+export function blocoDaLacuna(d: DecisaoDeLacuna, perfil?: PerfilConsultavel | null): string {
+  // PEND-209: a decisão lê o perfil inteiro; seu fundamento não pode sumir
+  // no teto do retrato. Só campos decisivos dos domínios consultados, sem
+  // lista de vazios nem material da pós. Negativa conhecida também é fato.
+  const conhecidos = d.dominios.flatMap((dominio) =>
+    (perfil?.dominios.get(dominio)?.conhecidos ?? [])
+      .filter((c) => CAMPOS_DECISIVOS[dominio]?.includes(c.key))
+      .map((c) => `${dominio} / ${c.label}: ${c.valor}`),
+  );
+  const base = conhecidos.length
+    ? `<base_da_lacuna>Registrado no Perfil Web; não pergunte novamente. Registro não prova a causa do episódio atual:\n${conhecidos.join("\n")}\n</base_da_lacuna>`
+    : "";
+  if (!d.escolhida) return base;
+  return [base, `<lacuna_decisiva>Se ainda faltar UMA coisa para orientar melhor, é esta: **${d.escolhida.label}**. Só pergunte se a resposta mudaria mesmo o que você vai sugerir — e, se perguntar, entregue uma orientação útil no MESMO turno. Nunca pergunte mais de uma coisa. Se a conversa já respondeu, use a resposta; esta sugestão não é obrigação de repetir.</lacuna_decisiva>`].filter(Boolean).join("\n");
 }

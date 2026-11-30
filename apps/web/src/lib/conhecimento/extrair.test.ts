@@ -319,8 +319,9 @@ describe("C · GUARDAS ligadas ao extrator", () => {
 
   it("16. a procedência vem do pipeline em todo fato aceito", async () => {
     const r = await rodar(
-      kv([{ camada: "camada1", campo: "sono", texto: "demora", operacao: "adicionar" }]),
-      { via: "whatsapp_audio" },
+      kv([{ camada: "camada1", campo: "sono", texto: "demora", operacao: "adicionar",
+        natureza: "padrao_confirmado", citacao: "Sempre demora para dormir", inferido: false }]),
+      { via: "whatsapp_audio", entradaNormalizada: "Sempre demora para dormir" },
     );
     expect(r.fatos[0].procedencia).toEqual({ por: "familia", via: "whatsapp_audio", em: EM });
     expect(r.fatos[0].habilidade_id).toBe("sono.outras");
@@ -356,8 +357,10 @@ describe("D · PARIDADE — a mesma informação, pelos três caminhos", () => {
   // diferença legítima é metadado de procedência.
   const FALA = "Ele fala algumas palavras e aponta quando quer água.";
   const SAIDA = kv([
-    { camada: "camada1", campo: "comunicacao", subcampo: "forma", texto: "Fala palavras soltas", operacao: "reescrever" },
-    { camada: "camada1", campo: "comunicacao", subcampo: "mostra", texto: "aponta quando quer água", operacao: "adicionar" },
+    { camada: "camada1", campo: "comunicacao", subcampo: "forma", texto: "Fala palavras soltas", operacao: "reescrever",
+      natureza: "padrao_confirmado", citacao: "Ele fala algumas palavras", inferido: false },
+    { camada: "camada1", campo: "comunicacao", subcampo: "mostra", texto: "aponta quando quer água", operacao: "adicionar",
+      natureza: "padrao_confirmado", citacao: "aponta quando quer água", inferido: false },
   ]);
 
   const canais = [

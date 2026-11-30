@@ -7,6 +7,7 @@ import { getStripeClient, type PlanoTipo } from "@/lib/stripe/client";
 import { exigirPlanoCobravel } from "@/lib/billing/planos";
 import { trackFeature } from "@/lib/analytics/track";
 import { logServerError } from "@/lib/log";
+import { cpfValido, normalizarCpf } from "@/lib/fiscal/cpf";
 
 async function requireFamilyAndOrigin(): Promise<{
   familyId: string;
@@ -42,6 +43,12 @@ async function requireFamilyAndOrigin(): Promise<{
 }
 
 const planoSchema = z.object({ plano: z.enum(["mensal", "anual"]) });
+const dadosFiscaisSchema = z.object({
+  plano: z.enum(["mensal", "anual"]),
+  nomeFiscal: z.string().trim().min(3).max(160),
+  emailFiscal: z.string().trim().email().max(320),
+  cpf: z.string().trim().min(11).max(20),
+});
 
 export type CheckoutResult =
   | { ok: true; url: string }
@@ -117,6 +124,68 @@ export async function iniciarCheckout(
       ok: false,
       error: e instanceof Error ? e.message : "Erro desconhecido ao iniciar checkout",
     };
+  }
+}
+
+/**
+ * Coleta fiscal acontece somente na contratação, nunca no Trial ou na Ayla.
+ * O CPF não entra no banco Kolo: é enviado diretamente ao Customer Stripe.
+ */
+export async function iniciarCheckoutComDadosFiscais(
+  input: z.infer<typeof dadosFiscaisSchema>,
+): Promise<CheckoutResult> {
+  try {
+    const dados = dadosFiscaisSchema.parse(input);
+    const cpf = normalizarCpf(dados.cpf);
+    if (!cpfValido(cpf)) return { ok: false, error: "Informe um CPF válido." };
+
+    const { familyId, origin } = await requireFamilyAndOrigin();
+    const supabase = await createClient();
+    const { data: subAcc, error: subError } = await supabase
+      .from("subscription_accesses")
+      .select("stripe_customer_id")
+      .eq("family_account_id", familyId)
+      .maybeSingle();
+    if (subError) throw subError;
+
+    const stripe = getStripeClient();
+    let customerId = subAcc?.stripe_customer_id as string | null;
+    if (!customerId) {
+      const customer = await stripe.customers.create({
+        name: dados.nomeFiscal,
+        email: dados.emailFiscal,
+        metadata: { family_account_id: familyId },
+      });
+      customerId = customer.id;
+    } else {
+      await stripe.customers.update(customerId, { name: dados.nomeFiscal, email: dados.emailFiscal });
+    }
+
+    const existentes = await stripe.customers.listTaxIds(customerId, { limit: 100 });
+    const cpfsAnteriores = existentes.data.filter((taxId) => taxId.type === "br_cpf");
+    const jaExiste = cpfsAnteriores.some((taxId) => taxId.value === cpf);
+    // Não apagamos Tax IDs históricos: uma alteração fiscal não pode destruir
+    // dado anterior. A tela administrativa sempre escolhe o mais recente.
+    if (!jaExiste) await stripe.customers.createTaxId(customerId, { type: "br_cpf", value: cpf });
+
+    const precoConferido = await exigirPlanoCobravel(dados.plano);
+    const session = await stripe.checkout.sessions.create({
+      mode: "subscription",
+      line_items: [{ price: precoConferido.priceId as string, quantity: 1 }],
+      customer: customerId,
+      client_reference_id: familyId,
+      metadata: { family_account_id: familyId, plano: dados.plano },
+      subscription_data: { metadata: { family_account_id: familyId, plano: dados.plano } },
+      allow_promotion_codes: true,
+      success_url: `${origin}/assinatura?status=success&session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/assinatura?status=canceled`,
+    });
+    if (!session.url) return { ok: false, error: "Stripe não retornou URL" };
+    await trackFeature({ familyId, evento: "checkout_iniciado", detalhe: { plano: dados.plano, fiscal: true } });
+    return { ok: true, url: session.url };
+  } catch (e) {
+    await logServerError("checkout_fiscal_falhou", e);
+    return { ok: false, error: "Não consegui abrir o pagamento agora. Tente novamente." };
   }
 }
 

@@ -87,3 +87,8 @@ scripts/bancada/ultima-experiencia.json
 scripts/bancada/saida2.txt
 scripts/bancada/*.pdf
 scripts/bancada/*.png
+
+# Dados de produção e diagnósticos de turno: nunca entram no histórico.
+estado-manu.json
+snapshot-*.json
+apps/web/coleta-2220.mjs

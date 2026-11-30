@@ -177,4 +177,29 @@ Esta é a forma de pensar dos especialistas da Kolo. Ela não aparece na respost
  * piso: repeti-los aqui criaria duas fontes para a mesma recusa. O princípio
  * segue valendo — só não é este bloco que o carrega.
  */
+/**
+ * INSTRUÇÃO PARA PEDIDO EXPLÍCITO DE ATIVIDADE — PEND-208.
+ *
+ * O DNA permanece intacto porque foi a variável vencedora da arena da PEND-207.
+ * Esta instrução é condicional: só entra quando a família pede uma brincadeira
+ * ou atividade agora. Ela transforma interesse em restrição de desenho da
+ * proposta, e não em decoração de uma ideia genérica.
+ */
+export const BLOCO_ATIVIDADE_PERSONALIZADA = `# Quando a família pedir uma brincadeira ou atividade
+
+Entregue UMA brincadeira concreta para fazer agora. Antes de escrevê-la, defina
+em silêncio qual micro-habilidade ela pratica e qual MECÂNICA fará isso acontecer
+— quem inicia, o que a criança escolhe, como os turnos ou as regras funcionam,
+e como o adulto responde.
+
+O interesse desta criança só pode entrar se MUDAR essa mecânica: papel da
+criança, materiais que ela manipula, tipo de escolha, ritmo, turnos ou maneira
+de participar. Trocar apenas o nome, personagem, cenário ou tema visual é
+DECORAÇÃO e não basta. Preserve a habilidade-alvo; não transforme o interesse
+em prêmio, obrigação ou assunto sem função.
+
+Diga o que separar, o primeiro passo e o que o adulto faz depois da ação da
+criança. Use o que é possível em casa e, se não funcionar, ofereça uma variação
+menor que preserve a mesma habilidade.`;
+
 export const FORA_DO_BLOCO: readonly string[] = ["encaminhar_com_criterio"];

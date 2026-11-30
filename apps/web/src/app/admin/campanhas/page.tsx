@@ -73,6 +73,24 @@ export default async function AdminCampanhasPage() {
         </Link>
       </header>
 
+      <Card className="border-brand-yellow/50 bg-brand-yellow/5">
+        <CardHeader>
+          <CardTitle className="text-base">Black Friday 2026</CardTitle>
+          <CardDescription>
+            Confira o preço e veja quem entraria ou ficaria de fora antes de
+            criar qualquer campanha real.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Link
+            href="/admin/campanhas/black-friday-2026"
+            className={cn(buttonVariants({ variant: "outline" }))}
+          >
+            Abrir simulação segura
+          </Link>
+        </CardContent>
+      </Card>
+
       {campanhas && campanhas.length > 0 ? (
         <ul className="flex flex-col gap-2">
           {campanhas.map((c) => (

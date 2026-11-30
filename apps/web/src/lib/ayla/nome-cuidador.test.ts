@@ -32,6 +32,17 @@ describe("nome do cuidador — o que é nome e o que é recado", () => {
     expect(primeiroNomeConfiavel("Renata Fróes Mathias Duarte")).toBe("Renata");
   });
 
+  it("Ayla informado no onboarding continua sendo o nome da pessoa, sem ambiguidade artificial", () => {
+    expect(primeiroNomeConfiavel("Ayla")).toBe("Ayla");
+    const mensagem = templateBoasVindasComDesafio({
+      nomeMae: "Ayla",
+      nomeMembro: "Gabriel",
+      genero: "masculino",
+      desafios: ["comunicacao", "emocional", "socializacao"],
+    });
+    expect(mensagem.startsWith("Oi, Ayla! Eu sou a Ayla")).toBe(true);
+  });
+
   it("vazio, nulo e só espaço não viram nome", () => {
     for (const v of ["", "   ", null, undefined]) {
       expect(primeiroNomeConfiavel(v)).toBe("");

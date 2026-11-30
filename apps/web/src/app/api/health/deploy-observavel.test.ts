@@ -22,6 +22,11 @@ const ROTA = readFileSync(
 );
 
 describe("O HEALTH DIZ QUAL COMMIT ESTÁ NO AR", () => {
+  it("expõe a flag efetiva de tentativas, sem expor o valor bruto do ambiente", () => {
+    expect(ROTA).toContain("ayla_tentativas_acompanhadas: estadoTentativasAcompanhadas()");
+    expect(ROTA).not.toContain("AYLA_TENTATIVAS_ACOMPANHADAS:");
+  });
+
   it("expõe o SHA do commit que a Vercel está servindo", () => {
     expect(ROTA).toContain("VERCEL_GIT_COMMIT_SHA");
     expect(ROTA).toContain("commit:");

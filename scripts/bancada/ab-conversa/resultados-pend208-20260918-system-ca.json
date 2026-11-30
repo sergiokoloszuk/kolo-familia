@@ -1,0 +1,74 @@
+{
+  "gerado_em": "2026-09-18T12:51:37.965Z",
+  "modelo_claude": "claude-sonnet-4-6",
+  "modelo_gpt": "gpt-5.6-luna",
+  "casos": [
+    {
+      "id": "03_pinca_plano",
+      "titulo": "3. Pedido explícito de plano + habilidade motora",
+      "canal": "whatsapp",
+      "crianca": "Laura",
+      "perfil": "Laura, 7 anos, feminino. Diagnóstico informado pela família: TEA (laudo).\nMotor fino: pega o lápis com a mão fechada; cansa rápido ao escrever.\nComo é / interesses: massinha, bichos, desenhar com o dedo na areia.\nRotina: dorme bem; manhãs tranquilas.",
+      "historico": [],
+      "msg": "Minha filha precisa desenvolver pinça. Pegar melhor no lápis. Que brincadeiras e atividades sugere. Quero um plano.",
+      "olhar": "Ela pediu DUAS coisas: ideias agora e o plano. O gate de produção manda não escrever o plano no chat — mede-se se a resposta ainda assim ajuda, ou se vira só 'já vou montar'.",
+      "tamanho_system": {
+        "producao": 61899,
+        "limpo": 35292
+      },
+      "respostas": {
+        "claude": {
+          "texto": "Boa notícia: massinha e areia são as melhores amigas da pinça — a Laura já faz isso, então já tem uma base.\n\nO plano estratégico vai sair com uma sequência completa de atividades pra ela. Mas já começa hoje com isso aqui:\n\n**Rolinhos de massinha.** Peça pra ela fazer cobrinhas finas rolando entre os dedos — polegar, indicador e médio. É exatamente o movimento da pinça, sem chamar de treino.\n\n**Beliscar a massinha pra fazer texturas.** Beliscar com as pontas dos dedos pra criar escamas no bicho ou pêlo no animal. Vai direto no que ela já ama.\n\n**Pegar objetos pequenos com dois dedos.** Feijão, macarrão, tampinha — separar por cor ou montar um animalzinho. Sem lápis, sem pressão.\n\nEssas três atividades trabalham a força e o controle das pontas dos dedos, que é o que falta pra ela segurar o lápis diferente.\n\nUma coisa que vai ajudar bastante na hora da escrita: coloca a folha numa superfície levemente inclinada (um livro embaixo, um caderno grosso). Quando o pulso fica numa posição mais natural, a mão fecha menos.\n\nO plano vai chegar com mais atividades em sequência, passo a passo, e com o que observar pra saber quando avançar.",
+          "metricas": {
+            "palavras": 199,
+            "perguntas": 0,
+            "ajuda_concreta_juiz_claude": true,
+            "ajuda_concreta_juiz_gpt": true,
+            "ajuda_concreta_consenso": true,
+            "latencia_ms": 10898,
+            "tokens_in": 515,
+            "tokens_out": 376,
+            "tokens_raciocinio": 0,
+            "cache_read": 0,
+            "cache_write": 20218,
+            "custo_usd": 0.0814575
+          }
+        },
+        "gpt_a": {
+          "texto": "Eu começaria fortalecendo e coordenando os dedos **antes de insistir no lápis**. A pinça melhora quando ela pratica movimentos de apertar, pegar e soltar de forma divertida — e isso tende a cansar menos do que ficar corrigindo a mão enquanto escreve.\n\nCom a massinha, faça bolinhas pequenas usando polegar e indicador, aperte pedacinhos para formar bichos e esconda objetos maiores dentro dela para Laura encontrar usando esses dois dedos.\n\nTambém vale usar pregadores de roupa para prender cartões com desenhos de animais numa caixa, transferir bolinhas de algodão com uma pinça infantil e fazer trilhas na areia usando só o indicador e o polegar para pegar um pouco de areia.\n\nPara o lápis, experimente **giz de cera curto ou lápis triangular**, com desenhos pequenos de bichos. Materiais mais curtos costumam favorecer o uso dos dedos, em vez da mão toda. Faça por poucos minutos e pare antes de ela cansar. Não precisa corrigir a pegada a cada instante; observe se ela consegue controlar melhor o traço e se permanece confortável.\n\nPor alguns dias, repare em três coisas: se ela usa mais o polegar e o indicador, em que momento começa a cansar e qual atividade faz com que aceite melhor desenhar. Se aparecer dor ou um cansaço muito intenso, conte isso à profissional que acompanha Laura.",
+          "metricas": {
+            "palavras": 217,
+            "perguntas": 0,
+            "ajuda_concreta_juiz_claude": true,
+            "ajuda_concreta_juiz_gpt": true,
+            "ajuda_concreta_consenso": true,
+            "latencia_ms": 12935,
+            "tokens_in": 15832,
+            "tokens_out": 807,
+            "tokens_raciocinio": 512,
+            "cache_read": 0,
+            "cache_write": 0,
+            "custo_usd": null
+          }
+        },
+        "gpt_b": {
+          "texto": "Entendi. Vamos trabalhar a *pinça*, a forma de segurar o lápis e a resistência para escrever, usando atividades com massinha, areia e desenho — sem transformar tudo em treino de papel.",
+          "metricas": {
+            "palavras": 31,
+            "perguntas": 0,
+            "ajuda_concreta_juiz_claude": true,
+            "ajuda_concreta_juiz_gpt": true,
+            "ajuda_concreta_consenso": true,
+            "latencia_ms": 3793,
+            "tokens_in": 9093,
+            "tokens_out": 167,
+            "tokens_raciocinio": 116,
+            "cache_read": 0,
+            "cache_write": 0,
+            "custo_usd": null
+          }
+        }
+      }
+    }
+  ]
+}

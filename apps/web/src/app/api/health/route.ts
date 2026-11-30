@@ -3,6 +3,7 @@ import { createServiceRoleClient } from "@/lib/supabase/server";
 import { posTrialAtivo, experimentalParaTodas } from "@/lib/ayla/experimental";
 import { extratorSombraLigado } from "@/lib/ayla/extrator-sombra";
 import { alvoDaEscritaDoExtrator } from "@/lib/ayla/extrator-escrita";
+import { estadoTentativasAcompanhadas } from "@/lib/ayla/tentativas-acompanhadas";
 import { lerPlanosNoStripe, PLANOS } from "@/lib/billing/planos";
 
 /**
@@ -114,8 +115,13 @@ export async function GET() {
    * diferença entre "alguém digitou algo" e "o runtime está ligado".
    */
   const flags = {
+    // Configuração da operação fiscal é separada de saúde essencial da Ayla:
+    // ausente, bloqueia só o aviso administrativo, não derruba /health inteiro.
+    fiscal_whatsapp_configurado: Boolean(process.env.FISCAL_WHATSAPP_E164),
     ayla_pos_trial: posTrialAtivo(),
     ayla_experimental_todas: experimentalParaTodas(),
+    /** Flag efetiva da experiência v2, para smoke pós-deploy. */
+    ayla_tentativas_acompanhadas: estadoTentativasAcompanhadas(),
     /**
      * A SOMBRA DO EXTRATOR UNIFICADO — PEND-194, 10/09/2026.
      *

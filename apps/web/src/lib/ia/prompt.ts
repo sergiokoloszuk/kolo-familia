@@ -9,6 +9,7 @@ import { pronomesPara } from "@/lib/ayla/pronomes";
 // Ver lib/conducao/diretrizes.ts. A mesma "cabeça" nos dois canais.
 import { nucleoConducao, FRONTEIRA_DIAGNOSTICO } from "@/lib/conducao/diretrizes";
 import { blocoBoasPraticas } from "@/lib/conhecimento/recuperar";
+import { blocoConhecimentoTematico } from "@/lib/conducao/conhecimento-tematico";
 import {
   ANCORA_PERFIL,
   LACUNA_NAO_E_PERGUNTA,
@@ -28,6 +29,7 @@ import {
   formasDeEntrega,
   INTERESSE_COMO_VEICULO,
   A_CRIANCA_ANTES_DO_ROTULO,
+  DISCIPLINA_DE_EVIDENCIA_E_CONTINUIDADE,
 } from "@/lib/conducao/formas";
 
 export type OutputTypeData = {
@@ -214,6 +216,8 @@ ${VOZ_CONVERSA}${intencao ? `\n\n${blocoIntencao(intencao)}` : ""}${
       : ""
   }
 
+${DISCIPLINA_DE_EVIDENCIA_E_CONTINUIDADE}
+
 # Como responder (formato da web)
 
 Você conversa DENTRO do app (não é WhatsApp) — pode usar markdown leve. Seguindo os princípios acima:
@@ -285,7 +289,7 @@ Mantenha a resposta concisa e útil — não exceda 400 palavras. Use markdown l
  * Bloco de contexto que vai como user message. É a parte volátil (muda
  * por turno) e fica APÓS o último cache_control breakpoint.
  */
-export function buildContextBlock(ctx: ContextoSkillResposta): string {
+export function buildContextBlock(ctx: ContextoSkillResposta, intencao?: Intencao, modoConversa = true): string {
   const partes: string[] = [];
 
   if (ctx.cuidador) {
@@ -435,7 +439,13 @@ ${LACUNA_NAO_E_PERGUNTA}
   // Material interno: são as bifurcações e a pergunta de alto valor do tema.
   // Vai marcado como material de raciocínio porque a única coisa pior que não
   // ter o mapa é despejá-lo na conversa como se fosse resposta.
-  if (ctx.base2.length) {
+  const recorteTematico = modoConversa && intencao !== "crise" && intencao !== "desabafo" &&
+    ctx.membroFoco && ctx.conhecimentoTematico &&
+    (ctx.conhecimentoTematico.secao || ctx.conhecimentoTematico.entrega !== "orientacao")
+      ? blocoConhecimentoTematico(ctx.conhecimentoTematico)
+      : "";
+  if (recorteTematico) partes.push(recorteTematico);
+  else if (ctx.base2.length) {
     partes.push(
       `<como_compreender_este_tema>
 Material INTERNO de raciocínio — não repita nada disto para a família e não
@@ -448,6 +458,8 @@ ${ctx.base2.map((s) => `### ${s.titulo}\n${s.conteudo}`).join("\n\n")}
 
   const repertorio = blocoBoasPraticas(ctx.boasPraticas);
   if (repertorio) partes.push(repertorio);
+
+  if (ctx.tentativaAcompanhada) partes.push(ctx.tentativaAcompanhada);
 
   // FASE 4A.2 · a licença generativa fecha o contexto.
   //
@@ -509,7 +521,7 @@ export function assemblePrompt(params: {
     },
   ];
 
-  const contextoBloco = buildContextBlock(ctx);
+  const contextoBloco = buildContextBlock(ctx, intencao, modo.kind === "conversa");
 
   const messages: Anthropic.MessageParam[] = [];
 

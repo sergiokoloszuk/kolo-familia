@@ -51,7 +51,7 @@ Só o que está aberto. 🔒 = bloqueada.
 | [PEND-156](#pend-156) | **Duas fontes de link no mesmo turno pós-Trial** — 2 links e 2 tokens em "Quero assinar"; marcador `[link de Planos]` no "Oi" | A · Condução | **P1** | **CORRIGIDA 28/08 · SMOKE REAL VERDE · PRONTA PARA BAIXA** | aguarda aprovação e deploy |
 | [PEND-157](#pend-157) | Ex-assinante recebe copy de "período grátis" | G · Comercial | P2 | REGISTRADA 28/08 · NÃO CORRIGIDA | separar quem nunca assinou de quem cancelou |
 | [PEND-158](#pend-158) | Testes que leem o fonte com janela de N bytes quebram por comentário | H · Governança | P2 | 2 CORRIGIDOS 28/08 · RESTO NÃO VARRIDO | varrer os demais `slice(i, i + N)` e ancorar no fim real |
-| [PEND-071](#pend-071) | Segurança está abaixo do gate de assinatura | F · Limites | **P0** | ~~CORRIGIDA~~ **BAIXADA** | nenhum — `0fc1feb` é ancestral de `main` (PR #98) e está no ar |
+| [PEND-071](#pend-071) | Segurança e gate de assinatura | F · Limites | **P0** | **CÓDIGO PUBLICADO · SMOKE A RECONCILIAR** | código confirmado em `25e8891` e 24 testes offline; localizar prova de canal, não baixar por ancestralidade |
 | [PEND-072](#pend-072) | Teste do caminho novo cai para o Legacy sem mock do provider | H · Governança | P1 | PARCIALMENTE CORRIGIDA | varrer os outros testes que dizem medir o experimental |
 | [PEND-073](#pend-073) | Caminho novo não encurta a resposta em pedido de plano | A · Condução | P2 | ABERTA | decidir se o Core do experimental recebe a nota de `querPlano` |
 | [PEND-074](#pend-074) | Condução D0–D7 do Trial não existe em runtime | G · Comercial | P1 | IMPLEMENTADA, NÃO PUBLICADA | provar a condução na bancada com modelo real antes de publicar |
@@ -67,8 +67,24 @@ Só o que está aberto. 🔒 = bloqueada.
 | [PEND-085](#pend-085) | Medir "condutor perguntou sem pôr proposta na mesa" | A · Condução | P2 | EM OBSERVAÇÃO | contar as ocorrências do log contra o total de turnos de rotina |
 | [PEND-086](#pend-086) | Desfecho ilegível do condutor deixou de gerar artefato | B · Artefatos | P2 | EM OBSERVAÇÃO | contar `DESFECHO PERDIDO` após 17/08 |
 | **ORDEM** | **FRENTE DA INTELIGÊNCIA — sequência decidida em 18/08/2026** | | | | |
-| [PEND-092](#pend-092) | **0 ·** Backup automático + cópia fora da máquina | H · Governança | **P1 ALTA** | A INVESTIGAR | reconfirmada em 20/08: 2º dump manual, ainda no mesmo disco do PGDATA |
+| [PEND-092](#pend-092) | **0 ·** Backup automático + cópia fora da máquina | H · Governança | **P1 ALTA** | **PARCIAL · CÓPIA EXTERNA E RESTORE PROVADOS EM 29/10** | automatizar rotina e retenção; não aplicar migração sem inventário |
 | [PEND-017](#pend-017) | **1 ·** Governança da Inteligência + **Forma Kolo de Pensar** | B · Conhecimento | P1 | DECISÃO PENDENTE · REDEFINIR AGORA | é a fundação: define como a Kolo pensa |
+| [PEND-225](#pend-225) | Conteúdo das skills chegar à conversa com entregas úteis | B · Conhecimento / A · Condução | P1 | IMPLEMENTADA LOCALMENTE EM PILOTO · NÃO PUBLICADA | arena de qualidade, latência, continuidade e QA real antes do rollout |
+| [PEND-226](#pend-226) | Aprofundamento consta ligado no health, mas a prova de continuidade não está reconciliada | H · Entrega / B · Ayla | P1 | A INVESTIGAR · SEM ALTERAR FLAG | reconstruir turno concorrente e confirmar estado da PEND-213 |
+| [PEND-232](#pend-232) | Cartas de conversa da Kolo, úteis para ensaiar interações sociais | D · Entregas / A · Condução | P1 | PROPOSTA · NÃO IMPLEMENTADA | desenhar jogo próprio, acessível e adequado à idade; não substituir indicação pedida por brincadeira inventada |
+| [PEND-233](#pend-233) | Timer visual e numérico encontrável e confiável | D · Entregas / Lúdico | P2 | CÓDIGO EXISTENTE · DESCOBERTA E PROVA PENDENTES | avaliar o timer oculto antes de religar; provar contagem, acessibilidade e uso no dia seguinte |
+| [PEND-234](#pend-234) | PDF enviado pela família no WhatsApp não tem leitura ou resposta garantida | B · Ayla / H · Entrega | P1 | CÓDIGO SUSPEITO · INCIDENTE ESPECÍFICO NÃO LOCALIZADO | identificar o webhook real; reconhecer documento sem silêncio e só alegar leitura após extração conferida |
+| [PEND-235](#pend-235) | Minha próxima conquista — autonomia em um passo possível | D · Entregas / Lúdico | P2 | IDEIA A DESENHAR · NÃO IMPLEMENTADA | integrar rotina e timer sem criar outro checklist |
+| [PEND-236](#pend-236) | Escolho, peço e recuso — comunicação funcional acessível | D · Entregas / Comunicação | P1 | IDEIA A DESENHAR · NÃO IMPLEMENTADA | escolhas por imagem, gesto, texto ou voz; respeitar o “não” |
+| [PEND-237](#pend-237) | Ensaio de encontros — praticar situações sociais com papéis flexíveis | D · Entregas / Socialização | P2 | IDEIA A DESENHAR · NÃO IMPLEMENTADA | complementar PEND-232 sem moralizar nem exigir contato visual |
+| [PEND-238](#pend-238) | Conta do meu jeito — narrativa pessoal em pistas acessíveis | D · Entregas / Comunicação | P2 | IDEIA A DESENHAR · NÃO IMPLEMENTADA | contar, guardar e compartilhar somente com escolha explícita |
+| [PEND-239](#pend-239) | Dashboard não mostra os temas trazidos à Ayla | E · Analytics / Ayla | P2 | ABERTA · INVESTIGAR E DESENHAR | medir assuntos das conversas, separar QA e comparar qualidade por tema |
+| [PEND-243](#pend-243) | Fábrica e biblioteca de brincadeiras no Lúdico | D · Entregas / H · Admin / B · Ayla | P1 | GATE 0 INVESTIGADO · DECISÕES DE PRODUTO REGISTRADAS · NÃO IMPLEMENTADA | aprovar SPEC e protótipo visual; backup antes de banco, lote ou publicação |
+| [PEND-244](#pend-244) | Simulação da Ayla no Admin — conversar e copiar | H · Admin / B · Ayla / E · Feedback | P1 | ESCOPO MÍNIMO APROVADO · NÃO IMPLEMENTADA | abrir, conversar e copiar; sem formulário de avaliação ou gestão de ajustes |
+| [PEND-245](#pend-245) | Autismo em Sintonia na home — episódios, sugestões e atualização semanal | E · Conteúdo / H · Integrações / Landing | P2 | SPOTIFY OFICIAL LIGADO NA PRÉVIA · AUTOMAÇÃO NÃO IMPLEMENTADA | confirmar a fonte dos episódios e desenhar ingestão semanal sem publicação automática cega |
+| [PEND-246](#pend-246) | Canal Kolo Família em Pílulas — retomar com chip dedicado | G · Comercial / E · Analytics / Landing | P2 | ADIADA POR KARINA · FORA DO LANÇAMENTO | aguardar Karina informar que existe um chip dedicado da Kolo |
+| [PEND-247](#pend-247) | **Nova landing Kolo Família — lançar em 01/12/2026 e substituir a Base44** | G · Comercial / H · Entrega / E · SEO | **P0** | IDENTIDADE DA DEMONSTRAÇÃO IMPLEMENTADA LOCALMENTE · DESLIGADA | ligar a conversa real somente após migração, retenção e QA; nenhuma troca de domínio sem aprovação final de Karina |
+| [PEND-248](#pend-248) | Revisão das páginas internas da Kolo Família — clareza, menos texto e mais direção | D · Experiência / A · Condução / H · Entrega | P1 | PEDIDO REGISTRADO · INVENTÁRIO NÃO INICIADO | depois da landing, mapear jornadas e revisar uma página por vez sem alterar regras de negócio silenciosamente |
 | [PEND-098](#pend-098) | **2 ·** Crenças, evidências e mudança de perspectiva | B · Conhecimento | P1 | A INVESTIGAR | definir ANTES do corpus |
 | [PEND-093](#pend-093) | ✅ Motor da BIA na main, flag OFF | B · Conhecimento | P1 | **CONCLUÍDA** | publicada e inerte em 18/08 (`0973695`) |
 | [PEND-094](#pend-094) | **4 ·** Cautela científica: estável × datável | B · Conhecimento | P1 | DECISÃO PENDENTE | o material da pós (104) é o caso concreto: 6 afirmações a verificar |
@@ -94,7 +110,7 @@ Só o que está aberto. 🔒 = bloqueada.
 | [PEND-124](#pend-124) | `configuracao_geral` não existe em produção (migração 0068 nunca aplicada) | H · Governança | P2 | MEDIDA · IMPACTO NÃO PROVADO | exercitar a tela do Admin antes de decidir aplicar ou aposentar |
 | [PEND-125](#pend-125) | **31% dos cadastros nunca confirmam o e-mail e nunca entram** | G · Comercial | **P0** | MEDIDA · CAUSA NÃO ISOLADA | ler os logs de entrega do Brevo — só isso separa "não chegou" de "não abriu" |
 | [PEND-126](#pend-126) | **A jornada D0–D7 não acontece**: 2 dias de 8, 94% nunca contactadas | A · Condução | **P0** | MEDIDA · NÃO CORRIGIDA | Trial entra na varredura da rotina; bloqueia PEND-118 |
-| [PEND-127](#pend-127) | `utm_attribution` não existe em produção (0052 nunca aplicada) | H · Governança | P1 | MEDIDA | sem atribuição, funil é chute |
+| [PEND-127](#pend-127) | Atribuição e funil do dashboard misturam landing, canal e janelas | H · Governança / E · Analytics | **P1** | CORREÇÃO LOCAL · CTA BASE44 E DEPLOY PENDENTES | preservar UTMs no CTA, publicar e provar cadastros por origem |
 | [PEND-128](#pend-128) | Suporte ainda duplicado no documento `trial` v4 | Conteúdo | P2 | PARCIALMENTE CORRIGIDA | publicar `trial` v5 sem o número |
 | [PEND-129](#pend-129) | **HMAC do código de ativação tem valor padrão público no código** | Segurança | **P0** | MEDIDA · IMPACTO NÃO CONFIRMADO | conferir nomes das envs na Vercel; corrigir com `KOLO_GERACAO_SECRET` |
 | [PEND-130](#pend-130) | Código de ativação sem limite de tentativas, reenvios ou cooldown | Segurança | P1 | MEDIDA · NÃO CORRIGIDA | usar `verificacoes_whatsapp` (0080), que já está aplicada e sem uso |
@@ -140,7 +156,7 @@ Só o que está aberto. 🔒 = bloqueada.
 | [PEND-021](#pend-021) | Jornada dos 7 dias e conversão | G · Comercial | P1 | ABERTA | preencher o DESEJADO |
 | [PEND-040](#pend-040) | Observabilidade de IA — conversa Web e Plano não existem em `api_calls` | H · Governança | P1 | ABERTA | achar por que a instrumentação atual não grava |
 | [PEND-041](#pend-041) | Rastro web não separa conversa de artefato | H · Governança | P2 | ABERTA | carregar a origem no evento |
-| [PEND-038](#pend-038) | Latência percebida no WhatsApp e resposta em vários balões | A · Condução | P1 pós-rollout | NÃO MEDIDA EM PRODUÇÃO | os 56s são bancada do Plano; depende de [PEND-040] |
+| [PEND-038](#pend-038) | Latência percebida no WhatsApp e resposta em vários balões | A · Condução | P1 pós-rollout | ABERTA · MEDIDA PARCIALMENTE | primeira aceitação medida; falta turno→última bolha, QA/canal e percepção |
 | [PEND-043](#pend-043) | Ter objetivo ≠ gerar Plano — falta decisão de valor | D · Entregas | P1 | ABERTA | separar suficiência de valor de consolidação |
 | [PEND-044](#pend-044) | A Kolo terceiriza antes de tentar ajudar | A · Condução | P1 | ABERTA | classe funcional, não regra de palavra |
 | [PEND-036](#pend-036) | O Plano reoferece o que a conversa acabou de descartar | D · Entregas | P1 | DESCONTAMINADA | medida sozinha após a 035; é defeito próprio |
@@ -151,10 +167,11 @@ Só o que está aberto. 🔒 = bloqueada.
 | [PEND-029](#pend-029) | Aprendizado do Plano sabe o resultado, não a intervenção | D · Entregas | P2 | ABERTA | medir quantas notas são descritivas |
 | [PEND-028](#pend-028) | Piloto 4A — o que a bancada deixou em aberto | **A · Condução** | P2 | ABERTA | não bloqueia o piloto; medir depois do uso real |
 | [PEND-004](#pend-004) | Rotina/Sequência Visual | D · Entregas | P2 | AGUARDANDO VALIDAÇÃO | 4 fatias no ar; falta conversa real |
+| [PEND-218](#pend-218) | Avatar e história ilustrada pedidos no WhatsApp, entregues por link direto | D · Entregas | P1 | ABERTA | investigar capacidades do Lúdico e desenhar criação, progresso e entrega |
 | [PEND-019](#pend-019) | Estratégias que a família consegue usar | D · Entregas | P2 | ABERTA | depende de A+B+C |
 | [PEND-020](#pend-020) | Relatórios para escola, terapeuta e médico | D · Entregas | P2 | ABERTA | depende de C |
 | [PEND-023](#pend-023) | Feedback da família e aprendizado | E · Feedback | P2 | ABERTA | depende de D |
-| [PEND-026](#pend-026) | Impacto das funcionalidades no Admin (equipe/agência) | H · Governança | a definir | ABERTA | montar o mapa de impacto; prioridade sai dele |
+| [PEND-026](#pend-026) | Impacto e limpeza do Admin (equipe/agência) | H · Governança | a definir | ABERTA · INVENTÁRIO E LIMPEZA PEDIDOS | mapear o que fica, consolida, muda de lugar ou sai antes de alterar telas |
 | [PEND-009](#pend-009) | Primeira conversa da Ayla | A · Condução | P2 | ABERTA | entra no DESEJADO de PEND-016 |
 | [PEND-012](#pend-012) | RUNBOOK — como operar a Kolo com segurança | H · Governança | P2 | ABERTA | levantar o que só existe em memória |
 | [PEND-005](#pend-005) | `MEMORY.md` perto do limite de leitura | H · Governança | P2 | ABERTA | compactar o índice |
@@ -491,7 +508,7 @@ Aberta em: 2026-08-08 · Origem: incidente Rochelle (2026-07-23) → Fase 0B
 ---
 
 ### PEND-026
-**Impacto das funcionalidades no Admin — o que a equipe precisa enxergar**
+**Impacto e limpeza do Admin — o que a equipe precisa enxergar e o que pode sair**
 Bloco: **H · Governança** · Prioridade: **a definir** · Estado: **ABERTA**
 Aberta em: 2026-08-08 · Origem: pedido do Sérgio na missão da PEND-004
 
@@ -507,6 +524,13 @@ Aberta em: 2026-08-08 · Origem: pedido do Sérgio na missão da PEND-004
 - **O trabalho é um MAPA DE IMPACTO, não telas.** Para cada frente: o que a
   equipe precisa ver · para decidir o quê · com que frequência · e se isso já
   existe em algum canto do Admin. **A prioridade sai do mapa**, não antes dele.
+- **Pedido de Karina em 20/11/2026 — limpar antes de acrescentar.** O Admin tem
+  muitas áreas que parecem não ter utilidade. Antes de criar o Laboratório da
+  Ayla ou outras telas, inventariar rotas, menus, permissões, dados exibidos,
+  uso real e dono operacional. Para cada item, propor uma decisão explícita:
+  `manter`, `consolidar`, `mover`, `ocultar por enquanto` ou `remover`. Aparência
+  de desuso não autoriza exclusão: confirmar chamadas, links, dependências,
+  obrigações operacionais e possibilidade de rollback antes de qualquer corte.
 - **IMPACTOS DA ROTINA, levantados pela auditoria de 2026-08-08** (PEND-004):
   ver rotinas geradas por família · **criança** · título · data · **origem**
   (veio da conversa? de qual?) · **status dos cartões** (`nenhum`/`aguardando`/
@@ -552,8 +576,10 @@ Aberta em: 2026-08-08 · Origem: pedido do Sérgio na missão da PEND-004
   mostra a própria definição na tela. "Ativado" virou três conceitos por falta
   disso.
 - **Depende de:** nada para começar o mapa. **Não bloqueia** nenhuma frente.
-- **Critério de conclusão:** mapa de impacto escrito, com prioridade proposta e
-  aprovada.
+- **Critério de conclusão:** inventário completo do Admin com evidência de uso,
+  dono e dependências; matriz `manter/consolidar/mover/ocultar/remover`; mapa de
+  impacto escrito; proposta priorizada e aprovada; e nenhuma remoção executada
+  sem prova de que não quebra operação, suporte, segurança ou auditoria.
 - **Agente recomendado:** AUDITAR → PROPOR
 
 ---
@@ -725,6 +751,10 @@ Aberta em: 2026-08-11 · Origem: leitura pós-rollout de `eventos_app`
 Bloco: **H · Governança** · Prioridade: **P1** · Estado: **ABERTA**
 Aberta em: 2026-08-11 · Origem: prova pós-rollout que não pôde ser feita
 
+**Investigação 1.4 em 09/10/2026:** [coleta operacional](auditorias/ayla-conversa-continua-baseline-telemetria-2026-10-09.md) observou 165 chamadas registradas, nenhuma `conversa_web` na janela; sem denominador Web, não confirma nem refuta a lacuna histórica. No SHA servido `25e8891`, `logEvent` em `lib/log.ts` aguarda o insert mas não confere `error`; `processInbound` dispara o rastro em `finally` com `void`. Há 31 rastros persistidos, mas não se pode inferir completude ou ausência de erro pela tabela. Investigar cobertura/durabilidade antes de corrigir; sem mudança funcional ou baixa.
+
+**Revisão M1.4 em 10/10/2026 13:37:09.086 BRT:** [baseline semanal de 03–09/10](auditorias/ayla-conversa-continua-baseline-semanal-2026-10-10.json) registra **11 `api_calls.conversa_web`**, e [coleta Web](auditorias/ayla-conversa-continua-populacao-web-artefatos-2026-10-10.md) encontrou 11 mensagens `user` e 11 `assistant` em `mensagens_skill`. Logo, o **zero Web histórico abaixo e o zero na janela curta de 09/10 não descrevem toda a semana atual**. Igualdade de contagens não prova vínculo ou duração por conversa, e QA não marcado continua indistinto. A causa histórica, cobertura/durabilidade e qualquer obrigação remanescente do Plano não foram reavaliadas; não baixar PEND-040 nem declarar Web validada por coincidência de totais. Nenhuma mudança funcional.
+
 > **É o que impede provar em produção o que se acabou de liberar.** O rollout
 > geral de 11/08 (GPT + 4A para todos) não pode ser confirmado por dado: o
 > canal onde ele mais aparece é justamente o que não registra nada.
@@ -836,8 +866,26 @@ Aberta em: 2026-08-11 · Origem: decisão de 11/08/2026
 
 ### PEND-038
 **Latência percebida no WhatsApp — e a resposta que chega em vários balões**
-Bloco: **A · Condução** · Prioridade: **P1 pós-rollout** · Estado: **ABERTA · NÃO MEDIDA EM PRODUÇÃO**
+Bloco: **A · Condução** · Prioridade: **P1 pós-rollout** · Estado: **ABERTA · MEDIDA PARCIALMENTE EM PRODUÇÃO**
 Aberta em: 2026-08-11 · Origem: teste real (Karina/Manu, 11:25–11:28)
+
+**M1.4 em 11/10/2026, janela de 72 horas, somente leitura:** [auditoria agregada](auditorias/ayla-conversa-continua-falhas-latencia-72h-2026-10-11.md) mediu primeira aceitação pelo provedor em 66/72 turnos tratados (P50 14.925 ms/P95 21.562 ms); texto e áudio tratados tiveram P50 13.189 ms e 17.431 ms nas observações válidas. Dez rastros de todas as saídas ficaram sem a primeira marca, sem comprovação de perda; 0/109 logs de envio e 0/111 outbounds têm a chave de turno auditada. O tempo total do rastro não é espera da família. Nada prova entrega no celular, formato da nova Ayla ou melhora de latência. PEND-038 **ABERTA**, sem mudança funcional.
+
+**Complemento 1.4.1, 09/10/2026 22:30:36 BRT:** [três rastros sem primeira aceitação](auditorias/ayla-conversa-continua-baseline-lacunas-2026-10-09.md) examinados por metadados, sem falas. Dois param após agrupamento; um gera antes de possível cessão no envio. Todos têm aceite posterior próximo na mesma família. Não classificar automaticamente como três perdas; falta correlação por turno/motivo. Mediana do baseline permanece sobre 28 observações, sem preencher campos ausentes com zero.
+
+**Complemento M1 em 10/10/2026 12:01:11.788 BRT:** [baseline semanal por template](auditorias/ayla-conversa-continua-baseline-templates-2026-10-10.md) encontrou 398 registros de envio na janela 03–09/10 BRT, com 225 `resposta_registro`, 97 `rotina`, 16 `trial_d0`, 12 `trial_d3` e demais tipos discriminados. Estado `enviada` não é entrega no aparelho; QA/staff não separado e tabelas não correlacionadas turno a turno. [Quatro replays ANTES de tarefa](auditorias/ayla-conversa-continua-antes-tarefa-erro-2026-10-10.md) mostram formato sem títulos/bullets; um deles separou uma frase entre duas bolhas com `**` residual. Não converter latência de produtor isolado em tempo percebido nem considerar defeito corrigido. PEND-038 permanece **ABERTA** até correlação completa e QA interno da resposta normalizada e enviada.
+
+**Complemento 1.4 em 10/10/2026 12:38:48.382 BRT:** [coleta de vínculo explícito](auditorias/ayla-conversa-continua-vinculo-turno-envio-2026-10-10.md) encontrou chave `payload.turno` em 290/290 rastros, mas `payload.meta.turno` em 0/398 logs de envio e `metadata.turno` em 0/401 mensagens outbound na mesma janela. Não há pareamento determinístico por essa chave nos campos testados; não deduzir falha de envio nem medir última bolha por aproximação temporal. A bancada de coleta passou 8/8 testes. Próximo dono M2.6–2.7/M6: correlação e persistência verificadas, separação QA/staff e QA interno. PEND-038 permanece **ABERTA**.
+
+**Complemento 1.4 em 10/10/2026 13:37:09.086 BRT:** [classificação mínima](auditorias/ayla-conversa-continua-populacao-web-artefatos-2026-10-10.md) identificou três contas de staff ativo entre 37 presentes; 2/290 rastros, 14/398 logs e 14/401 outbounds são desse grupo. As demais linhas incluem QA não marcado e famílias sem separação confiável; não calcular taxa “das famílias”. 22 mensagens Web e duas rotinas criadas são denominadores próprios, não entrega no aparelho. A bancada passou 9/9; PEND-038 segue **ABERTA**.
+
+**Complemento 1.4 em 10/10/2026 21:45:43.093 BRT:** [reconciliação com o Admin](auditorias/ayla-conversa-continua-populacao-admin-2026-10-10.md) adicionou à bancada somente leitura o segundo critério interno já usado por `/admin/jornada`: `family_acessos.ativo`. A releitura da mesma janela encontrou zero coacessos entre as 37 contas e manteve três internas confirmadas; 10/10 testes do coletor passaram. QA sem marca segue indistinguível de família, e status ativo é do instante da coleta, não histórico. PEND-038 **ABERTA**, sem taxa de latência percebida ou satisfação “das famílias”.
+
+**Complemento 1.4 em 10/10/2026 22:27:43.626 BRT:** [contrato de correlação](auditorias/ayla-conversa-continua-contrato-correlacao-2026-10-10.md) mediu uma exceção possível: o único evento `historia_whatsapp_aceita` da semana, origem `objetivo_escolhido`, tinha ID do provedor e par único outbound, mas não `turno`; zero pontes completas rastro→evento→saída. `registroDeEnvio` agrega IDs e carimba `aceito_em` depois dos envios, sem timestamp individual por bolha; primeira aceita/segunda falha não equivale a resposta completa. Coletor 11/11. Exigir chave e aceite por bolha, inclusive emissores diretos, antes de taxa por turno/limite integrado; PEND-038 **ABERTA**.
+
+**Complemento 1.4 em 10/10/2026 13:48:56.827 BRT:** [vínculo pelo ID do provedor](auditorias/ayla-conversa-continua-vinculo-turno-envio-2026-10-10.md) encontrou 396 pares únicos log↔outbound na mesma conta; dois logs sem ID estavam `enfileirada`. Os cinco outbounds sem par são ofertas de botões (3 `aprofundamento_oferta`, 2 `historia_objetivo_oferta`), gravadas pelo caminho direto do SHA servido sem `ayla_send_log` geral — não são cinco falhas. `turno` continua sem chave nos envios; não há prova da última bolha nem entrega no aparelho. Testes da bancada 10/10. PEND-038 **ABERTA**; observabilidade deve unir ambos os emissores.
+
+**Atualização de 09/10/2026 — medição operacional parcial:** [baseline 1.4](auditorias/ayla-conversa-continua-baseline-telemetria-2026-10-09.md), coletado às 22:23:30 BRT. 31 rastros do dia no SHA `25e8891`; primeira aceitação registrada em 28, P50 15014 ms/P95 22911 ms. Não é primeira/última entrega no aparelho: “não medida” acima continua válido para latência percebida completa, não ausência absoluta de telemetria. `msBp` inclui espera de `ctxP`, não consulta isolada. KPI `tempoMedianoRespostaMinutos` mede retorno da pessoa à Ayla. Faltam correlação, separação QA/famílias, fontes/etapas e canais; sem otimização ou baixa.
 
 > **Paralela à 3b, não depois dela.** Não adianta a inteligência melhorar se a
 > mãe sente que "demora e depois despeja texto".
@@ -863,6 +911,7 @@ Aberta em: 2026-08-11 · Origem: teste real (Karina/Manu, 11:25–11:28)
   Web e o Plano não registram nada em `api_calls` ([PEND-040]). Sem isso, "tempo
   de resposta em produção" não tem de onde sair.
 - **⚠️ Não otimizar por hipótese.** Primeiro medir.
+- **Medição parcial de 09/10/2026 para a conversa contínua:** 20 queries diretas e somente leitura a três BPs ativas pertinentes a choro intenso, da máquina de desenvolvimento: mínimo 25 ms, P50 42 ms, P95 93 ms, máximo 591 ms. Isto **não é** `recuperarBoasPraticas()` completo nem a latência após a consulta ou até a mensagem no aparelho; a Pós curada ainda não participa do turno. O método e o achado de bolhas estão em [análise](analises/AYLA-LATENCIA-FORMATO-2026-10-09.md). A ficha permanece aberta; medir fonte, geração, normalização, envio e primeira/última bolha no fluxo integrado.
 - **Trilha PARALELA de performance.** Não espera a inteligência do Plano ficar
   pronta, e não é medida junto com ela — as duas frentes se atrapalham quando
   compartilham a mesma bancada.
@@ -1595,6 +1644,23 @@ conflito. Esta ficha é o registro de estado; o laudo é a prova.
 ---
 
 ### PEND-004
+
+**Direção de Karina em 23/11/2026:** a conversa aprofundada deve encaminhar à
+rotina visual quando a sequência for um apoio pertinente, preservando objetivo
+e criança. O [adendo do PRD](AYLA-CONVERSA-CONTINUA-PRD.md#direção-confirmada-por-karina--23112026)
+exige provar oferta/pedido, destino específico, sequência, criação, resultado
+salvo e retomada, inclusive com dois irmãos, abandono e falha. Avatar é
+opcional. Esta atualização registra o requisito; não comprova transporte de
+contexto, correção de identidade ou publicação. Ficha permanece aberta.
+
+**M1.6.1 em 11/10/2026, leitura do SHA servido:** [contrato da porta 3](AYLA-CONVERSA-CONTINUA-PRD.md#menu-da-ayla--proposta-para-validação) distingue link para criar Rotina/cartões de cartões prontos. A página `/ludico/rotinas` resolve a criança ativa por cookie e não consome parâmetro de membro; o link genérico, embora preserve a rota, não prova que a nova rotina será criada para a criança da conversa quando há dois filhos. A escolha “Cartões visuais” no menu fica condicionada a resolver/provar alvo, formulário, geração e reabertura. Não houve clique no canal nem alteração funcional; PEND-004 continua **AGUARDANDO VALIDAÇÃO**.
+
+**Confronto editorial M1.6.1 em 11/10/2026:** Rotina/cartões é um dos recursos obrigatórios da porta 3; a falha de alvo com dois filhos **bloqueia a liberação global do menu completo**, não autoriza esconder essa escolha e anunciar a porta como pronta. Esta é regra documental do [PRD](AYLA-CONVERSA-CONTINUA-PRD.md#menu-da-ayla--proposta-para-validação), não correção técnica nem evidência de clique. PEND-004 permanece aberta.
+
+**Exemplo concreto pedido por Karina, somente leitura em 11/10/2026:** a conta interna dela tem dois membros ativos. O código de `/ludico/rotinas` usa `resolverCriancaAtivaId`: cookie válido prevalece e, sem cookie, vale o primeiro membro ativo por criação. Uma conversa sobre o segundo filho seguida de link genérico pode, portanto, abrir o formulário com o primeiro; **não foi observado clique errado nem se conhece o cookie da sessão dela**. Não gerar token, trocar seleção ou testar na conta real para demonstrar o risco. Prova futura: conta interna QA autorizada, ambos os alvos, cookie ausente/trocado, destino correto e escrita no membro correto, com limpeza dos dados de teste. PEND-004 segue aberta.
+
+**Auditoria M1, 10/10/2026:** [136 testes offline no SHA servido](auditorias/ayla-conversa-continua-antes-rotina-2026-10-10.md) passaram; oito suites históricas + cinco casos de retomada em banco falso. `trazerRotinaExistente` afirma cartões prontos só por `cards_status`, sem conferir imagem. [Leitura agregada 09:48:28.186 BRT](auditorias/ayla-conversa-continua-fotografia-2026-10-10.json) encontrou quatro tarefas com `imagem_url=null` em rotinas `pronto`; não são necessariamente quatro rotinas/famílias, nem há QA/staff separado. Não prova dano ou falsa mensagem já entregue. Antes de liberar a oferta, confrontar imagens/estado/fala, salvar→reabrir→editar→imprimir e dois filhos em QA interno; M2.2/2.3/2.4/2.8 → M5.3.2 → M6.2/6.4, relação PEND-175/176/210. Sem alteração de runtime, reparo de dados ou baixa. Plano de ação está fora desta entrega; Avatar/Histórias/Rotina têm links explícitos e cartões pertencem a Rotina.
+
 **Rotina/Sequência Visual — auditar o fluxo atual antes de redesenhar**
 Categoria: Produto · Prioridade: **P2** · Estado: **AGUARDANDO VALIDAÇÃO**
 Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
@@ -1850,10 +1916,57 @@ Aberta em: 2026-08-08 · Origem: `docs/pendencias-2026-08-06.md` item 20
 ---
 
 ### PEND-009
-**Primeira conversa da Ayla — spec registrada, nunca construída**
+**Primeira conversa da Ayla — desenho atual e prova de canal pendentes**
 Categoria: Ayla/IA · Prioridade: **P2** · Estado: **ABERTA**
 Aberta em: 2026-08-08 · Origem: `docs/pendencia-primeira-conversa-ayla.md`
 (registrada em 2026-08-04)
+
+- **Cobertura editorial adicional M1.6.0/1.6.1 em 11/10/2026:** os nove temas do onboarding conversacional default têm quatro roteiros exemplares no PRD e cinco complementos candidatos no pacote de revisão. A lista direta candidata do menu expõe mais seis assuntos canônicos; o PRD agora traz roteiros próprios para esses seis quando há pouco contexto, sem tratá-los como seleção feita no cadastro. O [caso M06a](auditorias/ayla-conversa-continua-g1-corpus-menu-2026-10-11.md) exige ajuda direta quando já houver cena, leitura do Perfil antes de perguntar e segurança em Saúde. São propostas **locais**, sem revisão editorial final, teste de cada opção no canal, recuperação de fontes ou publicação. PEND-009 permanece **ABERTA**.
+
+- **Revisão editorial M1.6.1 em 11/10/2026:** Karina questionou os oito guarda-chuvas e sugeriu “Escolha um tema” com todos os assuntos visíveis ao abrir a porta 1, sem outro clique para descobrir a lista. O [PRD](AYLA-CONVERSA-CONTINUA-PRD.md#menu-da-ayla--proposta-para-validação) traz uma mensagem candidata com quinze assuntos canônicos e “Outra situação”; a [auditoria de temas](auditorias/ayla-conversa-continua-g1-temas-onboarding-2026-10-11.md) separa seleção real do onboarding de vocabulário do Perfil e registra casos de aceite. **Os nomes da lista receberam aceite de Karina em 11/10;** ordem, mensagem completa, controle, resposta e canal não foram aprovados/testados. A oferta pública permanece de uma criança por família; duas na conta admin servem a QA de isolamento. **PEND-009 ABERTA; sem alteração funcional ou validação em produção.**
+
+- **Reconciliação estática M1.6.1 em 11/10/2026:** [auditoria de fontes dos temas](auditorias/ayla-conversa-continua-g1-temas-onboarding-2026-10-11.md) separou as 15 chaves canônicas do Perfil dos nove chips do default conversacional observado em 10/10 e dos seis temas do cadastro antigo. O caminho antigo salva texto por domínio, sem a mesma lista `desafios_onboarding` lida pelo carregador do primeiro contato; falta provar a abertura com legado, seleção múltipla, dois interesses na mesma área e divergência posterior do Perfil. Não tratar ausência da lista como ausência de contexto nem afirmar “três temas” sem fonte. **PEND-009 permanece ABERTA**; nenhuma mudança ativa.
+
+- **Reconciliação de branch em 10/10/2026:** `codex/ayla-conversa-primeiro-contato` tem commit exclusivo `587f4c4` (ref `refs/pull/142/head`), não patch-equivalente a `origin/main` `25e8891`. Sua SPEC oferece relato livre ou até três perguntas rápidas após apresentação; **não é a sequência mais recente aprovada** de temas do onboarding → escolha → roteiro específico do tema/áudio opcional. [Prova Git e limite](auditorias/ayla-conversa-continua-pends-g0-2026-10-10.md). [Consulta posterior ao GitHub](auditorias/ayla-conversa-continua-prs-ci-2026-10-10.md): PR 142 aberta, não mesclada, `build`/Vercel verdes no head de 06/10, sem reviews; base SHA retornado difere do `main` atual. Não mesclar por checks nem dar baixa por haver código em outra branch.
+- **Leitura de produção em 09/10/2026, sem envio nem teste na conta:** uma
+  boas-vindas de 01/10 apresentou a Ayla, citou três assuntos e convidou a
+  começar; portanto, não dizer que faltou toda apresentação. O desvio de
+  desenho foi outro: a resposta à primeira situação ambígua presumiu entrada
+  na escola, quando a família falava da volta para casa, e as falas seguintes
+  repetiram a orientação mesmo após resposta negativa. Em leitura posterior,
+  `desafios_onboarding` da mesma conta continha quatro chaves, enquanto a
+  saudação exibiu três; distinguir seleção original de atualização posterior
+  antes de concluir se houve omissão. O [PRD da conversa contínua](AYLA-CONVERSA-CONTINUA-PRD.md#1-boas-vindas-e-escolha)
+  agora fixa a fronteira: primeira mensagem = apresentação + assuntos do
+  onboarding + escolha de um foco; menu de quatro portas é posterior e não
+  substitui a abertura. Esta leitura não valida novo comportamento em produção.
+- **Ajuste de desenho em 09/10/2026:** escolher o tema e solicitar contexto
+  não são o mesmo turno obrigatório. A abertura **não pede áudio sem roteiro**;
+  após a escolha, se faltar contexto, a Ayla apresenta tópicos específicos
+  daquele tema para **um áudio só** (ou texto), descontando o que já sabe. A
+  abertura fica concentrada no primeiro foco, sem Perfil, vídeo ou catálogo. Com
+  contexto suficiente ou relato concreto, ajuda sem impor a coleta. O exemplo
+  histórico de 04/08 convidava áudio na abertura; para esta frente, vale a
+  sequência mais recente do PRD. Falta aprovação editorial e prova no canal;
+  PEND-009 permanece aberta.
+- **Cobertura universal exigida por Karina em 09/10/2026:** a segunda mensagem
+  foi exemplificada para Emoções/crises, Autonomia e Sono com perguntas abertas
+  ligadas aos subcampos do Perfil e áudio opcional. Antes de liberar a nova
+  primeira conversa, conferir **todas as opções ativas** do onboarding,
+  inclusive a cópia administrável e o fluxo antigo; cada tema precisa de
+  roteiro próprio e teste com Perfil vazio, parcial e suficiente. Seleção
+  original, membro correto, pedido concreto e não repetição são obrigatórios.
+  As três simulações **não** provam os demais temas nem comportamento em
+  produção; PEND-009 e G1 seguem abertos.
+- **Formato da primeira devolutiva, definido editorialmente em 09/10/2026:**
+  no exemplo sintético da saída do parquinho, Karina substituiu prosa corrida
+  por uma mensagem com abertura acolhedora em bullet, blocos com títulos
+  negritados, ações e observações em bullets e **uma pergunta aberta** ao fim
+  da ajuda. O convite opcional para escrever *menu* vem **após essa primeira
+  ajuda**, explica as quatro portas e não apaga a conversa; não colocar botões
+  contextuais competindo com a pergunta. D2/D3 só servem de fallback quando
+  esse convite ainda não ocorreu e a cena comporta a lembrança. A redação do
+  convite ainda não foi aprovada nem testada no WhatsApp; PEND-009 segue aberta.
 
 - **Impacto:** o primeiro contato é onde a família decide se isto serve para
   ela; hoje ele não usa o que o onboarding já sabe.
@@ -2110,10 +2223,160 @@ PEND-003 (2026-08-08), reportado em vez de tratado
 ---
 
 ### PEND-016
+
+**Abertura real, leitura somente de 12/10/2026:** em um contato indicado pela administração, a primeira mensagem persistida de 11/10 citou três assuntos escolhidos no onboarding, mas terminou com “me conta o que está acontecendo”; após “Oi”, a entrada guiada mostrou nove temas. É o negativo concreto de 1.5 para a jornada nova: tema conhecido deve levar a escolha de prioridade e, em seguida, roteiro específico, sem pergunta genérica nem catálogo concorrente. A comparação com o código vigente foi feita, mas o SHA servido **no instante exato das mensagens** não foi provado. O nome usado na saudação correspondia ao informado no onboarding, mesmo coincidindo com “Ayla”; não é defeito. Regressão local desse caso de nome: 18/18 testes no arquivo `nome-cuidador.test.ts` em 12/10; não é teste da nova abertura nem do canal. O corpus de 1.6.1 tem agora **24 casos sintéticos** com M00 para esta sequência, ainda sem execução da jornada nova. Nenhuma família foi usada como QA, nenhum envio ou mudança funcional ocorreu; PEND-016 e G0/G1 permanecem abertos.
+
+**Negativo de destino da porta 4, leitura estática de `origin/main` em 11/10/2026:** a página `/configuracoes/conta` permite atualizar nome, idioma, WhatsApp, e-mail e senha; a Ayla não pode dizer que a senha será exibida. Em `/assinatura`, a lista “O que está incluso” ainda traz “Acompanhamento no WhatsApp (próxima fase)”. O PRD e o caso M16 agora exigem conciliar essa frase com a oferta real antes de promover a página pelo menu, sem adivinhar promessa comercial ou mexer no runtime nesta investigação. O texto local não prova a tela aberta no celular nem que a família viu essa frase. PEND-016 segue aberta.
+
+**Adendo de cobertura M1.6.1 em 11/10/2026:** o corpus local passou de 22 para **23 casos sintéticos** ao acrescentar M06a, que distingue as seis escolhas adicionais do menu dos nove temas do onboarding default. A [matriz 1.8](auditorias/ayla-conversa-continua-matriz-cobertura-2026-10-09.md) aponta o dono e os negativos; o [PRD](AYLA-CONVERSA-CONTINUA-PRD.md) traz roteiros candidatos. **Nenhum dos 23 casos foi executado como menu novo**; os 30/30 de links e 14 passados/3 pulados do orquestrador continuam provas separadas do ANTES. PEND-016 e G0/G1 permanecem abertos; sem alteração de runtime, Core/acervo ou publicação.
+
+**Contrato de teste M1.6.1 em 11/10/2026:** [22 cenários sintéticos para as quatro portas](auditorias/ayla-conversa-continua-g1-corpus-menu-2026-10-11.md) fixam o que precisa ser observado desde a lista realmente entregue até escolha, membro, fonte, resposta/link, destino, conclusão e retomada. Incluem `menu` espontâneo no D1, número válido/vencido, dois filhos, brincadeiras sem meta conhecida, caminho direto, opção indisponível e risco. **O menu novo não foi executado.** Reexecuções offline do ANTES, separadas do corpus, passaram 30/30 para links e 14 passaram/3 pulados para orquestrador: o `1` da lista antiga é reconhecível antes do inbound, mas a escolha fica nula após persistir a mensagem. Rede e WhatsApp bloqueados. Isso não substitui o canal interno; PEND-016 continua **ABERTA**, G0/G1 abertos.
+
+**Crenças por botão ANTES, 10/10/2026 23:17 BRT:** [gerador real após clique elegível fictício](auditorias/ayla-conversa-continua-antes-botao-crencas-modelo-2026-10-10.md) produziu duas lentes e uma ação, mas não a entrega aprovada com ideias a reforçar, benefícios, frases por situação, estratégias e pergunta final. A primeira resposta era fixture; RPC, roteador, banco da família e WhatsApp foram substituídos. Não houve consulta à Pós. PEND-016 continua **ABERTA**, sem implementação.
+
+**Botão Brincar ANTES, 10/10/2026 23:10 BRT:** [clique elegível fictício com geração real](auditorias/ayla-conversa-continua-antes-botao-brincar-modelo-2026-10-10.md) entregou uma ideia ao emissor falso e persistiu oferta/outbound em memória. O prompt vigente pede UMA, enquanto a conversa nova pede três; não houve consulta à Pós curada. RPC e roteador de skill por IA substituídos, sem SQL/canal. PEND-016 continua **ABERTA**; negativo do ANTES, não implementação.
+
+**Áudio ANTES no mesmo turno, 10/10/2026 22:45 BRT:** [webhook/STT fictício até fala do decisor/produtor reais](auditorias/ayla-conversa-continua-antes-audio-turno-modelo-2026-10-10.md) passou com família em memória e WhatsApp falso. A amostra trouxe gesto/cartão para pedir ajuda na escola, mas não trabalhou a ampliação de palavras/frases pretendida, nem o formato aprovado. Resolve a separação técnica da bancada ANTES; acústica, Core ativo integral, SQL/canal e qualidade DEPOIS não foram comprovados. PEND-016 continua **ABERTA**; sem runtime/publicação.
+
+**Complemento ANTES integrado, 10/10/2026 22:39 BRT:** [`menu` e `1` no mesmo `processInbound` sintético do SHA servido](auditorias/ayla-conversa-continua-antes-menu-turno-modelo-2026-10-10.md) usaram decisor/produtor/modelo reais, com banco de família e WhatsApp falsos. `menu` não trouxe quatro portas; `1` inferiu Comunicação sem o percurso de oito áreas. O prompt global foi fallback e o parser posterior foi substituído; não prova Core ativo integral, canal ou frequência em família. Fecha só a lacuna de fala integrada do ANTES; PEND-016, G0/G1 permanecem abertas.
+
+**Reconciliação M1.5 em 10/10/2026:** [cobertura do corpus ANTES](auditorias/ayla-conversa-continua-corpus-antes-cobertura-2026-10-10.md) evita contar decisão isolada como mensagem entregue. Há falas do produtor para os principais casos editoriais, mas escolha `1`/`menu` até decisão final, botão válido/vencido até entrega e áudio transcrito até devolutiva ainda exigem ensaio delimitado. Canal, SQL/RLS, página, relógio D0–D7 e fontes usadas não são fechados por esses replays. PEND-016 segue **ABERTA**; G0/G1 não aprovados, nenhuma mudança ativa.
+
+**Complemento M1.5:** suíte ANTES do SHA servido **39/39** após incluir `menu` literal no `processInbound` sintético. Inbound persistido, `escolhaDoMenu=null`, parada deliberada antes do decisor/produtor: não há fala final, menu novo ou teste de WhatsApp. O negativo delimita a fronteira sem corrigir o gatilho; PEND-016 permanece **ABERTA**.
+
+**Complemento do produtor M1.5:** [replay isolado de `menu` e `1` após a lista antiga](auditorias/ayla-conversa-continua-antes-menu-um-2026-10-10.md) gerou, respectivamente, convite genérico e pergunta sobre Comunicação inferida do histórico. O primeiro ensaio falhou ao carregar catálogo antes de gerar; repetição concluiu. Não unir artificialmente essas falas ao teste interrompido do `processInbound`, nem tratar a inferência como escolha salva ou a fala como WhatsApp entregue. PEND-016 **ABERTA**; G0/G1 não aprovados, nenhuma alteração ativa.
+
+**Reconciliação M1.1 em 10/10/2026:** [fichas relacionadas, estado declarado, evidência e prova de baixa](auditorias/ayla-conversa-continua-pends-g0-2026-10-10.md). A PEND-074 ainda traz estado histórico de implantação não revalidado; PEND-126 traz alcance de agosto e não taxa atual. Core/trial/acervo disponíveis, código do SHA servido e corpus ANTES não substituem prova de canal nem execução de D0–D7. Próximos donos estão separados por missão, sem antecipar correção, ativação ou baixa. **PEND-016 permanece ABERTA e G0/G1 seguem abertos.**
+
+**Branches/PR refs M1.1 em 10/10/2026:** `codex/ayla-conversa-primeiro-contato` (`587f4c4`, PR ref 142) e `codex/ayla-turno-clique` (`22bf18a`, PR ref 144) têm um commit exclusivo cada, não patch-equivalente a `origin/main` `25e8891`. A SPEC do primeiro contato oferece até três perguntas rápidas, diferente da sequência aprovada pela Karina de escolher um dos temas do onboarding e receber roteiro específico; o segundo altera agrupamento de clique e exige reconciliação em 2.6/PEND-226. [Prova Git e limites](auditorias/ayla-conversa-continua-pends-g0-2026-10-10.md). [Consulta posterior](auditorias/ayla-conversa-continua-prs-ci-2026-10-10.md) verificou ambas abertas, não mescladas, com `build`/Vercel verdes nos respectivos heads e nenhuma review submetida; isso não é aprovação editorial, QA integrado nem publicação.
+
+**Mapa estático M1.2 em 10/10/2026:** [caminhos do SHA servido](auditorias/ayla-conversa-continua-caminhos-estaticos-2026-10-10.md) separam Web (`mensagens_skill`) de WhatsApp (`ayla_messages`/Z-API), fontes, normalização, emissores diretos, trial/proativas e pontes para Rotina/História/Avatar. No trecho de saída reativa, o aceite do provedor precede inserts de `ayla_send_log`/`ayla_messages` cujos erros não são conferidos; isto é risco de rastro incompleto, não ocorrência medida. Trial v5 ativo não é substituído pelo arquivo local v4. Mapa de código não comprova execução de cron, destino aberto, entrega no aparelho ou uso da Pós. PEND-016 permanece **ABERTA**; G0/G1 não foram aprovados.
+
+**Consolidação M1 em 10/10/2026:** [pacote de revisão](analises/AYLA-MISSAO-1-PACOTE-REVISAO-2026-10-10.md), sem ativação/aceite automático. Retira Plano de ação dos gates desta entrega; explicita Avatar/Histórias/Rotina e preserva vídeo na porta 4. Onboarding ativo `todos`, sem copy publicada: nove opções do default servidas, não prova das escolhas de uma família. Candidatos novos: cinco roteiros, agrupamento de 15 temas e redação de continuidade; formato/fontes já decididos não voltam à aprovação. Página Tella pública abriu no navegador, título e duração 3:49 visíveis; reprodução ficou em Loading/00:00, sem validação mobile. Descrição pública e card no código ainda mencionam planos de ação: revisar coerência editorial, não remover vídeo nem alterar conta externa. [Baseline semanal](auditorias/ayla-conversa-continua-baseline-semanal-2026-10-10.json) amplia metadados (290 rastros, 691 linhas de mensagens), não mede satisfação ou entrega no aparelho. G0/G1 permanecem abertos.
+
+**Decisão editorial adicional M1 em 10/10/2026 — 1.6.10:** [contrato e exemplar](analises/AYLA-TAREFAS-HIPOTESES-E-LICOES-2026-10-10.md). Se a criança diz “sou burro” após errar, Ayla orienta **primeiro a mãe** a nomear várias capacidades concretas, atuais e confirmadas da mesma criança, antes de sugerir cartões ou história. Com poucos fatos, pede exemplos abertamente; não inventa talentos nem oferece apenas “você é inteligente”. Localizar começo/erro/fim/desafio e dar ação/frase/observação no mesmo turno; cartões exigem sequência conferida e aceite, história ilustrada pode ter bichinho ou criança fictícia **sem avatar**. `origin/main` `25e8891` confirma personagens fictícios no formulário/ação; checkout local `76dbad9` é versão anterior e não representa essa capacidade. A disponibilidade do gerador não prova WhatsApp → artefato; PEND-218 segue aberta. Q12 e matriz receberam negativos/donos; nem Core/acervo ativos nem produção da nova conversa foram alterados. PEND-016 continua **ABERTA**.
+
+**Replay ANTES M1 em 10/10/2026 11:51:40.499 BRT:** [tarefa ampla e “sou burro”](auditorias/ayla-conversa-continua-antes-tarefa-erro-2026-10-10.md) no produtor isolado do SHA servido `25e8891`. A saída propôs uma etapa pequena, mas **não usou as três capacidades reais de Gabriel**, mesmo presentes no Perfil/payload; dividiu uma frase em duas bolhas, sem títulos/bullets e com `**` residual. Q11/Q12 falharam nesse cenário; não é medição de frequência em famílias. Duas BPs injetadas não provam uso efetivo e a Pós curada não teve leitura separada observada. Donos de correção/prova: 3.5–3.7, 4.3/4.6/4.8 e 6.2; a classificação `plano` sem artefato gerado deve ser contrastada em 2.6. PEND-016/098/104/145 continuam **ABERTAS**, sem alteração funcional, Core/acervo ativo, WhatsApp ou deploy nesta missão.
+
+**Contrastes ANTES M1 às 11:55:56 BRT:** [mais três casos de tarefa](auditorias/ayla-conversa-continua-antes-tarefas-contrastes-2026-10-10.md) no SHA `25e8891`: sem capacidades no Perfil, fim indefinido e possível falta de desafio. No primeiro, a saída não inventou talentos, mas não orientou a mãe a buscar exemplos concretos; nos outros, deu passos úteis sem diagnóstico. Os três falharam Q11 (sem títulos/bullets, duas bolhas); Q12 não passa como pacote. Decisor rotulou os três como `plano`, mas só houve orientação textual. Sem Pós separada/uso efetivo de BP comprovados, WhatsApp ou mudança de runtime. Donos e PENDs permanecem os do replay anterior; nenhum gate fechado.
+
+**Dois filhos, ANTES M1.5.2 em 10/10/2026:** [dois replays fictícios](auditorias/ayla-conversa-continua-antes-dois-filhos-2026-10-10.md) do produtor isolado de `25e8891` viram ambos os perfis no payload. A fala mirou Gabriel sem lhe atribuir gestos/escola/cozinha de Lia e aproveitou seu aviso/objeto nas duas saídas; ambas tiveram duas bolhas sem título/bullets. Acerto de foco em 2/2 amostras não prova resolvedor, persistência, retorno, link nem canal; alvo ambíguo/correção ainda faltam. Core v12 e duas BPs recuperadas/injetadas não provam leitura/uso pertinente da Pós. PEND-016 permanece **ABERTA**, sem runtime/deploy.
+
+**Alvo ambíguo e correção, ANTES M1.5.2 em 10/10/2026:** [dois replays fictícios encadeados](auditorias/ayla-conversa-continua-antes-dois-filhos-ambiguidade-2026-10-10.md) cobrem a lacuna de resposta isolada, sem fechá-la fim a fim. Na primeira fala, a Ayla perguntou se era Lia ou Gabriel e deu ajuda inicial, mas usou “ela” antes da identificação e inventou “carrinhos”. Após “foi Gabriel; eram blocos e livros”, o histórico exato chegou ao modelo e a resposta usou Gabriel/objetos corretos, com passos pequenos, sem reconhecer expressamente o equívoco. Ambas viraram duas bolhas sem título/bullets. O negativo de identidade fica para 2.3 e prova integrada 6.2; não é incidência medida em famílias. PEND-016 permanece **ABERTA**; nenhuma mudança funcional, de Core/acervo ou publicação.
+
+**Quatro portas, ANTES M1.5.2 em 10/10/2026:** [inventário do SHA servido](auditorias/ayla-conversa-continua-antes-quatro-portas-2026-10-10.md) separa o menu atual de temas da futura intenção `menu` de quatro portas. O literal `menu` não entra no disparo determinístico da entrada vaga; os destinos Web existentes não equivalem à jornada nova. Link de Registro do dia via Ayla seria rebaixado ao Painel; `/ajuda` já tinha esse negativo. Evolução/Rotina da semana/conta/assinatura/história/avatar tiveram apenas preservação sintética de rota, não entrega na tela. Donos 2.3/2.4, 5.1–5.4 e 6.2; PEND-016 **ABERTA**, G0/G1 não aprovados.
+
 **Condução da Ayla — o que ela diz, e por quê**
 Bloco: **A · Condução** · Prioridade: **P1** · Estado: **ABERTA**
 Aberta em: 2026-08-08 · Origem: consolidação da PEND-010 (itens 3, 4, 12, 13, 15
 do laudo de 06/08) + `docs/auditoria-ayla-prompt.md`
+
+- **Segurança / 1.5.2 em 09/10/2026 22:56:21 BRT:** [24 testes offline](auditorias/ayla-conversa-continua-antes-risco-2026-10-09.md), 19 originais + cinco contrastes, passaram no SHA servido. Trial vencido com risco/estado aberto prevalece sobre pedido de menu; sem geração/entregável. Helper de estado devolve fechado após 12h + 1s, mesmo sem encerramento, apesar do comentário sugerir checagem posterior: registrar contraste de retomada em 2.8/6.2, sem prolongar bloqueio indefinidamente nem afirmar falha final do modelo. PEND-071 trata triagem/acesso e teve estado documental reconciliado. Sem código funcional, fonte consultada ou canal; G0/G1 permanecem abertos.
+
+- **Áudio / 1.5.2 em 09/10/2026 22:50:29 BRT:** [dez casos novos](auditorias/ayla-conversa-continua-antes-audio-2026-10-09.md) executam webhook/parser/STT de `25e8891` com I/O e orquestrador substituídos; **38/38 testes da bancada passaram**, não aceite funcional. Transcrição preservada chega à fronteira do orquestrador; áudio sem URL é descartado. Falha de STT tenta aviso direto antes de `processInbound`; repetição do webhook repete a tentativa, e falha do próprio aviso é absorvida. Este ramo não alcança dedup, persistência nem rastro do orquestrador. Não prova ocorrência em família nem ausência de recuperação externa. Investigar/reutilizar recuperação em **2.6.2**, medir download/STT antes do rastro em **1.4.1/3.7**; nenhuma correção, fonte ativada ou baixa. Prova acústica e áudio → devolutiva com fontes continuam pendentes.
+
+- **Áudio / complemento 1.5.2 em 10/10/2026 21:35 BRT:** [replay do produtor](auditorias/ayla-conversa-continua-antes-audio-devolutiva-2026-10-10.md) usou a mesma transcrição fictícia da bancada STT no SHA servido, mas em execução **separada**. Duas BPs foram recuperadas/injetadas; a decisão foi `plano`, a fala se dividiu no meio de uma frase em duas bolhas, sugeriu cartão sem geração e não perguntou pela cena escolar. Isso congela uma saída ANTES, não liga áudio a resposta no mesmo turno e não prova contribuição da Pós ou WhatsApp. Manter a prova integrada e o formato como critérios em 2–4/6; PEND-016 aberta, sem alteração funcional ou publicação.
+
+- **Menu / complemento 1.5.2 em 10/10/2026 21:37 BRT:** [dois turnos sintéticos](auditorias/ayla-conversa-continua-antes-menu-turno-2026-10-10.md) passaram por `processInbound` do SHA servido: `menu` e `1` após lista antiga tiveram `escolhaDoMenu=null` e alcançaram decisor/produtor/envio **substituídos** no mesmo turno. Suíte 42/42; arquivo 13/13. As falas do modelo real foram obtidas em replay separado e não podem ser atribuídas a esse envio fictício. A ausência de escolha determinística no cenário é negativo do ANTES, não prova de nova porta pronta. PEND-016 e G0/G1 abertas; sem alteração funcional, Core/acervo ou canal.
+
+- **1.5.1 em 09/10/2026 22:39:57.985 BRT:** [três novas saídas ANTES](auditorias/ayla-conversa-continua-antes-perfil-adulto-sono-2026-10-09.md), no produtor isolado de `25e8891`: Perfil antigo chegou ao payload, mas a fala não reconhece explicitamente a capacidade atual; adulto recebe estratégia dirigida a si sem consulta a BPs (`skills=[]`); Sono recebe duas BPs, porém antecipa rotina e pergunta fechada em vez do roteiro temático aberto. Nenhuma consulta separada à Pós curada. Registrar correção/prova em 2.3 / 3.4–3.7 / 4.2 / 4.6, sem forçar acervo infantil no adulto. Não prova falha no canal ou frequência em famílias; não fecha 1.5/G0/G1. Sem alteração funcional; PEND-145 cobre o formato.
+
+- **1.4.1 em 09/10/2026 22:30:36 BRT:** [investigação dos três rastros sem aceite](auditorias/ayla-conversa-continua-baseline-lacunas-2026-10-09.md) distingue retorno genérico `tratada` de envio aceito. Há evidências temporais de agrupamento/entrada nova, sem prova causal completa. Em `25e8891`, o retorno do ramo experimental pode ser `tratada:true` com `resp.enviada:false`; registrar motivo/correlação em 2.6/3.7 sem remover o portão contra respostas antigas. Não inferir perda, sucesso ou qualidade só desse booleano; nenhuma mudança funcional.
+
+- **Reconciliação dos portões em 09/10/2026:** a lista de fechamento no
+  [plano](AYLA-CONVERSA-CONTINUA-PLANO-EXECUCAO.md#fechamento-de-g0g1--pendências-consolidadas-em-09102026)
+  separa provas técnicas, escolhas já definidas e decisões restantes.
+  Corrigida a matriz que ainda pedia decidir uma versus três brincadeiras:
+  a escolha nova já exige três; o runtime de uma ideia é o ANTES, não uma
+  alternativa aprovada. Prioridade técnica passa a 1.4 (baseline por caminho
+  com denominadores), sem continuar acumulando testes equivalentes como
+  substituto. Nenhuma aprovação G0/G1, baixa ou mudança funcional.
+
+- **Contexto e recuperação, 09/10/2026 18:36:52 BRT:** quatro cenários do
+  produtor real chegaram ao gerador substituído: perfil de Lia sem retrato
+  de Gabriel após troca explícita, histórico do irmão etiquetado, ID externo
+  rejeitado, dois retratos no pedido conjunto e também no alvo ambíguo (neste
+  último, instrução de perguntar). Não prova que o modelo obedece, nem
+  persistência/link correto. O lote real marcou `processada_em` antes de
+  qualquer resposta; nova leitura devolveu `null`. No SHA 25e8891, webhook
+  captura erro dentro de `after` e devolve queued; busca delimitada nas rotas
+  da Ayla não localizou reprocessador genérico de inbound no cron. Não é
+  inventário de serviços externos nem prova de perda de mensagem real.
+  [Execuções e limites](auditorias/ayla-conversa-continua-antes-contexto-silencio-2026-10-09.json).
+  Mantidos donos 2.3/2.6.2 e ficha aberta; nenhuma correção funcional.
+
+- **Falhas/repetição executadas em 09/10/2026 18:29:55 BRT:** no SHA servido
+  `25e8891`, nove testes do trecho de `processInbound` confirmam as três
+  observações anteriores do menu e acrescentam: webhook repetido descartado;
+  menu consumido não reutilizado; retry após parada deliberada antes do
+  decisor também descartado; erro no claim e no insert é registrado, mas
+  o turno chega à escolha sem inbound salvo. Dois casos de botão (RPC vazia
+  e em erro) encerram sem resposta, detalhados em PEND-226. Outros sete
+  testes exercitam regras de identidade, sem provar contexto/fala final.
+  [Evidência completa e limites](auditorias/ayla-conversa-continua-antes-falhas-identidade-2026-10-09.json).
+  Banco em memória, RPC substituída, nenhuma geração/envio. Não prova perda
+  em família nem ausência de recuperação posterior por cron. Baseline
+  passou; aceite funcional permanece pendente. Donos: 2.3/2.6.1/2.6.2;
+  PEND continua ABERTA, sem alteração de runtime.
+
+- **Aceite sem dispensa, 09/10/2026:** Karina reforçou que falha conhecida
+  impede fechar a etapa responsável. A [régua editorial](analises/AYLA-QUALIDADE-EDITORIAL-REGUA-2026-10-09.md#regra-de-passagem-entre-fases)
+  separa prova de formato, consulta/injeção/uso pertinente de Pós + BPs,
+  profundidade por entrega e continuidade. Teste de baseline verde não
+  prova correção. M1 continua parcial; G0/G1 não aprovados. O verificador
+  determinístico de formato já reprova o SHA servido em F1–F5 (PEND-145),
+  mas não avalia automaticamente conteúdo/fontes nem bloqueia CI/deploy.
+
+- **Baseline integrado até a escolha, 09/10/2026 às 17:58:47 BRT:** três
+  testes do `processInbound` do SHA `25e8891` executaram o trecho real com
+  BancoMemoria e parada deliberada antes do decisor/envio. Menu recente:
+  controle anterior retorna `comunicacao`; após gravar o inbound corrente,
+  a consulta do orquestrador retorna `null`. Menu vencido e número em relato
+  continuam `null` (controles negativos). Agora a ordem E0 está reproduzida
+  no trecho integrado, não apenas inferida do código. Não prova fala final,
+  concorrência, banco real ou incidente de família. Relatório e runner em
+  [1.5.2](auditorias/ayla-conversa-continua-antes-decisoes-dificeis-2026-10-09.md).
+  Correção planejada em 2.6.1 após G0/G1; nenhum runtime alterado, ficha aberta.
+
+- **Consolidação da Missão 1 em 09/10/2026:** PRD preserva três brincadeiras
+  completas, linguagem humana em bullets e crenças dos dois lados. Corrigida
+  a devolutiva editorial de Lia que ainda escondia a ajuda atrás das opções;
+  redação adaptada continua candidata, sem aprovação automática. O
+  [registro de contratos](analises/AYLA-CONVERSA-CONTINUA-CONTRATOS.json)
+  contém 13 mapas de leitura por skill, 44 fichas de entrada da curadoria,
+  sete contratos e 12 fixtures adicionais, não executadas como teste da Ayla.
+  Brincadeiras/crenças são formas de entrega transversais; a cena seleciona
+  fontes temáticas. O verificador estrutural passou 18 testes, sem provar
+  qualidade ou runtime. Dois novos [replays ANTES](auditorias/ayla-conversa-continua-antes-comunicacao-crencas-2026-10-09.json)
+  do produtor no SHA `25e8891` geraram quatro bolhas para Comunicação e duas
+  para Crenças, sem títulos/bullets completos. Ambos foram classificados
+  como intenção `plano`; como não executaram o orquestrador, isto não prova
+  geração de Plano ou envio indevido. Reconstruir essa rota em bancada antes
+  da liberação. PEND permanece **ABERTA**; nenhum runtime foi alterado.
+
+- **Decisão parcial da conversa contínua em 09/10/2026:** Karina definiu
+  sete **destinos contextuais possíveis**, com exemplo de resposta completa
+  no [PRD](AYLA-CONVERSA-CONTINUA-PRD.md): Entender a situação; O que fazer
+  agora; 3 brincadeiras; Crenças e estratégias; Conversar com a escola;
+  Organizar uma rotina; História para esta situação. **Não são sete botões
+  simultâneos nem partes de um Plano de ação.** A família recebe a parte que
+  escolheu, pode parar ou pedir outra. As sete respostas do caso fictício de
+  Gabriel são candidatas editoriais; falta revisão de Karina, fonte curada da
+  Pós pertinente à cena, prova de clique→entrega e formato no canal. PEND-016
+  não está concluída.
+
+- **Refinamento de condução em 09/10/2026:** Karina rejeitou a continuação
+  sintética que apenas repetia o relato de Gabriel e oferecia botões antes da
+  ajuda. A Ayla deve localizar **em qual etapa a dificuldade aparece**;
+  quando houver poucas leituras plausíveis sustentadas pela cena, apresentar
+  **cada uma já com ação/frase e o que observar**, sem clique intermediário,
+  e terminar com pergunta aberta (“Como é para você?”). Se ainda faltarem
+  pistas para escolher essas leituras, orientar coleta/observação detalhada
+  **em ordem** (antes → primeiro sinal → durante/apoios → depois/variação),
+  explicando que detalhe mudará a orientação. O [PRD](AYLA-CONVERSA-CONTINUA-PRD.md)
+  contém a nova simulação candidata e o requisito para a curadoria da Pós
+  pelo Dot. Não é aprovação do texto nem prova de consulta ao material ou
+  funcionamento no canal; PEND-016 permanece ABERTA.
 
 - **Impacto:** é o produto. Tudo que a família recebe passa por aqui — se a
   condução pergunta demais, responde raso ou erra um fato da criança, nenhuma
@@ -2162,6 +2425,7 @@ do laudo de 06/08) + `docs/auditoria-ayla-prompt.md`
 - **TESTE REAL DA ENTRADA GUIADA — 2026-08-09, conversa da Karina.** Primeira
   evidência orgânica depois da fatia 1. **O menu funcionou; a condução depois
   dele é o problema.**
+  - **Nova divergência no SHA servido em 09/10/2026 — ainda sem turno real reconstruído:** `orchestrator.ts` persiste o inbound antes de `escolhaDoMenu`, mas `entrada-guiada-estado.ts` considera o menu respondido se encontrar **qualquer** inbound posterior ao outbound. No ensaio determinístico com o **BancoMemoria do próprio repositório**, `1` mapeou para Comunicação sem inbound atual, mas virou `null` depois do `insert` desse inbound; menu vencido e outro inbound anterior também foram rejeitados. [Método e prova limitada](auditorias/ayla-conversa-continua-antes-decisoes-dificeis-2026-10-09.md). A mesma ordem já estava no commit de criação `1bd9ba6` (08/08), então **não chamar de regressão comprovada**. A prova real de 09/08 não deve ser apagada nem automaticamente extrapolada ao SHA atual: fazer replay integrado, verificar timestamps e separar tema vindo da escolha de tema inferido pelo modelo. Não corrigido nesta Missão 1; não anunciar a nova porta `1` antes de resolver a divergência.
   - **LATÊNCIA CONVERSACIONAL: quatro trocas até o valor forte.**
     `5` → `Tarefas` → `Começar/Matemática` → `Ele não quer fazer lição`. Só a
     última trouxe *o que eu faria primeiro* + explicação + frase pronta. As três
@@ -3598,6 +3862,16 @@ Bloco: **D · Entregas** · Prioridade: **P2** · Estado: **ABERTA**
 Aberta em: 2026-08-08 · Origem: consolidação da PEND-010 (itens 5 e 6) +
 `docs/plano-estrategias-ayla.md`
 
+- **Exemplar editorial de Brincadeiras em 09/10/2026:** Karina forneceu no
+  [PRD da conversa contínua](AYLA-CONVERSA-CONTINUA-PRD.md) três brincadeiras
+  para uma situação sintética de escovação. O formato exigido é uma mensagem
+  com respiro, três títulos convidativos, objetivo, como brincar, fala,
+  observação, adaptação quando útil e uma ponte para a escovação real. Uma
+  Boa Prática ativa no snapshot de 18/09 sustenta participação progressiva
+  com complemento do adulto; **não há prova** de consulta conjunta à Pós
+  curada, recuperação em runtime, bolha final ou resultado com família. A
+  pendência e os gates de formato/conteúdo continuam abertos.
+
 - **Impacto:** é a entrega que a mãe leva para o dia. Plano genérico gasta a
   confiança dela sem devolver nada.
 - **DESEJADO — A DEFINIR COM PRODUTO:** como a Ayla escolhe a intervenção; o que
@@ -3652,6 +3926,21 @@ Aberta em: 2026-08-08 · Origem: consolidação da PEND-010 (itens 23, 24, 25) +
   2. como a Ayla apresenta uma funcionalidade no momento em que ela serve;
   3. o que acontece no aviso de término, na retrospectiva e no convite;
   4. o que muda depois de assinar — e depois de **não** assinar.
+- **DIREÇÃO DE PRODUTO — KARINA, 08/10/2026 (NÃO IMPLEMENTADA):** os até três
+  temas que a família escolheu como prioritários no cadastro são o ponto de
+  partida real dos sete dias, não o limite do que a Kolo sabe fazer. A Ayla
+  deve mostrar, sem despejar um catálogo no WhatsApp, que também pode
+  aprofundar outros temas quando forem relevantes. Em cada prioridade
+  efetivamente abordada, entregar orientação substantiva e utilizável,
+  baseada no retrato da pessoa, no desafio situado e no repertório pertinente;
+  retomar o que foi tentado e ajustar a ajuda. Não cumprir uma grade de três
+  temas só por calendário, não afirmar que um tema foi trabalhado quando a
+  família não participou e não confundir muitas mensagens com muito valor.
+  O desenho deve prever espaço para a família mudar o foco e escolher outro
+  tema. Critério futuro de prova: cobertura por tema escolhido (oferecido,
+  explorado, ajuda entregue, tentativa e retorno), tempo até valor, qualidade
+  da orientação, bolhas e latência, com leitura do que chegou de fato à
+  família — não apenas intenção escrita no prompt.
 - **Estado conhecido:** não existe jornada por dia (só gatilhos por estado);
   quem se engaja recebe **menos** proativa; a celebração é inalcançável.
 - **PRINCÍPIO DO INÍCIO DO TRIAL, registrado em 2026-08-08 (não é a jornada).**
@@ -3676,6 +3965,73 @@ Aberta em: 2026-08-08 · Origem: consolidação da PEND-010 (itens 23, 24, 25) +
   paralelo**. Liga-se a PEND-001 e PEND-002, já publicadas.
 - **Admin:** ADMIN PRECISA DE AJUSTE — acompanhar a jornada e a conversão por
   família. O funil já separa "em teste × trial vencido" (PEND-008, concluída).
+- **IDEIA BLACK FRIDAY (08/10/2026; NÃO APROVADA NEM ATIVADA):** oferecer
+  **R$ 39,60 por mês** para quem fechar **até 07/11/2026**. É uma hipótese de
+  campanha, não o preço vigente nem autorização para mudar Stripe, landing page,
+  checkout ou mensagens. Antes de executar, confirmar se 07/11 é inclusivo, o
+  horário/fuso de corte, a duração do valor promocional, elegibilidade
+  (novas famílias, trials e ex-usuárias), regras de cancelamento e a redação
+  transparente da oferta em todos os canais. Reconciliar preço exibido,
+  cobrança real e acesso; só anunciar após teste interno e prova no ambiente
+  publicado. A campanha mais ampla (tráfego, boas-vindas e trial) continua
+  dependente da qualidade da conversa e das demais frentes abertas.
+- **DECISÃO ATUALIZADA DE BLACK FRIDAY (21–22/10/2026; NÃO ATIVADA):** a
+  hipótese de R$ 39,60 foi substituída por **R$ 39,90/mês**. Preparar 15 dias
+  totais para trials em curso e 15 novos dias para trials encerrados; preservar
+  cortesias; incluir ex-assinantes no recorte aprovado; excluir pagantes da
+  mensagem promocional; ocultar temporariamente o anual da oferta; alvo de
+  envio em **01/11/2026 às 07:00, America/Sao_Paulo**. Ainda falta fechar a
+  duração do preço promocional e o instante final da oferta; sem isso a copy e
+  o checkout não podem prometer prazo. Não disparar, cobrar ou alterar acesso
+  real sem prévia, backup/restauração, canário e autorização explícita.
+- **DECISÃO FINAL DE CALENDÁRIO E TRIAL (23–30/10/2026; substitui a
+  indefinição acima):** a campanha foi autorizada para abertura antecipada em
+  **30/10/2026**, assim que os portões técnicos fossem comprovados, e termina
+  em **30/11/2026 às 23:59**, horário de Brasília. Quem entrar no trial recebe
+  **15 dias completos de acesso gratuito contados da sua própria entrada**,
+  mesmo quando o término cair em dezembro. A oferta individual fica disponível
+  até o fim do próprio trial quando ele ocorrer depois de 30/11; **não existe
+  janela adicional de sete dias**. Checkout iniciado no prazo tem 30 minutos
+  para ser concluído. O fim da campanha não autoriza retorno automático do
+  trial geral para 7 dias: manter 15 ou voltar a 7 será decisão separada, após
+  medir experiência e conversão.
+- **EVIDÊNCIA DO STRIPE EM 22/10/2026 (PARCIAL):** captura fornecida por
+  Karina mostra, no produto já existente da Kolo, um preço recorrente mensal
+  de **R$ 39,90**, descrição **“Black Friday 2026”**, criado em 22/out e com
+  zero assinaturas ativas. O preço normal de R$ 54,90 continua marcado como
+  padrão e o antigo R$ 53,00 aparece arquivado. A captura mostra o
+  identificador `prod_...` do produto, mas **não mostra o `price_...` do novo
+  preço**; portanto, criação visual do preço passou, enquanto a integração com
+  checkout/configuração, a duração da promoção, o corte final, a ocultação do
+  anual e a compra controlada continuam pendentes. Não houve cobrança nem
+  alteração feita pelo agente.
+- **PRICE PROMOCIONAL CONFERIDO EM 22/10/2026 (PARCIAL):** Karina forneceu
+  `price_1UTQfzPAH1xSrJeSwmrOEor2`. Consulta somente de leitura ao Stripe
+  confirmou: ativo, `BRL 3990`, recorrência `month × 1`, modo real, produto
+  `prod_U3A3L3JDlqyvIJ` e nome “Black Friday 2026”. O código foi registrado
+  localmente como `STRIPE_PRICE_ID_BLACK_FRIDAY`, separado do mensal normal, e
+  ganhou conferência fail-closed de valor, moeda, atividade e recorrência.
+  **Não foi ligado a nenhum checkout**, não foi configurado na Vercel e não
+  houve cobrança. Ativação continua bloqueada pelas decisões de duração/corte,
+  pela prévia da campanha e pela compra real controlada.
+- **STRIPE E ATIVAÇÃO COMPROVADOS EM PRODUÇÃO EM 30/10/2026:** o health do
+  ambiente publicado confirmou o preço `price_1UTQfzPAH1xSrJeSwmrOEor2` em
+  modo real, BRL 3.990 e recorrência mensal. Karina confirmou que o print e a
+  resposta “confirmado” da Rosângela já tinham sido recebidos; não pedir de
+  novo. Depois de backup, restauração, migrações e deploy, a campanha foi
+  ativada pelo Admin. Sete trials em curso receberam exatamente 15 dias totais,
+  sem checkout, mensagem ou cobrança. Evidência sanitizada em
+  [black-friday-ativacao-producao-2026-10-30.md](auditorias/black-friday-ativacao-producao-2026-10-30.md).
+- **ADMIN DE CAMPANHA — pendência de produto, não atalho para este lançamento:**
+  faz sentido permitir que Karina informe dias de trial, preço e visibilidade
+  dos planos, veja a população e uma prévia e só então aplique a campanha. O
+  botão não deve editar Stripe às cegas nem misturar criar preço, conceder
+  acesso e enviar mensagem numa operação irreversível. Desenhar como campanha
+  versionada: rascunho → simulação → aprovação → aplicação idempotente, com
+  pausa, relatório, rollback possível e confirmação das escritas. Para a Black
+  Friday atual, priorizar a configuração segura e a Central; o painel genérico
+  fica como evolução após a campanha, a menos que uma fatia mínima comprovada
+  reduza risco sem atrasar o caminho crítico.
 - **Critério de conclusão:** DESEJADO aprovado; investigação ATUAL × DESEJADO
   com o número de conversão de antes.
 - **Agente recomendado:** PROPOR
@@ -3686,6 +4042,16 @@ Aberta em: 2026-08-08 · Origem: consolidação da PEND-010 (itens 23, 24, 25) +
 **Fontes Oficiais/Vivas — camada separada da BIA (guarda-chuva)**
 Bloco: **F · Limites** · Prioridade: **P2** · **ORDEM DA FRENTE: 11**
 STATUS: **INVESTIGADA · DECISÃO PENDENTE**
+
+**Recorte M1.5.2 em 10/10/2026:** [quatro portas ANTES](auditorias/ayla-conversa-continua-antes-quatro-portas-2026-10-10.md) distinguem `/ajuda` Web de encaminhamento humano pelo WhatsApp da Ayla. A página Web registra feedback e tenta notificar o admin para elogio/sugestão/reclamação em best-effort; dúvida de uso não gera essa notificação. Isso não comprova pedido de contato recebido, confirmado e respondido pela equipe. Não prometer “conversar com alguém da Kolo” no menu sem circuito e teste; esta ficha segue **INVESTIGADA · DECISÃO PENDENTE**, sem alteração funcional.
+
+**Desenho M1.6.1 em 11/10/2026:** o [PRD](AYLA-CONVERSA-CONTINUA-PRD.md#menu-da-ayla--proposta-para-validação) agora distingue, dentro da porta 4, ajuda de uso no app de solicitação para falar com a equipe. A segunda opção **não** é atendida pelo registro/notificação best-effort de elogio, sugestão ou reclamação; antes de oferecê-la, falta definir o recebimento confirmado no WhatsApp da equipe, responsabilidade de resposta e falha/retentativa, e ensaiar tudo em conta interna isolada. Isto é contrato proposto, não aprovação de atendimento nem prova de produção; PEND-022 permanece aberta.
+
+**Reuso a investigar para M5, leitura estática de `origin/main` em 11/10/2026:** `lib/billing/destino-comercial.ts` já é dono único de um número de WhatsApp de suporte e de `precisaDeHumano`/`notaSuporte`; o texto atual da Ayla orienta **passar o contato** e proíbe prometer “vou chamar o time”. Isso é um caminho de contato iniciado pela pessoa, **não** o circuito solicitado por Karina em que a escolha no menu entrega um pedido à equipe com recibo, persistência, responsável e falha tratada. Reusar a identidade do canal e os negativos de intenção ao desenhar M5; não criar outro número nem considerar um link `wa.me` aberto como mensagem recebida. O pedido novo deve usar o mínimo de dados para retorno, sem encaminhar automaticamente o histórico da criança; só confirmação de recebimento no WhatsApp interno permite afirmar que chegou. Não houve envio, verificação de monitoramento desse número ou teste com família. PEND-022 permanece aberta.
+
+**Confronto editorial M1.6.1 em 11/10/2026:** a solicitação humana pedida por Karina é requisito da porta 4 para a liberação global. Não omitir o item para publicar um menu menor enquanto o circuito WhatsApp da equipe não estiver provado. A distinção entre ajuda Web e atendimento humano permanece; PEND-022 não baixa por esta regra escrita.
+
+**Aceite de nomes M1.6.1 em 11/10/2026:** Karina aprovou manter “Conhecer a plataforma”, “Minha assinatura e planos”, “Minha conta”, “Ajuda para usar a Kolo” e “Falar com a equipe” na porta 4. Isto é aceite **somente dos rótulos**. O [PRD](AYLA-CONVERSA-CONTINUA-PRD.md#menu-da-ayla--proposta-para-validação) contém cinco continuidades simuladas; a quinta continua condicionada a pedido persistido, entrega conferida ao WhatsApp da equipe e responsabilidade de resposta. **PEND-022 ABERTA**, sem envio, código ativo ou validação de atendimento.
 
 > **INVESTIGAÇÃO COMPLETA ENTREGUE EM 17/08.** O que ficou provado: o Core
 > v9 **já autoriza** a camada (*"informações gerais provenientes de Fontes
@@ -3724,6 +4090,40 @@ Aberta em: 2026-08-08 · Origem: consolidação da PEND-010
 **Feedback da família e aprendizado**
 Bloco: **E · Feedback** · Prioridade: **P2** · Estado: **ABERTA**
 Aberta em: 2026-08-08 · Origem: consolidação da PEND-010
+
+**Decisão pontual de Karina, 09/10/2026:** Crenças pode abordar temas
+diferentes; variar o convite, incluindo “Você se identifica com isso?”.
+Nova análise relevante pode justificar novo convite no mesmo dia, sem teto
+rígido de 24 horas. Não repetir automaticamente na mesma análise, cobrar
+silêncio ou empilhar avaliação e botões. Identificação, satisfação, ajuda
+percebida e resultado são sinais distintos. PRD/plano/contrato/régua locais
+reconciliados; nenhuma alteração no runtime ou ativação. Implementar e provar
+em 4.5/5.11/6.2; PEND-023 permanece aberta.
+
+**Baseline 1.4.2, 09/10/2026 22:23:30 BRT:** [leitura agregada](auditorias/ayla-conversa-continua-baseline-telemetria-2026-10-09.md) encontrou zero registros beta/suporte na janela do dia, sem ler conteúdo das conversas. Isso não mede satisfação espontânea, identificação ou ajuda por entrega; não registrar “zero satisfeitas” nem usar continuação como aprovação. Faltam vínculo pergunta/entrega/resposta/resultado e denominador separado de QA/staff; 5.11 permanece pendente.
+
+**Complemento 1.4.2 em 10/10/2026 21:42 BRT:** [inventário do SHA servido e coorte semanal](auditorias/ayla-conversa-continua-baseline-utilidade-admin-2026-10-10.md) distinguem Admin Ayla (uso/retorno), NPS beta, feedback de suporte e resultado de Rotina. Nenhum desses sinais permite contar satisfação **por resposta**; as duas tabelas beta/suporte vazias de 03–09/10 não significam ausência de satisfação. O exemplo “3 de 5 conversas” permanece ilustrativo até existir vínculo auditável e população QA/família separada. Não inferir da falha de escrita da Rotina, registrada na PEND-210, que uma família real perdeu feedback. PEND-023 segue **ABERTA**, 1.4.2 parcial, sem alteração de Admin/runtime.
+
+**Baseline de permissão em 09/10/2026 18:36:52 BRT:** sete casos executaram
+`podeEnviarProativa` com relógio fixo, sem cron/envio. Ausência de preferências
+ou consentimento, pausa, desativação, horário incompatível e onze dias de
+silêncio bloquearam; três dias de silêncio com consentimento geral permitiram
+engajamento. Isso não mede satisfação nem autoriza acompanhar um passo:
+essa guarda não recebeu escolha de estratégia, permissão específica ou prazo.
+[Prova e limites](auditorias/ayla-conversa-continua-antes-contexto-silencio-2026-10-09.json).
+Provar ausência de cobrança após silêncio no fluxo completo permanece em
+5.6–5.9/6.2. Ficha não concluída; nenhuma regra ativa alterada.
+- **Baseline sintético de 09/10/2026, Missão 1.5.2:** seis retornos ao texto
+  ANTES de Joana foram gerados com o histórico observado no payload. “Sim”
+  levou a “mantenha o mesmo combinado”, embora nenhum passo tivesse sido
+  escolhido explicitamente. “Não tentei” acrescentou tarefa; “não ajudou”
+  sugeriu retirar abraço sem evidência de que fosse a causa. “Em parte”
+  adaptou a frase identificada pela mãe; a correção da cena mudou o foco.
+  São saídas do produtor isolado, não métricas de satisfação, persistência
+  de feedback ou proativa real. Evidências e limites em
+  [1.5.2](auditorias/ayla-conversa-continua-antes-decisoes-dificeis-2026-10-09.md).
+  Vincular retorno ao ajuste concreto e testar leitura de volta/Admin nas
+  missões 3/5; sem baixa nesta ficha.
 
 - **Impacto:** sem isto, a Ayla recomenda amanhã a mesma coisa que não funcionou
   ontem — e a família percebe antes da gente.
@@ -4064,6 +4464,10 @@ Aberta em: 2026-08-15 · Origem: Bloqueador 4
 Implementada em: 2026-08-15, `lib/trial/jornada.ts` — **atrás da allowlist do
 caminho novo, que continua vazia**. Nenhuma família recebe isto hoje.
 
+**Sinal operacional novo, 09/10/2026:** a [coleta 1.4](auditorias/ayla-conversa-continua-baseline-telemetria-2026-10-09.md) registrou 21 eventos `trial_fechamento_tentativa` na janela do dia (17 error, 4 warn). Não são 21 famílias nem prova de 21 falhas de entrega; causa e repetição ainda precisam de investigação somente leitura. O cabeçalho e a allowlist acima são fotografia histórica de agosto, não estado revalidado nesta rodada. Não alterar trial/cron nem disparar reenvio com base nessa contagem. Reconciliação de 1.1–1.3 e prova da jornada seguem abertas.
+
+**Classificação read-only em 11/10/2026, 72 horas:** [fotografia](auditorias/ayla-conversa-continua-falhas-latencia-72h-2026-10-11.md) classificou 48 tentativas em 14 contas: oito enviadas e 40 suprimidas por regra (28 fora da janela preferida, cinco na proteção após crise, quatro com conversa no dia e três com fechamento reativo recente); nenhum campo de erro técnico preenchido. A severidade `error` indica não envio mesmo quando a regra agiu como esperado. Não é prova de que a jornada D0–D7 nova esteja ativa ou de que a família tenha visto a mensagem. PEND-074 e G0/G1 permanecem abertos para a nova experiência; não reenviar com base nessa contagem.
+
 - **Impacto:** o Trial de 7 dias não tem condução nenhuma no caminho novo. A
   família entra, conversa e sai sem que a jornada aconteça — e o fechamento
   invertido de D4–D7 (a família verbaliza antes da Ayla) não existe.
@@ -4113,9 +4517,15 @@ caminho novo, que continua vazia**. Nenhuma família recebe isto hoje.
 
 ### PEND-071
 **Segurança está ABAIXO do gate de assinatura — trial vencido em crise recebe convite comercial, ou silêncio**
-Bloco: **F · Limites** · Prioridade: **P0** · Estado: **CORRIGIDA, NÃO PUBLICADA**
+Bloco: **F · Limites** · Prioridade: **P0** · Estado: **CÓDIGO PUBLICADO · SMOKE A RECONCILIAR**
 Aberta em: 2026-08-15 · Origem: auditoria Legacy × Experimental do Trial
-Corrigida em: 2026-08-15, commit `0fc1feb` (branch `feat/admin-core`, **não publicado**)
+Corrigida em: 2026-08-15, commit `0fc1feb` (originalmente no branch `feat/admin-core`)
+
+**Reconciliação em 09/10/2026:** a tabela dizia “BAIXADA” por ancestralidade/publicação e este corpo ainda dizia “não publicada”. GitHub, `origin/main` e health observado às **22:54:14.697 BRT** concordam em `25e8891daf1e0d5bd881512e6f128742fdcd0184`; conteúdo da proteção conferido nesse SHA, não só ancestralidade. [24 testes offline](auditorias/ayla-conversa-continua-antes-risco-2026-10-09.md) passaram, incluindo 19 originais e cinco contrastes. Proteção no trial vencido toma prioridade sobre convite/menu e não gera entregável. Não é smoke no canal: localizar a prova exigida para confirmar a baixa anterior; esta rodada não dá baixa nem declara P0 ativo. Core/acervo e comportamento de modelo real não foram validados.
+
+**Limites registrados para 2.8/6.2:** triagem isolada também retorna `true` em relato educativo e histórico explicitamente estável, sem classificação temporal nesse ramo. Preservar o piso de risco reconhecido ao investigar falsos positivos; não alterar só o classificador posterior como se ele controlasse essa saída. Retomada após janela de 12h está vinculada à PEND-016. Nenhuma correção funcional ou envio.
+
+**Relato histórico de 15/08 abaixo:** referências a “não publicado”, “hoje” e à causa original descrevem aquela data, não o estado reconciliado acima.
 
 - **Impacto:** uma mãe com o teste vencido escreve à Ayla no meio de uma crise —
   risco para a criança ou para ela — e a primeira coisa que o sistema faz é
@@ -4697,6 +5107,26 @@ Aberta em: 2026-08-18 · Origem: aplicação da migração 0071 (BIA)
   migração.** Não existe rotina; existe reflexo de operador.
 - **Agrava:** ver PEND-117 — parte do stack está degradada, e é justamente
   quando não se quer descobrir que a única cópia está no disco que falhou.
+
+- **AVANÇO COMPROVADO EM 29/10/2026, sem baixa:** backup lógico do PostgreSQL,
+  papéis globais, Storage e configuração foi criptografado e copiado para pasta
+  privada no Google Drive; os seis arquivos voltaram do Drive com hashes
+  idênticos. A restauração isolada reproduziu 4 schemas, 116 tabelas e 4
+  extensões, com 19 verificações estruturais e agregadas coincidentes. Banco,
+  volume, rede e arquivos temporários foram apagados; a chave SSH temporária foi
+  revogada e a revogação foi provada. Evidência sanitizada:
+  [black-friday-backup-restauracao-2026-10-29.md](auditorias/black-friday-backup-restauracao-2026-10-29.md).
+  A ficha continua **ABERTA** porque o processo ainda é manual e falta definir
+  retenção e automatização. O teste também revelou que a migração 0096 depende
+  da 0068, ausente no clone de produção; nenhuma migração foi aplicada no banco
+  real e o inventário completo de lacunas é obrigatório antes da virada.
+- **PORTÃO DA BLACK FRIDAY CUMPRIDO EM 30/10/2026, sem baixa da ficha:** foi
+  criado novo dump lógico antes das migrações, criptografado, enviado à pasta
+  privada no Google Drive, baixado e conferido por SHA-256. A restauração
+  isolada de 29/10 permaneceu como prova de recuperação; só então as migrações
+  0068, 0096 e 0097 foram aplicadas em produção. A chave SSH temporária foi
+  revogada e a revogação foi exercitada. A PEND-092 continua **ABERTA** porque
+  o processo externo ainda é manual; faltam rotina automática e retenção.
 ---
 
 ### PEND-093
@@ -4863,9 +5293,55 @@ STATUS: **A INVESTIGAR** · Aberta em: 2026-08-18
 ---
 
 ### PEND-098
+
+**Contraste ANTES de 10/10/2026 23:17 BRT:** [clique Crenças com geração real em bancada](auditorias/ayla-conversa-continua-antes-botao-crencas-modelo-2026-10-10.md) apresentou possibilidades dos dois lados sem declarar crença da criança como fato, mas omitiu partes centrais da entrega validada e tratou a recepção pela escola como se estivesse combinada. Uma amostra sintética não fecha a metodologia, a adaptação a outros temas ou os retornos “sim/em parte/não”; PEND-098 permanece **ABERTA**.
 **Crenças, evidências e mudança de perspectiva**
 Bloco: **B · Conhecimento** · Prioridade: **P1** · **ORDEM DA FRENTE: 2**
 STATUS: **A INVESTIGAR**
+
+**Conflito no código servido, 09/10/2026:** `blocoBoasPraticas` em `lib/conhecimento/recuperar.ts` no SHA `25e8891` proíbe “crença” como seção e usa `crenca_adulto` como orientação interna. [Prova/limites](auditorias/ayla-conversa-continua-baseline-lacunas-2026-10-09.md). Reconciliar a instrução que envolve as fontes com o formato novo em 3/4; preservar originais teóricos e regra de não atribuir crença como fato. Não corrigido nesta investigação; não aprova método ou entrega.
+
+**Refinamento editorial de Karina, 09/10/2026:** o fechamento literal dos
+exemplos anteriores não é obrigatório em toda análise. Variar conforme o
+tema e a conversa, incluindo “Você se identifica com isso?”, “Isso faz sentido
+para você?” ou “Isso te ajuda?”. Outro tema pode receber novo convite no
+mesmo dia; não repetir mecanicamente nem cobrar silêncio. A identificação
+é da pessoa cuidadora com a perspectiva, não prova da crença interna da
+criança ou de melhora. Corpo completo e fontes pertinentes permanecem
+obrigatórios. Registro local no PRD/contrato/régua, sem ativação ou baixa.
+
+**Consolidação metodológica de 09/10/2026:** partir da preocupação dita, usar
+fatos e memória conferida; apresentar possibilidades simples dos dois lados,
+outra perspectiva crível, ideias que o adulto pode reforçar, benefício,
+frases e ações, no formato já escolhido. Sem pistas, orientar investigação;
+com pistas distinguíveis, cada leitura condicional já inclui estratégia e
+observação. Não confundir isso com pergunta fechada de causas. Comunicação
+acolhe gesto **e** oferece oportunidade de fala natural, sem condicionar
+água/ajuda à tentativa. Fontes FA04/FES04/FES01 e limites estão no registro
+de contratos; a curadoria não fornece pronta toda análise de crenças.
+O replay ANTES de Joana em 09/10 às **17:49:14,072 BRT** entregou duas bolhas
+em prosa, sem blocos e sem a pergunta de utilidade aprovados; recuperou e
+injetou duas BPs, sem injetar os novos materiais do Dot. Evidência no
+[JSON do ensaio](auditorias/ayla-conversa-continua-antes-comunicacao-crencas-2026-10-09.json).
+Não fecha método, comparação cega, consulta nova ou canal; PEND permanece aberta.
+
+**Continuação ANTES em 09/10/2026, 17:56 BRT:** seis replays com histórico
+comprovado no payload. O caso “não ajudou” **falhou**: a saída atribuiu a
+piora ao abraço/saída rápida e sugeriu retirar o abraço, sem o relato
+sustentar essa ligação. “Não” trouxe outra técnica sem pedir cena concreta.
+Consulta/injeção de duas BPs e histórico presente não impediram esses
+desvios; a métrica `fronteiraBarrou=false` não valida adequação da estratégia.
+No caso corrigido, o foco mudou de chegada para espera da busca — acerto
+parcial, não aprovação de toda a resposta. JSON, tempos e leitura em
+[1.5.2](auditorias/ayla-conversa-continua-antes-decisoes-dificeis-2026-10-09.md).
+Nova fonte do Dot não foi ativada; não inferir frequência ou dano em família
+real a partir desses ensaios. Manter contraexemplos no corpus de 4.5/4.7.
+
+**Decisão editorial parcial de Karina em 09/10/2026 — conversa contínua da Ayla:** ao escolher **Crenças e estratégias**, a família recebe no turno seguinte uma entrega completa, organizada em uma mensagem com respiro: acolhimento da cena e da pessoa cuidadora; possibilidades dos dois lados; ideias que o adulto pode reforçar com a criança e seu benefício concreto; frases para falar; estratégias práticas adequadas ao relato; fechamento **“Isso faz sentido para você? Isso te ajuda?”**. A simulação fictícia de despedida escolar e os critérios de aceitação estão no [PRD da conversa contínua](AYLA-CONVERSA-CONTINUA-PRD.md#escolha-crenças-e-estratégias--contrato-da-entrega). Essa decisão define o formato desejado, não comprova a metodologia, a geração em casos distintos, o WhatsApp renderizado nem produção; a ficha permanece aberta até o critério de baixa abaixo.
+
+**Fontes obrigatórias definidas por Karina em 09/10/2026:** tanto **Crenças e estratégias** quanto **Brincadeiras** devem combinar **Pós + Boas Práticas** pertinentes antes de responder. A Pós orienta a leitura da cena, o foco e o que observar; as Boas Práticas sustentam atividades, passos, frases e a possibilidade trazida por `crencas_adulto`, sem convertê-la em crença confirmada da mãe. Guardar rastro, por fonte, de IDs/versões disponíveis → recuperados → injetados → usados → entregues e testar falha de consulta sem resposta genérica fingindo embasamento. Os originais da Pós não são fonte ativa do runtime: curar e aprovar recortes antes de ligá-los, conforme PEND-094/104/105. O caso de Lia tem ficha ativa `e1e083df-15ea-4297-9652-69530f8780e7` sobre gesto/pedido funcional; as demais fichas de brincadeira consultadas para a simulação dependem de idade elegível. Esta decisão não baixa a PEND-098 e não prova que o caminho real já faz a consulta dupla.
+
+**Prioridade contextual acrescentada por Karina em 09/10/2026:** um relato breve como “ela chorou” pede primeiro **consulta pertinente à Pós curada e às Boas Práticas elegíveis**, acolhimento e compreensão da necessidade — não uma resposta genérica. A Ayla oferece ajuda sustentada pelo material na primeira fala e, se faltar contexto decisivo, pergunta abertamente o que aconteceu antes, durante e depois, sem sugerir causas para a mãe escolher. A brincadeira ou a estratégia vem quando a leitura da cena indicar que é útil; não é uma resposta automática ao choro. O PRD registra a simulação e os IDs das três fichas ativas conferidas em 09/10/2026. A decisão é parcial, não fecha a metodologia nem aprova G1.
 
 > ⚠️ **SUBIU DE 8 PARA 2, E DE P2 PARA P1 (18/08).** Crenças deixaram de ser
 > um tema dentro da BIA e passaram a ser **parte da maneira de raciocinar**
@@ -5057,6 +5533,57 @@ STATUS: **A INVESTIGAR** · Aberta em: 2026-08-18
 Bloco: **B · Conhecimento** · Prioridade: **P1** · **ORDEM DA FRENTE: 2b**
 STATUS: **MATERIAL LOCALIZADO — EM AUDITORIA / NÃO ATIVO** · Aberta em: 2026-08-19
 
+- **Reconciliação de 23/11/2026 — uso parcial, não corpus integral:** o
+  [diagnóstico de cobertura e uso](analises/AYLA-POS-COBERTURA-E-USO-2026-11-23.md)
+  confrontou o SHA servido `5003f3c` com leitura das tabelas editoriais do banco
+  configurado. As quatro fichas derivadas continuam ativas com conteúdo e
+  versões esperados; há 372 BPs ativas e zero `bia_chunks`. O produtor publicado
+  consulta BPs e contém critérios da Pós no decisor de lacunas; a biblioteca
+  integral não possui chamador de produção. Sinalizar necessidade de Pós não
+  executa essa consulta. Sem percentual de uso ou prova em conversa atual.
+  Os dois resumos foram mapeados por tema; Karina informou que o material
+  completo está no NotebookLM e pode gerar novo documento dirigido. Primeiro
+  obter mapa de fontes/localizadores/lacunas, depois aprofundar os recortes e
+  preparar a skill solicitada, sem presumir cobertura de toda a pós pelos
+  resumos locais. Nenhuma ativação, chamada de modelo, envio, deploy ou baixa.
+
+- **Candidato local de Brincar em 12/10/2026:** branch isolada `codex/ayla-brincar-tres`, commit `24404a1`, muda a receita do clique vigente de uma para três ideias completas quando a intenção é conhecida; teste dirigido `aprofundamento.test.ts` **39/39**. Não houve push, CI, deploy, modelo no botão, WhatsApp ou revisão de qualidade. O caminho `gerarRespostaAprofundada` usa `montarContextoDeSecoes` → `buildContext`: carrega skill/base 2 e Boas Práticas, mas nesse trecho não há leitura de `ayla_documentos`/Pós temática. Portanto, o patch de formato não satisfaz a dupla fonte pedida pela Karina nem baixa a PEND-104. Antes de publicar, provar recorte pertinente da Pós e BPs no mesmo clique, uso na resposta e latência aceitável, sem ativar material não aprovado.
+
+- **Crenças por botão, ANTES de 10/10/2026 23:17 BRT:** [percurso com gerador real](auditorias/ayla-conversa-continua-antes-botao-crencas-modelo-2026-10-10.md) recuperou três BPs e não fez GET de `ayla_documentos`/Pós curada. Roteador de skill por IA substituído; não atribuir sua seleção ao produto. Fonte dupla e uso substantivo continuam sem prova; ficha **ABERTA**, sem ativação.
+
+- **Brincar por botão, ANTES de 10/10/2026 23:10 BRT:** [gerador no ramo vigente](auditorias/ayla-conversa-continua-antes-botao-brincar-modelo-2026-10-10.md) recuperou três BPs e não consultou `ayla_documentos`/Pós no percurso observado. O roteador de skill por IA foi substituído por palavra-chave, então sua seleção não atribui falha ao roteador real. Confirma falta de prova da dupla fonte exigida, não valida uso nem autoriza ativação; ficha **ABERTA**.
+
+- **Contraste integrado ANTES de 10/10/2026 22:45 BRT:** a [amostra de áudio fictício](auditorias/ayla-conversa-continua-antes-audio-turno-modelo-2026-10-10.md) percorreu webhook→STT simulado→decisor/produtor reais. Houve GET de documentos e BPs, mas a fala priorizou gesto/cartão e não desenvolveu a meta de palavras/frases; a consulta não comprova uso adequado da Pós. Prompt global fallback, banco de família e provedor substituídos. Esta é evidência negativa de uma amostra, não importação/ativação da Pós nem taxa em família; ficha **ABERTA**.
+
+- **Lacuna de comunicação em 10/10/2026 — Missão 1.6.9:** no relato fictício de Lia, a mãe informou palavras isoladas (“água” etc.) e pediu ajuda para **juntar palavras**. O original da Pós orienta identificar comunicação funcional e modelar um alvo curto; as fichas FA04/FES03 do Dot orientam responder ao pedido e oferecer frase curta, mas não estão ativas; a ficha derivada já ativa `e1e083df-15ea-4297-9652-69530f8780e7` v1 reconhece gesto/palavra e orienta modelo de **uma** palavra. Isso não especifica a passagem da palavra que Lia já usa para um pedido curto como “quero água”. O novo exemplo do PRD é adaptação editorial candidata, **não conteúdo atribuído à ficha nem prova de recuperação/uso no runtime**. [Fontes, limites e cinco contrastes](analises/AYLA-COMUNICACAO-FONTE-DIRECAO-2026-10-10.md). Curar e revisar recorte pertinente e condições de uso em 3.5; comparar a direção da resposta com/sem fonte em 3.6/4.8; provar no caminho interno em 6.2. Reprovar resposta que só valida o gesto ou repete “água” ignorando a meta da mãe. Não importar do original bruto espera por contato visual ou retenção de água/objeto para obter fala. PEND-104 permanece aberta.
+
+- **Pacote do Dot examinado em 09/10/2026:** Caderno e Relatório locais
+  identificados por SHA-256; Matriz e Complemento identificados por ID Drive,
+  data de modificação e tamanho (conector não devolveu checksum). O
+  [registro](analises/AYLA-CONVERSA-CONTINUA-CONTRATOS.json) distingue
+  princípio da fonte, adaptação editorial e limites, com sete recortes
+  prioritários e mapa inicial das 13 skills. A curadoria declara 63 fichas;
+  não equivale a auditoria independente de todos os originais, validação
+  clínica, importação ou ativação. Transformar em brincadeiras/crenças é
+  responsabilidade desta frente, sem devolver o trabalho à Karina/Dot.
+  Falta conciliar fichas com BPs ativas por cena/idade, revisar os originais
+  dos recortes a promover e provar uso/ganho/latência na Missão 3. O banco
+  foi reconferido somente em leitura às **13:36:46 BRT**: Core v12, trial v5,
+  372 BPs ativas e 13 especialistas. Nenhuma fonte nova foi ativada.
+
+- **Reconciliação de 09/10/2026 (somente leitura):** “não ativo” nesta ficha
+  refere-se ao **corpus integral da Pós**, não a todo recorte derivado dele.
+  A [migração 0089](../supabase/migrations/0089_pos_neurodesenvolvimento_cirurgica.sql)
+  curou cirurgicamente quatro fichas dentro de `public.boas_praticas`.
+  `scripts/bancada/pos-conhecimento/aplicar-producao.mjs --verify` confirmou no
+  banco as quatro ativas e com versões/conteúdo esperados: comunicação
+  funcional (`e1e083df` v1), barreira em “não quer fazer” (`4f7f16aa` v2),
+  teste ambiental (`d5c505c5` v2) e entrada no recreio (`60263003` v1).
+  Isso **não baixa** PEND-104 nem autoriza chamar todo o corpus de curado.
+  Nenhuma das quatro trata diretamente da saída do parquinho usada nas sete
+  simulações da conversa contínua; para essa cena, falta recorte curado
+  pertinente e prova de recuperação/uso no caminho Ayla → WhatsApp.
+
 > **LOCALIZADO EM 19/08.** Karina entregou `kolo-familia-ia-library(2).md`.
 > Guardado sem uma palavra alterada, com o encoding corrigido, em
 > `docs/documentos-ayla/material-pos-v1-ORIGINAL.md` — **20.695 caracteres,
@@ -5204,6 +5731,8 @@ STATUS: **PROPOSTA — AGUARDANDO DECISÃO** · Aberta em: 2026-08-19
 Bloco: **H · Governança** · Prioridade: **P1** · **ORDEM DA FRENTE: —**
 STATUS: **MEDIDA — CORREÇÃO NÃO IMPLEMENTADA** · Aberta em: 2026-08-19
 
+**Reconfirmada em 09/10/2026:** [M1.4.1](auditorias/ayla-conversa-continua-baseline-lacunas-2026-10-09.md), SHA servido `25e8891`: o ramo experimental retorna em `orchestrator.ts:4955`, antes do emissor em `:5253`. Na janela do dia há 12 envios com contador de BP injetada entre 25 com metadados do ramo, mas zero eventos `conhecimento_consultado`. Não é prova de zero consulta nem prova de uso/Pós. Mesma lacuna da PEND-185; manter vínculo sem novo ID. Dono da implementação/prova: 3.7/4.8/6.2; nenhuma baixa.
+
 > Achado **fora do escopo** da investigação de 19/08, registrado em vez de
 > corrigido. Ele invalida parcialmente o baseline de PEND-042.
 
@@ -5231,7 +5760,7 @@ STATUS: **MEDIDA — CORREÇÃO NÃO IMPLEMENTADA** · Aberta em: 2026-08-19
 ### PEND-107
 **Auditoria da Rotina contra o documento aprovado**
 Bloco: **D · Entregas** · Prioridade: **P1** · **ORDEM DA FRENTE: —**
-STATUS: **A INVESTIGAR** · Aberta em: 2026-08-19
+STATUS: **PARCIAL — prévia segura da Black Friday preparada; fila real continua bloqueada** · Aberta em: 2026-08-19
 
 - **O que provar:** que o quadro que a família recebe corresponde ao documento
   aprovado da Rotina — não ao que o código foi acumulando. Comparar o documento
@@ -5288,6 +5817,25 @@ STATUS: **A INVESTIGAR** · Aberta em: 2026-08-19
   escrito por que essas não serviram.
 - **Regra que vale desde já:** disparo para família real exige **autorização
   explícita do Sérgio**, campanha a campanha. Canário antes de lote.
+- **Avanço local em 23/10/2026 — sem envio e sem baixa:** foi preparada no
+  Admin uma página específica e somente de leitura para a Black Friday 2026.
+  Ela confere o preço promocional, separa trial em curso, trial encerrado,
+  ex-assinante, pagante, cortesia, cobrança em recuperação, pausa e dado
+  incompleto; mostra incluídos/excluídos e os motivos; e traz dois textos em
+  rascunho. A regra pura simula 15 dias totais para trial em curso sem encurtar
+  acesso e 15 novos dias para trial encerrado. Cortesias e pagantes ficam fora.
+  Prova local: `black-friday-2026.test.ts` e
+  `oferta-black-friday.test.ts`, **16/16 testes**, mais typecheck sem erro.
+  Nada foi gravado no banco, nenhum destinatário foi criado e não há botão de
+  disparo nessa prévia. Ainda faltam fila gradual, pausa imediata, reserva
+  idempotente, prioridade para inbound, relatório por contato, canário e prova
+  real autorizada. A PEND-092 segue sendo portão para a mudança estrutural.
+- **ATIVAÇÃO COMERCIAL EM PRODUÇÃO EM 30/10/2026 — sem envio e sem baixa:** a
+  página do Admin foi publicada, os portões ficaram verdes e a regra comercial
+  foi ativada. Isso concedeu 15 dias totais a 7 trials em curso, sem disparar
+  WhatsApp, e-mail ou cobrança. A Central continua pendente: fila gradual,
+  pausa de mensagens, idempotência, canário e relatório por contato ainda são
+  obrigatórios antes de falar com ex-usuárias ou qualquer lote.
 - **CRITÉRIO DE BAIXA:** uma campanha real enviada por lotes, com pausa
   exercitada, sem envio duplicado e com o relatório por família.
 
@@ -6210,6 +6758,8 @@ STATUS: **MEDIDA — CAUSA NÃO ISOLADA** · Aberta em: 2026-08-21
 Bloco: **A · Condução** · Prioridade: **P0**
 STATUS: **MEDIDA — NÃO CORRIGIDA** · Aberta em: 2026-08-21
 
+**Fotografia M1 em 10/10/2026:** o metadado do documento `trial` ativo agora é **v5**, conforme [leitura somente de produção](auditorias/ayla-conversa-continua-fotografia-2026-10-10.json); a menção a v4 abaixo é a fotografia histórica da investigação de 20–21/08, não versão ativa atual. O [mapa estático](auditorias/ayla-conversa-continua-caminhos-estaticos-2026-10-10.md) ainda encontra `sendTrial(..., 3, ...)` no SHA servido e separa texto reativo de execução proativa. Os 94,4% abaixo são **baseline de agosto**, não taxa atual de outubro; a leitura agregada semanal recente não mede pessoas elegíveis alcançadas D0–D7. Reconstituir cron, elegibilidade, consentimento, tentativas e entregas por família em QA/telemetria autorizada antes de atualizar a taxa ou baixar PEND-126. Nenhuma ativação nem envio nesta M1.
+
 > Documento ativo ≠ jornada funcionando. O `trial` v4 está publicado e correto;
 > ele simplesmente não alcança quase ninguém.
 
@@ -6254,11 +6804,13 @@ STATUS: **MEDIDA — NÃO CORRIGIDA** · Aberta em: 2026-08-21
 ---
 
 ### PEND-127
-**`utm_attribution` não existe em produção (migração 0052 nunca aplicada)**
-Bloco: **H · Governança** · Prioridade: **P1**
-STATUS: **MEDIDA** · Aberta em: 2026-08-21
+**Atribuição e funil do dashboard misturam landing, canal e janelas**
+Bloco: **H · Governança / E · Analytics** · Prioridade: **P1**
+STATUS: **CORREÇÃO LOCAL · CTA BASE44 E DEPLOY PENDENTES** · Aberta em: 2026-08-21
 
-- **PROVEI EM PRODUÇÃO (20/08):** consulta a `utm_attribution` devolve
+**Fotografia histórica de 20/08/2026 — hipótese inicial:**
+
+- consulta a `utm_attribution` devolveu
   `relation "public.utm_attribution" does not exist`.
 - **CONSEQUÊNCIA:** não existe atribuição de origem. Investigando a PEND-125
   (31% não confirmam o e-mail), não foi possível saber se esses cadastros vêm
@@ -6269,6 +6821,47 @@ STATUS: **MEDIDA** · Aberta em: 2026-08-21
   PEND-119 cobrando juros.
 - **CRITÉRIO DE CONCLUSÃO:** tabela existindo, populada por cadastro novo, e
   uma consulta de origem respondida com dado real.
+
+**Reinvestigação em 26/11/2026 — schema existe, semântica ainda não é
+confiável:** a migração histórica adiciona colunas `utm_*` diretamente em
+`family_accounts`; não existe nem deveria existir uma tabela separada chamada
+`utm_attribution`. Em leitura agregada de produção, excluindo contas internas,
+foram encontradas inicialmente 444 famílias: 365 com `facebookads`, 11 com
+`base44`, oito com fontes `escalasaas*` e 60 sem UTM. O CTA público da landing Base44 observado
+abria `/signup?utm_source=base44&utm_medium=landing_page&utm_campaign=black_friday_2026`:
+`base44` identifica a plataforma da landing, não o canal que adquiriu o lead.
+O primeiro cadastro com essa etiqueta ocorreu em 11/11/2026 às 18:34 BRT.
+
+**Segundo defeito confirmado:** o funil declarava que cada etapa era subconjunto
+da anterior, mas `Ativou o teste` lia `user_events` dos últimos 90 dias e
+`Ativado` combinava essa janela com planos e mensagens da Ayla sem a mesma
+janela. Produção exibia 210 → 241; 85 dos 241 não estavam nos 210 e 54 dos
+210 não estavam nos 241. A query também recebia no máximo 1.000 linhas do
+Supabase, embora a contagem exata em 26/11 fosse 6.445 `user_events`.
+
+**Terceiro defeito confirmado em 26/11/2026:** os oito registros `escalasaas*`
+não são leads de parceria. Sete têm campanhas `teste*` e contas de teste; o
+oitavo tem fonte/campanha de gravação da Escala SaaS. A correção local exclui
+UTMs explicitamente marcadas como teste/gravação, sem excluir uma indicação
+real futura da mesma fonte.
+
+**Correção local autorizada em 26/11/2026:** o dashboard pagina todos os
+eventos, usa marcos vitalícios e cumulativos e separa fonte paga, social
+orgânico, parceria, landing sem canal, UTM desconhecida e ausência de origem.
+Depois de retirar as oito contas de teste, o replay agregado com as 6.445 linhas
+produziu 436 cadastrou → 309 iniciou o onboarding → 279 concluiu → 253 recebeu
+primeiro valor → 226 engajou novamente → 0 converteu; cobertura de canal
+identificado permanece em 84% (365/436). Vinte e quatro testes dirigidos de
+analytics passaram. O typecheck completo continua bloqueado
+por erro preexistente e fora desta frente em
+`src/lib/demonstracao/identidade.test.ts:120`.
+
+**Estado/critério atualizado:** correção local não é produção validada. Para
+baixar: CTA Base44 preserva UTMs recebidas e só usa Base44 como landing sem
+canal; código do dashboard publicado; cadastro fictício isolado prova Meta,
+direto/sem origem, indicação e landing sem UTM; contagens batem com drill-down;
+falha de gravação é observável; nenhum WhatsApp, e-mail ou cobrança é disparado;
+e a evidência de produção fica registrada antes da baixa.
 
 ---
 
@@ -6809,6 +7402,48 @@ STATUS: **PARCIALMENTE CORRIGIDA** · Aberta em: 2026-08-24
 Bloco: **D · Entregas** · Prioridade: **P0**
 STATUS: **PUBLICADA · AGUARDANDO MEDIÇÃO REAL** · Aberta em: 2026-08-24
 Publicada em: 2026-08-24 · `fc70305` · produção servindo às 10:37Z (health ok, db ok)
+
+**Relato de produto reiterado em 22/10/2026:** Karina confirmou que a Ayla ainda
+não respeita o formato de resposta aprovado. A auditoria de brincadeiras da
+PEND-208 reforça que conteúdo e forma precisam ser medidos separadamente: uma
+ideia pode ser útil e ainda chegar sem abertura, participação e continuidade
+claras. O relato não autoriza nova regra às cegas; a candidata C1a já falhou no
+aceite editorial. Investigar o caminho vivo e provar o formato no canal antes
+de publicar ou baixar esta ficha.
+
+**Recorte corretivo C1 em 12/10/2026, sem baixa:** a leitura do SHA servido `25e8891` mostrou duas saídas distintas. O caminho experimental (majoritário no histórico da PEND-185) envia a resposta reativa por `enviarEPersistir` → `enviarTexto` em **uma bolha**, com `FORMATO_WHATSAPP` no prompt e normalização no sender; não chama `dividirEmBolhas`. O Legacy chama `dividirEmBolhas(paraWhatsApp(textoCompleto))`, e nele F1–F5 reproduzem as quebras por linha em branco. Assim, corrigir apenas `bolhas.ts` não melhoraria o formato da maioria das conversas. A primeira candidata corretiva C1a precisa ser ensaiada no caminho experimental, sem confundir uma instrução de forma com melhoria de conteúdo ou consulta à Pós. Há mudança local **não publicada** em `lib/conducao/formas.ts`, no checkout principal com outras frentes misturadas; não transplantar tudo. C1b trata o divisor Legacy separadamente, com limite real do canal ainda não medido. Nenhum código, Core/acervo ativo, envio, merge ou deploy foi alterado por esta reconciliação. PEND-145 permanece aberta e a nova experiência ainda não está validada em produção.
+
+**Resultado C1a em 12/10/2026:** uma candidata isolada na branch local `codex/ayla-formato-atual` (`764c5fe`/`2130ce9`) mudou somente instruções de forma e o teste correspondente. O teste dirigido passou **56/56**, mas replays sintéticos do produtor **não** entregaram de modo confiável títulos/bullets na orientação complexa; Brincar manteve uma ideia. [Comparação e limites](auditorias/ayla-c1-formato-ensaio-2026-10-12.md). **FALHOU no aceite editorial; não publicar nem baixar.** Nenhum PR, CI, canal, Core/acervo ativo ou SHA servido novo foi comprovado para esta candidata. A próxima correção precisa tratar o contrato de saída do caminho vivo, e o divisor Legacy continua como recorte próprio.
+
+**Formato ANTES integrado, 10/10/2026 22:39 BRT:** [replay de `menu`/`1`](auditorias/ayla-conversa-continua-antes-menu-turno-modelo-2026-10-10.md) devolveu uma bolha falsa por caso, sem o formato de título, bullets e respiro da nova experiência. Decisor/produtor/modelo eram reais, mas prompt global fallback e provedor substituído; não é tela do WhatsApp nem mede o defeito publicado em famílias. PEND-145 continua aberta, sem baixa ou alteração funcional.
+
+**Áudio ANTES integrado, 10/10/2026 22:45 BRT:** [devolutiva no mesmo webhook/turno sintético](auditorias/ayla-conversa-continua-antes-audio-turno-modelo-2026-10-10.md) veio em prosa, sem título/bullets; a bolha foi capturada por provedor falso. Sem aparelho ou tela, não mede renderização nem dá baixa. Formato aprovado continua alvo de 2.5/4.6/6.2.
+
+**Botão Brincar ANTES, 10/10/2026 23:10 BRT:** [uma saída gerada após clique elegível fictício](auditorias/ayla-conversa-continua-antes-botao-brincar-modelo-2026-10-10.md) chegou ao emissor falso com marcas `**`; não houve renderização no WhatsApp. A limpeza de espaços mudou dois fins de linha entre gerado e enviado falso. Não usar esta amostra para baixar a pendência de formato no canal.
+
+**Botão Crenças ANTES, 10/10/2026 23:17 BRT:** [saída gerada e enviada falsamente](auditorias/ayla-conversa-continua-antes-botao-crencas-modelo-2026-10-10.md) manteve marcas `**` e blocos parciais; sem aparelho ou tela não prova renderização. O contrato novo exige organização mais completa e um convite final contextual. PEND-145 não é baixada.
+
+**Ampliação ANTES, 09/10/2026 22:39:57.985 BRT:** [Perfil antigo, responsável e Sono](auditorias/ayla-conversa-continua-antes-perfil-adulto-sono-2026-10-09.md) foram gerados no produtor de `25e8891` e não cumprem integralmente títulos/bullets/respiro aprovados. Normalização/divisão offline resultou em 2/5/2 bolhas; não é prova da quantidade enviada pelo emissor principal nem da tela. Nenhuma correção, envio ou baixa nesta rodada; donos 2.5 / 4.6 / 6.2.
+
+**Contraste com dois filhos, 10/10/2026:** [duas saídas ANTES](auditorias/ayla-conversa-continua-antes-dois-filhos-2026-10-10.md) do produtor isolado miraram o membro correto e deram ajuda prática, mas após normalização cada uma ficou em duas bolhas sem título/bullets. Isso não mede ocorrência no WhatsApp nem invalida o acerto de foco; acrescenta um negativo de formato ao corpus da nova conversa. PEND-145 continua aberta para 2.5/4.6/6.2.
+
+**Alvo ambíguo/correção, 10/10/2026:** [mais duas saídas ANTES](auditorias/ayla-conversa-continua-antes-dois-filhos-ambiguidade-2026-10-10.md) ficaram em duas bolhas sem título/bullets após normalização. A pergunta de identidade não repara a forma nem a suposição anterior de gênero/objeto. Apenas produtor isolado; nenhum envio ou tela. PEND-145 continua aberta.
+
+**Áudio transcrito fictício, 10/10/2026 21:35 BRT:** [produtor isolado do SHA servido](auditorias/ayla-conversa-continua-antes-audio-devolutiva-2026-10-10.md) devolveu prosa sem título/bullets; `dividirEmBolhas` separou em duas a frase atribuída à professora. O texto veio de bancada separada do webhook, não da tela da família. É mais um negativo do ANTES; formato e canal seguem sem aceite, sem baixa ou publicação nova.
+
+**Aceite reprovado, 09/10/2026 18:11:00 BRT:** o runner com `--aceitacao`
+executou normalizador/divisor do worktree limpo de `25e8891` e terminou
+**FALHOU / exit 1**: F1–F5 repetiram os defeitos abaixo. [Prova JSON](auditorias/ayla-conversa-continua-aceite-formato-2026-10-09.json).
+Doze testes do verificador passaram (incluindo casos ausentes, SHA diferente
+e expectativa adulterada); não são doze respostas aprovadas. Checagem local,
+ainda sem integração ao CI; F6–F8 completos e QA no canal seguem pendentes.
+Nenhuma correção funcional/produção nesta rodada; não baixar a ficha.
+
+**Achado local relacionado, 09/10/2026 — conversa contínua:** `paraWhatsApp()` eliminou marcação crua nos três exemplos editoriais, mas `dividirEmBolhas()` produziu 3 bolhas para choro, 7 para Crenças e 6 para Brincadeiras; nos dois últimos, o título com emoji depois do negrito saiu sozinho. A entrega aprovada como “uma mensagem com respiro” não é preservada por esse divisor. [Medição e método](analises/AYLA-LATENCIA-FORMATO-2026-10-09.md). Isto não é prova de regressão nem de correção na produção; sem alteração funcional nesta Missão 1. Resolver e testar no gate de implementação antes de oferecer a nova experiência.
+
+**Replay sintético complementar, 09/10/2026:** no produtor do SHA servido `25e8891daf1e0d5bd881512e6f128742fdcd0184`, uma brincadeira gerada partiu uma fala e o `**` entre **duas bolhas** após `paraWhatsApp()` + `dividirEmBolhas()`; uma história com objetivo deixou título colado à prosa e duas bolhas densas; choro também saiu em duas. [Saídas exatas e limites](auditorias/ayla-conversa-continua-antes-replay-2026-10-09.md). Não houve envio nem inspeção da tela real; PEND-145 continua aberta, sem inferir frequência ou regressão generalizada.
+
+**Teste determinístico complementar, 09/10/2026:** F1–F5 importaram o normalizador e divisor do mesmo SHA servido; três brincadeiras deram 4 bolhas, Crenças com cinco seções deu 7, fala atravessando parágrafos deu 2 com `**` bruto, história deu 2 com título colado e choro deu 2 com pergunta isolada. A segunda normalização foi estável nesses casos, sem reparar o formato. [Contrato e resultados](analises/AYLA-FORMATO-CONTRATO-2026-10-09.md). São entradas fixas de bancada, não incidência medida em famílias nem prova de tela; baixa ainda depende do critério abaixo.
 
 > ⚠️ **NÃO BAIXADA DE PROPÓSITO.** O código está no ar e provado por 2.908
 > testes; o que ainda não existe é evidência de que a tela da família mudou.
@@ -7773,6 +8408,11 @@ data, e um teste prende que um upsert de onboarding sobre perfil existente nao
 apaga `transicoes`, `marcos` nem dominio nenhum.
 
 ### PEND-175
+
+**M1.3.2 em 10/10/2026, somente leitura:** [coleta operacional](auditorias/ayla-conversa-continua-fotografia-operacional-parcial-2026-10-10.md) encontrou 111 eventos `artefato_faltou_dado` com marcador `cron` na janela móvel de sete dias. Há atividade do ramo de recuperação, mas a contagem não identifica rotinas únicas nem prova que uma rotina antiga `aguardando` saiu do estado. O limite conversacional de sete dias e a necessidade de estado final honesto continuam distintos. PEND-175 permanece **PARCIAL**, sem mudança de status ou execução de cron nesta missão.
+
+**Reconferido em 10/10/2026 09:48:28.186 BRT, somente leitura:** quatro rotinas `aguardando`; a mais antiga criada em `2026-08-21T11:36:50.779919Z`, sem atualização posterior a `2026-08-21T11:36:53.080898Z`. Estado antigo persiste. [Fotografia](auditorias/ayla-conversa-continua-fotografia-2026-10-10.json). Não provar pela idade que ainda governa a conversa: o gate conversacional já tem limite. Sem exclusão ou expiração nesta M1; preservar artefato ao corrigir em M2.
+
 **`cards_status='aguardando'` nao expira — rotina presa governa conversa para sempre**
 Bloco: **B · Ayla** · Prioridade: **P2**
 STATUS: **PARCIAL** · Aberta em: 2026-09-08
@@ -7797,6 +8437,13 @@ Criterio de conclusao: estado vencido deixa de ser `aguardando`, o historico e
 preservado, e um teste prende que a transicao nao apaga tarefa nem imagem.
 
 ### PEND-176
+
+**M1.4 em 11/10/2026, janela de 72 horas, somente leitura:** [auditoria agregada](auditorias/ayla-conversa-continua-falhas-latencia-72h-2026-10-11.md) encontrou 48 avisos `artefato_faltou_dado` concentrados em três contas (12, 12 e 24); a repetição não identifica rotinas únicas, causa nem recuperação. É prioridade de investigação técnica antes de prometer cartões prontos, não autorização para mudar estado ou reenviar. PEND-176 segue **ABERTA**.
+
+**M1.3.2 em 10/10/2026, somente leitura:** [nova janela móvel](auditorias/ayla-conversa-continua-fotografia-operacional-parcial-2026-10-10.md) contou 111 `artefato_faltou_dado`, todos com marcador `cron`; zero com marcador `reativo` e zero `artefato_reconciliado`/`artefato_geracao_falhou`. A janela anterior teve 108, mas os períodos não são idênticos — não chamar a diferença de três novos eventos. Isso confirma atividade do ramo cron, não causa/recuperação das duas rotinas em `erro`, alerta, famílias únicas ou sucesso dos demais jobs. PEND-176 permanece **ABERTA**, sem reparo ou baixa.
+
+**Reconferido em 10/10/2026 09:48:28.186 BRT:** duas rotinas em `erro` entre 114 totais, sem IDs/falas na coleta. Erro mais antigo criado em `2026-07-22T13:10:41.458640Z`, atualizado em `2026-07-25T11:28:46.314227Z`. Isso não identifica se são exatamente as mesmas duas da ficha original, nem sua causa. Janela 03/10 09:48:28.015 a 10/10 09:48:28.015 BRT contém 108 eventos `artefato_faltou_dado`, zero `artefato_reconciliado` e zero `artefato_geracao_falhou`; não inferir 108 famílias ou ausência de falhas. [JSON](auditorias/ayla-conversa-continua-fotografia-2026-10-10.json). PEND-004 recebe também quatro tarefas sem imagem em rotinas prontas. Investigar causa/recuperação/alerta em M2, sem reparo ou baixa na M1.
+
 **Duas rotinas em `erro` nunca investigadas — e nada alerta sobre elas**
 Bloco: **B · Ayla** · Prioridade: **P2**
 STATUS: **ABERTA** · Aberta em: 2026-09-08
@@ -8137,6 +8784,8 @@ sairia do escopo desta missao; fica como PEND-185.
 **O caminho vivo nao emite rastro de conhecimento**
 Bloco: **B · Ayla** · Prioridade: **P2**
 STATUS: **ABERTA** · Aberta em: 2026-09-10
+
+**Reconfirmação de 09/10/2026:** mesma lacuna da PEND-106 no SHA servido `25e8891`; [evidência atualizada](auditorias/ayla-conversa-continua-baseline-lacunas-2026-10-09.md). Contagens `bpRecuperadas`/`bpInjetadas` existem no ramo, mas não substituem IDs/versões, contribuição ou rastro completo de Pós+BPs. Os percentuais históricos abaixo não foram reestimados nesta rodada. Sem correção, ativação ou baixa.
 
 Achado durante a PEND-184. `montarRastro`/`registrarRastroConhecimento` sao
 chamados em `orchestrator.ts` (Legacy) e `ia/context.ts` (web). O caminho
@@ -9631,6 +10280,10 @@ publicacao.
 Bloco: **B · Ayla** · Prioridade: **P2**
 STATUS: **EM PRODUCAO desde 2026-09-12 23:10 (SHA `0aa7562`, servido por `1163871`)** · Aberta em: 2026-09-11
 
+**Baseline 1.5 em 09/10/2026 23:02:42 BRT:** [23 testes de links](auditorias/ayla-conversa-continua-antes-links-2026-10-09.md) passaram no SHA servido `25e8891`, sem navegador/banco/envio reais. Perfil válido preserva `/kolo-vivo?dominio=` com e sem sessão; o construtor não leva membro, enquanto a página resolve a criança pelo cookie/primeiro membro. Não garante que o convite de Lia abra Lia se o navegador estava em Gabriel. Consumo visual de `dominio` não comprovado. Donos 2.3/2.4; destino da seção/membro e critério de convite real continuam pendentes. Não baixar por redirect correto; sem alteração funcional ou nova publicação.
+
+**Conferência M1.6.1 em 11/10/2026:** a [matriz das quatro portas](auditorias/ayla-conversa-continua-g1-quatro-portas-crosswalk-2026-10-11.md) acrescenta um negativo de **apresentação**, anterior ao link: com dois filhos e alvo ainda indefinido, o título `Acompanhar {nome}` não pode escolher um deles por cookie/ordem/último Perfil. Ao abrir a porta, confirmar a criança antes de retrato individual; com alvo explícito, o link ainda precisa preservá-lo até a tela. A variante exata do rótulo é decisão editorial pendente; nenhuma fala ou link foi testado no canal e PEND-203 continua aberta.
+
 Ficha aberta em 14/09 com atraso: a frente andou seis commits (`9f0b7e3`,
 `5e222ee`, `f29b258`, `871ee89`, `a0587c1`, `0aa7562`) sem ficha aqui. O ID ja
 estava reivindicado nas mensagens de commit.
@@ -9674,6 +10327,20 @@ roda no mesmo turno).
 **`normalizarDestino` descarta o destino em silencio — e derrubou o primeiro convite real**
 Bloco: **B · Ayla** · Prioridade: **P2**
 STATUS: **allowlist CORRIGIDA em 2026-09-14; o RASTRO segue ABERTO** · Aberta em: 2026-09-14
+
+**Complemento read-only M1.4 em 10/10/2026 19:51:36.743 BRT:** [coorte semanal de links](auditorias/ayla-conversa-continua-baseline-links-2026-10-10.md) contou 55 linhas criadas por Ayla e oito com primeiro uso persistido, sem consultar tokens ou conversas. Três links armazenados em `/painel` não distinguem pedido legítimo de `/ajuda` ou `/registrar/diario` rebaixados, pois `next` já é normalizado na inserção. O resolvedor não confere `error` na atualização de `usos`/tempos. Uso registrado não prova página aberta; ausência de uso não prova ausência de clique. Rastro pedido→armazenado→destino final e prova em QA interno seguem necessários. PEND-204 **ABERTA**; nenhuma correção funcional, baixa ou publicação.
+
+**Complemento ANTES M1.4 — resolução do link:** [30 testes offline no SHA servido](auditorias/ayla-conversa-continua-resolucao-links-antes-2026-10-10.md) confirmam dois negativos: com sessão sintética de outra conta, `/auth/wa` emite redirect do destino do token e registra uso sem comparar titulares; com falha injetada no update, emite redirect e mantém `usos=0`. Não foi renderizada a página nem demonstrado acesso a dados alheios. Investigar identidade, destino final e rastro seguro em M2; não tratar contador como abertura, não logar token. Esta ficha segue **ABERTA**, sem correção/piloto/publicação.
+
+**Complemento M1.5.2 em 10/10/2026:** [28 testes offline de destinos](auditorias/ayla-conversa-continua-antes-quatro-portas-2026-10-10.md), cinco além da execução anterior, confirmam `/evolucao/registros` e `/ludico/rotinas/semana` preservados com/sem sessão, mas `/registrar/diario` **rebaixado para `/painel`** no token e na rota `/auth/wa`, apesar de existir como página. `/ajuda` continua com o mesmo tipo de rebaixamento. É negativo para Acompanhar e Conhecer a Kolo/conta, não ocorrência observada em família. Corrigir/provar em 2.4/5.3/6.2 e emitir rastro de destino pedido→entregue; PEND-204 segue **ABERTA**, sem runtime/deploy.
+
+**Complemento de desenho M1.6.1 em 11/10/2026:** a [porta 4 do PRD](AYLA-CONVERSA-CONTINUA-PRD.md#menu-da-ayla--proposta-para-validação) separa vídeo público, `/assinatura`, `/configuracoes/conta` e `/ajuda`. Inspeção do SHA servido `25e8891` confirmou `/ajuda` ausente da allowlist de `destino-link.ts`, com fallback `/painel`; `/assinatura` e `/configuracoes/conta` constam. Nenhum link foi enviado ou aberto nesta inspeção. A escolha Ajuda fica não liberável até corrigir e provar pedido→token→tela correta→retorno; PEND-204 **ABERTA**.
+
+**Confronto editorial M1.6.1 em 11/10/2026:** Ajuda de uso é requisito da porta 4, não um item a omitir para lançar menu menor. O fallback `/ajuda`→`/painel` precisa ser corrigido e provado antes da liberação global; registrar explicitamente pedido, token, destino e página aberta. Esta regra não altera o link atual nem baixa PEND-204.
+
+**Reexecução ANTES M1.6.1 em 11/10/2026 08:51:51 BRT:** [bancada offline delimitada](auditorias/ayla-conversa-continua-g1-corpus-menu-2026-10-11.md#execução-delimitada-do-antes--links-não-os-22-casos) de links do SHA servido: **30/30 testes passaram** com banco/sessão fictícios e rede bloqueada. Os testes passaram **porque reproduzem o defeito esperado**: `/ajuda` e `/registrar/diario` são gravados/redirecionados como `/painel`. Não são teste dos 22 cenários do menu nem de abertura no celular. PEND-204 continua **ABERTA**; nenhuma correção/deploy.
+
+**Baseline 1.5 em 09/10/2026 23:02:42 BRT:** [23 testes offline](auditorias/ayla-conversa-continua-antes-links-2026-10-09.md) confirmam sete destinos com token válido e duas condições de sessão. `/ajuda`, embora exista, ainda é rebaixado para `/painel` pelo token. Link vencido sem sessão mostra aviso; com sessão ativa cai em `/estrategias`, perdendo o destino salvo. `next` interno explícito pode substituir o destino do token. Registros em memória, autenticação simulada; não é prova de página/canal, RLS ou vazamento entre famílias. PEND-203 cobre membro/seção do Perfil. Investigar/corrigir em 2.4 e provar o caminho da porta 4 em 5.3.3/6.2; sem alterar runtime ou dar baixa.
 
 `destinoDoConvite` monta `/kolo-vivo?dominio=x`; `criarLinkAcesso` passa por
 `normalizarDestino`, cuja allowlist **nunca conheceu `/kolo-vivo`**. Sem
@@ -9804,9 +10471,12 @@ ao DNA. O ganho inteiro esta numa string de 1.791 caracteres.
 **IMPLEMENTACAO:** duas linhas funcionais em `experimental.ts` (um import e
 `posTrial ? "" : BLOCO_DNA` no array do `system`), entre contexto e repertorio —
  a posicao exata em que foi medido. Fora do pos-trial, porque a arena nao testou
- aquele modo. ⚠️ O MD5 antes registrado (`ee48f1e2`) não confere com o texto
- publicado em `c817c94`; o hash do `BLOCO_DNA` no commit é
- `a6a53e7d425dff228ce5a33b5be9dba6`. A origem do hash anterior não foi localizada.
+ aquele modo. **Conferência de 17/09/2026:** extraído o literal `BLOCO_DNA`
+ tanto do arquivo local quanto de `git show c817c94:apps/web/src/lib/conducao/dna-especialistas.ts`:
+ ambos têm 1.791 caracteres e MD5 `ee48f1e2d0415fc238575c0e9bcb145e` (inclusive
+ normalizando para LF). A afirmação anterior desta ficha sobre o hash
+ `a6a53e7d425dff228ce5a33b5be9dba6` estava errada; é o valor esperado pelo
+ teste local, que falhou na baseline. O teste de outra frente foi preservado.
 
 **CRITERIO DE CONCLUSAO:** smoke em producao com os 4 tipos (estrategia, social/
 foco, sequencia com seguranca ja esclarecida, pedido de atividade) mostrando uso
@@ -9815,12 +10485,31 @@ do Perfil e queda de genericidade. **PENDENTE** — sem trafego no SHA novo ate
 
 **RELACOES.** [[pend-208]] (o que ele NAO resolveu).
 
+**ATUALIZAÇÃO OBRIGATÓRIA — missão PEND-209, 17/09/2026.**
+
+- **Achados/mecanismos:** `BLOCO_DNA` preservado; divergência de expectativa
+  em `dna-caminho-real.test.ts` comprovada antes de qualquer alteração funcional.
+  PEND-209 muda o contexto que acompanha o DNA, não o seu literal; resultado
+  antigo de arena não prova a qualidade dessa combinação nova.
+- **Testes/evidências:** baseline dirigida 119 passaram / 1 falhou (5 arquivos);
+  a falha é o hash descrito acima. As provas de chegada do DNA ao produtor
+  passaram; nenhum dos quatro tipos foi conversado com modelo real nesta missão.
+  Evidências detalhadas no relatório da PEND-209.
+- **Estado:** implementada localmente **SIM**; tecnicamente validada **PARCIAL**
+  (fiação passa, expectativa de hash diverge); publicada **SIM**, conforme
+  evidência histórica da ficha, sem novo deploy nem reconferência ao vivo;
+  comportamentalmente validada em produção **NÃO**; concluída **NÃO**.
+- **Dependências/riscos/próximo passo:** reconciliar o teste de hash com o
+  literal comprovado; executar QA dos quatro tipos (estratégia, social/foco,
+  segurança já esclarecida e atividade), com Perfil e rastro. Não dar baixa
+  por teste local ou por hash igual.
+
 ---
 
 ### PEND-208
 **O repertorio criativo continua obvio — nenhum braco resolveu a brincadeira**
 Bloco: **B · Ayla** · Prioridade: **P1**
-STATUS: **ABERTA — medida, nao corrigida** · Aberta em: 2026-09-14
+STATUS: **IMPLEMENTADA LOCALMENTE — aguarda nova arena antes de publicação** · Aberta em: 2026-09-14
 
 ⚠️ **ESTA FICHA EXISTE PARA QUE O GANHO DA PEND-207 NAO SEJA LIDO COMO VITORIA
 COMPLETA.** O DNA subiu alto valor de 4% para 24%. O teto e 24%: **tres em cada
@@ -9849,15 +10538,1102 @@ recuperacao devolve BPs fracas para o caso (num dos turnos, "Amizade nessa idade
 e laboratorio" para uma mae exausta; "Incentivo a leitura diversificada" para um
 turno de autoagressao).
 
+**IMPLEMENTAÇÃO LOCAL (2026-09-17).** Mantido o `BLOCO_DNA` byte a byte — ele é
+exatamente o braço vencedor da PEND-207. O caminho experimental agora reconhece
+pedido explícito de brincadeira/atividade e injeta, só nesse turno, uma instrução
+curta que exige definir micro-habilidade e mecânica (papéis, turnos, materiais,
+ritmo ou escolha). Interesse que só troca nome, personagem ou cenário é marcado
+como decoração. Teste de caminho real prova: pedido entra; relato/gosto não
+entra; o bloco chega ao modelo depois do DNA e antes do formato; conversa comum
+não recebe a instrução. Não houve publicação nem nova chamada de modelo nesta
+implementação.
+**AUDITORIA SOMENTE LEITURA — 22/10/2026, janela de 30 dias.** Em 896 entradas
+e 1.339 saídas, o detector conservador encontrou quatro pedidos explícitos de
+brincadeira/atividade, todos entre 25 e 28/09, portanto anteriores ao SHA hoje
+servido (`25e8891`, publicado em 06/10). Nas quatro respostas pareadas, nenhuma
+trouxe de modo completo a fala inicial do adulto; uma explicitou participação
+possível da criança; duas indicaram virada/continuidade; uma ligou a ação a uma
+capacidade. Uma delas transformou sensibilidade a som em ensaio com som, em
+conflito com a regra atual de não reproduzir o estímulo. O evento interno
+`ayla_brincadeira_estrutura_incompleta` registrou duas falhas em 02/10 (uma com
+fala, ação, virada e continuidade ausentes; outra sem bloco de jogo detectado)
+e nenhuma depois do deploy atual — ausência que coincide com não haver pedido
+explícito detectado, não com aprovação do prompt. Um recorte heurístico mais
+amplo encontrou 66 respostas reativas com proposta aparentemente executável;
+nenhuma usou consistentemente a fala de abertura esperada e só 12 explicitaram
+participação da criança. Esse recorte mistura manejo, tarefa e jogo e, por isso,
+serve como sinal de cobertura do contrato, não como nota final de criatividade.
+
+**Conclusão da auditoria:** prompt sozinho não encerra a ficha. A Ayla já pode
+receber `atividades_praticas` das Boas Práticas e o SHA servido contém regra
+geral de brincadeira e bloco específico para pedido explícito; mesmo assim, o
+contrato não cobre de modo confiável sugestões incidentais, a resposta não
+prova qual item editorial foi realmente usado e não existe catálogo curado com
+ID/tema/idade para escolher antes de redigir. Próxima prova deve separar:
+seleção do repertório, qualidade da mecânica e formato da mensagem. Sem envio,
+alteração de prompt, Core, flag ou produção nesta auditoria.
+
 **CRITERIO DE CONCLUSAO:** taxa de alto valor acima de 50% nos casos de pedido
 explicito de brincadeira/atividade, com o interesse da crianca alterando o
 desenho da atividade — nao so o nome.
 
 **RELACOES.** [[pend-207]] (o que ganhou), [[pend-194]].
 
+**ATUALIZAÇÃO OBRIGATÓRIA — missão PEND-209, 17/09/2026.**
+
+- **Achados/mecanismos:** preservadas as alterações anteriores em
+  `experimental.ts`, `dna-especialistas.ts` e `dna-caminho-real.test.ts`.
+  A PEND-209 passa a acompanhar esse caminho com evidência do perfil; a arena
+  precisa medir a versão combinada, pois o prompt completo mudou.
+- **Testes/evidências:** os quatro casos específicos da PEND-208 passaram na
+  baseline e na suíte completa desta missão: pedido explícito, falsos positivos,
+  injeção/ordem e conversa comum. O arquivo compartilhado ainda falha no hash
+  da PEND-207. Em 18/09, a arena foi tentada no caso `03_pinca_plano`, inclusive
+  com execução externa autorizada, mas gerou zero respostas. Correção da
+  conclusão inicial: `ANTHROPIC_API_KEY` e `OPENAI_API_KEY` **existem** em
+  `apps/web/.env.local`; a arena carrega corretamente esse arquivo por caminho
+  absoluto e passou pela sua checagem de presença. A execução chegou ao `fetch`
+  e falhou com `fetch failed`. Sondas sem credenciais aos dois provedores,
+  inclusive com acesso externo aprovado, retornaram
+  `UNABLE_TO_VERIFY_LEAF_SIGNATURE`: a limitação é confiança TLS/egress do
+  runtime do Codex, sem evidência de chave ausente ou inválida. Artefatos vazios
+  foram removidos. Com `node --use-system-ca`, o caso sintético
+  `03_pinca_plano` gerou três respostas reais e os dois juízes marcaram ajuda
+  concreta nos três braços. A geração revelou que a arena atual não injeta o
+  bloco de atividade da PEND-208 e falha ao gerar a tela cega em rodada de um
+  caso; portanto não mede ainda o critério de criatividade/personalização da
+  PEND-208. Nenhum QA real.
+- **Estado:** implementada localmente **SIM**; tecnicamente validada **SIM,
+  no escopo dos quatro testes específicos** (suíte global não está verde);
+  publicada **NÃO**; comportamentalmente validada em produção **NÃO**;
+  concluída **NÃO**.
+- **Dependências/riscos/próximo passo:** arena pendente com o critério já
+  registrado (>50% alto valor e interesse mudando a mecânica). Não publicar
+  antes de concluir a arena. Configurar as duas chaves no ambiente de bancada
+  autorizado e executar gerações cegas; o teste de injeção não mede criatividade
+  nem valor.
+
 ---
 
-**Proximo ID livre: PEND-209. *(024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+### PEND-209
+**Conversa de pouco contexto — investigar sem inventar características da pessoa**
+Bloco: **B · Ayla / C · Memória** · Prioridade: **P1**
+STATUS: **IMPLEMENTADA LOCALMENTE — validação técnica dirigida passou; validação comportamental pendente** · Aberta em: 2026-09-17
+
+Caso relatado: “Oi. Minha filha está agressiva e triste.” A Ayla atribuiu
+sensibilidade a sons/toque sem esse dado no perfil. Não houve replay de conta
+real nesta missão. Baseline, causa estrutural, proposta ANTES do código,
+riscos, mecanismos e evidências em
+[PEND-209-CONVERSA-COM-EVIDENCIA.md](PEND-209-CONVERSA-COM-EVIDENCIA.md).
+
+Reutilizar contexto/foco, perfil consultável, lacuna decisiva e os dois caminhos
+existentes de auto-incorporação; sem tabela, botões ou fluxo novo de plano.
+Critério: perfil conhecido orienta só o contraste faltante; adulto não é
+infantilizado; perfil vazio recebe ajuda segura sem hipótese individual
+afirmada; padrão confirmado pode enriquecer o Perfil Web, episódio e hipótese
+não. Testes automatizados NÃO dão baixa: falta prova comportamental e de
+persistência em QA, com rastreamento completo e revisão do dia seguinte.
+
+Relações: PEND-018 (proveniência histórica), PEND-037 (extrapolação), PEND-090
+(contradições), PEND-194/200 (extrator), PEND-207/208 (arena e conversa).
+
+**ESTADO APÓS A MISSÃO (17/09/2026):** implementada localmente **SIM**;
+tecnicamente validada **SIM NO ESCOPO DIRIGIDO**, com ressalva da suíte global;
+publicada **NÃO**; comportamentalmente validada em produção **NÃO**;
+concluída **NÃO**. Veredito da etapa local: **PASSOU COM RESSALVAS**.
+
+**ACHADOS E SOLUÇÃO:** o perfil já era recuperado; o produtor não recebia os
+valores conhecidos que fundamentavam a lacuna (o retrato podia cortá-los).
+`blocoDaLacuna` agora entrega os campos decisivos conhecidos dos domínios
+consultados. `experimental-contexto.ts` fornece contrato curto de evidência;
+`experimental.ts` liga ambos. `experimental-foco.ts` preserva alvo adulto e
+impede fallback explícito de autorrelato/cônjuge para o único filho.
+`orchestrator.ts` não aprende sem alvo confirmado. Parser e extrator usam a
+mesma guarda de natureza/citação em `conhecimento/fato.ts`; somente padrão
+confirmado com citação verificável autoriza a auto-incorporação. Reutilizados
+o leitor Web, a ordem da pós, os escritores/subcampos e a rota de plano.
+
+**TESTES/EVIDÊNCIAS:** novos testes foram executados antes do comportamento:
+as provas de contexto/guarda falharam; com o duplo de roteamento corrigido,
+o teste de persistência reproduziu gravação indevida de episódio e hipótese
+(2 falhas, confirmação legítima passou). Final dirigido: **271 passaram em
+11 arquivos**. Typecheck: **exit 0**. `git diff --check` do escopo: **exit 0**.
+Suíte completa: **4013 passaram / 4 falharam / 7 ignorados**, 204 arquivos;
+inclui 18 dos novos casos, depois ampliados para 20 na rodada dirigida.
+Falhas restantes: hash DNA (PEND-207), relógio (PEND-205), teto de condução e
+teste de provider dependente de rede (PEND-211). Diff global acusa apenas
+whitespace do arquivo de outra frente `rollout-veredito.d.mts`, preservado.
+Logs e comandos no relatório. Nenhuma conversa/modelo real ou banco real usado.
+
+**SONDA COM MODELO REAL — 18/09/2026, OBSERVACIONAL.** Com
+`NODE_OPTIONS=--use-system-ca`, três perfis sintéticos passaram pelo produtor
+experimental e por OpenAI real: perfil conhecido (Manu, com sons="não" e toque
+aceito), adulto (Alex) e perfil vazio (Leo). As respostas não inventaram que
+Manu tinha sensibilidade a som/toque, não infantilizaram Alex e deram ação
+imediata + uma pergunta. Fragilidade observada: nos três relatos curtos,
+inclusive sem confirmação de risco, a resposta começou com protocolo intenso
+de agressão/crise (afastar objetos, risco, emergência); isso é seguro, mas pode
+soar alarmista e reduzir naturalidade/encantamento. Não houve alteração de
+prompt, regra ou conduta após essa observação. A sonda usou banco em memória e
+core sintético curto; é evidência de resposta do produtor/modelo, não substitui
+arena com o core ativo nem QA WhatsApp.
+
+**DEPENDÊNCIAS/RISCOS:** qualidade da fala e classificação semântica ainda
+dependem do modelo; citação literal não prova causalidade ou recorrência.
+Ausência de natureza/citação bloqueia aprendizado, preservando conversa e
+diário. Foco fora do cadastro é conservador, com sinais explícitos, não resolve
+toda linguagem natural. Proveniência antiga segue PEND-018; falhas de I/O
+descobertas seguem PEND-210; rastros informativos têm retenção limitada.
+
+**PRÓXIMO PASSO:** arena/replay com modelo real nos três perfis e versões
+combinadas PEND-207/208/209; depois, em ambiente autorizado que sirva a versão,
+QA humano conforme o roteiro literal do relatório. Conferir Perfil antes/
+depois e retomada no dia seguinte, fatos recusados, segurança, todos os
+decisores e “o que quase aconteceu”. Sem essa prova, não dar baixa.
+No ambiente atual, a arena está bloqueada por confiança TLS/egress:
+`UNABLE_TO_VERIFY_LEAF_SIGNATURE` nos dois provedores, não pela ausência de
+`ANTHROPIC_API_KEY` ou `OPENAI_API_KEY`: ambas existem em
+`apps/web/.env.local` e a arena as carrega. Além disso, a arena existente mede
+o prompt geral, não o caminho experimental da PEND-209.
+
+**ATUALIZAÇÃO — condução proporcional, 18/09/2026.** A causa da escalada foi
+implementada no caminho oficial: `estado-seguranca.ts` agora classifica antes
+do produtor os níveis N1–N4, reutilizando `segurancaAberta` e
+`mensagemPedeSeguranca`; `riscoEhAtual` permanece a confirmação posterior de
+risco. `orchestrator.ts` calcula o nível antes de `responderExperimental`, que
+o recebe explicitamente e o registra em telemetria. `experimental.ts` injeta
+o bloco que delimita o espaço de resposta; não há nova tabela, rota ou segundo
+sistema de segurança.
+
+**Testes/evidências desta rodada:** `nivel-seguranca.test.ts`: **19/19**,
+incluindo os oito cenários e fronteiras de temporalidade, ação física atual,
+consequência grave e adulto com agressividade verbal. `pouco-contexto.test.ts`:
+**10/10** (inclui prova de chegada de N1 ao produtor). `tsc --noEmit`: exit 0.
+Probes com modelo real e `node --use-system-ca` passaram **3/3**, sem WhatsApp,
+banco real ou escrita: Manu conhecida (“agressiva e triste”) → N1; Alex adulto
+→ N1; Leo (“triste e bateu hoje”) → N2. As respostas completas e o contexto
+observado estão no relatório PEND-209; nenhuma alteração de prompt foi feita
+depois da observação. `git diff --check` do escopo desta mudança passou.
+
+**Estado real:** implementada localmente **SIM**; tecnicamente validada **SIM,
+no escopo dirigido**; publicada **NÃO**; comportamentalmente validada em
+produção **NÃO**; concluída **NÃO**. Riscos restantes: o classificador
+determinístico ainda precisa de QA humano nos limites semânticos; os probes usam
+famílias sintéticas e Core resolvido localmente, portanto não substituem replay
+de ponta a ponta nem revisão no dia seguinte. Próximo passo: executar o roteiro
+de QA já registrado, conferir a telemetria `nivel_seguranca`, as portas que não
+dispararam e persistência antes/depois do Perfil Web/Kolo Vivo.
+
+**ATUALIZAÇÃO — P0 de recuperação e condução prática, 18/09/2026.** A entrada
+das BPs foi corrigida sem arquitetura nova: `catalogo-skills.ts` apresenta
+vocabulário de tela, desligamento, transição e rigidez à skill ativa `rotina`;
+`decisao-do-turno.ts` instrui o decisor a não reduzir relato ambíguo a
+autonomia, a usar `rotina` para tela/transição e a só somar `emocional` quando
+houver reação concreta. `aderencia.ts` promove a BP específica apenas para o
+falso negativo comprovado de comportamento físico recorrente, mantendo
+"bate a porta" fora. `blocoBoasPraticas` passa a exigir valor prático antes da
+pergunta: explicação curta, ação reversível e observação, com no máximo uma
+pergunta discriminativa.
+
+**Testes/evidências:** 110 testes dirigidos em seis arquivos passaram;
+`tsc --noEmit` passou; o build local Webpack com `node --use-system-ca` gerou
+`BUILD_ID`, mas o runner não devolveu o exit code final, portanto essa evidência
+fica parcial; `git diff --check` do escopo passou. A prova determinística
+cobre tela/transição/rigidez sem criar skill, BP de agressão para "está batendo
+muito" e a fronteira negativa "bate a porta". Os 12 traces reais da auditoria
+NÃO puderam ser repetidos: o harness achou as variáveis locais, mas a leitura
+somente leitura do catálogo falhou em `fetch failed`, inclusive com execução
+externa autorizada e `--use-system-ca`; não há evidência de segredo ausente ou
+inválido. Nenhuma escrita, WhatsApp, commit, push ou deploy.
+
+**Estado após esta etapa:** implementada localmente **SIM**; tecnicamente
+validada **PARCIAL** (provas locais verdes, trace real bloqueado); publicada
+**NÃO**; comportamentalmente validada em produção **NÃO**; concluída **NÃO**.
+**Próximo passo:** repetir os 12 traces e observar respostas completas em um
+ambiente com egress funcional; depois executar QA humano multturno antes de
+qualquer publicação. PEND-207 e PEND-208 não foram alteradas nesta etapa: a
+primeira segue sem validação real dos quatro tipos, e a segunda segue sem arena
+concluída.
+
+---
+
+**VALIDAÇÃO REAL — 19/09/2026: FALHOU no Gate 2; publicação BLOQUEADA.**
+O acesso voltou a funcionar no runner atual com `.env.local` e
+`--use-system-ca`: catálogo real HTTP 200, 13 skills; causa retrospectiva da
+falha anterior não determinada. Executados os 12 relatos anteriores mais a
+fronteira “bate a porta muito forte”, usando decisor/provider e recuperador
+locais reais, BPs ativas, idade 6, ranking por relato e limite 2, sem escrita.
+Tablet agora roteia para rotina, mas seleciona ansiedade sem evidência e deixa
+de selecionar a BP de transição presente nas candidatas. “Está batendo muito”
+alcança BP específica; sono mantém as mesmas selecionadas; porta não seleciona
+agressão. Há novos FPs de seleção observados, sem atribuição causal isolada.
+Gate 3 não executado pela falha no Gate 2. QA humano, persistência e retomada
+seguem pendentes. Nenhuma alteração funcional ou publicação. Limites de
+comparabilidade e diferenças do piloto/canal explicitados no
+[registro da prova](auditorias/pend209-validacao-real-2026-09-19.md);
+[traces completos](auditorias/pend209-traces-reais-2026-09-19.json).
+PEND-209 atualizada, não concluída; nenhuma outra pendência alterada.
+
+**CORREÇÃO RESTRITA DE TABLET — 19/09/2026.** Ansiedade vencia por `quer` +
+`ficar` (12 pontos), transição zerava. Ranking ajustado só no padrão de
+permanência/saída de tela: termos genéricos não promovem BP e transição
+declarada em título + quando_usar recebe piso 10. Sem novo mecanismo ou aumento
+de limite. 45/45 testes de ranking/recuperação; typecheck exit 0. Os mesmos
+12 traces reais + porta concluíram: tablet passa a selecionar transição primeiro,
+ansiedade cai a zero; demais 11 seleções preservadas. Sem novo FP emocional
+de seleção observado nesta correção; FPs anteriores não eliminados.
+Quatro respostas reais pelo produtor experimental, Core v11 e BPs reais,
+com fixture sintética, foram geradas após os traces: falta microexplicação/
+observação guiada e “está batendo muito” afirmou “você está muito bravo” sem
+evidência. **Ranking PASSOU no corpus; qualidade das respostas FALHOU;
+publicação BLOQUEADA.** Sem correção adicional, QA humano ou persistência real.
+[Scores, alteração, respostas integrais e limites](auditorias/pend209-correcao-tablet-2026-09-19.md).
+PEND-209 segue aberta; nenhuma outra pendência alterada.
+
+**GERAÇÃO A PARTIR DAS BPs — 19/09/2026: FALHOU; publicação BLOQUEADA.**
+Alterado somente o cabeçalho de geração de `blocoBoasPraticas`, sem tocar em
+recuperação aprovada: microexplicação breve, observação concreta do efeito da
+ação e proibição de copiar emoções não informadas dos exemplos das BPs.
+Regeradas quatro respostas com mesmo cenário sintético, Core v11/BPs reais e
+provider real. “Você está muito bravo” desapareceu, mas as quatro continuaram
+sem observação do efeito após a ação e com microexplicação ausente/insuficiente.
+Parada no Gate 4, sem outra tentativa; testes/typecheck condicionados à
+aprovação não executados. Ajuste de geração local **não aprovado**. Recuperação
+continua aprovada. [Diagnóstico e avaliação dos dez critérios](auditorias/pend209-geracao-2026-09-19.md),
+[quatro respostas completas e métricas](auditorias/pend209-respostas-geracao-corrigida-2026-09-19.json).
+PEND-209 atualizada sem baixa; nenhuma outra pendência alterada. Sem publicação.
+
+**NOVA RODADA DE GERAÇÃO — 19/09/2026: FALHOU; publicação BLOQUEADA.** O mesmo
+bloco de repertório, único ponto que compõe BP → prompt final, recebeu contrato
+explícito de microexplicação funcional + ação + observação do efeito + leitura
+condicional antes de pergunta. Catálogo, classificação, ranking, elegibilidade,
+limite e recuperação não foram tocados. Quatro respostas reais, com Core v11,
+BPs/provider reais e cenário sintético: tablet alcançou os quatro elementos,
+mas “não quer fazer nada”, “está batendo muito” e sono continuaram sem
+observação/interpretação do efeito; bater voltou a perguntar antecedente antes de
+uma orientação completa. Parada obrigatória, sem nova alteração nem testes
+condicionados à aprovação. [Evidência e avaliação](auditorias/pend209-geracao-efeito-2026-09-19.md),
+[respostas completas](auditorias/pend209-respostas-geracao-efeito-2026-09-19.json).
+PEND-209 segue aberta; nenhuma outra pendência alterada.
+
+**CONTINUIDADE EM DOIS TURNOS — 20/09/2026: BLOQUEADO para prova comportamental.**
+Investigação sem alteração funcional: histórico do produtor entrega as últimas
+10 mensagens; acompanhamento estruturado existente refere-se a planos. O guia
+da BP anterior não é restaurado automaticamente pelo histórico, e a recuperação
+usa o relato atual. Camada Escola permanece explícita na bancada. Não foi
+demonstrada necessidade de persistência ou chamada de modelo adicional.
+Nove provas offline de contexto e quatro checagens adicionais passaram; **69
+testes dirigidos em cinco arquivos passaram**. Isso não prova interpretação
+semântica nem ausência de repetição: provider da bancada é um duplo fixo.
+GET de catálogo falhou com `UNABLE_TO_VERIFY_LEAF_SIGNATURE`; sem contorno de
+ambiente, geração real dos seis retornos, cinco casos de tom e latência real
+ficaram bloqueadas. O simulador também foi distinguido do banco em memória:
+turnos simulados chegam à prosa, mas não à pergunta pendente do estado.
+Trial de sete dias comprime a intenção exclusiva de retomada; proposta é
+priorizar tentativa/retorno antes de ampliar tema, sem implementar jornada.
+Relatório, tabela dos seis retornos, propostas, corpus de tom e mapa de tempos:
+[continuidade em dois turnos](auditorias/pend209-continuidade-2-turnos-2026-09-20.md).
+Próximo passo: gerar turnos reais em bancada autorizada, comparar recuperação
+natural com guia controlado e só depois isolar tom/Trial. Nenhuma publicação,
+escrita em produção, nova BP, migração, commit ou deploy. PEND-209 segue aberta;
+nenhuma outra pendência atualizada ou concluída nesta etapa.
+
+**ATUALIZAÇÃO — tentativas acompanhadas v2, 20/09/2026.**
+
+Implementado localmente, atrás de `AYLA_TENTATIVAS_ACOMPANHADAS=true` e
+desligado por padrão: uma resposta baseada em BP só cria
+`metadata.tentativa_acompanhada` quando o guia tem mecanismo, observável e
+proveniência. O estado carrega BP, tema, mecanismo, observável, limite e
+`base_usada`; a retomada é estritamente por `membro_atipico_id`, inclusive para
+retorno livre como “fiz isso e não mudou nada”. O formato v2 determina resposta
+objetiva para pedido objetivo, acolhimento proporcional apenas a emoção
+explicitamente relatada, duas bolhas quando houver tentativa e a saída “quero
+outra sugestão”.
+
+Provas locais: 132 testes dirigidos passaram, incluindo persistência real no
+banco em memória junto ao recibo de entrega, isolamento entre irmãos, retorno
+livre e ausência de proveniência; `tsc --noEmit` e `git diff --check` do escopo
+passaram. Isto **não** prova comportamento do modelo real, envio WhatsApp,
+foto de lição, equivalência Web ou publicação. O runtime de bancada segue sem
+conexão TLS confiável para a geração real; não foi usado contorno. PEND-209
+continua aberta, sem deploy, escrita em produção, commit ou envio a família.
+
+### PEND-210
+**Aprendizado pós-resposta ainda tem I/O sem conferência de erro**
+Bloco: **C · Memória** · Prioridade: **P1**
+STATUS: **IMPLEMENTADA LOCALMENTE PARCIALMENTE — leitura do Perfil protegida; persistência pós-resposta ainda em auditoria** · Aberta em: 2026-09-17
+
+**Complemento estático M1.4 em 11/10/2026:** o [contrato mínimo de medição](auditorias/ayla-conversa-continua-g0-instrumentacao-minima-2026-10-10.md) detalha o caso de primeira bolha aceita e segunda falha no emissor reativo do SHA servido. Nesse ramo, `ayla_send_log` termina como `falha` sem a lista dos IDs aceitos e não há insert outbound em `ayla_messages` quando `enviada=false`; o insert do log também não confere `{error}`. É lacuna de reconstrução e risco de falso “nada enviado”, **não incidente observado em família**. O teste de falha parcial e de erro devolvido pelo banco é requisito antes de baixa; PEND-210 permanece aberta, sem runtime alterado.
+
+**Ampliação estática M1.2 em 10/10/2026:** no SHA servido `25e8891`, a saída reativa `orchestrator.ts` aguarda `ayla_send_log.insert` e, após aceite do provedor, `ayla_messages.insert`/`ayla_preferences.update`, mas não confere os `error` retornados nesses trechos. A conversa Web em `api/conversar/stream/route.ts` também aguarda `mensagens_skill.insert` sem conferir `error` depois de entregar o texto no stream. Isso amplia a auditoria de persistência: resposta aceita/enviada e memória gravada precisam ser medidas separadamente, com falha injetada e recuperação segura antes de baixa. É risco demonstrado em código, **não** falha real observada nem autorização para reenviar. [Mapa dos caminhos](auditorias/ayla-conversa-continua-caminhos-estaticos-2026-10-10.md); nenhuma correção funcional nesta M1.
+
+**Complemento read-only M1.4 em 10/10/2026 12:38:48.382 BRT:** [coleta do vínculo por turno](auditorias/ayla-conversa-continua-vinculo-turno-envio-2026-10-10.md) encontrou 290 rastros com `turno`, zero chaves correspondentes nos campos consultados dos 398 logs de envio e 401 mensagens outbound. Não demonstra perda de persistência: mostra que a falha hipotética acima não pode ser confirmada nem descartada por pareamento de `turno` na telemetria atual. Testar erro injetado e recibo da escrita em M2, sem reenvio nem alteração ativa nesta M1.
+
+**Complemento read-only M1.4 em 10/10/2026 13:48:56.827 BRT:** a [reconciliação por ID do provedor](auditorias/ayla-conversa-continua-vinculo-turno-envio-2026-10-10.md) confirma coexistência de 396 logs com suas mensagens outbound na janela, por ID único e mesma conta. Isso restringe o risco observado nesses registros, mas não detecta log ausente por inteiro, erro engolido em outra janela/caminho nem memória perdida após aceite. Os cinco outbounds sem log são ofertas por botões que usam emissor direto; não são evidência de falha. Falhas injetadas e checagem de escrita seguem necessárias para baixa da PEND-210.
+
+**Complemento M1.4 em 10/10/2026 22:27:43.626 BRT:** o [contrato de correlação](auditorias/ayla-conversa-continua-contrato-correlacao-2026-10-10.md) explicita que a auditoria de persistência deve distinguir bolha aceita, resposta parcial, log/outbound gravados e estado recuperável, também nos emissores diretos de botões. O evento de história observado ligou-se ao outbound pelo provedor, mas não ao turno; nenhuma falha de escrita em produção foi inferida. PEND-210 **ABERTA**; testar erro devolvido pelo Supabase, retry e não reenvio de bolha já aceita em M2.
+
+**Achado M1.4.2 em 10/10/2026 21:42 BRT:** [dois testes offline no SHA servido](auditorias/ayla-conversa-continua-baseline-utilidade-admin-2026-10-10.md) mostram outro I/O pós-resposta não conferido: `editarRotina` no WhatsApp aguarda `rotinas.update` do feedback com `.then(undefined, () => {})`, ignorando o `{error}` devolvido pelo Supabase. Na falha injetada, retorna o mesmo `null` do sucesso e não grava `resultado`; 2/2 dirigidos e 44/44 na suíte de baseline. `gravarResultadoDaRotina` na página Web já checa erro e linha atualizada, padrão a reutilizar em M2.2. Não é incidente observado nem autorização para reparar dados reais nesta missão. PEND-210 permanece **ABERTA**.
+
+Na leitura para PEND-209: `persistirRegistro`, em `orchestrator.ts`, confere o
+upsert do check-in, mas não confere o resultado do insert/update em `diarios`
+nem dos inserts de auditoria `sugestao_perfil_vivos`. Leituras de estado atual
+em `aplicarSugestaoNoMembro` e `aplicarItensNoMembro` (`incorporar.ts`) ignoram
+`error` de `maybeSingle`; uma falha pode parecer perfil vazio antes do upsert.
+Os upserts do Perfil conferem erro, mas isso não confere a leitura anterior.
+
+Evidência: leitura do código local `a89cad4` + working tree, sem produção
+consultada e sem afirmar perda real de dados. Risco: diário não salvo parecer
+aprendido; reconstrução a partir de estado ausente sobrescrever dado existente.
+Próximo passo: frente própria com falhas de leitura/escrita injetadas, preservar
+estado anterior e tornar o resultado rastreável. Critério de baixa: falha não
+vira sucesso nem sobrescrita e testes comprovam as portas. Nenhuma migração.
+
+**ATUALIZAÇÃO — 18/09/2026.** `kolo-vivo/incorporar.ts` agora confere o `error`
+das leituras `maybeSingle` de Perfil de criança e família, inclusive antes de
+montar um patch. Se a leitura falhar, lança antes do upsert; não transforma
+erro em registro vazio. `persistencia-confirmada.test.ts` injeta leitura
+recusada e prova rejeição + zero upserts. Rodada dirigida: **12 passaram em 2
+arquivos**. Ainda faltam as portas de `diarios` e `sugestao_perfil_vivos` em
+`orchestrator.ts`; portanto: implementada localmente **PARCIAL**,
+tecnicamente validada **PARCIAL**, publicada **NÃO**, comportamentalmente
+validada em produção **NÃO**, concluída **NÃO**.
+
+### PEND-211
+**Baseline local global não está verde — teto de condução, rede e whitespace**
+Bloco: **H · Governança** · Prioridade: **P2**
+STATUS: **ABERTA — achado fora do escopo, arquivos preservados** · Aberta em: 2026-09-17
+
+**Estado de CI do G0 em 11/10/2026 às 23:00 BRT:** [consulta somente leitura](auditorias/ayla-conversa-continua-prs-ci-2026-10-10.md#complemento-somente-leitura-de-11102026--prs-do-g0) mostrou `build=failure` na cabeça da PR 145 de instrumentação e `build=success` na cabeça separada da PR 146 de correções de testes. Ambas seguem em rascunho, abertas e não mescladas. A consulta não recuperou o conteúdo das cinco anotações do check falho, portanto **não atribuir a falha atual a testes específicos sem o log**. O verde de outra branch não fecha esta ficha nem G0; reconciliar em uma cabeça, repetir CI e revisar os riscos antes de integração. Nenhum código foi alterado por esta leitura.
+
+**Complemento de 11/10/2026 às 23:14 BRT:** [as anotações públicas do check falho](auditorias/ayla-conversa-continua-prs-ci-2026-10-10.md#complemento-somente-leitura-de-11102026--prs-do-g0) foram recuperadas depois da nota acima. Duas falhas reais: teto de texto em `memoria-pertinente.test.ts:81` (186 > 160) e carimbo temporal acrescentado a `sono: Acorda 3x` em `experimental-onboarding.test.ts:272`. Os patches da PR 146 tocam precisamente esses dois testes; a correspondência é estática. **Ainda falta combinar as cabeças e rodar CI na combinação**; o sucesso isolado da PR 146 não fecha a PR 145, esta PEND ou G0. Nenhum runtime foi mudado aqui.
+
+Suíte completa da PEND-209: `conducao/entrega.test.ts` exige núcleo <57.000
+caracteres, recebeu **57.269**; `diretrizes.ts` e `angulos.test.ts` já estavam
+alterados por outra frente e não foram tocados. `ia/provider.test.ts` chama
+API real sem chave esperando erro que contenha “anthropic”, mas recebeu
+`fetch failed` neste ambiente; não é prova de defeito na conversa. Além disso,
+`git diff --check` global acusa **45 linhas** de whitespace em
+`scripts/bancada/migracao/rollout-veredito.d.mts`, previamente modificado.
+
+Demais falhas têm donos existentes: hash DNA → PEND-207; data fixa → PEND-205.
+Próximo passo: responsáveis reconciliam teto/conteúdo, isolam o teste de
+provider da rede e revisam a mudança de finais de linha. Não elevar teto nem
+trocar hash só para obter verde. Baixa exige suíte/diff global verdes no
+working tree reconciliado. Sem alteração funcional nesta ficha.
+
+### PEND-218
+**Criar avatar e história com imagem a partir do WhatsApp, com entrega direta na plataforma**
+Bloco: **D · Entregas / Lúdico** · Prioridade: **P1**
+STATUS: **ABERTA — pedido de produto registrado; não implementado** · Aberta em: 2026-09-29
+
+**Direção de Karina em 23/11/2026:** garantir a continuidade da orientação para
+história e avatar, com criança, intenção e destino corretos e avatar opcional.
+O [adendo do PRD](AYLA-CONVERSA-CONTINUA-PRD.md#direção-confirmada-por-karina--23112026)
+preserva a decisão de não exigir transporte automático da história textual;
+o fluxo deve informar o que leva e o que falta, distinguir criação de artefato
+pronto e provar reabertura e retomada. Atualização documental; nenhum novo
+fluxo foi implementado ou validado, e não há baixa.
+
+**Decisão editorial M1 em 11/10/2026, simplificada por Karina:** após entregar uma história em texto no chat, a Ayla pode oferecer dois links autenticados, **Criar uma história ilustrada** e **Criar avatar de {nome}** (opcional), sem novo submenu. [Contrato e limites](analises/AYLA-TAREFAS-HIPOTESES-E-LICOES-2026-10-10.md). **Não é necessário transportar o texto da história do chat**: a família pode criar outra história na página. Não dizer “ilustre esta mesma história” nem prometer formulário preenchido. Link para criar é passo útil, distinto da criação iniciada/pronta que esta PEND exige. Testar identidade, ambos os destinos e retomada; PEND-218 **ABERTA**, sem alteração ativa ou teste de canal.
+
+Pedido da Karina: a família deve poder pedir pelo WhatsApp um avatar ou uma
+história ilustrada, e a Ayla fazer a ponte até o artefato na plataforma. Não
+basta mandar para a página inicial do Lúdico, para o Perfil ou para um formulário
+vazio: o link deve abrir **aquele avatar ou aquela história, da criança certa**,
+já pronto ou com a geração efetivamente iniciada e o estado `gerando` visível.
+
+**Descoberta antes de implementar:** mapear o que o Lúdico já consegue gerar,
+quais dados são indispensáveis para avatar e para história com imagem, como
+identifica a criança em famílias com mais de um filho, como vincula o pedido ao
+artefato e se a tela suporta progresso, atualização automática e reabertura
+posterior. Reusar Perfil Vivo, interesses e contexto informado; pedir somente
+o dado decisivo que faltar, sem transformar a conversa em formulário. Para
+imagem/foto de criança, verificar consentimento e privacidade antes de usar.
+
+**Aceite de experiência:** pedido no WhatsApp → confirmação breve do que será
+feito → criação real e persistida → link direto, autenticado e correspondente
+ao pedido → tela mostra `gerando` com espera compreensível ou `pronto` com as
+imagens carregadas → família consegue voltar ao mesmo resultado depois. Se a
+geração falhar, a Ayla deve informar o estado verdadeiro e oferecer recuperação;
+nunca prometer artefato pronto nem enviar link para rascunho vazio. Provar os
+dois fluxos (avatar e história ilustrada), incluindo identidade entre irmãos,
+clique antecipado enquanto gera, falha/retry e continuidade. Aplicar os gates
+CRÍTICOS de entrega e teste real autorizado antes de declarar produção pronta.
+
+Relações: PEND-004 (ponte WhatsApp → rotina visual), PEND-216 (história textual
+prometida e não entregue). Esta ficha trata especificamente da **criação de
+avatar e história com imagem na plataforma**; não reabre essas frentes.
+
+---
+
+### PEND-225
+**Conteúdo das skills chegar à conversa sem virar menu, aula ou pergunta repetida**
+Bloco: **B · Conhecimento / A · Condução** · Prioridade: **P1**
+STATUS: **IMPLEMENTADA LOCALMENTE EM PILOTO — qualidade e publicação pendentes** · Aberta em: 2026-10-01
+
+**Decisão de Karina em 23/11/2026:** preservar o valor da simulação do Notebook
+em respostas desenvolvidas, com explicação, exemplos, ações/frases utilizáveis,
+títulos, bullets e respiro; não reduzir uma orientação aprofundada a um
+parágrafo. Consultar recortes pertinentes do manual de neurodivergência, da
+Pós curada e dos próximos livros após identificação, extração conferida e
+curadoria. O [adendo do PRD](AYLA-CONVERSA-CONTINUA-PRD.md#direção-confirmada-por-karina--23112026)
+define limites das fontes e prova de recuperação, chegada ao modelo e uso,
+com comparação de respostas e inspeção do formato nos dois canais. Arquivos
+fornecidos não foram ativados no acervo por esta decisão. PEND-185 trata do
+rastro; PEND-004/218, dos destinos; PEND-244, da bancada existente. Sem código,
+ingestão, chamada de modelo, teste real, deploy ou baixa nesta atualização.
+
+**Complemento de 23/11/2026 — novos livros e Pós:** o PRD agora descreve a
+entrada por obra e recorte, preservando texto/página, finalidade, condições,
+limites e adaptações editoriais, com revisão, simulação e ativação versionada.
+A leitura estática local de `lib/conhecimento/recuperar.ts` confirmou seleção
+de BPs por tema/idade e aderência lexical, não uma biblioteca de livros já
+comprovada. Seu bloco de fallback ainda instrui brevidade e ausência de
+títulos/checklist, em tensão com a profundidade e organização escolhidas por
+Karina. Reconciliar no caminho efetivamente usado antes de testar a nova
+entrega; não corrigido nesta missão documental. Sem prova de produção.
+
+O WhatsApp oficial recuperava Boas Práticas, mas não o recorte detalhado das 12 skills editoriais; a Web usava três seções de investigação, sem contrato de entregar brincadeira, receita ou história no pedido direto. Foi adicionada seleção de uma seção pertinente e contrato de entrega compartilhado entre Web/WhatsApp. A mudança tem flag própria, `KOLO_CONHECIMENTO_TEMATICO`, ausente/off por padrão, `teste` por allowlist e `on` somente após aprovação. Segurança cotidiana, alvo individual, crise/desabafo, pós-trial e risco alimentar têm guardas. Sem nova tabela ou chamada ao modelo. Métrica do WhatsApp registra seção e forma efetivamente injetadas.
+
+Evidência local e limites em [SPEC](specs/conhecimento-tematico-conversa-SPEC.md). Em 01/10, **38 testes dirigidos em quatro arquivos**, `tsc --noEmit` e build Webpack (106 rotas) passaram. Isso **não prova** que o modelo usa bem o material, que a família se encanta, nem que o fluxo está no ar. O checkout principal está **37 commits atrás** de `origin/main`; o health de produção confirmou SHA `560ddbf` e a Vercel não tem `KOLO_CONHECIMENTO_TEMATICO`. Portanto o código local precisa ser reconciliado com a base publicada antes de qualquer ativação. Próximo passo: integrar sem perder mudanças de outras frentes, bancada cega de pelo menos dez casos com resposta real, comparação antes/depois, custo/latência, fronteiras de segurança e irmãos; depois QA humano autorizado de dois canais, retomada no dia seguinte, atualização de `/ajuda`, deploy com flag em `teste` e smoke. Critério de baixa: portões P1–P8 da SPEC com evidência e comportamento aprovado; não basta prompt injetado.
+
+Relações: PEND-017 (governança do acervo), PEND-191/207/208/209 (condução e qualidade), PEND-218 (artefato visual, fora desta mudança). Nenhuma pendência anterior foi baixada.
+
+---
+
+### PEND-226
+**Aprofundamento ligado em produção sem reconciliação da prova de continuidade**
+Bloco: **H · Entrega / B · Ayla** · Prioridade: **P1**
+STATUS: **A INVESTIGAR — nenhuma chave alterada** · Aberta em: 2026-10-01
+
+**Complemento ANTES de 10/10/2026 23:10 BRT:** [Brincar elegível com gerador real](auditorias/ayla-conversa-continua-antes-botao-brincar-modelo-2026-10-10.md) atravessou `processInbound`, criou uma saída e marcou a oferta `respondida` em memória. A RPC elegível e o provedor eram falsos; o roteador de skill por IA foi substituído. Não comprova clique vencido/repetido, concorrência SQL, recepção das outras opções, nem o incidente de turno concorrente; PEND-226 e PEND-213 permanecem abertas/parciais, sem alteração da flag.
+
+**Complemento ANTES de 10/10/2026 23:17 BRT:** [Crenças elegível com gerador real](auditorias/ayla-conversa-continua-antes-botao-crencas-modelo-2026-10-10.md) também atravessou o caminho com RPC e WhatsApp falsos, uma saída e oferta `respondida` em memória. A qualidade falhou contra o contrato novo; SQL de expiração/concorrência, canal e continuação após a pergunta não foram provados. PEND-226/213 não são baixadas, flag intocada.
+
+**Complemento ANTES de 10/10/2026 23:30 BRT:** [dois cliques distintos na mesma oferta](auditorias/ayla-conversa-continua-antes-botao-repetido-2026-10-10.md) deram uma resposta e depois silêncio no orquestrador do SHA servido, com RPC, geração, banco e provedor simulados; suíte offline 46/46, quatro condicionais não executados. Pela leitura da migração 0092, o inbound pode ser marcado `processada_em` antes do filtro de oferta, inclusive quando ela não é reivindicada; não houve execução no Postgres aplicado. Sem diferenciar vencimento, repetição, referência inválida ou erro para recuperação. PEND-226/213 permanecem abertas; isto não é incidente de família nem validação do canal, sem mudança de flag/Core/acervo.
+
+**Reconciliação de branch em 10/10/2026:** `codex/ayla-turno-clique` tem commit exclusivo `22bf18a` (ref `refs/pull/144/head`) que altera lote/turno de clique; não é ancestral nem patch-equivalente a `origin/main` `25e8891`. [Consulta posterior ao GitHub](auditorias/ayla-conversa-continua-prs-ci-2026-10-10.md): PR 144 aberta, não mesclada, `build`/Vercel verdes no head de 06/10 e zero reviews; isso **não** prova expiração SQL, resposta no canal ou correção do turno concorrente. Avaliar em 2.6 com os negativos desta ficha; não integrar antecipadamente nesta Missão 1. [Mapa e limites](auditorias/ayla-conversa-continua-pends-g0-2026-10-10.md).
+
+**Execução complementar, 09/10/2026 18:29:55 BRT:** `processInbound` do SHA
+`25e8891` foi executado com botão estruturado válido, banco em memória e
+RPC substituída por `data: []` ou erro sintético. Em ambos os casos retornou
+`tratada: true`, zero envio e evento `aprofundamento_escolha_ignorada`; no
+erro também chamou o log `aprofundamento_reivindicacao_falhou`. O teste
+conferiu família/oferta/ramo/referência enviados à RPC real de reivindicação
+(a função TypeScript é real; o servidor SQL é o duplo). Logo, prova o
+tratamento após o resultado vazio/erro, não a expiração, corrida ou consumo
+atômico no Postgres. [Rastro](auditorias/ayla-conversa-continua-antes-falhas-identidade-2026-10-09.json).
+Erro operacional e repetição caem no mesmo encerramento; recuperação legível
+e eventual retry ainda não comprovados. Dono 2.6.2/5/6; sem baixa, alteração
+de flag ou envio. SHA reconferido no health às 18:29:09 BRT, sem novo deploy.
+
+Em 01/10/2026 a rota pública `/api/health` retornou SHA `560ddbf` em `main`, `ayla_aprofundamento_whatsapp=true` e `ayla_planos_whatsapp=false`. A ficha PEND-213 em `origin/main` ainda descreve rollback após clique real que deixou uma mensagem textual sem processamento. Commits posteriores podem ter corrigido e religado o recurso, mas a ficha consultada não contém prova de fechamento do turno concorrente nem conclusão formal. Não interpretar “flag true” como “experiência validada”.
+
+**Reconciliação somente leitura em 09/10/2026.** Às **01:16:26 BRT**, health sem cache serviu `25e8891daf1e0d5bd881512e6f128742fdcd0184` em `main/production`, com `ayla_aprofundamento_whatsapp=true`; `git ls-remote origin refs/heads/main` devolveu o mesmo SHA. Às **01:19:47 BRT**, a tabela operacional tinha **4 ofertas nos sete dias anteriores** (3 `respondida`, 1 `oferecida`, 0 `falhou`); leitura agregada seguinte mostrou, entre as respondidas, 2 `aprofundar_lidar` e 1 `aprofundar_ambos`, todas por `botao`. Não foram lidos texto, família ou criança. Isso prova execução e estado persistido do mecanismo, **não** que o texto foi visto corretamente, que as duas respostas de `ambos` chegaram, que Brincadeiras/Crenças isoladas funcionaram, nem que o turno concorrente de 25/09 foi resolvido. A PEND-213 de `origin/main` permanece **PARCIAL**; esta PEND-226 continua aberta, sem alteração de flag ou WhatsApp de QA.
+
+Próximo passo: reconstruir o último teste real autorizado a partir de oferta, clique, inbound textual, outbound e `processada_em`, no SHA vigente; comprovar os três ramos, concorrência, idempotência, fallback e entendimento dos botões. Se a prova existe em outra frente, anexá-la à PEND-213 e reconciliar esta ficha. Se a falha persiste, aplicar rollback conforme o protocolo, com autorização de operação. Não enviar WhatsApp de QA a família real.
+
+**Achado estático complementar em 09/10/2026 (Missão 1.5.2):** no SHA servido `25e8891daf1e0d5bd881512e6f128742fdcd0184`, a RPC de reivindicação exige oferta não vencida, mas `processarEscolhaAprofundamento` trata uma interação estruturada cuja reivindicação retornou vazia como `tratada: true` **sem resposta textual nesse ramo**. Isto inclui o caso de botão vencido e de segundo clique, sem distinguir os dois na fala. [Caminho e limites da prova](auditorias/ayla-conversa-continua-antes-decisoes-dificeis-2026-10-09.md). Não é incidente de família observado; testar no canal interno e definir recuperação para vencimento sem duplicar resposta ao clique repetido antes de baixar esta ficha.
+
+**Complemento offline M1.5.2 em 10/10/2026 21:30 BRT:** [botão elegível fictício](auditorias/ayla-conversa-continua-antes-botao-2026-10-10.md) atravessou `processInbound` do SHA servido com RPC/geração/provedor substituídos, membro explícito, outbound e oferta `respondida` no banco em memória. Suíte **40/40** e arquivo dirigido **11/11**. O contraste de RPC vazia/erro segue sem resposta. Não foram executados SQL aplicado, vencimento real, corrida, texto com fontes nem WhatsApp; não usar a passagem da bancada como baixa ou prova do clique em produção. PEND-226 e PEND-213 permanecem abertas, sem alteração de flag/Core/acervo.
+
+---
+
+### PEND-232
+**Cartas de conversa da Kolo — ajuda concreta para iniciar e sustentar conversas**
+Bloco: **D · Entregas / A · Condução** · Prioridade: **P1**
+STATUS: **PROPOSTA · NÃO IMPLEMENTADA** · Aberta em: 2026-10-08
+
+Em 02/10, uma família pediu um jogo de cartas pronto, do tipo “Puxa Conversa”, ou um livro para praticar conversa. A Ayla respondeu com uma brincadeira inventada de Roblox. A família disse que não entendeu e esclareceu que queria cartas pedagógicas, não Roblox. Roblox **não veio de outra família neste caso**: a própria família o havia mencionado e o interesse consta no perfil da criança. O defeito de privilegiar interesse antigo sobre formato e intenção do pedido atual pertence às frentes de conversa e memória (PEND-090/229/231 no worktree mais recente); esta ficha é somente da nova entrega proposta.
+
+**Desenho a aprovar:** investigar repertório e materiais já existentes; criar um baralho original da Kolo, com nome final sujeito a revisão, para ensaiar abrir, manter, mudar e encerrar conversas. Oferecer cartas por objetivo, faixa etária e modo de comunicação, inclusive adolescentes e crianças que não usam fala; não exigir contato visual, não infantilizar nem tratar o jogo como avaliação diagnóstica. A primeira ajuda pelo WhatsApp pode apresentar uma carta utilizável antes de convidar à experiência completa. Planejar modo digital, possibilidade de impressão, retomada e versão para dois participantes. Não afirmar que um produto de terceiros existe ou é adequado sem conferência.
+
+**Portões de conclusão:** SPEC CRÍTICA P1–P8 com revisão humana do corpus e da segurança; disparos explícitos e indiretos, falsos positivos, dois irmãos e isolamento entre famílias; conteúdo original, legível e acessível; carta efetivamente entregue, reaberta no dia seguinte e editável/descartável conforme desenho; falha e rollback; prova no canal real com conta interna fictícia e publicação no SHA servido. Medir oferta, abertura, uso e retorno sem confundir clique com satisfação. Não construir nem anunciar antes da aprovação do desenho.
+
+---
+
+### PEND-233
+**Timer visual e numérico — tornar encontrável e validar o que já existe**
+Bloco: **D · Entregas / Lúdico** · Prioridade: **P2**
+STATUS: **CÓDIGO EXISTENTE · DESCOBERTA E PROVA PENDENTES** · Aberta em: 2026-10-08
+
+Pedido da Karina: timer com pista visual **e** tempo numérico. Antes de criar outro componente, verificar `/ludico/timer`: o código local já mostra contagem `m:ss`, barra/anel de progresso, pausar/continuar e um combinado sobre o que vem depois. O card de entrada foi ocultado no Lúdico por decisão de produto de junho/2026; a rota e o componente ficaram no repositório. Só um dos três vídeos de tema está presente localmente; os demais usam fallback de anel. Nada disso prova experiência acessível, uso em produção ou que o estado sobrevive a recarregar/fechar a página.
+
+**Desenho a aprovar:** reaproveitar e simplificar o timer existente; definir onde aparece na jornada (Rotina, Lúdico e eventual link contextual da Ayla), duração e tema, representação visual compreensível sem vídeo, número legível, sinal de fim sem susto, pausa e reinício previsíveis. Verificar segundo plano, bloqueio de tela, recarga, rede lenta, acessibilidade e criança que não lê números. O objetivo é apoiar transições sem prometer que o timer, sozinho, regulará a criança.
+
+**Portões de conclusão:** SPEC MÉDIA ou CRÍTICA conforme integração com Ayla/artefato; teste de relógio e estados intermediários, QA mobile e acessibilidade, descoberta para quem não sabe que existe, dois irmãos quando houver personalização, `/ajuda` atualizado, link direto correto e prova no SHA servido antes de marcar como pronto. Não religar o card só porque o componente existe.
+
+---
+
+### PEND-234
+**PDF recebido no WhatsApp — sem leitura e sem fallback confiáveis**
+Bloco: **B · Ayla / H · Entrega** · Prioridade: **P1**
+STATUS: **CÓDIGO SUSPEITO · INCIDENTE ESPECÍFICO NÃO LOCALIZADO** · Aberta em: 2026-10-08
+
+Karina relatou que a Ayla também não conseguiu ler um PDF. Em leitura limitada da produção de 01–08/10, as 363 inbound registradas tinham tipos texto (307), áudio (52) e imagem (4): nenhum documento/PDF. A família do caso Roblox não tinha PDF registrado na janela consultada. Isso **não prova que o PDF não foi enviado**: anexos ignorados antes da persistência não apareceriam nessa tabela. No checkout local e em `origin/main`, `parseZapiWebhook` lê URL de imagem/áudio/vídeo e aceita mídia sem texto somente nesses tipos; não há ramo explícito para documento. O SHA servido em 08/10 era `25e8891`, não disponível neste checkout, portanto a correspondência exata com produção ainda requer conferência.
+
+**Investigação antes da implementação:** obter data/família ou ID da mensagem apontada, verificar metadados do webhook sem abrir o arquivo, confirmar payload real do provedor e rastrear parser → persistência → extração → resposta. Separar PDF recebido pela Ayla do PDF de rotina/plano que a Kolo gera e envia. Definir limites de tamanho/páginas, tipos aceitos, autorização, retenção, isolamento por família e criança, proteção contra URLs inseguras e conteúdo sensível.
+
+**Portões de conclusão:** documento recebido nunca termina em silêncio; se a leitura não estiver disponível ou falhar, Ayla diz isso claramente e oferece caminho útil sem fingir que leu; se disponível, só resume após extração conferida, com fonte/página quando pertinente. Testes de PDF válido, escaneado, vazio, grande, corrompido, duplicado, falha de download, texto com instruções maliciosas e outra família; observabilidade sem guardar conteúdo sensível em log; QA interno sem enviar arquivo de família real; health/CI/turno real de QA no SHA publicado. Não baixar com teste local.
+
+---
+
+### PEND-235
+**Minha próxima conquista — autonomia em um passo possível**
+Bloco: **D · Entregas / Lúdico** · Prioridade: **P2**
+STATUS: **IDEIA A DESENHAR · NÃO IMPLEMENTADA** · Aberta em: 2026-10-08
+
+Inspirada na mecânica de tarefa visível e marcação, sem copiar conteúdo ou arte, de https://materiaisparabrincar.com.br/produto/quadro-minhas-tarefas/. A proposta da Kolo é a criança escolher um pequeno objetivo cotidiano, decidir a ordem ou o apoio de que precisa, praticar com poucos passos visuais e registrar “fiz”, “fiz com ajuda” ou “vamos tentar de outro jeito”. Não transformar autonomia em cobrança, placar ou retirada automática de apoio.
+
+**Antes de criar:** mapear a Rotina Visual existente e PEND-233 (timer); provar que uma nova experiência acrescenta escolha e retomada, não outro checklist. Desenhar por idade, comunicação, capacidade motora, sensibilidade e contexto da família. Explicitar papéis da criança e de quem cuida, estado interrompido, edição e retorno no dia seguinte.
+
+**Critério para implementar:** SPEC com P1–P8 no nível CRÍTICO se guardar dados da criança ou integrar Ayla; corpus de descoberta e falsos positivos; experiência acessível em mobile e impressão apenas se útil; isolamento entre irmãos, estado salvo e confirmado, feedback de uso sem inferir sucesso do silêncio; QA interno e prova no SHA servido. Reusar componentes antes de criar motor novo.
+
+---
+
+### PEND-236
+**Escolho, peço e recuso — comunicação funcional acessível**
+Bloco: **D · Entregas / Comunicação** · Prioridade: **P1**
+STATUS: **IDEIA A DESENHAR · NÃO IMPLEMENTADA** · Aberta em: 2026-10-08
+
+Inspirada na mecânica de escolhas simples de https://materiaisparabrincar.com.br/produto/clickers-sim-e-nao/, sem reproduzir o produto. Cartas ou botões próprios da Kolo permitem expressar “quero”, “não quero”, “ajuda”, “mais”, “pausa” e “terminei” por imagem, gesto, texto ou voz. A pessoa cuidadora responde à escolha de modo real; o “não” não vira erro a corrigir. Não apresentar como substituto de Comunicação Aumentativa e Alternativa individualizada ou de acompanhamento profissional.
+
+**Antes de criar:** identificar comunicação já conhecida da criança, evitar perguntar de novo, definir contexto de uso, contraste/legibilidade, alternativa offline/imprimível, quem escolhe e quem vê. A Ayla pode oferecer uma primeira carta útil no WhatsApp, mas não deve prometer botão interativo ou arquivo inexistente. Revisão humana de comunicação e acessibilidade antes de publicar.
+
+**Critério para implementar:** SPEC CRÍTICA P1–P8; corpus por idade e modo de comunicação, inclusive não oral; duas crianças, recusa, silêncio, erro de alvo, falha de persistência e retorno no dia seguinte; prova de que a família encontra, usa e compreende a carta no canal prometido, com métricas sem tratar clique como ganho clínico.
+
+---
+
+### PEND-237
+**Ensaio de encontros — situações sociais com papéis flexíveis**
+Bloco: **D · Entregas / Socialização** · Prioridade: **P2**
+STATUS: **IDEIA A DESENHAR · NÃO IMPLEMENTADA** · Aberta em: 2026-10-08
+
+Inspirada na mecânica de faz de conta com comprador/vendedor de https://materiaisparabrincar.com.br/produto/minhas-lojinhas/, sem copiar cenários ou cartas. Ensaiar situações reais: entrar numa brincadeira, convidar alguém, ouvir “não”, mudar de plano e reparar um mal-entendido. Adulto e criança podem inverter papéis; há respostas possíveis, não uma resposta moralmente “certa”. Não forçar contato visual, fala oral ou exposição social acima do desejado pela criança.
+
+**Fronteira:** PEND-232 entrega cartas para puxar e sustentar conversas; esta ficha é o ensaio de situações com papéis, variação de dificuldade e desfechos. Avaliar um mecanismo compartilhado de cartas em vez de dois produtos isolados. Levar em conta idade, interesse atual, sensibilidade e objetivo relatado, sem converter todo interesse antigo em tema da brincadeira.
+
+**Critério para implementar:** SPEC CRÍTICA se Ayla personalizar/guardar contexto; revisão humana do corpus, adolescentes e crianças não orais, falso positivo, duas crianças, recusa e retomada; uma situação oferecida deve ser executável em poucos minutos, não só bonita no app; teste de valor com conta interna autorizada e prova de publicação/uso real antes de baixa.
+
+---
+
+### PEND-238
+**Conta do meu jeito — narrativa pessoal em pistas acessíveis**
+Bloco: **D · Entregas / Comunicação** · Prioridade: **P2**
+STATUS: **IDEIA A DESENHAR · NÃO IMPLEMENTADA** · Aberta em: 2026-10-08
+
+Inspirada na mecânica de pistas visuais sobre experiência e narrativa de https://materiaisparabrincar.com.br/produto/o-que-eu-fiz-no-final-de-semana/ e https://materiaisparabrincar.com.br/produto/quem-o-que-e-onde/, sem copiar perguntas, imagens ou nomes. A criança monta algo vivido com poucas pistas escolhíveis — lugar, pessoas, acontecimento e o que deseja contar — por apontar, ditar, escrever ou selecionar figuras. Sentimento é opcional; a Ayla não inventa emoção nem exige relato íntimo.
+
+**Antes de criar:** verificar se Histórias existentes cobrem parte da jornada; distinguir história fictícia de relato pessoal, definir consentimento para guardar/compartilhar, edição pela família, destino na escola ou em casa e possibilidade de excluir. A criança deve poder pular qualquer pista e escolher se quer mostrar o resultado a alguém.
+
+**Critério para implementar:** SPEC CRÍTICA por dado comportamental persistente; corpus por idade/modo de comunicação, duas crianças, fato versus inferência, compartilhamento só por ação explícita, URL/permissão conferidas, reabertura/edição/exclusão e falha honesta; QA interno e prova no SHA servido. Não alegar benefício clínico sem evidência própria.
+
+---
+
+### PEND-239
+**Dashboard não mostra os temas que as famílias trazem à conversa com a Ayla**
+Bloco: **E · Analytics / Ayla** · Prioridade: **P2**
+STATUS: **ABERTA · INVESTIGAR E DESENHAR · NÃO IMPLEMENTADA** · Aberta em: 2026-10-11
+
+**Pedido de Karina:** melhorar os indicadores porque a maior parte da demanda chega diretamente à Ayla. O card “Desafios mais recorrentes” em `/admin/comportamento` agrega `diarios.desafio_area` dos últimos 90 dias; “Planos por tema” agrega `planos.tema`. O mesmo dashboard conta mensagens inbound de `ayla_messages`, mas **não classifica seus assuntos**. Portanto esses rankings não respondem “sobre o que as famílias conversam com a Ayla”, nem servem sozinhos para priorizar ou declarar melhora da nova conversa. O painel `/admin/ayla` mede uso/retorno operacional, não frequência por tema nem utilidade por resposta.
+
+**Baseline delimitado:** leitura somente GET em 11/10/2026 **11:32:26 BRT**, janela móvel de 90 dias iniciada em 13/07/2026 11:32:25 BRT, contou 966 registros de diário antes de excluir acessos internos ativos hoje. Depois desse filtro, 428 registros não tinham `desafio_area`; entre os preenchidos, `emocional` teve 118, `comunicacao` 32, `rotina` 29, `escola` 28 e `sono` 27. São **registros de diário, não conversas, nem famílias distintas**; QA sem marca segue misturado, e acesso interno atual não reconstitui a situação histórica. A consulta de planos é de todo o histórico e o campo livre não é taxonomia estável. Não extrapolar estes números para a procura total.
+
+**Investigar/propor, sem alterar agora:** definir unidade e denominador (turno, conversa, família/dia em São Paulo e temas múltiplos), taxonomia ligada aos oito guarda-chuvas sem perder o assunto específico (por exemplo escola + separação), origem do tema (fala livre, áudio transcrito, botão, onboarding, diário), janela, confiança/revisão humana e distinção entre QA, equipe e famílias. Classificar a **demanda trazida pela pessoa** sem imprimir texto/PII nos agregados, sem contar proativas ou respostas da Ayla como pedidos e sem converter tema inferido em fato do Perfil. Mostrar no Admin volume, famílias distintas, tendência, não classificados e amostra auditável com permissão; comparar por tema a qualidade ANTES/DEPOIS com corpus anonimizado e resultado/ajuda percebida em sinal separado. Não usar clique, continuação ou silêncio como aprovação.
+
+**Critério de conclusão:** baseline de conversas com cobertura e erros de classificação revisados; denominadores/QA/fuso documentados; painel autorizado com contagem reprodutível por assunto e tendência; testes para multitema, áudio, duas crianças, assunto novo, repetição e correção; prova de que o recorte serve para comparar a nova Ayla sem expor dados sensíveis. Vincular à PEND-023 (utilidade), PEND-038 (correlação/latência), PEND-185 (rastro de conhecimento) e ao G0/M1.4–M1.8, mas **não** baixar nenhuma delas por esta ficha. A nova conversa ainda não está validada em produção.
+
+---
+
+### PEND-240
+**Registros técnicos da Ayla podem guardar telefone e conteúdo de família**
+Bloco: **F · Segurança / Observabilidade** · Prioridade: **P1**
+STATUS: **ABERTA — CORREÇÃO PARCIAL LOCAL, NÃO PUBLICADA** · Aberta em: 2026-10-11
+
+**Prova estática:** no SHA servido `25e8891`, o webhook e quatro pontos do orquestrador podem imprimir payload, telefone ou texto no stdout; a falha de busca também passa telefone/chave/trecho da fala a `logServerError`. Nenhum log de família real foi aberto. A ficha já existia no worktree da PR 145; esta cópia no checkout principal acrescenta a descoberta em `desconhecido.ts`: o evento `ayla_inbound_desconhecido` guarda `phone`, `chave` normalizada e `preview` do texto em `eventos_app`. O evento `ayla_desconhecido_respondido` guarda a chave; `jaRecebeuOConvite` consulta essa chave para não repetir o convite. Removê-la sem estratégia de compatibilidade pode regredir uma regra de produção.
+
+**Retenção a reconciliar:** `runCleanup` prevê apagar eventos `warn/error/fatal` após 180 dias, mas `apps/web/vercel.json` não agenda `tipo=cleanup` no SHA observado. Se houver agendador externo, o histórico de convite único pode sumir; se não houver, os dados persistidos podem durar além do previsto. É conflito **condicional de código**, não prova de ocorrência. Confirmar agenda e acesso aplicados antes de desenhar substituição da chave; SHA-256 simples de telefone não equivale a anonimização segura.
+
+**Avanço delimitado em 11/10/2026:** [auditoria do worktree isolado](auditorias/ayla-logs-privacidade-2026-10-11.md) registra a retirada local dos dados do console do webhook/orquestrador e do evento de falha de busca, conservando código técnico validado para diagnóstico; **57/57 testes dirigidos**, typecheck e lint sem erros. Não houve commit, CI integrada, deploy ou teste com família. A persistência do contato desconhecido, acesso/retenção efetivos e compatibilidade da deduplicação seguem sem solução/prova; G0 estrito continua aberto. Não atribuir aprovação de privacidade ao patch parcial.
+
+**Complemento local em 12/10/2026, 07:49 BRT:** no mesmo worktree isolado, `desconhecido.ts` deixou de mandar telefone, chave e trecho da fala aos eventos de contagem/erro; o sufixo de identificador ficou restrito a categorias permitidas. O marcador de convite mantém **somente a chave normalizada** em `eventos_app`, gravada diretamente para não imprimi-la também no stdout. A consulta de convite único agora trata `error` devolvido pelo Supabase como falha fechada, sem novo envio. Testes dirigidos de quatro arquivos **48/48**, typecheck, lint dos dois arquivos e `git diff --check` passaram; incluem LID, repetição, erro devolvido e falha do marcador sem dados pessoais. **Não fecha a pendência:** a chave ainda é dado pessoal no banco, não há prova de retenção/acesso em produção, a gravação após envio não é atômica e uma falha nela pode permitir repetição futura. O evento de falha técnica fica observável, mas não corrige sozinho o marcador. Sem commit, CI, SHA novo servido ou WhatsApp real; G0 permanece aberto.
+
+**Reconciliação de 12/10/2026, 08:02 BRT:** foi localizado o branch local, limpo e **não enviado ao GitHub**, `codex/ayla-logs-privados` no commit `c2dad8f`. Ele já contém proposta mais completa: migração **0095**, token HMAC com segredo próprio, reserva única antes do envio, controle de ativação e bloqueio de retorno acidental ao legado. Seus dois testes dirigidos passaram **41/41** nesta conferência, somente com banco/provedor fictícios. Não substituir nem mesclar às cegas o patch isolado anterior: o checkout principal tem alterações locais extensas e o branch foi preparado em outra linha de trabalho. **Faltam** processo e prova de transferência dos convites antigos (nenhum script de backfill foi localizado), confirmação de migração/RLS/grants em banco de QA, configuração/segredo/flag e sequência de rollback, CI da combinação e teste interno permitido. Evento antigo eventualmente purgado não pode ser reconstruído apenas pelo código. A ficha e G0 seguem abertos; não ativar a flag nem declarar convite único garantido em produção.
+
+**Critério de baixa:** nenhum payload bruto, telefone, texto, URL de mídia ou chave equivalente indevida nos logs e eventos desse caminho; preservar a contagem/triagem de LID, o convite único e a capacidade de diagnosticar falha sem expor fala; conferir autorização, retenção e migração de dados antigos; testes de sucesso, erro, repetição e número não pessoal; CI, SHA servido e validação permitida sem conta de família como bancada.
+
+---
+
+### PEND-243
+**Fábrica Inteligente de Atividades — importar, revisar, ilustrar, publicar e recomendar brincadeiras**
+Bloco: **D · Entregas / H · Admin / B · Ayla** · Prioridade: **P1**
+STATUS: **GATE 0 INVESTIGADO · DESENHO E BACKUP PENDENTES · NÃO IMPLEMENTADA** · Aberta em: 2026-10-21
+
+**Pedido de Karina:** criar no Admin existente uma fábrica de atividades em escala. A equipe importa planilha, CSV, texto livre ou uma atividade individual; a IA estrutura e classifica; o Admin permite revisão editorial e aprovação humana; imagens 3D são geradas e aprovadas passo a passo; só então a atividade é publicada numa biblioteca compartilhável e pode ser recomendada pela Ayla. A frente deve servir futuramente à Kolo Escola, mas o MVP é da Kolo Família e não inclui vídeo.
+
+**Nível CRÍTICO:** a jornada combina dado infantil, IA generativa, personagens oficiais, arquivo público, possível custo por imagem, publicação externa, recomendação proativa e continuidade no WhatsApp. `IMPLEMENTADA ≠ PRONTA`: antes de código funcional, o Gate 0 deve produzir mapa técnico do Admin/autorização, tabelas e estados existentes, taxonomia, conhecimentos e recomendações da Ayla, storage, fornecedores de imagem, links públicos e infraestrutura assíncrona. Reusar ou consolidar o que existe; não criar tabelas, fila, segundo agente, memória paralela ou mudança no Core sem causa raiz comprovada.
+
+**Gate 0 concluído em 21/10/2026, somente leitura:** o [mapa técnico](analises/fabrica-atividades-gate0-2026-10-21.md) confirmou peças reaproveitáveis no Admin, Rotinas, Histórias, taxonomia, Ayla, geração de imagens e links. As lacunas estruturais são catálogo/versionamento, importação e duplicidade, separação entre editar/aprovar/publicar, storage público neutro, fila durável e teto técnico de gasto. A estimativa interna atual é de aproximadamente **US$ 0,04 por imagem média**; três atividades com cinco cenas custariam cerca de **US$ 0,60**, sem constituir autorização. Veredito do gate: **PASSOU COM RESSALVAS** para descoberta; implementação continua bloqueada pela PEND-092, desenho da SPEC/taxonomia/papéis, referências oficiais de Laura e Theo e autorização de gasto.
+
+**Decisões de produto de Karina em 21/10/2026:**
+
+- A família encontrará a entrada em **`Lúdico > Brincadeiras`**. O acervo é
+  uma biblioteca geral: mostra somente atividades publicadas, organizadas por
+  **tema** e pertinentes à **idade** da criança selecionada. Interesses,
+  histórico e outras características pessoais **não escondem nem exibem**
+  itens do catálogo; famílias com crianças da mesma idade veem o mesmo acervo.
+- A atividade canônica permanece genérica. Na página autenticada, a Ayla pode
+  acrescentar um box **`Para fazer com <nome da criança>`**, usando contexto
+  permitido daquela criança somente quando houver ajuda concreta. Esse box
+  não tem cinco campos obrigatórios: pode trazer uma única dica, várias dicas,
+  informar que a brincadeira funciona como está ou nem aparecer. Não inventa
+  dificuldade para preencher modelo, não diagnostica, não altera a atividade
+  oficial e nunca aparece no link público.
+- Uma brincadeira totalmente criada pela Ayla para uma criança é um artefato
+  privado e separado. Pode usar interesses e contexto, mas **não entra
+  automaticamente** no banco geral; publicação exige o mesmo processo
+  editorial das demais atividades.
+- A Ayla pode enviar o link permanente de uma atividade publicada quando o
+  pedido ou a conversa indicar o **tema** e houver correspondência com a
+  **idade**. A mensagem informa nome, motivo simples, tempo aproximado e link.
+  Ao abrir autenticada, a família vê o box pessoal se ele for pertinente; o
+  link em si não carrega nome, perfil ou identificador sensível da criança.
+- A planilha e o Google Drive podem ser a origem editorial, mas a plataforma
+  não deve exibir imagens por link do Drive. Texto e imagens aprovados são
+  copiados para o armazenamento controlado da Kolo, vinculados pelo ID estável
+  da atividade e pelo número da cena. O MVP deve aceitar envio manual por
+  atividade e lote conferível; integração direta com Drive é conveniência
+  posterior, não portão para começar.
+- O quinto momento é **encerramento natural**, não comemoração obrigatória. A
+  criança não precisa sorrir, bater palmas, falar, imitar, concluir uma tarefa
+  ou apresentar flapping. Cada atividade pode ter menos ou mais de cinco cenas
+  quando isso explicar melhor a brincadeira.
+
+**Decisão de prioridade em 22/10/2026 — antes da Black Friday:** suspender a
+produção de imagens e não abrir a biblioteca às famílias nesta fase. O primeiro
+incremento útil, se autorizado após os portões, é um catálogo textual interno,
+organizado por tema e idade, visível apenas no Admin e consultável pela Ayla.
+A Ayla usa somente itens aprovados para compor a resposta; enquanto a página da
+família estiver fechada, não envia link para ela nem promete imagem. O
+visualizador, imagens, compartilhamento e box pessoal ficam para etapa posterior.
+Isto reduz custo e escopo, mas não elimina PEND-092 para persistência estrutural,
+nem PEND-208/225 para provar seleção, qualidade e formato. Descoberta e desenho
+podem continuar; implementação não deve competir com o caminho crítico da
+Black Friday.
+
+**Primeira entrega visível, sem furar o portão do backup:** pode existir um
+protótipo inerte, atrás do acesso administrativo, com dados de demonstração e
+sem nova tabela, escrita em produção, publicação, geração paga ou fiação com o
+WhatsApp. Ele deve mostrar a navegação `Lúdico > Brincadeiras`, temas, filtro
+por idade, card de atividade, sequência de cenas e exemplos do box opcional.
+Esse protótipo serve para Karina aprovar a experiência; não vale como
+funcionalidade implementada nem como produção validada. A persistência real,
+importação em massa e publicação continuam bloqueadas pela PEND-092.
+
+**Protótipo inerte preparado localmente em 22/10/2026 — NÃO PUBLICADO:** foi
+criada a rota administrativa `/admin/fabrica/brincadeiras`, com cinco exemplos
+textuais fixos, filtros combináveis de tema, idade e estado, detalhe de
+materiais/passos e avisos explícitos de que nada está no banco, na Ayla ou para
+famílias. Não há escrita, importação, modelo, storage, publicação ou envio no
+caminho. A seleção pura e a fronteira inerte passaram em 7 testes; typecheck
+passou. O build local chegou ao Next/Webpack, mas não concluiu porque o ambiente
+não conseguiu validar o certificado ao buscar Google Fonts; isso não é prova
+de build verde. Nenhum deploy foi feito. O modelo editorial em XLSX também foi
+gerado e conferido visualmente, com 001–005 como referências, passos separados,
+15 temas oficiais, controle de qualidade e campos reservados à aprovação
+humana. A integração real continua bloqueada pela PEND-092 e pela prova de
+seleção/qualidade da PEND-208.
+
+**Contrato local de seleção da Ayla preparado em 23/10/2026 — NÃO LIGADO ÀS
+CONVERSAS:** foi criada uma regra pura que só aceita atividade `publicada`,
+filtra por tema e idade, prioriza o tema principal e mantém interesses e demais
+dados pessoais fora do filtro do catálogo. O bloco de referência preserva a
+atividade canônica, permite adaptação curta somente quando útil, aceita ausência
+de adaptação e, enquanto a página familiar estiver fechada, manda entregar o
+conteúdo na conversa sem link e sem prometer imagem. Rascunho e conteúdo apenas
+aprovado não chegam à Ayla. A seleção passou em 6 testes próprios; junto à
+prévia do Admin e à frente Black Friday, a bateria dirigida passou **29/29** e
+o typecheck passou. Não há consulta ao banco, chamada de modelo, fiação no
+orquestrador, publicação ou envio. A integração real aguarda catálogo
+persistido/publicado, PEND-092 e prova de qualidade das PEND-208/225.
+
+**Sequência obrigatória da missão:**
+
+1. **Gate 0 — descoberta e arquitetura:** mapear componentes reutilizáveis, estado atual e riscos; entregar proposta curta, fases do MVP, custo, rollback e SPEC CRÍTICA P1–P8 antes de alterar comportamento.
+2. **Gate 1 — personagens oficiais:** área `Admin > Fábrica > Personagens`, referências versionadas, conjuntos, padrão e troca confirmada. Conjunto inicial proposto: `familia_laura_theo_v1`. Laura é adulta; Theo tem cerca de 5 anos, não fala e seu flapping aparece como movimento natural, nunca como algo a corrigir. A identidade visual exige revisão humana; o provedor não pode ser tratado como garantia.
+3. **Gate 2 — importação em massa:** preservar o original, detectar duplicatas, exibir prévia e separar válidas, incompletas e duplicadas; processar em lotes pequenos, retomáveis e idempotentes, com ID permanente e sem publicação automática. Estados mínimos vão de `Importada` e `Aguardando estruturação` a `Publicada` ou `Erro`, incluindo revisão, conteúdo aprovado e produção/revisão de imagens.
+4. **Gate 3 — Preparar com IA:** produzir identidade, execução e classificação estruturadas; usar taxonomia oficial, permitir múltiplas habilidades, registrar critérios de recomendação e acessibilidade, e nunca inferir diagnóstico. Antes da escala, validar esquema, tags e uma amostra humana.
+5. **Gate 4 — sequência ilustrada:** ensinar a atividade completa, normalmente em convite, preparação, demonstração, participação e encerramento natural, sem forçar cinco cenas quando outra quantidade explicar melhor. Cada passo guarda texto, fala sugerida, descrição/prompt de imagem, referências e estado. Não exigir toque, fala oral, contato visual, sorriso, imitação ou comemoração.
+6. **Gate 5 — revisão editorial:** permitir edição, reestruturação, aprovação individual ou em lote e histórico de versões. Nenhuma imagem é gerada antes da aprovação humana do conteúdo.
+7. **Gate 6 — imagens 3D:** estilo animação familiar cinematográfica, uma ação por cena, legível no celular e sem texto embutido. Aceitar imagem aprovada produzida fora da plataforma e copiada do fluxo editorial para o storage da Kolo, além de eventual geração interna. Antes de qualquer geração paga, mostrar quantidade, fornecedor, custo estimado e teto; permitir piloto, lote escolhido, pausa, retomada, retry e regeneração unitária. **Nenhuma chamada paga sem autorização explícita** e nenhuma regeneração automática de imagem aprovada. Se não houver provedor compatível com referências, registrar a limitação e manter disponível o abastecimento manual.
+8. **Gate 7 — biblioteca, visualizador e compartilhamento:** criar `Lúdico > Brincadeiras`, com criança selecionada, temas e catálogo filtrado somente por idade, além de experiência responsiva com progresso, imagem, instrução, Voltar, Próximo, adaptação opcional, Compartilhar e conclusão/feedback opcional. Link público permanente exibe só a atividade geral e não contém PII nem dado da criança; o box `Para fazer com <nome>` e o registro de uso exigem autenticação e alvo inequívoco.
+9. **Gates 8 e 9 — Ayla, link e adaptação:** reutilizar a IA, conhecimento e memória existentes; recomendar somente atividades publicadas compatíveis com o tema do pedido/conversa e a idade, explicando nome, motivo, tempo, link e convite de retorno. Interesses não filtram o banco geral. Depois da abertura autenticada, a Ayla decide se existe uma observação pessoal realmente útil e, só então, produz o box mínimo necessário. Brincadeira nova e totalmente personalizada é privada, separada do catálogo e não publicada automaticamente. Toda personalização deve indicar corretamente a criança, admitir ausência de dica, evitar diagnóstico e nunca atualizar o perfil por inferência.
+10. **Gate 10 — prova:** cobrir importação, duplicatas, estruturação, tags, aprovação, geração/persistência, permissões do Admin, visualizador, compartilhamento, recomendação, adaptação, privacidade, acessibilidade e mobile. Primeiro simulação interna e contas autorizadas; sem WhatsApp real, cobrança, dado de família ou publicação em produção sem autorização e evidência no SHA servido.
+
+**Dependências e fronteiras:** PEND-092 continua portão para qualquer migração ou mudança estrutural; PEND-109 é a referência para lote, fila gradual, pausa, idempotência e prevenção de duplicidade; PEND-208 e PEND-225 cobrem profundidade/repertório da Ayla; PEND-218, PEND-232, PEND-233 e PEND-235 a PEND-238 devem ser auditadas para reaproveitar experiências, componentes e conteúdo em vez de abrir produtos paralelos. Esta frente não deve disputar o caminho crítico da Black Friday: descoberta isolada pode avançar, mas implementação, custo externo e publicação respeitam os gates comerciais e operacionais já abertos.
+
+**Insumos a formalizar:** referências visuais de Laura e Theo já foram mostradas na conversa e usadas em um piloto externo, mas ainda precisam ser confirmadas e armazenadas como arquivos oficiais versionados no fluxo da Kolo. Não podem ser substituídas por busca na internet ou aproximação. O catálogo editorial em revisão também precisa de uma fonte congelada: o arquivo original é preservado, e somente atividades explicitamente aprovadas entram na importação.
+
+**Critério de conclusão:** todos os gates acima têm evidência rastreável; SPEC CRÍTICA aprovada; importação idempotente e revisável; aprovação humana antes de imagem/publicação; referências versionadas; gasto externo autorizado e limitado; privacidade e autorização comprovadas; visualizador encontrável e utilizável no celular; Ayla recomenda somente o que está publicado, sem redundância nem motor paralelo; falhas, pausa, retomada, rollback e “o que acontece amanhã” estão definidos; testes, CI, health, SHA servido e QA real autorizado passam. Build local ou atividade bonita isolada não encerram a ficha.
+
+---
+
+### PEND-244
+**Simulação da Ayla no Admin — conversar e copiar**
+Bloco: **H · Admin / B · Ayla / E · Feedback** · Prioridade: **P1**
+STATUS: **BASE EXISTENTE LOCALIZADA · COMPLEMENTOS NÃO IMPLEMENTADOS** · Aberta em: **2026-11-20**
+
+**Pedido de Karina:** ter no Admin um lugar simples para simular tanto a
+conversa gratuita que nasce na nova home quanto a experiência da Ayla para
+famílias assinantes. Karina observa o que aconteceu e traz o trecho ou o
+problema para esta frente de engenharia, onde a melhoria é registrada,
+implementada e testada.
+
+**Jornada mínima aprovada:** abrir a simulação; escolher `Demonstração da home`
+ou `Ayla assinada`; conversar; copiar a conversa ou o trecho relevante. Não
+haverá, na primeira versão, formulário para marcar resposta ruim, classificar o
+problema, registrar melhoria, atribuir responsável ou comparar versões. Isso só
+volta se o uso real provar necessidade.
+
+**Fronteiras obrigatórias:** o laboratório não cria um segundo prompt, outro
+orquestrador ou memória paralela. Deve exercitar, com versão identificável, o
+mesmo contrato do fluxo que pretende avaliar e identificar a versão simulada.
+A simulação nunca altera automaticamente produção, conhecimento, prompt ou
+regra da Ayla. Não
+usar família real, enviar WhatsApp/e-mail, cobrar, criar conta ou misturar
+dados de demonstração com o Perfil/Kolo Vivo. Chamadas externas e custo
+precisam estar explícitos, limitados e desligáveis.
+
+**Decisão de acesso em 20/11/2026:** o limite público de uma demonstração por
+número verificado não se aplica ao Laboratório autenticado. Karina pode simular
+quantas vezes precisar e trazer o caso para implementação nesta frente de
+engenharia. A exceção é por permissão
+administrativa e identidade de QA, nunca por uma lista pública de telefones;
+essas simulações ficam separadas das métricas e cotas de visitantes.
+
+**Investigação em 20/11/2026:** `/admin/inteligencia` já exige acesso
+administrativo, mantém a conversa multiturno apenas na memória da aba, usa o
+mesmo `responderExperimental`, os mesmos renderizadores de Web/WhatsApp e não
+grava conversa, não altera memória e não envia mensagem. Já possui `Nova
+conversa`, versão identificável e métricas separadas como `ayla_simulador`.
+Assim, não será criado outro laboratório. A primeira entrega acrescenta apenas
+o modo `Demonstração da home` e uma ação simples para copiar a conversa ou um
+trecho; a experiência assinada continua no modo atual. Retenção de transcrição
+de QA deixa de ser requisito da primeira versão porque não haverá histórico
+persistido: Karina copia somente o caso que decidir trazer para a engenharia.
+
+**Antes de implementar:** consolidar no simulador existente a arena de
+qualidade e as bancadas das PEND-208/225, sem abrir outra ferramenta. O
+simulador deve aceitar casos artificiais e anonimizados, inclusive
+duas crianças, pouco contexto, assunto combinado, pedido de brincadeira,
+historinha, orientação, crise e fora de escopo.
+
+**Critério de conclusão:** entrada encontrável no Admin; seleção inequívoca do
+fluxo e versão; simulação ponta a ponta sem efeito externo; conversa fácil de
+copiar; repetição livre; histórico auditável sem PII indevida; testes de
+permissão, isolamento, custo e falha; corpus mínimo
+aprovado; e prova de que a correção validada no laboratório alcança o fluxo
+real correspondente sem regressão. Build ou conversa bonita isolada não baixa
+a ficha.
+
+---
+
+### PEND-245
+**Autismo em Sintonia na home — episódios, sugestões e atualização semanal**
+Bloco: **E · Conteúdo / H · Integrações / Landing** · Prioridade: **P2**
+STATUS: **PROTÓTIPO VISUAL · INTEGRAÇÃO NÃO IMPLEMENTADA** · Aberta em: **2026-11-20**
+
+**Pedido de Karina:** apresentar na nova home o programa `Autismo em Sintonia`,
+da Rádio Vibe Mundial, permitir que famílias sugiram temas, oferecer acesso aos
+episódios e convidar a seguir Instagram e YouTube da Kolo. O destaque do tema
+mais recente deve poder se atualizar semanalmente, preferencialmente às
+segundas-feiras.
+
+**Decisão de posicionamento em 20/11/2026:** o programa faz sentido na home
+como prova de autoridade, continuidade de conteúdo e convite para acompanhar a
+Kolo, mas não como mensagem principal nem como uma seção grande que interrompe
+o funil. Na primeira publicação, deve aparecer de modo compacto perto do fim,
+dentro de `Conteúdos da Kolo`, junto aos acessos para Instagram, YouTube e
+podcast. O hero, a degustação e a assinatura permanecem como direção central.
+O formulário de sugestão de tema e a atualização automática semanal podem ser
+entregues depois, sem bloquear a troca da landing.
+
+**Baseline confirmado nesta rodada:** a grade pública da Rádio Vibe Mundial
+lista `AUTISMO EM SINTONIA`, com locução de Karina Koloszuk; o canal oficial da
+rádio no YouTube foi localizado; o Instagram já usado no produto é
+`@kolo.inclusao`. Karina confirmou em 20/11/2026 que o YouTube oficial da Kolo
+é `@kolo.inclusao`, com destino `https://www.youtube.com/@kolo.inclusao`.
+Karina confirmou em 20/11/2026 o programa oficial no Spotify, em
+`https://open.spotify.com/show/0MAZFAj9KbGemlXDZ1vKQF`. O link foi ligado
+somente na prévia local da landing; não houve publicação. A fonte oficial para
+ingerir automaticamente os episódios ainda precisa ser definida e aprovada.
+
+**Proposta técnica:** ingerir metadados somente de uma fonte oficial aprovada
+(API/RSS do YouTube ou feed de podcast), filtrar a série por identificador
+estável em vez de busca textual solta, guardar título, data, imagem, URL,
+plataforma e estado editorial, e atualizar em job idempotente semanal. Episódio
+novo entra como rascunho quando o filtro for incerto; a home mantém o último
+destaque aprovado se a fonte falhar. Sugestão de tema exige destino, aviso de
+privacidade, antispam, consentimento/canal de resposta separados e estado de
+moderação — não vira pauta nem contato comercial automaticamente.
+
+**Critério de conclusão:** links oficiais confirmados; fonte e identificador da
+série aprovados; job semanal observável e idempotente; fallback para último
+episódio válido; revisão de título/capa/link; formulário com destino, proteção,
+retenção e resposta a falha; acessibilidade e mobile; nenhum episódio, sugestão
+ou contato publicado/enviado por engano; QA e autorização antes de produção.
+
+---
+
+### PEND-246
+**Canal Kolo Família em Pílulas — retomar com chip dedicado**
+Bloco: **G · Comercial / E · Analytics / Landing** · Prioridade: **P2**
+STATUS: **ADIADA POR KARINA · FORA DO LANÇAMENTO** · Aberta em: **2026-11-20**
+
+**Pedido de Karina:** convidar mães e pais, logo depois do hero, para o grupo
+gratuito de WhatsApp `Kolo Família em Pílulas`, repetir o CTA no fim da página
+e manter um botão flutuante no celular. O clique deve abrir nova aba e ser
+medido como `click_grupo_whatsapp` quando houver analytics.
+
+**Decisão posterior em 20/11/2026:** depois de avaliar a exposição de números em
+grupos e comunidades, Karina decidiu deixar o canal para mais adiante, quando
+tiver um chip dedicado da Kolo. O protótipo local, seus três CTAs, o placeholder
+e o componente de clique foram retirados da landing; nada chegou a produção.
+
+**Critério para retomar:** Karina confirma o chip dedicado; canal e responsável
+operacional definidos; privacidade e moderação revistas; convite oficial
+fornecido; nova copy aprovada. Até lá, a landing não promete nem oferece o canal.
+
+---
+
+### PEND-247
+**Nova landing Kolo Família — lançar em 01/12/2026 e substituir a Base44**
+Bloco: **G · Comercial / H · Entrega / E · SEO** · Prioridade: **P0**
+STATUS: **IDENTIDADE IMPLEMENTADA LOCALMENTE · MIGRAÇÃO NÃO APLICADA · INTEGRAÇÕES PENDENTES** · Aberta em: **2026-11-20**
+
+**Meta confirmada por Karina:** colocar a nova landing em
+`www.kolofamilia.com.br` em **1º de dezembro de 2026**. Até a aprovação final,
+o domínio continua apontando para a landing atual. Na virada, a nova experiência
+substitui integralmente a Base44; nenhuma página da Base44 precisa ser mantida.
+Não alterar DNS, domínio ou produção sem autorização expressa de Karina.
+
+**Nova ordem de produto confirmada em 20/11/2026:** antes de trocar preço,
+trial, campanha ou produção, Karina quer validar em uma prévia a experiência da
+família já assinante. A direção é começar por um menu curto em que a própria
+pessoa escolhe o que quer fazer, permitir criar e consultar combinados e pedir
+lembretes concretos (por exemplo, “todo dia às 10h”), e fazer a Ayla executar o
+pedido escolhido em vez de empurrar uma jornada padrão igual para todos. Um
+lembrete só pode ser confirmado depois de existir como agendamento real com
+horário, frequência, fuso, canal, pausa e cancelamento; texto do modelo não é
+prova de ação. Essa prévia não altera dados nem dispara WhatsApp. Depois da
+aprovação visual, a condução passa pelo simulador e por QA isolado. Somente
+quando Karina estiver satisfeita entram no mesmo pacote comercial: novo preço,
+fim dos dias grátis para novas entradas, retirada da Black Friday, checkout e
+publicação com rollback. Famílias e trials já existentes exigem plano de
+transição separado; não serão cortados silenciosamente.
+
+**Modelo comercial confirmado:** não oferecer teste de vários dias, trial ou
+acesso temporário gratuito ao produto. A entrada gratuita é uma única
+degustação na Web, de até 20 minutos e sobre um assunto, liberada uma vez por
+número de celular confirmado. Depois de experimentar valor, a pessoa recebe a
+oferta para assinar e pagar; não existe assinatura ou cobrança automática. Toda
+copy antiga de `7 dias grátis`, `15 dias grátis`, `começar grátis` ou equivalente
+deve desaparecer da nova jornada, FAQ, metadados e dados estruturados.
+
+**Aprovação visual provisória em 20/11/2026:** depois de revisar a landing
+completa na prévia lateral, inclusive no celular e após o ajuste de foco das
+três imagens do bloco lúdico, Karina respondeu `aprovada por hora`. Essa
+aprovação permite seguir para o passo 2, mas não congela a versão, não autoriza
+publicação e não substitui o aceite final da virada de domínio.
+
+**Investigação do cadastro real em 20/11/2026:** a Kolo já possui geração
+criptográfica de código de seis dígitos, validade de dez minutos, cinco
+tentativas, três reenvios, cooldown, comparação em tempo constante e envio pelo
+WhatsApp. A implementação atual, porém, usa `family_account_id` como identidade
+e a tabela `verificacoes_whatsapp` exige uma conta de família. Ela não pode ser
+chamada diretamente pela degustação pública, porque a SPEC proíbe criar conta,
+trial, membro ou perfil para uma visitante. Será reutilizado o mecanismo e suas
+regras, não essa semântica. O limite em memória de endpoints públicos também
+não basta para garantir um uso entre instâncias: uso único e concorrência
+precisam de reserva e restrição duráveis no banco. `responderExperimental`
+também exige contexto de uma família; a conversa pública precisa de uma entrada
+controlada que use o mesmo núcleo e contrato da Ayla sem consultar nem escrever
+dados de família.
+
+**Solução mínima proposta para os itens 4–6:** uma sessão pública opaca e
+durável guarda os dados declarados, o telefone normalizado, o desafio e o estado
+da degustação; o código continua protegido no servidor; uma operação atômica
+confere posse, uso anterior e concorrência sem revelar se o número já existe na
+Kolo; e o navegador recebe somente um token de sessão, nunca o código ou uma
+chave de família. O Admin reutiliza `/admin/inteligencia` e não toca nessa cota.
+OTP, preparação e falha antes da primeira resposta útil não consomem o uso. A
+primeira resposta útil reserva o uso; depois disso a mesma sessão pode retomar
+somente o tempo restante, e uma nova sessão do mesmo número não abre outra
+degustação. Esta regra ainda depende de aprovação expressa de Karina antes de
+virar código funcional.
+
+**Implementação local autorizada em 20/11/2026:** Karina aprovou a regra acima.
+A migração `0098_demonstracao_publica_identidade.sql` cria uma linha isolada
+por telefone normalizado, sem vínculo com `family_accounts`; usa lock e índice
+único para concorrência, mantém limites duráveis de tentativas/reenvios, permite
+retomar somente o tempo restante e expõe RPCs apenas ao `service_role`. O
+servidor usa HMAC para telefone e código, token opaco em cookie `httpOnly`,
+validação de origem, limite adicional por IP e resposta `no-store`. Nome e
+e-mail são apenas declarados; somente o WhatsApp recebe código. A integração
+está fail-closed por `NOVA_HOME_DEMO_REAL_ENABLED=false` e exige
+`DEMONSTRACAO_OTP_SECRET` com pelo menos 32 caracteres. Esse segredo se torna
+parte da identidade estável do número e não pode ser trocado sem plano de
+backfill, ou o mesmo telefone ganharia outra chave. A migração não foi aplicada,
+nenhuma mensagem real foi enviada e nada foi publicado.
+
+**Prova local desta fatia:** 23 testes dirigidos passaram cobrindo a landing,
+normalização, HMAC, reserva antes do envio, cooldown, falha do provedor,
+confirmação, retomada, bloqueio de novo uso, RLS/grants e gate desligado. O
+TypeScript passou sem erros. A conversa real, o consumo efetivo pelo primeiro
+valor, retenção/anonimização, resumo e provedores ainda não foram validados; por
+isso o item 4 existe no código, mas não está pronto para ativação.
+
+**Ordem oficial de execução — concluir um item antes de abrir o seguinte:**
+
+1. **Aprovar a landing visual completa no celular.** Fechar hero com a imagem
+   original centralizada, copy curta aprovada, cores, movimento sutil, foco das
+   imagens, respiro entre seções, ordem dos blocos, ecossistema e CTAs. Nada de
+   integração real antes de Karina aprovar esta base visual.
+2. **Fechar os insumos externos da landing.** Conferir o link oficial do
+   podcast/Spotify e os arquivos finais de Manu e Mario. Instagram e YouTube da
+   Kolo usam `@kolo.inclusao`. O canal `Kolo Família em Pílulas` foi adiado e
+   saiu do lançamento; nenhum link faltante é inferido.
+3. **Concluir links, mídias e captações simples.** Ativar Instagram, YouTube,
+   podcast e sugestão de tema com destinos, consentimento,
+   antispam, estados de sucesso/erro e medição sem PII. A atualização semanal
+   automática dos episódios continua na PEND-245 e não bloqueia a publicação
+   inicial se os links estáticos estiverem corretos.
+4. **Transformar o cadastro visual da degustação em fluxo real.** Captar nome,
+   e-mail, WhatsApp e assunto; nome e e-mail são declarados, sem confirmação;
+   enviar e validar código somente no WhatsApp; separar aceitação da
+   entrega do resumo do consentimento opcional para novidades e ofertas; impedir
+   enumeração, abuso e segundo uso indevido. Uma demonstração concluída bloqueia
+   novo teste público do mesmo número verificado; QA administrativo autenticado
+   é ilimitado, auditado e separado da cota e das métricas de visitantes.
+5. **Ligar a conversa Web à Ayla real.** Usar o mesmo núcleo da Ayla, sem prompt,
+   memória ou orquestrador paralelo; manter foco no assunto escolhido; perguntar
+   idade, comunicação, contexto, interações e gatilhos somente quando necessário;
+   trabalhar hipóteses como hipóteses; sugerir orientação, brincadeira,
+   historinha personalizada ou recurso visual quando fizer sentido.
+6. **Concluir a experiência de até 20 minutos.** Controlar início, tempo,
+   interrupção, retomada, expiração e falha; encerrar com orientação legível,
+   títulos, respiro e bullets quando úteis; perguntar se a pessoa consegue colocar
+   em prática e o que achou.
+7. **Entregar resumo, avaliação e conversão paga.** Mostrar o resumo na tela e
+   enviá-lo aos canais aprovados; colher notas de 0 a 5 para rapidez, compreensão,
+   sugestão e orientação; apresentar a assinatura como continuidade para os
+   desafios do dia a dia; levar ao checkout sem novo período grátis.
+8. **Fechar privacidade, segurança e operação.** Aprovar retenção e exclusão de
+   conversa, telefone e e-mail; falha que consome ou não o uso; tratamento de
+   pessoa já assinante; consentimento comercial; políticas, limites profissionais,
+   logs, custos, suporte e rollback.
+9. **Preparar descoberta e medição.** Implementar SEO técnico e editorial,
+   dados estruturados, metadados sociais, sitemap, robots, canonical, desempenho,
+   acessibilidade, analytics do funil e leitura clara por buscadores e agentes de
+   IA. A prévia permanece `noindex` até a virada aprovada.
+10. **Executar QA e aceite final.** Testar celular e desktop, navegadores,
+    links, formulários, OTP, conversa, tempo, resumo, consentimentos, checkout,
+    SEO, acessibilidade, desempenho e falhas com dados fictícios; sem disparar
+    WhatsApp, e-mail ou cobrança real fora de validação explicitamente autorizada.
+11. **Substituir a Base44 com rollback pronto.** Fazer backup, congelar a versão
+    aprovada, configurar domínio e redirects necessários, publicar, comprovar o
+    SHA servido e manter retorno rápido à landing anterior se houver falha. Este
+    passo exige o `aprovado` final de Karina.
+12. **Acompanhar o dia seguinte e evoluir.** Monitorar disponibilidade, erros,
+    abandono e conversão; corrigir somente com evidência. Depois do lançamento,
+    priorizar o Laboratório da Ayla da PEND-244 e a automação editorial da
+    PEND-245 sem misturá-los ao caminho crítico do dia 1º.
+
+**Portão adicional antes dos itens comerciais e da virada:** prototipar e
+aprovar a nova entrada da experiência assinada: `Ajuda para um desafio`,
+`Criar algo para a criança`, `Combinados e lembretes` e `Acompanhar o que já
+fizemos`. A redação e a quantidade de escolhas ainda serão validadas no celular;
+o objetivo é uma tela com uma decisão principal, não outro painel cheio de
+atalhos. A data de virada precisa ser reavaliada depois desse aceite, porque a
+meta agora inclui landing e experiência interna, não apenas a home pública.
+
+**Dependências ligadas:** PEND-244 (laboratório e melhoria contínua), PEND-245
+(Autismo em Sintonia e atualização semanal), PEND-246 (grupo de WhatsApp),
+PEND-125 (entrega de e-mail), PEND-127 (atribuição) e a SPEC
+`docs/specs/nova-home-demonstracao-ayla-SPEC.md`. A automação semanal e o
+laboratório completo são pós-lançamento; os links corretos, a degustação real,
+o checkout, a segurança, o SEO e o QA são portões do lançamento.
+
+**Critério de conclusão:** os itens 1 a 11 têm evidência; Karina aprovou o
+visual e a virada; não existe copy nem comportamento de trial na nova jornada;
+degustação, resumo, avaliação e checkout funcionam ponta a ponta; segurança,
+privacidade, acessibilidade, mobile, SEO, analytics, fallback e rollback foram
+provados; `www.kolofamilia.com.br` serve a nova versão aprovada; a Base44 não
+recebe tráfego dependente; e o acompanhamento do item 12 está ativo. Preview,
+build local ou publicação sem prova não encerram a ficha.
+
+---
+
+### PEND-248
+**Revisão das páginas internas da Kolo Família — clareza, menos texto e mais direção**
+Bloco: **D · Experiência / A · Condução / H · Entrega** · Prioridade: **P1**
+STATUS: **PEDIDO REGISTRADO · INVENTÁRIO NÃO INICIADO** · Aberta em: **2026-11-20**
+
+**Pedido de Karina:** depois de fechar a nova landing, revisar também as páginas
+internas da Kolo Família para aumentar a clareza, retirar excesso de texto e
+dar mais direção. A experiência deve ajudar a mãe a entender rapidamente onde
+está, o que encontra ali e qual é o próximo passo mais importante.
+
+**Primeira experiência a prototipar:** a entrada da família deixa de presumir
+uma jornada única e oferece um menu curto orientado pela intenção do momento:
+ajuda para um desafio; criação de brincadeira, história ou rotina visual;
+combinados e lembretes; acompanhamento do que já foi feito. `Combinados e
+lembretes` mostra ativos, permite criar um horário/frequência e oferece pausar,
+editar ou cancelar. A prévia inicial é inerte; a implementação real exige
+persistência conferida, fuso, consentimento do canal, deduplicação, cadência,
+falha de envio e prova de cancelamento. A Ayla nunca responde “vou lembrar” se
+o agendamento não foi gravado com sucesso.
+
+**Princípio de produto:** cada tela deve ter uma finalidade reconhecível, uma
+ação principal e linguagem curta o suficiente para ser lida no celular. Texto
+que repete o título, antecipa explicações que a interface já demonstra ou oferece
+muitas direções ao mesmo tempo deve ser removido, consolidado ou levado para
+ajuda contextual. Simplificar copy não autoriza remover informação de segurança,
+consentimento, cobrança, privacidade ou acessibilidade.
+
+**Ordem da revisão:**
+
+1. inventariar todas as rotas internas realmente acessíveis à família, seus
+   estados vazios, carregamentos, erros e versões mobile;
+2. ordenar pelas jornadas mais importantes: entrada/onboarding, home interna,
+   escolha da criança, conversa com a Ayla, recursos/artefatos, assinatura,
+   pagamento, perfil e ajuda;
+3. congelar screenshots e copy atuais como baseline antes de alterar;
+4. definir para cada tela: pergunta da mãe, resposta da tela, ação principal,
+   ações secundárias e informação que pode sair;
+5. propor e aprovar uma tela por vez, começando pela jornada de maior uso ou
+   abandono, sem reforma visual ampla e simultânea;
+6. implementar reutilizando componentes e padrões aprovados na nova landing;
+7. testar regras de negócio, mobile, acessibilidade, estados de falha, links,
+   descoberta e regressão da jornada correspondente;
+8. medir se a mudança reduziu dúvida, abandono ou tempo até a ação principal.
+
+**Fronteiras:** não trocar regras da Ayla, assinatura, cobrança, permissões ou
+memória sob o nome de `limpeza visual`; não retirar avisos obrigatórios; não
+revisar todas as telas num único lote; não copiar a landing para dentro do
+produto quando o objetivo da tela interna for executar uma tarefa. Achado
+funcional vira pendência própria, não correção silenciosa.
+
+**Critério de conclusão:** inventário completo e priorizado; baseline por rota;
+uma finalidade e ação principal por tela; copy aprovada; estados mobile, vazio,
+carregando e erro cobertos; informações obrigatórias preservadas; testes e QA
+passam; mudanças publicadas e validadas uma a uma; e existe evidência de mais
+clareza ou menor atrito. Uma tela bonita isolada não baixa a ficha.
+
+---
+
+**Próximo ID livre neste working tree: PEND-249.** PEND-241 já está reivindicada pela PR #145 (`codex/ayla-g0-instrumentacao`) para os testes antigos de contexto/provider da CI; PEND-242 está reivindicada no commit `d7d18cb` do branch `codex/ayla-privacidade-g0`; PEND-243 é a Fábrica Inteligente de Atividades, PEND-244 é o Laboratório da Ayla no Admin, PEND-245 é a integração editorial do Autismo em Sintonia, PEND-246 é a prova publicada do grupo Kolo Família em Pílulas, PEND-247 é o lançamento da nova landing e PEND-248 é a revisão das páginas internas da Kolo Família. PEND-227 a PEND-231 já são usadas em outras frentes/worktrees e precisam ser integradas. PEND-024/025, PEND-202 e a migração 0076 continuam reservadas conforme as notas anteriores. Conferir novamente `origin/main` e branches ativos antes de publicar para evitar colisão.
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.

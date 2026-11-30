@@ -1,5 +1,25 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ordenarPorAderencia } from "./aderencia";
+import { blocoEscola, type ConhecimentoEscola } from "./escola";
+
+export type GuiaDeTeste = {
+  /** Relação funcional curta, sustentada editorialmente. */
+  mecanismo: string;
+  /** Efeito concreto a procurar após a ação já existente na BP. */
+  observar: string;
+  interpretar: {
+    se_melhorar: string;
+    se_nao_mudar?: string;
+  };
+  /** Condição de não uso ou limite de segurança/editorial. */
+  limite?: string;
+  /** Auditoria interna: nunca é enviada ao modelo nem à família. */
+  proveniencia: readonly {
+    documento: string;
+    secao: string;
+    origem: "pos" | "edu_familia";
+  }[];
+};
 
 /**
  * RECUPERAÇÃO DE REPERTÓRIO — a Camada 2, uma fonte só para os dois canais.
@@ -50,6 +70,8 @@ export type BoaPraticaRecuperada = {
    * Não é para ser dita à família: é para a Ayla saber contra o que fala.
    */
   crenca_adulto: string | null;
+  /** Nulo preserva a ficha e o contexto exatamente como eram antes. */
+  guia_de_teste?: GuiaDeTeste | null;
 };
 
 type Linha = {
@@ -62,6 +84,7 @@ type Linha = {
   passos_praticos: unknown;
   atividades_praticas: unknown;
   crencas_adulto: unknown;
+  guia_de_teste: unknown;
   skills_relacionadas: unknown;
   tags: unknown;
   peso_relevancia: number | null;
@@ -98,6 +121,48 @@ const lista = (v: unknown): string[] => {
   }
   return [];
 };
+
+const textoCurto = (v: unknown): string | null =>
+  typeof v === "string" && v.trim() ? v.trim() : null;
+
+/** Só aceita o contrato completo; dado parcial não chega à geração. */
+export function guiaDeTesteValido(v: unknown): GuiaDeTeste | null {
+  if (!v || typeof v !== "object" || Array.isArray(v)) return null;
+  const bruto = v as Record<string, unknown>;
+  const mecanismo = textoCurto(bruto.mecanismo);
+  const observar = textoCurto(bruto.observar);
+  const interpretarBruto = bruto.interpretar;
+  if (!mecanismo || !observar || !interpretarBruto || typeof interpretarBruto !== "object") return null;
+  const interpretar = interpretarBruto as Record<string, unknown>;
+  const seMelhorar = textoCurto(interpretar.se_melhorar);
+  if (!seMelhorar) return null;
+  const fontes = Array.isArray(bruto.proveniencia)
+    ? bruto.proveniencia
+        .filter((fonte): fonte is Record<string, unknown> => Boolean(fonte) && typeof fonte === "object")
+        .map((fonte) => ({
+          documento: textoCurto(fonte.documento),
+          secao: textoCurto(fonte.secao),
+          origem: fonte.origem === "pos" || fonte.origem === "edu_familia" ? fonte.origem : null,
+        }))
+        .filter(
+          (fonte): fonte is GuiaDeTeste["proveniencia"][number] =>
+            Boolean(fonte.documento && fonte.secao && fonte.origem),
+        )
+    : [];
+  // Sem proveniência, o conteúdo pode até estar bem formado, mas não é
+  // editorialmente suficiente para entrar no caminho de geração.
+  if (fontes.length === 0) return null;
+  return {
+    mecanismo,
+    observar,
+    interpretar: {
+      se_melhorar: seMelhorar,
+      ...(textoCurto(interpretar.se_nao_mudar) ? { se_nao_mudar: textoCurto(interpretar.se_nao_mudar)! } : {}),
+    },
+    ...(textoCurto(bruto.limite) ? { limite: textoCurto(bruto.limite)! } : {}),
+    proveniencia: fontes,
+  };
+}
 
 /**
  * A REGRA DE IDADE — tolerante de propósito.
@@ -295,7 +360,7 @@ export async function recuperarBoasPraticas(
     const detalhePorId = new Map<string, Record<string, unknown>>();
     const { data: detalhe } = await p.supabase
       .from("boas_praticas")
-      .select("id, erros_comuns, atividades_praticas, crencas_adulto")
+      .select("id, erros_comuns, atividades_praticas, crencas_adulto, guia_de_teste")
       .in(
         "id",
         escolhidas.map((bp) => String(bp.id)),
@@ -318,6 +383,7 @@ export async function recuperarBoasPraticas(
         atividades_praticas: lista(d.atividades_praticas),
         crenca_adulto:
           (typeof d.crencas_adulto === "string" ? d.crencas_adulto : "").trim() || null,
+        guia_de_teste: guiaDeTesteValido(d.guia_de_teste),
       };
     });
   } catch (e) {
@@ -346,11 +412,40 @@ export async function recuperarBoasPraticas(
  * Campo vazio não vira linha: bloco com "quando usar: —" ensina o modelo a
  * preencher formulário.
  */
-export function blocoBoasPraticas(bps: readonly BoaPraticaRecuperada[]): string {
-  if (bps.length === 0) return "";
+export function blocoBoasPraticas(
+  bps: readonly BoaPraticaRecuperada[],
+  escola: readonly ConhecimentoEscola[] = [],
+): string {
+  const camadaEscola = blocoEscola(escola);
+  const temGuiaSelecionado = bps.some(
+    (bp) =>
+      Boolean(bp.guia_de_teste) &&
+      (Boolean(bp.versao_conversa) || bp.passos_praticos.length > 0 || bp.atividades_praticas.length > 0),
+  );
+  // Só conteúdo editorial selecionado recebe precedência. Sem guia e sem
+  // Escola, o bloco histórico permanece byte a byte igual.
+  const precedenciaSelecionada =
+    escola.length > 0
+      ? `- PRECEDÊNCIA NESTE CASO: segurança e fatos explícitos > LIMITE NESTE CASO > leitura condicional > heurísticas gerais > estilo. O limite é operacional: não sugira nem contorne ação que ele proíbe. Trate o resultado como pista, nunca prova, causa ou diagnóstico.`
+      : temGuiaSelecionado
+      ? `- PRECEDÊNCIA NESTE CASO: segurança e fatos explícitos > LIMITE NESTE CASO > mecanismo, observação e leitura condicional > heurísticas gerais > estilo. O limite é operacional: não sugira nem contorne ação que ele proíbe. USE NA RESPOSTA: inclua uma leitura condicional curta do efeito observado. SE MELHORAR e SE NÃO MUDAR são pistas daquele recorte, nunca causa, prova ou diagnóstico. Não duplique a ação já presente; pergunte só se mudar o próximo passo.`
+      : `- Quando uma entrada couber e for seguro agir, entregue ANTES de perguntar os quatro elementos que ajudam a família a testar uma ideia: (1) uma microexplicação de 1–2 frases que relacione o caso à estratégia — por exemplo, previsibilidade facilita uma transição, ou mostrar só o primeiro passo facilita começar; (2) UMA ação pequena e reversível agora; (3) UMA mudança observável DEPOIS da ação, com momento de comparação; (4) uma leitura condicional simples do resultado: se melhorar, diga de que isso pode ser pista; se não mudar, diga que isso abre outra hipótese a olhar. A observação precisa medir o EFEITO da estratégia, não apenas o que vinha antes; "observe como reage" sozinho não basta. Use a relação que a BP/contexto realmente sustenta, sem afirmar causa, diagnóstico ou certeza. Seja breve e conversacional: não use títulos, checklist, aula ou uma sequência fixa de frases.`;
+  // O comportamento histórico permanece byte a byte quando os dois estão
+  // vazios. A camada Escola, porém, pode ser usada sem inventar uma BP.
+  if (bps.length === 0)
+    return camadaEscola
+      ? `<precedencia_conhecimento>${precedenciaSelecionada}</precedencia_conhecimento>\n\n${camadaEscola}`
+      : "";
   const itens = bps
     .map((b, i) => {
       const linhas = [`${i + 1}. ${b.titulo}`];
+      // O guia não traz uma segunda ação: ele interpreta a ação que a BP já
+      // oferece. Sem ação ou conversa base, dado editorial isolado não entra.
+      const guia =
+        b.guia_de_teste &&
+        (Boolean(b.versao_conversa) || b.passos_praticos.length > 0 || b.atividades_praticas.length > 0)
+          ? b.guia_de_teste
+          : null;
       if (b.versao_conversa) linhas.push(`   ${b.versao_conversa}`);
       if (b.quando_usar) linhas.push(`   QUANDO SERVE: ${b.quando_usar}`);
       if (b.erros_comuns.length) linhas.push(`   EVITE: ${b.erros_comuns.join(" · ")}`);
@@ -363,6 +458,17 @@ export function blocoBoasPraticas(bps: readonly BoaPraticaRecuperada[]): string 
       // A crença do adulto NÃO é para ser dita à família — é contra o que a
       // Ayla está falando. Por isso o rótulo diz "desfazer", não "explicar".
       if (b.crenca_adulto) linhas.push(`   CRENÇA A DESFAZER: ${b.crenca_adulto}`);
+      // A proveniência fica deliberadamente de fora deste bloco. O guia só
+      // chega quando está completo e usa a ação já existente na BP.
+      if (guia) {
+        linhas.push(`   USE NA RESPOSTA: inclua uma leitura condicional curta do efeito observado.`);
+        linhas.push(`   MECANISMO: ${guia.mecanismo}`);
+        linhas.push(`   OBSERVE DEPOIS: ${guia.observar}`);
+        linhas.push(`   SE MELHORAR: ${guia.interpretar.se_melhorar}`);
+        if (guia.interpretar.se_nao_mudar)
+          linhas.push(`   SE NÃO MUDAR: ${guia.interpretar.se_nao_mudar}`);
+        if (guia.limite) linhas.push(`   LIMITE NESTE CASO: ${guia.limite}`);
+      }
       return linhas.join("\n");
     })
     .join("\n\n");
@@ -375,8 +481,11 @@ Isto é REPERTÓRIO da Kolo pra você raciocinar — não é roteiro e não se c
 - "DÁ PRA FAZER" é o que a família consegue executar hoje — adapte à idade e aos interesses da criança que você já conhece, em vez de repetir o passo literal.
 - "ATIVIDADES" são brincadeiras e atividades concretas já validadas. Prefira ADAPTAR uma delas ao interesse da criança a inventar uma do zero — mas nunca cite a lista, e nunca proponha uma que não caiba na idade ou no momento.
 - "CRENÇA A DESFAZER" é o que o adulto provavelmente pensa e que atrapalha. NÃO diga isso a ela, não a corrija e não a acuse de pensar assim: use só para escolher como falar, e para não reforçar a crença sem querer.
+${precedenciaSelecionada}
+- A BP é conhecimento geral, não evidência de estado interno desta pessoa. Nem o título nem falas sugeridas autorizam dizer que ela está brava, ansiosa, frustrada, com medo, triste ou sentindo outra emoção não informada no relato, Perfil ou contexto. Acolha o acontecimento sem adivinhar o sentimento; ao adaptar exemplos da BP, use o observável ("quando ele bate", "antes de bater", "o que estava acontecendo"). Explique a utilidade da ação sem afirmar a causa do comportamento. Não peça à família que confirme uma emoção que você inventou.
+- Pergunte só quando a resposta puder mudar a ação ou a leitura do que aconteceu. Faça UMA pergunta de contraste, nunca um questionário; se a situação continuar genuinamente ambígua, não finja certeza.
 - NUNCA escreva "quando usar", "erros comuns", "passos", "atividades" ou "crença" como seções da resposta, e nunca despeje as ${bps.length} entradas. Escolha o que ajuda AGORA e transforme em conversa.
 
-${itens}
+${itens}${camadaEscola ? `\n\n${camadaEscola}` : ""}
 </repertorio_kolo>`;
 }

@@ -111,6 +111,7 @@ import {
   respostaOrientouEmergencia,
   riscoEhAtual,
   segurancaFoiEncaminhada,
+  classificarNivelSeguranca,
 } from "./estado-seguranca";
 import { primeiroNomeConfiavel, primeiroNomeCriancaConfiavel } from "./crianca-nome";
 import { TEMAS } from "@/lib/conducao/temas";
@@ -2434,6 +2435,8 @@ async function processInboundInterno(
   if (seguranca.aberta) {
     console.log(`[ayla:seguranca] ABERTA desde ${seguranca.desde} (checar=${seguranca.precisaChecar})`);
   }
+  // Uma decisão antes do produtor: palavras soltas não são emergência.
+  const nivelSeguranca = classificarNivelSeguranca(inbound.texto, seguranca.aberta);
 
   // ── A RESPOSTA DE "MARIO OU MANU?" RETOMA O PEDIDO ──────────────────────
   // Karina, 08/08/2026: pediu a rotina do Dia dos Pais com cartões; a Ayla
@@ -3279,6 +3282,7 @@ async function processInboundInterno(
           // ⚠️ C2 · UM DONO PARA A DECISÃO. A classificação deste turno já
           // aconteceu acima; o experimental consome, nunca reclassifica.
           turnoClassificado,
+          nivelSeguranca,
           onFalha: registrarQueda,
         })
       : null;
@@ -3354,6 +3358,7 @@ async function processInboundInterno(
              * da sombra que se acreditava ligada.
              */
             natureza_emocional: turnoClassificado.naturezaEmocional,
+            nivel_seguranca: exp.metrica.nivelSeguranca,
             pediu_para_contar: turnoClassificado.pediuParaContar,
             /**
              * ⚠️ A NATUREZA DO TURNO, VINDA DE QUEM A CALCULOU — Gate 2, Etapa 1.
@@ -3495,11 +3500,12 @@ async function processInboundInterno(
         // ⚠️ CHAVE NOVA, e o nome carrega a semântica. `lacuna` legado fica
         // legível no histórico e NÃO é migrado: seriam afirmações diferentes
         // sobre o passado.
-        ...(lacunaSugerida || campoInvestigado
+        ...(lacunaSugerida || campoInvestigado || exp.tentativaCandidata
           ? {
               metadataMensagem: {
                 ...(lacunaSugerida ? { lacuna_sugerida: lacunaSugerida } : {}),
                 ...(campoInvestigado ? { campo_investigado: campoInvestigado } : {}),
+                ...(exp.tentativaCandidata ? { tentativa_acompanhada: exp.tentativaCandidata } : {}),
               },
             }
           : {}),
@@ -3648,6 +3654,9 @@ async function processInboundInterno(
         try {
           const membrosDoTurno = ctxExp.membros.map((m) => ({ id: m.id, nome: m.nome ?? "" }));
           if (membrosDoTurno.length === 0) return;
+          // PEND-209: ausência de alvo confirmado não autoriza o parser a
+          // gravar relato de quem escreve no único membro cadastrado.
+          if (!exp.membroId) return;
           const parsedExp = await parseInbound(
             {
               texto: inbound.texto,

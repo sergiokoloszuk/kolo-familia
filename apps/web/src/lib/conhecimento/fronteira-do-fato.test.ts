@@ -70,7 +70,9 @@ type Item = {
 /** Roda o extrator com a fronteira montada como a sombra a monta. */
 function rodar(entrada: string, itens: Item[], contexto = HISTORICO_DA_IRMA) {
   respostaDoModelo.valor = JSON.stringify({
-    kolo_vivo: itens,
+    // Esta bancada mede a origem, não a duração. PEND-209 testa as naturezas
+    // separadamente; o duplo agora declara a evidência exigida pelo contrato.
+    kolo_vivo: itens.map((it) => ({ natureza: "padrao_confirmado", ...it })),
     conquista: null,
     desafio: null,
   });

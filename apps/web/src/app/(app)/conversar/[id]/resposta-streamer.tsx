@@ -20,6 +20,7 @@ export function RespostaStreamer({
   temResposta,
   msgCount,
   planoOferecido,
+  tentativaAtiva,
 }: {
   conversaId: string;
   precisaResposta: boolean;
@@ -29,6 +30,8 @@ export function RespostaStreamer({
   msgCount: number;
   /** A Kolo ofereceu o plano na última resposta? Só então mostra o botão. */
   planoOferecido: boolean;
+  /** A última resposta deixou uma tentativa acompanhada para retornar. */
+  tentativaAtiva: boolean;
 }) {
   const router = useRouter();
   const [streaming, setStreaming] = useState(false);
@@ -89,8 +92,8 @@ export function RespostaStreamer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [precisaResposta]);
 
-  async function enviar() {
-    const t = texto.trim();
+  async function enviar(mensagem?: string) {
+    const t = (mensagem ?? texto).trim();
     if (!t || streaming) return;
     setErro(null);
     setTexto("");
@@ -157,11 +160,39 @@ export function RespostaStreamer({
         </div>
       )}
 
+      {tentativaAtiva && !streaming && !precisaResposta && (
+        <section
+          aria-label="Como foi a tentativa?"
+          className="flex flex-col gap-2 rounded-2xl border border-brand-purple/15 bg-kolo-lilas-bg-2/40 p-4"
+        >
+          <p className="text-sm font-medium text-foreground">Como foi essa tentativa?</p>
+          <div className="flex flex-wrap gap-2">
+            {[
+              ["1. Foi mais fácil", "Foi mais fácil"],
+              ["2. Ficou igual", "Ficou igual"],
+              ["3. Ficou mais difícil", "Ficou mais difícil"],
+              ["4. Não deu para testar", "Não deu para testar"],
+              ["5. Quero outra sugestão", "Quero outra sugestão"],
+            ].map(([mensagem, rotulo]) => (
+              <Button
+                key={mensagem}
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => void enviar(mensagem)}
+              >
+                {rotulo}
+              </Button>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Caixa de resposta — logo após a conversa, nunca cortada/empurrada. */}
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          enviar();
+          void enviar();
         }}
         className="flex flex-col gap-3"
       >

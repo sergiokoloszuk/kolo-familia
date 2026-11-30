@@ -30,6 +30,7 @@ import {
 } from "@/lib/stripe/reconciliacao";
 import { assinaturaLiberada } from "@/lib/auth/assinatura";
 import { familiasDeStaff } from "@/lib/auth/acesso";
+import { createHash, randomBytes } from "node:crypto";
 
 /**
  * Cron da Ayla — chamado por scheduler externo (n8n, Vercel Cron, etc.).
@@ -87,6 +88,7 @@ async function handle(request: NextRequest) {
     if (tipo === "cleanup") return await runCleanup(supabase);
     if (tipo === "snapshots") return await runSnapshots(supabase);
     if (tipo === "healthcheck") return await runHealthcheck();
+    if (tipo === "fiscal") return await runFiscal(supabase, url.origin);
 
     return NextResponse.json({ error: `tipo inválido: ${tipo}` }, { status: 400 });
   } catch (err) {
@@ -95,6 +97,67 @@ async function handle(request: NextRequest) {
       { error: err instanceof Error ? err.message : "erro" },
       { status: 500 },
     );
+  }
+}
+
+/**
+ * Operação fiscal, deliberadamente fora da Ayla: só avisa a administrativa
+ * por link opaco. CPF nunca passa pela Z-API, logs ou tabelas de conversa.
+ */
+async function runFiscal(supabase: AdminClient, origin: string) {
+  const destino = process.env.FISCAL_WHATSAPP_E164;
+  if (!destino) throw new Error("FISCAL_WHATSAPP_E164 não configurado");
+
+  const agora = new Date();
+  const reservaLimite = new Date(agora.getTime() - 30 * 60 * 1000).toISOString();
+  const { data: candidatas, error } = await supabase
+    .from("fiscal_alertas")
+    .select("id, stripe_invoice_id, status, reserva_ate")
+    .or(`status.in.(pendente,falha),and(status.eq.reservado,reserva_ate.lt.${reservaLimite})`)
+    .order("created_at", { ascending: true })
+    .limit(20);
+  if (error) throw error;
+  if (!candidatas?.length) return NextResponse.json({ pagamentos: 0, enviada: false });
+
+  const expira = new Date(agora.getTime() + 36 * 60 * 60 * 1000).toISOString();
+  const reservaAte = new Date(agora.getTime() + 30 * 60 * 1000).toISOString();
+  const links: Array<{ id: string; invoiceId: string; url: string }> = [];
+  for (const alerta of candidatas) {
+    const token = randomBytes(32).toString("base64url");
+    const tokenHash = createHash("sha256").update(token).digest("hex");
+    const { data: reservada, error: reservaErro } = await supabase
+      .from("fiscal_alertas")
+      .update({ status: "reservado", token_hash: tokenHash, token_expira_em: expira, reserva_ate: reservaAte, ultimo_erro: null, updated_at: agora.toISOString() })
+      .eq("id", alerta.id)
+      .in("status", ["pendente", "falha", "reservado"])
+      .select("id, stripe_invoice_id");
+    if (reservaErro) throw reservaErro;
+    if (reservada?.length === 1) links.push({ id: reservada[0].id as string, invoiceId: reservada[0].stripe_invoice_id as string, url: `${origin}/fiscal/notas/${token}` });
+  }
+  if (!links.length) return NextResponse.json({ pagamentos: 0, enviada: false, motivo: "reservado_por_outra_execucao" });
+
+  const texto = [
+    `Pagamentos para nota fiscal (${links.length})`,
+    "Abra cada link para ver os dados fiscais. O CPF não é enviado por WhatsApp.",
+    ...links.map((l, i) => `${i + 1}. Cobrança ${l.invoiceId.slice(-8)}: ${l.url}`),
+  ].join("\n");
+  try {
+    const envio = await enviarTexto({ phoneE164: destino, texto });
+    const { error: concluidoErro } = await supabase
+      .from("fiscal_alertas")
+      .update({ status: "enviado", provider_message_id: envio.messageId, enviada_em: new Date().toISOString(), reserva_ate: null, updated_at: new Date().toISOString() })
+      .in("id", links.map((l) => l.id));
+    if (concluidoErro) throw concluidoErro;
+    await logEvent({ kind: "fiscal_alerta_enviado", severity: "info", persistir: true, message: `${links.length} cobrança(s) fiscal(is) avisada(s)`, payload: { total: links.length } });
+    return NextResponse.json({ pagamentos: links.length, enviada: true });
+  } catch (e) {
+    const motivo = e instanceof Error ? e.message.slice(0, 300) : "erro";
+    const { error: falhaErro } = await supabase
+      .from("fiscal_alertas")
+      .update({ status: "falha", ultimo_erro: motivo, reserva_ate: null, updated_at: new Date().toISOString() })
+      .in("id", links.map((l) => l.id));
+    if (falhaErro) throw falhaErro;
+    throw e;
   }
 }
 

@@ -94,6 +94,18 @@ describe("SKILLS — o catálogo manda, não o modelo", () => {
   });
 });
 
+describe("calibração de relatos curtos", () => {
+  const FONTE = readFileSync(new URL("./decisao-do-turno.ts", import.meta.url), "utf8");
+
+  it("explica tela, transição, agressão e ambiguidade sem criar skill", () => {
+    expect(FONTE).toMatch(/tablet, celular, videogame/);
+    expect(FONTE).toMatch(/rigidez, resistência a mudança ou transição/);
+    expect(FONTE).toMatch(/está batendo muito/);
+    expect(FONTE).toMatch(/não reduza automaticamente a autonomia/);
+    expect(FONTE).toMatch(/Não invente uma skill nova/);
+  });
+});
+
 describe("INTENÇÃO — só o domínio conhecido", () => {
   it.each(["rotina_criar", "rotina_ver", "rotina_editar", "organizacao", "plano", "outro"])(
     "aceita %s",

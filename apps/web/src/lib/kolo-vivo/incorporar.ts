@@ -42,13 +42,14 @@ export async function montarKoloVivoResumo(
   const linhas: string[] = [];
 
   if (membroId) {
-    const { data: pvm } = await supabase
+    const { data: pvm, error: erroPvm } = await supabase
       .from("perfil_vivo_membro")
       .select(
         "essencial, como_e, corpo_rotina, desafios_regulacao, sensorial, categorias_extras",
       )
       .eq("membro_atipico_id", membroId)
       .maybeSingle();
+    if (erroPvm) throw new Error(`Falha ao ler Perfil da criança: ${erroPvm.message}`);
     if (pvm) {
       for (const campo of MEMBRO_CAMPOS_TOPLEVEL) {
         const resumo = resumoCampo((pvm as Record<string, unknown>)[campo]);
@@ -62,11 +63,12 @@ export async function montarKoloVivoResumo(
     }
   }
 
-  const { data: pvf } = await supabase
+  const { data: pvf, error: erroPvf } = await supabase
     .from("perfil_vivo_familia")
     .select("composicao, rotina, recursos, dinamica")
     .eq("family_account_id", familyId)
     .maybeSingle();
+  if (erroPvf) throw new Error(`Falha ao ler Perfil da família: ${erroPvf.message}`);
   if (pvf) {
     for (const campo of FAMILIA_CAMPOS) {
       const resumo = resumoCampo((pvf as Record<string, unknown>)[campo]);
@@ -163,13 +165,14 @@ export async function aplicarItensNoMembro(
   if (membroItens.length === 0) return 0;
 
   const now = new Date().toISOString();
-  const { data: atual } = await supabase
+  const { data: atual, error: erroLeitura } = await supabase
     .from("perfil_vivo_membro")
     .select(
       "essencial, como_e, corpo_rotina, desafios_regulacao, sensorial, categorias_extras",
     )
     .eq("membro_atipico_id", membroId)
     .maybeSingle();
+  if (erroLeitura) throw new Error(`Falha ao ler Perfil antes de salvar: ${erroLeitura.message}`);
 
   const toplevel: Record<string, Record<string, unknown>> = {};
   for (const campo of MEMBRO_CAMPOS_TOPLEVEL) {
@@ -224,11 +227,12 @@ export async function aplicarItensNaFamilia(
   if (familiaItens.length === 0) return 0;
 
   const now = new Date().toISOString();
-  const { data: atual } = await supabase
+  const { data: atual, error: erroLeitura } = await supabase
     .from("perfil_vivo_familia")
     .select("composicao, rotina, recursos, dinamica")
     .eq("family_account_id", familyId)
     .maybeSingle();
+  if (erroLeitura) throw new Error(`Falha ao ler Perfil da família antes de salvar: ${erroLeitura.message}`);
   const secoes: Record<string, Record<string, unknown>> = {};
   for (const campo of FAMILIA_CAMPOS) {
     secoes[campo] = (atual?.[campo] as Record<string, unknown>) ?? {};

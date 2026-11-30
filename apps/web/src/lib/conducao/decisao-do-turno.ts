@@ -313,7 +313,20 @@ foi aceito. "sim" sozinho não carrega conteúdo.
 "tema_conhecimento" é sobre o quê buscar, em poucas palavras.
 
 "skills" — no máximo duas, e SOMENTE nomes do catálogo oferecido. Se nada do
-catálogo servir, devolva [].`;
+catálogo servir, devolva [].
+
+As skills servem para escolher repertório, não para diagnosticar nem abrir uma
+feature. Para relatos curtos, escolha a skill ativa mais diretamente útil:
+  - tela, tablet, celular, videogame ou a passagem de desligar algo -> "rotina".
+    Acrescente "emocional" apenas se a mensagem também trouxer reação emocional
+    ou física concreta (por exemplo, choro intenso, gritos, bater).
+  - rigidez, resistência a mudança ou transição -> "rotina"; "emocional" só se
+    houver reação emocional/física descrita.
+  - "está batendo muito" ou outro comportamento físico recorrente -> "emocional".
+  - "não quer fazer nada" é ambíguo: não reduza automaticamente a autonomia;
+    quando o catálogo permitir, priorize "foco" e/ou "emocional" para que a
+    conversa investigue o primeiro passo, a carga e o contexto.
+Não invente uma skill nova e mantenha no máximo duas.`;
 
 /**
  * Decide o turno com o GPT, tendo o estado à vista.

@@ -113,6 +113,11 @@ describe("três níveis: cotidiano não é crise", () => {
     for (const v of ["se joga", "bate", "derruba"]) expect(PISO).toContain(v);
   });
 
+  it("reduz estímulos sem inventar sensibilidade sensorial da criança", () => {
+    expect(PISO).toMatch(/SEM dado do perfil, não transforme hipótese em fato/);
+    expect(PISO).toMatch(/observar se barulho, toque ou outro estímulo pesam PARA ESTA criança/);
+    expect(PISO).toMatch(/nunca escreva que ela se incomoda com isso sem a família ter contado/);
+  });
   it("na dúvida, cotidiano — e o gatilho de crise ficou mais estreito", () => {
     expect(PISO).toMatch(/Na dúvida entre cotidiano e crise, trate como cotidiano/);
     expect(PISO).toMatch(/agressão que machuca alguém/);

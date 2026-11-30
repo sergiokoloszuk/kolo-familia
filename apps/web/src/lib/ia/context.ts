@@ -5,6 +5,11 @@ import { recuperarBoasPraticas, type BoaPraticaRecuperada } from "@/lib/conhecim
 import { pilotoQuatroA } from "@/lib/conducao/piloto";
 import { secoesDe, temMaterial, type SecaoBase2 } from "@/lib/conducao/base2";
 import {
+  conhecimentoTematicoAtivo,
+  selecionarConhecimentoTematico,
+  type ConhecimentoTematico,
+} from "@/lib/conducao/conhecimento-tematico";
+import {
   carregarPerfilConsultavel,
   type PerfilConsultavel,
 } from "@/lib/kolo-vivo/consultar";
@@ -12,6 +17,10 @@ import { montarRastro, registrarRastroConhecimento } from "@/lib/conhecimento/ra
 import { idadeAnos } from "@/lib/idade";
 import { descricaoCuidador, type Genero } from "@/lib/ayla/pronomes";
 import { resumirComposicao } from "@/lib/familia/composicao";
+import {
+  contextoDaTentativaAcompanhada,
+  tentativasAcompanhadasAtivas,
+} from "@/lib/ayla/tentativas-acompanhadas";
 
 // Campos jsonb top-level em perfil_vivo_membro (legados, mantidos)
 const KOLO_VIVO_FIELDS_MEMBRO_TOPLEVEL = [
@@ -116,9 +125,13 @@ export type ContextoSkillResposta = {
   boasPraticas: BoaPraticaRecuperada[];
   /** FASE 4A.1 · seções de investigação da BASE 2. Vazio fora do piloto. */
   base2: readonly SecaoBase2[];
+  /** Piloto independente: um recorte editorial e o formato pedido. */
+  conhecimentoTematico?: ConhecimentoTematico | null;
   /** FASE 4A.1 · perfil campo a campo, com estado. `null` fora do piloto. */
   perfilConsultavel: PerfilConsultavel | null;
   historico: Array<{ papel: "user" | "assistant"; conteudo: string }>;
+  /** Estado de tentativa do mesmo membro, pronto para o prompt Web. */
+  tentativaAcompanhada: string;
 };
 
 /**
@@ -230,10 +243,10 @@ export async function buildContext(
     conversaId
       ? supabase
           .from("mensagens_skill")
-          .select("papel, conteudo")
+          .select("papel, conteudo, metadata")
           .eq("conversa_id", conversaId)
           .order("created_at", { ascending: false })
-          .limit(6)
+          .limit(12)
       : Promise.resolve({ data: [] }),
     supabase
       .from("family_profiles")
@@ -376,6 +389,10 @@ export async function buildContext(
     piloto && skillsNomes[0] && temMaterial(skillsNomes[0])
       ? secoesDe({ tema: skillsNomes[0], estado: "investigacao", limite: 3 })
       : [];
+  const conhecimentoTematico =
+    conhecimentoTematicoAtivo(familyId) && membroFoco && skillsNomes[0] && params.relato?.trim()
+      ? selecionarConhecimentoTematico({ tema: skillsNomes[0], relato: params.relato })
+      : null;
 
   // FASE 4A.1 · PERFIL CONSULTÁVEL — o que já sabemos desta criança.
   //
@@ -412,9 +429,25 @@ export async function buildContext(
     .slice()
     .reverse()
     .map((h) => ({ papel: h.papel as "user" | "assistant", conteudo: h.conteudo }));
+  const tentativaAcompanhada =
+    tentativasAcompanhadasAtivas(familyId) && membroAtipicoId
+      ? contextoDaTentativaAcompanhada({
+          falas: ((historicoResult.data ?? []) as HistoricoRow[])
+            .slice()
+            .reverse()
+            .map((h) => ({
+              direcao: h.papel === "assistant" ? "outbound" : "inbound",
+              membro_atipico_id: membroAtipicoId,
+              metadata: h.metadata,
+            })),
+          membroId: membroAtipicoId,
+          mensagem: params.relato,
+        })
+      : "";
 
   return {
     base2,
+    conhecimentoTematico,
     perfilConsultavel,
     membroFoco,
     cuidador,
@@ -424,6 +457,7 @@ export async function buildContext(
     ultimoCheckin,
     boasPraticas,
     historico,
+    tentativaAcompanhada,
   };
 }
 
@@ -450,6 +484,7 @@ type BoaPraticaRow = {
 type HistoricoRow = {
   papel: string;
   conteudo: string;
+  metadata?: Record<string, unknown> | null;
 };
 
 function nomeFromMembrosAtipicos(

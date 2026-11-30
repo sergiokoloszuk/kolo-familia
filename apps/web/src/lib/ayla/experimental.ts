@@ -38,8 +38,17 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { idadeAnos } from "@/lib/idade";
 import { gerarConversacional, MODELO_CONVERSA } from "@/lib/ia/provider";
-import { BLOCO_DNA } from "@/lib/conducao/dna-especialistas";
+import { BLOCO_ATIVIDADE_PERSONALIZADA, BLOCO_DNA } from "@/lib/conducao/dna-especialistas";
+import { blocoConhecimentoTematico, selecionarConhecimentoTematico } from "@/lib/conducao/conhecimento-tematico";
+import { conhecimentoTematicoAtivo } from "@/lib/conducao/conhecimento-tematico";
 import { apurarEstadoDoTurno, blocoDeEstado } from "@/lib/conducao/estado-do-turno";
+import {
+  contextoDaTentativaAcompanhada,
+  FORMATO_TENTATIVAS_ACOMPANHADAS,
+  tentativaDaBoaPratica,
+  tentativasAcompanhadasAtivas,
+  type TentativaAcompanhada,
+} from "./tentativas-acompanhadas";
 import { fronteiraAtravessada } from "@/lib/conducao/fronteiras";
 import {
   formaAtravessada,
@@ -50,6 +59,7 @@ import {
   modoForma,
 } from "@/lib/conducao/fronteiras-forma";
 import { comRetentativaCurta } from "@/lib/conducao/retentativa";
+import { blocoDoNivelSeguranca, type NivelSeguranca } from "./estado-seguranca";
 import { logEvent } from "@/lib/log";
 import { perfilConsultavelDaLinha } from "@/lib/kolo-vivo/consultar";
 import {
@@ -63,6 +73,7 @@ import {
 } from "./lacuna-decisiva";
 import {
   FORMATO_WHATSAPP,
+  DISCIPLINA_DE_EVIDENCIA_E_CONTINUIDADE,
   formasDeEntrega,
   pedeEntregaEstruturada,
   INTERESSE_COMO_VEICULO,
@@ -82,6 +93,7 @@ import { logarUsoApi } from "@/lib/billing/logar";
 import { resolverDocumento } from "./documentos";
 import {
   montarContextoBase,
+  CONDUCAO_COM_EVIDENCIA,
   lerPerfilVivo,
   pareceInformacao,
   lerPerfilFamilia,
@@ -249,6 +261,8 @@ export type TurnoExperimental = {
    * saiba o que foi perguntado. Aqui ela não volta ao prompt.
    */
   decisaoLacuna?: DecisaoDeLacuna | null;
+  /** Candidata auditável; o orquestrador só a persiste com a flag ativa. */
+  tentativaCandidata?: TentativaAcompanhada | null;
   /** Medição do turno — ver `ayla_path` no relatório da PEND-064. */
   metrica: {
     consultasBanco: number;
@@ -263,6 +277,8 @@ export type TurnoExperimental = {
     provider: string;
     fronteiraBarrou: boolean;
     foco: string;
+    /** Nível de segurança que delimitou a resposta gerada. */
+    nivelSeguranca: NivelSeguranca;
     /**
      * A NATUREZA DO TURNO — PEND-203 Gate 2A.
      *
@@ -300,6 +316,9 @@ export type TurnoExperimental = {
     bpInjetadas: number;
     bpChars: number;
     msBp: number;
+    /** O recorte temático efetivamente enviado ao modelo no piloto 4A. */
+    base2Id?: string | null;
+    entregaTematica?: "orientacao" | "atividade" | "receita" | "historia" | null;
     /** O dia do teste que a Ayla enxergava neste turno — null fora da jornada. */
     jornada_dia?: number | null;
     /** Este turno pôde cumprir função comercial (D4–D7)? */
@@ -469,6 +488,7 @@ async function montarContexto(
   skills: readonly string[] = [],
   /** Ver PEND-184: `skills` vazio por falha ≠ `skills` vazio por decisão. */
   catalogoDisponivel = true,
+  nivelSeguranca: NivelSeguranca = 1,
 ): Promise<ContextoDoTurno> {
   // As três leituras de abertura não dependem uma da outra: vão juntas.
   // ⚠️ `lerPerfilFamilia` SUBIU PARA A ONDA 1 — 26/08/2026, quick win 3.
@@ -595,14 +615,14 @@ async function montarContexto(
   //
   // ⚠️ E NÃO É UM SEGUNDO RETRATO. O que sai daqui é, no máximo, UMA linha: a
   // pergunta que vale a pena. A lista do que falta não vai ao prompt.
+  const perfilDaLacuna = emFoco.length === 1
+    ? perfilConsultavelDaLinha((perfis[0] ?? null) as Record<string, unknown> | null, emFoco[0].id)
+    : null;
   const decisaoLacuna =
     modo === "pos_trial" || emFoco.length !== 1
       ? null
       : escolherLacunaDecisiva({
-          perfil: perfilConsultavelDaLinha(
-            (perfis[0] ?? null) as Record<string, unknown> | null,
-            emFoco[0].id,
-          ),
+          perfil: perfilDaLacuna,
           temas: skills,
           relato: mensagem,
           // ⚠️ SEM ISTO A FALHA VIRA SILÊNCIO. Ver PEND-184: catálogo
@@ -678,7 +698,9 @@ async function montarContexto(
           // modelo recebia buracos de formulário e, ao lado, o Core §8 mandando
           // não interrogar. Agora entra ZERO OU UMA lacuna, a do assunto de
           // agora, e só quando ela mudaria a conduta.
-          decisaoLacuna ? blocoDaLacuna(decisaoLacuna) : "",
+          decisaoLacuna ? blocoDaLacuna(decisaoLacuna, perfilDaLacuna) : "",
+          CONDUCAO_COM_EVIDENCIA,
+          blocoDoNivelSeguranca(nivelSeguranca),
           blocoDeFoco(foco),
           // Depois do retrato da criança e antes da trajetória: a casa é contexto de
           // quem ela é, não um assunto próprio.
@@ -727,7 +749,19 @@ async function montarContexto(
       .map((f) => ({ direcao: f.direcao, texto: f.texto })),
   });
 
-  const bloco = [...partes, continuidade, blocoDeEstado(estado)].filter(Boolean).join(SEP);
+  const falasCronologicas = ((falas ?? []) as Fala[]).slice().reverse();
+  const tentativa = tentativasAcompanhadasAtivas(familyId)
+    ? contextoDaTentativaAcompanhada({
+        falas: falasCronologicas,
+        membroId: emFoco[0]?.id ?? null,
+        mensagem,
+      })
+    : "";
+
+  // O bloco base preserva a ordem testada: continuidade e estado sempre chegam
+  // juntos antes de qualquer enriquecimento opcional de tentativa.
+  const blocoBase = [...partes, continuidade, blocoDeEstado(estado)].filter(Boolean);
+  const bloco = [...blocoBase, tentativa].filter(Boolean).join(SEP);
   // A decisão do turno viaja junto — o orquestrador precisa dela para gravar o
   // `metadata.lacuna` e para o rastro. Ela NÃO volta ao prompt.
   const decisaoDoTurno = decisaoLacuna;
@@ -780,6 +814,21 @@ async function montarContexto(
  * Devolve `null` quando não conseguiu responder; o chamador decide o que fazer
  * (hoje: cair para a Ayla atual, que é o comportamento seguro).
  */
+/**
+ * PEND-208: só pedidos claros ganham a instrução de atividade personalizada.
+ * O restante da conversa preserva exatamente o prompt que a arena da PEND-207
+ * mediu. A intenção é detectada por duas evidências: ação de pedir e o objeto
+ * pedido. "Gosta de brincadeira" não é um pedido e não entra neste ramo.
+ */
+export function pediuAtividadeExplicita(texto: string | null | undefined): boolean {
+  const t = (texto ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+  const pediu = /\b(me\s+(da|de)|pode\s+(me\s+)?(dar|passar)|quero|preciso|sugira|indica|faz|monta)\b/;
+  const atividade = /\b(brincadeira|atividade|jogo|jogar)\b/;
+  return pediu.test(t) && atividade.test(t);
+}
 export async function responderExperimental(
   supabase: SupabaseClient,
   params: {
@@ -846,6 +895,8 @@ export async function responderExperimental(
        */
       skillsAvaliadas?: boolean;
     } | null;
+    /** Nível de segurança decidido pelo orquestrador antes da geração. */
+    nivelSeguranca?: NivelSeguranca;
     /**
      * ⚠️ SÓ O SIMULADOR PASSA ISTO — e existe porque `null` era uma resposta
      * mentirosa. Três causas completamente diferentes (modelo devolveu vazio ·
@@ -953,6 +1004,7 @@ export async function responderExperimental(
         modo,
         skillsDoTurno,
         catalogoDisponivel,
+        params.nivelSeguranca ?? 1,
       ),
     );
     const [ctxTurno, core, bps, estadoTrial, evidencias, docTrial] = await Promise.all([
@@ -1011,6 +1063,30 @@ export async function responderExperimental(
         ),
     );
     const repertorio = blocoBoasPraticas(bps);
+    // PEND-208: a instrução só entra no pedido explícito. Não altera o DNA
+    // medido para as demais conversas e não depende de nova chamada ao modelo.
+    const atividadePersonalizada = pediuAtividadeExplicita(params.mensagem)
+      ? BLOCO_ATIVIDADE_PERSONALIZADA
+      : "";
+    // Piloto próprio, independente da 4A: a Base 2 só entra com uma pessoa
+    // em foco e segurança cotidiana; nunca no pós-trial ou catálogo ausente.
+    const conhecimentoTematico =
+      !posTrial &&
+      conhecimentoTematicoAtivo(params.familyId) &&
+      catalogoDisponivel &&
+      skillsDoTurno[0] &&
+      (ctxTurno.foco.tipo === "individual" || ctxTurno.foco.tipo === "unica") &&
+      (params.nivelSeguranca ?? 1) === 1
+        ? selecionarConhecimentoTematico({
+            tema: skillsDoTurno[0],
+            relato: params.mensagem,
+            atividadeExplicita: Boolean(atividadePersonalizada),
+          })
+        : null;
+    const blocoTematico = conhecimentoTematico &&
+      (conhecimentoTematico.secao || conhecimentoTematico.entrega !== "orientacao")
+      ? blocoConhecimentoTematico(conhecimentoTematico)
+      : "";
 
     // ── DISCIPLINA DE CANAL (PEND-145, 24/08/2026) ────────────────────────
     //
@@ -1139,9 +1215,14 @@ export async function responderExperimental(
      */
     const natureza = naturezaDoTurno(params.mensagem, ctxTurno.jaHouveOrientacao);
     const proporcao = notaDeProporcao(natureza);
+    const formatoTentativa = tentativasAcompanhadasAtivas(params.familyId)
+      ? FORMATO_TENTATIVAS_ACOMPANHADAS
+      : "";
 
     const formato = [
       FORMATO_WHATSAPP,
+      DISCIPLINA_DE_EVIDENCIA_E_CONTINUIDADE,
+      formatoTentativa,
       proporcao,
       ...(entrega
         ? [
@@ -1257,7 +1338,9 @@ export async function responderExperimental(
          * uma conversa que ninguém mediu.
          */
         posTrial ? "" : BLOCO_DNA,
+        atividadePersonalizada,
         repertorio,
+        blocoTematico,
         conducaoPosTrial,
         comercial,
         // ⚠️ ANTES DO FORMATO, E O MOTIVO É UMA REGRA QUE JÁ EXISTIA — PEND-187B.
@@ -1472,6 +1555,9 @@ export async function responderExperimental(
       texto,
       membroId: membroDoTurno,
       decisaoLacuna: ctxTurno.decisaoLacuna ?? null,
+      tentativaCandidata: tentativasAcompanhadasAtivas(params.familyId)
+        ? tentativaDaBoaPratica(bps[0], skillsDoTurno[0] ?? null)
+        : null,
       /**
        * ⚠️ O CAMPO QUE A PERGUNTA DE FATO INVESTIGOU — PEND-187B.
        *
@@ -1498,6 +1584,7 @@ export async function responderExperimental(
         provider,
         fronteiraBarrou: false,
         foco: foco.tipo,
+        nivelSeguranca: params.nivelSeguranca ?? 1,
         // ⚠️ A MESMA const içada acima — nunca uma segunda chamada.
         natureza,
         coreOrigem: core.origem,
@@ -1506,6 +1593,8 @@ export async function responderExperimental(
         // Injetadas ≠ recuperadas: se o bloco vier vazio, nada chegou ao
         // modelo por mais que a consulta tenha devolvido linhas.
         bpInjetadas: repertorio ? bps.length : 0,
+        base2Id: conhecimentoTematico?.secao?.id ?? null,
+        entregaTematica: blocoTematico ? conhecimentoTematico?.entrega ?? null : null,
         bpChars: repertorio.length,
         msBp,
         // ⚠️ O RASTRO DA JORNADA. Sem isto não dá para saber, depois, que dia a

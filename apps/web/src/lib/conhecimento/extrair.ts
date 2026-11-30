@@ -6,6 +6,7 @@ import { MEMBRO_CAMPOS_TOPLEVEL, MEMBRO_CAMPOS_EXTRAS } from "@/lib/kolo-vivo/ca
 import { SUBCAMPOS_DOMINIO } from "@/lib/kolo-vivo/subcampos";
 import {
   avaliarFatos,
+  CONTRATO_PERMANENCIA,
   CAMPOS_CAMADA2,
   type FatoAceito,
   type FatoCandidato,
@@ -98,6 +99,7 @@ const PropostaSchema = z.object({
         // uma segunda migração.
         citacao: z.string().trim().nullable().optional(),
         inferido: z.boolean().optional(),
+        natureza: z.enum(["padrao_confirmado", "episodio", "hipotese"]).nullish(),
       }),
     )
     .default([]),
@@ -294,7 +296,9 @@ Decida o que vale guardar e devolva o JSON.`;
     rejeitados: [],
   };
 
-  const system = modo === "estrito" ? `${SYSTEM}${SYSTEM_ESTRITO}` : SYSTEM;
+  const whatsapp = via === "whatsapp_texto" || via === "whatsapp_audio";
+  const system = (modo === "estrito" ? `${SYSTEM}${SYSTEM_ESTRITO}` : SYSTEM)
+    + (whatsapp ? `${CONTRATO_PERMANENCIA}\nEm cada item de kolo_vivo inclua "natureza", "citacao" e "inferido".` : "");
 
   let raw = "";
   let inTok = 0;
@@ -399,6 +403,7 @@ Decida o que vale guardar e devolva o JSON.`;
     operacao: item.operacao,
     citacao: item.citacao ?? null,
     inferido: item.inferido ?? false,
+    natureza: item.natureza,
   }));
 
   const { aceitos, rejeitados, hipoteses } = avaliarFatos({
@@ -406,6 +411,7 @@ Decida o que vale guardar e devolva o JSON.`;
     temMembro: membro != null,
     entradaNormalizada: entradaNormalizada ?? transcript,
     procedenciaBase: { via, em },
+    exigirConfirmacao: whatsapp,
     modo,
     estadoAtual,
   });

@@ -338,6 +338,21 @@ async function onInvoiceSucceeded(
       stripeStatus: sub.status,
     },
   );
+  const customerId = typeof sub.customer === "string" ? sub.customer : sub.customer.id;
+  const { error: alertaError } = await admin.from("fiscal_alertas").upsert(
+    {
+      stripe_invoice_id: invoice.id,
+      stripe_customer_id: customerId,
+      stripe_subscription_id: subscriptionId,
+      family_account_id: familyId,
+      status: "pendente",
+      updated_at: new Date().toISOString(),
+    },
+    { onConflict: "stripe_invoice_id", ignoreDuplicates: true },
+  );
+  // É uma escrita crítica: sem alerta persistido, a cobrança some da rotina
+  // administrativa. O 500 faz o Stripe reenviar o mesmo evento.
+  if (alertaError) throw alertaError;
 }
 
 async function onInvoiceFailed(

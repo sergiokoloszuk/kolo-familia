@@ -122,9 +122,9 @@ describe("NÃO-REGRESSÃO — o que o encurtamento não pode levar junto", () =>
     expect(FORMATO_WHATSAPP).not.toMatch(/3-5 opções concretas/);
   });
 
-  it("12. MORDE: as regras antigas do canal continuam todas lá", () => {
-    // "sem markdown" virou a lista do que o canal não converte (05/09/2026).
-    expect(FORMATO_WHATSAPP).toMatch(/sem títulos \(##\)/);
+  it("12. MORDE: as regras de canal e proporção continuam lá", () => {
+    expect(FORMATO_WHATSAPP).toMatch(/não use títulos markdown \(##\)/);
+    expect(FORMATO_WHATSAPP).toMatch(/Não force lista em resposta simples nem em desabafo/);
     expect(FORMATO_WHATSAPP).toMatch(/No máximo UMA pergunta por vez/);
     expect(FORMATO_WHATSAPP).toMatch(/Não dê moldura clínica/);
     expect(FORMATO_WHATSAPP).toMatch(/Não prometa artefato/);

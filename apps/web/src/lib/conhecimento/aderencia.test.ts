@@ -145,6 +145,65 @@ describe("o conteúdo aderente sobe", () => {
   });
 });
 
+describe("comportamento físico recorrente sem alvo nomeado", () => {
+  const itens = [
+    bp("generico", "O cérebro tem andares"),
+    bp("agressao", "Explosões de raiva — bate, grita, joga coisas", {
+      quando_usar: "Durante agressão ou comportamento físico recorrente.",
+    }),
+  ];
+
+  it("o falso negativo comprovado sobe a BP específica", () => {
+    const r = ordenarPorAderencia(itens, "Está batendo muito.");
+    expect(r.itens[0].id).toBe("agressao");
+    expect(r.interferiu).toBe(true);
+    expect(r.aderencias.get("agressao")?.termos).toContain("#recorrencia_fisica");
+  });
+
+  it("MORDE: bater em objeto continua sem promover BP de agressão", () => {
+    const r = ordenarPorAderencia(itens, "Ele bate a porta muito forte.");
+    expect(r.itens.map((i) => i.id)).toEqual(["generico", "agressao"]);
+    expect(r.interferiu).toBe(false);
+  });
+});
+
+describe("tablet: permanência e passagem sem inventar emoção", () => {
+  const ansiedade = bp("ansiedade", "Criança ansiosa antecipa perigo", {
+    quando_usar: "Criança quer saber o plano B, tem pesadelos.",
+    versao_conversa: "Quer saber o plano B. Evita ficar presa em tranquilização.",
+  });
+  const transicao = bp("transicao", "Transição: fim de brincadeira, mudança de atividade", {
+    quando_usar: "Sempre que há transição: fim de brincadeira, mudança de cômodo.",
+  });
+  const incidental = bp("emocional", "Crises de ansiedade", {
+    versao_conversa: "Transição e tablet podem aparecer. Quer ficar perto.",
+    tags: ["rotina", "transição"],
+  });
+  it.each([
+    "Ele só quer ficar no tablet.",
+    "Ele só quer ficar no tablet e grita quando eu aviso que vai desligar.",
+  ])("prioriza passagem, sem promover ansiedade por quer/ficar: %s", (relato) => {
+    const r = ordenarPorAderencia([ansiedade, incidental, transicao], relato);
+    expect(r.itens[0].id).toBe("transicao");
+    expect(r.aderencias.get("ansiedade")?.pontos).toBe(0);
+    expect(r.aderencias.get("emocional")?.pontos).toBe(0);
+    expect(r.aderencias.get("transicao")?.pontos).toBeGreaterThanOrEqual(PISO_ADERENCIA);
+  });
+  it("tablet sozinho ou relato ambíguo não implica passagem", () => {
+    for (const relato of ["Ele usa tablet.", "Ele não quer fazer nada."]) {
+      const r = ordenarPorAderencia([incidental, transicao], relato);
+      expect(r.aderencias.get("transicao")?.pontos).toBe(0);
+    }
+  });
+  it("preserva evidência concreta de ansiedade junto da tela", () => {
+    const r = ordenarPorAderencia([transicao, ansiedade],
+      "Ele só quer ficar no tablet, está ansioso e tem pesadelos.");
+    const semTela = pontuarItem(ansiedade, termosDoRelato("Está ansioso e tem pesadelos."));
+    expect(r.aderencias.get("ansiedade")?.pontos).toBe(semTela.pontos);
+    expect(semTela.pontos).toBeGreaterThan(0);
+  });
+});
+
 describe("o ranking não decide quem é elegível", () => {
   it("12. MORDE: item fora do conjunto nunca aparece, por mais aderente que seja", () => {
     // A faixa etária é aplicada ANTES; o ranking só ordena o que sobrou.

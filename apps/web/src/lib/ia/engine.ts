@@ -8,6 +8,12 @@ import { logEvent } from "@/lib/log";
 import { assemblePrompt, type Modo, type OutputTypeData } from "./prompt";
 import { classificarIntencao, type Intencao } from "./intencao";
 import {
+  FORMATO_TENTATIVAS_ACOMPANHADAS_WEB,
+  tentativaDaBoaPratica,
+  tentativasAcompanhadasAtivas,
+  type TentativaAcompanhada,
+} from "@/lib/ayla/tentativas-acompanhadas";
+import {
   runTomValidators,
   runEstruturalValidators,
   validateAntiSubstituicaoProfissional,
@@ -140,7 +146,21 @@ export async function prepararRespostaStream(params: {
     aceite: turno.aceite,
   });
 
-  return { system, messages, roteadas, intencao: turno.intencao, tema: turno.tema, ctx };
+  if (tentativasAcompanhadasAtivas(familyId)) {
+    system.push({ type: "text", text: FORMATO_TENTATIVAS_ACOMPANHADAS_WEB });
+  }
+
+  return {
+    system,
+    messages,
+    roteadas,
+    intencao: turno.intencao,
+    tema: turno.tema,
+    ctx,
+    tentativaCandidata: tentativasAcompanhadasAtivas(familyId)
+      ? tentativaDaBoaPratica(ctx.boasPraticas[0], turno.tema)
+      : null as TentativaAcompanhada | null,
+  };
 }
 
 /**

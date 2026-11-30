@@ -2,8 +2,8 @@
 
 Gerado por `regras.mjs`. A tabela e o prompt saem do MESMO array — não há como divergirem.
 
-Prompt de produção: **59.360 caracteres** (~14.840 tokens).
-Prompt do GPT-B: **34.065 caracteres** (~8.516 tokens).
+Prompt de produção: **65.732 caracteres** (~16.433 tokens).
+Prompt do GPT-B: **35.292 caracteres** (~8.823 tokens).
 
 | Regra | Por que existe | Classe | No GPT-B | Justificativa |
 |---|---|---|---|---|

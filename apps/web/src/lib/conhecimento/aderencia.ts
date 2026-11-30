@@ -201,6 +201,26 @@ function campos(item: ItemRankeavel) {
  */
 export const PISO_ADERENCIA = 10;
 
+/**
+ * Um relato de comportamento físico recorrente traz dois sinais úteis mesmo
+ * sem alvo nomeado: a ação física e a repetição/intensidade. Isso não vale para
+ * objeto/ambiente ("bate a porta"), nem promove qualquer BP: só BPs que se
+ * declaram sobre agressão/comportamento físico recebem a segunda evidência.
+ */
+function relatoDeComportamentoFisicoRecorrente(relato: string | null | undefined): boolean {
+  if (!relato) return false;
+  const t = normalizar(relato);
+  const acao = /\b(bate|batendo|batia|morde|mordendo|chuta|chutando|empurra|empurrando|belisca|beliscando)\b/;
+  const recorrencia = /\b(muito|demais|sem parar|o tempo todo|toda hora|varias vezes|varias vez)\b/;
+  const alvoNaoHumano = /\b(porta|parede|mesa|objeto|coisa|brinquedo)\b/;
+  return acao.test(t) && recorrencia.test(t) && !alvoNaoHumano.test(t);
+}
+
+function itemTrataComportamentoFisico(item: ItemRankeavel): boolean {
+  const texto = campos(item).map(([campo]) => campo).join(" ");
+  return /\b(agress\w*|explos\w*|comportamento\w*|morde\w*|chuta\w*|empurra\w*|bate\w*)\b/.test(texto);
+}
+
 export function pontuarItem(item: ItemRankeavel, termos: readonly string[]): Aderencia {
   if (termos.length === 0) return { id: item.id, pontos: 0, termos: [] };
   let pontos = 0;
@@ -259,13 +279,37 @@ export function ordenarPorAderencia<T extends ItemRankeavel>(
   relato: string | null | undefined,
 ): ResultadoRanking<T> {
   const aderencias = new Map<string, Aderencia>();
-  const termos = relato ? termosDoRelato(relato) : [];
+  // Tela + permanência exclusiva/saída descreve uma passagem de atividade,
+  // não ansiedade. Só neste padrão, "quer" e "ficar" não distinguem BPs:
+  // no acervo real os dois promoviam ansiedade com 12 pontos, sem evidência.
+  const texto = normalizar(relato ?? "");
+  const passagemDeTela = /\b(tablet|tela|tv)\b/.test(texto)
+    && (/\bso quer (ficar|usar|ver)\b/.test(texto) || /\bdeslig\w*\b/.test(texto));
+  const termos = (relato ? termosDoRelato(relato) : [])
+    .filter((t) => !passagemDeTela || (t !== "quer" && t !== "ficar"));
   if (termos.length === 0 || itens.length === 0) {
     return { itens: [...itens], aderencias, interferiu: false };
   }
 
+  const recorrenciaFisica = relatoDeComportamentoFisicoRecorrente(relato);
   const comPeso = itens.map((item, i) => {
     const a = pontuarItem(item, termos);
+    // Exige que a BP se declare sobre transição nos dois campos de aplicação;
+    // menção incidental em corpo/tags de uma BP emocional não a promove.
+    if (passagemDeTela
+      && /\btransic\w*\b/.test(normalizar(item.titulo ?? ""))
+      && /\btransic\w*\b/.test(normalizar(item.quando_usar ?? ""))) {
+      a.pontos = Math.max(a.pontos, PISO_ADERENCIA);
+      a.termos.push("#passagem_de_tela");
+    }
+    // A exceção é deliberadamente estreita: sem alvo, "está batendo muito"
+    // antes caía na ordem física do banco, embora a BP específica fosse
+    // candidata. A recorrência é a segunda evidência; "bate a porta" continua
+    // fora pela guarda acima.
+    if (recorrenciaFisica && a.termos.includes("#bate") && itemTrataComportamentoFisico(item)) {
+      a.pontos = Math.max(a.pontos, PISO_ADERENCIA);
+      if (!a.termos.includes("#recorrencia_fisica")) a.termos.push("#recorrencia_fisica");
+    }
     aderencias.set(item.id, a);
     return { item, a, i };
   });
