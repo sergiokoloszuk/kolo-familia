@@ -9803,8 +9803,10 @@ ao DNA. O ganho inteiro esta numa string de 1.791 caracteres.
 
 **IMPLEMENTACAO:** duas linhas funcionais em `experimental.ts` (um import e
 `posTrial ? "" : BLOCO_DNA` no array do `system`), entre contexto e repertorio —
-a posicao exata em que foi medido. Fora do pos-trial, porque a arena nao testou
-aquele modo. Bloco byte a byte o da bancada (md5 `ee48f1e2`).
+ a posicao exata em que foi medido. Fora do pos-trial, porque a arena nao testou
+ aquele modo. ⚠️ O MD5 antes registrado (`ee48f1e2`) não confere com o texto
+ publicado em `c817c94`; o hash do `BLOCO_DNA` no commit é
+ `a6a53e7d425dff228ce5a33b5be9dba6`. A origem do hash anterior não foi localizada.
 
 **CRITERIO DE CONCLUSAO:** smoke em producao com os 4 tipos (estrategia, social/
 foco, sequencia com seguranca ja esclarecida, pedido de atividade) mostrando uso

@@ -1,4 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { createHash } from "node:crypto";
 import { montarMundo, inboundDe, passouPeloExperimental, type Mundo } from "./__harness/cenario";
 import { clienteFalso, type Registro } from "./__harness/modelo";
 import { BLOCO_DNA } from "@/lib/conducao/dna-especialistas";
@@ -174,6 +175,11 @@ describe("o que o DNA NÃO pode mudar", () => {
     // Um bloco longo competiria com o Core, e competição dentro de prompt é
     // como regra perde. O número está preso para que crescer seja uma decisão.
     expect(BLOCO_DNA.length).toBeLessThan(2200);
+  });
+
+  it("9a. é exatamente o bloco que venceu a arena — mudança exige nova medição", () => {
+    const md5 = createHash("md5").update(BLOCO_DNA, "utf8").digest("hex");
+    expect(md5).toBe("a6a53e7d425dff228ce5a33b5be9dba6");
   });
 
   it("10. não toca o escritor da Fase 2 — nenhuma menção a Perfil Vivo ou escrita", () => {
