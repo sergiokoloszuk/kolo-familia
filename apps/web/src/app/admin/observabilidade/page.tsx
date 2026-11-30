@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { requireAdmin } from "@/lib/auth/require-admin";
+import { ambientePreview, eventoDePrecoAusente } from "@/lib/billing/preview-stripe";
 
 const SEVERITY_VARIANT: Record<
   string,
@@ -41,6 +42,8 @@ export default async function ObservabilidadePage(props: {
     JANELAS.find((j) => j.value === sp.janela)?.value ?? "24h"
   );
   const janelaMs = JANELAS.find((j) => j.value === janela)!.ms;
+  // A janela é o relógio deste pedido. A página é dinâmica de propósito.
+  // eslint-disable-next-line react-hooks/purity -- consulta ao vivo, não render puro
   const desde = new Date(Date.now() - janelaMs).toISOString();
   const sevFiltro = sp.sev?.split(",").filter(Boolean) ?? [];
   const kindFiltro = sp.kind?.trim();
@@ -54,7 +57,14 @@ export default async function ObservabilidadePage(props: {
   if (sevFiltro.length > 0) q = q.in("severity", sevFiltro);
   if (kindFiltro) q = q.ilike("kind", `%${kindFiltro}%`);
 
-  const { data: eventos } = await q;
+  const { data: eventosBrutos } = await q;
+  const preview = ambientePreview();
+  const avisosDePreco = preview
+    ? (eventosBrutos ?? []).filter((e) => eventoDePrecoAusente(e.kind as string, e.message as string | null))
+    : [];
+  const eventos = preview
+    ? (eventosBrutos ?? []).filter((e) => !eventoDePrecoAusente(e.kind as string, e.message as string | null))
+    : eventosBrutos;
 
   // Agregados — count por severity na janela
   const { data: agg } = await supabase
@@ -77,6 +87,14 @@ export default async function ObservabilidadePage(props: {
         <p className="text-sm text-muted-foreground">
           Erros e eventos críticos. Health: <Link href="/api/health" className="underline">/api/health</Link>.
         </p>
+        {preview && (
+          <p className="mt-2 max-w-3xl text-sm">
+            Este Preview não consulta o Stripe.
+            {avisosDePreco.length > 0
+              ? ` ${avisosDePreco.length} evento(s) antigo(s) planos_sync_falhou por price id ausente ficam fora da lista. Não são falha nova de cobrança.`
+              : " A sincronização de preço não roda aqui e não gera planos_sync_falhou."}
+          </p>
+        )}
       </header>
 
       <div className="flex flex-wrap items-center gap-2 text-sm">

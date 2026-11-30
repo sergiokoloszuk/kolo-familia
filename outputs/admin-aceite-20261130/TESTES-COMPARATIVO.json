@@ -1,0 +1,24 @@
+{
+  "base": "5a9bc579ef273a6e8e70d9863023e05ee688c7da",
+  "candidateBase": "9ee2d0d4394a7a755ef03d472d9699e18fd69bb0",
+  "focalPassed": 219,
+  "qualityNegativeBefore": {
+    "failed": 5,
+    "passed": 1,
+    "total": 6
+  },
+  "integrated": {
+    "passed": 4738,
+    "failed": 7,
+    "pending": 7
+  },
+  "baselineSubset": {
+    "passed": 83,
+    "failed": 7
+  },
+  "sameFailures": true,
+  "newFailures": 0,
+  "modelCalls": 0,
+  "databaseCalls": 0,
+  "realWhatsappMessages": 0
+}

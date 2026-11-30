@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Eyebrow } from "@/components/brand/eyebrow";
 import { IconCard } from "@/components/brand/icon-card";
 import { requireAdmin } from "@/lib/auth/require-admin";
+import { rotuloCargo } from "@/lib/auth/cargo-admin";
 import { cn } from "@/lib/utils";
 
 export default async function AdminHomePage() {
@@ -48,7 +49,7 @@ export default async function AdminHomePage() {
           </p>
         </div>
         <Badge variant="secondary" className="shrink-0">
-          {role}
+          Cargo: {rotuloCargo(role)}
         </Badge>
       </header>
 

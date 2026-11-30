@@ -72,7 +72,7 @@ PEND-092 → 017 → 098 → 093 → 094 → 095 → 039 → 042 → 097 → 099
 substitui a prioridade atual de segurança nem a análise de produção.
 
 <!-- PENDENCIAS-INDEX:START -->
-Índice completo gerado de 198 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
+Índice completo gerado de 199 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
 
 | ID | Pendência | Prioridade | Estado da ficha |
 |---|---|---|---|
@@ -273,7 +273,8 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-258](#pend-258) | A migração 0084 perdeu a checagem do ledger por e-mail que a 0081 fazia | P2 | ABERTA — medida só por leitura do SQL |
 | [PEND-259](#pend-259) | Demonstração única da Ayla na landing (20 min, código no WhatsApp, resumo, 1 por número) | P1 | PARCIAL — código em produção (3b9f53a4), desligado; falta aplicar a 0101, ligar DEMO_AYLA_HABILITADA, ativar o documento e integrar a landing |
 | [PEND-261](#pend-261) | Duas migrações de branches diferentes disputam o número 0098 | P1 | BLOQUEADO |
-| [PEND-262](#pend-262) | A branch de Admin importa Atribuição em arquivos que não estão no destino certo | P1 | BLOQUEADO |
+| [PEND-262](#pend-262) | A branch de Admin importa Atribuição em arquivos que não estão no destino certo | P1 | ARQUIVOS NO DESTINO · PREVIEW AINDA SEM PROVA |
+| [PEND-263](#pend-263) | Preview da Vercel falha em commits fora de main e o log não foi lido | P1 | CAUSA NO CÓDIGO · PREVIEW DESTA BRANCH AINDA NÃO PRONTO |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -1792,6 +1793,32 @@ Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
   **Ainda não baixar:** publicação do aplicativo e teste humano de geração,
   reabertura, retry e troca de criança continuam pendentes. A aplicação do SQL
   não é prova de funcionamento ponta a ponta.
+- **Aplicativo publicado em 29/11/2026 às 16h28 BRT.** Commit
+  `5a9bc579ef273a6e8e70d9863023e05ee688c7da`, deployment Vercel
+  `Az6aJ3Wdj9nT3BBbw144QgwatzR6`, Ready, ambiente Production e domínio
+  `app.kolofamilia.com.br` conferidos na interface. O pacote inclui o Lúdico,
+  Plano V5.1 e menu Home/Perfil/Plano/Evolução/Lúdico. Foram preservados os
+  arquivos comerciais da base `5e160b82`; o WhatsApp e a demo não receberam
+  a candidata de voz. Testes locais relacionados: **288 passaram**. Build e
+  TypeScript passaram com valores fictícios do CI. O lint dos arquivos
+  alterados mantém cinco erros e um aviso em trechos preexistentes.
+  Prova visual local `outputs/liberacao-20261129/vercel-producao-5a9bc579.jpg`.
+  As quatro rotas públicas consultadas retornaram HTTP 200 sem login. Isso
+  não substitui o teste autenticado da família. **Manter em validação:**
+  Karina realizará os testes reais em sua família. Evolução integrada,
+  memória transversal e WhatsApp gravando V5.1 continuam fora da prova.
+- **Reprovação de abrangência e visual por Karina após a publicação
+  (29/11/2026).** O pacote `5a9bc579` disponibilizou seis entradas e
+  reaproveitou as telas antigas, sem entregar a direção visual integral do
+  `ludico5.html` nem as atividades previstas nos 17 módulos do plano P2.
+  O timer do print é o anel de reserva de `timer-client.tsx`; os três vídeos
+  apontados no componente não existem em `public/video` (somente `.gitkeep`).
+  Não considerar o Lúdico5 completo ou visualmente aprovado em produção.
+  O plano de 36 itens/17 módulos foi recuperado em
+  `C:/Users/karin/.codex/visualizations/2026/11/23/01a2072a-7294-7d60-9ffa-553f2e30788b/p2-auditoria-cruzada-20261127/PLANO-COMPLETO-36-17.md`.
+  O HTML original não foi encontrado em Downloads, attachments ou worktrees.
+  A busca pelo conector Drive falhou na inicialização. Recuperar o HTML/link
+  original para conferir fidelidade visual antes da correção das telas.
 
 - **Incidente real e causa raiz do zero cartão da Manu (16/11/2026).** A
   rotina `804ca251-fbc8-4d79-9e28-2800e9ed139f`, tema Cozinha e cinco passos,
@@ -6789,6 +6816,26 @@ STATUS: **PUBLICADA · CTA BASE44 E PROVA DE NOVOS CADASTROS PENDENTES** · Aber
   CTA da Base44 preserva UTMs recebidas e só usa `base44` quando não existe canal;
   novos cadastros controlados provam pago, direto, indicação e landing sem UTM.
 
+- **30/11/2026 — correções de Admin/tráfego preparadas, ainda sem Preview.**
+  Branch `codex/admin-trafego-previa-20261130`, commit `23a9fe34`, base de
+  produção `5a9bc579`. Os 11 arquivos do manifesto de 29/11 foram conferidos
+  por SHA/bytes; CRM, Público e dependências de Analytics conciliados sem
+  alterar Stripe, webhooks, banco, Plano ou Lúdico. Rodada específica atual:
+  73/73 testes, build webpack, typecheck e lint focal aprovados. Relatório e
+  inventário em `outputs/admin-fechamento-20261130/`. O pacote oferece filtro
+  QA somente no Preview, linhas fixas de custo por recurso/canal, tokens,
+  origem não confirmada e CRM agregado. Não baixar por prova local.
+  Faltam deployment isolado, acesso de QA, reteste humano e latência real do
+  Admin. A CLI da Vercel está desconectada; a autenticação está aguardando
+  confirmação. As três variáveis exclusivas do banco de testes continuam
+  restritas à branch `codex/dashboard-demo-20261201`, sem modificação.
+  Consultas herdadas sem paginação, erros ignorados em `familiasInternas` e
+  `salvarBudget` e correlação demo→conta seguem lacunas; esta entrega não
+  comprova medição completa de conversão nem altera o fluxo de pagamentos.
+- **30/11/2026, branch da publicação:** `salvarBudget` e a semente de
+  orçamento de QA passam a conferir o erro do upsert. O restante desta nota
+  continua válido. Sem prova de Preview.
+
 ---
 
 ### PEND-128
@@ -11659,29 +11706,69 @@ STATUS: **BLOQUEADO** · Aberta em: 2026-11-30
 ### PEND-262
 **A branch de Admin importa Atribuição em arquivos que não estão no destino certo**
 Bloco: **H · Governança** · Prioridade: **P1**
-STATUS: **BLOQUEADO** · Aberta em: 2026-11-30
+STATUS: **ARQUIVOS NO DESTINO · PREVIEW AINDA SEM PROVA** · Aberta em: 2026-11-30
 
 - **Problema:** `codex/admin-trafego-previa-20261130` em `5e7965b1` importa
   `@/components/dashboard/atribuicao` em `apps/web/src/app/admin/aquisicao/page.tsx`
   e aponta `/dashboards/atribuicao` em `apps/web/src/app/(app)/dashboards/page.tsx`.
-  Os arquivos nesse destino não estão na branch. O repasse deixou de fora
+  Os arquivos nesse destino não estavam na branch. O repasse deixou de fora
   `apps/web/apps/web/src/components/dashboard/atribuicao.tsx` e
   `apps/web/apps/web/src/app/(app)/dashboards/atribuicao/page.tsx`
   (`EXCLUSOES.json`: cópia de caminho duplicado). Esse conteúdo não está no git.
-- **Onde o destino certo existe:** `codex/dashboard-demo-20261201` tem
+- **Onde o destino certo existe:** `codex/dashboard-demo-20261201` em
+  `613a2bf80126a5ca4e7f6cedff58398093091fb3` tem
   `apps/web/src/components/dashboard/atribuicao.tsx` e
   `apps/web/src/app/(app)/dashboards/atribuicao/page.tsx`. Não foi comparado
   com a cópia excluída, porque a cópia excluída não está no repositório.
-- **Quem desbloqueia:** a frente Admin, ao conciliar esses dois arquivos no
-  destino sem o `apps/web/` repetido, com teste, antes do build integrado.
-  Não copiar às cegas por nome de arquivo.
+- **30/11/2026, esta frente:** os dois arquivos foram lidos nessa branch e
+  copiados para o caminho que o import já usa, sem o `apps/web/` repetido.
+  O teste `apps/web/src/lib/analytics/atribuicao-pend262.test.tsx` renderiza
+  o componente. `npx tsc --noEmit` e `npx next build --webpack` com os
+  placeholders do CI passaram nesta branch. Isso não é Preview nem produção.
 - **Critério de conclusão:** a branch de Admin typechecka com a página e o
-  componente no caminho que o import já usa, e o teste estrutural que a
-  frente interrompeu passa.
+  componente no caminho que o import já usa, e o teste estrutural passa.
+  Falta o Preview desta branch servir `/dashboards/atribuicao`. Não baixar
+  por teste local.
 
 ---
 
-**Proximo ID livre: PEND-263. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+### PEND-263
+**Preview da Vercel falha em commits fora de main e o log não foi lido**
+Bloco: **H · Governança** · Prioridade: **P1**
+STATUS: **CAUSA NO CÓDIGO · PREVIEW DESTA BRANCH AINDA NÃO PRONTO** · Aberta em: 2026-11-30
+
+- **Problema:** o status do GitHub para `887a0c228c44a2636a2e6d084571b46cfbffa5db`
+  está `failure`, contexto Vercel, com o texto para rodar
+  `npx vercel inspect dpl_5RnJFJizCbRFYdytzaPgX2RujX4K --logs`.
+  O status de `9f293507f981d11172841c95501ee4dd42c3bbf4` também é `failure`,
+  deployment `dpl_BQHhQC6kKgKo9rAxnQAtGSU8AbwG`. Esta sessão não tem token da
+  Vercel; o log não foi lido.
+- **O que o repositório mostra:** `git diff 5a9bc579..887a0c22` não altera
+  `vercel.json`, `next.config.ts`, `package.json` nem o `next/font` de
+  `apps/web/src/app/layout.tsx`. O build local desta branch, que contém o
+  gate 0 e a Atribuição, passou com os placeholders do CI
+  (`npx next build --webpack`, exit 0). A ausência dos arquivos de Atribuição
+  quebraria o build da branch de Admin; não explica o failure de `887a0c22`,
+  que não importa esses arquivos.
+- **30/11/2026, esta branch:** o commit `0f01d258` também ficou `failure`.
+  O status passou de "Vercel is deploying your app" (12:25:07Z) para
+  failure às 12:25:41Z, deployment `dpl_EkCWmTEvpRWDUgyRRKkEkm5xxoSp`.
+  Cerca de 34 segundos. O `next build --webpack` local, com os
+  placeholders do CI, levou mais de um minuto e saiu 0. O intervalo curto
+  não prova a causa; mostra que o painel encerrou antes de um build
+  webpack completo como o daqui.
+- **Causa, 30/11/2026:** não era configuração do painel. `conferirAcessoAoPlano`
+  em `apps/web/src/lib/plano-v51/acesso.ts` lançava durante o prerender
+  quando `VERCEL_ENV=preview`. O commit `3bae8abe` chama `connection()`
+  antes desse `throw`, e `4b5aa4e5` está em `integration/publicacao-20261201`
+  (PR #176). O log da Vercel desta sessão continua não lido.
+- **Esta branch** foi rebaseada em `4b5aa4e5`. O Preview Ready dela é a
+  prova que falta. Não promover a produção daqui.
+
+**Conferência Codex 30/11/2026:** a branch remota Admin9ee2d0d4 já contém4b5aa4e5. PreviewBddYGAkWVw6qEGmAdKtu3YVRp62f ficouReady às09h50BRT; não repetirrebase. A configuraçãoQA estava vinculada só a codex/dashboard-demo-20261201; buildReady não comprovava isolamento do Admin. Karina autorizou vincular as três variáveisQA somente à branch cursor/admin-publicacao-20261201-e6dc no Preview. Aplicação e teste autenticado ainda pendentes neste registro.
+
+
+**Proximo ID livre: PEND-264. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.

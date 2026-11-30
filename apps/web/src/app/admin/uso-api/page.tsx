@@ -1,3 +1,4 @@
+import { agruparCustos, avaliarOrcamento, completarAtividadesMes, deltaValidacao, diaBrasilia, gravarOrcamento, lerChamadas, ORCAMENTO_QA, primeiroDiaMesBR } from "@/lib/analytics/uso-custos-admin";
 import { revalidatePath } from "next/cache";
 import { Eyebrow } from "@/components/brand/eyebrow";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -33,10 +34,6 @@ function fmtUSDCompact(v: number): string {
   });
 }
 
-function inicioDoMes(d: Date): Date {
-  return new Date(d.getFullYear(), d.getMonth(), 1);
-}
-
 function diasAtras(d: Date, n: number): Date {
   return new Date(d.getTime() - n * 86400_000);
 }
@@ -46,17 +43,17 @@ export default async function UsoApiPage() {
   const admin = createServiceRoleClient();
 
   const agora = new Date();
-  const inicioMes = inicioDoMes(agora);
+  const inicioMes = primeiroDiaMesBR(agora);
   const trintaDiasAtras = diasAtras(agora, 30);
   const seteDiasAtras = diasAtras(agora, 7);
 
   // Carrega tudo em paralelo
   const [
-    { data: snapshotsMes },
-    { data: snapshots7d },
-    { data: budgets },
-    { data: callsTrintaDias },
-    { count: familiasTotal },
+    { data: snapshotsMes, error: erroSnapshotsMes },
+    { data: snapshots7d, error: erroSnapshots7d },
+    { data: budgets, error: erroBudgets },
+    chamadas,
+    { count: familiasTotal, error: erroFamilias },
   ] = await Promise.all([
     admin
       .from("api_provider_snapshots")
@@ -72,16 +69,16 @@ export default async function UsoApiPage() {
       .from("api_budgets")
       .select("provider, valor_usd")
       .eq("mes", inicioMes.toISOString().slice(0, 10)),
-    admin
-      .from("api_calls")
-      .select("provider, model, feature, family_account_id, custo_usd, created_at")
-      .gte("created_at", trintaDiasAtras.toISOString())
-      .order("created_at", { ascending: false })
-      .limit(50000),
+    lerChamadas(admin, new Date(Math.min(inicioMes.getTime(), trintaDiasAtras.getTime())), agora),
     admin
       .from("family_accounts")
       .select("id", { count: "exact", head: true }),
   ]);
+
+  const callsTrintaDias = chamadas.filter(c => Date.parse(c.created_at) >= trintaDiasAtras.getTime());
+  const mes = diaBrasilia(agora).slice(0, 7);
+  const preview = process.env.VERCEL_ENV === "preview";
+  const grupos = completarAtividadesMes(agruparCustos(chamadas, mes, preview), mes);
 
   // Resumo por provider — gasto MTD + nosso (api_calls MTD) + budget
   const resumoProvider = new Map<
@@ -103,7 +100,7 @@ export default async function UsoApiPage() {
     const r = resumoProvider.get(b.provider as ProviderKey);
     if (r) r.budgetMes = Number(b.valor_usd ?? 0);
   }
-  for (const c of callsTrintaDias ?? []) {
+  for (const c of chamadas) {
     if (new Date(c.created_at as string) < inicioMes) continue;
     const r = resumoProvider.get(c.provider as ProviderKey);
     if (r) r.gastoNossoMtd += Number(c.custo_usd ?? 0);
@@ -166,7 +163,7 @@ export default async function UsoApiPage() {
     const k = `${s.provider}:${s.date}`;
     const nosso = nossoPorDiaProvider.get(k) ?? 0;
     const provider = Number(s.gasto_usd ?? 0);
-    const delta = provider === 0 ? 0 : ((nosso - provider) / provider) * 100;
+    const delta = deltaValidacao(nosso, provider);
     return {
       provider: s.provider as ProviderKey,
       date: s.date as string,
@@ -188,14 +185,20 @@ export default async function UsoApiPage() {
           entre o snapshot do provider e nossa instrumentação.
         </p>
       </header>
+      {(erroSnapshotsMes || erroSnapshots7d || erroBudgets || erroFamilias) && <p role="alert" className="rounded-xl border p-3 text-sm">Não foi possível consultar {[
+        erroSnapshotsMes || erroSnapshots7d ? "leituras dos provedores" : null,
+        erroBudgets ? "orçamentos" : null, erroFamilias ? "total de famílias" : null,
+      ].filter(Boolean).join(", ")}. Valores indisponíveis não representam zero.</p>}
 
       {/* Cards de saldo por provider */}
       <section className="grid gap-4 md:grid-cols-2">
         {PROVIDERS.map((p) => {
           const r = resumoProvider.get(p.key)!;
-          const restante = Math.max(0, r.budgetMes - r.gastoProviderMtd);
-          const pct = r.budgetMes > 0 ? Math.min(100, (r.gastoProviderMtd / r.budgetMes) * 100) : 0;
-          const sinalBudget = r.budgetMes === 0;
+          const gastoReferencia = Math.max(r.gastoProviderMtd, r.gastoNossoMtd);
+          const sinal = avaliarOrcamento(gastoReferencia, r.budgetMes);
+          const restante = sinal.configurado ? Math.max(0, r.budgetMes - gastoReferencia) : 0;
+          const pct = sinal.percentual == null ? 0 : Math.min(100, sinal.percentual);
+          const sinalBudget = !sinal.configurado;
           return (
             <Card key={p.key} className="rounded-3xl">
               <CardHeader>
@@ -206,14 +209,17 @@ export default async function UsoApiPage() {
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="font-heading text-3xl text-foreground">
-                  {fmtUSD(r.gastoProviderMtd)}
+                  {snapshotsMes?.some(s => s.provider === p.key) ? fmtUSD(r.gastoProviderMtd) : "Sem leitura do provedor"}
                 </div>
                 <div className="text-sm text-muted-foreground">
                   Nossa soma (api_calls): {fmtUSD(r.gastoNossoMtd)}
                 </div>
+                {sinal.alerta && (
+                  <p role="alert" className="rounded-lg bg-amber-100 p-2 font-semibold">Alerta de orçamento · o gasto registrado atingiu pelo menos 80% do orçamento mensal.</p>
+                )}
                 {sinalBudget ? (
                   <p className="text-xs text-muted-foreground">
-                    Sem orçamento mensal cadastrado — use o formulário abaixo.
+                    {erroBudgets ? "Orçamento indisponível por erro de consulta." : "Sem orçamento cadastrado — use o formulário abaixo."}
                   </p>
                 ) : (
                   <div className="space-y-1.5">
@@ -225,7 +231,7 @@ export default async function UsoApiPage() {
                       />
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      Orçamento {fmtUSD(r.budgetMes)} · restam {fmtUSD(restante)} ({(100 - pct).toFixed(0)}%)
+                      Orçamento {fmtUSD(r.budgetMes)} · restam até {fmtUSD(restante)} ({(100 - pct).toFixed(0)}%). Referência: maior gasto entre leitura do provedor e chamadas registradas; não é saldo de créditos do provedor.
                     </p>
                   </div>
                 )}
@@ -235,18 +241,29 @@ export default async function UsoApiPage() {
         })}
       </section>
 
+      <Card><CardHeader><CardTitle>Tokens e custo por atividade e canal</CardTitle>
+        <CardDescription>Mês corrente e detalhe diário em Brasília. Valores estimados pelas chamadas registradas, não pela conclusão de recursos. Zero significa sem chamadas registradas, não uso gratuito comprovado. A origem é o canal gravado na chamada; se a chamada antiga não gravou canal, aparece o canal da feature (Web, WhatsApp, Lúdico, Plano V5.1, Demonstração). Sem canal e sem feature conhecida, fica Origem sem confirmação. Abrir esta tela no Preview não reclassifica a chamada.</CardDescription>
+      </CardHeader><CardContent>
+        {["Mês", "Dias"].map(nivel => <details key={nivel} open={nivel === "Mês"}><summary className="cursor-pointer py-2 font-semibold">{nivel}</summary>
+          {grupos.length === 0 ? <p>Sem chamadas registradas neste mês.</p> : <div className="overflow-auto"><table className="w-full text-left text-sm">
+            <thead><tr>{["Período", "Recurso", "Origem", "Chamadas", "Tokens de entrada", "Tokens de saída", "Custo estimado"].map(col => <th key={col}>{col}</th>)}</tr></thead>
+            <tbody>{grupos.filter(g => (g.periodo === mes) === (nivel === "Mês")).map(g =>
+              <tr key={[g.periodo,g.recurso,g.fonte].join("|")} className="border-t"><td>{g.periodo}</td><td>{g.recurso}</td><td>{g.fonte}</td><td>{g.chamadas}</td><td>{g.entrada}</td><td>{g.saida}</td><td>{fmtUSDCompact(g.usd)}</td></tr>)}</tbody>
+          </table></div>}</details>)}
+      </CardContent></Card>
+
       {/* Custo médio por família */}
       <Card className="rounded-3xl">
         <CardHeader>
           <CardTitle className="text-base">Custo médio por família — últimos 30 dias</CardTitle>
           <CardDescription>
-            {nFamiliasAtivas} famílias ativas no período · {familiasTotal ?? 0} totais cadastradas
+            {nFamiliasAtivas} famílias com chamadas de API no período · {erroFamilias ? "total indisponível" : `${familiasTotal ?? 0} totais cadastradas`}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="font-heading text-3xl text-foreground">{fmtUSDCompact(mediaPorFamilia)}</div>
+          <div className="font-heading text-3xl text-foreground">{nFamiliasAtivas ? fmtUSDCompact(mediaPorFamilia) : "Sem chamadas atribuídas a famílias"}</div>
           <p className="mt-1 text-xs text-muted-foreground">
-            Total gasto 30d: {fmtUSD(totalGasto30d)} ÷ {nFamiliasAtivas || 1} famílias ativas
+            Total atribuído 30d: {fmtUSD(totalGasto30d)}{nFamiliasAtivas ? ` ÷ ${nFamiliasAtivas} famílias com chamadas` : ". Média não calculada sem denominador."}
           </p>
         </CardContent>
       </Card>
@@ -318,13 +335,13 @@ export default async function UsoApiPage() {
             Validação cruzada — snapshot do provider vs nossa soma (7d)
           </CardTitle>
           <CardDescription>
-            Δ próximo de zero significa instrumentação cobrindo bem. Divergência grande sinaliza call site não-logado ou preço desatualizado.
+            Compara totais diários em UTC do provedor com api_calls. Não valida a qualidade das respostas nem prova cobertura completa: escopo da conta, preço e período podem diferir. As demais tabelas usam Brasília.
           </CardDescription>
         </CardHeader>
         <CardContent>
           {linhasValidacao.length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              Sem snapshots disponíveis. Configure ANTHROPIC_ADMIN_API_KEY / OPENAI_ADMIN_API_KEY no Vercel pra ativar o cron diário.
+              {erroSnapshots7d ? "Leituras do provedor indisponíveis por erro de consulta." : preview ? "Sem leituras dos provedores neste banco de prévia; a validação cruzada ainda não pode ser feita. api_calls continua mostrando o custo registrado neste ambiente." : "Sem leituras dos provedores no período; validação cruzada ainda não disponível. As chamadas registradas aparecem nas demais tabelas."}
             </p>
           ) : (
             <table className="w-full text-sm">
@@ -339,7 +356,7 @@ export default async function UsoApiPage() {
               </thead>
               <tbody>
                 {linhasValidacao.map((l) => {
-                  const ok = Math.abs(l.delta_pct) < 5;
+                  const ok = l.delta_pct !== null && Math.abs(l.delta_pct) < 5;
                   return (
                     <tr key={`${l.provider}-${l.date}`} className="border-b border-kolo-linha/40">
                       <td className="py-2 capitalize">{l.provider}</td>
@@ -348,8 +365,7 @@ export default async function UsoApiPage() {
                       <td className="py-2 text-right tabular-nums">{fmtUSDCompact(l.nosso_usd)}</td>
                       <td className="py-2 text-right tabular-nums">
                         <Badge variant={ok ? "secondary" : "destructive"}>
-                          {l.delta_pct > 0 ? "+" : ""}
-                          {l.delta_pct.toFixed(1)}%
+                          {l.delta_pct === null ? "Sem base para %" : `${l.delta_pct > 0 ? "+" : ""}${l.delta_pct.toFixed(1)}%`}
                         </Badge>
                       </td>
                     </tr>
@@ -366,7 +382,7 @@ export default async function UsoApiPage() {
         <CardHeader>
           <CardTitle className="text-base">Orçamento mensal</CardTitle>
           <CardDescription>
-            Define o teto pra cálculo de "saldo restante". Aplica no mês corrente ({inicioMes.toLocaleDateString("pt-BR", { month: "long", year: "numeric" })}).
+            Define o teto para a estimativa de orçamento restante. Aplica no mês corrente ({inicioMes.toLocaleDateString("pt-BR", { month: "long", year: "numeric" })}).
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -403,6 +419,16 @@ export default async function UsoApiPage() {
               </button>
             </div>
           </form>
+          {process.env.VERCEL_ENV === "preview" && (
+            <form action={semearOrcamentoQa} className="mt-4">
+              <button type="submit" className="rounded-md border border-kolo-linha px-4 py-2 text-sm font-semibold">
+                Semear orçamento fictício de QA ({ORCAMENTO_QA.marca}: OpenAI US$ {ORCAMENTO_QA.valorUsd})
+              </button>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Só neste Preview. Não cobra, não chama o Stripe e não altera produção. Com gasto registrado de US$ 0,80 ou mais, o alerta de 80% aparece no card da OpenAI.
+              </p>
+            </form>
+          )}
         </CardContent>
       </Card>
     </div>
@@ -419,10 +445,23 @@ async function salvarBudget(formData: FormData) {
   if (!["anthropic", "openai"].includes(provider)) return;
   if (!Number.isFinite(valor) || valor < 0) return;
 
-  const mes = inicioDoMes(new Date()).toISOString().slice(0, 10);
-  await admin.from("api_budgets").upsert(
-    { provider, mes, valor_usd: valor },
-    { onConflict: "provider,mes" },
-  );
+  const mes = primeiroDiaMesBR(new Date()).toISOString().slice(0, 10);
+  const gravado = await gravarOrcamento(admin, { provider, mes, valor_usd: valor });
+  if (!gravado.ok) throw new Error(gravado.erro);
+  revalidatePath("/admin/uso-api");
+}
+
+async function semearOrcamentoQa() {
+  "use server";
+  await requireAdmin();
+  if (process.env.VERCEL_ENV !== "preview") return;
+  const admin = createServiceRoleClient();
+  const mes = primeiroDiaMesBR(new Date()).toISOString().slice(0, 10);
+  const gravado = await gravarOrcamento(admin, {
+    provider: ORCAMENTO_QA.provider,
+    mes,
+    valor_usd: ORCAMENTO_QA.valorUsd,
+  });
+  if (!gravado.ok) throw new Error(gravado.erro);
   revalidatePath("/admin/uso-api");
 }

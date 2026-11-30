@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano da Manu V5.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE acolhedor e calmo, de quem cuida junto: nunca prontuário nem painel de métricas
+   IDEA a plataforma Kolo Família no computador: começa na conversa com a Ayla; o plano abre em três áreas
+   PICTURE a ficha do caso que separa o que foi contado, o cadastro, a hipótese e o que não sabemos
+   COLOUR creme Kolo, tinta ameixa, roxo Kolo para ação e fala da família, amarelo Kolo para hipóteses e destaque, verde só para o combinado
+   TYPE Fraunces nos títulos e falas + Plus Jakarta Sans no texto
+   LAYOUT entrada larga com conversa + ficha; plano com jornada · etapa · Ayla; no celular, etapa no topo e Ayla numa gaveta */
+:root{color-scheme:light;--bg:#FAF6EF;--band:#F4ECDF;--ink:#1E1433;--soft:#5E546B;--line:#E8DFD1;--pur:#6A1FB0;--pur2:#F3EBFC;--pur3:#D8C5F1;--yel:#F5B50E;--yel2:#FFF4D2;--yel3:#FBE3A0;--grn:#2E7A57;--grn2:#E6F2EA;--grn3:#B9DCC6;--red:#A93C24;--red2:#FCEDE8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+q{quotes:none}
+.bar{display:flex;align-items:center;gap:16px;padding:10px 24px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;height:64px}
+.logo{font:600 26px/1 Fraunces,Georgia,serif;letter-spacing:-.02em}.logo i{color:var(--yel);font-style:normal}
+.logo small{display:block;font:700 9px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.2em;color:var(--soft);margin-top:3px}
+.kids{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px}
+.kd{display:flex;align-items:center;gap:8px;border:0;background:none;border-radius:99px;padding:4px 14px 4px 4px;font-weight:600;font-size:14px;color:var(--soft);min-height:40px}
+.kd .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 14px Fraunces,serif;color:var(--ink)}
+.kd.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px -4px rgba(30,20,51,.3)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav button{border:0;background:none;padding:10px 16px;border-radius:99px;font-weight:600;color:var(--soft);font-size:15px;min-height:44px}
+.nav button small{font-weight:500}
+.nav button.on{background:var(--pur2);color:var(--pur)}
+h1{font:600 clamp(26px,2.8vw,36px)/1.12 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--pur)}
+h2{font:600 24px/1.2 Fraunces,Georgia,serif;margin:6px 0 10px}
+h3{font:600 18px/1.3 Fraunces,Georgia,serif;margin:0 0 8px}
+.lead{color:var(--soft);font-size:17px;margin:0 0 20px;max-width:70ch}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--pur);margin-bottom:6px;letter-spacing:.02em}
+.eyebrow::before{content:"";width:26px;height:3px;border-radius:3px;background:var(--yel)}
+.fe{color:var(--soft);font-size:14px;margin:4px 0 0}
+.btn{min-height:50px;border-radius:99px;border:0;background:var(--pur);color:#fff;font-weight:700;font-size:16px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn:disabled{background:var(--pur3)}
+.btn.yl{background:var(--yel);color:var(--ink)}
+.btn.gh{background:#fff;color:var(--pur);border:1.5px solid var(--pur3)}
+.btn.wl{background:transparent;color:#fff;border:1.5px solid #B896E6}
+.btn.sm{min-height:44px;font-size:15px;padding:0 18px}
+.lnk{border:0;background:none;color:var(--pur);font-weight:700;padding:10px 4px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.lnk.soft{color:var(--soft);font-weight:600}
+.tbtn{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.crow{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}.crow .sp{flex:1}
+textarea,input[type=text],.inbar input,.af input{width:100%;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;font:16px/1.5 "Plus Jakarta Sans",sans-serif;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:9px 15px;font-size:15px;line-height:1.3;min-height:44px;text-align:left}
+.chip.on{border-color:var(--pur);background:var(--pur2);color:var(--pur);font-weight:700}
+.mini{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600;min-height:44px}
+.mini.on{background:var(--pur);border-color:var(--pur);color:#fff}
+.box{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 20px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.g2>.box+.box,.g2>div>.box+.box{margin-top:0}
+/* selos: a mesma linguagem em todas as telas */
+.k{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;border-radius:99px;padding:4px 10px;white-space:nowrap;line-height:1.2}
+.k.told{background:var(--pur2);color:var(--pur)}
+.k.cad{background:var(--band);color:#463D53}
+.k.hyp{background:var(--yel2);color:#6B4A00;border:1px dashed #C99300}
+.k.unk{background:#fff;color:#463D53;border:1px solid #CFC6BA}
+.k.deal{background:var(--grn2);color:var(--grn)}
+.k.win{background:var(--yel);color:var(--ink)}
+.k.learn{background:#fff;color:#463D53;border:1px solid var(--line)}
+.k.care{background:var(--red2);color:var(--red)}
+.k.res{background:var(--ink);color:#fff}
+.k.demo{background:#1E1433;color:var(--yel);letter-spacing:.02em}
+.told-c{border-left:4px solid var(--pur);border-radius:6px 22px 22px 6px}
+.cad-c{border-left:4px solid #8E8699;border-radius:6px 22px 22px 6px}
+.hyp-c{border:1.5px dashed #C99300;background:#FFFCF2}
+.deal-c{border:2px solid var(--grn)}
+/* entrada */
+.hhead{background:var(--band);border-bottom:1px solid var(--line);padding:26px 24px 22px}
+.hin{max-width:1180px;margin:0 auto}
+.ht{margin:0}
+.hmain{padding:24px 24px 120px}
+.hw{max-width:1180px;margin:0 auto}
+.comp{background:#fff;border:1.5px solid var(--pur3);border-radius:28px;padding:22px;max-width:900px;box-shadow:0 24px 48px -36px rgba(30,20,51,.5)}
+.clab{display:block;font-weight:700;font-size:15px}.clab span{font-weight:500;color:var(--soft)}
+.comp textarea{min-height:170px;background:var(--bg);font-size:17px}
+.micb{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--yel3);background:var(--yel2);border-radius:99px;padding:5px 16px 5px 5px;font-weight:600;font-size:15px;min-height:48px}
+.micb .md{width:38px;height:38px;border-radius:50%;background:var(--yel);display:grid;place-items:center}
+.wave{display:inline-flex;gap:3px;align-items:center;height:18px;margin-left:4px}
+.wave i{width:3px;border-radius:3px;background:#6B4E00;animation:wv .9s ease-in-out infinite}
+.wave i:nth-child(2n){animation-delay:.15s}.wave i:nth-child(3n){animation-delay:.3s}
+@keyframes wv{0%,100%{height:5px}50%{height:16px}}
+.pstrip{display:flex;align-items:center;gap:12px;width:100%;max-width:900px;text-align:left;background:#fff;border:1.5px solid var(--grn);border-radius:18px;padding:12px 16px;margin-bottom:16px}
+.pdot{width:12px;height:12px;border-radius:50%;background:var(--grn);flex:none}.pdot.y{background:var(--yel)}
+.pstrip>span:nth-child(2){flex:1}.pstrip b{display:block;font:600 17px Fraunces,serif}.pstrip small{color:var(--soft);font-size:13.5px}
+.pgo{font-weight:700;color:var(--pur);display:flex;align-items:center;gap:4px;white-space:nowrap}
+.cv{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:26px;align-items:start}
+.cside{position:sticky;top:84px}
+.chatw{display:grid;gap:10px}
+.who{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);font-weight:600}
+.who.me{justify-self:end}
+.av{width:30px;height:30px;border-radius:50%;background:var(--yel);display:grid;place-items:center;font:600 14px Fraunces,serif;flex:none;color:var(--ink)}
+.bb{max-width:84%;padding:13px 17px;border-radius:22px;font-size:16px}
+.bb.me{justify-self:end;background:var(--pur);color:#fff;border-bottom-right-radius:6px}
+.bb.me p{margin:0 0 8px}.bb.me p:last-child{margin:0}
+.bb.ay{background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.bb.ay.wide{max-width:100%}
+.audio{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:#E5D7F7;font-weight:600}
+.reading{display:inline-flex;gap:6px;align-items:center;color:var(--soft);font-size:15px}
+.reading i{width:7px;height:7px;border-radius:50%;background:var(--pur3);animation:bl 1s infinite}
+.reading i:nth-child(2){animation-delay:.2s}.reading i:nth-child(3){animation-delay:.4s}
+@keyframes bl{50%{background:var(--pur)}}
+@media(prefers-reduced-motion:reduce){.wave i,.reading i{animation:none}}
+.albl{display:block;font:600 18px/1.3 Fraunces,serif;margin-bottom:8px}
+.echo{margin:0;font:500 18px/1.45 Fraunces,serif;border-left:4px solid var(--pur3);padding-left:14px}
+.rew{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.rew li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:14px;padding:9px 12px;font-size:15px}
+.rew i{width:24px;height:24px;border-radius:50%;background:var(--pur2);color:var(--pur);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px;flex:none}
+.found{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fd{position:relative;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px 12px 46px}
+.fd .ck{position:absolute;left:14px;top:14px;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--pur3)}
+.fd.on{border-color:var(--pur);background:var(--pur2)}
+.fd.on .ck{background:var(--pur);border-color:var(--pur)}
+.fd.on .ck::after{content:"";position:absolute;left:5px;top:5px;width:9px;height:5px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg)}
+.fd b{display:block;font:600 16.5px/1.25 Fraunces,serif}.fd small{display:block;font-size:13.5px;color:var(--soft)}
+.fd q{display:block;font-size:13.5px;color:var(--soft);border-left:3px solid var(--pur3);padding-left:8px;margin-top:6px}
+.fd.dim{opacity:.5}
+.idea{background:var(--yel2);border:1px dashed #C99300;border-radius:16px;padding:12px 14px}
+.idea b{display:block;font:600 18px/1.3 Fraunces,serif;margin:6px 0 4px}.idea p{margin:0}
+.invite{background:var(--pur);color:#fff;border-radius:24px;padding:20px 22px}
+.invite h3{color:#fff;font-size:22px;display:flex;align-items:center;gap:8px}.invite p{color:#EFE6FA;margin:0 0 14px}
+.invite.done{background:var(--grn2);color:var(--ink)}.invite.done h3{color:var(--grn)}.invite.done p{color:var(--soft)}
+.inbar{display:flex;gap:8px;align-items:center;background:#fff;border:1.5px solid var(--pur3);border-radius:99px;padding:6px 6px 6px 8px;margin-top:6px}
+.inbar input{border:0;padding:10px}
+.sendb{width:44px;height:44px;border-radius:50%;border:0;background:var(--pur);display:grid;place-items:center;flex:none}
+/* ficha do caso */
+.ficha{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px}
+.ficha h3{margin:0}.fsub{color:var(--soft);font-size:13.5px;margin:2px 0 10px}
+.fs{padding:10px 0;border-top:1px solid var(--line)}
+.fs ul{margin:8px 0 0;padding-left:18px;font-size:14.5px}.fs li{margin:5px 0}
+.fs li b{display:block;font-weight:600}.fs li q{display:block;color:var(--soft);font-size:13.5px}
+.chg{font-style:normal;font-size:12px;font-weight:700;color:var(--red);background:var(--red2);border-radius:99px;padding:1px 8px}
+/* cuidado */
+.care{background:var(--red2);border:1.5px solid #E2A898;border-radius:22px;padding:18px 20px}
+.care.inchat{margin:4px 0}
+.ch1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lvl{font-size:13px;font-weight:700;color:var(--red);background:#fff;border-radius:99px;padding:3px 10px}
+.cq{font:500 17px/1.45 Fraunces,serif;margin:10px 0}
+.cg{background:#fff;border-radius:16px;padding:12px 16px;margin-top:10px}
+.cg b{display:block;margin-top:4px}.cg ol{margin:6px 0;padding-left:20px}.cg li{margin:4px 0}.cg p{margin:6px 0}
+.cg.now{border:2px solid var(--red)}
+.sos{background:var(--red2);border-radius:12px;padding:8px 12px;color:#5E1B0C}
+.cst{display:grid;gap:8px;margin-top:12px;font-size:14px;color:#5E1B0C}
+.careband{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--red2);border-bottom:1px solid #E2A898;padding:6px 30px;color:var(--red);font-size:14.5px;font-weight:600}
+.carelink{color:var(--red)!important}
+.carechip{display:inline-flex;align-items:center;gap:6px;border:1px solid #E2A898;background:var(--red2);color:var(--red);border-radius:99px;padding:8px 12px;font-weight:700;font-size:13.5px;min-height:40px}
+/* plano: três áreas */
+.pl{display:grid;grid-template-columns:240px minmax(0,1fr) 330px;min-height:calc(100vh - 64px)}
+.rail{border-right:1px solid var(--line);padding:20px 14px 90px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto}
+.rail h6{margin:0;font-size:12px;color:var(--soft);letter-spacing:.04em}
+.ptitle{font:600 19px/1.2 Fraunces,serif;margin:2px 0 14px}
+.stg{margin-bottom:4px}
+.stg .sh{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;text-align:left;padding:8px;border-radius:14px;min-height:44px}
+.stg .sh i{width:28px;height:28px;border-radius:50%;background:var(--band);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;flex:none;color:var(--soft)}
+.stg .sh b{font-size:15px}
+.stg.done .sh i{background:var(--pur);color:#fff}
+.stg.cur .sh{background:var(--yel2);box-shadow:inset 0 0 0 2px var(--yel)}
+.stg.cur .sh i{background:var(--yel);color:var(--ink)}
+.stg.next .sh{opacity:.55}
+.stg ul{list-style:none;margin:4px 0 8px;padding:0 0 0 22px;border-left:2px solid var(--line);margin-left:21px}
+.stg ul button{border:0;background:none;text-align:left;width:100%;padding:7px 10px;border-radius:10px;font-size:13.5px;color:var(--soft);min-height:36px}
+.stg ul button.on{background:#fff;color:var(--ink);font-weight:700}
+.stg ul button:disabled{opacity:.45}
+.rmore{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;display:grid}
+.rmore button{display:flex;align-items:center;gap:8px;border:0;background:none;text-align:left;font-size:14px;color:var(--soft);padding:8px;border-radius:10px;font-weight:600;min-height:40px}
+.rmore button:hover{background:var(--band)}
+.legend{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:6px;justify-items:start}
+.legend b{font-size:12px;color:var(--soft)}
+.pmain{min-width:0}
+.pmain .mw{padding:26px 30px 40px;max-width:1040px;margin:0 auto}
+.mstage{display:none}
+.ayla{border-left:1px solid var(--line);background:#fff;position:sticky;top:64px;height:calc(100vh - 64px);display:flex;flex-direction:column}
+.ah{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ah .av{width:36px;height:36px;font-size:16px}
+.ah b{display:block}.ah small{color:var(--soft);font-size:12.5px}
+.ah .x{margin-left:auto;border:0;background:none;font-size:26px;display:none;min-width:44px;min-height:44px}
+.ab{flex:1;overflow:auto;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.msg{background:var(--bg);border-radius:4px 16px 16px 16px;padding:10px 13px;font-size:15px}
+.af{padding:10px 12px;border-top:1px solid var(--line);display:flex;gap:8px}
+.af input{border-radius:99px;padding:10px 14px;background:var(--bg)}
+.af button{width:44px;height:44px;border-radius:50%;border:0;background:var(--pur);display:grid;place-items:center;flex:none}
+.act{position:sticky;bottom:0;margin-top:26px;background:linear-gradient(rgba(250,246,239,0),var(--bg) 26%);padding:20px 0 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;z-index:4}
+.act .sp{flex:1}
+/* etapas */
+.ql{margin:10px 0 0;padding:0;list-style:none}.ql li{padding:8px 0;border-top:1px solid var(--line)}.ql li:first-child{border-top:0}
+.ql b{display:block;font-weight:600}.ql q{display:block;color:var(--soft);font-size:14.5px}
+.known{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px;flex-wrap:wrap}.known:first-of-type{border-top:0}
+.known>span:first-child{flex:1 1 180px}.ok2{display:flex;gap:6px}
+.aynote{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-top:16px;max-width:680px}
+.aynote p{margin:0}
+.bats{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.bat{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:2px solid transparent;border-radius:16px;padding:10px 12px;min-height:44px}
+.bat.on{border-color:var(--pur);background:var(--pur2)}
+.bbx{width:70px;height:32px;border:2.5px solid var(--ink);border-radius:8px;padding:3px;display:flex;gap:3px;position:relative}
+.bbx::after{content:"";position:absolute;right:-8px;top:8px;width:4px;height:11px;border-radius:2px;background:var(--ink)}
+.bbx i{flex:1;border-radius:3px}.bat span{font-size:14px;font-weight:600}
+.olist{display:grid;gap:12px}
+.oc{border:1.5px dashed #C99300;background:#FFFCF2;border-radius:22px}
+.oc.open{background:#fff;border-style:solid;border-color:var(--yel)}
+.oc.marked:not(.open){border-style:solid}
+.oh{display:block;width:100%;text-align:left;border:0;background:none;padding:16px 18px}
+.oh p{margin:8px 0 6px;font:500 19px/1.4 Fraunces,serif}
+.anc0{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px;color:var(--soft)}
+.anq{font-style:italic}
+.ost{display:block;margin-top:8px;font-size:13.5px;font-weight:700;color:#6B4A00}
+.rd{border-top:1px solid var(--yel3);padding:14px 18px 16px}
+.rtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rl{font-size:13.5px;font-weight:700;color:#6B4A00;margin:0}
+.dots{display:flex;gap:5px;align-items:center}.dots i{width:24px;height:5px;border-radius:5px;background:var(--yel3)}.dots i.d{background:#6B4A00}
+.dots em{font-style:normal;font-size:12.5px;color:var(--soft);margin-left:6px}
+.rt{font-size:17px;margin:10px 0 0;max-width:68ch}
+.angs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.ang{background:var(--yel2);border-radius:14px;padding:12px 14px}
+.ang q{display:block;font:500 17px/1.3 Fraunces,serif;color:var(--pur);margin-bottom:4px}
+.ang span{font-size:14px;color:#4B2A73}
+.sus{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sus>div{background:var(--bg);border-radius:14px;padding:10px 12px}.sus p{margin:6px 0 0;font-size:14.5px}
+.note2{font-size:14.5px;background:var(--pur2);border-radius:12px;padding:8px 12px;margin:10px 0 0}
+.anchor{margin-top:12px;border-left:4px solid var(--pur);padding:4px 0 4px 12px}
+.anchor q{font:500 19px/1.35 Fraunces,serif}.anchor small{display:block;color:var(--soft);font-size:13px}
+.rnav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+.fromto{display:grid;grid-template-columns:minmax(0,.9fr) auto minmax(0,1.1fr);gap:12px;align-items:center;margin-bottom:16px}
+.fromto .f{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;color:var(--soft)}
+.fromto .arr{font:600 28px Fraunces,serif;color:var(--yel)}
+.fromto .t{background:var(--pur);color:#fff;border-radius:20px;padding:18px;font:600 20px/1.25 Fraunces,serif}
+.fromto small{display:block;font:700 12px "Plus Jakarta Sans",sans-serif;margin-bottom:6px;opacity:.8}
+.sgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sg{border-radius:20px;padding:16px}
+.sg h3{margin:8px 0 4px}.sg p{margin:0 0 8px;color:var(--soft);font-size:14.5px}
+.sg.chosen{border:2px solid var(--grn);background:#fff}
+.how{margin:0 0 12px;padding-left:18px;font-size:14px}.how li{margin:3px 0}
+.talk{display:grid;gap:10px}
+.tk{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.tk small{font-size:12px;font-weight:700;color:var(--pur)}.tk b{font:500 19px/1.3 Fraunces,serif}.tk span{font-size:14px;color:var(--soft)}
+.tk em{font-style:normal;font-size:13px;font-weight:700;color:var(--pur)}
+.tk.on{border-color:var(--yel);background:var(--yel2)}.tk.on em{color:#6B4A00}
+.avoid{display:grid;gap:8px}
+.avoid div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px 16px 16px 6px;padding:10px 14px}
+.avoid b{display:block}.avoid span{font-size:14px;color:var(--soft)}
+.cgrid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:18px;align-items:start}
+.cleft{display:grid;gap:8px}
+.sgm{border:1.5px dashed #C99300;background:#FFFCF2;border-radius:16px;padding:10px 12px}
+.sgm.is{border:2px solid var(--grn);background:var(--grn2)}
+.sgm b{display:block;font:600 16px Fraunces,serif;margin-top:4px}
+.dealc{background:#fff;border:2px solid var(--grn);border-radius:24px;padding:20px 22px}
+.back{display:flex;gap:12px;align-items:center;background:var(--grn2);border-radius:16px;padding:12px 14px;margin:6px 0 10px}
+.back>span:first-child{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--grn);flex:none}
+.back small{display:block;font-size:12px;font-weight:700;color:var(--grn)}.back b{display:block}.back div>span{font-size:13.5px;color:var(--soft)}
+.minv{background:var(--yel2);border-radius:12px;padding:8px 12px;font-size:14.5px}
+.dsec{padding:10px 0;border-top:1px solid var(--line)}
+.dsec>small{display:block;font-size:12px;font-weight:700;color:var(--grn);margin-bottom:4px}
+.dsec p{margin:0}.dsec ol{margin:2px 0 0;padding-left:20px}.dsec li{margin:3px 0}
+.phr{font:500 16px Fraunces,serif;margin:2px 0}
+.grp{padding:10px 0;border-top:1px solid var(--line)}.grp>b{display:block;margin-bottom:8px;font-size:14px}
+.sugt{font:italic 600 11px "Plus Jakarta Sans",sans-serif;color:var(--soft);background:var(--band);border-radius:99px;padding:2px 8px;margin-left:6px}
+.tog{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sw{width:56px;height:44px;background:none;border:0;position:relative;flex:none;padding:0}
+.sw::before{content:"";position:absolute;left:2px;top:7px;width:52px;height:30px;border-radius:99px;background:#CFC6BA}
+.sw::after{content:"";position:absolute;left:5px;top:10px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.sw.on::before{background:var(--grn)}.sw.on::after{left:27px}
+.remb{margin-bottom:14px}.rrow{padding:10px 0;border-top:1px solid var(--line)}.rrow:first-child{border-top:0}.rrow b{display:block;font-size:14px;margin-bottom:8px}
+.nextrem{display:flex;gap:10px;align-items:center;background:var(--yel2);border:1px solid var(--yel3);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.wa{background:#ECE5DD;border-radius:20px;padding:12px;display:grid;gap:8px}
+.wh{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#075E54}
+.wm{background:#fff;border-radius:4px 14px 14px 14px;padding:9px 11px;font-size:14px;max-width:94%;line-height:1.45}
+.wm.me{background:#DCF8C6;justify-self:end;border-radius:14px 4px 14px 14px}
+.wm small{display:block;text-align:right;color:#6F6F6F;font-size:11.5px;margin-top:2px}
+/* experimentar */
+.demob{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:2px dashed var(--ink);border-radius:16px;padding:8px 12px;margin-bottom:14px;font-size:14.5px}
+.now3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 14px}
+.now3 .box{padding:14px 16px}
+.now3 small{display:block;font-size:12px;font-weight:700;color:var(--soft);margin-bottom:2px}
+.now3 b{display:block;font:600 19px/1.25 Fraunces,serif}.now3 span{font-size:14px;color:var(--soft)}
+.now3 .do{background:var(--yel);border-color:var(--yel)}.now3 .do small{color:#4D3700}.now3 .do .btn{margin-top:8px}
+.status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 12px;margin-bottom:18px;font-size:14.5px}
+.status>span:nth-child(2){display:inline-flex;gap:6px;align-items:center}
+.status.pausado{background:var(--band);border-style:dashed}
+.status .sp{flex:1}
+.tl{display:grid;gap:10px}
+.ti .box{padding:12px 16px}
+.ti.wa .box{border-left:4px solid #25A366;border-radius:6px 22px 22px 6px}
+.ti.web .box{border-left:4px solid var(--pur);border-radius:6px 22px 22px 6px}
+.ti.deal .box{border-left:4px solid var(--grn);border-radius:6px 22px 22px 6px}
+.ti.empty .box{border-style:dashed;color:var(--soft)}
+.ti p{margin:4px 0 0;font-size:15px}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+.src{display:inline-flex;gap:4px;align-items:center;font-weight:600}
+.rate{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 18px;margin-top:14px}
+.wins{background:var(--yel2);border:1px solid var(--yel3);border-radius:22px;padding:16px 18px}
+.lrns{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 18px}
+.win{display:flex;gap:8px;padding:6px 0;font-size:15px;align-items:flex-start}.win svg{flex:none;margin-top:4px}
+.dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dc{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px 16px}
+.dc b{display:block;font:600 18px Fraunces,serif;margin:6px 0 4px}.dc span{font-size:14px;color:var(--soft)}
+.dc.rec{border:1.5px dashed #C99300;background:#FFFCF2}
+.dc.on{border:2px solid var(--pur);background:var(--pur2)}
+.empty1{max-width:720px}
+.from{display:flex;align-items:center;gap:12px;background:var(--pur);color:#fff;border-radius:18px;padding:10px 16px;margin-bottom:20px;flex-wrap:wrap}
+.from span{flex:1}
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pg{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.pg svg{display:block;width:100%;height:auto}.pg p{margin:0;padding:12px 14px;font:500 16px/1.4 Fraunces,serif}
+/* folhas e painel */
+.ov{position:fixed;inset:0;background:rgba(30,20,51,.45);display:grid;place-items:center;z-index:40;padding:16px}
+.sheet{background:var(--bg);border-radius:24px;padding:22px;max-width:620px;width:100%;max-height:90vh;overflow:auto}
+.proto{position:fixed;left:14px;bottom:14px;z-index:30}
+.proto>button{background:var(--ink);color:#fff;border:0;border-radius:99px;padding:10px 16px;font-size:13px;font-weight:700;min-height:40px;box-shadow:0 8px 20px -8px rgba(30,20,51,.5)}
+.panel{position:absolute;left:0;bottom:50px;width:min(290px,calc(100vw - 28px));max-height:72vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 20px 40px -20px rgba(30,20,51,.4)}
+.panel h5{margin:8px 0 4px;font-size:12.5px;color:var(--soft)}
+.panel button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:10px;font-size:14px;min-height:38px}
+.panel button:hover,.panel button.on{background:var(--yel2)}
+.panel p{font-size:12.5px;color:var(--soft);margin:8px 0 0}
+/* responsivo */
+@media(max-width:1200px){
+.pl{grid-template-columns:220px minmax(0,1fr)}
+.ayla{position:fixed;right:0;top:64px;width:min(380px,100vw);z-index:25;transform:translateX(105%);transition:transform .2s;box-shadow:-20px 0 40px -20px rgba(30,20,51,.4)}
+.ayla.open{transform:none}.ah .x{display:block}
+.mstage{display:flex;align-items:center;gap:8px;position:sticky;top:64px;z-index:12;background:#fff;border-bottom:1px solid var(--line);padding:6px 16px;font-size:14px}
+.mstage b{white-space:nowrap}.mstage .msub{color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.mstage .sp{flex:1}
+.mdots{display:flex;gap:4px}.mdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.mdots i.d{background:var(--pur)}.mdots i.c{background:var(--yel);width:22px;border-radius:6px}
+.mbtn{border:1px solid var(--line);background:#fff;border-radius:99px;min-width:44px;min-height:40px;display:grid;place-items:center;padding:0 12px;font-weight:700;font-size:14px}
+.mbtn.ay{background:var(--yel);border-color:var(--yel)}
+.cv{grid-template-columns:minmax(0,1fr) 320px}
+}
+@media(max-width:860px){
+.bar{padding:8px 12px;gap:8px;height:60px}.logo small{display:none}.logo{font-size:22px}
+.kd{padding:3px 10px 3px 3px;font-size:13px}.kd .av{width:28px;height:28px}
+.nav button{padding:8px 10px;font-size:14px}.nav button small{display:none}
+.pl{grid-template-columns:minmax(0,1fr)}
+.rail{display:none}
+.mstage{top:60px}
+.ayla{top:60px;height:calc(100vh - 60px)}
+.pmain .mw{padding:18px 16px 30px}
+.hhead{padding:18px 16px}.hmain{padding:16px 16px 110px}
+.cv{grid-template-columns:minmax(0,1fr)}.cside{position:static}
+.g2,.found,.sgs,.now3,.dec,.pages,.cgrid,.sus,.fromto{grid-template-columns:minmax(0,1fr)}
+.fromto .arr{transform:rotate(90deg);justify-self:center}
+.bb{max-width:100%}
+.act .btn{flex:1;white-space:normal;text-align:center;padding:0 16px;line-height:1.2}
+.proto{left:0;bottom:auto;top:46%}
+.proto>button{writing-mode:vertical-rl;transform:rotate(180deg);padding:10px 4px;min-height:0;font-size:11px;border-radius:10px 0 0 10px;opacity:.8;box-shadow:none}
+.panel{left:30px;bottom:auto;top:-120px}
+.careband{padding:6px 16px}
+}
+
+/* clean: menos bordas, menos cores, mesma separação de tipos de informação */
+.k{font-size:12px;padding:3px 10px;border:0!important;gap:0}
+.k.hyp{background:var(--yel2);color:#6B4A00}
+.k.unk{background:var(--band);color:var(--soft)}
+.k.learn{background:var(--band);color:var(--soft)}
+.k.win{background:var(--yel2);color:#6B4A00}
+.k.win svg{display:none}
+.told-c,.cad-c{border-left:1px solid var(--line);border-radius:22px}
+.hyp-c,.sg{border:1px solid var(--line)!important;background:#fff!important}
+.sg.chosen{border:2px solid var(--grn)!important}
+.oc,.oc.marked:not(.open){border:1px solid var(--line);background:#fff}
+.oc.open{border:1.5px solid var(--yel)}
+.idea{background:#fff;border:1px solid var(--line)}
+.sgm{border:1px solid var(--line);background:#fff}
+.dc.rec{border:1px solid var(--yel);background:#fff}
+.ti.wa .box,.ti.web .box,.ti.deal .box{border-left:1px solid var(--line);border-radius:22px}
+.ti.empty .box{border-style:solid}
+.demob{border:1px solid var(--line)}
+.avoid div{border-left:1px solid var(--line);border-radius:16px}
+.avoid b::before{content:"✕ ";color:var(--red);font-weight:700}
+.fd q,.echo{border-left-color:var(--line)}
+.rec1{display:block;font-size:12.5px;font-weight:700;color:var(--pur);margin-top:6px}
+.anc0{font-size:13px}
+.rail .rmore{border-top:0}
+.now3 .box{border:1px solid var(--line)}
+.now3 .deal-c{border:1.5px solid var(--grn)}
+.cad-c{border-left:1px solid var(--line)}
+.sugt{background:none;padding:0}
+.status{border:0;background:none;padding:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="proto" id="proto"></div>
+<script>
+{
+/* Família fictícia de demonstração. Tokens: {N} nome, {ELA} ela/ele, {A} a/o, {DELA} dela/dele */
+const KIDS={
+ manu:{n:'Manu',age:'6 anos',ela:'ela',a:'a',dela:'dela',c:'#F5B50E',cad:['6 anos, no 1º ano','Se comunica com palavras soltas, gestos e apontando','Precisa de aviso antes das mudanças','Gosta de contos e de princesas']},
+ theo:{n:'Theo',age:'9 anos',ela:'ele',a:'o',dela:'dele',c:'#8EC5F0',cad:['9 anos, no 4º ano','Gosta de futebol e de desenhar','Usa óculos para ler']}};
+const RELATO={
+ manu:['A hora da lição está sendo um caos. Quando chego do trabalho, ela está nas bonecas. Eu chamo, chamo, e parece que ela me ignora.','Quando finalmente senta, fica olhando o caderno, brinca com o lápis e não começa. Se eu não sento junto, não sai nada. Depois de uns minutos levanta, quer água, quer ir ao banheiro.','Eu chego exausta, ainda tenho que fazer a janta, e o pai só chega às 20h. Acabo gritando e depois me sinto culpada.'],
+ theo:['O Theo demora muito para começar a lição de casa. Ele senta, fica olhando o caderno e diz que faz depois.','Eu chego exausta do trabalho e acabo gritando. Depois me sinto culpada.']};
+const RISK='Às vezes, quando eu insisto muito, ela bate a cabeça na parede.';
+const RISKKW=/bate a cabe[cç]a|se morde|se machuc|se bate/i;
+const DS={
+ parar:{o:1,t:'Largar a brincadeira',d:'A passagem da brincadeira para a lição.',kw:/brinc|bonecas/i},
+ comecar:{o:2,t:'Começar a tarefa',d:'Depois que {ELA} já está na mesa.',kw:/come[cç]a|caderno|n[aã]o faz|faz depois/i},
+ manter:{o:3,t:'Ficar na mesa',d:'Manter-se sentad{A} e na atividade.',kw:/levant/i},
+ junto:{o:4,t:'Precisar de você ao lado',d:'A tarefa só acontece com você perto.',kw:/junto|sozinh/i},
+ ambiente:{o:5,t:'Casa agitada nesse horário',d:'Barulho e movimento ao redor.',kw:/\btv\b|barulh/i},
+ grito:{o:6,t:'Como você fica nessa hora',d:'Irritação, grito e culpa depois.',kw:/grit|culpa|irrit/i},
+ escola:{o:7,t:'A cobrança da escola',d:'A pressão de fora.',kw:/escola|professor|bilhete/i},
+ energia:{o:8,t:'Sua energia nesse horário',d:'Quanto sobra de você nessa hora.',kw:/exaust|cansad|janta/i}};
+const DORDER=['parar','comecar','manter','junto','ambiente','grito','escola','energia'];
+const INV=[['parar','Quando preciso tirar {A} {N} de uma brincadeira'],['comecar','{ELA} senta, mas não consegue começar'],['manter','{ELA} começa, mas logo levanta'],['junto','Só faz se eu estiver do lado'],['energia','Eu chego sem energia'],['grito','Eu perco a paciência']];
+/* perguntas adaptativas: só entram as que valem para os desafios escolhidos */
+const AQ=[
+ {id:'olha',need:'parar',t:'Quando você chama, {A} {N} olha para você?',h:'Isso muda o tipo de aviso que faz sentido.',o:['Olha, mas continua brincando','Nem olha','Às vezes olha','Não reparei'],unk:3,
+  note:['Ela olha e continua: olhar não garante que entendeu o que vem depois. Vamos observar.','Se nem olha, talvez o chamado não esteja chegando até {ELA}. Vale testar um aviso de perto.','Às vezes sim, às vezes não: vale reparar o que muda entre um dia e outro.','Tudo bem. Fica como algo para observar nos próximos dias.']},
+ {id:'aviso',need:'parar',t:'Hoje, você costuma avisar antes que a brincadeira vai acabar?',h:'Sem certo ou errado.',o:['Aviso um pouco antes','Chamo na hora de parar','Depende do dia','Não sei dizer'],unk:3,
+  note:['Então já existe um aviso. Vamos ver se dá para torná-lo mais fácil de perceber.','Então o fim da brincadeira pode estar chegando de surpresa para {ELA}.','Vale reparar em que dias o aviso acontece.','Tudo bem. Fica como algo para observar.']},
+ {id:'mesa',need:'comecar',multi:true,t:'Quando {ELA} senta para a lição, o que costuma acontecer primeiro?',h:'Pode marcar mais de uma.',o:['Fica olhando o caderno','Brinca com o lápis','Pede ajuda','Levanta','Não reparei'],unk:4},
+ {id:'levanta',need:'manter',t:'Depois de quanto tempo {ELA} costuma levantar?',h:'Uma ideia aproximada já ajuda.',o:['Logo no começo','Depois de uns minutos','Varia muito','Não sei'],unk:3},
+ {id:'junto',need:'junto',t:'Quando você senta junto, o que muda?',h:'',o:['{ELA} começa','{ELA} faz mais','Não muda muito','Não reparei'],unk:3},
+ {id:'antes',need:'grito',multi:true,t:'O que costuma vir logo antes do grito?',h:'Pode marcar mais de uma.',o:['Repetir o pedido muitas vezes','Pressa','Cansaço','{ELA} grita também','Não sei'],unk:4},
+ {id:'casa',need:'ambiente',multi:true,t:'Nesse horário, o que mais acontece na casa?',h:'',o:['TV ligada','Janta','Outras pessoas pedindo atenção','Nada de especial','Não sei'],unk:4},
+ {id:'esc',need:'escola',t:'A escola já contou o que funciona com {ELA} lá?',h:'',o:['Sim','Não','Ainda não perguntei'],unk:2}];
+const OM=[
+ {id:'om1',need:'parar',kw:/brinc|bonecas/i,t:'Parar uma brincadeira de que gosta pode exigir mais {DELA} do que parece.',s:['A boneca está ali, concreta, nas mãos {DELA}. Para uma criança de 6 anos, largar algo bom no meio pede um esforço grande, e esse esforço nem sempre aparece de fora.','Continuar brincando como se não tivesse ouvido. De fora, parece descaso. Por dentro, pode ser só a dificuldade de largar algo bom de repente.',[['Eu sei quando vai acabar.','Quando o fim é previsível, fica mais fácil se despedir da brincadeira.'],['A boneca me espera.','Pausar não é perder.']],'Experimente avisar antes da hora de parar, de perto, e mostrar onde a boneca vai esperar.'],sus:['Você contou que {ELA} continua nas bonecas quando você chama.','Se {ELA} entende que a brincadeira vai acabar, ou se entende e ainda assim é difícil parar.']},
+ {id:'om2',need:'parar',cad:1,t:'Talvez um pedido só falado, no meio da brincadeira, não seja suficiente para {ELA} se preparar.',s:['Pelo cadastro, {A} {N} se comunica muito com gestos e precisa de aviso antes das mudanças. Um chamado falado, de longe, pode passar sem marcar que algo vai mudar.','O fim da brincadeira chega de surpresa, e a reação é se agarrar ao que está fazendo.',[['Eu vejo o tempo passar.','Um sinal que dá para ver, como uma ampulheta, pode mostrar o fim chegando.'],['Gesto também é conversa.','Apontar e mostrar valem tanto quanto falar.']],'Junte ao aviso falado algo que {ELA} veja: uma ampulheta, os dedos da mão ou um cartão.'],sus:['O cadastro diz que {ELA} precisa de aviso antes das mudanças.','Se um aviso que dá para ver funciona com {ELA}. Ainda não testamos.']},
+ {id:'om3',need:'comecar',kw:/caderno|n[aã]o come[cç]a|faz depois/i,t:'Pode ser que, na mesa, {ELA} não saiba por onde começar.',s:['Uma folha cheia pede muitas decisões ao mesmo tempo. Para quem entende melhor vendo, a folha pode parecer uma parede.','Ficar olhando o caderno. Parece desinteresse, mas pode ser não saber qual é a porta de entrada.',[['Um de cada vez.','Ver só um exercício torna o começo possível.'],['Alguém me mostra o primeiro.','Um exemplo vale mais que a explicação inteira.']],'Cubra a folha e deixe só o primeiro item à vista. Aponte: “Primeiro, este.”'],sus:['Você contou que {ELA} fica olhando o caderno.','Se a tarefa em si está difícil para {ELA}.']},
+ {id:'om4',need:'manter',kw:/levant/i,t:'Levantar pode ser o corpo pedindo uma pausa, e não só fuga.',s:['Algumas crianças precisam de movimento para conseguir prestar atenção. Ficar parad{A} por muito tempo cansa.','Cada levantada parece desculpa, mas pode ser uma tentativa de se reorganizar.',[['A pausa pode fazer parte.','Se está combinada, não vira fuga.']],'Divida em partes curtas, com um minuto de movimento combinado entre elas.'],sus:['Você contou que {ELA} levanta depois de uns minutos.','Se é necessidade do corpo, cansaço com a tarefa ou as duas coisas.']}];
+const OV=[
+ {id:'ov1',kw:/ignora|n[aã]o (me )?escuta/i,t:'Quando {ELA} não responde, é natural sentir que está sendo ignorada.',s:['Faz sentido. Você chama uma, duas, três vezes, e {ELA} continua. Depois de um dia cheio, isso pesa.','A voz sobe e a passagem pode virar uma disputa. A irritação faz sentido, mas costuma deixar tudo mais difícil para vocês.',[['Talvez o pedido não tenha chegado do jeito que {ELA} precisa.','Não chegar é diferente de recusar.'],['Ser firme pode estar no combinado, e não no tom.','O limite continua. Muda o caminho.']],'Na próxima vez, em vez de chamar de novo de longe, vá até {ELA} e espere {ELA} olhar antes de falar.'],a:'Talvez o pedido ainda não tenha chegado do jeito que {ELA} precisa.'},
+ {id:'ov2',kw:/grit|culpa/i,t:'Depois do grito vem a culpa: um sinal de que esse não é o jeito que você quer.',s:['Você contou que, depois de gritar, se sente culpada. Isso mostra o quanto essa relação importa para você.','A culpa pode deixar você ainda mais tensa na próxima vez, e a tensão costuma puxar outro grito.',[['Errar o tom tem conserto.','Pedir desculpas também ensina.'],['Uma pausa antes ajuda.','Um minuto para respirar antes de chamar.']],'Se o grito vier, depois, já calma: “Eu gritei. Desculpa. Eu estava cansada.” E siga.'],a:'Errei o tom. Posso reparar.'},
+ {id:'ov3',kw:/exaust|cansad|janta/i,t:'O plano precisa caber na energia desse horário.',s:['Você contou que chega exausta e ainda tem outras coisas para fazer nesse horário. Qualquer pessoa ficaria sem bateria.','Quando tudo acontece junto, qualquer ideia que pede preparo vira mais uma tarefa.',[['Um plano bom cabe na minha energia real.','Não na que eu gostaria de ter.'],['Cinco minutos inteiros valem muito.','Mais do que meia hora dividida.']],'Escolha a versão mais simples de cada ideia. Começar já conta.'],a:'Hoje, um começo basta.'}];
+const FEEL=['Irritada','Cansada','Preocupada','Culpada','Sem saída','Tranquila'];
+const BAT=[['Quase vazia',1,'#C0492B'],['Pela metade',3,'#E0A10C'],['Carregada',5,'#2E7A57']];
+const POT=['Quando faço junto','Com música ou movimento','Com histórias e personagens','Quando aviso antes','Com pedidos curtos e gestos','Não sei dizer'];
+const FORC=['Às vezes consigo manter a calma','Percebo quando {ELA} está cansad{A}','Organizo a rotina','Uso histórias','Peço ajuda quando preciso','Não sei dizer'];
+const SCN={parar:'A',comecar:'B',manter:'B',junto:'B',escola:'B',energia:'C',grito:'C',ambiente:'C'};
+const GOAL={A:'Ajudar {A} {N} a sair da brincadeira e chegar à mesa com apoio',B:'Facilitar o começo de uma pequena parte da tarefa, com o apoio certo',C:'Fazer um começo de lição que caiba no seu dia'};
+const FIRST={A:['Avise antes, de perto e com algo que {ELA} possa ver.','Hoje, alguns minutos antes de chamar, chegue perto, espere {ELA} olhar e mostre uma ampulheta ou os dedos da mão: “Mais um pouco e a boneca vai dormir.” Pelo cadastro, {ELA} precisa de aviso antes das mudanças. Ver o tempo acabando pode ajudar.'],
+ B:['Mostre só o primeiro passo, e comece junto.','Hoje, cubra a folha deixando só o primeiro exercício à vista, aponte e diga: “Primeiro, este.” Faça o começo ao lado {DELA}.'],
+ C:['Hoje, só o começo já conta.','Se der, sente perto {DELA} por cinco minutos, sem preparar nada: “Vamos fazer só a primeira.” Se nem isso couber hoje, tudo bem.']};
+const PR={
+ A:[{n:'Aviso que dá para ver',g:'Transição',r:'{A} {N} vê a brincadeira chegando ao fim antes de você chamar.',how:['Alguns minutos antes, chegue perto e espere {ELA} olhar.','Mostre a ampulheta (ou os dedos da mão): “Quando a areia acabar, a boneca vai dormir.”','Quando acabar, mostre o cartão primeiro/depois: “Agora lição, depois boneca.”'],min:'Sem ampulheta: os dedos da mão, baixando um por minuto.'},
+  {n:'A boneca vai junto',g:'Brincadeira',r:'A boneca acompanha {A} {N} até a mesa e assiste à lição.',how:['Avise que a boneca quer ver a lição.','{ELA} escolhe onde a boneca senta.','Ao terminar, a boneca “comemora” junto.'],min:'A boneca só acompanha até a mesa.'},
+  {n:'Primeiro, depois',g:'Limite claro',r:'Um cartão mostra o que vem primeiro e o que vem depois.',how:['Decida antes quanto tempo de lição vale hoje.','Mostre o cartão: “Primeiro lição, depois brincar.”','A volta da brincadeira é garantida, mas não é negociada no meio.'],min:'Só o cartão, sem combinar tempo.'}],
+ B:[{n:'Um passo de cada vez',g:'Começar',r:'{ELA} vê só o primeiro item da tarefa.',how:['Cubra a folha e deixe só o primeiro exercício à vista.','Aponte: “Primeiro, este.”','Quando terminar, descubra o próximo.'],min:'Só aponte o primeiro item.'},
+  {n:'Eu faço, nós fazemos, você faz',g:'Modelo',r:'Você mostra, faz junto e depois passa a vez.',how:['Faça o primeiro traço enquanto {ELA} olha.','Façam o segundo juntos.','Passe o lápis: “Agora você.”'],min:'Faça só o primeiro e passe o lápis.'},
+  {n:'Começar pelo que {ELA} gosta',g:'Interesse',r:'O primeiro item ganha um tema de que {ELA} gosta.',how:['Desenhe algo de que {ELA} gosta ao lado do primeiro exercício.','“Vamos ajudar aqui?”','Depois, siga para o próximo.'],min:'Só um desenho no primeiro item.'}],
+ C:[{n:'Só o começo',g:'Pouco preparo',r:'O combinado é começar, não terminar.',how:['Nenhum material novo. Só o caderno e você sentada perto.','“Vamos fazer só a primeira.”','Parar ali também conta.'],min:'Dois minutos ao lado, sem preparar nada.'},
+  {n:'Trocar a hora',g:'Pouco preparo',r:'A lição vai para um horário com mais energia para vocês.',how:['Escolha um horário em que você não esteja fazendo outra coisa.','Mesmo lugar e mesmo material.','Observe se muda o seu cansaço e a resposta {DELA}.'],min:'Testar o novo horário uma vez.'},
+  {n:'Uma pausa antes de chamar',g:'Para você',r:'Um minuto para você antes de começar.',how:['Antes de chamar, respire por um minuto.','Chame de perto, com voz baixa.','Se o grito vier, repare depois.'],min:'Três respirações antes de chamar.'}]};
+const TALK={
+ A:{say:[['Alguns minutos antes','“Quando a areia acabar, a boneca vai dormir.”','De perto, depois que {ELA} olhar.'],['Na hora de parar','“Acabou. Agora lição, depois boneca.”','Mostrando a ampulheta vazia.'],['Se {ELA} recusar','“É difícil parar. A boneca espera aqui.”','Nomeie o sentimento sem ceder o limite.'],['Uma escolha possível','“A boneca dorme na caminha ou na cadeira?”','A escolha mantém o rumo.']],
+  avoid:[['Chamar de longe, várias vezes','De longe, o pedido pode não chegar, e a repetição aumenta a tensão.'],['Ameaçar tirar o brinquedo','A passagem vira disputa, e o brinquedo passa a valer ainda mais.'],['Explicar muito na hora de parar','Muitas palavras num momento difícil costumam pesar.']]},
+ B:{say:[['Ao sentar','“Primeiro, este.”','Apontando o primeiro item.'],['Começando','“Olha eu. Agora juntos.”','Fazendo o primeiro traço enquanto {ELA} olha.'],['Passando a vez','“Agora você. Estou aqui.”','Entregando o lápis e esperando.'],['Se travar','“Eu faço este, você faz o próximo.”','Diminua o pedido sem desistir.']],
+  avoid:[['Explicar a folha inteira antes de começar','Muita coisa de uma vez pode travar ainda mais.'],['Fazer a tarefa toda','Tira a chance de {ELA} mostrar o que já consegue.'],['Perguntar “por que você não faz?”','A pergunta costuma soar como cobrança, e não ajuda a começar.']]},
+ C:{say:[['Ao chamar','“Vamos fazer só a primeira.”','Sentada ao lado, sem preparar nada.'],['Depois da primeira','“Pronto. Amanhã tem mais.”','Parar no seu limite também ensina.'],['Se {ELA} recusar','“Tudo bem. Amanhã tentamos de novo.”','Sem sermão.'],['Para você','“Hoje, um começo basta.”','Uma frase para dizer a si mesma.']],
+  avoid:[['Medir o dia pela lição inteira','Aumenta a pressão sobre vocês.'],['Começar quando você já está no limite','Uma pausa antes costuma evitar o grito.'],['Cobrar de você uma versão perfeita','A versão possível é a que funciona.']]}};
+const OBS={A:['Com quantos avisos {ELA} larga a brincadeira','Se {ELA} chega à mesa, mesmo com ajuda','Como você ficou por dentro'],B:['Se {ELA} começa a primeira parte','Qual apoio foi preciso','Como você ficou por dentro'],C:['Se vocês conseguiram começar','Como estava a sua energia','Como {A} {N} respondeu']};
+const WHEN=['Ao voltar da escola','Depois do lanche','Antes do jantar'],FREQ=['Na próxima oportunidade','Algumas vezes nesta semana','Todo dia útil'],WHO=['Eu','O pai','A avó'];
+const RCH=['WhatsApp','Notificação no celular'],RFQ=['Dias úteis','Todo dia','Segunda, quarta e sexta'],RHR=['17h','18h','19h','20h'];
+const TRY=['Experimentei como combinamos','Experimentei do meu jeito','Não deu para experimentar','Ainda não teve oportunidade'];
+const RES=['Ajudou','Ajudou em parte','Não mudou desta vez','Ainda não sei'];
+const APO=['Ver o sinal (ampulheta, dedos, cartão)','Você chegar perto','Gesto ou cartão','Ajuda para levantar','Fazer junto'];
+const WHY=['Faltou tempo','Esqueci','{ELA} estava doente ou cansad{A}','Eu estava no limite','Outro motivo'];
+
+const PH=['Entender','Descobrir','Combinar','Experimentar','Evoluir'];
+const PS=[{id:'saber',ph:0,l:'O que já sabemos'},{id:'perguntas',ph:0,l:'Perguntas que mudam o caminho'},{id:'voce',ph:0,l:'Como você está'},
+ {id:'olharKid',ph:1,l:'Olhares sobre {A} {N}'},{id:'olharVoce',ph:1,l:'Olhares sobre você'},{id:'funciona',ph:1,l:'O que já funciona'},{id:'confere',ph:1,l:'Confere comigo'},
+ {id:'objetivo',ph:2,l:'Objetivo'},{id:'caminhos',ph:2,l:'Caminhos'},{id:'conversar',ph:2,l:'Jeitos de conversar'},{id:'combinado',ph:2,l:'Combinado'},{id:'lembretes',ph:2,l:'Lembretes'},
+ {id:'experimentar',ph:3,l:'Experimentar'},{id:'evoluir',ph:4,l:'Evoluir'}];
+const PSI=id=>PS.findIndex(p=>p.id===id);
+const IC={
+mic:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1E1433" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+send:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+arrow:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+back:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+told:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5z"/></svg>',
+cad:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/></svg>',
+hyp:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.4M12 17h.01"/></svg>',
+unk:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>',
+check:'<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+star:'<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/></svg>',
+bulb:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>',
+heart:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+wa:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/></svg>',
+web:'<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg>',
+bell:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>',
+pause:'<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>',
+doc:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h6"/></svg>',
+play:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H3V9h4a2 2 0 1 1 0-4h2V3z"/></svg>'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const low=s=>s.charAt(0).toLowerCase()+s.slice(1);
+
+/* ---------- estado: tudo é por criança ---------- */
+const freshKid=()=>({view:'home',home:'',draft:'',fromMic:false,risk:false,sent:false,rs:0,more:false,add:'',addDraft:'',inv:[],invDone:false,focus:[],selDone:false,invite:null,
+ care:null,plan:false,step:0,cadOk:{},ans:{},qi:0,feel:[],bat:null,pot:[],forc:[],open:null,ost:{},mk:{},chosen:null,also:[],talk:{},c:{q:0,f:0,w:[0]},touch:{},
+ rem:{on:true,ch:0,f:0,h:1,d:0},chk:true,deal:false,dealAt:null,exp:'ativo',entries:[],form:null,rate:null,rateTxt:'',dec:null,revs:[],lud:false,post:[],demo:false,ay:false,ficha:false,goalOk:null});
+const S={kid:'manu',kids:{manu:freshKid(),theo:freshKid()},panel:false,toast:null,sheet:null,rec:null,risk:false};
+const K=()=>S.kids[S.kid];
+const KD=()=>KIDS[S.kid];
+function T(s){const d=KD();return String(s).replace(/\{N\}/g,d.n).replace(/\{ELA\}/g,d.ela).replace(/\{A\}/g,d.a).replace(/\{DELA\}/g,d.dela).replace(/(^|[.!?]\s+|“|<b>|\n)(ela|ele|a|o)\b/g,(m,p,w)=>p+cap(w))}
+const Tl=s=>low(T(s));
+const today=()=>K().demo?'qui, 3/12':'qui, 26/11';
+const checkin=()=>K().demo?'qui, 10/12':'qui, 3/12';
+const dayN=()=>K().demo?8:1;
+const relatoParas=()=>{const k=K();if(!k.fromMic)return (k.home+(k.add?'\n'+k.add:'')).trim().split(/\n+/);const r=RELATO[S.kid].slice();if(k.risk&&S.kid==='manu')r[2]=r[2]+' '+RISK;return r};
+const relatoText=()=>relatoParas().join(' ');
+const sentences=()=>relatoText().split(/(?<=[.!?])\s+/);
+const quoteFor=re=>{const s=sentences().find(x=>re.test(x));return s?s.trim():null};
+const hasRisk=()=>RISKKW.test(relatoText());
+function ids(){const t=relatoText();const f=DORDER.filter(k=>DS[k].kw.test(t));const all=DORDER.filter(k=>f.includes(k)||K().inv.includes(k));return all}
+const needInv=()=>!K().fromMic&&(relatoText().length<140||DORDER.filter(k=>DS[k].kw.test(relatoText())).length<2);
+const focusSorted=()=>K().focus.slice().sort((a,b)=>DS[a].o-DS[b].o);
+const scen=()=>{const f=focusSorted();for(const k of f)if(SCN[k]==='A')return 'A';for(const k of f)if(SCN[k]==='B')return 'B';return 'C'};
+const subject=()=>{const t=relatoText();if(/li[cç][aã]o|tarefa|caderno/i.test(t))return 'Hora da lição';if(/dorm|noite|sono/i.test(t))return 'Hora de dormir';if(/almo[cç]|jant|comer/i.test(t))return 'Hora das refeições';return 'O que está pesando'};
+const aqList=()=>AQ.filter(q=>K().focus.includes(q.need));
+const omList=()=>OM.filter(o=>K().focus.includes(o.need)&&(o.cad||quoteFor(o.kw)));
+const ovList=()=>OV.filter(o=>quoteFor(o.kw));
+const chosenP=()=>K().chosen===null?null:PR[scen()][K().chosen];
+function unknowns(){const k=K(),u=[];aqList().forEach(q=>{const a=k.ans[q.id];if(a===undefined)return;const arr=Array.isArray(a)?a:[a];if(arr.includes(q.unk))u.push(T(q.t.replace('?','')))});
+ if(k.focus.includes('parar'))u.push(T('Se um aviso que dá para ver funciona com {ELA}'));if(k.focus.includes('comecar'))u.push(T('Se a tarefa em si está difícil para {ELA}'));return u}
+function nextRem(){const k=K();if(k.exp!=='ativo')return 'Lembretes pausados';if(!k.rem.on)return 'Lembretes desligados';const H=RHR[k.rem.h];
+ if(k.rem.f===2)return `Próximo lembrete: ${k.demo?'sex, 4/12':'sex, 27/11'}, às ${H}, por ${RCH[k.rem.ch]}`;return `Próximo lembrete: hoje, ${today()}, às ${H}, por ${RCH[k.rem.ch]}`}
+const remDur=()=>[`Até a próxima conversa (${checkin()})`,'Por 2 semanas','Até eu desligar'];
+
+/* ---------- peças ---------- */
+const tag=(t,txt)=>({told:`<span class="k told">${txt||'Você contou hoje'}</span>`,cad:`<span class="k cad">${txt||'Do cadastro'}</span>`,hyp:`<span class="k hyp">${txt||'Hipótese da Ayla'}</span>`,sug:`<span class="k hyp">${txt||'Sugestão da Ayla'}</span>`,unk:`<span class="k unk">${txt||'Ainda não sabemos'}</span>`,deal:`<span class="k deal">${IC.check}${txt||'Combinado'}</span>`,win:`<span class="k win">${IC.star}${txt||'Conquista'}</span>`,learn:`<span class="k learn">${txt||'Aprendizado'}</span>`,care:`<span class="k care">${IC.heart}${txt||'Cuidado'}</span>`,demo:`<span class="k demo">${txt||'Demonstração'}</span>`})[t];
+const chips=(act,key,opts,cur,multi)=>`<div class="chips">${opts.map((o,j)=>`<button class="chip ${(multi?(cur||[]).includes(j):cur===j)?'on':''}" data-a="${act}" data-k="${key}" data-j="${j}">${esc(T(o))}</button>`).join('')}</div>`;
+const micBtn=a=>S.rec===a?`<span class="micb"><span class="md">${IC.mic}</span>Ouvindo<span class="wave">${'<i></i>'.repeat(9)}</span></span>`:`<button class="micb" data-a="${a}"><span class="md">${IC.mic}</span>Contar em áudio</button>`;
+const ay=(h,w)=>`<div class="who"><span class="av">A</span>Ayla</div><div class="bb ay ${w?'wide':''}">${h}</div>`;
+const me=h=>`<div class="who me">Karina</div><div class="bb me">${h}</div>`;
+const typing=()=>`<div class="who"><span class="av">A</span>Ayla</div><div class="bb ay"><span class="reading">Escrevendo <i></i><i></i><i></i></span></div>`;
+function bar(){const k=K(),pl=k.plan;return `<header class="bar"><div class="logo">Kolo<i>.</i><small>FAMÍLIA</small></div>
+ <div class="kids" role="tablist" aria-label="Criança">${Object.entries(KIDS).map(([id,v])=>`<button class="kd ${S.kid===id?'on':''}" role="tab" aria-selected="${S.kid===id}" data-a="kid" data-k="${id}"><span class="av" style="background:${v.c}">${v.n[0]}</span><span>${v.n}</span></button>`).join('')}</div>
+ <nav class="nav"><button class="${k.view==='home'?'on':''}" data-a="toHome">Ayla</button><button class="${k.view!=='home'?'on':''}" data-a="toPlan">Plano${pl?'':' <small>(nenhum)</small>'}</button></nav></header>`}
+
+/* ---------- ficha do caso ---------- */
+function ficha(compact){const k=K(),told=k.focus.length?focusSorted().map(f=>[DS[f].t,quoteFor(DS[f].kw)||INV.find(x=>x[0]===f)?.[1]]):ids().map(f=>[DS[f].t,quoteFor(DS[f].kw)]);
+ const hy=[...omList(),...ovList()].filter(o=>k.mk[o.id]===0||k.mk[o.id]===1);
+ const ans=aqList().filter(q=>k.ans[q.id]!==undefined).map(q=>{const a=k.ans[q.id];return T(q.t)+' '+(Array.isArray(a)?a.map(j=>T(q.o[j])).join(', '):T(q.o[a]))});
+ const unk=unknowns();
+ return `<div class="ficha ${compact?'compact':''}"><h3>Ficha do caso</h3><p class="fsub">${esc(subject())} · só o que vocês trouxeram hoje</p>
+ <div class="fs">${tag('told')}${told.length&&k.sent?`<ul>${told.filter(x=>x[1]).map(x=>`<li><b>${esc(T(x[0]))}</b><q>“${esc(T(x[1]))}”</q></li>`).join('')}</ul>`:'<p class="fe">Ainda nada. Conte à Ayla o que está pesando.</p>'}</div>
+ ${ans.length?`<div class="fs">${tag('told','Você respondeu')}<ul>${ans.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div>`:''}
+ <div class="fs">${tag('cad')}<ul>${KD().cad.map((c,j)=>`<li>${esc(c)}${k.cadOk[j]==='mud'?' <em class="chg">mudou</em>':''}</li>`).join('')}</ul></div>
+ ${hy.length?`<div class="fs">${tag('hyp','Hipóteses que fizeram sentido')}<ul>${hy.map(o=>`<li>${esc(T(o.t))}</li>`).join('')}</ul></div>`:''}
+ ${unk.length&&k.plan?`<div class="fs">${tag('unk')}<ul>${unk.map(u=>`<li>${esc(u)}</li>`).join('')}</ul></div>`:''}</div>`}
+function careLevelText(l){return ['Está acontecendo agora','Acontece às vezes','Já aconteceu, mas não acontece mais','Não sei dizer'][l]}
+function careGuide(full){const c=K().care;if(!c)return '';const l=c.level;
+ const now=`<div class="cg now"><b>Agora, primeiro a segurança ${Tl('{DELA}')}</b><ol><li>Afaste o que pode machucar e coloque a mão ou uma almofada entre a cabeça ${Tl('{DELA}')} e a parede.</li><li>Fale pouco, com voz baixa. Não é hora de explicar nem de cobrar.</li><li>Fique por perto até passar. A lição pode esperar.</li></ol><p class="sos"><b>Se ${Tl('{ELA}')} se machucou, bateu com força ou você está preocupada: ligue 192 (SAMU)</b> ou vá a um pronto-atendimento.</p></div>`;
+ const rec=`<div class="cg"><b>Se acontecer de novo, na hora</b><ol><li>Proteja a cabeça ${Tl('{DELA}')} com a mão ou uma almofada e afaste o que pode machucar.</li><li>Pare a insistência. Fale pouco e fique por perto.</li></ol><b>Nos próximos dias</b><p>Converse com o pediatra ou com quem acompanha ${Tl('{A} {N}')}. Leve anotado: quando acontece, o que veio logo antes e com que frequência.</p><p class="sos"><b>Procure atendimento no mesmo dia</b> se ${Tl('{ELA}')} se machucar, se acontecer várias vezes seguidas ou se ficar mais forte. <b>Emergência: 192 (SAMU).</b></p></div>`;
+ const his=`<div class="cg"><b>Vale contar ao pediatra</b><p>Mesmo que não aconteça mais, conte na próxima consulta: quando acontecia e o que vinha antes.</p><p class="sos"><b>Se voltar a acontecer:</b> proteja a cabeça ${Tl('{DELA}')}, pare a insistência e fique por perto. Se ${Tl('{ELA}')} se machucar, <b>ligue 192 (SAMU)</b>.</p></div>`;
+ return l===0?now+(full?rec:''):l===2?his:rec}
+function careCard(where){const k=K(),c=k.care;if(!c)return '';const q=quoteFor(RISKKW)||'';
+ return `<div class="care ${where}"><div class="ch1">${tag('care','Um ponto que merece cuidado')}${c.level!==null?`<span class="lvl">${careLevelText(c.level)}</span>`:''}</div>
+ <p class="cq">Você contou: “${esc(q)}”</p>
+ ${c.level===null?`<p>Para eu te orientar direito: isso está acontecendo agora?</p>${chips('careLvl','',['Está acontecendo agora','Acontece às vezes','Já aconteceu, mas não acontece mais','Não sei dizer'],null)}`:careGuide(true)}
+ ${c.level!==null?`<div class="cst"><span>Este cuidado fica à vista no plano até você contar que buscou ajuda.</span>${chips('careSt','',['Vou procurar avaliação','Já conversei com um profissional'],c.st)}${c.level!==null&&c.level!==0?'':`<button class="lnk" data-a="careLvl" data-j="1">Já passou</button>`}</div>`:''}</div>`}
+
+/* ---------- home e conversa ---------- */
+function plansStrip(){const k=K();if(!k.plan)return '';return `<button class="pstrip" data-a="toPlan"><span class="pdot ${k.deal?'':'y'}"></span><span><b>${esc(subject())} · ${KD().n}</b><small>${k.deal?(k.exp==='ativo'?'Em experimentação':k.exp==='pausado'?'Pausado':'Encerrado')+' · próxima conversa '+checkin():'Em construção · '+T(PS[k.step].l)}</small></span><span class="pgo">Abrir ${IC.arrow}</span></button>`}
+function vHome(){const k=K(),d=KD();let h=`<div class="hw">${plansStrip()}`;
+ if(!k.sent)return h+`<div class="comp"><label class="clab" for="hc">Conversando sobre ${Tl('{A}')} ${d.n}. <span>Para falar de outra criança, troque no topo.</span></label><textarea id="hc" data-k="home" placeholder="Conte do seu jeito, por escrito ou em áudio. Não precisa organizar nada.">${esc(k.home)}</textarea><div class="crow">${micBtn('hmic')}<span class="sp"></span><button class="btn" data-a="hsend" ${k.home.trim()?'':'disabled'}>Enviar para a Ayla ${IC.arrow}</button></div></div></div>`;
+ return h+`<div class="cv"><div class="chatw">${conv()}</div><aside class="cside">${ficha()}</aside></div></div>`}
+function conv(){const k=K(),rich=k.fromMic&&S.kid==='manu';let h='';
+ h+=me(`${k.fromMic?`<div class="audio">${IC.mic.replace('#1E1433','#E5D7F7')} Áudio · transcrito</div>`:''}${relatoParas().map(p=>`<p>${esc(p)}</p>`).join('')}`);
+ if(k.rs<1)return h+typing();
+ h+=ay(relatoText().length>250?'Obrigada por contar com tantos detalhes, Karina. Dá para sentir o quanto essa hora tem pesado.':'Obrigada por me contar, Karina. Dá para sentir que essa hora tem pesado.');
+ if(k.rs<2)return h+typing();
+ if(!k.fromMic){h+=ay(`<b class="albl">O que eu ouvi</b><p class="echo">“${esc(k.home.trim().slice(0,260))}${k.home.trim().length>260?'…':''}”</p>${k.more?'':`<p style="margin:12px 0 6px">Se quiser, me conta um pouco mais. Pode ser uma frase:</p>${chips('prompt','',['O que acontece logo antes?','O que '+d1()+' faz quando você chama?','Como você fica depois?'],null)}<textarea data-k="addDraft" placeholder="Pode ser só uma frase.">${esc(k.addDraft)}</textarea><div class="crow"><button class="btn gh sm" data-a="addsend">Contar mais</button><button class="lnk" data-a="skipmore">Seguir com o que contei ${IC.arrow}</button></div>`}`,1);if(!k.more)return h}
+ else h+=ay(`<b class="albl">Do jeito que eu entendi</b><ol class="rew">${rewind().map((t,j)=>`<li><i>${j+1}</i><span>${esc(t)}</span></li>`).join('')}</ol><p class="fe" style="margin:6px 0 0">Só o que você contou hoje. Se eu entendi algo errado, me corrija.</p>`,1);
+ if(k.rs<3)return h+typing();
+ if(hasRisk()){h+=careCard('inchat');if(k.care.level===null)return h}
+ if(needInv()){h+=ay(`<b class="albl">Me ajuda a entender melhor</b><p style="margin:0 0 10px">Em que momento a dificuldade aparece? Pode marcar mais de uma.</p>${chips('inv','',INV.map(x=>x[1]),INV.map((x,j)=>k.inv.includes(x[0])?j:-1).filter(j=>j>=0),true)}${k.invDone?'':`<div class="crow"><button class="btn sm" data-a="invok" ${k.inv.length?'':'disabled'}>Continuar</button><button class="lnk" data-a="invns">Não sei dizer</button></div>`}`,1);if(!k.invDone)return h}
+ const L=ids(),n=k.focus.length;
+ if(!L.length)return h+ay('Com o que você contou, ainda não consigo apontar um desafio. Me conta um pouco mais sobre quando fica difícil?');
+ h+=ay(`<b class="albl">${L.length>1?`No seu relato, apareceram ${L.length} desafios ligados a este assunto`:'No seu relato, apareceu este desafio'}</b><p style="margin:0 0 10px">${L.length>1?'Escolha até 3 para este plano. Os outros ficam guardados. Um assunto por plano: '+esc(low(subject()))+'.':'Se quiser, me conte mais e eu olho de novo.'}</p>
+ <div class="found">${L.map(f=>{const on=k.focus.includes(f),q=quoteFor(DS[f].kw),inv=INV.find(x=>x[0]===f);return `<button class="fd ${on?'on':''} ${!on&&n>=3?'dim':''}" data-a="focus" data-k="${f}" ${k.selDone?'disabled':''}><span class="ck"></span><b>${esc(T(DS[f].t))}</b><small>${esc(T(DS[f].d))}</small><q>${q?`Você disse: “${esc(q)}”`:`Você marcou: “${esc(T(inv[1]))}”`}</q></button>`}).join('')}</div>
+ ${k.selDone?'':`<div class="crow"><button class="btn sm" data-a="seldone" ${n?'':'disabled'}>${n?(n===1?'Pronto, é este':'Pronto, são estes'):'Escolha pelo menos um'}</button></div>`}`,1);
+ if(!k.selDone)return h;
+ h+=me(`<p>Quero focar em: ${focusSorted().map(f=>esc(low(T(DS[f].t)))).join(', ')}.</p>`);
+ const F=FIRST[scen()];h+=ay(`<b class="albl">Uma ideia para hoje</b><div class="idea">${tag('sug')}<b>${T(F[0])}</b><p>${T(F[1])}</p></div>`,1);
+ h+=`<div class="invite ${k.plan?'done':''}">${k.plan?`<h3>${IC.check} Plano criado: ${esc(subject())}</h3><p>Está em “Plano”, no topo. A conversa continua aqui.</p><button class="btn yl sm" data-a="toPlan">Abrir o plano ${IC.arrow}</button>`:`<h3>Quer transformar isso num plano sobre ${esc(low(subject()))}?</h3><p>Olhamos com mais calma para o que acontece, escolhemos uma mudança possível e acompanhamos juntas. Só este assunto.</p><div class="tbtn"><button class="btn yl" data-a="mkplan">Criar o plano</button><button class="btn wl" data-a="later">Agora quero só conversar</button></div>`}</div>`;
+ if(k.invite==='later'||k.plan){h+=k.post.map(m=>m.w==='me'?me(`<p>${esc(m.h)}</p>`):ay(m.h)).join('');h+=`<div class="inbar"><input data-k="draft" aria-label="Escreva para a Ayla" placeholder="Escreva para a Ayla…" value="${esc(k.draft)}"><button class="sendb" data-a="psend" aria-label="Enviar">${IC.send}</button></div>`}
+ return h}
+const d1=()=>Tl('{ELA}');
+function rewind(){if(S.kid==='manu'&&K().fromMic){const r=['Você chega do trabalho exausta, com a janta ainda por fazer.','Ela está nas bonecas. Você chama várias vezes, e ela continua.','Na mesa, ela olha o caderno, brinca com o lápis e não começa.','Depois de uns minutos, levanta: água, banheiro.','Você acaba gritando e depois se sente culpada.'];if(K().risk)r.splice(4,0,'Às vezes, quando você insiste muito, ela bate a cabeça na parede.');return r}
+ return ['Ele senta para a lição, olha o caderno e diz que faz depois.','Você chega exausta do trabalho.','Você acaba gritando e depois se sente culpada.']}
+
+/* ---------- plano ---------- */
+function rail(){const k=K(),cur=PS[k.step].ph,reach=k.deal?4:Math.max(...[0,...PS.slice(0,k.maxStep+1).map(p=>p.ph)]);
+ return `<aside class="rail"><h6>PLANO ${Tl('{DELA}').toUpperCase()}</h6><p class="ptitle">${esc(subject())}</p>
+ ${PH.map((p,j)=>{const st=j===cur?'cur':j<cur?'done':'next';const subs=PS.map((s,i)=>[s,i]).filter(x=>x[0].ph===j);return `<div class="stg ${st}"><button class="sh" data-a="stage" data-j="${j}" ${j>reach&&j!==cur?'disabled':''}><i>${st==='done'?'✓':j+1}</i><b>${p}</b></button>${j===cur&&subs.length>1?`<ul>${subs.map(([s,i])=>`<li><button class="${i===k.step?'on':''}" data-a="goStep" data-j="${i}" ${i>k.maxStep?'disabled':''}>${T(s.l)}</button></li>`).join('')}</ul>`:''}</div>`}).join('')}
+ <div class="rmore"><button data-a="fichaOpen">${IC.doc} Ficha do caso</button>${k.care?`<button class="carelink" data-a="careOpen">${IC.heart} Cuidado em aberto</button>`:''}${k.deal?`<button data-a="pauseSheet">${IC.pause} Pausar ou encerrar</button>`:''}</div></aside>`}
+function mobileStage(){const k=K(),cur=PS[k.step].ph;return `<div class="mstage"><span class="mdots">${PH.map((p,j)=>`<i class="${j<cur?'d':j===cur?'c':''}"></i>`).join('')}</span><b>${cur+1}. ${PH[cur]}</b><span class="msub">${T(PS[k.step].l)}</span><span class="sp"></span><button class="mbtn" data-a="fichaOpen" aria-label="Ficha do caso">${IC.doc}</button><button class="mbtn ay" data-a="ayOpen">Ayla</button></div>`}
+function aylaSay(){const k=K(),id=PS[k.step].id,sc=scen();let m=[];
+ if(id==='saber')m=['Separei o que você contou hoje e o que está no cadastro. Confira se o cadastro ainda vale.','Não vou usar conversas antigas nem nada que você não tenha trazido hoje.'];
+ if(id==='perguntas'){const q=aqList()[k.qi];m=['Só pergunto o que muda o caminho. Se não souber, tudo bem: vira algo para observar.'];if(q&&k.ans[q.id]!==undefined&&q.note){const a=k.ans[q.id];m.push(T(q.note[Array.isArray(a)?a[0]:a]))}}
+ if(id==='voce')m=[T('Como você está muda o tamanho do que eu vou propor. Não muda o que {A} {N} precisa.')];
+ if(id==='olharKid')m=['São hipóteses, cada uma ligada ao que você contou ou ao cadastro.','Abra uma de cada vez. Você decide o que faz sentido.'];
+ if(id==='olharVoce')m=['Aqui é sobre você, sem julgamento. Só a partir do que você trouxe hoje.'];
+ if(id==='funciona')m=['Exceções contam muito: mostram o que já funciona. Se não souber, pode pular.'];
+ if(id==='confere')m=['Confira a ficha. O que é hipótese continua marcado como hipótese, e o que não sabemos fica para observar.'];
+ if(id==='objetivo')m=['Um passo que dá para observar, em vez do problema inteiro.'];
+ if(id==='caminhos')m=[`São sugestões. Eu começaria por “${T(PR[sc][0].n)}”, mas a escolha é sua.`];
+ if(id==='conversar')m=['Escolha as frases que combinam com vocês. E veja o que costuma piorar esse momento.'];
+ if(id==='combinado')m=['À esquerda, as sugestões. À direita, o que você escolheu, em verde. A data de voltar fica logo no topo.'];
+ if(id==='lembretes')m=['Você escolhe como, quando e por quanto tempo eu te lembro. Dá para pausar quando quiser.'];
+ if(id==='experimentar'){if(k.exp==='pausado')m=['O combinado está pausado, e os lembretes também. Nada se perde.'];else if(k.exp==='encerrado')m=['Combinado encerrado. O que vocês aprenderam continua no plano.'];else if(!k.entries.length)m=['Combinado feito. Uma oportunidade já basta para começar.','Quando tentar, me conta aqui ou responde o lembrete no WhatsApp. Aparece aqui sem você repetir.'];else{const e=k.entries[0];m=[e.src==='wa'?'Vi o que você me contou pelo WhatsApp. Já está no diário, não precisa repetir.':'Registrei o que você contou.',e.res===2?'Não ter dado certo também ensina. Não vou chamar de conquista: entra como aprendizado.':e.res===0||e.res===1?'Isso conta, mesmo que seja em parte.':'Seguimos observando.']}}
+ if(id==='evoluir')m=k.entries.length?['Olho só para o que você registrou. Nada inventado.','A decisão de continuar, adaptar ou mudar é sua.']:['Ainda não há registros. Quando você contar como foi, a gente olha junto.'];
+ if(k.care)m.push('O ponto de cuidado continua à vista no plano.');
+ return m}
+function aylaPanel(){return `<aside class="ayla ${K().ay?'open':''}" aria-label="Ayla"><div class="ah"><span class="av">A</span><div><b>Ayla</b><small>${T(PS[K().step].l)}</small></div><button class="x" data-a="ayClose" aria-label="Fechar">×</button></div><div class="ab">${aylaSay().map(t=>`<div class="msg">${esc(t)}</div>`).join('')}</div><div class="af"><input aria-label="Escrever para a Ayla" placeholder="Pergunte algo sobre esta etapa…" data-k="ayIn"><button data-a="aySend" aria-label="Enviar">${IC.send}</button></div></aside>`}
+const act=(back,primary)=>`<div class="act">${back?`<button class="lnk soft" data-a="${back[0]}" ${back[1]!==undefined?`data-j="${back[1]}"`:''}>${IC.back} ${back[2]||'Voltar'}</button>`:''}<span class="sp"></span>${primary}</div>`;
+const nextBtn=(lbl,dis,a)=>`<button class="btn" data-a="${a||'next'}" ${dis?'disabled':''}>${lbl} ${IC.arrow}</button>`;
+function oCard(o,who){const k=K(),op=k.open===o.id,s=k.ost[o.id]||0,x=o.s[s],last=s===3,LB=who==='kid'?['De onde isso pode vir','O que isso pode provocar','Outros ângulos','Na prática']:['Faz sentido sentir isso','O que isso pode provocar','Outros ângulos','Na prática'];
+ const anc=o.cad?tag('cad','Do cadastro')+`<span class="anq">${esc(KD().cad.slice(1,3).join('; '))}</span>`:tag('told')+`<span class="anq">“${esc(quoteFor(o.kw))}”</span>`;
+ let h=`<div class="oc ${op?'open':''} ${k.mk[o.id]!==undefined?'marked':''}"><button class="oh" data-a="open" data-k="${o.id}" aria-expanded="${op}">${tag('hyp')}<p>${esc(T(o.t))}</p><span class="anc0">Por que penso nisso: ${anc}</span><span class="ost">${k.mk[o.id]!==undefined?'✓ '+['Faz sentido','Em parte','Não é o caso'][k.mk[o.id]]:op?'Fechar':'Ler este olhar'}</span></button>`;
+ if(op){h+=`<div class="rd"><div class="rtop"><span class="rl">${LB[s]}</span><span class="dots">${o.s.map((_,j)=>`<i class="${j<=s?'d':''}"></i>`).join('')}<em>${s+1} de 4</em></span></div>`;
+  h+=Array.isArray(x)?`<div class="angs">${x.map(g=>`<div class="ang"><q>“${esc(T(g[0]))}”</q><span>${esc(T(g[1]))}</span></div>`).join('')}</div>`:`<p class="rt">${esc(T(x))}</p>`;
+  if(who==='kid'&&s===1){h+=`<div class="sus"><div>${tag('told','O que sustenta')}<p>${esc(T(o.sus[0]))}</p></div><div>${tag('unk')}<p>${esc(T(o.sus[1]))}</p></div></div>`;if(o.id==='om2'&&k.ans.olha===0)h+=`<p class="note2">Você contou que ${d1()} olha e continua brincando. Olhar não garante que ${d1()} entendeu o que vem depois.</p>`}
+  if(last&&o.a)h+=`<div class="anchor"><q>“${esc(T(o.a))}”</q><small>Uma frase para lembrar na hora</small></div>`;
+  if(last)h+=`<p class="rl" style="margin-top:14px">Isso faz sentido para você?</p>${chips('mark',o.id,['Faz sentido','Em parte','Não é o caso'],k.mk[o.id])}`;
+  h+=`<div class="rnav">${s?`<button class="btn gh sm" data-a="ost" data-k="${o.id}" data-j="-1">Voltar</button>`:'<span></span>'}${last?'':`<button class="btn sm" data-a="ost" data-k="${o.id}" data-j="1">Continuar</button>`}</div></div>`}
+ return h+'</div>'}
+function stepBody(){const k=K(),id=PS[k.step].id,sc=scen(),P=PR[sc];
+ if(id==='saber')return `<div class="eyebrow">ENTENDER</div><h1>O que já sabemos sobre ${esc(low(subject()))}</h1><p class="lead">O que você contou hoje e o que está no cadastro, separados. Não uso conversas antigas.</p>
+ <div class="g2"><div class="box told-c">${tag('told')}<ul class="ql">${focusSorted().map(f=>{const q=quoteFor(DS[f].kw);return `<li><b>${esc(T(DS[f].t))}</b>${q?`<q>“${esc(q)}”</q>`:`<q>Você marcou: “${esc(T(INV.find(x=>x[0]===f)[1]))}”</q>`}</li>`}).join('')}</ul></div>
+ <div class="box cad-c">${tag('cad')}${KD().cad.map((c,j)=>`<div class="known"><span>${esc(c)}</span><span class="ok2">${['Certo','Mudou'].map((l,i)=>`<button class="mini ${k.cadOk[j]===['ok','mud'][i]?'on':''}" data-a="cad" data-j="${j}" data-k="${['ok','mud'][i]}">${l}</button>`).join('')}</span></div>`).join('')}</div></div>`+act(['toHome',undefined,'Conversa'],nextBtn('Continuar'));
+ if(id==='perguntas'){const L=aqList();if(!L.length)return `<div class="eyebrow">ENTENDER</div><h1>Nenhuma pergunta extra</h1><p class="lead">Com o que você contou, não preciso perguntar mais nada agora.</p>`+act(['prev'],nextBtn('Continuar'));
+  const q=L[k.qi],a=k.ans[q.id];return `<div class="eyebrow">ENTENDER · PERGUNTA ${k.qi+1} DE ${L.length}</div><h1>${esc(T(q.t))}</h1><p class="lead">${esc(T(q.h||''))}</p>${chips('ans',q.id,q.o,a,q.multi)}
+  ${a!==undefined&&q.note?`<div class="aynote"><span class="av">A</span><p>${esc(T(q.note[Array.isArray(a)?a[0]:a]))}</p></div>`:''}`+act(['qprev'],nextBtn(k.qi<L.length-1?'Próxima pergunta':'Continuar',false,'qnext'))}
+ if(id==='voce')return `<div class="eyebrow">ENTENDER</div><h1>E você, como está nessa hora?</h1><p class="lead">Isso muda o tamanho do que vou propor. Não muda o que ${Tl('{A} {N}')} precisa.</p>
+ <div class="g2"><div class="box"><h3>Como você se sente</h3><p class="fe">Pode marcar mais de uma.</p>${chips('feel','',FEEL,k.feel,true)}</div><div class="box"><h3>Sua bateria para esta semana</h3><div class="bats">${BAT.map((b,j)=>`<button class="bat ${k.bat===j?'on':''}" data-a="bat" data-j="${j}"><span class="bbx">${[0,1,2,3,4].map(x=>`<i style="background:${x<b[1]?b[2]:'transparent'}"></i>`).join('')}</span><span>${b[0]}</span></button>`).join('')}</div></div></div>`+act(['prev'],nextBtn(k.feel.length||k.bat!==null?'Continuar':'Pular por agora'));
+ if(id==='olharKid'){const L=omList();return `<div class="eyebrow">DESCOBRIR</div><h1>Olhares sobre ${Tl('{A} {N}')}</h1><p class="lead">Hipóteses, não certezas. Cada uma mostra de onde veio. Abra uma de cada vez.</p>${L.length?`<div class="olist">${L.map(o=>oCard(o,'kid')).join('')}</div>`:`<div class="box"><p style="margin:0">Pelo que você escolheu, os olhares desta vez são sobre você.</p></div>`}`+act(['prev'],nextBtn('Continuar'))}
+ if(id==='olharVoce'){const L=ovList();return `<div class="eyebrow">DESCOBRIR</div><h1>Olhares sobre você</h1><p class="lead">Só a partir do que você trouxe hoje. Sem julgamento.</p>${L.length?`<div class="olist">${L.map(o=>oCard(o,'voce')).join('')}</div>`:'<div class="box"><p style="margin:0">Você não trouxe nada sobre você hoje, e tudo bem.</p></div>'}`+act(['prev'],nextBtn('Continuar'))}
+ if(id==='funciona')return `<div class="eyebrow">DESCOBRIR</div><h1>O que já funciona</h1><p class="lead">Exceções mostram caminhos. Se não souber, tudo bem.</p><div class="g2"><div class="box"><h3>Quando ${Tl('{A} {N}')} participa melhor?</h3>${chips('pot','',POT,k.pot,true)}</div><div class="box"><h3>O que você já faz bem nessa hora?</h3>${chips('forc','',FORC,k.forc,true)}</div></div>`+act(['prev'],nextBtn(k.pot.length||k.forc.length?'Continuar':'Pular por agora'));
+ if(id==='confere')return `<div class="eyebrow">DESCOBRIR</div><h1>Confere comigo?</h1><p class="lead">A ficha do caso, com cada coisa no seu lugar.</p>${ficha()}${k.pot.length||k.forc.length?`<div class="box" style="margin-top:14px">${tag('told','Você contou que funciona')}<ul class="ql">${[...k.pot.map(j=>POT[j]),...k.forc.map(j=>FORC[j])].filter(x=>!/^Não sei/.test(x)).map(x=>`<li>${esc(T(x))}</li>`).join('')}</ul></div>`:''}`+act(['prev'],`<button class="btn gh" data-a="goStep" data-j="${PSI('perguntas')}">Quero corrigir</button>`+nextBtn('Está certo'));
+ if(id==='objetivo')return `<div class="eyebrow">COMBINAR</div><h1>Um objetivo possível</h1><p class="lead">Um passo que dá para observar.</p><div class="fromto"><div class="f"><small>De</small>“${esc(focusSorted().map(f=>T(DS[f].t)).join(', '))}”</div><span class="arr">→</span><div class="t"><small>Para</small>${esc(T(GOAL[sc]))}</div></div>${chips('goal','',['Faz sentido','Quero ajustar'],k.goalOk)}${k.goalOk===1?`<textarea data-k="goalTxt" placeholder="Como você escreveria o objetivo?">${esc(k.goalTxt||'')}</textarea>`:''}`+act(['prev'],nextBtn('Continuar'));
+ if(id==='caminhos')return `<div class="eyebrow">COMBINAR</div><h1>Caminhos para experimentar</h1><p class="lead">Sugestões da Ayla. Escolha uma para começar. Se gostar de outras, marque “Depois”: ficam guardadas.</p><div class="sgs">${P.map((p,j)=>`<div class="sg hyp-c ${k.chosen===j?'chosen':''}">${tag('sug')}${j===0?' <span class="rec1">Eu começaria por aqui</span>':''}<h3>${esc(T(p.n))}</h3><p>${esc(T(p.r))}</p><ol class="how">${p.how.map(x=>`<li>${esc(T(x))}</li>`).join('')}</ol><div class="tbtn">${k.chosen===j?tag('deal','Escolhido para começar'):`<button class="btn sm ${k.chosen===null?'':'gh'}" data-a="choose" data-j="${j}">Começar por este</button>`}${k.chosen!==j?`<button class="chip ${k.also.includes(j)?'on':''}" data-a="also" data-j="${j}">${k.also.includes(j)?'✓ Depois':'Depois'}</button>`:''}</div></div>`).join('')}</div>`+act(['prev'],nextBtn('Continuar',k.chosen===null));
+ if(id==='conversar'){const t=TALK[sc];return `<div class="eyebrow">COMBINAR</div><h1>Jeitos de conversar</h1><p class="lead">Frases para cada momento. Marque as que quer usar: vão no resumo do WhatsApp.</p><div class="g2"><div><h3>O que dizer</h3><div class="talk">${t.say.map((s,j)=>`<button class="tk ${k.talk[j]?'on':''}" data-a="talk" data-j="${j}"><small>${esc(T(s[0]))}</small><b>${esc(T(s[1]))}</b><span>${esc(T(s[2]))}</span><em>${k.talk[j]?'✓ Vou usar':'Quero usar'}</em></button>`).join('')}</div></div><div><h3>O que evitar, e por quê</h3><div class="avoid">${t.avoid.map(a=>`<div><b>${esc(T(a[0]))}</b><span>${esc(T(a[1]))}</span></div>`).join('')}</div><p class="note2">Fala, gesto, apontar ou entregar um cartão: tudo isso é comunicação.</p></div></div>`+act(['prev'],nextBtn('Continuar'))}
+ if(id==='combinado'){const p=chosenP();const g=(lbl,arr,key,multi)=>`<div class="grp"><b>${lbl}${!k.touch[key]?' <i class="sugt">sugestão</i>':''}</b>${chips('cpick',key,arr,k.c[key],multi)}</div>`;
+  return `<div class="eyebrow">COMBINAR</div><h1>Nosso combinado</h1><div class="cgrid"><div class="cleft"><h3>Sugestões</h3>${P.map((s,j)=>`<div class="sgm ${j===k.chosen?'is':''}">${j===k.chosen?tag('deal','Escolhida'):k.also.includes(j)?tag('sug','Depois'):tag('sug')}<b>${esc(T(s.n))}</b>${j===k.chosen?'':`<button class="lnk" data-a="choose" data-j="${j}">Trocar por esta</button>`}</div>`).join('')}</div>
+  <div class="dealc">${tag('deal','Escolhido por você')}<h2>${esc(T(p.n))}</h2><div class="back"><span>${IC.bell}</span><div><small>QUANDO VOLTAR PARA CONTAR</small><b>${checkin()}, ou antes, quando tentar</b><span>Aqui ou respondendo no WhatsApp</span></div></div>
+  ${k.bat===0?`<p class="minv"><b>Versão mínima, para a sua bateria:</b> ${esc(T(p.min))}</p>`:''}
+  <div class="dsec"><small>COMO EXPERIMENTAR</small><ol>${p.how.map(x=>`<li>${esc(T(x))}</li>`).join('')}</ol></div>
+  ${g('Quando',WHEN,'q')}${g('Com que frequência',FREQ,'f')}${g('Quem participa',WHO,'w',true)}
+  <div class="dsec"><small>FRASES</small>${Object.keys(k.talk).filter(j=>k.talk[j]).length?TALK[sc].say.filter((_,j)=>k.talk[j]).map(s=>`<p class="phr">${esc(T(s[1]))}</p>`).join(''):'<p class="fe">Nenhuma escolhida. <button class="lnk" data-a="goStep" data-j="'+PSI('conversar')+'">Escolher</button></p>'}</div>
+  <div class="dsec"><small>O QUE OBSERVAR</small><p>${OBS[sc].map(o=>esc(T(o))).join(' · ')}</p></div>
+  ${k.also.length?`<div class="dsec"><small>DEPOIS, QUANDO FIZER SENTIDO</small><p>${k.also.map(j=>esc(T(P[j].n))).join(' · ')}</p></div>`:''}
+  <div class="dsec"><small>PARA PREPARAR</small><p>${k.lud?`${IC.check} História criada no Lúdico. <button class="lnk" data-a="toLud">Ver</button>`:`<button class="lnk" data-a="toLud">${IC.play} Criar uma historinha no Lúdico</button>`}</p></div></div></div>`+act(['prev'],nextBtn('Continuar'))}
+ if(id==='lembretes'){const r=k.rem;return `<div class="eyebrow">COMBINAR</div><h1>Lembretes</h1><p class="lead">Você escolhe. Dá para mudar, pausar ou desligar a qualquer momento.</p>
+  <div class="g2"><div><div class="tog"><button class="sw ${r.on?'on':''}" data-a="remOn" aria-label="Lembretes" aria-pressed="${r.on}"></button><b>${r.on?'Quero lembretes':'Sem lembretes'}</b></div>${r.on?`<div class="box remb">${[['Por onde','ch',RCH],['Quando','f',RFQ],['Horário','h',RHR],['Por quanto tempo','d',remDur()]].map(x=>`<div class="rrow"><b>${x[0]}</b>${chips('rem',x[1],x[2],r[x[1]])}</div>`).join('')}</div>`:''}
+  <div class="box"><h3>Conversa da semana</h3><p style="margin:0 0 10px">Na ${checkin()}, a Ayla pergunta como foi. Você conta com detalhes, e ela registra os avanços.</p>${chips('chk','',['Pode ser','Prefiro sem essa conversa'],k.chk?0:1)}</div></div>
+  <div><div class="nextrem">${IC.bell}<span>${r.on?nextRem().replace('Próximo lembrete:','<b>Próximo lembrete:</b>'):'Sem lembretes. Você conta quando quiser.'}</span></div><div class="wa"><div class="wh">${IC.wa} ${RCH[r.ch]} · Kolo Família</div>${r.on?`<div class="wm">Oi, Karina! Daqui a pouco é hora da lição. Lembrete do combinado: ${esc(low(T(chosenP().n)))}.<small>${RHR[r.h].replace('h',':00')}</small></div>`:''}${k.chk?`<div class="wm">Oi, Karina! Faz uma semana do nosso combinado. Me conta como foi?<small>${checkin()}</small></div>`:''}</div></div></div>`+act(['prev'],nextBtn('Confirmar o combinado',false,'confirm'))}
+ if(id==='experimentar')return k.form?vForm():vExp();
+ if(id==='evoluir')return vEvo();
+ return ''}
+function entryHtml(e){return `<div class="ti ${e.src}"><div class="box"><div class="meta">${e.demo?tag('demo'):''}<span class="src">${e.src==='wa'?IC.wa+' pelo WhatsApp':IC.web+' aqui'}</span> · ${e.date} · ${esc(TRY[e.t])}</div>${e.txt?`<p>“${esc(e.txt)}”</p>`:''}${e.t<=1?`<div class="meta" style="margin:6px 0 0"><span class="k res">${RES[e.res]}</span>${e.res===0||e.res===1?tag('win','Conquista, porque você contou'):e.res===2?tag('learn','Aprendizado, não conquista'):''}</div>`:e.t===2?`<div class="meta" style="margin:6px 0 0">${tag('learn','Não conta como falha')}${e.why!==undefined?`<span>${esc(T(WHY[e.why]))}</span>`:''}</div>`:''}</div></div>`}
+function vExp(){const k=K(),p=chosenP(),st=k.exp,last=k.entries[0];
+ return `${k.demo?`<div class="demob">${tag('demo')} Semana já vivida, só para demonstração. Hoje = ${today()}. <button class="lnk" data-a="demoOff">Sair da demonstração</button></div>`:''}
+ <div class="eyebrow">EXPERIMENTAR</div><h1>${st==='ativo'?'Você está experimentando o combinado':st==='pausado'?'Combinado pausado':'Combinado encerrado'}</h1>
+ <div class="now3"><div class="box"><small>ONDE VOCÊ ESTÁ</small><b>Dia ${dayN()} de 7</b><span>${k.demo?'26/11 a 3/12':'Começou hoje, '+today()}</span></div><div class="box deal-c"><small>O QUE COMBINAMOS</small><b>${esc(T(p.n))}</b><span>Voltar para contar: ${checkin()}</span></div>
+ <div class="box do"><small>O QUE FAZER AGORA</small><b>${st==='ativo'?(k.entries.length?'Contar a próxima tentativa':'Experimentar e contar como foi'):st==='pausado'?'Retomar quando quiser':'Escolher um novo caminho'}</b><button class="btn sm" data-a="${st==='ativo'?'formOpen':st==='pausado'?'resume':'toCaminhos'}">${st==='ativo'?'Contar como foi':st==='pausado'?'Retomar':'Ver caminhos'} ${IC.arrow}</button></div></div>
+ <div class="status ${st}"><span class="k ${st==='ativo'?'deal':'learn'}">${st==='ativo'?IC.check+'Ativo':st==='pausado'?IC.pause+'Pausado':'Encerrado'}</span><span>${IC.bell} ${nextRem()}</span><span class="sp"></span>${st==='ativo'?`<button class="btn gh sm" data-a="pause">${IC.pause} Pausar</button><button class="lnk soft" data-a="endSheet">Encerrar</button>`:st==='pausado'?`<button class="lnk soft" data-a="endSheet">Encerrar</button>`:''}${k.care?`<button class="carechip" data-a="careOpen">${IC.heart} Cuidado em aberto</button>`:''}</div>
+ <div class="g2"><div><h3>Diário do combinado</h3><div class="tl"><div class="ti deal"><div class="box"><div class="meta">${tag('deal','Combinado escolhido')} · ${k.dealAt||today()}</div><p>${esc(T(p.n))}. ${k.revs.map(r=>esc(r)).join(' ')}</p></div></div>${k.entries.map(entryHtml).join('')}${k.entries.length?'':`<div class="ti empty"><div class="box"><p>Ainda não há tentativas. Quando você experimentar, conte aqui ou responda o lembrete no WhatsApp: aparece neste diário, sem precisar repetir.</p></div></div>`}</div></div>
+ <div><h3>No seu WhatsApp</h3><div class="wa"><div class="wh">${IC.wa} WhatsApp · Kolo Família</div><div class="wm">${waDeal()}<small>${k.dealAt||today()} · 15:08</small></div>${k.entries.filter(e=>e.src==='wa').slice().reverse().map(e=>`<div class="wm me">${esc(e.txt)}<small>${e.date} ✓✓</small></div><div class="wm">Obrigada por contar, Karina. Já registrei no plano.<small>${e.date}</small></div>`).join('')}</div>
+ <div class="rate"><h3>Como foi esta orientação para você?</h3><p class="fe">Sobre a orientação da Ayla, não sobre o resultado da tentativa.</p>${chips('rate','',['Me ajudou muito','Ajudou','Ainda não sei','Não ajudou'],k.rate)}${k.rate!==null?`<textarea data-k="rateTxt" placeholder="${k.rate<=1?'O que mais ajudou? (opcional)':'O que faltou? (opcional)'}">${esc(k.rateTxt)}</textarea><p class="fe">Obrigada. Isso ajuda a Ayla a melhorar.</p>`:''}</div></div></div>`+act(null,`<button class="btn gh" data-a="goStep" data-j="${PSI('evoluir')}">Ver a evolução</button>`)}
+function waDeal(){const k=K(),p=chosenP(),sc=scen(),ph=TALK[sc].say.filter((_,j)=>k.talk[j]);return `<b>Combinado ${Tl('{DELA}')} · ${esc(subject())}</b><br>Vamos começar por: ${esc(T(p.n))}.<br>${WHEN[k.c.q]}, ${low(FREQ[k.c.f])}.${ph.length?'<br>Frase: '+esc(T(ph[0][1])):''}<br>Volto a perguntar na ${checkin()}. Para pausar, responda PAUSAR.`}
+function vForm(){const k=K(),f=k.form;return `<div class="eyebrow">CONTAR COMO FOI · ${today().toUpperCase()}</div><h1>Como foi?</h1><p class="lead">Só o necessário. Nada vem preenchido.</p>
+ <div class="box"><h3>Você conseguiu experimentar?</h3>${chips('ft','t',TRY,f.t)}</div>
+ ${f.t===0||f.t===1?`<div class="box"><h3>O que aconteceu?</h3><textarea data-k="formTxt" placeholder="Conte do seu jeito.">${esc(f.txt)}</textarea></div>
+ <div class="g2"><div class="box"><h3>Quantos avisos foram precisos?</h3>${chips('ft','av',['Um','Dois ou três','Mais de três','Não sei'],f.av)}<h3 style="margin-top:14px">Que apoio ${d1()} precisou?</h3>${chips('ft','ap',APO,f.ap,true)}</div>
+ <div class="box"><h3>E você, por dentro?</h3>${chips('ft','in',['Calma','Mais ou menos','Perdi a paciência'],f.in)}<h3 style="margin-top:14px">E o resultado?</h3>${chips('ft','res',RES,f.res)}</div></div>`:f.t===2?`<div class="box"><h3>O que atrapalhou?</h3>${chips('ft','why',WHY,f.why)}<p class="fe">Não experimentar não conta como falha.</p></div>`:f.t===3?'<div class="box"><p style="margin:0">Tudo bem. O combinado continua valendo para a próxima oportunidade.</p></div>':''}`+act(['formClose',undefined,'Cancelar'],nextBtn('Salvar',f.t===undefined||((f.t===0||f.t===1)&&f.res===undefined),'formSave'))}
+function vEvo(){const k=K(),E=k.entries,wins=E.filter(e=>e.t<=1&&(e.res===0||e.res===1)),lrn=E.filter(e=>e.t<=1&&e.res===2),sugAd=lrn.length>0;
+ if(!E.length)return `<div class="eyebrow">EVOLUIR</div><h1>Ainda é cedo para evoluir</h1><p class="lead">Quando você contar pelo menos uma tentativa, a gente decide junto se continua, adapta ou muda.</p>`+act(['goStep',PSI('experimentar'),'Experimentar'],nextBtn('Contar como foi',false,'formOpen'));
+ const opts=[['cont','Continuar igual','Mais uma semana do mesmo jeito.'],['adap','Adaptar','Ajustar o apoio, mantendo o caminho. Por exemplo, avisar um pouco antes ou em dois momentos.'],['mud','Mudar de caminho','Escolher outra sugestão. Os aprendizados ficam.']];
+ return `${k.demo?`<div class="demob">${tag('demo')} Semana já vivida, só para demonstração.</div>`:''}<div class="eyebrow">EVOLUIR</div><h1>O que a semana mostrou</h1><p class="lead">Só o que você registrou, aqui ou no WhatsApp.</p>
+ <div class="tl">${E.map(entryHtml).join('')}</div>
+ <div class="g2" style="margin-top:16px"><div class="wins"><h3>Conquistas</h3>${wins.length?wins.map(e=>`<div class="win">${IC.star}<span>${e.txt?`“${esc(e.txt)}”`:RES[e.res]} <small>(${e.date})</small></span></div>`).join(''):'<p class="fe">Nenhuma ainda. E tudo bem.</p>'}</div><div class="lrns"><h3>Aprendizados</h3>${lrn.length?lrn.map(e=>`<div class="win">${IC.bulb}<span>${e.date}: não mudou desta vez. Vale entender o que veio antes.</span></div>`).join(''):'<p class="fe">Nada marcado como “não mudou”.</p>'}</div></div>
+ <h3 style="margin-top:20px">E agora?</h3><div class="dec">${opts.map(o=>{const rec=(o[0]==='adap'&&sugAd)||(o[0]==='cont'&&!sugAd);return `<button class="dc ${rec?'rec':''} ${k.dec===o[0]?'on':''}" data-a="dec" data-k="${o[0]}">${rec?tag('sug'):'<span class="k unk">Opção</span>'}<b>${o[1]}</b><span>${o[2]}</span></button>`}).join('')}</div>`+act(['goStep',PSI('experimentar'),'Experimentar'],nextBtn(k.dec==='mud'?'Escolher outro caminho':'Atualizar o combinado',!k.dec,'decOk'))}
+function vPlan(){const k=K();return `<div class="pl">${rail()}<main class="pmain">${mobileStage()}${k.care&&PS[k.step].ph<3?`<div class="careband">${IC.heart}<span>Cuidado em aberto: ${careLevelText(k.care.level??3).toLowerCase()}.</span><button class="lnk" data-a="careOpen">Ver orientação</button></div>`:''}<div class="mw">${stepBody()}</div></main>${aylaPanel()}</div>`}
+function vNoPlan(){return `<div class="hw"><div class="box empty1"><h1>Ainda não há plano ${Tl('{DELA}')}</h1><p class="lead">Um plano começa quando você conta à Ayla o que está pesando, e escolhe transformar aquilo num plano. Um assunto por plano.</p><button class="btn" data-a="toHome">Conversar com a Ayla ${IC.arrow}</button></div></div>`}
+function scene(n){const C=['#FFF4D2','#F3EBFC','#E6F2EA'][n];return `<svg viewBox="0 0 300 170" role="img" aria-label="Cena ${n+1}"><rect width="300" height="170" fill="${C}"/><rect y="132" width="300" height="38" fill="#E8DFD1"/><g transform="translate(70 52)"><circle cx="30" cy="20" r="20" fill="#F5C99B"/><path d="M8 14 Q30 -10 52 14 L52 30 Q30 18 8 30Z" fill="#5B3A29"/><rect x="12" y="40" width="36" height="42" rx="12" fill="#6A1FB0"/><circle cx="23" cy="20" r="2.5" fill="#1E1433"/><circle cx="37" cy="20" r="2.5" fill="#1E1433"/><path d="M24 28 Q30 33 36 28" stroke="#1E1433" stroke-width="2" fill="none"/></g>${n===0?'<path d="M190 62h30l-12 25 12 25h-30l12-25z" fill="#F5B50E" stroke="#1E1433" stroke-width="2"/>':n===1?'<g transform="translate(180 92)"><rect width="70" height="28" rx="8" fill="#fff" stroke="#1E1433" stroke-width="2"/><circle cx="22" cy="10" r="8" fill="#F5C99B"/></g>':'<g transform="translate(175 74)"><rect width="90" height="54" rx="6" fill="#fff" stroke="#1E1433" stroke-width="2"/><path d="M12 18h50M12 30h40" stroke="#6A1FB0" stroke-width="4" stroke-linecap="round"/></g>'}</svg>`}
+function vLud(){const A=scen()==='A',ttl=A?'A boneca vai dormir':'Um passo de cada vez',pg=A?[Tl('{A} {N} brinca com a boneca. A ampulheta está ao lado.'),'A areia acabou. A boneca vai dormir na caminha.',Tl('{A} {N} senta para a lição. A boneca espera, e acorda no final.')]:[Tl('{A} {N} senta para a lição.'),Tl('{ELA} descobre só o primeiro exercício.'),Tl('{ELA} faz um ✓ e descobre o próximo.')];
+ return `<div class="hw"><div class="from"><span>Você veio do <b>Plano ${Tl('{DELA}')}</b> · ${esc(T(chosenP()?chosenP().n:''))}</span><button class="btn yl sm" data-a="ludBack">${IC.back} Voltar ao plano</button></div><div class="eyebrow">LÚDICO · HISTÓRIA</div><h1>${ttl}</h1><p class="lead">Para ler junto antes da lição. Mostra, em três cenas, o que vai acontecer.</p><div class="pages">${pg.map((t,j)=>`<div class="pg">${scene(j)}<p>${esc(t)}</p></div>`).join('')}</div>${act(null,`<button class="btn" data-a="ludSave">Salvar e voltar ao plano ${IC.arrow}</button>`)}</div>`}
+
+/* ---------- render ---------- */
+const app=document.getElementById('app'),proto=document.getElementById('proto');
+function render(keep){const y=keep?window.scrollY:0,k=K();let body;
+ if(k.view==='home')body=`<div class="hhead"><div class="hin"><div class="eyebrow">AYLA</div><h1 class="ht">Oi, Karina. <em>O que está pesando hoje?</em></h1></div></div><main class="hmain">${vHome()}</main>`;
+ else if(k.view==='lud')body=`<main class="hmain">${vLud()}</main>`;
+ else body=k.plan?vPlan():`<main class="hmain">${vNoPlan()}</main>`;
+ app.innerHTML=bar()+body;
+ if(S.sheet)app.innerHTML+=`<div class="ov" role="dialog"><div class="sheet">${S.sheet}</div></div>`;
+ if(S.toast)app.innerHTML+=`<div class="ov" role="dialog"><div class="sheet"><h3>${S.toast[0]}</h3><p style="color:var(--soft)">${S.toast[1]}</p><button class="btn" data-a="tx">Ok</button></div></div>`;
+ window.scrollTo(0,y);side();tick()}
+let timer=null;
+function tick(){clearTimeout(timer);const k=K();if(k.view==='home'&&k.sent&&k.rs<3&&!(!k.fromMic&&k.rs>=2&&!k.more))timer=setTimeout(()=>{k.rs++;if(k.rs===3&&hasRisk()&&!k.care)k.care={level:null,st:null};render(1);toBottom()},k.rs===0?1300:1000)}
+const toBottom=()=>setTimeout(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}),40);
+function side(){proto.innerHTML=`<button data-p="t" aria-expanded="${S.panel}">Protótipo ${S.panel?'▾':'▴'}</button>`+(S.panel?`<div class="panel"><h5>Relato da Manu no áudio</h5><button class="${!S.risk?'on':''}" data-p="risk" data-k="0">Sem sinal de risco</button><button class="${S.risk?'on':''}" data-p="risk" data-k="1">Com sinal de risco</button>
+ <h5>Ir para (Manu)</h5>${[['home','Ayla: entrada'],['saber','Plano: Entender'],['olharKid','Plano: Olhares'],['combinado','Plano: Combinado'],['lembretes','Plano: Lembretes'],['experimentar','Experimentar limpo (dia 1)']].map(x=>`<button data-p="go" data-k="${x[0]}">${x[1]}</button>`).join('')}
+ <h5>Demonstração</h5><button data-p="wa">Simular resposta pelo WhatsApp</button><button data-p="demo">Semana já vivida</button><button data-p="reset">Recomeçar tudo</button><p>Família fictícia: Karina, mãe da Manu (6) e do Theo (9).</p></div>`:'')}
+function startPlan(){const k=K();k.plan=true;k.invite='plan';k.view='plan';k.step=0;k.maxStep=0;k.qi=0}
+function fillTo(id){const k=S.kids.manu=freshKid();S.kid='manu';k.fromMic=true;k.risk=S.risk;k.home=RELATO.manu.join('\n');k.sent=true;k.rs=3;if(hasRisk())k.care={level:1,st:null};
+ if(id==='home'){k.sent=false;k.rs=0;k.home='';k.fromMic=false;k.care=null;window.scrollTo(0,0);return render()}
+ k.focus=['parar','comecar','energia'];k.selDone=true;startPlan();
+ const to=PSI(id);if(to>=PSI('voce')){k.ans={olha:0,aviso:1,mesa:[0,1]};k.feel=[0,1];k.bat=1}
+ if(to>=PSI('combinado')){k.mk={om1:0,om2:0,ov1:0};k.ost={om1:3,om2:3,ov1:3};k.goalOk=0;k.chosen=0;k.also=[2];k.talk={0:true,2:true}}
+ if(to>=PSI('experimentar')){k.deal=true;k.dealAt=today()}
+ k.step=to;k.maxStep=Math.max(to,PSI(id));window.scrollTo(0,0);render()}
+function go(step){const k=K();k.step=step;k.maxStep=Math.max(k.maxStep||0,step);k.ay=false;window.scrollTo(0,0);render()}
+
+app.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const a=t.dataset.a,key=t.dataset.k,j=+t.dataset.j,k=K();
+ if(a==='kid'){S.kid=key;window.scrollTo(0,0);return render()}
+ if(a==='toHome'){k.view='home';window.scrollTo(0,0);return render()}
+ if(a==='toPlan'){k.view='plan';window.scrollTo(0,0);return render()}
+ if(a==='hmic'){S.rec='hmic';render(1);setTimeout(()=>{S.rec=null;k.fromMic=true;k.risk=S.kid==='manu'&&S.risk;k.home=RELATO[S.kid].join('\n');render(1)},1300);return}
+ if(a==='hsend'){k.sent=true;k.rs=0;return render()}
+ if(a==='prompt'){k.addDraft=(k.addDraft?k.addDraft+' ':'')+t.textContent.trim()+' ';return render(1)}
+ if(a==='addsend'){if(k.addDraft.trim())k.add=k.addDraft;k.more=true;render(1);return toBottom()}
+ if(a==='skipmore'){k.more=true;render(1);return toBottom()}
+ if(a==='careLvl'){k.care.level=j;render(1);return}
+ if(a==='careSt'){k.care.st=k.care.st===j?null:j;return render(1)}
+ if(a==='careOpen'){S.sheet=`${careCard('insheet')}<div class="crow"><span class="sp"></span><button class="btn" data-a="sx">Fechar</button></div>`;return render(1)}
+ if(a==='inv'){const x=INV[j][0];k.inv=k.inv.includes(x)?k.inv.filter(y=>y!==x):[...k.inv,x];return render(1)}
+ if(a==='invok'){k.invDone=true;render(1);return toBottom()}
+ if(a==='invns'){k.inv=[];k.invDone=true;render(1);return toBottom()}
+ if(a==='focus'){if(k.focus.includes(key))k.focus=k.focus.filter(x=>x!==key);else if(k.focus.length<3)k.focus.push(key);return render(1)}
+ if(a==='seldone'){k.selDone=true;render(1);return toBottom()}
+ if(a==='mkplan'){startPlan();window.scrollTo(0,0);return render()}
+ if(a==='later'){k.invite='later';k.post.push({w:'ay',h:'Claro. Pode me contar o que quiser. O convite para o plano fica aqui.'});render(1);return toBottom()}
+ if(a==='psend'){if(!k.draft.trim())return;k.post.push({w:'me',h:k.draft});k.post.push({w:'ay',h:k.plan?`Anotado. Se for sobre ${low(subject())}, eu levo para o plano. Se for outro assunto, ele pode virar um plano separado.`:'Obrigada por contar. Quer que isso entre num plano sobre '+low(subject())+'?'});k.draft='';render(1);return toBottom()}
+ if(a==='fichaOpen'){S.sheet=`${ficha()}<div class="crow"><span class="sp"></span><button class="btn" data-a="sx">Fechar</button></div>`;return render(1)}
+ if(a==='ayOpen'){k.ay=true;return render(1)}
+ if(a==='ayClose'){k.ay=false;return render(1)}
+ if(a==='aySend'){const i=app.querySelector('[data-k="ayIn"]');if(i&&i.value.trim()){S.toast=['Mensagem para a Ayla','Neste protótipo, a resposta da Ayla aparece ao lado da etapa. Na versão real, ela responde ao que você escreveu, considerando só este plano.']}return render(1)}
+ if(a==='stage'){const i=PS.findIndex(p=>p.ph===j);return go(Math.min(i,k.deal?i:k.maxStep))}
+ if(a==='goStep'){return go(j)}
+ if(a==='next'){return go(Math.min(k.step+1,PS.length-1))}
+ if(a==='prev'){return go(Math.max(0,k.step-1))}
+ if(a==='qnext'){const L=aqList();if(k.qi<L.length-1){k.qi++;return render()}return go(k.step+1)}
+ if(a==='qprev'){if(k.qi>0){k.qi--;return render()}return go(k.step-1)}
+ if(a==='cad'){k.cadOk[j]=k.cadOk[j]===key?undefined:key;return render(1)}
+ if(a==='ans'){const q=AQ.find(x=>x.id===key);if(q.multi){const c=k.ans[key]||[];let n=c.includes(j)?c.filter(x=>x!==j):[...c,j];if(j===q.unk)n=n.includes(j)?[j]:[];else n=n.filter(x=>x!==q.unk);k.ans[key]=n.length?n:undefined}else k.ans[key]=k.ans[key]===j?undefined:j;return render(1)}
+ if(a==='feel'){k.feel=k.feel.includes(j)?k.feel.filter(x=>x!==j):[...k.feel,j];return render(1)}
+ if(a==='bat'){k.bat=k.bat===j?null:j;return render(1)}
+ if(a==='pot'){k.pot=k.pot.includes(j)?k.pot.filter(x=>x!==j):[...k.pot,j];return render(1)}
+ if(a==='forc'){k.forc=k.forc.includes(j)?k.forc.filter(x=>x!==j):[...k.forc,j];return render(1)}
+ if(a==='open'){k.open=k.open===key?null:key;if(k.open&&k.ost[key]===undefined)k.ost[key]=0;return render(1)}
+ if(a==='ost'){k.ost[key]=Math.max(0,Math.min(3,(k.ost[key]||0)+j));return render(1)}
+ if(a==='mark'){k.mk[key]=j;return render(1)}
+ if(a==='goal'){k.goalOk=j;return render(1)}
+ if(a==='choose'){k.chosen=j;k.also=k.also.filter(x=>x!==j);return render(1)}
+ if(a==='also'){k.also=k.also.includes(j)?k.also.filter(x=>x!==j):[...k.also,j];return render(1)}
+ if(a==='talk'){k.talk[j]=!k.talk[j];return render(1)}
+ if(a==='cpick'){k.touch[key]=1;if(key==='w'){const c=k.c.w;k.c.w=c.includes(j)?c.filter(x=>x!==j):[...c,j]}else k.c[key]=j;return render(1)}
+ if(a==='remOn'){k.rem.on=!k.rem.on;return render(1)}
+ if(a==='rem'){k.rem[key]=j;return render(1)}
+ if(a==='chk'){k.chk=j===0;return render(1)}
+ if(a==='confirm'){k.deal=true;k.dealAt=today();k.exp='ativo';S.toast=['Combinado feito',`O combinado já está no seu WhatsApp. ${k.rem.on?nextRem()+'.':'Sem lembretes.'} Você conta como foi quando tentar.`];return go(PSI('experimentar'))}
+ if(a==='toLud'){k.view='lud';window.scrollTo(0,0);return render()}
+ if(a==='ludBack'){k.view='plan';return render()}
+ if(a==='ludSave'){k.lud=true;k.view='plan';S.toast=['História salva','Está no Lúdico e no seu combinado. Você voltou para onde estava.'];return render()}
+ if(a==='pause'){k.exp='pausado';return render(1)}
+ if(a==='resume'){k.exp='ativo';return render(1)}
+ if(a==='endSheet'){S.sheet=`<h2>Encerrar o combinado?</h2><p>Os lembretes param, e o combinado fica registrado como encerrado. O que vocês registraram continua no plano. Se quiser só dar um tempo, pausar é melhor: nada se perde.</p><div class="crow"><button class="btn" data-a="end">Encerrar</button><button class="btn gh" data-a="pauseIn">Pausar em vez disso</button><button class="lnk soft" data-a="sx">Cancelar</button></div>`;return render(1)}
+ if(a==='pauseSheet'){S.sheet=`<h2>Pausar ou encerrar</h2><p><b>Pausar</b> para o combinado e os lembretes, sem perder nada. <b>Encerrar</b> termina o combinado, e o que vocês registraram fica.</p><div class="crow"><button class="btn gh" data-a="pauseIn">${IC.pause} Pausar</button><button class="btn gh" data-a="end">Encerrar</button><button class="lnk soft" data-a="sx">Cancelar</button></div>`;return render(1)}
+ if(a==='end'){k.exp='encerrado';S.sheet=null;return go(PSI('experimentar'))}
+ if(a==='pauseIn'){k.exp='pausado';S.sheet=null;return go(PSI('experimentar'))}
+ if(a==='toCaminhos'){return go(PSI('caminhos'))}
+ if(a==='formOpen'){k.form={txt:'',ap:[]};return go(PSI('experimentar'))}
+ if(a==='formClose'){k.form=null;return render()}
+ if(a==='ft'){const f=k.form;if(key==='ap'){f.ap=f.ap.includes(j)?f.ap.filter(x=>x!==j):[...f.ap,j]}else f[key]=f[key]===j?undefined:j;return render(1)}
+ if(a==='formSave'){const f=k.form;k.entries.unshift({src:'web',date:today(),t:f.t,txt:f.txt.trim(),res:f.res,why:f.why});k.form=null;S.toast=['Registrado',f.t<=1?(f.res<=1?'Obrigada por contar. Isso entra como conquista, porque foi você que contou.':f.res===2?'Obrigada por contar. Não mudou desta vez: entra como aprendizado, não como falha.':'Obrigada por contar. Seguimos observando.'):f.t===2?'Obrigada por contar. Não experimentar não conta como falha.':'Tudo bem. O combinado continua valendo.'];return go(PSI('experimentar'))}
+ if(a==='rate'){k.rate=j;return render(1)}
+ if(a==='dec'){k.dec=key;return render(1)}
+ if(a==='decOk'){if(k.dec==='mud'){k.chosen=null;k.deal=false;return go(PSI('caminhos'))}k.revs.push(k.dec==='adap'?`Adaptado em ${today()}: ajuste do apoio.`:`Mantido em ${today()} por mais uma semana.`);S.toast=['Combinado atualizado',k.dec==='adap'?'O combinado foi adaptado. O WhatsApp recebe a versão nova.':'Seguimos igual por mais uma semana.'];return go(PSI('experimentar'))}
+ if(a==='demoOff'){k.demo=false;k.entries=k.entries.filter(x=>!x.demo);return render()}
+ if(a==='sx'){S.sheet=null;return render(1)}
+ if(a==='tx'){S.toast=null;return render(1)}
+});
+app.addEventListener('input',e=>{const key=e.target.dataset.k;if(!key)return;const v=e.target.value,k=K();
+ if(key==='home'){k.home=v;k.fromMic=false;const b=app.querySelector('[data-a="hsend"]');if(b)b.disabled=!v.trim();return}
+ if(key==='addDraft'){k.addDraft=v;return}if(key==='draft'){k.draft=v;return}if(key==='rateTxt'){k.rateTxt=v;return}if(key==='goalTxt'){k.goalTxt=v;return}
+ if(key==='formTxt'){k.form.txt=v;return}});
+proto.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;
+ if(p==='t'){S.panel=!S.panel;return side()}
+ S.panel=false;
+ if(p==='risk'){S.risk=b.dataset.k==='1';return fillTo('home')}
+ if(p==='go'){S.panel=false;return fillTo(b.dataset.k)}
+ if(p==='reset'){S.kids={manu:freshKid(),theo:freshKid()};S.kid='manu';S.panel=false;S.risk=false;window.scrollTo(0,0);return render()}
+ if(p==='wa'){const k=S.kids.manu;if(!k.deal)fillTo('experimentar');S.kid='manu';const kk=K();kk.entries.unshift({src:'wa',date:today(),t:0,txt:'tentei, não deu certo. ela chorou e eu desisti',res:2,demo:true});S.panel=false;kk.view='plan';kk.form=null;kk.step=PSI('experimentar');return render()}
+ if(p==='demo'){fillTo('experimentar');const kk=K();kk.demo=true;kk.dealAt='qui, 26/11';kk.entries=[{src:'web',date:'qua, 2/12',t:1,txt:'Não achei a ampulheta, usei os dedos da mão. Ela veio, mas precisou de ajuda para levantar.',res:1,demo:true},{src:'wa',date:'seg, 30/11',t:0,txt:'tentei, não deu certo. ela chorou e eu desisti',res:2,demo:true},{src:'web',date:'sex, 27/11',t:0,txt:'Avisei com a ampulheta. Ela reclamou, mas veio.',res:0,demo:true}];S.panel=false;return render()}});
+render();
+
+}
+</script>
+</body>
+</html>

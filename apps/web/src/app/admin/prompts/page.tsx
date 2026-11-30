@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { requireAdmin } from "@/lib/auth/require-admin";
+import { NucleoSomenteLeitura } from "./nucleo";
 
 const SCOPE_LABEL: Record<string, string> = {
   ayla: "Ayla (WhatsApp)",
@@ -51,6 +52,8 @@ export default async function AdminPromptsPage() {
           que a IA não pare se o DB falhar.
         </p>
       </header>
+
+      <NucleoSomenteLeitura />
 
       {(prompts?.length ?? 0) === 0 ? (
         <Card>
