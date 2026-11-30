@@ -1,5 +1,9 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { blocoDeFontes, inventarioFontes, respiroLiberadoNoAmbiente } from "./fontes";
+import { BancoMemoria } from "./__harness/banco-memoria";
+import { esquecerCacheDeDocumentos } from "./documentos";
+import { blocoDeFontes, blocoFontesAtivas, inventarioFontes, respiroLiberadoNoAmbiente } from "./fontes";
 import { SKILLS_CANONICAS, SKILLS_NO_ADMIN_SEED, chaveLivros, chaveSkill } from "./skills-canonicas";
 
 const env = { ...process.env };
@@ -48,5 +52,39 @@ describe("fontes no prompt", () => {
     expect(sensorial).toMatchObject({ documento: "com_conteudo", noAdminSeed: true });
     expect(foco).toMatchObject({ documento: "vazio", livros: "vazio", noAdminSeed: false });
     expect(itens.filter((i) => i.documento === "com_conteudo").map((i) => i.skill)).toEqual(["sensorial"]);
+  });
+
+  it("em Preview, o rascunho entra só na skill deste turno", async () => {
+    esquecerCacheDeDocumentos();
+    const db = new BancoMemoria();
+    db.semear("ayla_documentos", [
+      { chave: "skill:emocional", status: "rascunho", versao: 1, conteudo: "MARCA-RASCUNHO-EMOCIONAL" },
+      { chave: "skill:sono", status: "rascunho", versao: 1, conteudo: "MARCA-RASCUNHO-SONO" },
+    ]);
+    const env = { AYLA_RESPIRO_PREVIEW: "1" };
+    const doTurno = await blocoFontesAtivas(db.cliente(), env, ["emocional"]);
+    expect(doTurno).toContain("MARCA-RASCUNHO-EMOCIONAL");
+    expect(doTurno).toContain("PENDENTE-APROVACAO-KARINA");
+    expect(doTurno).not.toContain("MARCA-RASCUNHO-SONO");
+    const semTurno = await blocoFontesAtivas(db.cliente(), env, []);
+    expect(semTurno).not.toContain("MARCA-RASCUNHO-EMOCIONAL");
+    esquecerCacheDeDocumentos();
+  });
+});
+
+describe("documentos montados das 13 skills", () => {
+  const pasta = resolve(__dirname, "../../../../../docs/ayla/skills");
+
+  it("nenhuma das 13 ficou sem arquivo, e o Core não foi copiado para dentro delas", () => {
+    const nomes = readdirSync(pasta).filter((n) => n.endsWith(".md") && n !== "INDICE.md");
+    expect(nomes.sort()).toEqual([...SKILLS_CANONICAS].sort().map((s) => `${s}.md`));
+    const indice = readFileSync(resolve(pasta, "INDICE.md"), "utf8");
+    expect(indice).toContain("Skills sem unidade e sem BP neste pacote: nenhuma.");
+    for (const nome of nomes) {
+      const texto = readFileSync(resolve(pasta, nome), "utf8");
+      expect(texto).toContain("status: PENDENTE-APROVACAO-KARINA");
+      expect(texto).not.toContain("### K-SEG-01");
+      expect(texto).not.toContain("### K-REG-11");
+    }
   });
 });

@@ -1133,7 +1133,7 @@ export async function responderExperimental(
         ),
     );
     const repertorio = blocoBoasPraticas(bps);
-    const fontesBloco = await blocoFontesAtivas(supabase);
+    const fontesBloco = await blocoFontesAtivas(supabase, process.env, skillsDoTurno);
     const ritmoDesteTurno = notaDeRitmo(params.mensagem);
 
     // ── DISCIPLINA DE CANAL (PEND-145, 24/08/2026) ────────────────────────

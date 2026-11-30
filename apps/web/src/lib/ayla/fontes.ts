@@ -59,7 +59,10 @@ export function blocoDeFontes(linhas: readonly LinhaFonte[], preview = false): s
   const partes: string[] = [];
   for (const skill of SKILLS_CANONICAS) {
     const doc = porChave(linhas, chaveSkill(skill));
-    if (doc) partes.push(`# Skill ${skill} (documento ${chaveSkill(skill)}, v${doc.versao ?? "?"})\n${textoUtil(doc.conteudo, TETO_FONTE)}`);
+    if (doc) {
+      const pendente = doc.status === "rascunho" ? " — RASCUNHO PENDENTE-APROVACAO-KARINA" : "";
+      partes.push(`# Skill ${skill} (documento ${chaveSkill(skill)}, v${doc.versao ?? "?"}${pendente})\n${textoUtil(doc.conteudo, TETO_FONTE)}`);
+    }
     const livros = porChave(linhas, chaveLivros(skill));
     if (livros) partes.push(`# Livros e pós — ${skill}\n${textoUtil(livros.conteudo, TETO_FONTE)}`);
   }
@@ -93,10 +96,11 @@ export function inventarioFontes(linhas: readonly LinhaFonte[]): ItemInventario[
   });
 }
 
-/** Lê os ativos já cacheados pelo Core e, em Preview, o rascunho do Respiro. */
+/** Lê os ativos já cacheados pelo Core e, em Preview, o rascunho do Respiro e das skills deste turno. */
 export async function blocoFontesAtivas(
   supabase: SupabaseClient,
-  env: NodeJS.ProcessEnv = process.env,
+  env: Record<string, string | undefined> = process.env,
+  skillsDoTurno: readonly string[] = [],
 ): Promise<string> {
   const preview = respiroLiberadoNoAmbiente(env);
   let linhas: LinhaFonte[] = [];
@@ -123,6 +127,30 @@ export async function blocoFontesAtivas(
       }
     } catch {
       /* rascunho ausente não derruba o turno */
+    }
+  }
+  if (preview) {
+    for (const skill of skillsDoTurno) {
+      if (!(SKILLS_CANONICAS as readonly string[]).includes(skill)) continue;
+      if (porChave(linhas, chaveSkill(skill))) continue;
+      try {
+        const { data, error } = await supabase
+          .from("ayla_documentos")
+          .select("conteudo, versao")
+          .eq("chave", chaveSkill(skill))
+          .eq("status", "rascunho")
+          .maybeSingle();
+        if (!error && data && String(data.conteudo ?? "").trim()) {
+          linhas = [...linhas, {
+            chave: chaveSkill(skill),
+            conteudo: String(data.conteudo),
+            versao: data.versao as number,
+            status: "rascunho",
+          }];
+        }
+      } catch {
+        /* um rascunho ausente não derruba as outras fontes */
+      }
     }
   }
   return blocoDeFontes(linhas, preview);

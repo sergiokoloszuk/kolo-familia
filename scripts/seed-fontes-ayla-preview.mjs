@@ -1,6 +1,7 @@
 /**
- * Semeia, só no banco de Preview, o rascunho do Respiro da Mãe.
- * Não cria conteúdo de skill. Skill sem texto continua vazia.
+ * Semeia, só no banco de Preview, rascunhos: Respiro da Mãe e as skills
+ * montadas em docs/ayla/skills. Não ativa nada. Não sobrescreve rascunho
+ * nem ativo já existente.
  *
  * Recusa produção, recusa ler .env.local e não imprime chave.
  *
@@ -44,31 +45,48 @@ const headers = {
   "content-type": "application/json",
 };
 
-const leitura = await fetch(
-  `${URL}/rest/v1/ayla_documentos?select=chave,versao,status&chave=eq.respiro_da_mae`,
-  { headers },
-);
-if (!leitura.ok) recusar(`leitura de ayla_documentos falhou (${leitura.status}). Nada foi escrito.`);
-const linhas = await leitura.json();
-if (linhas.some((l) => l.status === "rascunho" || l.status === "ativo")) {
-  console.log("Respiro da Mãe já existe nesse banco. Nada foi sobrescrito.");
-  process.exit(0);
+const pedidos = [{ chave: "respiro_da_mae", conteudo, nota: "RASCUNHO PENDENTE DE APROVAÇÃO DA KARINA. Preview only." }];
+const pasta = path.resolve(import.meta.dirname, "../docs/ayla/skills");
+for (const nome of fs.readdirSync(pasta)) {
+  if (!nome.endsWith(".md") || nome === "INDICE.md") continue;
+  const texto = fs.readFileSync(path.join(pasta, nome), "utf8");
+  if (!texto.includes("PENDENTE-APROVACAO-KARINA")) recusar(`${nome} sem a marca de pendência. Nada foi escrito.`);
+  pedidos.push({
+    chave: `skill:${nome.slice(0, -3)}`,
+    conteudo: texto,
+    nota: "PENDENTE-APROVACAO-KARINA. Rascunho de Preview. Não ativar.",
+  });
 }
-if (DRY) {
-  console.log(`--dry: criaria rascunho respiro_da_mae com ${conteudo.length} caracteres. Não escrevi.`);
-  process.exit(0);
+
+async function garantirRascunho(pedido) {
+  const leitura = await fetch(
+    `${URL}/rest/v1/ayla_documentos?select=chave,versao,status&chave=eq.${encodeURIComponent(pedido.chave)}`,
+    { headers },
+  );
+  if (!leitura.ok) recusar(`leitura de ${pedido.chave} falhou (${leitura.status}). Nada mais foi escrito.`);
+  const linhas = await leitura.json();
+  if (linhas.some((l) => l.status === "rascunho" || l.status === "ativo")) {
+    console.log(`${pedido.chave}: já existe. Nada foi sobrescrito.`);
+    return;
+  }
+  if (DRY) {
+    console.log(`--dry: criaria rascunho ${pedido.chave} com ${pedido.conteudo.length} caracteres.`);
+    return;
+  }
+  const versao = linhas.reduce((m, l) => Math.max(m, Number(l.versao) || 0), 0) + 1;
+  const escrita = await fetch(`${URL}/rest/v1/ayla_documentos`, {
+    method: "POST",
+    headers: { ...headers, Prefer: "return=minimal" },
+    body: JSON.stringify({
+      chave: pedido.chave,
+      versao,
+      status: "rascunho",
+      conteudo: pedido.conteudo,
+      nota: pedido.nota,
+    }),
+  });
+  if (!escrita.ok) recusar(`escrita de ${pedido.chave} não confirmada (${escrita.status}).`);
+  console.log(`Rascunho ${pedido.chave} v${versao} gravado. Não está ativo.`);
 }
-const versao = linhas.reduce((m, l) => Math.max(m, Number(l.versao) || 0), 0) + 1;
-const escrita = await fetch(`${URL}/rest/v1/ayla_documentos`, {
-  method: "POST",
-  headers: { ...headers, Prefer: "return=minimal" },
-  body: JSON.stringify({
-    chave: "respiro_da_mae",
-    versao,
-    status: "rascunho",
-    conteudo,
-    nota: "RASCUNHO PENDENTE DE APROVAÇÃO DA KARINA. Preview only.",
-  }),
-});
-if (!escrita.ok) recusar(`escrita não confirmada (${escrita.status}).`);
-console.log(`Rascunho respiro_da_mae v${versao} gravado. Status rascunho. Produção não injeta.`);
+
+for (const pedido of pedidos) await garantirRascunho(pedido);
