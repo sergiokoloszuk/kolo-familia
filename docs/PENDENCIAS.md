@@ -72,7 +72,7 @@ PEND-092 → 017 → 098 → 093 → 094 → 095 → 039 → 042 → 097 → 099
 substitui a prioridade atual de segurança nem a análise de produção.
 
 <!-- PENDENCIAS-INDEX:START -->
-Índice completo gerado de 196 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
+Índice completo gerado de 198 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
 
 | ID | Pendência | Prioridade | Estado da ficha |
 |---|---|---|---|
@@ -208,7 +208,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-168](#pend-168) | A bancada media pedidoExplicito como se fosse a porta da feature | P3 | CONCLUIDA |
 | [PEND-169](#pend-169) | O gate de pedido explicito nao alcanca o Plano — o comentario diz que sim | P2 | ABERTA |
 | [PEND-173](#pend-173) | A janela de 60 dias e heuristica, nao definicao de "padrao" | P3 | ABERTA |
-| [PEND-174](#pend-174) | O onboarding sobrescreve categorias_extras inteiro — risco de perda de memoria | P1 | ABERTA |
+| [PEND-174](#pend-174) | O onboarding sobrescreve categorias_extras inteiro — risco de perda de memoria | P1 | PARCIAL |
 | [PEND-175](#pend-175) | cards_status='aguardando' nao expira — rotina presa governa conversa para sempre | P2 | PARCIAL |
 | [PEND-176](#pend-176) | Duas rotinas em erro nunca investigadas — e nada alerta sobre elas | P2 | ABERTA |
 | [PEND-177](#pend-177) | Artefatos reais incorretos preservados como evidencia — limpar apos o Gate A | P3 | PARCIAL |
@@ -272,6 +272,8 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-257](#pend-257) | Chat web da Ayla ainda recebe o fato comercial "teste grátis de 7 dias" depois da virada | P2 | IMPLEMENTADA — o chat da web usa o fato da jornada; vale ao publicar |
 | [PEND-258](#pend-258) | A migração 0084 perdeu a checagem do ledger por e-mail que a 0081 fazia | P2 | ABERTA — medida só por leitura do SQL |
 | [PEND-259](#pend-259) | Demonstração única da Ayla na landing (20 min, código no WhatsApp, resumo, 1 por número) | P1 | PARCIAL — código em produção (3b9f53a4), desligado; falta aplicar a 0101, ligar DEMO_AYLA_HABILITADA, ativar o documento e integrar a landing |
+| [PEND-261](#pend-261) | Duas migrações de branches diferentes disputam o número 0098 | P1 | BLOQUEADO |
+| [PEND-262](#pend-262) | A branch de Admin importa Atribuição em arquivos que não estão no destino certo | P1 | BLOQUEADO |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -5058,6 +5060,11 @@ Aberta em: 2026-08-18 · Origem: aplicação da migração 0071 (BIA)
   gravação em massa que este banco vai receber.
 - **Agente recomendado:** PROPOR
 
+- **Procedimento para o Lauro, escrito em 30/11/2026, não executado.** O que
+  ele precisa rodar e a evidência que fecha esta ficha estão em
+  `docs/runbooks/rollback-publicacao-20261201.md`, seção 4. Continua ABERTA:
+  este gate não entrou no EasyPanel, não gerou dump e não restaurou nada.
+
 
 - **RECONFIRMADA EM 20/08/2026, e a situação não melhorou.** Antes de aplicar a
   migração 0079, uma sessão com acesso ao container gerou o **segundo** dump
@@ -8255,9 +8262,20 @@ decisao escrita sobre manter, mover ou substituir o criterio temporal.
 ### PEND-174
 **O onboarding sobrescreve `categorias_extras` inteiro — risco de perda de memoria**
 Bloco: **B · Ayla** · Prioridade: **P1**
-STATUS: **ABERTA** · Aberta em: 2026-09-08
+STATUS: **PARCIAL** · Aberta em: 2026-09-08
 
 Achado durante o mapeamento do Gate A, fora do escopo daquele gate.
+
+**Atualização 30/11/2026 (gate 0, ainda sem produção).** Os dois escritores
+passam por `gravarPerfilDoOnboarding` em `lib/onboarding/mesclar-perfil.ts`:
+leem `categorias_extras`, `como_e` e `essencial` e só então gravam. Falha de
+leitura não grava. Tema já preenchido não vira `{ texto: "" }`. `transicoes`,
+`marcos`, `conflitos`, `evitar` e `experimentos` ficam. Domínio novo recebe
+`atualizado_em`. A tela 3 também deixa de substituir `composicao` inteira.
+Prova: `mesclar-perfil.test.ts` (reenvio do `cpMembro` e contexto da família).
+**Falta para concluir:** SHA servido em produção e uma releitura, sem família
+real, de um perfil que já tinha transição antes e depois de um reenvio. Teste
+local não dá baixa.
 
 Dos sete escritores de `perfil_vivo_membro`, cinco preservam o que ja existe —
 `incorporar.ts:202`, `orchestrator.ts:4180`, `orchestrator.ts:4565`,
@@ -11617,9 +11635,53 @@ bloqueada, Admin livre, resumo recebido, e passagem para cadastro sem teste.
 
 ---
 
+### PEND-261
+**Duas migrações de branches diferentes disputam o número 0098**
+Bloco: **H · Governança** · Prioridade: **P1**
+STATUS: **BLOQUEADO** · Aberta em: 2026-11-30
+
+- **Problema:** `0098_ayla_turnos_v2.sql` (blob `7983694d77d6312bfad804ca57e345007cd14a48`,
+  branches `codex/ayla-latencia-v2` e `codex/ayla-v2-integracao`) e
+  `0098_demonstracao_publica_identidade.sql` (blob `16d4462082c63e4ba5714dad3e0753ec3983f034`,
+  branch `codex/repasse-main-wip-20261130`) não estão em `main` `5a9bc579` e
+  usam o mesmo número. Nenhuma das duas tem down no arquivo, além do
+  comentário parcial da demonstração.
+- **Bloqueio:** PEND-092 (backup com restore provado) e a renumeração contra
+  todos os branches vivos. Em 30/11/2026 não havia `0102` em nenhum remote.
+  `main` já tem `0101_demonstracao_ayla.sql`, que cria outras tabelas
+  (`demonstracoes_ayla`, `demonstracao_mensagens`) e não substitui
+  `demonstracoes_publicas`.
+- **Não aplicar** nenhuma das duas com o número 0098. A reversão escrita, não
+  executada, está em `docs/runbooks/rollback-publicacao-20261201.md`.
+- **Critério de conclusão:** um número livre por migração, down revisado, e
+  aplicação só depois da prova da PEND-092. Esta ficha não autoriza aplicar.
+
+### PEND-262
+**A branch de Admin importa Atribuição em arquivos que não estão no destino certo**
+Bloco: **H · Governança** · Prioridade: **P1**
+STATUS: **BLOQUEADO** · Aberta em: 2026-11-30
+
+- **Problema:** `codex/admin-trafego-previa-20261130` em `5e7965b1` importa
+  `@/components/dashboard/atribuicao` em `apps/web/src/app/admin/aquisicao/page.tsx`
+  e aponta `/dashboards/atribuicao` em `apps/web/src/app/(app)/dashboards/page.tsx`.
+  Os arquivos nesse destino não estão na branch. O repasse deixou de fora
+  `apps/web/apps/web/src/components/dashboard/atribuicao.tsx` e
+  `apps/web/apps/web/src/app/(app)/dashboards/atribuicao/page.tsx`
+  (`EXCLUSOES.json`: cópia de caminho duplicado). Esse conteúdo não está no git.
+- **Onde o destino certo existe:** `codex/dashboard-demo-20261201` tem
+  `apps/web/src/components/dashboard/atribuicao.tsx` e
+  `apps/web/src/app/(app)/dashboards/atribuicao/page.tsx`. Não foi comparado
+  com a cópia excluída, porque a cópia excluída não está no repositório.
+- **Quem desbloqueia:** a frente Admin, ao conciliar esses dois arquivos no
+  destino sem o `apps/web/` repetido, com teste, antes do build integrado.
+  Não copiar às cegas por nome de arquivo.
+- **Critério de conclusão:** a branch de Admin typechecka com a página e o
+  componente no caminho que o import já usa, e o teste estrutural que a
+  frente interrompeu passa.
+
 ---
 
-**Proximo ID livre: PEND-260. *(PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+**Proximo ID livre: PEND-263. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.
