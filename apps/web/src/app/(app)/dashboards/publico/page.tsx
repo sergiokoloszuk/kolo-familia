@@ -10,11 +10,13 @@ import { requireDashboard } from "@/lib/auth/require-dashboard";
  */
 export const dynamic = "force-dynamic";
 
-export default async function PublicoPage() {
+export default async function PublicoPage({ searchParams }: { searchParams: Promise<{ testes?: string }> }) {
   // Guarda AQUI, antes de qualquer consulta: o layout roda em paralelo e não
   // impede esta página de buscar dados (ver lib/auth/require-dashboard.ts).
   await requireDashboard();
-  const d = await carregarPublico(createServiceRoleClient());
+  const preview = process.env.VERCEL_ENV === "preview";
+  const incluirTestes = preview && (await searchParams).testes === "1";
+  const d = await carregarPublico(createServiceRoleClient(), incluirTestes);
   const idadeMae = d.idadeMediaResponsavel;
 
   return (
@@ -23,6 +25,7 @@ export default async function PublicoPage() {
         Quem estamos atingindo — perfil das famílias, agregado e anônimo. Ajuda a
         mirar anúncio e mensagem.
       </p>
+      {preview && <a className="text-sm text-brand-purple underline" href={incluirTestes ? "/dashboards/publico" : "?testes=1"}>{incluirTestes ? "Excluir contas de teste" : "Incluir contas de teste"}</a>}
 
       <section className="grid gap-4 sm:grid-cols-3">
         <Stat label="Famílias" value={d.totalFamilias} />
@@ -34,6 +37,9 @@ export default async function PublicoPage() {
         />
       </section>
 
+      <Bloco titulo="Plano de Desenvolvimento" desc="Planos V5.1 criados nos últimos 90 dias. Cada família conta uma vez, mesmo quando tem vários planos.">
+        {d.planosV51 ? <div className="grid gap-4 sm:grid-cols-2"><Stat label="Planos criados" value={d.planosV51.planos} /><Stat label="Famílias com plano" value={d.planosV51.familias} /></div> : <p role="alert">Erro ao consultar os planos.</p>}
+      </Bloco>
       <div className="grid gap-6 lg:grid-cols-2">
         <Bloco titulo="Perfil do filho" desc="Condição principal informada no cadastro.">
           {d.perfilFilho.length ? <BarList items={d.perfilFilho} /> : <Vazio />}
@@ -72,7 +78,7 @@ export default async function PublicoPage() {
           {d.lacoResponsavel.length ? <BarList items={d.lacoResponsavel} /> : <Vazio />}
         </Bloco>
 
-        <Bloco titulo="Principais desafios" desc="Áreas dos desafios registrados (90d).">
+        <Bloco titulo="Desafios do Diário" desc="Histórico dos diários com área registrada nos últimos 90 dias.">
           {d.dorRank.length ? <BarList items={d.dorRank} /> : <Vazio />}
         </Bloco>
       </div>
