@@ -21,9 +21,10 @@ export async function NucleoSomenteLeitura() {
 
   return (
     <section className="rounded-lg border p-4">
-      <h2 className="font-heading text-lg">Core e vetos em uso</h2>
+      <h2 className="font-heading text-lg">Core cadastrado e vetos disponíveis</h2>
       <p className="mt-1 text-sm text-muted-foreground">
-        Somente leitura. Esta tela não publica texto e não altera como o prompt é montado.
+        Somente leitura. Cadastro não comprova que este texto foi enviado em cada canal.
+        A versão efetivamente entregue por turno ainda exige rastro na conversa.
       </p>
       {core.origem === "admin" && core.versao != null ? (
         <p className="mt-3 text-sm">
@@ -31,8 +32,8 @@ export async function NucleoSomenteLeitura() {
         </p>
       ) : (
         <p className="mt-3 text-sm">
-          Nenhuma versão ativa de Core no banco. A conversa usa o fallback de código
-          {" "}<code>AYLA_EXPERIMENTAL_PROMPT</code> (revisão de 15/08/2026). Não há número de versão gravado.
+          O resolvedor não retornou uma versão ativa de Core. Ausência, conteúdo vazio ou falha de leitura podem levar ao fallback de código
+          {" "}<code>AYLA_EXPERIMENTAL_PROMPT</code>. Isso não confirma o núcleo usado pela Web ou pelo Plano. Não há número de versão gravado.
           {" "}{core.conteudo.length} caracteres no fallback.
         </p>
       )}

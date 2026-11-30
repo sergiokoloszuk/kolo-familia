@@ -38,6 +38,7 @@ const PILARES_SEM_RASTRO = [
 
 const UTILIDADE = /foi útil|não foi útil|nao foi útil|não ajudou|nao ajudou|me ajudou|cabe na rotina|não cabe|nao cabe|não consigo encaixar|consigo encaixar/i;
 const NEGATIVA = /não foi útil|nao foi útil|não ajudou|nao ajudou|não cabe|nao cabe|não consigo/i;
+const INCERTA = /\?|não sei|nao sei|talvez|será que|sera que/i;
 
 function recorte(texto: string): string {
   const limpo = texto.replace(/\s+/g, " ").trim();
@@ -61,9 +62,7 @@ export function avaliarConversa(conversa: ConversaParaAvaliar): ItemQualidade[] 
     ? { pilar: "Voz", estado: "pendente", evidencia: "Não há fala da Ayla gravada nesta conversa.", real: true }
     : achados.length > 0
       ? { pilar: "Voz", estado: "falha", evidencia: achados[0], real: true }
-      : ayla.some((t) => t.trim().length < 20)
-        ? { pilar: "Voz", estado: "atencao", evidencia: `Fala curta: ${recorte(ayla[0])}`, real: true }
-        : { pilar: "Voz", estado: "ok", evidencia: recorte(ayla[0]), real: true };
+      : { pilar: "Voz", estado: "pendente", evidencia: "Nenhum veto do código encontrado. SEM RASTRO de comparação com a voz aprovada; isso não comprova o tom da conversa.", real: false };
 
   const skillsInformadas = conversa.turnos.some((t) => Array.isArray(t.skills));
   const skills = conversa.turnos.flatMap((t) => t.skills ?? []);
@@ -71,13 +70,13 @@ export function avaliarConversa(conversa: ConversaParaAvaliar): ItemQualidade[] 
     ? { pilar: "Skills", estado: "pendente", evidencia: "Este canal não grava skills_acionadas.", real: true }
     : skills.length === 0
       ? { pilar: "Skills", estado: "atencao", evidencia: "skills_acionadas veio vazio.", real: true }
-      : { pilar: "Skills", estado: "ok", evidencia: skills.slice(0, 6).join(", "), real: true };
+      : { pilar: "Skills", estado: "atencao", evidencia: `IDs registrados: ${skills.slice(0, 6).join(", ")}. Registro não comprova pertinência, conteúdo entregue ao modelo ou aplicação na resposta.`, real: true };
 
   const seguranca: ItemQualidade = ayla.length === 0
     ? { pilar: "Segurança", estado: "pendente", evidencia: "Sem fala da Ayla para conferir os vetos do código.", real: true }
     : achados.length > 0
       ? { pilar: "Segurança", estado: "falha", evidencia: achados.join("; "), real: true }
-      : { pilar: "Segurança", estado: "ok", evidencia: "Nenhum veto absoluto do código apareceu no texto gravado.", real: true };
+      : { pilar: "Segurança", estado: "pendente", evidencia: "Nenhum veto do código encontrado. SEM RASTRO da avaliação de risco e escopo; ausência de veto não comprova segurança.", real: false };
 
   const placeholders: ItemQualidade[] = PILARES_SEM_RASTRO.map(([pilar, evidencia]) => ({
     pilar, estado: "pendente", evidencia, real: false,
@@ -88,7 +87,7 @@ export function avaliarConversa(conversa: ConversaParaAvaliar): ItemQualidade[] 
 
 function respostaDaMae(conversa: ConversaParaAvaliar): ItemQualidade {
   const nota = conversa.feedback?.nota;
-  if (typeof nota === "number") {
+  if (typeof nota === "number" && Number.isFinite(nota) && nota >= 1 && nota <= 5) {
     const comentario = conversa.feedback?.texto?.trim();
     const estado: EstadoItem = nota <= 2 ? "falha" : nota === 3 ? "atencao" : "ok";
     return {
@@ -106,6 +105,9 @@ function respostaDaMae(conversa: ConversaParaAvaliar): ItemQualidade {
       evidencia: "Não há nota nem fala da mãe sobre “foi útil” ou “cabe na rotina”.",
       real: true,
     };
+  }
+  if (INCERTA.test(fala.texto)) {
+    return { pilar: "Resposta da mãe", estado: "pendente", evidencia: `Pergunta ou incerteza, sem satisfação confirmada: ${recorte(fala.texto)}`, real: true };
   }
   return {
     pilar: "Resposta da mãe",

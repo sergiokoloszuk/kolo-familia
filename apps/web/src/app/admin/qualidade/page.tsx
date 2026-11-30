@@ -39,8 +39,9 @@ export default async function QualidadePage() {
       <header>
         <h1 className="font-heading text-2xl">Qualidade das conversas</h1>
         <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
-          Primeira leitura das conversas já gravadas. ✅ ⚠️ ❌ saem de texto ou campo armazenado.
-          ⏳ com a marca “ainda sem rastro” é placeholder: o turno não guarda aquela prova.
+          Amostra recente, que pode conter apenas parte de uma conversa. Ausência de palavra vetada
+          não aprova voz nem segurança; IDs de skills não comprovam sua aplicação.
+          ⏳ SEM RASTRO significa que a prova necessária não está disponível.
           Não chama modelo, não envia mensagem e não altera a conversa.
         </p>
       </header>
@@ -60,7 +61,7 @@ export default async function QualidadePage() {
                   {itens.map((item) => (
                     <li key={item.pilar}>
                       {SELO[item.estado]} {item.pilar}
-                      {!item.real && " · ainda sem rastro"}
+                      {!item.real && " · SEM RASTRO"}
                       <span className="block text-xs text-muted-foreground">{item.evidencia}</span>
                     </li>
                   ))}
@@ -82,7 +83,7 @@ async function lerDemonstracao(db: ReturnType<typeof createServiceRoleClient>): 
     .limit(80);
   if (error) return { titulo: "Demonstração", conversas: [], erro: error.message };
   const grupos = new Map<string, TurnoQualidade[]>();
-  for (const linha of data ?? []) {
+  for (const linha of [...(data ?? [])].reverse()) {
     const id = String(linha.demonstracao_id);
     const turnos = grupos.get(id) ?? [];
     turnos.push({ papel: linha.papel === "ayla" ? "ayla" : "mae", texto: String(linha.texto ?? "") });
@@ -101,7 +102,8 @@ async function lerWeb(db: ReturnType<typeof createServiceRoleClient>): Promise<A
     .limit(80);
   if (error) return { titulo: "Web", conversas: [], erro: error.message };
   const grupos = new Map<string, TurnoQualidade[]>();
-  for (const linha of data ?? []) {
+  for (const linha of [...(data ?? [])].reverse()) {
+    if (linha.papel !== "user" && linha.papel !== "assistant") continue;
     const id = String(linha.conversa_id);
     const skills = Array.isArray(linha.skills_acionadas) ? linha.skills_acionadas.map(String) : [];
     const turnos = grupos.get(id) ?? [];
@@ -120,13 +122,13 @@ async function lerWeb(db: ReturnType<typeof createServiceRoleClient>): Promise<A
 async function lerWhatsapp(db: ReturnType<typeof createServiceRoleClient>): Promise<Amostra> {
   const { data, error } = await db
     .from("ayla_messages")
-    .select("family_account_id, direcao, texto, created_at")
+    .select("family_account_id, membro_atipico_id, direcao, texto, created_at")
     .order("created_at", { ascending: false })
     .limit(80);
   if (error) return { titulo: "WhatsApp", conversas: [], erro: error.message };
   const grupos = new Map<string, TurnoQualidade[]>();
-  for (const linha of data ?? []) {
-    const id = String(linha.family_account_id);
+  for (const linha of [...(data ?? [])].reverse()) {
+    const id = `${linha.family_account_id}/${linha.membro_atipico_id ?? "sem-identidade"}`;
     const turnos = grupos.get(id) ?? [];
     turnos.push({
       papel: linha.direcao === "outbound" ? "ayla" : "mae",
@@ -134,7 +136,7 @@ async function lerWhatsapp(db: ReturnType<typeof createServiceRoleClient>): Prom
     });
     grupos.set(id, turnos);
   }
-  return { titulo: "WhatsApp", erro: null, conversas: [...grupos.entries()].slice(0, 8).map(([id, turnos]) => ({
+  return { titulo: "WhatsApp · amostra por criança", erro: null, conversas: [...grupos.entries()].slice(-8).map(([id, turnos]) => ({
     id, canal: "whatsapp", turnos,
   })) };
 }
