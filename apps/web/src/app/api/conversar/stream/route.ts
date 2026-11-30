@@ -12,7 +12,7 @@ import { logarUsoApi } from "@/lib/billing/logar";
 import { logEvent } from "@/lib/log";
 import { requireActiveWrite } from "@/lib/auth/require-active-write";
 import { resolveFamily } from "@/lib/auth/current-family";
-import { candidataWebPermitida, gerarCandidataWeb, prepararCandidataWeb } from "@/lib/ayla-web/candidata";
+import { candidataWebPermitida, gerarCandidataWeb, prepararCandidataWeb, riscoPersistidoWeb } from "@/lib/ayla-web/candidata";
 import { encaminhamentoRiscoAtual, perguntaSobreEmergenciaAtual } from "@/lib/conducao/risco-atual";
 
 /**
@@ -68,8 +68,8 @@ export async function POST(req: NextRequest) {
     // Cuidado atual vem ANTES de contexto, roteamento, boas práticas e modelo.
     const candidata = candidataWebPermitida(family.id);
     if (candidata) {
-      const riscoAberto = [...all].reverse().find(m => m.papel === "assistant")?.conteudo;
-      const cuidado = encaminhamentoRiscoAtual(userInput, /Ligue (192|188)/.test(String(riscoAberto ?? "")), undefined, { candidataWeb: true })
+      const riscoAberto = riscoPersistidoWeb(all.slice(0, -1).map(m => ({ papel: m.papel, conteudo: String(m.conteudo) })), userInput);
+      const cuidado = riscoAberto.orientacao ?? encaminhamentoRiscoAtual(userInput, riscoAberto.aberto, undefined, { candidataWeb: true })
         ?? perguntaSobreEmergenciaAtual(userInput);
       if (cuidado) {
         const id = randomUUID();
@@ -112,7 +112,9 @@ export async function POST(req: NextRequest) {
     const model = MODELO_CONVERSA[provider];
     const contextoCandidata = candidata ? await prepararCandidataWeb({
       db: supabase, familyId: family.id, baseSystem: system.map(b => b.text).join("\n\n"), mensagem: userInput,
-      historico: ctx.historico, skills: roteadas.map(s => s.skill.name), bps: ctx.boasPraticas.map(b => b.id),
+      historico: all.slice(0, -1).filter(m => m.papel === "user" || m.papel === "assistant").map(m => ({ papel: m.papel, conteudo: String(m.conteudo) })),
+      skills: roteadas.map(s => s.skill.name), bps: ctx.boasPraticas.map(b => b.id),
+      contexto: { idade: { valor: ctx.membroFoco?.idade ?? null, precisao: ctx.membroFoco?.idade == null ? "ausente" : "aproximada", origem: ctx.membroFoco?.idade == null ? "nao_recebida" : "cadastro_nascimento" } },
     }) : null;
     const chamadaId = contextoCandidata ? randomUUID() : null;
     const encoder = new TextEncoder();

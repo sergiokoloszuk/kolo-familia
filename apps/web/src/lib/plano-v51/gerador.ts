@@ -8,7 +8,7 @@ import { loadActiveSkills, selecionarSkillsParaConversa } from "@/lib/ia/router"
 import { inferirDisponibilidadeAdulto } from "@/lib/conducao/continuidade";
 import { encaminhamentoRiscoAtual, perguntaSobreEmergenciaAtual } from "@/lib/conducao/risco-atual";
 import { gerarConversacional, MODELO_CONVERSA, providerConversacionalParaFamilia } from "@/lib/ia/provider";
-import { candidataWebPermitida, gerarCandidataWeb, prepararCandidataWeb, type ContextoCandidata } from "@/lib/ayla-web/candidata";
+import { candidataWebPermitida, gerarCandidataWeb, prepararCandidataWeb, riscoPersistidoWeb, type ContextoCandidata } from "@/lib/ayla-web/candidata";
 import { fronteiraAtravessada } from "@/lib/conducao/fronteiras";
 import { validateAntiCopy } from "@/lib/ia/validators";
 import { logarUsoApi } from "@/lib/billing/logar";
@@ -56,9 +56,10 @@ export async function gerarParaPlano(p: {
   const chat = p.conversa !== undefined;
   const texto = chat ? p.texto?.trim() || [...(p.conversa ?? [])].reverse().find(m => m.papel === "user")?.texto || p.relato : p.relato;
   const historico = chat && !p.texto && p.conversa?.at(-1)?.papel === "user" ? p.conversa.slice(0, -1) : p.conversa ?? [];
-  const riscoAberto = historico.filter(m => m.papel === "assistant").slice(-1).some(m => /Ligue (192|188)/.test(m.texto));
   const candidata = candidataWebPermitida(p.familyId);
-  const cuidado = (candidata ? encaminhamentoRiscoAtual(texto, riscoAberto, p.membro.nome, { candidataWeb: true })
+  const riscoPersistido = candidata ? riscoPersistidoWeb(historico.map(m => ({ papel: m.papel, conteudo: m.texto })), texto) : null;
+  const riscoAberto = riscoPersistido?.aberto ?? historico.filter(m => m.papel === "assistant").slice(-1).some(m => /Ligue (192|188)/.test(m.texto));
+  const cuidado = riscoPersistido?.orientacao ?? (candidata ? encaminhamentoRiscoAtual(texto, riscoAberto, p.membro.nome, { candidataWeb: true })
     : encaminhamentoRiscoAtual(texto, riscoAberto, p.membro.nome)) ?? perguntaSobreEmergenciaAtual(texto, p.membro.nome);
   if (cuidado) return { texto: cuidado, conteudo: null };
   const pedido = JSON.stringify({ assunto: p.titulo, relato_hoje: p.relato, cadastro_disponivel: p.membro.cadastro,
@@ -86,7 +87,10 @@ export async function gerarParaPlano(p: {
   const chamadaId = p.chamadaId ?? randomUUID();
   const baseSystem = [...prompt.system.map(s => s.text), chat ? "Use o contexto do plano apenas se pertinente. Não afirme que salvou, enviou, confirmou uma conquista ou ativou lembretes. Responda à fala atual, sem repetir a ficha." : FORMATO, contextoPlano, "restricaoEnergia" in contexto ? contexto.restricaoEnergia : ""].filter(Boolean).join("\n\n");
   const contextoCandidata = candidata ? await prepararCandidataWeb({ db: p.db, familyId: p.familyId, baseSystem,
-    mensagem: texto, historico: contexto.ctx.historico, skills: contexto.roteadas.map(r => r.skill.name), bps: contexto.ctx.boasPraticas.map(b => b.id) }) : null;
+    mensagem: texto, historico: chat ? historico.map(m => ({ papel: m.papel, conteudo: m.texto })) : contexto.ctx.historico,
+    skills: contexto.roteadas.map(r => r.skill.name), bps: contexto.ctx.boasPraticas.map(b => b.id),
+    contexto: { idade: { valor: contexto.ctx.membroFoco?.idade ?? null, precisao: contexto.ctx.membroFoco?.idade == null ? "ausente" : "aproximada", origem: contexto.ctx.membroFoco?.idade == null ? "nao_recebida" : "cadastro_nascimento" } },
+  }) : null;
   const provider = contextoCandidata ? providerConversacionalParaFamilia(p.familyId) : "openai";
   const payload = { provider, model: MODELO_CONVERSA[provider], system: baseSystem,
     messages: prompt.messages, maxTokens: chat ? 2048 : 6000, cacheSystem: true, esforcoRaciocinio: "low" as const };

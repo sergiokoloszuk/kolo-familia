@@ -86,3 +86,44 @@ describe("conversa Web candidata — porta real, transporte e banco fictícios",
     await expect(res.text()).rejects.toThrow(); expect(m.uso).toHaveBeenCalledOnce();
   });
 });
+
+
+describe("Web: continuidade do risco pela fonte persistida, antes do contexto/modelo", () => {
+  function historia(relato: string, atual: string, ultimaAyla?: string) {
+    fala(atual);
+    db.tabelas.set("mensagens_skill", []);
+    const mensagens = [
+      { papel: "user", conteudo: relato },
+      { papel: "assistant", conteudo: relato.includes("matar") ? "Ligue 188 (CVV) agora." : "Ligue 192 (SAMU) agora." },
+      ...(ultimaAyla ? [{ papel: "user", conteudo: "Já liguei." }, { papel: "assistant", conteudo: ultimaAyla }] : []),
+      { papel: "user", conteudo: atual },
+    ];
+    db.semear("mensagens_skill", mensagens.map((mensagem, i) => ({ ...mensagem, conversa_id: C, family_account_id: F,
+      created_at: new Date(Date.parse("2026-11-30T12:00:00Z") + i * 1000).toISOString() })));
+  }
+  it.each(["Obrigada.", "Já liguei. E agora?", "Entendi, quero uma brincadeira."])("risco atual permanece aberto após %s", async atual => {
+    historia("Agora ele desmaiou.", atual);
+    expect(await (await chamar()).text()).toBe("Ligue 192 (SAMU) agora.");
+    expect(m.preparar).not.toHaveBeenCalled(); expect(m.modelo).not.toHaveBeenCalled(); expect(m.uso).not.toHaveBeenCalled();
+  });
+  it("uma fala intermediária genérica da Ayla não apaga o risco familiar anterior", async () => {
+    historia("Agora ele não respira.", "Obrigada.", "Estou aqui com você.");
+    expect(await (await chamar()).text()).toBe("Ligue 192 (SAMU) agora.");
+    expect(m.preparar).not.toHaveBeenCalled(); expect(m.modelo).not.toHaveBeenCalled();
+  });
+  it("risco pessoal atual também não termina somente porque a pessoa já ligou", async () => {
+    historia("Quero me matar agora.", "Já liguei, como faço com a lição?");
+    expect(await (await chamar()).text()).toBe("Ligue 188 (CVV) agora.");
+    expect(m.preparar).not.toHaveBeenCalled(); expect(m.modelo).not.toHaveBeenCalled();
+  });
+  it("relato explícito de segurança permite voltar à rotina sem alarme automático", async () => {
+    historia("Agora ele desmaiou.", "Ele está seguro e está respirando normalmente. Quero ajuda com a rotina.");
+    expect(await (await chamar()).text()).toContain("possibilidade QA");
+    expect(m.preparar).toHaveBeenCalledOnce(); expect(m.modelo).toHaveBeenCalledOnce();
+  });
+  it("número escrito pela Ayla, sem relato de risco da família, não vira estado de emergência", async () => {
+    fala("Quero ajuda para começar a rotina.", "Em emergência, ligue 192. Este era um exemplo de escopo.");
+    expect(await (await chamar()).text()).toContain("possibilidade QA");
+    expect(m.preparar).toHaveBeenCalledOnce(); expect(m.modelo).toHaveBeenCalledOnce();
+  });
+});

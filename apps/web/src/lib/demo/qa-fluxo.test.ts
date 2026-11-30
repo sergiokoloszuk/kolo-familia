@@ -37,9 +37,9 @@ beforeEach(() => {
   db = new BancoMemoria().semear("controle_acessos", [{ user_id: U, role: "admin_suporte", ativo: true }]).semear("ayla_documentos", [
     { chave: "core", status: "ativo", versao: 3, conteudo: "CORE_SINTETICO_QA" },
     { chave: "skill:rotina", status: "rascunho", versao: 1, conteudo: "## Skill da bancada\nFONTE_SINTETICA_SKILL_QA" },
-    { chave: "crencas", status: "rascunho", versao: 1, conteudo: "## Hipótese da bancada\nCRENCA_SINTETICA_QA" },
+    { chave: "crencas", status: "rascunho", versao: 1, conteudo: "## Hipótese da bancada\n- Quando considerar: A mãe traz dificuldade com a rotina.\nCRENCA_SINTETICA_QA" },
     { chave: "brincadeiras", status: "rascunho", versao: 1, conteudo: "## Brincadeira da bancada\nBRINCADEIRA_SINTETICA_QA" },
-    { chave: "respiro_da_mae", status: "rascunho", versao: 1, conteudo: "## Apoio da bancada\nRESPIRO_SINTETICO_QA" },
+    { chave: "respiro_da_mae", status: "rascunho", versao: 1, conteudo: "## Apoio da bancada\n- Quando considerar: A mãe se diz cansada.\nRESPIRO_SINTETICO_QA" },
   ]);
   m.cliente.mockReturnValue(db.cliente()); m.auth.mockReturnValue({ auth: { getUser: async () => ({ data: { user: { id: U, email: "qa-admin-dashboard@example.invalid", email_confirmed_at: "2026-11-30T12:00:00Z" } }, error: null }) } });
   m.familia.mockResolvedValue({ data: { id: F } }); m.skills.mockResolvedValue([{ name: "rotina", knowledge_tags: [] }]); m.bps.mockResolvedValue([]);
