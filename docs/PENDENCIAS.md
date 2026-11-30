@@ -10882,6 +10882,16 @@ essas telas).
 Bloco: **B · Ayla / Produto** · Prioridade: **P1**
 STATUS: **ABERTA — depende da fundação da PEND-218** · Aberta em: 2026-09-29
 
+**ALINHAMENTO SOMENTE LEITURA — 26/11/2026.** Recebidos
+`AVALIACAO_LUDICO5_v01.docx` e `PROMPT_CODEX_LUDICO_v01.md`; protótipo local
+`ludico5.html` conferido por SHA-256
+`ee0338a5feac8cee15832f6fa65a36355f7b08dd64ed1c3275877c709ad658e6`.
+Recomendações: contrato de ida/volta com identidade da sessão, criança/plano,
+capacidades disponíveis, origem confiável e confirmação de escrita; estado
+offline explícito; avaliações de espera não confirmam conquista. Documento das
+15 perguntas do Claude ainda não localizado. Nenhuma implementação do Lúdico
+nesta branch do Plano V5.1; módulos e arquivos precisam de conciliação própria.
+
 Criar uma fonte única de capacidades reais da plataforma: o que cada recurso
 faz, quem pode usar, pré-requisitos, campos necessários, estados, caminho pelo
 menu e gerador de link direto para a pessoa/artefato corretos. A Ayla deve
@@ -10899,6 +10909,16 @@ positivos; caminho inexistente não é prometido; `/ajuda` usa a mesma fonte.
 **Avatar original assistido por foto, com roupa e privacidade**
 Bloco: **D · Entregas / Lúdico** · Prioridade: **P1**
 STATUS: **ABERTA — depende de PEND-218 e revisão de privacidade** · Aberta em: 2026-09-29
+
+**DEPENDÊNCIA DE RETENÇÃO DO LÚDICO — 26/11/2026, código local 8a18707.**
+Separar os percursos de foto de personagem, desenho e memória. No percurso
+atual de desenhos, `ludico/desenhos/actions.ts` faz upload em `imagens`, chama
+`getPublicUrl` e persiste `storage_path`; `excluirDesenho` remove o registro de
+`desenhos`, sem remoção de Storage nessa função. Isso NÃO comprova retenção
+temporária, exclusão do objeto nem a configuração efetiva do bucket em produção.
+Antes de prometer “não fica guardada”, rastrear limpeza, permissões, arquivos
+órfãos, prazos e cópias no percurso completo. Achado registrado sem correção
+funcional nesta missão. Não usar fotos reais para QA.
 
 Na Web, oferecer “contar como é” ou “usar foto como referência”. A foto serve
 somente para características aproximadas; o resultado é personagem original,

@@ -724,3 +724,25 @@ describe("alerta fiscal", () => {
     }));
   });
 });
+
+
+// R1: reprodução do risco da assinatura direta. Não é teste de correção.
+describe("R1 — família existente sem subscription_accesses", () => {
+  it("pagamento confirmado e repetido não cria a linha ausente nem libera acesso", async () => {
+    banco = criarBanco([]);
+    banco.tabelas.family_accounts = [{ id: FAMILIA }];
+    const evento = eventoCheckout({ id: "evt_r1_ficticio_sem_linha" });
+
+    const primeira = await entregar(evento);
+    const repetida = await entregar(evento);
+
+    expect(banco.tabelas.family_accounts).toHaveLength(1);
+    expect(primeira.status).toBe(500);
+    expect(repetida.status).toBe(500);
+    expect(banco.linha(FAMILIA)).toBeUndefined();
+    expect(banco.tabelas.subscription_accesses).toHaveLength(0);
+    expect(acessoLiberado()).toBe(false);
+    expect(logs.filter(l => l.kind === "stripe_checkout_completed" && l.severity === "error")).toHaveLength(2);
+    expect(banco.tabelas.assinaturas).toHaveLength(0);
+  });
+});
