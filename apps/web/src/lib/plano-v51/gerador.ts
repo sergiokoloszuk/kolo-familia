@@ -96,7 +96,7 @@ export async function gerarParaPlano(p: {
   // Registrar inclusive uma saída rejeitada. Nenhum relato ou telefone na telemetria.
   await logarUsoApi(p.auditoria, { family_account_id: p.familyId, provider: r.provider, model: r.model,
     feature: chat ? "plano_v51_conversa" : "plano_v51_conteudo", input_tokens: r.tokensIn, output_tokens: r.tokensOut,
-    meta: { origem: "web_v51", plano_id: p.plano?.id ?? p.planoId ?? null, conversa_id: p.conversaId ?? null,
+    meta: { origem: "web_v51", canal: "web", experiencia: "plano_v51", plano_id: p.plano?.id ?? p.planoId ?? null, conversa_id: p.conversaId ?? null,
       turno_id: p.turnoId ?? null, chamada_id: chamadaId, membro_atipico_id: p.membro.id,
       cobertura_custo: chat ? "geracao_sem_classificador_adicional" : "geracao_apenas_roteador_legado_nao_incluido",
       duracao_ms: r.ms, referencias: contexto.ctx.boasPraticas.map(b => b.id), aceita: !rejeicao, motivo_rejeicao:rejeicao } });

@@ -1,0 +1,62 @@
+[
+  {
+    "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+    "path": "apps/web/src/app/(preview)/nova-home/demonstracao/demonstracao-preview.tsx",
+    "reason": "Número sinalizado aparece como placeholder de Campo tel, sem titular ou cadastro real; demais entradas são campos vazios e demonstração de interface. Sem segredo ou URL de acesso com credencial encontrados."
+  },
+  {
+    "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+    "path": "apps/web/src/lib/demonstracao/identidade.test.ts",
+    "reason": "Teste de normalização/mascaramento de telefone com número repetido, e-mail de exemplo, remetente mockado e segredo explicitamente de teste; sem credencial válida ou dado familiar real identificado."
+  },
+  {
+    "cwd": "C:/Códigos SAAS/KOLO Família/Kolo Família",
+    "path": "scripts/bancada/conversa-continua/falhas-latencia-72h.test.mjs",
+    "reason": "Número repetido dentro de texto sintético verifica que a sanitização não divulga telefone; identificadores privados também são fixtures literais de teste. Sem segredo ou URL de acesso com credencial encontrados."
+  },
+  {
+    "cwd": "C:/Users/karin/.codex/worktrees/dashboard-demo-20261201/Kolo Família",
+    "path": "apps/web/src/lib/demo/otp-concorrencia.test.ts",
+    "reason": "Fixture QA explícita: identidade de teste e números repetidos ou variante negativa deliberada; clientes/WhatsApp/modelo substituídos por duplos. Revisão de sigilo sem execução; sem segredo ou URL de acesso com credencial encontrados."
+  },
+  {
+    "cwd": "C:/Users/karin/.codex/worktrees/dashboard-demo-20261201/Kolo Família",
+    "path": "apps/web/src/lib/demo/qa-autorizacao.test.ts",
+    "reason": "Fixture QA explícita: identidade de teste e números repetidos ou variante negativa deliberada; clientes/WhatsApp/modelo substituídos por duplos. Revisão de sigilo sem execução; sem segredo ou URL de acesso com credencial encontrados."
+  },
+  {
+    "cwd": "C:/Users/karin/.codex/worktrees/dashboard-demo-20261201/Kolo Família",
+    "path": "apps/web/src/lib/demo/rotas-ficticias.test.ts",
+    "reason": "Fixture QA explícita: identidade de teste e números repetidos ou variante negativa deliberada; clientes/WhatsApp/modelo substituídos por duplos. Revisão de sigilo sem execução; sem segredo ou URL de acesso com credencial encontrados."
+  },
+  {
+    "cwd": "C:/Users/karin/.codex/worktrees/landing-previa-otp-20261127/Kolo Família",
+    "path": "apps/web/src/lib/demo/http.test.ts",
+    "reason": "Telefone repetido usado como fixture no teste negativo de bloqueio de envio; chave de teste declarada sem validade. Sem segredo ou URL de acesso com credencial encontrados."
+  },
+  {
+    "cwd": "C:/Users/karin/.codex/worktrees/landing-previa-otp-20261127/Kolo Família",
+    "path": "apps/web/src/lib/demo/http.ts",
+    "reason": "Telefone associado à constante PESSOA_QA, descrita explicitamente como fixture sem família real; credenciais são somente nomes de variáveis, sem valores. Revisão de sigilo não autoriza executar as rotas."
+  },
+  {
+    "cwd": "C:/Users/karin/.codex/worktrees/landing-previa-otp-20261127/Kolo Família",
+    "path": "apps/web/src/app/(preview)/nova-home/demonstracao/demonstracao.tsx",
+    "reason": "Telefone de suporte destinado à exibição pública pela interface; outro telefone é fixture explícita da simulação QA com e-mail reservado. Sem segredo ou URL de acesso com credencial encontrados."
+  },
+  {
+    "cwd": "C:/Users/karin/.codex/worktrees/landing-previa-otp-20261127/Kolo Família",
+    "path": "apps/web/src/lib/demo/otp-concorrencia.test.ts",
+    "reason": "Identidade QA explícita com número repetido, banco em memória e transporte injetado; sem dados familiares reais ou credenciais encontrados."
+  },
+  {
+    "cwd": "C:/Users/karin/.codex/worktrees/landing-previa-otp-20261127/Kolo Família",
+    "path": "apps/web/src/lib/demo/qa-autorizacao.test.ts",
+    "reason": "Identidade QA e número repetido; número alternativo é variante negativa deliberada. Banco, sender e modelo substituídos por duplos; sem credenciais reais encontrados."
+  },
+  {
+    "cwd": "C:/Users/karin/.codex/worktrees/landing-previa-otp-20261127/Kolo Família",
+    "path": "apps/web/src/lib/demo/rotas-ficticias.test.ts",
+    "reason": "Fixture explícita Responsável QA com número repetido e e-mail reservado; chamadas reais proibidas por duplos. Sem segredo ou URL de acesso com credencial encontrados."
+  }
+]

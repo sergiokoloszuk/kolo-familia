@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano da Manu v5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE acolhedor e calmo, de quem cuida junto: nunca um prontuário
+   IDEA a própria plataforma Kolo Família, tela inteira: a conversa com a Ayla vira plano, uma pergunta por vez
+   PICTURE a trilha das fases com a etapa atual em amarelo e cartões grandes que se abrem
+   COLOUR creme Kolo, tinta ameixa, roxo Kolo para ação, amarelo Kolo para destaque, começo e conquistas
+   TYPE Fraunces nos títulos e falas + Plus Jakarta Sans no texto
+   LAYOUT barra Kolo, faixa do plano, coluna central larga, uma ação principal por tela */
+:root{color-scheme:light;--bg:#FAF6EF;--band:#F4ECDF;--ink:#1E1433;--soft:#62586F;--line:#E8DFD1;--pur:#6A1FB0;--pur2:#F3EBFC;--pur3:#D8C5F1;--yel:#F5B50E;--yel2:#FFF4D2;--yel3:#FBE3A0;--grn:#2E7A57;--grn2:#E6F2EA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.bar{display:flex;align-items:center;gap:20px;padding:14px max(4vw,16px);background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font:600 26px/1 Fraunces,Georgia,serif;letter-spacing:-.02em}.logo i{color:var(--yel);font-style:normal}
+.logo small{display:block;font:700 9px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.2em;color:var(--soft);margin-top:3px}
+.nav{display:flex;gap:6px;flex:1;justify-content:center}
+.nav button{border:0;background:none;padding:9px 16px;border-radius:99px;font-weight:600;color:var(--soft)}
+.nav button.on{background:var(--pur2);color:var(--pur)}
+.kid{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:4px 14px 4px 4px;font-weight:600;font-size:14px;margin-left:auto}
+.av{width:30px;height:30px;border-radius:50%;background:var(--yel);display:grid;place-items:center;font:600 15px Fraunces,serif;flex:none;color:var(--ink)}
+.head{background:var(--band);padding:24px max(4vw,16px) 20px;border-bottom:1px solid var(--line)}
+.hin{max-width:1000px;margin:0 auto}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--pur)}
+.eyebrow::before{content:"";width:28px;height:3px;border-radius:3px;background:var(--yel)}
+.hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:6px 0 4px}
+.hrow h1{font:600 clamp(30px,4vw,42px)/1.08 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.hrow h1 em{font-style:normal;color:var(--pur)}
+.pz{border:1px solid var(--line);background:#fff;border-radius:99px;padding:9px 16px;font-weight:600;font-size:14px;white-space:nowrap}
+.trail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.tp{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:8px 12px;font-size:14px;font-weight:600;color:var(--soft)}
+.tp i{width:24px;height:24px;border-radius:50%;background:var(--band);display:grid;place-items:center;font-style:normal;font-size:12px;flex:none}
+.tp.d i{background:var(--pur);color:#fff}
+.tp.c{border-color:var(--yel);background:var(--yel2);color:var(--ink);box-shadow:0 0 0 3px var(--yel3)}
+.tp.c i{background:var(--yel);color:var(--ink)}
+main{padding:30px max(4vw,16px) 140px}
+.col{max-width:900px;margin:0 auto}.col.cc{max-width:860px}
+h2{font:600 clamp(26px,3.2vw,34px)/1.12 Fraunces,Georgia,serif;letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
+h3{font:600 22px/1.2 Fraunces,Georgia,serif;margin:0 0 8px}
+h4{font-size:16px;margin:0 0 8px}
+.help{color:var(--soft);margin:0 0 22px;font-size:17px;max-width:66ch}
+.note{font-size:14px;color:var(--soft);margin:10px 0 0}
+.none{color:var(--soft);font-size:15px;margin:0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--pur);background:var(--pur2);border-radius:99px;padding:3px 11px}
+.tag.y{color:#7A5600;background:var(--yel2);border:1px solid var(--yel3)}
+.tag.g{color:var(--grn);background:var(--grn2)}
+.link{border:0;background:none;color:var(--pur);font-weight:700;padding:6px 0;font-size:15px}
+.btn{height:54px;border-radius:99px;border:0;background:var(--pur);color:#fff;font-weight:700;font-size:16px;padding:0 26px;white-space:nowrap}
+.btn:disabled{background:var(--pur3);cursor:default}
+.btn.gh{background:#fff;color:var(--pur);border:1.5px solid var(--pur3)}
+.btn.yl{background:var(--yel);color:var(--ink)}
+.btn.bk{background:none;color:var(--soft);padding:0 12px}
+.btn.sm{height:42px;font-size:15px;padding:0 18px}
+.tbtn{display:flex;gap:10px;flex-wrap:wrap}
+.crow{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}.crow .sp{flex:1}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;font:16px/1.45 "Plus Jakarta Sans",sans-serif;min-height:84px;resize:vertical;background:#fff;color:var(--ink);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:9px 15px;font-size:15px;line-height:1.3;text-align:left}
+.chip.on{border-color:var(--pur);background:var(--pur2);color:var(--pur);font-weight:700}
+.chip:disabled{cursor:default}
+.mini{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600}
+.mini.on{background:var(--pur);border-color:var(--pur);color:#fff}
+.hb{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+/* home e conversa */
+.comp{background:#fff;border:1.5px solid var(--pur3);border-radius:28px;padding:20px;box-shadow:0 24px 48px -36px rgba(30,20,51,.5)}
+.home1 textarea{margin-top:0;min-height:170px;font-size:17px;background:var(--bg);border-radius:18px}
+.micb{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--yel3);background:var(--yel2);border-radius:99px;padding:6px 16px 6px 6px;font-weight:600;font-size:15px;white-space:nowrap}
+.micb .md{width:40px;height:40px;border-radius:50%;background:var(--yel);display:grid;place-items:center;flex:none}
+.wave{display:inline-flex;gap:3px;align-items:center;height:20px;margin-left:4px}
+.wave i{width:3px;border-radius:3px;background:#6B4E00;animation:wv .9s ease-in-out infinite}
+.wave i:nth-child(2n){animation-delay:.15s}.wave i:nth-child(3n){animation-delay:.3s}
+@keyframes wv{0%,100%{height:5px}50%{height:18px}}
+.plans{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+.plbl{font-size:13px;font-weight:700;color:var(--soft);width:100%}
+.pcard{flex:1 1 300px;display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1.5px solid var(--grn);border-radius:18px;padding:10px 16px}
+.pdot{width:12px;height:12px;border-radius:50%;background:var(--grn);flex:none}.pdot.y{background:var(--yel)}
+.ptx{flex:1}.ptx b{display:block;font:600 17px Fraunces,serif}.ptx small{color:var(--soft);font-size:13px}
+.pgo{font-weight:700;color:var(--pur);white-space:nowrap}
+.chatw{display:grid;gap:12px}
+.who{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);font-weight:600}
+.who.me{justify-self:end}
+.bb{max-width:86%;padding:14px 18px;border-radius:22px;font-size:16px}
+.bb.me{justify-self:end;background:var(--pur);color:#fff;border-bottom-right-radius:6px}
+.bb.me p{margin:0 0 8px}.bb.me p:last-child{margin:0}
+.bb.ay{background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.bb.ay.wide{max-width:100%}
+.audio{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:#E5D7F7;font-weight:600}
+.reading{display:flex;gap:8px;align-items:center;color:var(--soft);font-size:15px}
+.reading i{width:8px;height:8px;border-radius:50%;background:var(--pur3);animation:bl 1s infinite}
+.reading i:nth-child(2){animation-delay:.2s}.reading i:nth-child(3){animation-delay:.4s}
+@keyframes bl{50%{background:var(--pur)}}
+@media(prefers-reduced-motion:reduce){.wave i,.reading i{animation:none}}
+.albl{display:block;font:600 19px/1.3 Fraunces,serif;margin-bottom:8px}
+.echo{margin:0;font:500 18px/1.45 Fraunces,serif;border-left:4px solid var(--yel);padding-left:14px}
+.rewind{list-style:none;margin:6px 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.rewind li{background:var(--bg);border-radius:16px;padding:12px 14px}
+.rewind i{width:26px;height:26px;border-radius:50%;background:var(--yel);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px;margin-bottom:6px}
+.rewind b{display:block;font-size:15px}.rewind span{font-size:14px;color:var(--soft);line-height:1.45;display:block}
+.around{margin:0;font-size:15px;color:var(--soft)}
+.selbar{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:14px;color:var(--soft)}
+.slots{display:flex;gap:8px}
+.slots i{width:32px;height:32px;border-radius:50%;border:2px dashed var(--pur3);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;color:var(--pur3)}
+.slots i.f{border:2px solid var(--yel);background:var(--yel);color:var(--ink)}
+.found{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fd{position:relative;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:14px 16px 14px 50px;display:block}
+.fd .ck{position:absolute;left:14px;top:16px;width:24px;height:24px;border-radius:8px;border:1.5px solid var(--pur3);background:#fff}
+.fd.on{border-color:var(--pur);background:var(--pur2)}
+.fd.on .ck{background:var(--pur);border-color:var(--pur)}
+.fd.on .ck::after{content:"";position:absolute;left:6px;top:6px;width:10px;height:6px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg)}
+.fd b{display:block;font:600 18px/1.25 Fraunces,serif}.fd small{display:block;font-size:14px;color:var(--soft)}
+.fd q{display:block;quotes:none;font-size:14px;color:var(--soft);border-left:3px solid var(--yel);padding-left:10px;margin:8px 0 0}
+.fd.dim{opacity:.55}.fd:disabled{cursor:default}
+.idea{background:var(--yel2);border:1px solid var(--yel3);border-radius:18px;padding:14px 16px}
+.idea b{display:block;font:600 19px/1.3 Fraunces,serif;margin-bottom:4px}.idea p{margin:0}
+.invite{background:var(--pur);color:#fff;border-radius:26px;padding:22px 24px}
+.invite h3{color:#fff;font-size:24px}.invite p{color:#EFE6FA;margin:0 0 16px}
+.invite .btn{background:var(--yel);color:var(--ink)}.invite .btn.gh{background:transparent;color:#fff;border-color:#B896E6}
+.invite.done{background:var(--grn2);color:var(--ink)}.invite.done h3{color:var(--grn)}.invite.done p{color:var(--soft);margin:0}
+.postc{justify-content:flex-start}
+.inbar{display:flex;align-items:flex-end;gap:8px;background:#fff;border:1.5px solid var(--pur3);border-radius:26px;padding:8px;position:sticky;bottom:12px;box-shadow:0 18px 36px -24px rgba(30,20,51,.5)}
+.inbar textarea{margin:0;min-height:44px;border:0;resize:none;padding:10px;background:transparent}
+.inbar .micb{padding:4px;border-radius:50%}.inbar .micb .md{width:36px;height:36px}
+.inbar .micb{font-size:0;gap:0}
+.sendb{width:46px;height:46px;border-radius:50%;border:0;background:var(--pur);display:grid;place-items:center;flex:none}
+.soft2{margin:10px 0 0;background:var(--pur2);border-radius:14px;padding:10px 14px;font-size:15px}
+/* perguntas */
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:12px;min-height:58px;padding:12px 16px;border-radius:18px;border:1.5px solid var(--line);background:#fff;text-align:left;font-size:16px;line-height:1.3}
+.opt .ck{width:24px;height:24px;border-radius:8px;border:1.5px solid var(--pur3);flex:none;display:grid;place-items:center;background:#fff}
+.opt.r .ck{border-radius:50%}
+.opt.on{border-color:var(--pur);background:var(--pur2)}
+.opt.on .ck{background:var(--pur);border-color:var(--pur)}
+.opt.on .ck::after{content:"";width:11px;height:6px;border:2.5px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.xtra{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.xtra button{border:1px dashed var(--pur3);background:transparent;border-radius:99px;padding:7px 14px;font-size:14px;color:var(--soft)}
+.xtra button.on{border-style:solid;border-color:var(--pur);color:var(--pur);background:var(--pur2);font-weight:600}
+.qmic{margin-top:16px}
+.heard{margin-top:12px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--yel);border-radius:14px;padding:12px 14px;font-size:15px}
+.heard small{display:block;color:var(--soft);margin-top:4px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:14px}
+.known{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.known:first-of-type{border-top:0}.known span{flex:1}
+.how3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.how3 div{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px}
+.how3 i{width:32px;height:32px;border-radius:50%;background:var(--yel);display:grid;place-items:center;font-style:normal;font-weight:700;margin-bottom:8px}
+.how3 b{display:block;font:600 19px Fraunces,serif}.how3 span{font-size:15px;color:var(--soft)}
+.batw{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px 22px;margin-top:24px}
+.bats{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.bat{display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:2px solid transparent;border-radius:18px;padding:10px 14px}
+.bat.on{border-color:var(--pur);background:var(--pur2)}
+.bbx{width:74px;height:34px;border:2.5px solid var(--ink);border-radius:8px;padding:3px;display:flex;gap:3px;position:relative}
+.bbx::after{content:"";position:absolute;right:-8px;top:9px;width:4px;height:11px;border-radius:2px;background:var(--ink)}
+.bbx i{flex:1;border-radius:3px}
+.bat span{font-size:14px;font-weight:600}
+/* olhares */
+.hy{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;margin-bottom:14px}
+.hy.open{border-color:var(--yel3)}
+.ht{margin:0;font:500 20px/1.4 Fraunces,serif}
+.read{margin-top:14px;background:var(--yel2);border:1px solid var(--yel3);border-radius:20px;padding:18px 20px}
+.rl{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:700;color:#7A5600;margin-bottom:8px}
+.dots{display:flex;gap:5px}.dots i{width:22px;height:5px;border-radius:5px;background:var(--yel3)}.dots i.d{background:#7A5600}
+.rs{font:600 20px Fraunces,serif;margin:0 0 6px}
+.rt{font-size:17px;margin:0;max-width:66ch}
+.angs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ang{background:#fff;border-radius:16px;padding:14px}
+.ang q{display:block;quotes:none;font:500 18px/1.3 Fraunces,serif;color:var(--pur);margin-bottom:4px}
+.ang span{font-size:14px;color:#4B2A73}
+.sus{background:#fff;border-radius:14px;padding:10px 14px;font-size:15px;margin-top:12px}
+.anc{margin-top:14px;border-left:4px solid var(--pur);padding:4px 0 4px 14px}
+.anc q{quotes:none;font:500 20px/1.35 Fraunces,serif}
+.anc small{display:block;color:#7A5600;font-size:13px}
+.rn{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.saved{font-size:14px;font-weight:700;color:var(--grn)}
+.okn{margin-top:12px;background:var(--band);border-radius:14px;padding:10px 14px;font-size:15px;color:var(--soft)}
+/* síntese, objetivo, propostas */
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sgrid .card{margin:0}
+.sum ul{margin:0;padding-left:18px}.sum li{margin:4px 0}
+.sum.yl{background:var(--yel2);border-color:var(--yel3)}
+.fromto{display:grid;grid-template-columns:minmax(0,.8fr) auto minmax(0,1.2fr);gap:12px;align-items:center;margin-bottom:16px}
+.fromto .f{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;color:var(--soft);font-size:17px}
+.fromto .arr{font:600 30px Fraunces,serif;color:var(--yel)}
+.fromto .t{background:var(--pur);color:#fff;border-radius:20px;padding:18px;font:600 22px/1.25 Fraunces,serif}
+.fromto small{display:block;font:700 12px "Plus Jakarta Sans",sans-serif;margin-bottom:8px;opacity:.75}
+.props{display:grid;gap:12px}
+.prop h3{margin:8px 0 4px}.prop p{margin:0 0 6px}
+.parts{margin:10px 0 4px;padding:0;list-style:none}
+.parts li{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.parts b{display:block;font-size:12px;color:#7A5600}
+.talk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tk{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.tk small{font-size:12px;font-weight:700;color:var(--pur)}
+.tk b{font:500 21px/1.3 Fraunces,serif}
+.tk span{font-size:14px;color:var(--soft)}
+.tk em{font-style:normal;font-size:13px;font-weight:700;color:var(--pur);margin-top:6px}
+.tk.on{border-color:var(--yel);background:var(--yel2)}.tk.on em{color:#7A5600}
+/* combinado */
+.start{background:var(--yel);border-radius:28px;padding:24px 26px;margin-bottom:14px}
+.start small{font-weight:700;font-size:14px;color:#5B4200}
+.start h3{font-size:32px;margin:4px 0 6px}
+.start p{margin:0 0 6px;font-size:17px}
+.start .link.dk{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.start .chips{margin-top:8px}
+.lowe{background:#fff;border:2px solid var(--yel);border-radius:18px;padding:12px 16px;margin-bottom:14px}
+.lowe b{display:block;font-size:13px;color:#7A5600}
+.after{background:#fff;border:1px dashed var(--yel);border-radius:22px;padding:16px 20px;margin-bottom:20px}
+.after small{font-size:13px;font-weight:700;color:#7A5600}
+.aft{padding:8px 0;border-top:1px solid var(--line)}.aft:first-of-type{border-top:0}
+.aft b{display:block;font:600 18px Fraunces,serif}.aft span{font-size:15px;color:var(--soft)}
+.grp{margin-bottom:18px}.grp>b{display:block;margin-bottom:8px}
+.sugt{font:italic 600 11px "Plus Jakarta Sans",sans-serif;color:var(--soft);background:var(--band);border-radius:99px;padding:2px 8px;margin-left:6px}
+.obsw{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 20px;margin-bottom:14px}
+.obsw ul{margin:8px 0 0;padding:0;list-style:none}
+.obsw li{padding:6px 0 6px 22px;position:relative}
+.obsw li::before{content:"";position:absolute;left:0;top:14px;width:10px;height:10px;border-radius:50%;background:var(--yel)}
+.ludw{background:var(--pur2);border-radius:22px;padding:18px 20px;margin-bottom:14px}
+.ludw>b{font:600 19px Fraunces,serif}.ludw>p{margin:2px 0 6px;font-size:15px}
+.lud{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:10px 12px;margin-top:8px}
+.lud .ti{width:42px;height:42px;border-radius:12px;background:var(--pur2);display:grid;place-items:center;flex:none}
+.lud .ti svg{width:24px;height:24px}
+.lud div{flex:1}.lud div b{display:block;font-size:15px}.lud div span{font-size:13px;color:var(--soft)}
+.lud button{border:1.5px solid var(--pur);background:#fff;color:var(--pur);border-radius:99px;padding:7px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.lud button.on{background:var(--grn2);border-color:var(--grn);color:var(--grn)}
+.remb{background:#fff;border:1px solid var(--line);border-radius:24px;padding:8px 20px 18px;margin-bottom:10px}
+.rrow{padding:12px 0;border-bottom:1px solid var(--line)}.rrow b{display:block;font-size:14px;margin-bottom:8px}
+.phonep{background:#E9E0D3;border-radius:22px;padding:12px;margin-top:14px;display:grid;gap:6px;max-width:420px}
+.ptop{font-size:12px;font-weight:700;color:#5b4f44;text-align:center}
+.pmsg{background:#fff;border-radius:4px 16px 16px 16px;padding:10px 12px;font-size:14px}
+.pmsg small{display:block;color:var(--soft);font-size:11px;font-weight:700}
+/* plano ativo */
+.pgrid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.deal{background:var(--ink);color:#fff;border-radius:26px;padding:24px;margin-bottom:14px}
+.deal small{color:var(--yel);font-weight:700;font-size:13px}
+.deal h3{color:var(--yel);font-size:28px;margin:4px 0 14px}
+.deal dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:15px}
+.deal dt{color:#BDB3CC}.deal dd{margin:0}
+.phr{margin:0;padding:8px 0;border-top:1px solid var(--line)}.phr:first-of-type{border-top:0}
+.phr b{display:block;font:500 18px Fraunces,serif}.phr span{font-size:13px;color:var(--soft)}
+.wins{background:var(--yel2);border:1px solid var(--yel3);border-radius:22px;padding:18px 20px;margin-bottom:14px}
+.win{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--yel3)}.win:first-of-type{border-top:0}
+.albl+.win{border-top:0}
+.star{color:var(--yel);font-size:20px;line-height:1.2;flex:none}
+.lg{margin:0;padding:6px 0;font-size:15px;border-top:1px solid var(--line)}.lg:first-of-type{border-top:0}
+.rate{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 20px}
+.nextc{background:#fff;border:2px solid var(--yel);border-radius:22px;padding:18px 20px;margin-bottom:14px;display:grid;gap:4px}
+.nextc small{font-size:12px;font-weight:700;color:#7A5600}.nextc b{font:600 22px Fraunces,serif}.nextc span{font-size:14px;color:var(--soft);margin-bottom:8px}
+.nextc .btn{justify-self:start}
+.wab{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:var(--yel);border-radius:20px;padding:14px 16px;font-weight:700;font-size:16px}
+.wab span{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+/* semana */
+.ficha{background:#fff;border:2px solid var(--pur);border-radius:26px;padding:22px}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.fh h3{margin:0}
+.fl{font-size:14px;font-weight:700;margin:18px 0 8px}
+.drow{display:grid;grid-template-columns:90px minmax(0,1fr) 200px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.drow select{font:600 14px "Plus Jakarta Sans",sans-serif;border:1.5px solid var(--pur3);border-radius:10px;padding:8px;background:var(--pur2);color:var(--pur)}
+.rb3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rb3 div{background:var(--bg);border-radius:14px;padding:10px 12px;font-size:14px}
+.rb3 small{display:block;font-weight:700;color:var(--pur);font-size:12px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.fnote{font-size:14px;color:var(--soft);background:var(--band);border-radius:12px;padding:8px 12px;margin:12px 0 0}
+/* rodapé, folhas, painel */
+.foot{position:fixed;left:0;right:0;bottom:0;background:rgba(250,246,239,.96);border-top:1px solid var(--line);padding:14px max(4vw,16px);z-index:3}
+.fin{max-width:900px;margin:0 auto;display:flex;gap:10px;align-items:center}.fin .sp{flex:1}
+.ov{position:fixed;inset:0;background:rgba(30,20,51,.45);display:grid;place-items:center;z-index:9;padding:16px}
+.sheet{background:var(--bg);border-radius:26px;padding:28px;max-width:500px;width:100%;max-height:92vh;overflow:auto}
+.sheet.big{max-width:900px}
+.wash{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.wphone{background:#ECE5DD;border-radius:30px;overflow:hidden;border:8px solid var(--ink)}
+.wtop{display:flex;align-items:center;gap:10px;background:#075E54;color:#fff;padding:12px 14px}
+.wtop b{display:block;font-size:15px}.wtop small{font-size:12px;opacity:.8}
+.wbody{padding:14px;max-height:62vh;overflow:auto}
+.wmsg{background:#fff;border-radius:4px 14px 14px 14px;padding:10px 12px;font-size:14px;line-height:1.45}
+.wmsg small{display:block;text-align:right;color:#8a8a8a;font-size:11px;margin-top:4px}
+.proto{position:fixed;left:16px;bottom:96px;z-index:6}
+.proto>button{background:var(--ink);color:#fff;border:0;border-radius:99px;padding:10px 16px;font-size:13px;font-weight:700;box-shadow:0 8px 20px -8px rgba(30,20,51,.5)}
+.panel{position:absolute;left:0;bottom:52px;width:min(330px,calc(100vw - 32px));max-height:72vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 20px 40px -20px rgba(30,20,51,.4)}
+.panel h5{margin:0 0 8px;font-size:14px}
+.pbtns{display:grid;gap:6px;margin-bottom:14px}.pbtns.two{grid-template-columns:1fr 1fr}
+.pbtns button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:9px 12px;font-size:13px;line-height:1.35}
+.pbtns button b{display:block;font-size:14px}
+.pbtns button.on{border-color:var(--pur);background:var(--pur2)}
+.map{list-style:none;margin:0 0 12px;padding:0;font-size:13px}
+.map .mph{font-weight:700;margin:8px 0 2px;color:var(--pur)}
+.map button{border:0;background:none;padding:3px 6px;border-radius:8px;color:var(--soft);text-align:left;width:100%}
+.map button.cur{background:var(--yel2);color:var(--ink);font-weight:700}.map button.dn{color:var(--ink)}
+@media(max-width:860px){
+.nav{display:none}
+.found,.opts,.how3,.sgrid,.talk,.pgrid2,.fgrid,.rb3,.wash{grid-template-columns:minmax(0,1fr)}
+.fromto{grid-template-columns:minmax(0,1fr)}.fromto .arr{transform:rotate(90deg);justify-self:center}
+.trail .tp{font-size:0;padding:8px;justify-content:center}.trail .tp.c{font-size:13px}
+.drow{grid-template-columns:minmax(0,1fr)}
+.fin .btn{flex:1;padding:0 14px}.fin .sp{display:none}
+.proto{left:auto;right:12px;bottom:92px}.panel{left:auto;right:0}
+.bb{max-width:100%}.hrow .pz{display:none}.start h3{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="proto" id="proto"></div>
+<script>
+{
+const PH=['Entender','Descobrir','Combinar','Experimentar','Evoluir'];
+const STEPS=[
+ {id:'chat',ph:-1,l:'Conversa com a Ayla'},
+ {id:'abertura',ph:0,l:'Abertura do plano'},
+ {id:'perfil',ph:0,l:'O que a Ayla já sabe'},
+ {id:'situacao',ph:1,l:'Quando começa'},
+ {id:'detalhe',ph:1,l:'O que acontece'},
+ {id:'voce',ph:1,l:'Como você se sente'},
+ {id:'reacao',ph:1,l:'Como você reage'},
+ {id:'olharAdulto',ph:1,l:'Olhares sobre você'},
+ {id:'olharCrianca',ph:1,l:'O que a Manu pode sentir'},
+ {id:'potencias',ph:1,l:'O que já funciona'},
+ {id:'forcas',ph:1,l:'O que você faz bem'},
+ {id:'sintese',ph:1,l:'Conferir'},
+ {id:'objetivo',ph:2,l:'Objetivo'},
+ {id:'propostas',ph:2,l:'Caminhos'},
+ {id:'conversar',ph:2,l:'Como conversar'},
+ {id:'combinado',ph:2,l:'Combinado'},
+ {id:'acompanhar',ph:2,l:'Acompanhamento'},
+ {id:'pronto',ph:3,l:'Plano ativo'},
+ {id:'semana',ph:4,l:'Conversa da semana'}];
+const SC={A:{n:'Parar a brincadeira',d:'A dificuldade começa quando ela precisa interromper uma brincadeira.'},B:{n:'Começar a tarefa',d:'Ela vai para a mesa, mas não sabe por onde começar.'},C:{n:'Mãe sobrecarregada',d:'Você chega sem energia para uma estratégia que exige preparo.'}};
+/* desafios que a Ayla identifica no relato */
+const DS={
+ parar:{o:1,sc:'A',t:'Largar a brincadeira',d:'A passagem da brincadeira para a lição.',q:'Quando chego e chamo para a lição, ela está nas bonecas. Eu chamo, chamo, e parece que ela me ignora.',kw:/brinc/i},
+ comecar:{o:2,sc:'B',t:'Começar a tarefa',d:'A entrada na tarefa, depois que ela já está na mesa.',q:'Quando finalmente senta, fica olhando o caderno, brinca com o lápis e não começa.',kw:/come[cç]|caderno|n[aã]o faz/i},
+ manter:{o:3,sc:'B',t:'Ficar na mesa',d:'Manter-se sentada e na atividade.',q:'Depois de uns minutos levanta, quer água, quer ir ao banheiro.',kw:/levant|sent|mesa|parad/i},
+ junto:{o:4,sc:'B',t:'Precisar de você ao lado',d:'A tarefa só acontece com você perto.',q:'Se eu não sento junto, não sai nada.',kw:/junto|sozinh/i},
+ ambiente:{o:5,sc:'A',t:'Casa agitada na hora da lição',d:'Barulho e movimento ao redor.',q:'A TV fica ligada na sala e tem muito barulho nessa hora.',kw:/\btv\b|barulh|televis/i},
+ grito:{o:6,sc:'C',t:'Como você fica nessa hora',d:'Irritação, grito e culpa depois.',q:'Acabo gritando e depois me sinto culpada.',kw:/grit|irrit|culpa|paci[eê]ncia|nervos/i},
+ escola:{o:7,sc:'B',t:'A cobrança da escola',d:'A pressão de fora.',q:'A professora mandou bilhete dizendo que ela não termina as atividades.',kw:/escola|professor|bilhete/i},
+ energia:{o:8,sc:'C',t:'Sua energia nesse horário',d:'Quanto sobra de você na hora da lição.',q:'Chego do trabalho exausta, ainda tenho que fazer a janta, e o pai só chega às 20h.',kw:/cansad|exaust|janta|trabalho/i}};
+const DFULL=['parar','comecar','manter','junto','energia','ambiente','grito','escola'];
+const RELATO={full:['A hora da lição está sendo um caos. Quando chego do trabalho, ela está nas bonecas. Eu chamo, chamo, e parece que ela me ignora.','Quando finalmente senta, fica olhando o caderno, brinca com o lápis e não começa. Se eu não sento junto, não sai nada. Depois de uns minutos levanta, quer água, quer ir ao banheiro.','A TV fica ligada na sala e tem muito barulho nessa hora. Eu chego exausta, ainda tenho que fazer a janta, e o pai só chega às 20h. Acabo gritando e depois me sinto culpada. E agora a professora mandou bilhete dizendo que ela não termina as atividades.'],short:['A Manu não larga a brincadeira quando eu chamo para a lição.']};
+const TL={full:[['Você chega','Do trabalho, exausta, com a janta ainda por fazer.'],['A chamada','Ela está nas bonecas. Você chama várias vezes.'],['A mesa','Ela senta, olha o caderno, brinca com o lápis.'],['Os minutos seguintes','Ela levanta: quer água, quer ir ao banheiro.'],['O fim','Você acaba gritando e depois se sente culpada.']],short:[['A chamada','Você chama para a lição, e ela não larga a brincadeira.']]};
+const INV=[['parar','Quando preciso tirá-la da brincadeira'],['comecar','Ela senta, mas não consegue começar'],['manter','Ela começa, mas logo levanta'],['junto','Só faz se eu estiver do lado'],['energia','Eu chego sem energia'],['grito','Eu perco a paciência']];
+const FIRST={A:['Avise antes, de perto e com algo que ela possa ver.','Hoje, cinco minutos antes de chamar, chegue perto da Manu, espere ela olhar e mostre uma ampulheta, o cronômetro ou os cinco dedos da mão: “Mais um pouco e a boneca vai dormir.” Ela já tomou banho sem reclamar quando foi avisada assim, com antecedência.'],
+ B:['Mostre só o primeiro passo, e comece junto.','Hoje, cubra a folha deixando só o primeiro exercício à vista, aponte e diga: “Primeiro, este.” Faça o começo ao lado dela. Ela costuma cooperar quando você faz junto.'],
+ C:['Hoje, só o começo já conta.','Se der, sente perto dela por cinco minutos, sem preparar nada: “Vamos fazer só a primeira.” Se nem isso couber hoje, tudo bem. Amanhã é outra oportunidade.']};
+const KNOWN=['6 anos','Se comunica com palavras soltas, gestos e apontando','Coopera quando você faz junto','Precisa de movimento para manter a atenção','Gosta de contos e princesas','Precisa de aviso antes das mudanças'];
+const Q={
+ entende:()=>({t:'Quando você faz um pedido curto, como “pega o caderno”, a Manu…',h:'Isso muda o tipo de proposta que faz sentido para ela.',m:true,o:['Entende só com as palavras','Entende quando eu aponto ou mostro','Entende quando eu faço junto','Depende do momento'],a:{t:'Se eu aponto pro caderno ela entende. Só falando, às vezes não.',p:[1,3]}}),
+ situacao:s=>({t:'Em que momento a dificuldade começa?',h:'Pelo que você escolheu na conversa, começamos por aqui. Se não for isso, é só trocar.',m:false,o:['Quando preciso tirar a Manu de uma brincadeira','Ela vem para a mesa, mas não sabe por onde começar','Eu chego sem energia para preparar qualquer coisa'],a:{A:{t:'É quando ela tá brincando com as bonecas e eu chamo. Aí ela grita e foge.',p:[0]},B:{t:'Ela até senta, mas fica olhando o caderno e não começa.',p:[1]},C:{t:'Sinceramente? Eu chego do trabalho acabada e não consigo nem pensar.',p:[2]}}[s]}),
+ detalhe:s=>({A:{t:'Quando você avisa que a brincadeira acabou, o que costuma acontecer?',h:'Pode marcar mais de uma.',m:true,o:['Continua como se não tivesse ouvido','Chora ou grita','Foge ou se esconde','Pede mais um pouco','Vem, mas muito irritada'],a:{t:'Ela continua brincando como se eu não existisse. Se eu insisto, ela grita.',p:[0,1]}},
+  B:{t:'Quando ela senta para a lição, o que acontece?',h:'Pode marcar mais de uma.',m:true,o:['Fica olhando o caderno','Brinca com o lápis','Pede ajuda o tempo todo','Levanta depois de pouco tempo','Diz “não sei”'],a:{t:'Ela olha pro caderno, brinca com o lápis e depois levanta.',p:[0,1,3]}},
+  C:{t:'Como você costuma chegar nesse horário?',h:'Pode marcar mais de uma.',m:true,o:['Exausta do trabalho','Cuidando de outras coisas ao mesmo tempo','Sem ninguém para dividir','Com pouco tempo','Já esperando que vá dar errado'],a:{t:'Cansada, fazendo janta ao mesmo tempo, e sozinha.',p:[0,1,2]}}}[s]),
+ voce:s=>({t:'Como você se sente nessa hora?',h:'Pode marcar mais de uma.',m:true,o:['Irritada','Cansada','Preocupada','Culpada','Sem saída','Tranquila'],a:{A:{t:'Fico irritada, porque parece que ela nem me escuta.',p:[0]},B:{t:'Fico preocupada, parece que ela não aprende nada.',p:[2]},C:{t:'Exausta. E culpada por não dar conta.',p:[1,3]}}[s]}),
+ reacao:s=>({t:'E o que você costuma fazer?',h:'Sem certo ou errado. É para entender o que acontece entre vocês.',m:true,o:['Repito o pedido várias vezes','Aumento a voz','Faço por ela','Deixo para depois','Prometo um prêmio','Tiro algo de que ela gosta'],a:{A:{t:'Eu repito, repito, e aí acabo gritando.',p:[0,1]},B:{t:'Acabo fazendo por ela, senão não sai.',p:[2]},C:{t:'Na maioria das vezes, deixo pra depois.',p:[3]}}[s]}),
+ potencias:()=>({t:'Quando a Manu participa melhor?',h:'Exceções contam muito: mostram o que já funciona.',m:true,o:['Quando faço junto','Com música ou movimento','Com tema de princesas','Quando aviso antes','Com pedidos curtos e gestos','De manhã'],a:{t:'Quando eu faço junto e quando tem princesa no meio.',p:[0,2]}}),
+ forcas:()=>({t:'E o que você já faz bem nessa hora?',h:'Também entra no plano.',m:true,o:['Às vezes consigo manter a calma','Percebo quando ela está cansada','Organizo a rotina','Uso histórias','Peço ajuda quando preciso'],a:{t:'Eu percebo quando ela tá cansada. E às vezes consigo ficar calma.',p:[0,1]}})};
+const BAT=[['Quase vazia',1,'#C0492B'],['Pela metade',3,'#E0A10C'],['Carregada',5,'#2E7A57']];
+const LA=['Faz sentido sentir isso','O que esse pensamento pode provocar','Outros ângulos','Na prática'];
+const LC=['De onde isso pode vir','O que isso pode provocar','Outros ângulos','Na prática'];
+const HA={
+A:[{t:'Quando ela não responde, pode parecer que está desafiando você de propósito.',s:['É compreensível. Você chama uma, duas, três vezes, e ela continua brincando como se você não estivesse ali. Depois de um dia cheio, é natural sentir isso como falta de respeito.','Quando a gente acredita que está sendo desafiada, a voz sobe, as ameaças aparecem e a passagem vira uma disputa. A irritação faz sentido, mas costuma deixar a hora da lição mais difícil para as duas.',[['Talvez o pedido não tenha chegado até ela.','No meio da brincadeira, um pedido só falado pode passar sem ser registrado.'],['Ela não está contra mim.','Está presa no que estava fazendo.'],['Ser firme pode estar no combinado, e não no tom.','O limite continua. Só muda o caminho para chegar nele.']],'Na próxima vez que vier a vontade de chamar de novo, de longe, vá até ela. Espere ela olhar antes de falar. Se ela não olhar, isso é informação, não desafio.'],a:'Ela não está me desafiando. O pedido ainda não chegou até ela.'},
+ {t:'Talvez exista a ideia de que, se a lição não sai, você está falhando como mãe.',s:['Quando a mesma cena se repete todo dia, é comum olhar primeiro para si. A escola, os outros pais, as redes: tudo parece dizer como deveria ser.','A culpa pesa e tira energia justamente da hora em que você mais precisa dela. E a criança costuma sentir a tensão no ar.',[['A dificuldade fala do momento, não do meu valor.','Uma passagem difícil não mede o seu cuidado.'],['Trocar de ferramenta não é corrigir quem eu sou.','Mudar o jeito de avisar é ajustar o caminho.'],['Eu estou aqui procurando um jeito.','Isso já é cuidado em ação.']],'Hoje, depois da lição, lembre de uma coisa que você fez bem nesse momento, por menor que seja. Ela vai para o seu plano.'],a:'Estou aprendendo junto com ela.'},
+ {t:'Pode ser que você sinta que precisa resolver isso sozinha.',s:['Nesse horário, muitas vezes não há com quem dividir. Pedir ajuda pode parecer dar mais trabalho do que fazer.','Tudo fica nas suas costas: o aviso, a lição, a janta, a paciência. Quando a bateria acaba, o grito chega mais rápido.',[['Pedir apoio também é parte do plano.','Dividir um dia não é desistir.'],['O combinado pode ser da casa.','Quem estiver perto pode avisar do mesmo jeito.'],['A Ayla também está aqui.','Para pensar junto quando apertar.']],'Escolha uma pessoa que possa assumir o aviso da brincadeira em um dia da semana, do jeito que vocês combinarem.'],a:'Não preciso dar conta de tudo sozinha.'}],
+B:[{t:'Quando ela trava, pode parecer que ela não quer aprender.',s:['É compreensível. Você vê a folha parada, o lápis virando brinquedo e o tempo passando. Com a escola cobrando, é natural ler isso como falta de vontade.','Quando a gente acredita que ela não quer, o caminho natural é cobrar mais e explicar mais. Para uma criança que trava no começo, mais palavras costumam pesar ainda mais, e a lição vira uma queda de braço.',[['Ela aceita ir para a mesa.','Isso já é vontade de participar.'],['Ela reconhece letras até o F.','Ela está aprendendo, no ritmo dela.'],['Querer e conseguir começar são coisas diferentes.','Travar pode ser não saber qual é o primeiro passo.']],'Na próxima lição, em vez de perguntar “por que você não faz?”, cubra a folha, aponte o primeiro item e diga só: “Primeiro, este.”'],a:'Ela quer. Falta mostrar por onde começar.'},
+ {t:'Talvez exista a ideia de que, se você não fizer junto, ela não vai conseguir.',s:['Fazer junto funciona: ela coopera quando você está ao lado. É natural querer garantir que a lição saia, principalmente num dia cheio.','Se só dá certo com você fazendo, a ajuda vira a tarefa inteira. Você se cansa, e ela perde a chance de mostrar o que já consegue sozinha.',[['Estar perto não é fazer por ela.','Você pode ficar ao lado sem segurar o lápis.'],['A ajuda pode diminuir aos poucos.','Eu faço, nós fazemos, você faz.'],['Tentar e errar também ensina.','Com você por perto, errar fica seguro.']],'Depois do seu exemplo, passe o lápis e conte até cinco por dentro antes de ajudar de novo. Se ela travar, volte para o “juntas”, sem drama.'],a:'Eu sou a ponte, não o caminho inteiro.'},
+ {t:'Pode ser que a preocupação com o futuro dela pese nesse momento.',s:['Quando a criança aprende de um jeito diferente, é comum a cabeça correr para o ano que vem, para a escola, para o que os outros vão achar. É cuidado de mãe.','Com o futuro inteiro em jogo, cada lição vira uma prova. A tensão aumenta para as duas, e fica difícil enxergar o pequeno avanço de hoje.',[['Hoje só precisa de um começo.','O futuro se constrói de muitos hojes.'],['Pequenos passos repetidos valem mais.','Mais do que poucos dias de lição inteira com desgaste.'],['Cuidar do agora já é cuidar do futuro.','Uma hora da lição mais leve também ensina.']],'Antes de chamar a Manu, escolha o “suficiente de hoje”: uma parte, juntas. Quando chegar nele, pare e conte como um dia bom.'],a:'Hoje, um começo basta.'}],
+C:[{t:'Pode ser que você esteja tentando dar conta de muita coisa ao mesmo tempo nesse horário.',s:['Você chega do trabalho e cuida da janta, da casa e da lição, quase sempre ao mesmo tempo. Qualquer pessoa ficaria sem bateria.','Quando tudo acontece junto, a lição vira mais uma tarefa da lista, e não sobra espaço para a calma que você gostaria de ter com ela.',[['Um plano bom cabe na minha energia real.','Não na energia que eu gostaria de ter.'],['Menos coisas ao mesmo tempo.','Cinco minutos só com ela valem mais do que meia hora dividida.'],['Dá para mudar o quando.','Às vezes o horário pesa mais do que a tarefa.']],'Na próxima lição, deixe a janta por cinco minutos. Sente ao lado dela só para começar, e depois volte para o resto.'],a:'Cinco minutos inteiros valem mais do que meia hora dividida.'},
+ {t:'Talvez a expectativa seja fazer a lição inteira, e isso deixe o momento pesado para vocês duas.',s:['A escola cobra a lição, e é natural querer cumprir tudo.','Cada dia sem lição inteira parece fracasso. A pressão sobe para as duas, e começar fica ainda mais difícil.',[['Começar já é um avanço.','Pequenos começos frequentes constroem mais.'],['Eu posso definir o suficiente de hoje.','Uma parte, juntas.'],['A escola pode ser parceira.','Dá para conversar sobre o que é possível agora.']],'Antes de chamar a Manu, decida o suficiente de hoje: uma parte, juntas. Quando chegar nele, pare e conte como um dia bom.'],a:'Hoje, um começo basta.'},
+ {t:'Pode existir a ideia de que uma boa mãe não deveria se sentir assim.',s:['Cansaço, irritação e culpa aparecem em quase todas as mães, mas quase ninguém fala sobre isso.','Quando a gente acha que não deveria sentir, esconde e se cobra. A culpa vira mais um peso na hora mais difícil do dia.',[['Cansaço não é falta de amor.','É informação para o plano.'],['Sentir não é falhar.','O que importa é o que você faz com o que sente.'],['Cuidar de mim também é cuidar dela.','Mãe com bateria tem mais paciência.']],'Escolha uma coisa pequena que recarrega você, mesmo que por dois minutos, e coloque antes da hora da lição.'],a:'Estou cansada, e ainda assim estou aqui.'}]};
+const HC={
+A:[{t:'Parar algo de que gosta muito pode ser mais difícil para ela do que a lição em si.',s:['A brincadeira está ali, concreta, nas mãos dela. Para uma criança de 6 anos, largar algo bom no meio pede um esforço grande, maior do que parece de fora.','Continuar como se não tivesse ouvido, gritar ou fugir. Vista de fora, essa reação parece desafio. Por dentro, pode ser só a dificuldade de largar algo bom.',[['Eu sei quando vai acabar.','Quando o fim é previsível, dá tempo de se despedir da brincadeira por dentro.'],['A brincadeira me espera.','Pausar não é perder.']],'Cinco minutos antes, chegue perto, espere ela olhar e mostre algo que ela veja: ampulheta, cronômetro ou os dedos da mão.'],sus:['Você contou que ela grita quando você insiste.','Como ela fica na lição depois que senta.']},
+ {t:'Um aviso só com palavras talvez não ajude a Manu a se preparar para a mudança.',s:['No Perfil, ela se comunica com palavras soltas, gestos e apontando, e precisa de aviso antes das mudanças. O que ela vê costuma chegar melhor do que o que ela ouve.','O pedido falado passa sem ser registrado, e o fim da brincadeira chega de surpresa.',[['Eu vejo o tempo passar.','Um sinal visual faz o aviso chegar pelo caminho dela.'],['Gesto também é conversa.','Apontar e mostrar valem tanto quanto falar.']],'Junte o aviso falado a algo para ver: a ampulheta, um cartão ou um gesto combinado.'],sus:['Ela tomou banho sem reclamar quando foi avisada 5 minutos antes.','Se o chamado não chega até ela ou se ela ouve e prefere continuar.']},
+ {t:'Pode ser que ela não saiba quando vai poder voltar a brincar.',s:['Para muitas crianças pequenas, o que sai da vista deixa de existir por um tempo. Se a brincadeira é guardada sem dizer quando volta, parar pode parecer perder.','Agarrar o brinquedo, pedir “só mais um pouco” sem parar.',[['Ela fica me esperando.','A brincadeira tem um lugar para esperar.'],['Depois eu volto.','O “depois” fica concreto quando dá para ver.']],'Escolham juntas um lugar onde a boneca espera a lição acabar. Voltem lá juntas no fim.'],sus:['Você contou que ela pede mais um pouco quando é hora de parar.','Se ela já voltou a uma brincadeira pausada e como reagiu.']}],
+B:[{t:'Talvez ela não saiba qual é o primeiro passo da tarefa.',s:['Uma página cheia de exercícios pede várias decisões ao mesmo tempo. Para quem entende melhor com sequências visuais, a página pode parecer uma parede, e não um caminho.','Ficar olhando o caderno, brincar com o lápis, levantar. Parece desinteresse, mas pode ser não saber por onde entrar.',[['Um de cada vez.','Ver só um exercício torna o começo possível.'],['Alguém me mostra o primeiro.','Um exemplo vale mais do que a explicação inteira.']],'Cubra a folha e deixe só o primeiro item à vista. Aponte e diga: “Primeiro, este.”'],sus:['Você contou que ela fica olhando o caderno. Nos registros, sequências visuais ajudam.','Se a tarefa em si está difícil para ela.']},
+ {t:'A instrução falada pode ser longa demais para o que ela compreende agora.',s:['No Perfil, ela usa palavras soltas e gestos, e tem dificuldade com pedidos só falados.','Quanto mais explicação, mais ela trava, e mais parece que não está prestando atenção.',[['Poucas palavras, com gesto.','Duas ou três palavras e o dedo apontando.'],['Mostrar vale mais que explicar.','Faça o começo enquanto ela olha.']],'Troque a explicação por três palavras e um gesto: aponte, diga “primeiro, este” e faça o primeiro traço.'],sus:['O Perfil mostra que pedidos curtos com gesto funcionam melhor.','Quanto ela entende da instrução escrita da escola.']},
+ {t:'Ver a folha inteira pode parecer muita coisa de uma vez.',s:['Muitos exercícios à vista podem dar a sensação de que nunca vai acabar.','Desistir antes de começar, ou levantar depois de poucos minutos.',[['Dá para dividir.','Uma parte de cada vez.'],['Ver o fim ajuda.','Marcar o que já fez mostra o caminho.']],'Dobre ou cubra a folha em partes. Ao terminar uma, ela mesma faz um ✓.'],sus:['Você contou que ela levanta depois de pouco tempo.','Se partes menores mudam isso.']}],
+C:[{t:'Ela pode perceber a tensão do momento e resistir mais.',s:['Crianças costumam perceber o clima da casa, mesmo sem palavras: um tom de voz, a pressa, o cansaço.','Mais resistência, mais choro. Isso não quer dizer que o seu cansaço seja a causa.',[['Um minuto de calma ajuda todo mundo.','Inclusive você.'],['O clima pode mudar antes da tarefa.','Um abraço, uma música, um lanche juntas.']],'Antes de chamar, sentem juntas um minuto sem falar da lição. Respire uma vez com ela.'],sus:['Você contou que chega cansada e fazendo outras coisas ao mesmo tempo.','Como ela responde em outro horário. Seu cansaço muda o que é viável, não explica a dificuldade dela.']},
+ {t:'Talvez esse horário seja de cansaço para ela também.',s:['Depois da escola, a bateria da criança também pode estar baixa.','Pouca paciência para qualquer pedido, principalmente os que exigem atenção.',[['Talvez o problema seja o quando.','E não o quanto.'],['Carregar antes de pedir.','Um lanche e um tempo livre antes da lição.']],'Experimente mudar o horário da lição por alguns dias e observe as duas.'],sus:['O horário coincide com o fim do dia de vocês duas.','Como ela está em outros horários.']},
+ {t:'Pode ser que ela precise de você por perto para começar.',s:['Nos registros, ela coopera quando você faz junto. Sua presença organiza e dá segurança.','Sem você ao lado, a tarefa não começa, e isso pesa num dia em que você já está sem energia.',[['Poucos minutos de presença valem muito.','Mais do que uma lição inteira com pressa.'],['Presença não precisa de preparo.','Só sentar do lado.']],'Sente ao lado por cinco minutos, sem preparar nada: “Vamos fazer só a primeira.”'],sus:['Ela coopera quando você faz junto.','Quanto ela consegue fazer sozinha.']}]};
+const GOAL={A:['Ajudar a Manu a sair da brincadeira e chegar à mesa com apoio','Avisar de um jeito que ela consiga ver, antes de chamar'],B:['Facilitar o início de uma pequena atividade com o apoio certo','Mostrar o primeiro passo em vez de explicar a tarefa toda'],C:['Fazer um começo de lição que caiba no seu dia','Diminuir o que depende de preparo seu nesse horário']};
+const UNK={A:'Quanto tempo de aviso a Manu precisa para largar a brincadeira',B:'Qual apoio ajuda mais a Manu a começar: gesto, modelo ou imagem',C:'Qual horário tem mais energia para vocês duas'};
+const PR={
+ A:[{n:'Aviso que dá para ver',g:'Transição',r:'A Manu vê a brincadeira chegando ao fim antes de você chamar.',p:[['Antes','Respire e lembre: a parte difícil para ela é parar, não a lição.'],['O que dizer','“Mais duas voltas e a boneca vai dormir.” Frase curta, com gesto.'],['Evite','“Já falei mil vezes.” Ela ainda não está pronta para ouvir.'],['Ambiente','Uma ampulheta ou um cronômetro visual perto da brincadeira.'],['Recurso','Rotina visual: brincar, lição, brincar de novo.'],['Observe','Com quantos avisos ela larga a brincadeira.']]},
+  {n:'A boneca vai junto',g:'Brincadeira',r:'A brincadeira acompanha a Manu até a mesa, em vez de ser cortada.',p:[['O que dizer','“A boneca quer ver você fazer a primeira letra.”'],['Evite','Tirar o brinquedo de surpresa.'],['Limite','A boneca assiste. Quem faz a lição é a Manu.'],['Recurso','História com o avatar da Manu indo da brincadeira para a mesa.'],['Observe','Se ela chega à mesa com menos choro.']]},
+  {n:'Primeiro, depois',g:'Limite claro',r:'Um cartão mostra o que vem primeiro e o que vem depois.',p:[['O que dizer','“Primeiro lição, depois princesa.” Mostre o cartão enquanto fala.'],['Limite','A volta da brincadeira é garantida, mas não é negociada no meio.'],['Antes','Decida com antecedência quanto tempo de lição vale.'],['Observe','Se ela aceita o cartão sem você repetir.']]}],
+ B:[{n:'Um passo de cada vez',g:'Começar',r:'Ela vê só o primeiro item da tarefa.',p:[['Ambiente','Cubra a folha com outro papel e mostre só o primeiro exercício.'],['O que dizer','“Primeiro, o círculo.” Aponte enquanto fala.'],['Evite','“Faz a lição toda.” É coisa demais para começar.'],['Observe','Se ela começa sozinha ou precisa de modelo.']]},
+  {n:'Eu faço, nós fazemos, você faz',g:'Modelo',r:'Você mostra, faz junto e depois passa a vez.',p:[['Por que','Pelo Perfil, ela coopera quando você faz junto.'],['O que dizer','“Olha eu. Agora juntas. Agora você.”'],['Evite','Fazer a tarefa inteira por ela.'],['Observe','Em qual dos três momentos ela entra.']]},
+  {n:'Começar pelo que ela gosta',g:'Interesse',r:'O primeiro item ganha o tema de que a Manu gosta.',p:[['Ambiente','Uma princesa desenhada ao lado do primeiro exercício.'],['O que dizer','“A princesa precisa da sua ajuda com essa letra.”'],['Recurso','História curta com o avatar da Manu terminando a tarefa.'],['Observe','Se o interesse ajuda a começar, e não só a continuar.']]}],
+ C:[{n:'Só o começo',g:'Pouco preparo',r:'O combinado é começar, não terminar.',p:[['Antes','Nenhum material novo. Só o caderno e você sentada perto.'],['O que dizer','“Vamos fazer só a primeira.”'],['Evite','Medir o dia pela lição inteira.'],['Observe','Se vocês começaram, e como você estava.']]},
+  {n:'Trocar a hora',g:'Pouco preparo',r:'A lição vai para um horário com mais energia para vocês duas.',p:[['Antes','Escolha um horário em que você não esteja fazendo outra coisa.'],['Ambiente','O mesmo lugar e o mesmo material todos os dias.'],['Observe','Se o novo horário muda o seu cansaço e a resposta dela.']]},
+  {n:'Dividir um dia',g:'Rede de apoio',r:'Outra pessoa assume a lição em um dia da semana.',p:[['Antes','Combine com quem vai ajudar o que funciona com a Manu.'],['Recurso','Rotina visual para quem vai acompanhar.'],['Observe','Como você se sente no dia em que não precisa conduzir.']]}]};
+const TALK={
+ A:[['5 minutos antes','“Quando a areia acabar, a boneca vai dormir.”','Perto dela, depois que ela olhar.'],['Na hora de parar','“Acabou. Agora lição, depois boneca.”','Mostrando a ampulheta vazia e o cartão.'],['Se ela recusar','“É difícil parar. A boneca espera aqui.”','Nomeie o sentimento sem ceder o limite.'],['Uma escolha possível','“A boneca dorme na caminha ou na cadeira?”','A escolha mantém o rumo.'],['Na mesa','“Primeiro, este.”','Apontando o primeiro item.']],
+ B:[['Ao sentar','“Primeiro, este.”','Apontando o primeiro item.'],['Começando','“Olha eu. Agora juntas.”','Fazendo o primeiro traço enquanto ela olha.'],['Passando a vez','“Agora você. Estou aqui.”','Entregando o lápis e esperando.'],['Se travar','“Eu faço este, você faz o próximo.”','Diminua o pedido sem desistir.'],['Uma escolha possível','“Qual cor de lápis?”','Pequenas escolhas dão vontade de começar.']],
+ C:[['Ao chamar','“Vamos fazer só a primeira.”','Sentada ao lado, sem preparar nada.'],['Depois da primeira','“Pronto. Amanhã tem mais.”','Encerrar no seu limite também ensina.'],['Se ela recusar','“Tudo bem. Amanhã tentamos de novo.”','Sem sermão.'],['Uma escolha possível','“Qual das duas primeiro?”','Escolher dá sensação de controle.'],['Para você','“Hoje, um começo basta.”','Uma frase para dizer a si mesma.']]};
+const OBS={A:['Com quantos avisos ela larga a brincadeira','Se ela chega à mesa, mesmo com ajuda','Como você reagiu'],B:['Se ela começa a primeira parte','Qual apoio foi preciso','Como você reagiu'],C:['Se vocês conseguiram começar','Como estava a sua energia','Como a Manu respondeu']};
+const TRY={A:'Você usou o aviso combinado antes de chamar a Manu.',B:'Você mostrou só o primeiro passo e esperou ela tentar.',C:'Vocês sentaram juntas para começar, mesmo que por poucos minutos.'};
+const MIN={A:'Sem preparar nada: na hora, chegue perto, espere ela olhar e conte os cinco dedos da mão.',B:'Sem preparar nada: só aponte o primeiro item e faça o começo com ela.',C:'Sem preparar nada: sente perto dela por dois minutos.'};
+const LUD={A:[['hist','História: a boneca vai dormir','Uma historinha com o avatar da Manu indo da brincadeira para a mesa.'],['cart','Cartões primeiro / depois','“Lição, depois boneca”, com imagens.']],
+ B:[['cart','Cartões da sequência','Os passos da lição, um de cada vez.'],['hist','História: a Manu e o primeiro passo','Com o avatar dela começando a tarefa.']],
+ C:[['cart','Cartões primeiro / depois','“Só a primeira, depois descanso.”'],['bolha','Bolha de respirar','Para você e para ela, antes de começar.']]};
+const WHEN=['Ao voltar da escola','Depois do lanche','Antes do jantar'],FREQ=['Na próxima oportunidade','Algumas vezes nesta semana','Todo dia útil'],WHO=['Eu','O pai','A avó'];
+const HORA=['17h','18h','19h','20h'],CANAL=['WhatsApp','Notificação no celular'],RFREQ=['Todo dia','Em dias úteis'],RPER=['Nesta semana','Nas próximas duas semanas','Até eu mudar'];
+const DUV={A:'Uma dúvida comum é: “e se ela não olhar para a ampulheta?” Nesse caso, chegue mais perto, toque de leve no ombro e espere. Se ainda assim não olhar, mostre a ampulheta na altura dos olhos dela. Isso também é informação para o próximo registro.',B:'Uma dúvida comum é: “e se ela não pegar o lápis depois do meu exemplo?” Façam mais um item juntas e passe a vez de novo. Se travar, encerre no primeiro e conte como tentativa.',C:'Uma dúvida comum é: “e se nem os cinco minutos couberem?” Então hoje não cabe, e tudo bem. Registre “não deu”: isso não conta como falha.'};
+const WEEK={
+ A:{audio:['Testei três vezes nesta semana.','Na segunda, ela olhou a ampulheta antes de eu chamar e foi sozinha para a mesa. Fiquei chocada.','Na quarta, ela chorou muito e eu desisti naquele dia.','Na quinta, não achei a ampulheta e usei os dedos da mão. Ela veio, mas precisou de ajuda para levantar.','Ainda trava na hora de começar. E eu gritei uma vez, mas depois pedi desculpa.'],
+  days:[['Segunda','Como combinamos',0],['Quarta','Como combinamos',2],['Quinta','Adaptei: usei os dedos da mão',1]],rb:['Avisei 5 minutos antes, de perto, com a ampulheta.','Ela olhou a ampulheta antes de eu chamar.','Foi sozinha para a mesa.'],av:0,ap:[0,1,3],rep:1,calm:1,
+  wins:['A Manu olhou a ampulheta antes de você chamar. O aviso visual está chegando até ela.','Na segunda, ela foi sozinha para a mesa.','Na quinta, você adaptou com os dedos da mão, e ela veio com ajuda. Ajudou em parte também conta.','Você gritou uma vez e pediu desculpa depois. Reparar também ensina.'],still:'Ela ainda trava na hora de começar.',next:'B'},
+ B:{audio:['Cobri a folha em quatro dias.','Em três deles, ela pegou o lápis depois que eu fiz o primeiro traço.','Num dia ela apontou qual exercício queria fazer, achei lindo.','Num dia não deu, ela estava muito cansada.','Ainda levanta depois de uns minutos.'],
+  days:[['Segunda','Como combinamos',0],['Terça','Como combinamos',0],['Quinta','Como combinamos',0],['Sexta','Não deu: ela estava muito cansada',3]],rb:['Cobri a folha e deixei só o primeiro item.','Fiz o primeiro traço e passei o lápis.','Ela fez o item e apontou o próximo.'],av:0,ap:[2,4],rep:0,calm:0,
+  wins:['Em três dias, ela pegou o lápis depois do seu exemplo.','Ela apontou qual exercício queria fazer: uma escolha comunicada.','Num dia não deu, e isso não conta como falha da estratégia.'],still:'Ela ainda levanta depois de alguns minutos.',next:null},
+ C:{audio:['Teve dois dias em que só consegui o começo.','E tudo bem, a gente sentou junto uns cinco minutos.','Num desses dias ela fez duas linhas comigo do lado.','Não precisei preparar nada.','Ainda chego muito cansada.'],
+  days:[['Terça','Como combinamos',0],['Quinta','Como combinamos',0]],rb:['Não preparei nada.','Sentei do lado dela.','Ela fez duas linhas.'],av:0,ap:[1],rep:0,calm:0,
+  wins:['Vocês sentaram juntas em dois dias, mesmo cansadas.','Você não precisou preparar nada.','A Manu fez duas linhas com você ao lado.'],still:'Você ainda chega muito cansada nesse horário.',next:null}};
+const RES=['Ajudou','Ajudou em parte','Não desta vez','Não deu para experimentar'];
+const APOIO=['Olhar a ampulheta','Você chegar perto','Gesto ou cartão','Ajuda para levantar','Fazer o primeiro junto'];
+
+const IC={
+mic:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1E1433" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+micw:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#E5D7F7" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+send:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+hist:'<svg viewBox="0 0 24 24" fill="none" stroke="#6A1FB0" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5z"/><path d="M8 7h6M8 11h6"/></svg>',
+cart:'<svg viewBox="0 0 24 24" fill="none" stroke="#6A1FB0" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="7" height="9" rx="1.5"/><rect x="14" y="4" width="7" height="9" rx="1.5"/><path d="M3 18h18"/></svg>',
+bolha:'<svg viewBox="0 0 24 24" fill="none" stroke="#6A1FB0" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>',
+wa:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1E1433" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/></svg>'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const low=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const fresh=v=>({i:0,scen:'A',v:v||'full',home:'',draft:'',fromMic:false,rec:null,sent:false,rs:0,more:false,add:'',addDraft:'',inv:[],invDone:false,sel:[],selDone:false,invite:null,
+ a:{},x:{},txt:{},heard:{},h:{},hs:{},bat:null,perf:{},goal:null,p:{},open:{},talk:{},prioOv:null,showPrio:false,c:{q:0,f:0,w:[0]},touch:{},rem:null,r:{o:0,p:0,f:0,h:1,ch:0},chk:null,chkDay:2,rate:null,lud:{},
+ planOn:false,plans:0,post:[],postInit:false,ws:0,wk:null,wins:[],log:[],weekDone:false,pause:false,toast:null,sheet:null,panel:false});
+let st=fresh();
+const app=document.getElementById('app'),proto=document.getElementById('proto');
+const step=()=>STEPS[st.i];
+const custom=()=>!st.fromMic;
+const allTxt=()=>st.home+' '+st.add;
+const kwHits=()=>DFULL.filter(k=>DS[k].kw.test(allTxt()));
+const needInv=()=>custom()&&(allTxt().trim().length<140||kwHits().length<2);
+function ids(){if(!custom())return st.v==='full'?DFULL:['parar'];const f=kwHits();const all=DFULL.filter(k=>f.includes(k)||st.inv.includes(k));return all.length?all:['parar']}
+function quote(k){if(!custom())return [DS[k].q,'disse'];if(!DS[k].kw.test(allTxt())){const o=INV.find(x=>x[0]===k);if(o)return [o[1],'marcou']}const t=allTxt().split(/(?<=[.!?\n])\s*/);return [(t.find(x=>DS[k].kw.test(x))||t[0]).trim(),'disse']}
+const chainSel=()=>st.sel.slice().sort((a,b)=>DS[a].o-DS[b].o);
+function scFromSel(){const s=st.sel;if(s.includes('parar'))return 'A';if(s.some(k=>['comecar','manter','junto','escola'].includes(k)))return 'B';if(s.some(k=>['energia','grito'].includes(k)))return 'C';return 'A'}
+const go=i=>{st.i=i;st.pause=false;window.scrollTo(0,0);render()};
+const toBottom=()=>setTimeout(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}),40);
+const sel=(k,j)=>(st.a[k]||[]).includes(j);
+const picked=(k,o)=>(st.a[k]||[]).map(j=>o[j]);
+function prioList(){const L=PR[st.scen].map((p,j)=>j).filter(j=>st.p[j]==='sim'||st.p[j]==='adapt');return L.length?L:[0]}
+const prio=()=>{const L=prioList();return st.prioOv!==null&&L.includes(st.prioOv)?st.prioOv:L[0]};
+const later=()=>prioList().filter(j=>j!==prio());
+const anchors=()=>HA[st.scen].map((y,j)=>st.h['ad'+j]==='sim'?y.a:null).filter(Boolean);
+
+/* ---------- barra e cabeçalhos ---------- */
+function bar(){const id=step().id;return `<div class="bar"><div class="logo">Kolo<i>.</i><small>FAMÍLIA</small></div><nav class="nav"><button class="${id==='chat'?'on':''}" data-a="toChat">Ayla</button><button class="${id!=='chat'?'on':''}" data-a="toPlanNav">Plano</button><button>Perfil</button></nav><div class="kid"><span class="av">M</span>Manu</div></div>`}
+function planHead(){const ph=step().ph;return `<div class="head"><div class="hin"><div class="eyebrow">PLANO DA MANU</div><div class="hrow"><h1>Hora da <em>lição</em></h1><button class="pz" data-a="pause">❚❚ Pausar</button></div><div class="trail">${PH.map((p,j)=>`<div class="tp ${j<ph?'d':j===ph?'c':''}"><i>${j<ph?'✓':j+1}</i><span>${p}</span></div>`).join('')}</div></div></div>`}
+const micBtn=a=>st.rec===a?`<span class="micb"><span class="md">${IC.mic}</span>Ouvindo<span class="wave">${'<i></i>'.repeat(10)}</span></span>`:`<button class="micb" data-a="${a}"><span class="md">${IC.mic}</span>Contar em áudio</button>`;
+const ay=(h,cls)=>`<div class="who"><span class="av">A</span>Ayla</div><div class="bb ay ${cls||''}">${h}</div>`;
+const me=h=>`<div class="who me">Karina</div><div class="bb me">${h}</div>`;
+const typing=()=>`<div class="who"><span class="av">A</span>Ayla</div><div class="bb ay"><div class="reading">Escrevendo <i></i><i></i><i></i></div></div>`;
+const chips=(key,opts,cur,multi,act)=>`<div class="chips">${opts.map((o,j)=>`<button class="chip ${(multi?(cur||[]).includes(j):cur===j)?'on':''}" data-a="${act||'pick'}" data-k="${key}" data-j="${j}">${esc(o)}</button>`).join('')}</div>`;
+function batRow(cur,act){return `<div class="bats">${BAT.map((b,j)=>`<button class="bat ${cur===j?'on':''}" data-a="${act}" data-j="${j}"><span class="bbx">${[0,1,2,3,4].map(x=>`<i style="background:${x<b[1]?b[2]:'transparent'}"></i>`).join('')}</span><span>${b[0]}</span></button>`).join('')}</div>`}
+
+/* ---------- home e conversa ---------- */
+function plansStrip(){if(!st.planOn)return '';return `<div class="plans"><span class="plbl">Seus planos</span><button class="pcard" data-a="toPronto"><span class="pdot"></span><span class="ptx"><b>Hora da lição · Manu</b><small>Em experimentação: ${esc(PR[st.scen][prio()].n)} · próxima conversa quarta, 2/12</small></span><span class="pgo">Abrir →</span></button>${st.plans>1?`<button class="pcard" data-a="toPronto"><span class="pdot y"></span><span class="ptx"><b>Novo plano · Manu</b><small>Em construção</small></span><span class="pgo">Abrir →</span></button>`:''}</div>`}
+function vChat(){let h=plansStrip();
+ if(!st.sent)return h+`<div class="comp home1"><textarea data-k="home" aria-label="Conte para a Ayla" placeholder="Conte do seu jeito, por escrito ou em áudio. Não precisa organizar nada.">${esc(st.home)}</textarea><div class="crow">${micBtn('hmic')}<span class="sp"></span><button class="btn" data-a="hsend" ${st.home.trim()?'':'disabled'}>Enviar para a Ayla</button></div></div>`;
+ h+='<div class="chatw">';
+ const paras=st.fromMic?RELATO[st.v]:st.home.trim().split(/\n+/),rich=st.fromMic&&st.v==='full';
+ h+=me(`${st.fromMic?`<div class="audio">${IC.micw} Áudio de ${st.v==='full'?'1:42':'0:06'} · transcrito</div>`:''}${paras.map(p=>`<p>${esc(p)}</p>`).join('')}`);
+ if(st.add.trim())h+=me(`<p>${esc(st.add)}</p>`);
+ if(st.rs<1)return h+typing()+'</div>';
+ h+=ay(rich?'Obrigada por contar com tantos detalhes, Karina. Dá para sentir o quanto essa hora tem pesado. E você está aqui procurando um caminho: isso já é cuidado.':'Obrigada por me contar, Karina. Dá para sentir que essa hora tem pesado, e você está aqui procurando um caminho. Isso já é cuidado.');
+ if(st.rs<2)return h+typing()+'</div>';
+ if(custom()){h+=ay(`<b class="albl">O que eu ouvi</b><p class="echo">“${esc(st.home.trim().length>240?st.home.trim().slice(0,240)+'…':st.home.trim())}”</p>${st.more?'':`<p style="margin:12px 0 0">Para eu enxergar melhor as pistas, me conta um pouco mais, se quiser:</p><div class="chips" style="margin-top:10px">${['O que acontece logo antes?','O que ela faz quando você chama?','Como você fica depois?'].map(q=>`<button class="chip" data-a="prompt" data-k="${q}">${q}</button>`).join('')}</div><textarea data-k="addDraft" placeholder="Pode ser só uma frase.">${esc(st.addDraft)}</textarea><div class="crow"><button class="btn gh" data-a="addsend">Contar mais</button><button class="link" data-a="skipmore">Seguir com o que contei →</button></div>`}`,'wide');if(!st.more)return h+'</div>'}
+ else h+=ay(`<b class="albl">Rebobinando a hora da lição, do jeito que eu entendi</b><ol class="rewind">${TL[st.v].map((t,j)=>`<li><i>${j+1}</i><b>${t[0]}</b><span>${t[1]}</span></li>`).join('')}</ol>${rich?'<p class="around">Ao redor: a TV ligada na sala, o pai chegando só às 20h e o bilhete da professora.</p>':''}`,'wide');
+ if(st.rs<3)return h+typing()+'</div>';
+ if(needInv()){h+=ay(`<b class="albl">Me ajuda a investigar um pouco mais</b><p style="margin:0 0 10px">Em que momento a dificuldade aparece? Pode marcar mais de uma.</p><div class="chips">${INV.map(o=>`<button class="chip ${st.inv.includes(o[0])?'on':''}" data-a="inv" data-k="${o[0]}" ${st.invDone?'disabled':''}>${o[1]}</button>`).join('')}</div>${st.invDone?'':`<div class="crow"><button class="btn" data-a="invok" ${st.inv.length?'':'disabled'}>Continuar</button><button class="link" data-a="invns">Não sei dizer</button></div>`}`,'wide');
+  if(!st.invDone)return h+'</div>';h+=me(`<p>${st.inv.length?esc(st.inv.map(k=>INV.find(x=>x[0]===k)[1]).join('; ')):'Não sei dizer.'}</p>`)}
+ const L=ids(),n=st.sel.length,many=L.length>1;
+ h+=ay(`<b class="albl">${many?`No seu relato, identifiquei ${L.length} desafios`:'No seu relato, identifiquei este desafio'}</b><p style="margin:0 0 12px">${many?'Escolha até 3 que mais pesam agora. Os outros ficam guardados para depois. Nada se perde.':'Com o que você contou, só consigo apontar este. Se quiser, me conte mais e eu olho de novo.'}</p>
+ ${many?`<div class="selbar"><div class="slots">${[0,1,2].map(j=>`<i class="${j<n?'f':''}">${j+1}</i>`).join('')}</div><span>${n} de ${Math.min(3,L.length)} escolhidos</span></div>`:''}
+ <div class="found">${L.map(k=>{const d=DS[k],on=st.sel.includes(k),[q,how]=quote(k);return `<button class="fd ${on?'on':''} ${!on&&n>=3?'dim':''}" data-a="sel" data-k="${k}" ${st.selDone?'disabled':''}><span class="ck"></span><b>${d.t}</b><small>${d.d}</small><q>Você ${how}: “${esc(q)}”</q></button>`}).join('')}</div>
+ ${st.selDone?'':`<div class="crow"><button class="btn" data-a="seldone" ${n?'':'disabled'}>${n?`Pronto, ${n===1?'é este':'são estes'}`:'Escolha pelo menos um'}</button></div>`}`,'wide');
+ if(!st.selDone)return h+'</div>';
+ h+=me(`<p>Quero focar em: ${chainSel().map(k=>low(DS[k].t)).join(', ')}.</p>`);
+ const F=FIRST[st.scen];
+ h+=ay(`<b class="albl">Uma ideia para hoje</b><div class="idea"><b>${F[0]}</b><p>${F[1]}</p></div>`,'wide');
+ h+=`<div class="invite ${st.planOn?'done':''}"><h3>${st.planOn?'✓ Plano da Manu criado':'Que tal transformar esse desafio em um plano?'}</h3><p>${st.planOn?'Está ativo e guardado em Seus planos.':'Podemos olhar com mais profundidade para o que acontece, escolher o que faz sentido para vocês e acompanhar os resultados. Uma mudança de cada vez.'}</p>${st.planOn?'':`<div class="tbtn"><button class="btn" data-a="mkplan">Criar o plano da Manu</button><button class="btn gh" data-a="later">Agora quero continuar conversando</button></div>`}</div>`;
+ if(st.invite==='later'||st.planOn){h+=st.post.map(m=>m.w==='me'?me(`<p>${m.h}</p>`):ay(m.h,m.wide?'wide':'')).join('');
+  if(st.postWait)h+=typing();
+  else{const C=postChips();h+=`<div class="chips postc">${C.map(c=>`<button class="chip" data-a="post" data-k="${c[0]}">${c[1]}</button>`).join('')}</div>`}
+  h+=`<div class="inbar"><textarea data-k="draft" rows="1" placeholder="Escreva para a Ayla…">${esc(st.draft)}</textarea>${micBtn('pmic')}<button class="sendb" data-a="psend" aria-label="Enviar">${IC.send}</button></div>`}
+ return h+'</div>'}
+function postChips(){const C=[];if(st.postPick)return st.postPick;if(!st.planOn)C.push(['plan','Criar o plano agora']);if(st.planOn)C.push(['duv','Tirar uma dúvida sobre o combinado']);C.push(['idea','Pedir outra ideia']);if(st.planOn)C.push(['novo','Fazer um novo plano sobre outro desafio']);C.push(['talk','Só conversar']);if(st.planOn)C.push(['wa','Mandar resumo para meu WhatsApp']);return C}
+function postSay(k,txt){const sc=st.scen,P=PR[sc];st.postPick=null;const A=h=>st.post.push({w:'ay',h});
+ if(k==='duv')return A(`Claro, pode perguntar o que quiser. ${DUV[sc]}`);
+ if(k==='idea')return A(`Outra ideia para vocês: <b>${P[1].n}</b>. ${P[1].r} ${P[1].p.slice(0,2).map(x=>`${x[0]}: ${x[1]}`).join(' ')} Se quiser, eu somo isso ao combinado.`);
+ if(k==='talk')return A('Estou aqui. Pode me contar o que quiser, do seu jeito.');
+ if(k==='plan')return A('Combinado. Vou aproveitar o que você já me contou e perguntar só o que falta.');
+ if(k==='novo'){const g=ids().filter(x=>!st.sel.includes(x));if(g.length){A(`Que bom que você quer seguir! No seu relato, ficaram guardados para depois: ${g.map(x=>low(DS[x].t)).join(', ')}. Por qual quer começar?`);st.postPick=g.map(x=>['np:'+x,DS[x].t])}else A('Que bom que você quer seguir! Me conta qual outro desafio está pesando, e eu começo um novo plano com você.');return}
+ if(k==='typedR'){A('Obrigada por me contar. Quer que eu leve isso em conta no plano da Manu, ou prefere só conversar agora?');st.postPick=[['consider','Levar em conta no plano'],['talk','Só conversar']];return}
+ if(k==='consider'){A('Combinado. Guardei no plano da Manu e vou considerar isso na nossa próxima conversa. Quer ajustar algo no combinado agora?');st.postPick=[['toComb','Ajustar o combinado'],['talk','Não, só isso']];return}}
+
+/* ---------- plano: perguntas ---------- */
+function qBlock(k,q){let h=`<h2>${q.t}</h2><p class="help">${q.h||''}</p><div class="opts">`+q.o.map((o,j)=>`<button class="opt ${q.m?'':'r'} ${sel(k,j)?'on':''}" data-a="opt" data-k="${k}" data-j="${j}" data-m="${q.m?1:0}"><span class="ck"></span>${o}</button>`).join('')+'</div>';
+ const xs=[['ns','Ainda não sei'],['nh','Nenhuma dessas'],['cp','Quero complementar']];
+ h+='<div class="xtra">'+xs.map(([v,l])=>`<button class="${(st.x[k]||{})[v]?'on':''}" data-a="x" data-k="${k}" data-v="${v}">${l}</button>`).join('')+'</div>';
+ if((st.x[k]||{}).cp)h+=`<textarea data-k="t_${k}" placeholder="Escreva do seu jeito">${esc(st.txt[k]||'')}</textarea>`;
+ h+=`<div class="qmic">${micBtn('m_'+k)}</div>`;
+ if(st.heard[k])h+=`<div class="heard">Você disse: <q>${esc(st.heard[k])}</q><small>Marquei o que entendi. Confira e ajuste se precisar.</small></div>`;
+ return h}
+function hypBlock(key,list,child){const LB=child?LC:LA;
+ return list.map((y,j)=>{const id=key+j,v=st.h[id],s=st.hs[id]||0,last=s===3;
+  let h=`<div class="hy ${v==='sim'?'open':''}"><p class="ht">${y.t}</p><div class="hb">${[['sim','Faz sentido'],['nao','Não é o caso'],['aj','Quero ajustar']].map(([c,l])=>`<button class="mini ${v===c?'on':''}" data-a="hy" data-k="${id}" data-v="${c}">${l}</button>`).join('')}</div>`;
+  if(v==='sim'){const x=y.s[s];h+=`<div class="read"><div class="rl"><span>Outro jeito de olhar · ${s+1} de 4</span><span class="dots">${y.s.map((_,i)=>`<i class="${i<=s?'d':''}"></i>`).join('')}</span></div><p class="rs">${LB[s]}</p>${Array.isArray(x)?`<div class="angs">${x.map(g=>`<div class="ang"><q>“${g[0]}”</q><span>${g[1]}</span></div>`).join('')}</div>`:`<p class="rt">${x}</p>`}
+   ${child&&s===1?`<div class="sus"><b>O que sustenta essa ideia:</b> ${y.sus[0]}<br><b>O que ainda não sabemos:</b> ${y.sus[1]}</div>`:''}
+   ${last&&y.a?`<div class="anc"><q>“${y.a}”</q><small>Uma frase para lembrar na hora. Vai no seu resumo.</small></div>`:''}
+   <div class="rn"><button class="link" data-a="hstep" data-k="${id}" data-j="-1" style="visibility:${s?'visible':'hidden'}">← Voltar</button>${last?'<span class="saved">✓ Guardado no seu plano</span>':`<button class="btn sm" data-a="hstep" data-k="${id}" data-j="1">Continuar</button>`}</div></div>`}
+  if(v==='nao')h+=`<div class="okn">Tudo bem. Seguimos com o que faz sentido para você.</div>`;
+  if(v==='aj')h+=`<textarea data-k="t_${id}" placeholder="Como você diria isso?">${esc(st.txt[id]||'')}</textarea>`;
+  return h+'</div>'}).join('')}
+const li=a=>a.length?'<ul>'+a.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>':'<p class="none">Nada marcado ainda.</p>';
+function body(){const s=step().id,sc=st.scen;
+ if(s==='abertura')return `<span class="tag y">Novo plano</span><h2>Vamos transformar a hora da lição em um plano.</h2><p class="help">Primeiro entendemos o que acontece, com você e com a Manu. Depois escolhemos uma mudança possível e acompanhamos como vai. Uma de cada vez.</p>
+ <div class="how3">${[['1','Entender e descobrir','Perguntas rápidas, com opções ou em áudio. Aproveito o que você já me contou.'],['2','Combinar','Você escolhe o que quer experimentar e como vamos acompanhar.'],['3','Experimentar e evoluir','Registros curtos, pequenas conquistas e ajuste de rota.']].map(x=>`<div><i>${x[0]}</i><b>${x[1]}</b><span>${x[2]}</span></div>`).join('')}</div>
+ <p class="help">Leva cerca de 15 minutos. Dá para pausar e continuar depois, de onde parou.</p>`;
+ if(s==='perfil')return `<h2>O que eu já sei sobre a Manu</h2><p class="help">Veio do Perfil e das conversas. Confirme o que continua igual.</p><div class="card">`+KNOWN.map((k,j)=>`<div class="known"><span>${k}</span><button class="mini ${st.perf[j]==='ok'?'on':''}" data-a="perf" data-j="${j}" data-v="ok">Certo</button><button class="mini ${st.perf[j]==='mud'?'on':''}" data-a="perf" data-j="${j}" data-v="mud">Mudou</button></div>`).join('')+'</div><div class="card">'+qBlock('entende',Q.entende())+'</div>';
+ if(s==='voce')return qBlock('voce',Q.voce(sc))+`<div class="batw"><h3>E a sua bateria para esta semana?</h3><p class="help" style="margin:0">Isso muda o tamanho do que vou propor. Não muda o que a Manu precisa.</p>${batRow(st.bat,'bat')}</div>`;
+ if(['situacao','detalhe','reacao','potencias','forcas'].includes(s))return qBlock(s,Q[s](sc));
+ if(s==='olharAdulto')return `<h2>Alguns olhares possíveis sobre você</h2><p class="help">Não é diagnóstico. Marque o que reconhece e descarte o que não combina. Quando algo fizer sentido, eu te mostro outro jeito de olhar.</p>`+hypBlock('ad',HA[sc],false);
+ if(s==='olharCrianca')return `<h2>E o que a Manu pode estar sentindo ou achando difícil</h2><p class="help">Possibilidades, não certezas. Como ela se comunica com palavras soltas e gestos, olhamos pelo que ela mostra.</p>`+hypBlock('cr',HC[sc],true);
+ if(s==='sintese'){const told=[...picked('situacao',Q.situacao(sc).o),...picked('detalhe',Q.detalhe(sc).o),...picked('voce',Q.voce(sc).o).map(t=>'Você se sente '+low(t)),...picked('reacao',Q.reacao(sc).o)];
+  const fits=[];[['ad',HA[sc]],['cr',HC[sc]]].forEach(([k,l])=>l.forEach((y,j)=>{const v=st.h[k+j];if(v==='sim')fits.push(y.t);if(v==='aj')fits.push(st.txt[k+j]||y.t)}));
+  const can=['Coopera quando você faz junto',...picked('potencias',Q.potencias().o).filter(t=>t!=='Quando faço junto')];
+  return `<h2>Confere comigo?</h2><p class="help">Um resumo do que você contou. Ajuste o que não estiver certo.</p><div class="sgrid">
+  <div class="card sum"><h4>O que você contou</h4>${li(told)}</div><div class="card sum"><h4>O que fez sentido para você</h4>${li(fits)}<p class="note">Hipóteses que você reconheceu. Ainda não são certezas.</p></div>
+  <div class="card sum"><h4>O que a Manu já consegue</h4>${li(can)}</div><div class="card sum"><h4>O que você já faz bem</h4>${li(picked('forcas',Q.forcas().o))}</div>
+  ${anchors().length?`<div class="card sum yl"><h4>Frases para lembrar na hora</h4>${li(anchors())}</div>`:''}<div class="card sum"><h4>O que ainda vamos entender</h4>${li([UNK[sc]])}</div></div>`}
+ if(s==='objetivo'){const g=GOAL[sc];return `<h2>Um objetivo possível</h2><p class="help">Em vez de olhar para o problema todo, escolhemos um passo que dá para observar.</p>
+  <div class="fromto"><div class="f"><small>De</small>“Ela não faz a lição”</div><span class="arr">→</span><div class="t"><small>Para</small>${g[0]}</div></div>
+  <div class="card"><h4>E para você</h4><p style="margin:0">${g[1]}</p></div>
+  <div class="hb">${[['sim','Faz sentido'],['aj','Quero ajustar']].map(([v,l])=>`<button class="mini ${st.goal===v?'on':''}" data-a="goal" data-v="${v}">${l}</button>`).join('')}</div>${st.goal==='aj'?`<textarea data-k="t_goal" placeholder="Como você escreveria o objetivo?">${esc(st.txt.goal||'')}</textarea>`:''}`}
+ if(s==='propostas')return `<h2>Três caminhos para experimentar</h2><p class="help">Pensados para a Manu e para a sua rotina. Diga o que faz sentido. Pode querer mais de um: começamos por um e os outros ficam para depois.</p><div class="props">`+PR[sc].map((p,j)=>`<div class="card prop"><span class="tag y">${p.g}</span><h3>${p.n}</h3><p>${p.r}</p>
+  ${st.open[j]?'<ul class="parts">'+p.p.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')+'</ul>':''}<button class="link" data-a="open" data-j="${j}">${st.open[j]?'Ver menos':'Ver como fazer'}</button>
+  <div class="hb">${[['sim','Quero experimentar'],['adapt','Quero adaptar'],['nao','Agora não'],['duv','Me explica melhor']].map(([v,l])=>`<button class="mini ${st.p[j]===v?'on':''}" data-a="prop" data-j="${j}" data-v="${v}">${l}</button>`).join('')}</div>
+  ${st.p[j]==='duv'?`<div class="okn">Exemplo do dia a dia de vocês: ${p.p.map(x=>x[1]).slice(0,2).join(' ')}</div>`:''}</div>`).join('')+'</div>';
+ if(s==='conversar')return `<h2>Jeitos de conversar com a Manu</h2><p class="help">Algumas frases para os momentos difíceis. Escolha as que você gosta e quer usar: elas vão no resumo para o seu celular.</p><div class="talk">`+TALK[sc].map((t,j)=>`<button class="tk ${st.talk[j]?'on':''}" data-a="talk" data-j="${j}"><small>${t[0]}</small><b>${t[1]}</b><span>${t[2]}</span><em>${st.talk[j]?'✓ Vou usar':'Quero usar'}</em></button>`).join('')+'</div><p class="note">Fala, gesto, apontar ou entregar um cartão: tudo isso é comunicação. Não é preciso exigir que ela repita ou olhe nos olhos.</p>';
+ if(s==='combinado'){const P=PR[sc],pi=prio(),L=prioList(),lt=later(),c=st.c;
+  const g=(lbl,arr,key,multi)=>`<div class="grp"><b>${lbl}${!st.touch[key]?' <i class="sugt">sugestão</i>':''}</b>${chips(key,arr,c[key],multi,'cpick')}</div>`;
+  return `<h2>Nosso combinado</h2><p class="help">Uma mudança de cada vez. Deixei sugestões marcadas: toque para mudar.</p>
+  <div class="start"><small>Vamos começar pelo</small><h3>${P[pi].n}</h3><p>${P[pi].r}</p>${L.length>1?`<button class="link dk" data-a="showPrio">Prefere começar por outro?</button>${st.showPrio?chips('prio',L.map(j=>P[j].n),L.indexOf(pi),false,'prio'):''}`:''}</div>
+  ${st.bat===0?`<div class="lowe"><b>Sua bateria está quase vazia</b>Comece pela versão mínima. ${MIN[sc]}</div>`:''}
+  ${lt.length?`<div class="after"><small>Depois, quando fizer sentido</small>${lt.map(j=>`<div class="aft"><b>${P[j].n}</b><span>${P[j].r}</span></div>`).join('')}</div>`:''}
+  ${g('Quando',WHEN,'q')}${g('Com que frequência',FREQ,'f')}${g('Quem participa',WHO,'w',1)}
+  <div class="obsw"><b>O que vamos observar</b><ul>${OBS[sc].map(o=>`<li>${o}</li>`).join('')}</ul></div>
+  <div class="card"><h4>Conta como tentativa quando…</h4><p style="margin:0">${TRY[sc]}</p><p class="note">Se não der para tentar, tudo bem: isso também é registrado, sem contar como falha.</p></div>
+  <div class="ludw"><b>Para preparar, no Lúdico</b><p>Uma história ou cartões visuais ajudam a Manu a ver o que vai acontecer.</p>${LUD[sc].map(t=>`<div class="lud"><span class="ti">${IC[t[0]]}</span><div><b>${t[1]}</b><span>${t[2]}</span></div><button class="${st.lud[t[1]]?'on':''}" data-a="lud" data-k="${t[1]}">${st.lud[t[1]]?'✓ Criado':'Criar no Lúdico'}</button></div>`).join('')}</div>`}
+ if(s==='acompanhar'){const r=st.r,rw=[`do combinado: ${low(PR[sc][prio()].n)}`,'das frases que escolhi','de respirar antes de chamar'];
+  return `<h2>Quer que eu acompanhe com você?</h2><p class="help">Posso te mandar lembretes e, daqui a uma semana, perguntar como foi.</p>
+  <div class="grp"><b>Lembretes</b>${chips('rem',['Sim, quero lembretes','Não, obrigada'],st.rem===null?null:st.rem?0:1,false,'apick')}</div>
+  ${st.rem?`<div class="remb">${[['Lembrar','ro',rw,r.o],['Por quanto tempo','rp',RPER,r.p],['Quando','rf',RFREQ,r.f],['Horário','rh',HORA,r.h],['Por onde','rc',CANAL,r.ch]].map(x=>`<div class="rrow"><b>${x[0]}</b>${chips(x[1],x[2],x[3],false,'apick')}</div>`).join('')}
+  <div class="phonep"><div class="ptop">${CANAL[r.ch]} · Kolo Família</div><div class="pmsg"><small>${HORA[r.h].replace('h',':00')}</small>Oi, Karina! Daqui a pouco é hora da lição. Lembrete ${esc(rw[r.o])}. Você consegue.</div></div></div>`:''}
+  <div class="chatw" style="max-width:none;margin:24px 0 0">${ay('Semana que vem vou te perguntar como está indo, e você me conta com detalhes, para eu registrar aqui os avanços. Isso ajuda a gente a celebrar as pequenas conquistas, que são tão importantes. Pode ser?')}</div>
+  <div style="margin-top:10px">${chips('chk',['Pode ser','Prefiro escolher o dia'],st.chk===null?null:st.chk?0:1,false,'apick')}${st.chk===false?`<div style="margin-top:10px">${chips('chkd',['Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],st.chkDay,false,'apick')}</div>`:''}</div>`}
+ if(s==='pronto'){const P=PR[sc],pi=prio(),c=st.c,lt=later(),tk=TALK[sc].filter((_,j)=>st.talk[j]);const day=st.chk===false?['segunda, 30/11','terça, 1/12','quarta, 2/12','quinta, 3/12','sexta, 4/12','sábado, 5/12'][st.chkDay]:'quarta, 2/12';
+  return `<span class="tag g">Plano ativo</span><h2 style="margin-top:10px">Combinado feito.</h2><p class="help">Agora é experimentar. Uma oportunidade já basta para começar.</p>
+  <div class="pgrid2"><div>
+  <div class="deal"><small>Vamos começar pelo</small><h3>${P[pi].n}</h3><dl><dt>Quando</dt><dd>${WHEN[c.q]}, ${low(FREQ[c.f])}</dd><dt>Quem</dt><dd>${c.w.map(j=>WHO[j]).join(', ')||'Eu'}</dd><dt>Observar</dt><dd>${OBS[sc].join('; ')}</dd><dt>Objetivo</dt><dd>${esc(st.goal==='aj'&&st.txt.goal?st.txt.goal:GOAL[sc][0])}</dd>${lt.length?`<dt>Depois</dt><dd>${lt.map(j=>P[j].n).join(', ')}</dd>`:''}</dl></div>
+  ${tk.length?`<div class="card"><h4>Frases que você escolheu</h4>${tk.map(t=>`<p class="phr"><b>${t[1]}</b><span>${t[0]}</span></p>`).join('')}</div>`:''}
+  ${st.wins.length?`<div class="wins"><h4>Pequenas conquistas</h4>${st.wins.map(w=>`<div class="win"><span class="star">★</span><span>${esc(w)}</span></div>`).join('')}</div>`:''}
+  ${st.log.length?`<div class="card"><h4>O que estamos aprendendo</h4>${st.log.map(l=>`<p class="lg">${l}</p>`).join('')}</div>`:''}
+  <div class="rate"><h4>Como foi esta orientação para você?</h4>${chips('rate',['Me ajudou muito','Ajudou','Ainda não sei','Não ajudou'],st.rate,false,'rate')}${st.rate!==null?`<textarea data-k="t_rate" placeholder="${st.rate<=1?'O que mais ajudou? (opcional)':'O que faltou ou o que ajudaria mais? (opcional)'}">${esc(st.txt.rate||'')}</textarea><p class="note">Obrigada! Isso ajuda a Ayla a cuidar melhor de vocês.</p>`:''}</div>
+  </div><aside>
+  <div class="nextc"><small>Próxima conversa com a Ayla</small><b>${st.weekDone?'Na próxima semana':day[0].toUpperCase()+day.slice(1)}</b><span>Você me conta como foi, e eu registro os avanços.</span><button class="btn yl sm" data-a="toSemana">Contar como foi</button></div>
+  ${st.rem?`<div class="card"><h4>Lembrete ativo</h4><p style="margin:0">${RPER[st.r.p]}, ${low(RFREQ[st.r.f])}, às ${HORA[st.r.h]}, por ${low(CANAL[st.r.ch])}.</p></div>`:''}
+  <div class="ludw"><b>No Lúdico</b>${LUD[sc].map(t=>`<div class="lud"><span class="ti">${IC[t[0]]}</span><div><b>${t[1]}</b></div><button class="${st.lud[t[1]]?'on':''}" data-a="lud" data-k="${t[1]}">${st.lud[t[1]]?'✓ Criado':'Criar'}</button></div>`).join('')}</div>
+  <button class="wab" data-a="wa"><span>${IC.wa}</span>Mandar resumo desta conversa para meu WhatsApp</button>
+  </aside></div>`}
+ if(s==='semana')return vSemana();
+ return ''}
+
+/* ---------- conversa da semana ---------- */
+function vSemana(){const sc=st.scen,W=WEEK[sc],n=PR[sc][prio()].n;
+ if(!st.wk)st.wk={days:W.days.map(x=>x[2]),av:W.av,ap:W.ap.slice(),rep:W.rep,calm:W.calm,bat:1};
+ const k=st.wk;let h='<div class="chatw" style="max-width:none">';
+ h+=ay(`Oi, Karina! Faz uma semana que combinamos o “${esc(n)}”. Me conta com detalhes como foi? Pode ser em áudio. Isso me ajuda a registrar os avanços e a gente celebrar as pequenas conquistas.`);
+ if(st.ws<1)return h+`<div class="comp">${micBtn('wmic')}</div></div>`;
+ h+=me(`<div class="audio">${IC.micw} Áudio de 1:15 · transcrito</div>${W.audio.map(p=>`<p>${esc(p)}</p>`).join('')}`);
+ if(st.ws<2)return h+typing()+'</div>';
+ h+=ay('Que semana! Obrigada por contar com tanto cuidado. Preenchi a ficha do detetive com o que você me disse. Confira e ajuste o que eu tiver entendido diferente.');
+ if(st.ws<3)return h+typing()+'</div>';
+ h+=`<div class="ficha"><div class="fh"><h3>Ficha do detetive</h3><span class="tag y">Semana de 25/11 a 2/12</span></div>
+ <p class="fl">As tentativas</p>${W.days.map((d,j)=>`<div class="drow"><b>${d[0]}</b><span>${esc(d[1])}</span><select data-wk="${j}" aria-label="Resultado de ${d[0]}">${RES.map((x,i)=>`<option value="${i}" ${k.days[j]===i?'selected':''}>${x}</option>`).join('')}</select></div>`).join('')}
+ <p class="fl">Rebobine o melhor momento</p><div class="rb3">${['Antes','Na hora','Depois'].map((x,j)=>`<div><small>${x}</small>${esc(W.rb[j])}</div>`).join('')}</div>
+ <div class="fgrid"><div><p class="fl">Quantos avisos foram precisos?</p>${chips('av',['Um','Dois ou três','Mais de três'],k.av,false,'wpick')}</div><div><p class="fl">Que apoio ela precisou?</p>${chips('ap',APOIO,k.ap,true,'wpick')}</div>
+ <div><p class="fl">Você precisou repetir o pedido?</p>${chips('rep',['Não','Algumas vezes','Muitas vezes'],k.rep,false,'wpick')}</div><div><p class="fl">E por dentro, como você ficou?</p>${chips('calm',['Calma','Mais ou menos','Perdi a paciência'],k.calm,false,'wpick')}</div></div>
+ <p class="fnote">São coisas diferentes: dá para repetir o pedido e continuar calma. E ela pode responder ao primeiro aviso e ainda precisar de ajuda.</p>
+ <p class="fl">E a sua bateria agora?</p>${batRow(k.bat,'wbat')}
+ ${st.ws<4?`<div class="crow"><button class="btn" data-a="wok">Está certo</button></div>`:''}</div>`;
+ if(st.ws<4)return h+'</div>';
+ const helped=k.days.filter(x=>x<=1).length,none=k.days.filter(x=>x===2).length;
+ h+=ay(`<b class="albl">Pequenas conquistas desta semana</b>${W.wins.map(w=>`<div class="win"><span class="star">★</span><span>${esc(w)}</span></div>`).join('')}<p class="soft2">Só registrei o que você me contou. ${helped} ${helped===1?'tentativa ajudou':'tentativas ajudaram'}, pelo menos em parte${none?`, e ${none} não ${none===1?'mudou':'mudaram'} desta vez. Isso também é informação`:''}.</p>`,'wide');
+ if(W.still)h+=ay(`<b class="albl">O que ainda pede atenção</b><p style="margin:0 0 10px">${esc(W.still)}${W.next?` É o próximo elo da cadeia: “${esc(low(SC[W.next].n))}”.`:''}</p>${chips('wn',['Manter o combinado mais uma semana',...(W.next?['Somar o próximo elo num novo plano']:[]),'Ajustar o apoio'],st.wnext,false,'wnext')}`,'wide');
+ return h+`<div class="crow"><button class="btn" data-a="wdone">Voltar ao plano</button></div></div>`}
+
+/* ---------- resumo WhatsApp ---------- */
+function waText(){const sc=st.scen,P=PR[sc],pi=prio(),lt=later(),tk=TALK[sc].filter((_,j)=>st.talk[j]),an=anchors(),c=st.c;
+ const L=[`*Plano da Manu · Hora da lição*`,`Oi, Karina! Aqui está o resumo da nossa conversa. 💛`,``,`*O que descobrimos*`,GOAL[sc][0]+'.',``,`*Vamos começar pelo*`,`${P[pi].n}: ${low(P[pi].r)}`,`${WHEN[c.q]}, ${low(FREQ[c.f])}.`];
+ if(lt.length)L.push('',`*Depois, quando fizer sentido*`,...lt.map(j=>'• '+P[j].n));
+ if(tk.length)L.push('',`*Frases para usar*`,...tk.map(t=>`• ${t[1]} (${low(t[0])})`));
+ L.push('',`*O que observar*`,...OBS[sc].map(o=>'• '+o));
+ if(an.length)L.push('',`*Para lembrar na hora*`,...an.map(a=>`_“${a}”_`));
+ const lu=LUD[sc].filter(t=>st.lud[t[1]]);if(lu.length)L.push('',`*No Lúdico*`,...lu.map(t=>'• '+t[1]));
+ L.push('',`Próxima conversa: ${st.chk===false?['segunda, 30/11','terça, 1/12','quarta, 2/12','quinta, 3/12','sexta, 4/12','sábado, 5/12'][st.chkDay]:'quarta, 2/12'}.`,`🔗 Abrir o plano: kolofamilia.com.br/plano`,``,`Quando quiser, me conta como foi, tira uma dúvida ou conversa comigo sobre qualquer outro assunto. Estou aqui.`);
+ return L.join('\n')}
+const waHtml=t=>esc(t).replace(/\*(.+?)\*/g,'<b>$1</b>').replace(/_(.+?)_/g,'<i>$1</i>').replace(/\n/g,'<br>');
+function waSheet(){return `<div class="wash"><div class="wl"><h3>Resumo para o seu WhatsApp</h3><p class="help">É assim que a mensagem chega. Os pensamentos que você contou não vão no resumo, só o que vocês combinaram.</p><div class="tbtn"><button class="btn yl" data-a="waSend">Mandar para meu WhatsApp</button><button class="btn gh" data-a="waCopy">${st.copied?'✓ Copiado':'Copiar o texto'}</button><button class="btn bk" data-a="sx">Fechar</button></div></div>
+ <div class="wphone"><div class="wtop"><span class="av">K</span><div><b>Kolo Família</b><small>online</small></div></div><div class="wbody"><div class="wmsg">${waHtml(waText())}<small>18:32 ✓✓</small></div></div></div></div>`}
+
+/* ---------- rodapé, render ---------- */
+function foot(){const s=step().id;if(s==='chat'||s==='semana')return '';let lbl='Continuar',dis=false,alt='';
+ if(s==='abertura')lbl='Vamos lá';
+ if(s==='situacao'&&!(st.a.situacao||[]).length)dis=true;
+ if(['detalhe','voce','reacao','potencias','forcas','entende'].includes(s)&&!(st.a[s]||[]).length&&!Object.values(st.x[s]||{}).some(Boolean))lbl='Pular por agora';
+ if(s==='olharAdulto'||s==='olharCrianca'){const k=s==='olharAdulto'?'ad':'cr';if(![0,1,2].some(j=>st.h[k+j]))lbl='Pular por agora'}
+ if(s==='sintese'){lbl='Está certo';alt='<button class="btn gh" data-a="jump" data-k="situacao">Quero corrigir</button>'}
+ if(s==='propostas'){dis=!PR[st.scen].some((p,j)=>st.p[j]==='sim'||st.p[j]==='adapt');lbl='Continuar'}
+ if(s==='conversar')lbl=Object.values(st.talk).some(Boolean)?'Continuar':'Pular por agora';
+ if(s==='combinado')lbl='Confirmar combinado';
+ if(s==='acompanhar'){lbl='Ativar o plano';dis=st.rem===null||st.chk===null}
+ if(s==='pronto')return `<div class="foot"><div class="fin"><span class="sp"></span><button class="btn yl" data-a="wa">Resumo no WhatsApp</button><button class="btn" data-a="toChat">Voltar para a conversa</button></div></div>`;
+ return `<div class="foot"><div class="fin"><button class="btn bk" data-a="back">← Voltar</button><span class="sp"></span>${alt}<button class="btn" data-a="next" ${dis?'disabled':''}>${lbl}</button></div></div>`}
+function render(keep){const y=keep?window.scrollY:0,s=step().id;
+ const H=s==='chat'?`<div class="head"><div class="hin"><div class="eyebrow">AYLA</div><div class="hrow"><h1>Oi, Karina. <em>O que está pesando hoje?</em></h1></div></div></div>`:planHead();
+ app.innerHTML=bar()+H+`<main><div class="col ${s==='chat'?'cc':''}">${s==='chat'?vChat():body()}</div></main>`+foot();
+ if(st.pause)app.innerHTML+=`<div class="ov"><div class="sheet"><span class="tag y">Pausado</span><h2>Nada se perde</h2><p class="help">Seu plano fica guardado. Quando voltar, começamos exatamente daqui.</p><div class="tbtn"><button class="btn" data-a="resume">Continuar agora</button><button class="btn gh" data-a="toChat">Ir para a conversa</button></div></div></div>`;
+ if(st.sheet==='wa')app.innerHTML+=`<div class="ov"><div class="sheet big">${waSheet()}</div></div>`;
+ if(st.toast)app.innerHTML+=`<div class="ov"><div class="sheet"><h3>${st.toast[0]}</h3><p class="help">${st.toast[1]}</p><button class="btn" data-a="tx">Ok</button></div></div>`;
+ window.scrollTo(0,y);side();tick()}
+let timer=null;
+function tick(){clearTimeout(timer);const s=step().id;
+ if(s==='chat'&&st.sent&&st.rs<3&&!(custom()&&st.rs>=2&&!st.more))timer=setTimeout(()=>{st.rs++;render(1);toBottom()},st.rs===0?1500:1100);
+ if(s==='chat'&&st.postWait)timer=setTimeout(()=>{st.postWait=false;const q=st.postQ;st.postQ=null;postSay(q[0]);render(1);toBottom()},900);
+ if(s==='semana'&&st.ws>=1&&st.ws<3)timer=setTimeout(()=>{st.ws++;render(1);toBottom()},1200)}
+function side(){let m='',ph=null;STEPS.forEach((z,j)=>{if(z.ph!==ph){ph=z.ph;m+=`<li class="mph">${ph<0?'Entrada':PH[ph]}</li>`}m+=`<li><button class="${j===st.i?'cur':j<st.i?'dn':''}" data-p="go" data-j="${j}">${z.l}</button></li>`});
+ proto.innerHTML=`<button data-p="t">Protótipo v5 ${st.panel?'▾':'▴'}</button>`+(st.panel?`<div class="panel"><h5>Cenário da hora da lição</h5><div class="pbtns">${Object.keys(SC).map(k=>`<button class="${st.scen===k?'on':''}" data-p="sc" data-k="${k}"><b>${k} · ${SC[k].n}</b>${SC[k].d}</button>`).join('')}</div><h5>Relato no áudio</h5><div class="pbtns two"><button class="${st.v==='full'?'on':''}" data-p="rel" data-k="full"><b>Completo</b></button><button class="${st.v==='short'?'on':''}" data-p="rel" data-k="short"><b>Curto</b></button></div><h5>Ir para</h5><ul class="map">${m}</ul><div class="pbtns"><button data-p="week"><b>Avançar uma semana</b>Chega a conversa da Ayla.</button></div><button class="btn gh sm" data-p="reset">Recomeçar</button></div>`:'')}
+function fillTo(j,sc){const pn=st.panel,v=st.v;sc=sc||st.scen;st=fresh(v);st.panel=pn;st.fromMic=true;st.home=RELATO[v].join('\n');st.sent=true;st.rs=3;
+ st.sel=v==='short'?['parar']:{A:['parar','comecar','energia'],B:['comecar','manter','junto'],C:['energia','grito']}[sc];st.selDone=true;st.scen=v==='short'?'A':sc;sc=st.scen;st.a.situacao=[['A','B','C'].indexOf(sc)];st.invite='plan';
+ if(j>=4){['detalhe','voce','reacao'].forEach(k=>st.a[k]=Q[k](sc).a.p.slice());st.bat=1}
+ if(j>=9){st.a.potencias=[0,2];st.a.forcas=[0,1];st.h.ad0='sim';st.hs.ad0=3;st.h.cr1='sim';st.hs.cr1=3;st.goal='sim'}
+ if(j>=13){st.p[0]='sim';st.p[1]='sim'}
+ if(j>=15){st.talk[0]=true;st.talk[2]=true}
+ if(j>=17){st.rem=true;st.chk=true;st.planOn=true;st.plans=1}
+ st.i=j;window.scrollTo(0,0);render()}
+function weekLog(){const W=WEEK[st.scen],k=st.wk;if(!k)return;const n=st.log.length+1;
+ st.log.unshift(`<b>Semana ${n}</b> · ${esc(W.days.map((d,j)=>`${d[0]}: ${low(d[1])}, ${low(RES[k.days[j]])}`).join('; '))}. Avisos: ${['um','dois ou três','mais de três'][k.av]}. Apoio: ${esc(k.ap.map(j=>low(APOIO[j])).join(', ')||'nenhum')}.`);
+ st.wins=W.wins.slice()}
+function resetPlan(){Object.assign(st,{a:{},x:{},txt:{},heard:{},h:{},hs:{},bat:null,perf:{},goal:null,p:{},open:{},talk:{},prioOv:null,showPrio:false,c:{q:0,f:0,w:[0]},touch:{},rem:null,chk:null,rate:null,lud:{},ws:0,wk:null,wins:[],log:[],weekDone:false})}
+
+app.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const a=t.dataset.a,k=t.dataset.k,j=+t.dataset.j;
+ if(a==='hmic'){st.rec='hmic';render(1);setTimeout(()=>{st.rec=null;st.fromMic=true;st.home=RELATO[st.v].join('\n');render(1)},1600);return}
+ if(a==='hsend'){st.sent=true;st.rs=0;return render()}
+ if(a==='prompt'){st.addDraft=(st.addDraft?st.addDraft+' ':'')+k+' ';return render(1)}
+ if(a==='addsend'){if(st.addDraft.trim())st.add=st.addDraft;st.more=true;render(1);return toBottom()}
+ if(a==='skipmore'){st.more=true;render(1);return toBottom()}
+ if(a==='inv'){st.inv=st.inv.includes(k)?st.inv.filter(x=>x!==k):[...st.inv,k];return render(1)}
+ if(a==='invok'){st.invDone=true;render(1);return toBottom()}
+ if(a==='invns'){st.inv=[];st.invDone=true;render(1);return toBottom()}
+ if(a==='sel'){if(st.sel.includes(k))st.sel=st.sel.filter(x=>x!==k);else if(st.sel.length<3)st.sel.push(k);return render(1)}
+ if(a==='seldone'){st.selDone=true;st.scen=scFromSel();st.a.situacao=[['A','B','C'].indexOf(st.scen)];render(1);return toBottom()}
+ if(a==='mkplan'){st.invite='plan';return go(1)}
+ if(a==='later'){st.invite='later';st.post.push({w:'ay',h:'Claro. Pode me contar mais quando quiser, ou me perguntar o que precisar. O convite para o plano fica aqui.'});render(1);return toBottom()}
+ if(a==='post'){if(k==='wa'){st.sheet='wa';return render(1)}if(k==='toComb')return go(STEPS.findIndex(z=>z.id==='combinado'));
+  st.post.push({w:'me',h:esc(t.textContent)});st.postPick=null;
+  if(k==='plan'){postSay('plan');st.invite='plan';render(1);return setTimeout(()=>go(1),900)}
+  if(k&&k.startsWith('np:')){const d=k.slice(3);resetPlan();st.sel=[d];st.scen=DS[d].sc;st.a.situacao=[['A','B','C'].indexOf(st.scen)];st.plans=2;return go(1)}
+  st.postWait=true;st.postQ=[k];render(1);return toBottom()}
+ if(a==='psend'){if(!st.draft.trim())return;st.post.push({w:'me',h:esc(st.draft)});st.draft='';st.postWait=true;st.postQ=['typedR'];st.postPick=null;render(1);return toBottom()}
+ if(a==='pmic'){st.rec='pmic';render(1);setTimeout(()=>{st.rec=null;st.draft='Fiquei com medo de ela chorar quando eu mostrar a ampulheta. Pode acontecer?';render(1)},1500);return}
+ if(a==='toChat'){if(st.i>0&&st.planOn&&!st.postInit){st.postInit=true;st.post.push({w:'ay',h:'Pronto, Karina! O plano da Manu está ativo. Estou aqui se você quiser tirar uma dúvida, pedir outra ideia ou conversar sobre outra coisa.'})}return go(0)}
+ if(a==='toPlanNav'){return go(st.planOn?STEPS.findIndex(z=>z.id==='pronto'):st.invite==='plan'?Math.max(1,st.i):st.i)}
+ if(a==='toPronto')return go(STEPS.findIndex(z=>z.id==='pronto'));
+ if(a==='next'){const s=step().id;if(s==='acompanhar'){st.planOn=true;st.plans=Math.max(st.plans,1)}return go(Math.min(st.i+1,STEPS.length-1))}
+ if(a==='back'){return go(Math.max(0,st.i-1))}
+ if(a==='jump')return go(STEPS.findIndex(z=>z.id===k));
+ if(a==='pause'){st.pause=true;return render(1)}
+ if(a==='resume'){st.pause=false;return render(1)}
+ if(a==='opt'){let cur=st.a[k]||[];if(t.dataset.m==='1')cur=cur.includes(j)?cur.filter(x=>x!==j):[...cur,j];else cur=[j];st.a[k]=cur;if(st.x[k]){st.x[k].ns=0;st.x[k].nh=0}
+  if(k==='situacao'){const ns=['A','B','C'][j];if(ns!==st.scen){st.scen=ns;['detalhe','voce','reacao'].forEach(q=>{delete st.a[q];delete st.heard[q]});st.h={};st.hs={};st.p={};st.talk={};st.prioOv=null}}return render(1)}
+ if(a==='x'){const v=t.dataset.v;st.x[k]=st.x[k]||{};st.x[k][v]=!st.x[k][v];if(v!=='cp'&&st.x[k][v]){st.a[k]=[];st.x[k][v==='ns'?'nh':'ns']=0}return render(1)}
+ if(a.startsWith('m_')||(a==='wmic')){}
+ if(a==='hy'){const v=t.dataset.v;st.h[k]=st.h[k]===v?null:v;st.hs[k]=0;return render(1)}
+ if(a==='hstep'){st.hs[k]=Math.max(0,Math.min(3,(st.hs[k]||0)+j));return render(1)}
+ if(a==='perf'){st.perf[j]=st.perf[j]===t.dataset.v?null:t.dataset.v;return render(1)}
+ if(a==='bat'){st.bat=j;return render(1)}
+ if(a==='goal'){st.goal=t.dataset.v;return render(1)}
+ if(a==='open'){st.open[j]=!st.open[j];return render(1)}
+ if(a==='prop'){st.p[j]=st.p[j]===t.dataset.v?null:t.dataset.v;return render(1)}
+ if(a==='talk'){st.talk[j]=!st.talk[j];return render(1)}
+ if(a==='showPrio'){st.showPrio=!st.showPrio;return render(1)}
+ if(a==='prio'){st.prioOv=prioList()[j];st.showPrio=false;return render(1)}
+ if(a==='cpick'){st.touch[k]=1;if(k==='w'){const c=st.c.w;st.c.w=c.includes(j)?c.filter(x=>x!==j):[...c,j]}else st.c[k]=j;return render(1)}
+ if(a==='lud'){st.lud[k]=true;st.toast=['Criado no Lúdico',`“${k}” ficou pronto no Lúdico, já com o avatar e o jeito da Manu. Você encontra lá e no resumo do plano.`];return render(1)}
+ if(a==='apick'){if(k==='rem')st.rem=j===0;else if(k==='chk')st.chk=j===0;else if(k==='chkd')st.chkDay=j;else st.r[{ro:'o',rp:'p',rf:'f',rh:'h',rc:'ch'}[k]]=j;return render(1)}
+ if(a==='rate'){st.rate=j;return render(1)}
+ if(a==='wa'){st.sheet='wa';st.copied=false;return render(1)}
+ if(a==='waCopy'){try{navigator.clipboard.writeText(waText()).then(()=>{st.copied=true;render(1)}).catch(()=>{})}catch(err){}return}
+ if(a==='waSend'){st.sheet=null;st.toast=['Resumo a caminho','Na versão real, o resumo chega no seu WhatsApp em instantes, com o link para abrir o plano.'];return render(1)}
+ if(a==='sx'){st.sheet=null;return render(1)}
+ if(a==='toSemana'){st.ws=0;st.wk=null;st.wnext=null;return go(STEPS.findIndex(z=>z.id==='semana'))}
+ if(a==='wbat'){st.wk.bat=j;return render(1)}
+ if(a==='wpick'){if(k==='ap'){const c=st.wk.ap;st.wk.ap=c.includes(j)?c.filter(x=>x!==j):[...c,j]}else st.wk[k]=j;return render(1)}
+ if(a==='wok'){st.ws=4;render(1);return toBottom()}
+ if(a==='wnext'){st.wnext=j;return render(1)}
+ if(a==='wdone'){weekLog();st.weekDone=true;return go(STEPS.findIndex(z=>z.id==='pronto'))}
+ if(a==='tx'){st.toast=null;return render(1)}
+});
+/* microfone das perguntas e da semana */
+app.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
+ if(a.startsWith('m_')){const k=a.slice(2),sc=st.scen;st.rec=a;render(1);setTimeout(()=>{const q=k==='entende'?Q.entende():Q[k](sc);st.a[k]=q.a.p.slice();st.heard[k]=q.a.t;st.rec=null;if(k==='situacao'){}render(1)},1500)}
+ if(a==='wmic'){st.rec='wmic';render(1);setTimeout(()=>{st.rec=null;st.ws=1;render(1);toBottom()},1500)}});
+app.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;
+ if(k==='home'){st.home=v;st.fromMic=false;const b=app.querySelector('[data-a="hsend"]');if(b)b.disabled=!v.trim();return}
+ if(k==='draft'){st.draft=v;return}if(k==='addDraft'){st.addDraft=v;return}
+ if(k.startsWith('t_'))st.txt[k.slice(2)]=v});
+app.addEventListener('change',e=>{const el=e.target;if(el.dataset.wk!==undefined){st.wk.days[+el.dataset.wk]=+el.value;render(1)}});
+proto.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=b.dataset.p;
+ if(p==='t'){st.panel=!st.panel;return side()}
+ if(p==='sc')return fillTo(Math.max(st.i,3),b.dataset.k);
+ if(p==='rel'){const pn=st.panel;st=fresh(b.dataset.k);st.panel=pn;return render()}
+ if(p==='go'){const j=+b.dataset.j;if(j===0){st.i=0;return render()}return fillTo(j)}
+ if(p==='week'){if(!st.planOn)fillTo(17);st.ws=0;st.wk=null;return go(STEPS.findIndex(z=>z.id==='semana'))}
+ if(p==='reset'){const pn=st.panel,v=st.v;st=fresh(v);st.panel=pn;return render()}});
+render();
+
+}
+</script>
+</body>
+</html>

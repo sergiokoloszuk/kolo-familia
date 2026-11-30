@@ -1,0 +1,131 @@
+{
+  "branch": "codex/admin-trafego-previa-20261130",
+  "base": "5a9bc579ef273a6e8e70d9863023e05ee688c7da",
+  "arquivos": [
+    {
+      "path": "apps/web/src/app/(app)/dashboards/comportamento/page.tsx",
+      "sha256": "0ca644275faee39bf6a5a0b1f5df8536c0c6d31a575b21c214cf040ba81cc141",
+      "bytes": 4935,
+      "origem": "dashboard-demo-20261201; ver inventario antes"
+    },
+    {
+      "path": "apps/web/src/app/admin/comportamento/page.tsx",
+      "sha256": "e6949a395680b313d9bc361768ba77ff78ba851a52b38bb910d0ab1ca95c2c08",
+      "bytes": 7730,
+      "origem": "dashboard-demo-20261201; ver inventario antes"
+    },
+    {
+      "path": "apps/web/src/app/admin/uso-api/page.tsx",
+      "sha256": "8132cc8434ab2794e0185e108eb03be6b6b96575f9fef8a4825ba294b7ba7029",
+      "bytes": 20089,
+      "origem": "dashboard-demo-20261201; ver inventario antes"
+    },
+    {
+      "path": "apps/web/src/lib/analytics/dashboard.ts",
+      "sha256": "11ce152e51fce4113208bd25467507f3ca4d72ade389cd98cbe6049324e04a26",
+      "bytes": 18343,
+      "origem": "dashboard-demo-20261201; ver inventario antes"
+    },
+    {
+      "path": "apps/web/src/lib/analytics/uso-comportamento-admin.ts",
+      "sha256": "0828f2689423281ca115d150c6b5053b2eb08547fc6478c9100be48d516db5cf",
+      "bytes": 3083,
+      "origem": "dashboard-demo-20261201; ver inventario antes"
+    },
+    {
+      "path": "apps/web/src/lib/analytics/uso-custos-admin.ts",
+      "sha256": "252c288b62d05c5ef5527e15b6eb0ab6ffc4b5b7028aa2796b7a0ee932f157ba",
+      "bytes": 4521,
+      "origem": "dashboard-demo-20261201; ver inventario antes"
+    },
+    {
+      "path": "apps/web/src/lib/analytics/uso-admin.test.ts",
+      "sha256": "1e5cab9f0a828ae3797e66c812a6ec9d429414c9add4832650a47a200fabd828",
+      "bytes": 3346,
+      "origem": "dashboard-demo-20261201; ver inventario antes"
+    },
+    {
+      "path": "apps/web/src/lib/analytics/comportamento-preview.test.ts",
+      "sha256": "5a5d969bbde4e5db8ec592d0ad41a2468f4ce155b985f57bdc2f1db87594c2fe",
+      "bytes": 2771,
+      "origem": "dashboard-demo-20261201; ver inventario antes"
+    },
+    {
+      "path": "apps/web/src/lib/analytics/comportamento-paginas.test.ts",
+      "sha256": "c50dfb0130cf20b0975c0e32db5d58a412bf331b176d69bbf73326d3f9ff7306",
+      "bytes": 3024,
+      "origem": "dashboard-demo-20261201; ver inventario antes"
+    },
+    {
+      "path": "apps/web/src/lib/analytics/custos-preview.test.ts",
+      "sha256": "cd6955ad379786b443f0ed2c374f69209d50ab6a4857316cfc4351b5574d71d7",
+      "bytes": 1944,
+      "origem": "dashboard-demo-20261201; ver inventario antes"
+    },
+    {
+      "path": "apps/web/src/lib/analytics/uso-contagens-preview.test.ts",
+      "sha256": "c0e54ad87c51c30fd6186924d2854d56738e73f310ead75b6ecbe31b29bc8b1e",
+      "bytes": 2332,
+      "origem": "dashboard-demo-20261201; ver inventario antes"
+    },
+    {
+      "path": "apps/web/src/app/(app)/dashboards/crm/page.tsx",
+      "sha256": "2822ee070711565b7e4a9064807a2f48b33afb2d6997324d8b53fa7f62068cf1",
+      "bytes": 2358,
+      "origem": "dashboard-demo-20261201; ver inventario antes"
+    },
+    {
+      "path": "apps/web/src/app/(app)/dashboards/publico/page.tsx",
+      "sha256": "8fd0089a793e7cfae181b1def8a27a51f60cfb319001fa00ded6afe7c54eb28d",
+      "bytes": 7200,
+      "origem": "dashboard-demo-20261201; ver inventario antes"
+    },
+    {
+      "path": "apps/web/src/lib/analytics/rotulos-trafego.ts",
+      "sha256": "36775352610bc0b068a685a95a74d70cae9bb09e1600553561fb97d23f1b387f",
+      "bytes": 1302,
+      "origem": "dashboard-demo-20261201; ver inventario antes"
+    },
+    {
+      "path": "apps/web/src/lib/analytics/demo-conversao.ts",
+      "sha256": "1cd004c10c8ca6f4fb93ebad9f44572121cdc6c75a7af0c0036e94756ce29141",
+      "bytes": 2412,
+      "origem": "dashboard-demo-20261201; ver inventario antes"
+    },
+    {
+      "path": "apps/web/src/lib/analytics/publico.ts",
+      "sha256": "6d00db21c303a0a02724a4f4ebec33ba0a0c9212bd9dffea7a32692ebdaa8f50",
+      "bytes": 10426,
+      "origem": "dashboard-demo-20261201; ver inventario antes"
+    },
+    {
+      "path": "apps/web/src/lib/analytics/jornada.ts",
+      "sha256": "8c2d63dd3b6e64b6af12c0548185f4140664575d6dcc564051029d64f5318d66",
+      "bytes": 34913,
+      "origem": "dashboard-demo-20261201; ver inventario antes"
+    },
+    {
+      "path": "apps/web/src/lib/analytics/demo-conversao.test.ts",
+      "sha256": "1db1109767697eccb3e12980ea6d89607a6536586888b89cd4e32c56f12ac820",
+      "bytes": 2978,
+      "origem": "dashboard-demo-20261201; ver inventario antes"
+    },
+    {
+      "path": "apps/web/src/lib/analytics/crm-agregado-preview.test.ts",
+      "sha256": "565fb7b0de944d6b14819d2037ad912eb87e7971c5cda186e618b1e9efcb2925",
+      "bytes": 3151,
+      "origem": "teste focal novo"
+    },
+    {
+      "path": "apps/web/src/lib/analytics/publico-planos-preview.test.ts",
+      "sha256": "82d6ec92002dd5ba5c27cef93f7c5af6b2a5df2f1f049441c4fa114f67c624cf",
+      "bytes": 2738,
+      "origem": "teste focal novo"
+    }
+  ],
+  "tabs": "sem diferenca; nao copiado",
+  "ajustes_integracao": [
+    "tipar vazios de family_profiles/beta_invite_uses sem alterar consultas",
+    "assinatura PageProps compativel com Next 16; teste chama pagina com props"
+  ]
+}
