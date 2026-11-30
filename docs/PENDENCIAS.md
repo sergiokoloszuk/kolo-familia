@@ -259,6 +259,8 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-230](#pend-230) | Confirmações sociais reabrem orientação e alongam a conversa | P1 | PUBLICADA · PROVA NATURAL PENDENTE |
 | [PEND-231](#pend-231) | Condução adaptativa no WhatsApp: descobrir possibilidades, perguntar o mínimo e aprender com o retorno | P1 | PENDENTE — missão de desenho; nenhuma oferta nova ou cadência de avaliação implementada |
 | [PEND-244](#pend-244) | Cargos do Admin são apenas rótulos e não limitam o acesso | P1 | MEDIDA EM PRODUÇÃO · NÃO CORRIGIDA |
+| [PEND-245](#pend-245) | Black Friday permite segundo checkout, avisa assinante como se não houvesse cobrança e trata Invoice de R$ 0 como pagamento | P0 | CORRIGIDA LOCALMENTE · PUBLICAÇÃO E PROVA EM PRODUÇÃO PENDENTES |
+| [PEND-246](#pend-246) | Decidir se R$ 39,90 vira o preço oficial depois da Black Friday | P1 | DECISÃO DE PRODUTO PENDENTE · ASSINATURAS JÁ CONTRATADAS PRESERVADAS |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -11224,7 +11226,59 @@ STATUS: **MEDIDA EM PRODUÇÃO · NÃO CORRIGIDA** · Aberta em: 2026-11-01
 
 ---
 
-**Proximo ID livre: PEND-245. *(PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+### PEND-245
+**Black Friday permite segundo checkout, avisa assinante como se não houvesse cobrança e trata Invoice de R$ 0 como pagamento**
+Bloco: **G · Comercial / cobrança** · Prioridade: **P0**
+STATUS: **CORRIGIDA LOCALMENTE · PUBLICAÇÃO E PROVA EM PRODUÇÃO PENDENTES** · Aberta em: 2026-11-11
+
+- **Causa raiz:** o checkout só olhava o preço e os dados fiscais; a tela usava
+  `status !== 'active'`, embora a assinatura promocional permaneça `trialing`;
+  a RPC reabria a reserva após 30 minutos sem conferir
+  `checkout_concluido_em`; o cron D-1/D-0 filtrava apenas `status='trialing'`;
+  e `invoice.payment_succeeded` tratava `amount_paid=0` como dinheiro.
+- **Baseline agregado de produção (11/11/2026 14:08, America/Sao_Paulo; somente
+  leitura, sem PII):** 15 participantes; 0 assinaturas promocionais não
+  terminais; 0 famílias/clientes com mais de uma assinatura; 0 avisos D-1/D-0
+  após assinatura; 0 alertas fiscais, inclusive de valor zero. A classe de
+  falha existia, mas nenhuma família estava afetada na fotografia.
+- **Correção local:** a porta única de checkout e a Server Action recusam
+  assinatura existente ou checkout promocional concluído; a UI oculta nova
+  contratação enquanto há assinatura não terminal; a migração 0100 impede a
+  RPC de reabrir checkout concluído ou conta já vinculada; D-1/D-0 filtram o
+  vínculo e `sendTrial` reconfere imediatamente antes do envio; Invoice com
+  `amount_paid <= 0` só deixa rastro e não ativa acesso nem cria alerta fiscal.
+- **Caso legítimo preservado:** assinatura `canceled` pode contratar novamente
+  pelo preço vigente; o checkout promocional concluído não pode reutilizar a
+  mesma oferta. A migração não remove nem reescreve dados históricos.
+- **Prova local até aqui:** 65/65 testes dirigidos e typecheck sem erro. Ainda
+  faltam suíte relacionada/completa, build, revisão integral do diff, CI,
+  aplicação da migração 0100, SHA servido e smoke seguro em Stripe Test Mode.
+- **Critério de conclusão:** PR integrada; migração aplicada; build/CI verdes;
+  checkout repetido recusado; assinante não recebe D-1/D-0; Invoice de R$ 0 não
+  altera acesso nem fila fiscal; primeira contratação real monitorada; nenhum
+  WhatsApp ou cobrança disparado por QA.
+
+---
+
+### PEND-246
+**Decidir se R$ 39,90 vira o preço oficial depois da Black Friday**
+Bloco: **G · Comercial / preço** · Prioridade: **P1**
+STATUS: **DECISÃO DE PRODUTO PENDENTE · ASSINATURAS JÁ CONTRATADAS PRESERVADAS** · Aberta em: 2026-11-11
+
+- **O que já está garantido:** quem contratou a Black Friday usa o Price mensal
+  recorrente de R$ 39,90 sem `cancel_at`, troca agendada ou retorno automático
+  ao preço normal. Encerrar a janela comercial não muda essas assinaturas.
+- **O que exige decisão:** manter R$ 39,90 também para novas famílias depois da
+  campanha transforma a promoção em preço oficial. Checkout, página de preços,
+  tela de assinatura, Ayla, espelho/health do Stripe e comunicação precisam
+  virar juntos; não basta prolongar a data da campanha.
+- **Critério de conclusão:** Karina decide manter ou encerrar; se mantiver, uma
+  frente própria troca a fonte oficial de preço, testa os dois canais, prova o
+  Price servido e publica a comunicação sem alterar contratos já existentes.
+
+---
+
+**Proximo ID livre: PEND-247. *(PEND-245 registra a remediação crítica da Black Friday; PEND-246 registra a decisão de preço pós-campanha; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.
