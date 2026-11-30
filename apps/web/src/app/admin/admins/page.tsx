@@ -9,18 +9,13 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { requireAdmin } from "@/lib/auth/require-admin";
+import { rotuloCargo } from "@/lib/auth/cargo-admin";
 import { createServiceRoleClient } from "@/lib/supabase/server";
 import { AddAdminForm } from "./admin-form";
 import { AdminRow } from "./admin-row";
 
-const ROLE_LABEL: Record<string, string> = {
-  admin_geral: "Geral",
-  admin_conteudo: "Conteúdo",
-  admin_suporte: "Suporte",
-};
-
 export default async function AdminAdminsPage() {
-  const { user: currentUser } = await requireAdmin();
+  const { user: currentUser, role } = await requireAdmin();
   const admin = createServiceRoleClient();
 
   const { data: acessos } = await admin
@@ -49,10 +44,20 @@ export default async function AdminAdminsPage() {
       <header>
         <h1 className="font-heading text-2xl font-semibold tracking-tight">Admins</h1>
         <p className="text-sm text-muted-foreground">
-          Quem tem acesso ao painel administrativo. Cargos: Geral (tudo),
-          Conteúdo (aulas, trilhas, skills, boas práticas), Suporte (leitura
-          + observabilidade).
+          Quem tem acesso ao painel. Seu cargo nesta sessão: {rotuloCargo(role)}.
+          O nome do cargo identifica a pessoa. Suporte, Conteúdo e Geral entram
+          nas mesmas páginas enquanto a limitação por cargo não estiver no
+          servidor (PEND-244).
         </p>
+        {(() => {
+          const eu = (acessos ?? []).find((a) => a.user_id === currentUser.id);
+          if (!eu || rotuloCargo(eu.role as string) === rotuloCargo(role)) return null;
+          return (
+            <p role="alert" className="mt-2 text-sm">
+              O cargo da sessão ({rotuloCargo(role)}) não é o cargo gravado na lista ({rotuloCargo(eu.role as string)}).
+            </p>
+          );
+        })()}
       </header>
 
       <Card>
@@ -104,7 +109,7 @@ export default async function AdminAdminsPage() {
                       />
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      Cargo: {ROLE_LABEL[a.role as string] ?? a.role}
+                      Cargo: {rotuloCargo(a.role as string)}
                       {" · criado em "}
                       {format(new Date(a.created_at as string), "dd/MM/yyyy", {
                         locale: ptBR,

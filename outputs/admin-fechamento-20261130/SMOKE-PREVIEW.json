@@ -1,0 +1,43 @@
+{
+  "commit": "23a9fe347347a259db39f05ae008a3973f47993d",
+  "deployment": "EvRKagvLAAmokua2oif9MRpYCWEq",
+  "url": "https://kolo-familia-qubyqj94j-kolo-familia.vercel.app",
+  "ambiente": "Preview",
+  "banco_teste": "bufljbmabfknzynvgoti",
+  "login_qa": "confirmado com conta ficticia existente; nenhum token no relatorio",
+  "magic_link": "/auth/wa?k=[omitido]",
+  "admin_abertura_ms": [
+    3816,
+    2467,
+    2508
+  ],
+  "admin_abertura_limitacoes": "3 amostras autenticadas, navegacao ate titulo visivel, inclui automacao, nao separa TTFB",
+  "comportamento_com_QA": {
+    "familias": 1,
+    "ativas_7d": 1,
+    "conversas_web": 7,
+    "rotinas": 6,
+    "meditacoes": 1,
+    "planos_v51": 2,
+    "combinados": 1
+  },
+  "comportamento_sem_QA": "contagens zero; recorte declarado explicitamente",
+  "uso_api": {
+    "meditacao": true,
+    "whatsapp": true,
+    "demo": true,
+    "simulador": true,
+    "origem_sem_confirmacao": true,
+    "sem_orcamento": true,
+    "alerta_80": "confirmado depois no Preview: budget ficticio OpenAI USD1 no mes, alerta visivel; sem alteracao de cobranca"
+  },
+  "bypass_global": "removido; lista vazia conferida",
+  "env_local_deploy": "removido, ausencia conferida; conteudo nao foi aberto",
+  "share": "link especifico autorizado; revogacao manual; valor omitido",
+  "producao": "sem novo deploy, sem alteracao de dados familiares, Stripe ou webhooks",
+  "ressalvas": [
+    "Menu Admin desta base ainda e a versao anterior; menu agrupado da fonte nao entrou nos 20 arquivos. Reconciliar sem alegar que esta pronto.",
+    "7 skills provisorias, zero BPs ativas observadas no banco de Preview; nao afirmar que nova demo usa o acervo completo.",
+    "Demo /nova-home/demonstracao ainda nao esta neste commit."
+  ]
+}
