@@ -54,6 +54,20 @@ vi.mock("@/lib/auth/require-user", () => ({ loadFamilyContext: async () => ({ su
 vi.mock("@/components/video-guia", () => ({ VideoAjuda: () => null }));
 vi.mock("@/lib/analytics/track", () => ({ trackFeature: () => { throw Error("Analytics externo fora da prova"); } }));
 
+// A listagem JSONB tem suíte própria. Aqui o oráculo é a identidade na porta real do Plano.
+vi.mock("@/lib/plano-v51/repositorio", async () => ({
+  ...await vi.importActual<typeof import("@/lib/plano-v51/repositorio")>("@/lib/plano-v51/repositorio"),
+  listarPlanosV51: vi.fn(async () => []),
+}));
+
+function criancasSelecionadas(html: string): string[] {
+  const grupo = html.match(/<div[^>]*aria-label="Escolha a criança"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+  expect(grupo, "seletor real do Plano presente").toBeDefined();
+  return [...grupo!.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)]
+    .filter(m => m[1].includes('aria-pressed="true"'))
+    .map(m => m[2].replace(/<span>[\s\S]*?<\/span>/, "").replace(/<[^>]+>/g, "").trim());
+}
+
 const { criarConversa } = await import("./actions");
 const { ConversarForm } = await import("./conversar-form");
 const { default: EstrategiasPage } = await import("../estrategias/page");
@@ -78,30 +92,30 @@ beforeEach(() => {
 describe("entrada Web pelo chamador real Estratégias", () => {
   it("dois membros e nenhum contexto explícito não entram como primeiro filho", async () => {
     const html = renderToStaticMarkup(await EstrategiasPage({ searchParams: Promise.resolve({}) }));
-    expect(html).not.toContain(`value="${a}" selected=""`);
-    expect(html).toContain('value="" disabled="" selected=""');
+    expect(criancasSelecionadas(html)).toEqual([]);
+    expect(html).toContain("Escolha a criança para começar.");
   });
   it("cookie inválido não escolhe o primeiro filho", async () => {
     estado.cookieId = novoId("cookie-antigo");
     const html = renderToStaticMarkup(await EstrategiasPage({ searchParams: Promise.resolve({}) }));
-    expect(html).not.toContain(`value="${a}" selected=""`);
-    expect(html).toContain('value="" disabled="" selected=""');
+    expect(criancasSelecionadas(html)).toEqual([]);
+    expect(html).toContain("Escolha a criança para começar.");
   });
   it("cookie de membro válido continua sendo contexto explícito", async () => {
     estado.cookieId = b;
     const html = renderToStaticMarkup(await EstrategiasPage({ searchParams: Promise.resolve({}) }));
-    expect(html).toContain(`value="${b}" selected=""`);
+    expect(criancasSelecionadas(html)).toEqual(["Cais"]);
   });
   it("deep link válido vence o cookie de outro membro", async () => {
     estado.cookieId = a;
     const html = renderToStaticMarkup(await EstrategiasPage({ searchParams: Promise.resolve({ membro: b }) }));
-    expect(html).toContain(`value="${b}" selected=""`);
-    expect(html).not.toContain(`value="${a}" selected=""`);
+    expect(criancasSelecionadas(html)).toEqual(["Cais"]);
+    expect(html).not.toContain("Conversando sobre Brisa.");
   });
   it("membro único sem contexto continua legítimo no chamador real", async () => {
     estado.db!.linhas("membros_atipicos").splice(1);
     const html = renderToStaticMarkup(await EstrategiasPage({ searchParams: Promise.resolve({}) }));
-    expect(html).toContain(`value="${a}" selected=""`);
+    expect(criancasSelecionadas(html)).toEqual(["Brisa"]);
   });
 });
 afterEach(() => { vi.unstubAllGlobals(); expect(estado.fetches).toBe(0); });

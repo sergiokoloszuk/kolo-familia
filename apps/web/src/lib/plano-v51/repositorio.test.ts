@@ -1,9 +1,19 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
 import { inserirPlanoV51, gravarEventosPlano, lerPlano, listarPlanosV51 } from "./repositorio";
 import { conteudoDemonstrativo } from "./demonstracao";
 import { lerPlanoV51, MARCADOR_V51, secoesDoPlano } from "./contrato";
+
+// O duplo só usa PostgREST por fetch injetado. Realtime é proibido, também no Node20.
+let tentativasRealtime = 0;
+const transporteWebSocketProibido = class WebSocketProibido {
+  constructor() { tentativasRealtime++; throw new Error("Realtime proibido nesta fixture HTTP."); }
+} as unknown as typeof WebSocket;
+afterEach(() => {
+  vi.unstubAllGlobals();
+  expect(tentativasRealtime).toBe(0);
+});
 
 const familyId = randomUUID(), membroId = randomUUID(), agora = "2026-11-26T15:00:00Z";
 type Row = Record<string, unknown>;
@@ -52,10 +62,26 @@ async function novo(b: ReturnType<typeof banco>, id = randomUUID(), child = memb
 const lote = (id: string, revisao = 0) => ({ planoId: id, membroId, revisao, eventos: [{ id: randomUUID(), acao: { tipo: "avancar" } }] });
 
 describe("Plano V5.1 — escrita e leitura controladas, sem produção", () => {
+  it("o filtro HTTP continua real sem WebSocket global e sem abrir Realtime", async () => {
+    vi.stubGlobal("WebSocket", undefined);
+    expect(globalThis.WebSocket).toBeUndefined();
+    const urlsConsultadas: URL[] = [];
+    const db = createClient("http://127.0.0.1:9", "fixture-sem-chave-real", {
+      auth: { persistSession: false, autoRefreshToken: false },
+      realtime: { transport: transporteWebSocketProibido },
+      global: { fetch: async input => { urlsConsultadas.push(new URL(String(input))); return Response.json([]); } },
+    });
+    await expect(listarPlanosV51(db, familyId)).resolves.toEqual([]);
+    expect(urlsConsultadas).toHaveLength(1);
+    expect(urlsConsultadas[0].searchParams.get("family_account_id")).toBe("eq." + familyId);
+    expect(urlsConsultadas[0].searchParams.get("secoes")).toBe("cs." + JSON.stringify([{ tipo: MARCADOR_V51 }]));
+    expect(tentativasRealtime).toBe(0);
+  });
   it("envia ao PostgREST um filtro de contenção JSONB válido na listagem", async () => {
     let filtro: string | null = null;
     const db = createClient("http://localhost:54321", "teste-sem-valor", {
       auth: { persistSession: false, autoRefreshToken: false },
+      realtime: { transport: transporteWebSocketProibido },
       global: { fetch: async (input) => {
         filtro = new URL(String(input)).searchParams.get("secoes");
         return Response.json([]);

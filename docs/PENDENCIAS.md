@@ -274,7 +274,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-259](#pend-259) | Demonstração única da Ayla na landing (20 min, código no WhatsApp, resumo, 1 por número) | P1 | PARCIAL — código em produção (3b9f53a4), desligado; falta aplicar a 0101, ligar DEMO_AYLA_HABILITADA, ativar o documento e integrar a landing |
 | [PEND-261](#pend-261) | Duas migrações de branches diferentes disputam o número 0098 | P1 | BLOQUEADO |
 | [PEND-262](#pend-262) | A branch de Admin importa Atribuição em arquivos que não estão no destino certo | P1 | ARQUIVOS NO DESTINO · PREVIEW AINDA SEM PROVA |
-| [PEND-263](#pend-263) | Preview da Vercel falha em commits fora de main e o log não foi lido | P1 | CAUSA NO CÓDIGO · PREVIEW DESTA BRANCH AINDA NÃO PRONTO |
+| [PEND-263](#pend-263) | Preview da Vercel falha em commits fora de main e o log não foi lido | P1 | PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -11735,7 +11735,7 @@ STATUS: **ARQUIVOS NO DESTINO · PREVIEW AINDA SEM PROVA** · Aberta em: 2026-11
 ### PEND-263
 **Preview da Vercel falha em commits fora de main e o log não foi lido**
 Bloco: **H · Governança** · Prioridade: **P1**
-STATUS: **CAUSA NO CÓDIGO · PREVIEW DESTA BRANCH AINDA NÃO PRONTO** · Aberta em: 2026-11-30
+STATUS: **PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE** · Aberta em: 2026-11-30
 
 - **Problema:** o status do GitHub para `887a0c228c44a2636a2e6d084571b46cfbffa5db`
   está `failure`, contexto Vercel, com o texto para rodar
@@ -11766,6 +11766,8 @@ STATUS: **CAUSA NO CÓDIGO · PREVIEW DESTA BRANCH AINDA NÃO PRONTO** · Aberta
   prova que falta. Não promover a produção daqui.
 
 **Conferência Codex 30/11/2026:** a branch remota Admin9ee2d0d4 já contém4b5aa4e5. PreviewBddYGAkWVw6qEGmAdKtu3YVRp62f ficouReady às09h50BRT; não repetirrebase. A configuraçãoQA estava vinculada só a codex/dashboard-demo-20261201; buildReady não comprovava isolamento do Admin. Karina autorizou vincular as três variáveisQA somente à branch cursor/admin-publicacao-20261201-e6dc no Preview. Aplicação e teste autenticado ainda pendentes neste registro.
+
+**Atualização Codex 30/11/2026:** as três vinculações QA foram criadas só no Preview da branch Admin, preservando Production e os vínculos de outras branches. Deployment `KfLK85e1XJNMVQUd1ox2rxRkwqwi` (`9a146a77`) ficou Ready, com o projeto QA `bufljbmabfknzynvgoti` no bundle público. A autenticação revelou falha na transferência inicial das chaves; as duas chaves foram corrigidas na interface, sem valores em saídas ou arquivos. Redeploy e autenticação após essa correção ainda pendentes. Em paralelo, os PRs #173/#177 avançaram a integração para `b1007e57` e main para `3abbf5b9`, contendo o mesmo patch; nenhuma ação de produção foi executada por esta validação. Não fechar a ficha por build ou vínculo de variável.
 
 
 **Proximo ID livre: PEND-264. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***

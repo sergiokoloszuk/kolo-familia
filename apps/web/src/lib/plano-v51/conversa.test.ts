@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createClient } from "@supabase/supabase-js";
 import { conversarPlano, carregarConversaPlano } from "./servico";
 import { criarPlanoV51 } from "./dominio";
@@ -6,6 +6,16 @@ import { secoesDoPlano } from "./contrato";
 import { conteudoDemonstrativo } from "./demonstracao";
 import { idRespostaPlano } from "./conversa";
 import { criarTransporteConversaPlano } from "./transporte-conversa";
+
+// O duplo só usa PostgREST por fetch injetado. Realtime é proibido, também no Node20.
+let tentativasRealtime = 0;
+const transporteWebSocketProibido = class WebSocketProibido {
+  constructor() { tentativasRealtime++; throw new Error("Realtime proibido nesta fixture HTTP."); }
+} as unknown as typeof WebSocket;
+afterEach(() => {
+  vi.unstubAllGlobals();
+  expect(tentativasRealtime).toBe(0);
+});
 
 const m=vi.hoisted(()=>({gerar:vi.fn(),logs:[] as unknown[]}));
 vi.mock("./gerador",()=>({gerarParaPlano:m.gerar}));
@@ -20,7 +30,7 @@ function banco(){
   const rows=(t:string)=>{if(!tabelas.has(t))tabelas.set(t,[]);return tabelas.get(t)!;};
   const now=()=>new Date(Date.parse("2026-11-29T15:00:00Z")+(++clock)).toISOString();
   const valor=(r:Row,campo:string)=>campo.includes("->>")?(r[campo.split("->>")[0]] as Row)?.[campo.split("->>")[1]]:r[campo];
-  const db=createClient("http://127.0.0.1:9","fixture-sem-chave-real",{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:async(input,init)=>{
+  const db=createClient("http://127.0.0.1:9","fixture-sem-chave-real",{auth:{persistSession:false,autoRefreshToken:false},realtime:{transport:transporteWebSocketProibido},global:{fetch:async(input,init)=>{
     const url=new URL(String(input)),table=url.pathname.split("/").at(-1)!,method=init?.method??"GET",headers=new Headers(init?.headers);
     const filtros=[...url.searchParams].filter(([k])=>!["select","order","limit","offset"].includes(k));
     chamadas.push({table,method,filtros:filtros.map(([k,v])=>`${k}:${v}`)});
@@ -66,6 +76,12 @@ beforeEach(()=>{
 });
 
 describe("conversa Plano — persistência fictícia, nenhum banco/modelo real",()=>{
+  it("a fixture HTTP funciona sem WebSocket global e não abre Realtime", () => {
+    vi.stubGlobal("WebSocket", undefined);
+    expect(globalThis.WebSocket).toBeUndefined();
+    expect(banco().db).toBeDefined();
+    expect(tentativasRealtime).toBe(0);
+  });
   it("adaptador usado pela UI percorre o serviço real, retoma e repete ACK perdido sem novo modelo", async () => {
     let perderRetorno = true;
     const transporte = criarTransporteConversaPlano({

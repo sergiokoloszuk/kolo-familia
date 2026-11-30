@@ -1,3 +1,4 @@
+import { resumoTrialAdmin } from "@/lib/admin/resumo-trial";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { FaseTrial } from "@/lib/analytics/jornada";
 
@@ -21,19 +22,19 @@ export async function faseDoLead(admin: SupabaseClient, familyId: string): Promi
     if (t > ultima) ultima = t;
   }
   const agora = Date.now();
-  const criado = fam?.created_at ? new Date(fam.created_at as string).getTime() : agora;
-  const diaTrial = Math.min(7, Math.max(1, Math.floor((agora - criado) / MS_DIA) + 1));
+  const trial = resumoTrialAdmin({ inicioPadrao: String(fam?.created_at ?? ""), fim: sub?.trial_ends_at as string | null, hoje: new Date(agora) });
+  const diaTrial = trial.diasUsados ?? 0;
   const status = (sub?.status as string | null) ?? null;
-  const trialEnds = sub?.trial_ends_at ? new Date(sub.trial_ends_at as string).getTime() : null;
-  const trialVencido = status === "trialing" && trialEnds != null && trialEnds <= agora;
+  const trialEnds = trial.fimCalculado ? new Date(trial.fimCalculado).getTime() : null;
+  const trialVencido = trial.regime === "historico" && status === "trialing" && trialEnds != null && trialEnds <= agora;
   const temAtividade = total > 0;
   const ativadoBool = !!fam?.onboarding_completed && usos >= 1;
   const engajadoBool = usos >= 2;
   const inativo = temAtividade && ultima > 0 && agora - ultima > MS_DIA;
   if (status === "active") return "convertido";
   if (trialVencido || status === "canceled" || status === "paused") return "expirado";
-  if (status === "trialing") {
-    if (diaTrial >= 6 && usos >= 1) return "oportunidade";
+  if (status === "trialing" || trial.regime === "sem_trial") {
+    if (trial.regime === "historico" && diaTrial >= 14 && usos >= 1) return "oportunidade";
     if (inativo && usos >= 1) return "em_risco";
     if (engajadoBool) return "engajado";
     if (ativadoBool) return "ativado";
@@ -57,12 +58,12 @@ export const FASE_ORDER = [
 
 export const FASE_LABEL: Record<string, string> = {
   cadastrou: "Cadastrou",
-  ativou_teste: "Ativou o teste",
+  ativou_teste: "Começou a usar",
   ativado: "Ativado",
   engajado: "Engajado",
   oportunidade: "Oportunidade",
   em_risco: "Em risco",
-  expirado: "Expirou sem assinar",
+  expirado: "Acesso encerrado",
   convertido: "Converteu",
 };
 

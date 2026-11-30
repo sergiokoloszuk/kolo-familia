@@ -34,6 +34,7 @@ export default async function ViradaAdminPage() {
         </p>
       </div>
 
+      <p role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm">Configuração comercial legada: não use os controles abaixo para aplicar a regra aprovada em 30/11. Cancelar ou alterar esta configuração pode reativar o prazo antigo do código. A Jornada do Admin apenas projeta 15 dias históricos e assinatura direta a partir de 01/12; não modifica acessos, flags ou dados existentes.</p>
       <div className="rounded-3xl bg-brand-purple-dark p-6 text-white">
         <p className="text-sm text-white/70">Estado atual</p>
         <p className="mt-1 text-3xl font-bold">
