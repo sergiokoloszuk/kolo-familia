@@ -1,0 +1,18 @@
+[
+  {
+    "arquivo": "apps/web/src/lib/conducao/contrato-karina.ts",
+    "branchOrigem": "cursor/ayla-fontes-voz-plano-20d0",
+    "shaOrigem": "4cba04d9f36372964b619c9d4669bca478b14e58",
+    "sha256Origem": "3571981055797fee014b12a86cb670b5cd66dadb6924c048c9b8b525a940a153",
+    "sha256Atual": "3d907aa73f12ae49634e7c57c9c8d2191bca408f6d0faeee8879d8ae48310a13",
+    "consumidoresAutorizados": "somente Web sob flag"
+  },
+  {
+    "arquivo": "apps/web/src/lib/ayla/skills-canonicas.ts",
+    "branchOrigem": "cursor/ayla-fontes-voz-plano-20d0",
+    "shaOrigem": "4cba04d9f36372964b619c9d4669bca478b14e58",
+    "sha256Origem": "010c663bd34be0606e5806de44f40dfd08b67ab98f460471e8b6a1425911d061",
+    "sha256Atual": "010c663bd34be0606e5806de44f40dfd08b67ab98f460471e8b6a1425911d061",
+    "consumidoresAutorizados": "somente Web sob flag"
+  }
+]

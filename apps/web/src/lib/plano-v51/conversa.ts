@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { createHash, randomUUID } from "node:crypto";
 import { logEvent } from "@/lib/log";
 import { encaminhamentoRiscoAtual, perguntaSobreEmergenciaAtual } from "@/lib/conducao/risco-atual";
+import { candidataWebPermitida } from "@/lib/ayla-web/candidata";
 import { gerarParaPlano } from "./gerador";
 import { lerPlanoV51 } from "./contrato";
 import type { MembroPlano, PlanoV51 } from "./dominio";
@@ -99,7 +100,9 @@ async function liberar(p: Identidade, linha: LinhaConversa, turnoId: string):Pro
 export async function conversarPlanoPersistido(p: Identidade & {auditoria:SupabaseClient;turnoId:string;texto:string;autorId?:string}):Promise<RespostaConversaPlano> {
   const idResposta=idRespostaPlano(p.turnoId);
   let reservado:LinhaConversa|null=null;
-  const cuidadoAtual=encaminhamentoRiscoAtual(p.texto,false,p.membro.nome)??perguntaSobreEmergenciaAtual(p.texto,p.membro.nome);
+  const candidata=candidataWebPermitida(p.familyId);
+  const encaminhar=(texto:string,riscoAberto:boolean)=>candidata?encaminhamentoRiscoAtual(texto,riscoAberto,p.membro.nome,{candidataWeb:true}):encaminhamentoRiscoAtual(texto,riscoAberto,p.membro.nome);
+  const cuidadoAtual=encaminhar(p.texto,false)??perguntaSobreEmergenciaAtual(p.texto,p.membro.nome);
   try{
     const {linha,plano}=await obter(p,true,p.turnoId);
     if(!linha)throw new Error("A conversa não foi identificada.");
@@ -121,11 +124,12 @@ export async function conversarPlanoPersistido(p: Identidade & {auditoria:Supaba
     const depoisUsuario=await mensagens(p,linha.id);
     if(!depoisUsuario.some(m=>m.id===p.turnoId&&m.conteudo===p.texto))throw new Error(erroUsuario?"Não consegui confirmar a gravação da sua mensagem. Nenhuma resposta foi solicitada ao modelo.":"Sua mensagem não foi encontrada após a gravação. Nenhuma resposta foi solicitada ao modelo.");
     const riscoAberto=hist.filter(m=>m.papel==="assistant").slice(-1).some(m=>/Ligue (192|188)/.test(m.conteudo));
-    const cuidado=encaminhamentoRiscoAtual(p.texto,riscoAberto,p.membro.nome)??perguntaSobreEmergenciaAtual(p.texto,p.membro.nome);
+    const cuidado=encaminhar(p.texto,riscoAberto)??perguntaSobreEmergenciaAtual(p.texto,p.membro.nome);
     const chamadaId=cuidado?null:randomUUID();
     const r=cuidado?{texto:cuidado,conteudo:null}:await gerarParaPlano({db:p.db,auditoria:p.auditoria,familyId:p.familyId,membro:p.membro,titulo:plano?.titulo??"Conversa livre",relato:plano?.relatoHoje??p.texto,plano,texto:p.texto,conversa:hist.map(m=>({papel:m.papel,texto:m.conteudo})),conversaId:linha.id,turnoId:p.turnoId,chamadaId:chamadaId!});
     if(!r.texto?.trim())throw new Error("A Ayla não devolveu uma resposta.");
-    const {error:erroAssistente}=await p.db.from("mensagens_skill").insert({id:idResposta,conversa_id:linha.id,family_account_id:p.familyId,papel:"assistant",conteudo:r.texto,metadata:{...metadata,autor:"ayla",natureza:"orientacao_ayla",origem_resposta:cuidado?"deterministica":"modelo",chamada_id:chamadaId}}).select("id");
+    const provaCandidata="candidataWeb" in r?r.candidataWeb:undefined;
+    const {error:erroAssistente}=await p.db.from("mensagens_skill").insert({id:idResposta,conversa_id:linha.id,family_account_id:p.familyId,papel:"assistant",conteudo:r.texto,metadata:{...metadata,autor:"ayla",natureza:"orientacao_ayla",origem_resposta:cuidado?"deterministica":provaCandidata?.fallback?"fallback":"modelo",chamada_id:chamadaId,...(provaCandidata?{candidata_web:provaCandidata}:{})}}).select("id");
     hist=await mensagens(p,linha.id);
     const confirmada=hist.find(m=>m.id===idResposta);
     if(!confirmada||confirmada.conteudo!==r.texto)throw new Error(erroAssistente?"A gravação da resposta não foi confirmada no histórico.":"A resposta não foi encontrada no histórico. Não foi declarada como salva.");

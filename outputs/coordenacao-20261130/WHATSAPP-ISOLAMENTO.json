@@ -1,0 +1,1329 @@
+{
+  "metodo": "Grafo estático de imports/exports e import/require literais; não é execução real nem prova de configuração de produção.",
+  "entradas": [
+    "app/api/ayla/webhook/route.ts",
+    "app/api/ayla/cron/route.ts"
+  ],
+  "arquivos": 159,
+  "dependenciasLocaisNaoResolvidas": [],
+  "candidataNoGrafo": [],
+  "diferencas": {
+    "5a9bc579": [
+      {
+        "arquivo": "apps/web/src/lib/billing/logar.ts",
+        "sha256": "a9457e237c706cf02cdfd03ba918bd9ea555f8e982741b6d8bfa71507b17a597",
+        "bases": {
+          "5a9bc579": false,
+          "234d156b": true
+        }
+      },
+      {
+        "arquivo": "apps/web/src/lib/billing/procedencia.ts",
+        "sha256": "54abd799ff6d2d1f2d0a4f67acc4e4f7ece7a875951919d17507180e26573895",
+        "bases": {
+          "5a9bc579": false,
+          "234d156b": true
+        }
+      },
+      {
+        "arquivo": "apps/web/src/lib/ia/validators.ts",
+        "sha256": "8c6483c9b7d00ba4a9195179362f18384b53943dfc5c9076a78aa7781773905b",
+        "bases": {
+          "5a9bc579": false,
+          "234d156b": true
+        }
+      },
+      {
+        "arquivo": "apps/web/src/lib/billing/planos.ts",
+        "sha256": "8de6178fc84fbb06b7791308fe8a83464555eafbc12709a53d82515408d2dd5d",
+        "bases": {
+          "5a9bc579": false,
+          "234d156b": true
+        }
+      },
+      {
+        "arquivo": "apps/web/src/lib/billing/preview-stripe.ts",
+        "sha256": "63dc6dcf916d78819771a05885189c81237256e47486c4be9790dfb06a83ef02",
+        "bases": {
+          "5a9bc579": false,
+          "234d156b": true
+        }
+      }
+    ],
+    "234d156b": []
+  },
+  "inventario": [
+    {
+      "arquivo": "apps/web/src/app/api/ayla/webhook/route.ts",
+      "sha256": "c6420c56a505c3080723102af0a62580ab0abea0187b0b91f11d76bdf257a5fb",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/supabase/server.ts",
+      "sha256": "bd755c6a16e18f5583a36443c39edd54b92863e5cbc283d78a4957df941f148e",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/whatsappSender.ts",
+      "sha256": "8d5a75940ff938862afd8f57216f35e44b47799797270a6cd33295ba06b1c433",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/apresentacao.ts",
+      "sha256": "c5a92950d1a4c1ec0345692b05d41fe1f24d2b1c024216fa065ce104f773b3e8",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/orchestrator.ts",
+      "sha256": "40920160652a0f0f7e191764d75f8abc3e2450da5319072e7d1bfebe1c2fa423",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/memoria-temporal.ts",
+      "sha256": "069f306d4cf380893821b5f7e234617d84bd8367119c853dc1e246c685934d67",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/idade.ts",
+      "sha256": "eb9f6b41624f12c3ca84b598d01fe1bbd7b6111b976e2212c373c43982703c65",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/telefone.ts",
+      "sha256": "273c3820e0b98174d401e656f70684446c7db998de81888e849c2ef78f09abc1",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/rules.ts",
+      "sha256": "7c138aea75cfb227f5b376b7d79db6d9021617477f2dfbecf83327808c6216ab",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/auth/assinatura.ts",
+      "sha256": "b924dd6aa4152a95340b158698802a069d11d259201d344a88d921fc1cf61595",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/auth/acesso.ts",
+      "sha256": "7bada90a141c42d5d80bf9b1a67e6a9f803607fa07383b2c4df1a0d26ee6bd5c",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/types.ts",
+      "sha256": "7f8f85b44fe7a7778d36c0767c55f049f3b4439a4e00c55a5e8621544279cfd1",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/crianca-especifica.ts",
+      "sha256": "b21bff627fef67e4cbef197f2c7259ee01714657c8b5b8b09035ff3e54908fd2",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/anthropic.ts",
+      "sha256": "8e2d1e3bc9c83ca37eb2c22fea29595934d4feaf0b1a292ebe2576aa243c098b",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/crianca-nome.ts",
+      "sha256": "eddf088169857d158fdd66cbd26e7574e9094779be656f4470c985569eec6eff",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/parser.ts",
+      "sha256": "20ba895974fd3443ca04f444b959e695cef21f4b816edc23bf0106280ad689eb",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ai/prompts.ts",
+      "sha256": "e2fe2f9efd33cefedac50cee0b5e3f3146b93f9f40a8938ef0fa50010c7b0850",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/logar.ts",
+      "sha256": "a9457e237c706cf02cdfd03ba918bd9ea555f8e982741b6d8bfa71507b17a597",
+      "bases": {
+        "5a9bc579": false,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/prices.ts",
+      "sha256": "23e15c756e9c7aba615996b756b61a9c025be318846656a744548e4427680ab9",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/procedencia.ts",
+      "sha256": "54abd799ff6d2d1f2d0a4f67acc4e4f7ece7a875951919d17507180e26573895",
+      "bases": {
+        "5a9bc579": false,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/log.ts",
+      "sha256": "a6b9618fee12ea2f4dbb3550f4a4336a7cd9614046af9c19a7333dc341978424",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/responder.ts",
+      "sha256": "d3691e8118c39da3f66a0d9367ec599d1d3b01b94a813e25f4377350430c3194",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/destino-comercial.ts",
+      "sha256": "267b087c88d622f8889845d43d319bf5a2ea3de866398600ba2a561cac731e3e",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/provider.ts",
+      "sha256": "2b63a7bd4f7f6035158319962bb249e6f632cf8182fda9235e636d8023e9c37f",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/fronteiras.ts",
+      "sha256": "25d9d07d8e87e0e48ad2f625f6728e00ec8cc48d0999b5e9f3f0a3b0484c3da1",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/deteccao-diagnostico.ts",
+      "sha256": "584535af0d3567a40cbdfae3ea75f54af2eb389e30da5dae4bb50a4d79aa2cc2",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/escopo.ts",
+      "sha256": "e6b75a41c72cdc1a7c1daab8737997c866f4a040e6f7127cd9121d7c761e79d5",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/deteccao-clinica.ts",
+      "sha256": "0709164f766d5f3f6d5ec1af124cf28adfd57f09fe44a7c71f281ab6aaf81197",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/recuperacao-diagnostico.ts",
+      "sha256": "33abecde16e2afb1cda00a8d7559666af6d03153f1da46de82142a5557fc05d1",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/recuperacao-clinica.ts",
+      "sha256": "98dc6743fc94f5827c999b0fb4283eb3ffe8a2808c1249747024c7636bdba615",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/retentativa.ts",
+      "sha256": "e5760cd77fbb5c3bff52303e2d636869cd2e869ca2e4d4e7130f77c602dafe9d",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/pronomes.ts",
+      "sha256": "48a993f0e9196db8b04c598cfa8572a3d880a48b21e7c36a78f0e1e0415d7fe4",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/estado-seguranca.ts",
+      "sha256": "10cb74cf9b3e5e5b555b29097b4ea340569067f168a9428538c0d4eb78434e0a",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/diretrizes.ts",
+      "sha256": "291f465166858515114a95fa5c155535fee254fadc78a7598505fbebdc833d38",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/brincadeira-diretrizes.ts",
+      "sha256": "fffe85f667f1c32ea266d08d73b469ef0acfaeadb61222a2feecbb1cbf62d586",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/pedido-brincadeira.ts",
+      "sha256": "9a071c871b8a53fb23517a6044ed12f984dbbbc5358a79a6f0a02153c7e478ad",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/composicao.ts",
+      "sha256": "128db1939e33b423118cbb978925df0001bec1f946233e60496fc4492413cd3b",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/base2.ts",
+      "sha256": "697b0ddcfc9b66c1cc6208bc716f8db382c519b1ade0ee248042a0418ecc451c",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/base2-conteudo.ts",
+      "sha256": "33dd50ce3defe12e12a9f45c9781ad0a14236a4d4a117c70cb8ad5b577474e94",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/kolo-vivo/consultar.ts",
+      "sha256": "d122b5f11f540f4961f3ef44782653175de3f5aec6e3301486815edb93a65927",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/kolo-vivo/dominios.ts",
+      "sha256": "15b3b9a13d9f411b4e7b8d3c88ffb4c257f97b8045433e716637a8757aa96ef7",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/kolo-vivo/campos.ts",
+      "sha256": "a3274dcecb2331f7c2160a907f0e79f6dcff1fe4ba1a80deb80f1867a595e595",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/kolo-vivo/subcampos.ts",
+      "sha256": "8115213c717b64517ab93b9b167e6ae04486ed61c63b4da4ee7fd9fb2d5f0213",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/angulos.ts",
+      "sha256": "e40c60ae98b5359e134e2a57a703d1381d0b6b0dfd67aaaab18e25ddb907f161",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/formas.ts",
+      "sha256": "b503be3650c561efa66ee3b98320f0b13dab8bce7ccbf3f8d73d0bd73d2b080c",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/temas.ts",
+      "sha256": "531d1bde5885e1ebe44f0d1b492f29bd9069345df790d74e8754d521c0997793",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/fronteiras-forma.ts",
+      "sha256": "d111fa7f625af5c43d2481b7700bf519fafa3f9d6c160bfb1b4aa2755355864b",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/fatos-comerciais.ts",
+      "sha256": "96a75e125a20aa49e443dd32a5af133eaafdedab43bdd19a9932352930cc513d",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/virada-comercial.ts",
+      "sha256": "7b8b6932e28d11ef952dde129c2204171f863331d3a4fd3e2fa17fda105205eb",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/config/geral.ts",
+      "sha256": "54d89f8fbb35b1234cbd4c642f7bf6b95c7cf22a3eb7385d070e6177ac80f566",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/plano-disponibilidade.ts",
+      "sha256": "e2f28361b8479bf5272673190bbac625189c019a071faa8c7bdc2e3d635507f0",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/kolo-vivo/incorporar.ts",
+      "sha256": "aa82f40a3d1f9a4b814bddb288fefb96986e85f894a14449767a992dd42bd645",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/atualizar.ts",
+      "sha256": "57de8c3ca59a9772d62f983446b6c9bacbd2fcc70c1259411c80ce57fbb27e95",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conhecimento/extrair.ts",
+      "sha256": "687291cdd4ba0fdececb162487a98fc3fe2020ebd81982f5472b7d1407e447bb",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/anthropic.ts",
+      "sha256": "8706b247c8dc33727b7f62f6d81db0d185c3847357fb418eb71c1dd91932c0ef",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conhecimento/fato.ts",
+      "sha256": "068a5bc5f53ee01131a666a39e9d5bb8dcc1d2abf7da0e0ff2b54951f5a62696",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/conflito-kolo-vivo.ts",
+      "sha256": "bc6112881792af3e2f9fe1f215945e81caa9475d95b045e9b9b6dc0db98c1545",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/incorporar-subcampo.ts",
+      "sha256": "3cfbb4ceae41a19eb4cd13e083b64cda979b963052d6926b2b6bb09df302184f",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/onboarding/diagnostico.ts",
+      "sha256": "9a7cf358775858a448471a9dc0f8bb64c189ca953dc765c1aeadb77ef7c76f15",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/cadencia.ts",
+      "sha256": "70e6e5e72ac8addd7e6179de91f4461ed16b3ed86f38735234b6ab73b3994af8",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/repertorio.ts",
+      "sha256": "b3bf6ce3bb2a21abf406be475dba3990ec6e2a31cd4ebc5bd28c3adabf95c5f0",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/dedup-kolo-vivo.ts",
+      "sha256": "e1fd5509548b619866396881b4ba972008e57b5af1714fabcb6ee23a825bea42",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/dedup-diario.ts",
+      "sha256": "d7f472770d59b7d01bbfb75b8f15f8e355c178f09825926ff3d25ef81368d0ab",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/messageTemplates.ts",
+      "sha256": "9fddbb74569c5f1c43dc8c28d2274aaf0387c2dbe2f00890a277cd016cd6c18a",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/link-comercial.ts",
+      "sha256": "1f5f60604872b719f5d631f37e7c69e25026b446483c01526822c8d58ef676f2",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/auth/acesso-link.ts",
+      "sha256": "c5bd0d9390d2044415f56ea516b4dd8eff8f128da821f30f5ba0fb9bbe3a385f",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/auth/destino-link.ts",
+      "sha256": "0c68153e9c9e2f0df6107bce4ba21bdda33928394562a3bd1526ca33d4281622",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/mensagemEspontanea.ts",
+      "sha256": "857a1cc6e27414df3d292dde29819a2eef3fc2b5d6f622a3b807db57900900a6",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/nome.ts",
+      "sha256": "e989bb0d791bc61cd8afe6de9b252bac5c69bc359210cddf96ca0696ae95b72e",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/ponte.ts",
+      "sha256": "bcc13c5ba762845c4f3eb79675a6f52abf1042f15b605a748a6e3cb5a09546d8",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/plano.ts",
+      "sha256": "40a122b2eb645b273354de89a97f6c876c097895844a29e13fe30f64e7d63552",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/validacao-plano.ts",
+      "sha256": "56327e4d1fe5d438c4dcfbb527da7d8519dc7fa1f52f0e2a2d2f9886ccef7ec1",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/context.ts",
+      "sha256": "c60dc2b8c1c9d9beaac681da173ef620db98f65f7f6d83b125e624732b268d65",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/router.ts",
+      "sha256": "01ac11be4c267f8c395cb8c1b6c77fec3c65897f3549d60aee87548645949b22",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conhecimento/recuperar.ts",
+      "sha256": "6ff661b2783a952471e28742124d212eef73d87291c9a9ed091813d1a7d21c81",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conhecimento/aderencia.ts",
+      "sha256": "136f00ae94e31b74e1676bf98fc0d20075124ab4095e8d2613d2c1a749caa854",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/piloto.ts",
+      "sha256": "6e36f7fe3d91d940c36e7d1974ddeb5ce0c5e25ec34adb5bfb163ea1f5b9f5c7",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/rollout.ts",
+      "sha256": "82b69cca5c08251b35d97f6d90fd0ea5546ef314d98eda16430e23decbc75be3",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conhecimento/rastro.ts",
+      "sha256": "473a03b1041ac7ced1d08f7122d5fa9f19650d3188752aade1765db151981ff7",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/familia/composicao.ts",
+      "sha256": "37440f5eb4045c607b7e7ae84eba16e0456748f864eb1534d85db43a2f5258b4",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/prompt.ts",
+      "sha256": "a4b9fe2c556b27900ec71b8af1e411670f43bb6bf4c3fb837c43c74cfff0257e",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/intencao.ts",
+      "sha256": "fef711787106bcf093b88564ad45ba0918c24aeae5c3acda0f47fbdfb39b20ce",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/marcadores.ts",
+      "sha256": "108774ca372b1cdd70d2f0166b4168bdad0b134ea1b765984c1067d49eebcef8",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/engine.ts",
+      "sha256": "7e1ee2434d3060bdbdf50a51be993c3937e533a61d72f317a1d175da8e3e54ae",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/validators.ts",
+      "sha256": "8c6483c9b7d00ba4a9195179362f18384b53943dfc5c9076a78aa7781773905b",
+      "bases": {
+        "5a9bc579": false,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/validator-ai.ts",
+      "sha256": "ca707c2357c1cc02ed40a63b4b5d9bae29f763556a9aa85a39c0045f5edc81b1",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/plano/pdf.ts",
+      "sha256": "8d39d0014eb549c03e6216fe2e1819fa45219dd41d67e44fbaefb2d3413f4b8e",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/prontidao-plano.ts",
+      "sha256": "8874bbe5a4d706ee171fee78a2fe864238dc5a72048991703189f191bec86271",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/membro-escopo.ts",
+      "sha256": "0ab7d5262dfa6342ceae606402ae1ddef1cdf165913712686cf1c33c5a870abe",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/crm/ayla-cadencia.ts",
+      "sha256": "8b599f3d3461d2e3b344bb10c10a4e11dc4c144a56d0231191788ec89973a2a1",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/traduzir.ts",
+      "sha256": "66b9c71f1e4a9c72401d591b0c711fec56dd83bd537551f4a1bf0b169985241a",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/trial/jornada.ts",
+      "sha256": "728dc2a00ccf4ee62741a492b34d43e03c99e700a234bf386bbfa13160952c9b",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/trial/estado.ts",
+      "sha256": "051145c484f094085c2483da3ee8cf465ca03772228772c0f8ca0b90614a5dd0",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/fiscal/elegibilidade-checkout.ts",
+      "sha256": "dea730edc5d7550b79f8ec1864b2aa0e0b647c6f53ddb0a70e453799dcfaf869",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/lote-inbound.ts",
+      "sha256": "de800f972127546c9046c044d655fa1ddb7509ee27be630c98d0a01f96ab9492",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/turno-rastro.ts",
+      "sha256": "86e1d05244d653eccc877b59fc54f29b149bfaff7ded22430ba180d3741f1196",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/pedido-plano.ts",
+      "sha256": "2297d6c2b1c9bbf61fa765199df20d8883c58e29d2e290d9ecb82d696adbb61e",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/ato-artefato.ts",
+      "sha256": "286adee0876e28222e4dc07057221e7520d329a9d1be288c03ac3eff6c0af27a",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/rotina-guiada.ts",
+      "sha256": "32945e2d7de3936cab4fa7b223d568c8344f2ad039104226cc6702c704c0f970",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/rotina-rastro.ts",
+      "sha256": "d621f811c485f447f34db4cacab0a009ce84f4a03d13e0571c3b0f433d991277",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/experimental-contexto.ts",
+      "sha256": "806bbbaa4eeacde196181d7e568ff1ad77bafdc1fad5811c801804bb44ed2254",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/rotina-pendencia.ts",
+      "sha256": "4d853a2fc4e8d79efd3efe1de8ee60d7cad9b6528228919929bec1898434ab93",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-servico.ts",
+      "sha256": "dbcf8ca489ac3f5148787243f65f5516bdd71b9ed713e5055e87104be6f60eb8",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/prontidao-rotina.ts",
+      "sha256": "5111bcc486fcae85582378c0a5526daa62087b22da42f3217dbbdd854ff3bd39",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/validacao-rotina.ts",
+      "sha256": "f73c906dfee14b24b90efc96c0e8a0ccd51ba269bcc592a35abcc1b4213cb6ea",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-ia.ts",
+      "sha256": "2fd8bc45247fca930e9e32236a33693462a80107fb29f197ecee94033f12a274",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-ia-core.ts",
+      "sha256": "8ecdc2ffa89b318fe63f7e0ad297240d7788e2261adc4cbffc585a4d23c7732d",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/membro-alvo.ts",
+      "sha256": "2189e362784a6b54531e4ccb8bd121f09e7553dc54bef647a1c8ef106eb36db7",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-pdf.ts",
+      "sha256": "7b15b15421e5203b238083950237546c75e06d3e5b07a94a98c11f61e71150e8",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/rotina-pdf-rota.ts",
+      "sha256": "8394afd61b6aa6d0ab94210d772320030b1501bb08f4dac2722d1260083c189b",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/rotina-fala-coerente.ts",
+      "sha256": "d8750ff202869d20bec427badbb98b0c20a33a3a279600023cbf1977b01b884a",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/rotina-feedback.ts",
+      "sha256": "7de04f96011dbd2486a185bc18373a6514fa0908f672f9e6e78502bcfdd77c48",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/lacuna-decisiva.ts",
+      "sha256": "6f6f8c679471add18716fc405d242e72490f5a09fe365cdedd9e720a94bbbb47",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/mini-investigacao.ts",
+      "sha256": "009de2769cca5250241431047aad80cb5f0f263f3b9432accc94f21c97f78dd7",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/aprofundamento-tipos.ts",
+      "sha256": "678441e41770bbdef647e8e3428eb1129c18296c9acf39241ecf8ff891c25291",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/intent.ts",
+      "sha256": "18f2863d0db802f4a77b95c55e8fb681f04c89dce11400f4b8087b1876a3d71f",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/decisao-do-turno.ts",
+      "sha256": "dc9d0c2cc32469258edfc39f304732f58e00dcb3438b0299bf7611c42525de7d",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/estado-do-turno.ts",
+      "sha256": "42bde8e22480ce0640c9006c04c59296824e76298979a06cfac0f9fc722e81a7",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/continuidade.ts",
+      "sha256": "b8ce4dd34b77e114937b209adab2d303b1537a8982ef47b71aff2ea8d7dcc91c",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/catalogo-skills.ts",
+      "sha256": "05c35b8d0239f8461a918a48731e093bd399af923155b8969b2619b76c53f71b",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/bolhas.ts",
+      "sha256": "8ba3741a8d3ec1df7448799946cf0587922de4c71418507039d8afe4e3c0a189",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/confirmacao-curta.ts",
+      "sha256": "9873755589a76b81fd1bcb010c26ed310a821145885034ca59fe8adcd32a785b",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/experimental.ts",
+      "sha256": "2b3c6c3edc86d0cafab0501ac7f37c91c510e522a905d4a4f9bf365fa61b1ad9",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/dna-especialistas.ts",
+      "sha256": "5253070e079947532cfff41d87a7f998113124dda4bcfa68a7ac99344291ae5f",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/documentos.ts",
+      "sha256": "805d544fd1dd5d512cfc7d46066f3e36b97586debc4cce85b44fb25354fefa26",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/experimental-prompt.ts",
+      "sha256": "9aff07cdf59a9cd14789f26cfaa394c3831023c4361dca5608b9e547daf2573a",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/experimental-foco.ts",
+      "sha256": "6e4ac840938a781ff4d45627efa5fce02115b9748861d798bfe1033bfccdee25",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/experimental-memoria.ts",
+      "sha256": "638859d064292c88e4602f8afcd902cfa32fffec877c9d65fa3d8b5c8f4efb9f",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/historia-whatsapp.ts",
+      "sha256": "42df23a406a0ded7be28698c0457cba62c2e83d386a74ada207a79731e4d5cf4",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/desconhecido.ts",
+      "sha256": "5f84780ca6338328a6e709f5ab9610752557aa62cad93cfa617356b8f8f855f0",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/rotina-retomada.ts",
+      "sha256": "aba5b942dadd606abe65f54bcaeb24fafeb1774ba8741210a32efa5e3d4d4a83",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/rotina-reconciliacao.ts",
+      "sha256": "cb0e95cc960796f8459d33bff3343334fb3582c8aea1f5866f76177aec2350f6",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/intencao.ts",
+      "sha256": "24d98b78ec22f8b702f12c2530848b4ff2089b11ceebfe7555a44e2f317ed1b5",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/entrada-guiada-estado.ts",
+      "sha256": "e07ae980392802717295025d39ce70d6f9d4aab59056889a17282e8fcef9715b",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/entrada-guiada.ts",
+      "sha256": "9aa3d5b91d0395a1e709351d380ab8159d3dab7c32e1c4e378b7b3b6f41a1299",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/eventos.ts",
+      "sha256": "b8de4ed033005c864549fb4ca1729d026aaa83678b894792bb3fdec3dc95487b",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/extrator-sombra.ts",
+      "sha256": "0435812ddd672b2ef3e74d2f30b7dbc261b78fba44514e2a863110c20beca26d",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/convite-perfil.ts",
+      "sha256": "8e4a7106b7fbf6f36433b7e74d21537376df78fb6d6b4b2cfa4f469f58d78a9d",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/extrator-escrita.ts",
+      "sha256": "f1e2c3dca411e7cbb287af2973e982df15d8c66d86511e561b53c34744a698b4",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/classificar-area.ts",
+      "sha256": "dff9978edc173b15de3913f641ce1199fde02c9e8c8314407dd1a78cb6b2f211",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/aprofundamento.ts",
+      "sha256": "1369f668aac6c2b8d342600a0f66e699b5f09c6fcfb80638739f8219437ca427",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/admin/notificacoes.ts",
+      "sha256": "edb95d24f5afa07b5716eccb5f1d6f9a3ca5a1ed1363dbef2906f7376141df8e",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/analytics/internos.ts",
+      "sha256": "3ddc26a7080b7746cf49289a134318449d2a6b9b0cf30c0446e95ce025cf8c45",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/transcribe.ts",
+      "sha256": "cbab119e5be2552590fff56d6eb41f322da623fc9d2833e3580558ed2cfa2eca",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/auth/segredo.ts",
+      "sha256": "ff233c8e1d703e89e1fa3f606ecb805caefbb523c36223c58da19c3c916f6c03",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/app/api/ayla/cron/route.ts",
+      "sha256": "d5dcb4b5ffe203750f864742f47d09ed1afc1f47f8bdcc22c135d306714ef09e",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/evolucao/snapshot.ts",
+      "sha256": "1fb4fced0b4dd11ff3ab49f3e33ea91103656b668366fb77ae0691aa547a5df9",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/insightEngine.ts",
+      "sha256": "1735e964d7a34ecf741c00f9b14434a51be45684fda1c40b02426528a2af9eb0",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/regras/engine.ts",
+      "sha256": "5254c3994359d804a90d84d20582010c4525169f7298b28b0fc7adf33a509ecd",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/regras/registry.ts",
+      "sha256": "b558ab3d116220d2d86c0902abdf443bd383d0b8056a82aeb5796bf60d2ff12c",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/regras/types.ts",
+      "sha256": "33103adff6e1533d641360dbe8e72db22f72564734e4370c5f692953259b936a",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/stripe/reconciliacao.ts",
+      "sha256": "9b6f42917bba3471f0c696575128141a85176752a5784ecc1c3fee3a1ebd65af",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/stripe/sync.ts",
+      "sha256": "7ee2ea25cfb005f444c4e362a63e9f321443249e10b93c3a62f3ba21c93330d5",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/stripe/client.ts",
+      "sha256": "b711048edc57b69b88f9b1824037fca10a99a17e100ac9663f966576efee5725",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/stripe/status.ts",
+      "sha256": "97c368cfd5b458d8d7833bf615a5055e09bc62b9bfccc4154f374d8a9347b3a8",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/assinatura/boas-vindas.ts",
+      "sha256": "5cf441b11e4a0e0ff8c8b7ade2f912563ec327f68f2d9c2c1a12bbb954380d3d",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/fiscal/notificacao.ts",
+      "sha256": "36e94f14e8313ce12f95ffc7bb7d1acb5ad19abbd15bbc652e203b2547a83912",
+      "bases": {
+        "5a9bc579": true,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/planos.ts",
+      "sha256": "8de6178fc84fbb06b7791308fe8a83464555eafbc12709a53d82515408d2dd5d",
+      "bases": {
+        "5a9bc579": false,
+        "234d156b": true
+      }
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/preview-stripe.ts",
+      "sha256": "63dc6dcf916d78819771a05885189c81237256e47486c4be9790dfb06a83ef02",
+      "bases": {
+        "5a9bc579": false,
+        "234d156b": true
+      }
+    }
+  ]
+}

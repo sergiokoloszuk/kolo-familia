@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { randomUUID } from "node:crypto";
 import { createClient, createServiceRoleClient } from "@/lib/supabase/server";
 import {
   gerarConversacional,
@@ -11,6 +12,8 @@ import { logarUsoApi } from "@/lib/billing/logar";
 import { logEvent } from "@/lib/log";
 import { requireActiveWrite } from "@/lib/auth/require-active-write";
 import { resolveFamily } from "@/lib/auth/current-family";
+import { candidataWebPermitida, gerarCandidataWeb, prepararCandidataWeb } from "@/lib/ayla-web/candidata";
+import { encaminhamentoRiscoAtual, perguntaSobreEmergenciaAtual } from "@/lib/conducao/risco-atual";
 
 /**
  * Resposta da Kolo em STREAMING (texto token a token).
@@ -61,6 +64,31 @@ export async function POST(req: NextRequest) {
     }
     const userInput = ultima.conteudo as string;
 
+    // O opt-in é exclusivo da Web. OFF/outra família não muda o fluxo legado.
+    // Cuidado atual vem ANTES de contexto, roteamento, boas práticas e modelo.
+    const candidata = candidataWebPermitida(family.id);
+    if (candidata) {
+      const riscoAberto = [...all].reverse().find(m => m.papel === "assistant")?.conteudo;
+      const cuidado = encaminhamentoRiscoAtual(userInput, /Ligue (192|188)/.test(String(riscoAberto ?? "")), undefined, { candidataWeb: true })
+        ?? perguntaSobreEmergenciaAtual(userInput);
+      if (cuidado) {
+        const id = randomUUID();
+        let persistida = false;
+        try {
+          const { error } = await supabase.from("mensagens_skill").insert({
+            id, conversa_id: conversaId, family_account_id: family.id, papel: "assistant", conteudo: cuidado,
+            skills_acionadas: [], metadata: { intencao: "cuidado_atual", origem_resposta: "deterministica", candidata_web: { versao: "ayla-web-candidata@1", modelo_solicitado: false } },
+          });
+          const { data, error: erroLeitura } = await supabase.from("mensagens_skill").select("id,conteudo")
+            .eq("id", id).eq("conversa_id", conversaId).eq("family_account_id", family.id).maybeSingle();
+          persistida = !error && !erroLeitura && data?.conteudo === cuidado;
+        } catch { /* Falha de gravação não pode suprimir a orientação essencial. */ }
+        if (!persistida) await logEvent({ kind: "web_cuidado_historico_nao_confirmado", severity: "error", family_account_id: family.id,
+          payload: { conversa_id: conversaId, resposta_id: id } }).catch(() => {});
+        return new Response(cuidado, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Kolo-Persistida": persistida ? "1" : "0" } });
+      }
+    }
+
     const { system, messages, roteadas, intencao, tema, ctx } = await prepararRespostaStream({
       supabase,
       // O MESMO privilégio pontual do billing lá embaixo, pela mesma razão:
@@ -82,6 +110,11 @@ export async function POST(req: NextRequest) {
     // não autorizada, Claude nos dois.
     const provider = providerConversacionalParaFamilia(family.id);
     const model = MODELO_CONVERSA[provider];
+    const contextoCandidata = candidata ? await prepararCandidataWeb({
+      db: supabase, familyId: family.id, baseSystem: system.map(b => b.text).join("\n\n"), mensagem: userInput,
+      historico: ctx.historico, skills: roteadas.map(s => s.skill.name), bps: ctx.boasPraticas.map(b => b.id),
+    }) : null;
+    const chamadaId = contextoCandidata ? randomUUID() : null;
     const encoder = new TextEncoder();
 
     const readable = new ReadableStream<Uint8Array>({
@@ -106,7 +139,7 @@ export async function POST(req: NextRequest) {
         // chamada única (`gerarConversacional`) não muda nada do que a mãe vê,
         // e é o que torna esta rota portável entre providers.
         try {
-          const r = await gerarConversacional({
+          const payload = {
             provider,
             model,
             // `assemblePrompt` devolve o system em blocos da Anthropic (hoje um
@@ -117,7 +150,23 @@ export async function POST(req: NextRequest) {
             messages,
             maxTokens: 2048,
             cacheSystem: true,
-          });
+          };
+          const pacote = contextoCandidata ? await gerarCandidataWeb(payload, contextoCandidata, async tentativa => {
+            const r = tentativa.resultado;
+            await logarUsoApi(createServiceRoleClient(), {
+              family_account_id: family.id, provider: r.provider, model: r.model, feature: "conversa_web",
+              input_tokens: r.tokensIn, output_tokens: r.tokensOut,
+              meta: { canal: "web", origem: "conversa", conversa_id: conversaId, membro_atipico_id: conversa.membro_atipico_id ?? null,
+                chamada_id: chamadaId, ms: r.ms, cache_read: r.cacheRead, versao: contextoCandidata.prova.versao,
+                referencias: contextoCandidata.prova.bps, fontes: contextoCandidata.prova.fontesEnviadas.map(f => ({ chave: f.chave, versao: f.versao, sha256: f.sha256 })),
+                tentativa: tentativa.numero, prompt_sha256: tentativa.promptSha256, descartada: tentativa.descartada, motivo: tentativa.motivo, validacao: "pendente" },
+            });
+          }).catch(async erro => {
+            await logEvent({ kind: "web_candidata_geracao_sem_uso_confirmado", severity: "error", family_account_id: family.id,
+              message: "A chamada falhou sem devolver uso; custo desconhecido, não registrado como zero.", payload: { conversa_id: conversaId, chamada_id: chamadaId } }).catch(() => {});
+            throw erro;
+          }) : null;
+          const r = pacote?.resultado ?? await gerarConversacional(payload);
           const bruto = r.texto.trim();
 
           // SÓ A REDE DE FRONTEIRAS. Os outros validadores de `engine.ts`
@@ -152,13 +201,13 @@ export async function POST(req: NextRequest) {
             });
           }
 
-          try {
-            controller.enqueue(encoder.encode(texto));
-          } catch {
-            // controller já fechado — ignora
+          if (!contextoCandidata) {
+            try { controller.enqueue(encoder.encode(texto)); } catch { /* controller já fechado */ }
           }
 
-          await supabase.from("mensagens_skill").insert({
+          const respostaId = contextoCandidata ? randomUUID() : null;
+          const { error: erroEscrita } = await supabase.from("mensagens_skill").insert({
+            ...(respostaId ? { id: respostaId } : {}),
             conversa_id: conversaId,
             family_account_id: family.id,
             papel: "assistant",
@@ -180,10 +229,20 @@ export async function POST(req: NextRequest) {
               // escreveu o quê — e a avaliação da troca fica sem chão.
               provider: r.provider,
               model: r.model,
+              ...(contextoCandidata && pacote ? { origem_resposta: pacote.fallback || vazamento ? "fallback" : "modelo", candidata_web: {
+                prova: contextoCandidata.prova, fallback: pacote.fallback, chamada_id: chamadaId,
+                tentativas: pacote.tentativas.map(t => ({ numero: t.numero, prompt_sha256: t.promptSha256, descartada: t.descartada, motivo: t.motivo })),
+              } } : {}),
             },
             tokens_input: r.tokensIn,
             tokens_output: r.tokensOut,
           });
+          if (contextoCandidata) {
+            const { data, error } = await supabase.from("mensagens_skill").select("id,conteudo")
+              .eq("id", respostaId).eq("conversa_id", conversaId).eq("family_account_id", family.id).maybeSingle();
+            if (erroEscrita || error || data?.conteudo !== texto) throw new Error("A gravação da resposta não foi confirmada. Recarregue a conversa antes de continuar.");
+            controller.enqueue(encoder.encode(texto));
+          }
 
           // BILLING — esta rota é a conversa da web. Provider e modelo saem do
           // RETORNO da chamada, nunca de uma constante local: é o único jeito
@@ -199,7 +258,7 @@ export async function POST(req: NextRequest) {
           // O privilégio fica NESTA linha, não na rota: tudo o mais que esta
           // requisição faz continua passando pela RLS da família, que é onde o
           // isolamento entre famílias mora.
-          await logarUsoApi(createServiceRoleClient(), {
+          if (!pacote) await logarUsoApi(createServiceRoleClient(), {
             family_account_id: family.id,
             provider: r.provider,
             model: r.model,

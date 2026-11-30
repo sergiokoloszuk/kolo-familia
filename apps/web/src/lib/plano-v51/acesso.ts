@@ -25,7 +25,8 @@ export async function conferirAcessoAoPlano() {
     if (!semRequest) throw erro;
   }
   if (process.env.VERCEL_ENV === "preview") {
-    if (process.env.VERCEL_GIT_COMMIT_REF !== "codex/dashboard-demo-20261201" ||
+    const branchesQA = ["codex/dashboard-demo-20261201", "codex/plano-v51-isolado-20261130"];
+    if (!branchesQA.includes(process.env.VERCEL_GIT_COMMIT_REF ?? "") ||
         process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "") !== "https://bufljbmabfknzynvgoti.supabase.co")
       throw new Error("O banco de teste do Plano não está configurado.");
   }

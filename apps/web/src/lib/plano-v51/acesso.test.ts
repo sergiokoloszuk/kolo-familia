@@ -37,4 +37,12 @@ describe("Plano familiar e painel interno são acessos diferentes", () => {
     expect(conexao).toBeGreaterThan(-1);
     expect(guarda).toBeGreaterThan(conexao);
   });
+  it("branch candidata exata só acessa o banco QA confirmado", async () => {
+    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("VERCEL_GIT_COMMIT_REF", "codex/plano-v51-isolado-20261130");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://bufljbmabfknzynvgoti.supabase.co");
+    expect(await conferirAcessoAoPlano()).toMatchObject({ family: { id: "familia-ficticia" } });
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://banco-nao-autorizado.invalid");
+    await expect(conferirAcessoAoPlano()).rejects.toThrow("banco de teste");
+  });
 });

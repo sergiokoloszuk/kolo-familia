@@ -7,7 +7,8 @@ import { buildContext } from "@/lib/ia/context";
 import { loadActiveSkills, selecionarSkillsParaConversa } from "@/lib/ia/router";
 import { inferirDisponibilidadeAdulto } from "@/lib/conducao/continuidade";
 import { encaminhamentoRiscoAtual, perguntaSobreEmergenciaAtual } from "@/lib/conducao/risco-atual";
-import { gerarConversacional, MODELO_CONVERSA } from "@/lib/ia/provider";
+import { gerarConversacional, MODELO_CONVERSA, providerConversacionalParaFamilia } from "@/lib/ia/provider";
+import { candidataWebPermitida, gerarCandidataWeb, prepararCandidataWeb, type ContextoCandidata } from "@/lib/ayla-web/candidata";
 import { fronteiraAtravessada } from "@/lib/conducao/fronteiras";
 import { validateAntiCopy } from "@/lib/ia/validators";
 import { logarUsoApi } from "@/lib/billing/logar";
@@ -36,6 +37,13 @@ preservando fidelidade e segurança. Use parágrafos de texto simples dentro dos
 Olhares podem ser vazios se não houver base. Não faça diagnóstico. Situação urgente exige cuidado
 imediato e não deve ser transformada em tarefa do plano. Não altere as proteções independentes do Core.`;
 
+export type RespostaGeradaPlano = {
+  texto: string | null;
+  conteudo: ReturnType<typeof lerConteudoGerado> | null;
+  candidataWeb?: { prova: ContextoCandidata["prova"]; fallback: boolean;
+    tentativas: { numero: number; prompt_sha256: string; descartada: boolean; motivo: string | null }[] };
+};
+
 /** Adapta a SAÍDA. Contexto, roteamento, referências, voz e transporte continuam existentes.
  * O output_type antigo limita a 400 palavras/1200 tokens: insuficiente para este JSON completo.
  * Não alteramos esse contrato compartilhado; o formato V5.1 usa seu próprio teto no mesmo provider. */
@@ -43,13 +51,15 @@ export async function gerarParaPlano(p: {
   db: SupabaseClient; auditoria: SupabaseClient; familyId: string; membro: MembroPlano;
   titulo: string; relato: string; plano?: PlanoV51; conversa?: { papel: "user" | "assistant"; texto: string }[];
   texto?: string; planoId?: string; conversaId?: string; turnoId?: string; chamadaId?: string;
-}) {
+}): Promise<RespostaGeradaPlano> {
   if (p.plano && (p.plano.familyId !== p.familyId || p.plano.membroId !== p.membro.id)) throw new Error("Este plano pertence a outra família ou membro.");
   const chat = p.conversa !== undefined;
   const texto = chat ? p.texto?.trim() || [...(p.conversa ?? [])].reverse().find(m => m.papel === "user")?.texto || p.relato : p.relato;
   const historico = chat && !p.texto && p.conversa?.at(-1)?.papel === "user" ? p.conversa.slice(0, -1) : p.conversa ?? [];
   const riscoAberto = historico.filter(m => m.papel === "assistant").slice(-1).some(m => /Ligue (192|188)/.test(m.texto));
-  const cuidado = encaminhamentoRiscoAtual(texto, riscoAberto, p.membro.nome) ?? perguntaSobreEmergenciaAtual(texto, p.membro.nome);
+  const candidata = candidataWebPermitida(p.familyId);
+  const cuidado = (candidata ? encaminhamentoRiscoAtual(texto, riscoAberto, p.membro.nome, { candidataWeb: true })
+    : encaminhamentoRiscoAtual(texto, riscoAberto, p.membro.nome)) ?? perguntaSobreEmergenciaAtual(texto, p.membro.nome);
   if (cuidado) return { texto: cuidado, conteudo: null };
   const pedido = JSON.stringify({ assunto: p.titulo, relato_hoje: p.relato, cadastro_disponivel: p.membro.cadastro,
     respostas: p.plano?.respostas, sentimento_relatado: p.plano?.sentimento, bateria_relatada: p.plano?.bateria,
@@ -74,21 +84,39 @@ export async function gerarParaPlano(p: {
   const prompt = assemblePrompt({ skills: contexto.roteadas.map(r => r.skill), ctx: contexto.ctx, userInput: chat ? texto : pedido, modo: { kind: "conversa" } });
   const contextoPlano = chat ? `<contexto_deste_plano>\nDados internos, somente se ajudarem no pedido atual. Não transformam escolha em tentativa ou eficácia. Não são uma pauta obrigatória.\n${pedido.replace(/</g,"\\u003c").replace(/>/g,"\\u003e")}\n</contexto_deste_plano>` : "";
   const chamadaId = p.chamadaId ?? randomUUID();
-  const r = await gerarConversacional({ provider: "openai", model: MODELO_CONVERSA.openai,
-    system: [...prompt.system.map(s => s.text), chat ? "Use o contexto do plano apenas se pertinente. Não afirme que salvou, enviou, confirmou uma conquista ou ativou lembretes. Responda à fala atual, sem repetir a ficha." : FORMATO, contextoPlano, "restricaoEnergia" in contexto ? contexto.restricaoEnergia : ""].filter(Boolean).join("\n\n"),
-    messages: prompt.messages, maxTokens: chat ? 2048 : 6000, cacheSystem: true, esforcoRaciocinio: "low" }).catch(async()=>{
+  const baseSystem = [...prompt.system.map(s => s.text), chat ? "Use o contexto do plano apenas se pertinente. Não afirme que salvou, enviou, confirmou uma conquista ou ativou lembretes. Responda à fala atual, sem repetir a ficha." : FORMATO, contextoPlano, "restricaoEnergia" in contexto ? contexto.restricaoEnergia : ""].filter(Boolean).join("\n\n");
+  const contextoCandidata = candidata ? await prepararCandidataWeb({ db: p.db, familyId: p.familyId, baseSystem,
+    mensagem: texto, historico: contexto.ctx.historico, skills: contexto.roteadas.map(r => r.skill.name), bps: contexto.ctx.boasPraticas.map(b => b.id) }) : null;
+  const provider = contextoCandidata ? providerConversacionalParaFamilia(p.familyId) : "openai";
+  const payload = { provider, model: MODELO_CONVERSA[provider], system: baseSystem,
+    messages: prompt.messages, maxTokens: chat ? 2048 : 6000, cacheSystem: true, esforcoRaciocinio: "low" as const };
+  const falhaGeracao = async () => {
       await logEvent({kind:"plano_v51_geracao_sem_uso_confirmado",severity:"error",family_account_id:p.familyId,
         message:"A chamada falhou sem devolver uso; custo desconhecido, não registrado como zero.",
         payload:{plano_id:p.plano?.id??p.planoId??null,conversa_id:p.conversaId??null,turno_id:p.turnoId??null,chamada_id:chamadaId}});
       throw new Error("A Ayla não conseguiu concluir esta resposta. Nenhuma resposta foi confirmada.");
-    });
+  };
+  const pacote = contextoCandidata ? await gerarCandidataWeb(payload, contextoCandidata, async tentativa => {
+    const uso = tentativa.resultado;
+    // Cada tentativa é contabilizada antes de outra chamada. O resultado ainda
+    // precisa atravessar fronteira/cópia/formato: não é marcado como aceito aqui.
+    await logarUsoApi(p.auditoria, { family_account_id: p.familyId, provider: uso.provider, model: uso.model,
+      feature: chat ? "plano_v51_conversa" : "plano_v51_conteudo", input_tokens: uso.tokensIn, output_tokens: uso.tokensOut,
+      meta: { origem: "web_v51", canal: "web", experiencia: "plano_v51", plano_id: p.plano?.id ?? p.planoId ?? null,
+        conversa_id: p.conversaId ?? null, turno_id: p.turnoId ?? null, chamada_id: chamadaId, membro_atipico_id: p.membro.id,
+        duracao_ms: uso.ms, cache_read: uso.cacheRead, referencias: contextoCandidata.prova.bps,
+        fontes: contextoCandidata.prova.fontesEnviadas.map(f => ({ chave: f.chave, versao: f.versao, sha256: f.sha256 })),
+        versao: contextoCandidata.prova.versao, tentativa: tentativa.numero, prompt_sha256: tentativa.promptSha256,
+        descartada: tentativa.descartada, motivo: tentativa.motivo, validacao: "pendente" } });
+  }).catch(falhaGeracao) : null;
+  const r = pacote?.resultado ?? await gerarConversacional(payload).catch(falhaGeracao);
   const fronteira=fronteiraAtravessada(r.texto,contexto.ctx.membroFoco?.diagnosticoRegistrado??null);
   const copia=validateAntiCopy(r.texto,contexto.ctx.boasPraticas);
   let conteudo:ReturnType<typeof lerConteudoGerado>|null=null;
   let rejeicao:string|null=!r.texto?.trim()?"vazia":fronteira?"fronteira":!copia.ok?"copia":null;
   if(!chat&&!rejeicao){try{conteudo=lerConteudoGerado(r.texto);}catch{rejeicao="formato";}}
   // Registrar inclusive uma saída rejeitada. Nenhum relato ou telefone na telemetria.
-  await logarUsoApi(p.auditoria, { family_account_id: p.familyId, provider: r.provider, model: r.model,
+  if (!pacote) await logarUsoApi(p.auditoria, { family_account_id: p.familyId, provider: r.provider, model: r.model,
     feature: chat ? "plano_v51_conversa" : "plano_v51_conteudo", input_tokens: r.tokensIn, output_tokens: r.tokensOut,
     meta: { origem: "web_v51", canal: "web", experiencia: "plano_v51", plano_id: p.plano?.id ?? p.planoId ?? null, conversa_id: p.conversaId ?? null,
       turno_id: p.turnoId ?? null, chamada_id: chamadaId, membro_atipico_id: p.membro.id,
@@ -97,5 +125,7 @@ export async function gerarParaPlano(p: {
   if(rejeicao==="fronteira")throw new Error("A orientação precisa ser revista antes de ser apresentada.");
   if(rejeicao==="copia")throw new Error("A orientação precisa ser reformulada para preservar a fonte.");
   if(rejeicao)throw new Error("A Ayla não devolveu um conteúdo válido para esta entrega.");
-  return chat ? { texto: r.texto, conteudo: null } : { texto: null, conteudo };
+  const provaCandidata = contextoCandidata && pacote ? { candidataWeb: { prova: contextoCandidata.prova, fallback: pacote.fallback,
+    tentativas: pacote.tentativas.map(t => ({ numero: t.numero, prompt_sha256: t.promptSha256, descartada: t.descartada, motivo: t.motivo })) } } : {};
+  return chat ? { texto: r.texto, conteudo: null, ...provaCandidata } : { texto: null, conteudo, ...provaCandidata };
 }

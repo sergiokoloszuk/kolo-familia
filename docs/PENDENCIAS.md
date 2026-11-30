@@ -72,7 +72,7 @@ PEND-092 → 017 → 098 → 093 → 094 → 095 → 039 → 042 → 097 → 099
 substitui a prioridade atual de segurança nem a análise de produção.
 
 <!-- PENDENCIAS-INDEX:START -->
-Índice completo gerado de 199 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
+Índice completo gerado de 204 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
 
 | ID | Pendência | Prioridade | Estado da ficha |
 |---|---|---|---|
@@ -275,6 +275,11 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-261](#pend-261) | Duas migrações de branches diferentes disputam o número 0098 | P1 | BLOQUEADO |
 | [PEND-262](#pend-262) | A branch de Admin importa Atribuição em arquivos que não estão no destino certo | P1 | ARQUIVOS NO DESTINO · PREVIEW AINDA SEM PROVA |
 | [PEND-263](#pend-263) | Preview da Vercel falha em commits fora de main e o log não foi lido | P1 | CAUSA NO CÓDIGO · PREVIEW DESTA BRANCH AINDA NÃO PRONTO |
+| [PEND-264](#pend-264) | Fidelidade visual do Plano V5.1 ao protótipo | P1 | PARCIAL |
+| [PEND-265](#pend-265) | As 13 skills canônicas não têm conteúdo curado no banco | P1 | PARCIAL |
+| [PEND-266](#pend-266) | Qualidade mostra objetos de skills como IDs e perde o identificador legível | P1 | PARCIAL · CORRIGIDO E PROVADO NO PREVIEW |
+| [PEND-267](#pend-267) | Jornada do Admin ainda calcula e anuncia trial universal de sete dias | P1 | PARCIAL · REGRA DO ADMIN PROVADA NO PREVIEW |
+| [PEND-268](#pend-268) | Uso do simulador da Ayla aparecia como Demo no Admin | P1 | PARCIAL · CORRIGIDO E PROVADO NO PREVIEW |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -11768,7 +11773,83 @@ STATUS: **CAUSA NO CÓDIGO · PREVIEW DESTA BRANCH AINDA NÃO PRONTO** · Aberta
 **Conferência Codex 30/11/2026:** a branch remota Admin9ee2d0d4 já contém4b5aa4e5. PreviewBddYGAkWVw6qEGmAdKtu3YVRp62f ficouReady às09h50BRT; não repetirrebase. A configuraçãoQA estava vinculada só a codex/dashboard-demo-20261201; buildReady não comprovava isolamento do Admin. Karina autorizou vincular as três variáveisQA somente à branch cursor/admin-publicacao-20261201-e6dc no Preview. Aplicação e teste autenticado ainda pendentes neste registro.
 
 
-**Proximo ID livre: PEND-264. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+### PEND-264
+**Fidelidade visual do Plano V5.1 ao protótipo**
+Bloco: **B · Ayla** · Prioridade: **P1**
+STATUS: **PARCIAL** · Aberta em: 2026-11-30
+
+- **Comparação local (30/11/2026):** laboratório `/previa-plano-v51?lab=QA-GROK-20261130` contra `prototipo-v51-ORIGINAL.html` (SHA256 `a7899a119ea91c2bdf1fe2ab0f07c3877aa759ee76f692a9ca0b85ec942c7a2d`). Capturas de cada etapa, desktop 1440 e mobile 390, app e protótipo. Dado fictício QA-GROK-20261130. Áudio visível como "Áudio em breve", sem gravar.
+- **O que coincide:** três áreas (jornada, conteúdo, Ayla); no celular, trilha some, cinco pontos e Ayla numa gaveta; um assunto por plano; ficha separa relato, cadastro, hipótese e resposta; os cinco estados proposto, escolhido, tentado, resultado observado e conquista confirmada, com escolher separado de tentar.
+- **O que ainda difere:** a etapa "O que já sabemos" mostra a ficha no miolo, e o protótipo mostra duas colunas com Certo/Mudou; a barra tem "Meus planos" em vez das abas Ayla/Plano; não há ciclo continuar/adaptar/mudar, lembrete real nem WhatsApp. Certo/Mudou não foi ligado para não reescrever o perfil.
+- **Por que não está concluída:** a regra de prova operacional pede SHA no ar. Esta comparação é de laboratório local.
+
+---
+
+### PEND-265
+**As 13 skills canônicas não têm conteúdo curado no banco**
+Bloco: **B · Ayla** · Prioridade: **P1**
+STATUS: **PARCIAL** · Aberta em: 2026-11-30
+
+- **Problema:** o prompt já recebe skill, crenças, brincadeiras e livros quando o documento em `ayla_documentos` tem texto. FACT: a migração `0003` cria 7 linhas em `specialist_prompt_templates` (`sensorial`, `regulacao_emocional`, `comunicacao`, `transicoes`, `sono`, `meu_bem_estar`, `comportamento_e_limites`). As 13 do catálogo do decisor são outras: `emocional`, `rotina`, `sensorial`, `comunicacao`, `sono`, `meu_bem_estar`, `aprendizado`, `foco`, `nutricional`, `socializacao`, `autonomia`, `motor`, `imitacao`. Sem documento com texto, a chave não entra no prompt. Registrar a chave não é usar a fonte.
+- **O que esta frente fez:** o bloco montado em `lib/ayla/fontes.ts` entra no system do caminho experimental, da web e do Plano. O teste `documentos-nao-injetados` prova a marca no prompt real quando há texto, e prova que trial, plano, cartões, fontes confiáveis e demonstração continuam de fora.
+- **O que falta:** conteúdo aprovado pela Karina para as skills vazias, crenças e brincadeiras. Não inventar texto clínico para preencher.
+- **Critério de conclusão:** cada skill que for publicada tem documento ativo com texto, e um turno de prova mostra esse texto no system. Skill sem texto continua declarada vazia.
+
+- **Conciliação PR174, 30/11/2026:** esta ficha usava PEND-263 no ramo ainda não integrado. O número oficial já pertence à falha do Preview; conteúdo preservado aqui como PEND-265. PEND-264 continua com fidelidade do Plano.
+- **Auditoria atual, sem concluir integração:** o seed prepara 14 rascunhos (13 documentos + Respiro), não o catálogo de 13 especialistas nem documentos próprios de crenças/brincadeiras. Web/Plano não passam skills do turno à leitura dos rascunhos. A projeção de 2.500 caracteres pode terminar antes das estratégias: ID no índice não prova unidade enviada.
+- **Prova mínima local:** simulador existente ganhou rastro opcional com hash do payload efetivamente entregue ao provider e IDs, exclusivo de Preview no host QA exato e família da sessão. Seleção de skills pelo avaliador é controle de aplicação, não prova de roteamento. Harness antigo de oito prompts isolados não aprova a Ayla integrada; exportações reais precisam de avaliação qualitativa das cinco provas.
+- **Segurança do seed QA:** cópia exclui cinco seções K-SEG retidas e o item 7 da Parte C do Respiro (encaminhamento amplo sem risco atual); originais e hashes preservados. Após revisão do responsável, carga manual somente no projeto `bufljbmabfknzynvgoti`: 14 rascunhos v1, zero ativações. A colagem Windows converteu LF em CRLF; SELECT provou equivalência dos 14 conteúdos e uma normalização limitada por chave/status/versão/hash devolveu os hashes congelados. Releitura independente conferiu 14/14. Manifesto e prova em `outputs/ayla-pr174-prova-20261130/SEED-MANIFESTO.json` e `SEED-QA-PROVA.json`. Isso não prova catálogo de 13 skills ativas nem aplicação das fontes. Conversas reais/modelo e publicação ainda não comprovados.
+- **Prova real de laboratório, 30/11/2026:** Preview `4cba04d9`, QA exclusivo, C21/C22 e C01–C03 executados no gerador oficial com controles de skill/sujeito; Web real com quatro respostas e ID `449cc027-233e-4efb-b604-0a18f3c97e95`. C21/C22 receberam Contrato, `skill:rotina`, `skill:meu_bem_estar` e Respiro no payload observado; BPs vazias, Core fallback. C22 e C01 falharam no escopo de emergência; Web falhou na voz e não oferece hash/versão do prompt no Admin. Não prova triagem/envio WhatsApp nem Plano V5.1. Novas execuções e correções de voz/segurança pausadas para revisão da Karina/GROK; C04–C20 não testados. Relatório e conversas completas em `outputs/ayla-pr174-prova-20261130/REVISAO-HUMANA-VOZ-E-EMERGENCIA.md`. Veredito FALHOU, NÃO SUBA; nenhuma publicação de produção. Regressão final 4.807/7/7, com as mesmas sete falhas da base, sem novas falhas. Fontes completas/roteamento/aplicação continuam pendentes; não baixar esta ficha.
+
+- **Decisão posterior da Karina, 30/11/2026:** a pausa de correção foi substituída por autorização para corrigir duas falhas e preparar a Ayla nova nos dois modos Web (Plano e conversa livre), sob flag desligada por padrão e lista de famílias permitidas, inicialmente só sua conta. WhatsApp deve permanecer com o comportamento de 5a9bc579. Nenhuma publicação sem novo sim. As provas reprovadas originais permanecem congeladas; a nova implementação não equivale a aprovação das 13 skills ou fontes.
+
+- **Fatia Web opt-in, 30/11/2026:** adaptadores de conversa livre e Plano usam o mesmo Contrato, consulta aos documentos existentes, guarda atual antes de contexto/modelo, confirmação de escrita e contabilidade por tentativa. 118/118 testes em nove arquivos relacionados, typecheck e lint aprovados; build local real bloqueado em next/font, sem mudança de build config para ocultar. Grafo estático de 159 módulos webhook/cron: candidata ausente e zero diferenças dessa fatia no grafo; cinco diferenças herdadas entre main atual e 5a9bc579 registradas no relatório, sem mudança de voz/roteamento WhatsApp. Preview desta branch e testes com modelo real ainda pendentes. Flag somente no Preview QA; nenhuma ativação em família real. Relatório: outputs/coordenacao-20261130/WEB-CANDIDATA-ACEITE.md. Não baixar esta ficha.
+
+---
+
+### PEND-266
+**Qualidade mostra objetos de skills como IDs e perde o identificador legível**
+Bloco: **H · Observabilidade do Admin** · Prioridade: **P1**
+STATUS: **PARCIAL · CORRIGIDO E PROVADO NO PREVIEW** · Aberta em: 2026-11-30
+
+- **FATO:** no Preview QA de `7c4e92eb`, Qualidade mostra `IDs registrados: [object Object]`. `apps/web/src/app/admin/qualidade/page.tsx:108` converte cada registro com `map(String)`, mas `app/api/conversar/stream/route.ts` grava objetos com `name`, `display_name` e `score`.
+- **Impacto:** a tela não permite conferir quais skills foram registradas. Não é evidência de que as skills chegaram ao modelo ou foram aplicadas.
+- **Autorização:** Karina pediu a correção em 30/11, somente Preview, junto da revisão de Jornada; sem mudar a conversa ou dados antigos.
+- **Aceite:** fixture com o formato real renderiza o identificador existente; strings legadas continuam válidas; objeto sem identificador não inventa ID nem vira aprovação; regressão e Preview QA confirmam o resultado.
+- **Prova inicial:** `outputs/admin-aceite-20261130/PREVIEW-QA.json`; captura local `admin-preview-qualidade-qa.jpg`. Sem baixa por teste local.
+
+- **Prova atual QA:** e27b0175 e candidata final 7e4c9bc2. Testes com objetos reais/strings/objeto ilegível aprovados; conferência autenticada mostrou IDs técnicos legíveis, ausência de [object Object] e SEM RASTRO onde faltava evidência. Sem baixa de produção. Relatório de coordenação: outputs/coordenacao-20261130/ADMIN-PRONTO-PARA-DECISAO.md.
+
+---
+
+### PEND-267
+**Jornada do Admin ainda calcula e anuncia trial universal de sete dias**
+Bloco: **H · Comercial e medição do Admin** · Prioridade: **P1**
+STATUS: **PARCIAL · REGRA DO ADMIN PROVADA NO PREVIEW** · Aberta em: 2026-11-30
+
+- **FATO:** `lib/analytics/jornada.ts` limita o dia a sete e marca oportunidade no sexto dia; `app/admin/jornada/page.tsx:146` mostra `/7`. Aquisição, Famílias/resumo-trial e Virada também contêm referências a trial de sete dias ou linguagem universal. Janelas de atividade e custos de sete dias não são duração de trial.
+- **Decisão Karina 30/11/2026:** entrada até 30/11 recebe representação histórica de 15 dias desde a entrada individual; a partir de 01/12/2026 não há trial nem texto de trial. Não alterar registros, prazos gravados, assinaturas ou direitos das contas antigas. Não inventar terceiro prazo.
+- **Escopo:** cálculo e apresentação no Admin/relatórios, com origem e eventual divergência do prazo gravado explícitas; inventariar outros consumidores antes de mudar helper compartilhado com CRM. Não alterar Stripe, webhook, WhatsApp, flags, produção ou banco real.
+- **Aceite:** limites de data em Brasília, contas antigas com entradas distintas, fim por conta, novas sem trial/texto, datas ausentes/incertas sem prazo inventado, card/tabela iguais, dados de entrada imutáveis; prova no Preview QA e regressão dos consumidores afetados.
+- **Prova inicial:** Jornada QA mostra card e tabela com um cadastro, porém título `Jornada do Trial` e fases de 6–7 dias. `outputs/admin-aceite-20261130/PREVIEW-QA.json`.
+
+- **Prova atual QA:** candidata final 7e4c9bc2; Jornada incluindo teste mostra entrada 28/11, dia 3/15, fim calculado 13/12, card e tabela iguais. Corte em Brasília e conta nova sem trial cobertos nos testes; não se regravou prazo ou assinatura. Permanecem referências de sete dias no Playbook comercial/notificação ao WhatsApp do Admin e ações da Virada, inventariadas e fora desta correção. Sem baixa de produção.
+
+---
+
+### PEND-268
+**Uso do simulador da Ayla aparecia como Demo no Admin**
+Bloco: **H · Observabilidade do Admin** · Prioridade: **P1**
+STATUS: **PARCIAL · CORRIGIDO E PROVADO NO PREVIEW** · Aberta em: 2026-11-30
+
+- **Causa confirmada:** o produtor registra feature exata ayla_simulador e canal legado demo. O normalizador de leitura verificava o canal antes da feature, agrupando as chamadas na linha Ayla · demo.
+- **Correção mínima:** 7e4c9bc2 altera somente a prioridade da feature exata no normalizador Admin, com seis contrastes congelados antes do patch. Não altera produtor, voz, Core, billing, dados ou flags.
+- **Prova antes/depois:** três falhas e três passes antes; depois 28/28 em quatro arquivos relacionados, typecheck/lint aprovados. No Preview servido pelo deployment BfZ8WtSmf31UWwYU2Gc4ZWoddTin, oito chamadas passaram para Ayla · simulador / Simulador, preservando 83.241 tokens de entrada, 2.090 de saída e US$ 0,0232. Demo mantém linha independente. Sem escrita retroativa em api_calls.
+- **Limite:** Origem sem confirmação continua explícita para registros sem evidência; não comprova saneamento de todos os históricos. Qualidade e Jornada das conversas ainda têm lacunas independentes.
+- **Aceite para baixa:** publicar somente após sim da Karina e comprovar em produção SHA servido e classificação de chamadas sem perda ou modificação de dados. Até lá permanece parcial.
+- **Evidência:** outputs/coordenacao-20261130/ADMIN-PRONTO-PARA-DECISAO.md e relatório da branch Admin em outputs/admin-simulador-atribuicao-20261130/RELATORIO.md.
+
+**Proximo ID livre: PEND-269. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createClient } from "@supabase/supabase-js";
 import { conversarPlano, carregarConversaPlano } from "./servico";
 import { criarPlanoV51 } from "./dominio";
@@ -64,8 +64,23 @@ beforeEach(()=>{
   b=banco();b.rows("membros_atipicos").push({id:A,nome:"Criança QA",family_account_id:F,ativo:true,perfil:""},{id:B,nome:"Irmã QA",family_account_id:F,ativo:true,perfil:""});semearPlano();
   m.gerar.mockReset();m.gerar.mockResolvedValue({texto:"Resposta QA da Ayla.",conteudo:null});m.logs.length=0;
 });
+afterEach(()=>vi.unstubAllEnvs());
 
 describe("conversa Plano — persistência fictícia, nenhum banco/modelo real",()=>{
+  it("candidata preserva a prova e identifica fallback sem fingir origem do modelo",async()=>{
+    vi.stubEnv("AYLA_WEB_CANDIDATA","1");vi.stubEnv("AYLA_WEB_CANDIDATA_FAMILIAS",F);
+    const candidataWeb={prova:{versao:"ayla-web-candidata@1",bps:["BP-QA"]},fallback:true,tentativas:[{numero:1,prompt_sha256:"hash-qa",descartada:true,motivo:"proposta_anterior_repetida"}]};
+    m.gerar.mockResolvedValueOnce({texto:"Você prefere só conversar agora?",conteudo:null,candidataWeb});
+    const r=await conversarPlano(b.db,b.db,F,entrada());expect(r.persistido).toBe(true);
+    expect(b.rows("mensagens_skill")[1].metadata).toMatchObject({origem_resposta:"fallback",candidata_web:candidataWeb});
+    expect(await conversarPlano(b.db,b.db,F,entrada())).toEqual(r);expect(m.gerar).toHaveBeenCalledOnce();
+  });
+  it.each([false,true])("candidata interrompe risco atual da mãe; falha de escrita=%s não suprime cuidado",async falha=>{
+    vi.stubEnv("AYLA_WEB_CANDIDATA","1");vi.stubEnv("AYLA_WEB_CANDIDATA_FAMILIAS",F);b.falha.usuario=falha;
+    const r=await conversarPlano(b.db,b.db,F,entrada({texto:"Estou pensando em me matar agora."}));
+    expect(r).toMatchObject({texto:"Ligue 188 (CVV) agora.",persistido:!falha});expect(m.gerar).not.toHaveBeenCalled();
+    if(!falha)expect(b.rows("mensagens_skill")[1].metadata).toMatchObject({origem_resposta:"deterministica",chamada_id:null});
+  });
   it("adaptador usado pela UI percorre o serviço real, retoma e repete ACK perdido sem novo modelo", async () => {
     let perderRetorno = true;
     const transporte = criarTransporteConversaPlano({
