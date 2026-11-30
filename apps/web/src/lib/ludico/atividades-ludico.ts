@@ -68,7 +68,7 @@ export const CARTOES_DO_KIT = [
 ] as const;
 
 export const AVISO_CAA =
-  "Não substituem a comunicação alternativa indicada por profissionais.";
+  "Estes cartões são um apoio para casa. Não substituem a fonoaudióloga nem a comunicação alternativa indicada por profissionais.";
 
 export function textoDaBrincadeiraDeEspera(nomeCrianca: string) {
   const nome = nomeCrianca.trim() || "a criança";

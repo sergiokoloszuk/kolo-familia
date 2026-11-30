@@ -30,6 +30,7 @@ export function PrimeiroDepoisClient({
   const b = atividadePorNome(depois) ?? ATIVIDADES[12];
 
   function guardar(proxPrimeiro: NomeAtividade, proxDepois: NomeAtividade) {
+    if (!persistencia) return;
     setAviso(null);
     start(async () => {
       const r = await salvarPrimeiroDepois({ membroId, primeiro: proxPrimeiro, depois: proxDepois });

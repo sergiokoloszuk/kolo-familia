@@ -34,6 +34,7 @@ export function KitEsperaClient({
 
   function escolherLugar(id: LugarKit) {
     setLugar(id);
+    if (!persistencia) return;
     setAviso(null);
     start(async () => {
       const r = await salvarKitEspera({ membroId, lugar: id, minutos });
