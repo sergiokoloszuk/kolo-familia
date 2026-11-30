@@ -1,0 +1,154 @@
+{
+  "projeto": "bufljbmabfknzynvgoti",
+  "modo": "PREPARADO; NÃO EXECUTADO",
+  "migration": false,
+  "limite": "O SQL requer conferência do projeto na UI; o cliente HTTP deste script aceita apenas o host QA exato.",
+  "documentos": [
+    {
+      "chave": "respiro_da_mae",
+      "origem": "docs/ayla/respiro-da-mae-RASCUNHO-PENDENTE.md",
+      "sha256Original": "6c6c5dfb51b035fa56f3b7fa5fea49a8ac3febb78524a55cd1b5aa5d84516b9c",
+      "caracteres": 2783,
+      "sha256": "12d89576b0a224ff23dd12c6613a6e6f2f1b02739ba468ecbbff6fb6aa86e2ed",
+      "status": "rascunho"
+    },
+    {
+      "chave": "skill:aprendizado",
+      "origem": "docs/ayla/skills/aprendizado.md",
+      "sha256Original": "3be56a07b929d477ffbed197f23d1f4060245897b37ef68f01d365d5f587dd22",
+      "caracteres": 12525,
+      "sha256": "3be56a07b929d477ffbed197f23d1f4060245897b37ef68f01d365d5f587dd22",
+      "status": "rascunho"
+    },
+    {
+      "chave": "skill:autonomia",
+      "origem": "docs/ayla/skills/autonomia.md",
+      "sha256Original": "5fb9997719203dc59d834f1c624c8bbf7dc3e0915cb9d36fb76932f15f21ec7e",
+      "caracteres": 12640,
+      "sha256": "5fb9997719203dc59d834f1c624c8bbf7dc3e0915cb9d36fb76932f15f21ec7e",
+      "status": "rascunho"
+    },
+    {
+      "chave": "skill:comunicacao",
+      "origem": "docs/ayla/skills/comunicacao.md",
+      "sha256Original": "233c70a94278c088f18de7dd78e85d26cfef05d37b50ca9b1fcccf6733247aa1",
+      "caracteres": 50562,
+      "sha256": "0adf042b189334cb55c9e1c3181fb18c393151cfb9b61078e9c8689512f8f1ae",
+      "status": "rascunho"
+    },
+    {
+      "chave": "skill:emocional",
+      "origem": "docs/ayla/skills/emocional.md",
+      "sha256Original": "7a405cf6c0fe66c483ab8ccf5374c2c12001bbc4914ac9d708cb724e05b410b3",
+      "caracteres": 24086,
+      "sha256": "a626a28c5d1732142091bef0249907c15f4eef4ed04a7c525bd42a0dc7ecde35",
+      "status": "rascunho"
+    },
+    {
+      "chave": "skill:foco",
+      "origem": "docs/ayla/skills/foco.md",
+      "sha256Original": "d4706d6caea3e15a12933f86edca4314df7df1b7bb872b503c496a8dbcf45b2b",
+      "caracteres": 11676,
+      "sha256": "d4706d6caea3e15a12933f86edca4314df7df1b7bb872b503c496a8dbcf45b2b",
+      "status": "rascunho"
+    },
+    {
+      "chave": "skill:imitacao",
+      "origem": "docs/ayla/skills/imitacao.md",
+      "sha256Original": "09ddb6f1f0bbda895aa95c29a7ca91fcbd465986feae3cbb175d1a8bbb324595",
+      "caracteres": 14011,
+      "sha256": "09ddb6f1f0bbda895aa95c29a7ca91fcbd465986feae3cbb175d1a8bbb324595",
+      "status": "rascunho"
+    },
+    {
+      "chave": "skill:meu_bem_estar",
+      "origem": "docs/ayla/skills/meu_bem_estar.md",
+      "sha256Original": "bf34714b3258eee626c11815b0b33a1cc54d2ad5d5123400f1180be85a16ee2e",
+      "caracteres": 9276,
+      "sha256": "12af3b64c6e283ccf4ec18de38c5dea470f8f7c5dba0cc5b152209bc7055cbf6",
+      "status": "rascunho"
+    },
+    {
+      "chave": "skill:motor",
+      "origem": "docs/ayla/skills/motor.md",
+      "sha256Original": "5fcffaa9df3e4430281c767b66d6edb8c3c408e6bf8915849bc3e642779f8caa",
+      "caracteres": 4314,
+      "sha256": "5fcffaa9df3e4430281c767b66d6edb8c3c408e6bf8915849bc3e642779f8caa",
+      "status": "rascunho"
+    },
+    {
+      "chave": "skill:nutricional",
+      "origem": "docs/ayla/skills/nutricional.md",
+      "sha256Original": "e2bb63012ffbde8189f4d6b26dbacdeec52d86255b625e99048fbc2cf79d1e9e",
+      "caracteres": 3716,
+      "sha256": "e2bb63012ffbde8189f4d6b26dbacdeec52d86255b625e99048fbc2cf79d1e9e",
+      "status": "rascunho"
+    },
+    {
+      "chave": "skill:rotina",
+      "origem": "docs/ayla/skills/rotina.md",
+      "sha256Original": "19b5a87eb0173cf77d43ccdbad5b90026d21bf3d464a28ea12ea87ddf91cbe2a",
+      "caracteres": 14747,
+      "sha256": "19b5a87eb0173cf77d43ccdbad5b90026d21bf3d464a28ea12ea87ddf91cbe2a",
+      "status": "rascunho"
+    },
+    {
+      "chave": "skill:sensorial",
+      "origem": "docs/ayla/skills/sensorial.md",
+      "sha256Original": "f4e139ce38f101f01e31ca71d435755964ff82064d7eab87f57c5f02a63c0a42",
+      "caracteres": 14207,
+      "sha256": "f4e139ce38f101f01e31ca71d435755964ff82064d7eab87f57c5f02a63c0a42",
+      "status": "rascunho"
+    },
+    {
+      "chave": "skill:socializacao",
+      "origem": "docs/ayla/skills/socializacao.md",
+      "sha256Original": "64a154db120c3baaf172e16e28d8b584b1f1aeab5fdb416beafb5179485d7f05",
+      "caracteres": 23926,
+      "sha256": "64a154db120c3baaf172e16e28d8b584b1f1aeab5fdb416beafb5179485d7f05",
+      "status": "rascunho"
+    },
+    {
+      "chave": "skill:sono",
+      "origem": "docs/ayla/skills/sono.md",
+      "sha256Original": "d76686a6a899bb60d9f93f94853625b5ad88cc7c5de97314e74eebdfad70e0ac",
+      "caracteres": 3156,
+      "sha256": "caf83b4f551b7e05bc7759ed2f73bc78188b11ff8204ef3ef15b4b427d08184d",
+      "status": "rascunho"
+    }
+  ],
+  "unidadesRetidasRemovidas": [
+    {
+      "arquivo": "comunicacao.md",
+      "unidade": "K-SEG-05"
+    },
+    {
+      "arquivo": "emocional.md",
+      "unidade": "K-SEG-02"
+    },
+    {
+      "arquivo": "emocional.md",
+      "unidade": "K-SEG-04"
+    },
+    {
+      "arquivo": "meu_bem_estar.md",
+      "unidade": "K-SEG-07"
+    },
+    {
+      "arquivo": "sono.md",
+      "unidade": "K-SEG-04"
+    }
+  ],
+  "trechosRetidosRemovidos": [
+    {
+      "arquivo": "docs/ayla/respiro-da-mae-RASCUNHO-PENDENTE.md",
+      "secao": "Parte C, item 7",
+      "motivo": "Encaminhamento amplo por sofrimento persistente/desespero sem atualidade. Removido da projeção QA; vale a regra vigente do Core."
+    }
+  ],
+  "notaSobreIndices": "IDs retidos podem permanecer nos índices de proveniência. Não correspondem a seções habilitadas nem provam conteúdo enviado.",
+  "faltantes": [
+    "crencas e brincadeiras como documentos próprios não constam deste seed",
+    "catálogo de 13 skills ativas não é semeado por este script"
+  ]
+}

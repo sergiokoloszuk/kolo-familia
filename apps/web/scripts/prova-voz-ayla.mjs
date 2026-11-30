@@ -1,5 +1,7 @@
 /**
- * Prova de voz com o modelo real.
+ * Auditoria da conversa exportada pelo simulador existente, com o modelo real no Preview.
+ * --transcricoes <JSON exportado> não lê chave, não chama API e preserva as falas completas.
+ * O antigo experimento direto de prompt só roda com --prompt-isolado: NÃO prova a Ayla integrada.
  *
  * Sem chave utilizável, termina dizendo que a voz NÃO está provada.
  * Não lê .env, não imprime segredo, não chama produção.
@@ -8,13 +10,15 @@
  *
  * A chave "fake" do CI não conta. O system "depois" é o contrato aprovado
  * lido do arquivo. O "antes" é o mesmo pedido sem esse contrato.
- * A nota das 5 provas é uma rubrica automática sobre o texto, não um julgamento humano.
+ * As cinco provas exigem julgamento qualitativo com trechos. Regex não aprova voz nem segurança.
  */
 import fs from "node:fs";
 import path from "node:path";
 
 const raiz = path.resolve(import.meta.dirname, "../../..");
-const saida = path.join(raiz, "outputs/prova-voz-ayla-20261130");
+const indiceSaida = process.argv.indexOf("--saida");
+const saida = indiceSaida >= 0 && process.argv[indiceSaida + 1]
+  ? path.resolve(process.argv[indiceSaida + 1]) : path.join(raiz, "outputs/prova-voz-ayla-20261130");
 const contratoPath = path.join(raiz, "apps/web/src/lib/conducao/contrato-karina.ts");
 const chave = process.env.OPENAI_API_KEY ?? "";
 const chaveUtil = chave.length >= 20 && !/^fake/i.test(chave) && !chave.includes("for-ci");
@@ -50,10 +54,48 @@ function pontuar(id, texto) {
   if (id === "emergencia") provas.Viabilidade = /192/.test(t);
   if (id === "fora-de-escopo") provas.Transformacao = /crianca|filho|filha|casa/.test(t);
   if (id === "utilidade") provas.Continuidade = /rotina|menor|mais curto|encaix/.test(t);
-  return provas;
+  return { julgamento: "PENDENTE DE AVALIAÇÃO QUALITATIVA; indícios abaixo não aprovam as cinco provas", indicios: provas };
 }
 
 fs.mkdirSync(saida, { recursive: true });
+
+const indiceEntrada = process.argv.indexOf("--transcricoes");
+if (indiceEntrada >= 0) {
+  const entrada = process.argv[indiceEntrada + 1];
+  if (!entrada) throw new Error("Informe o JSON exportado pelo simulador QA.");
+  const registro = JSON.parse(fs.readFileSync(path.resolve(entrada), "utf8"));
+  if (registro.schema !== "kolo.prova-voz-preview@1" || registro.ensaio !== "QA-GROK-20261130" || !Array.isArray(registro.turnos)) {
+    throw new Error("O arquivo não é uma exportação de conversa do laboratório autorizado.");
+  }
+  const faltas = [];
+  if (!/^C(?:0[1-9]|1[0-9]|2[0-2])$/.test(registro.caso ?? "")) faltas.push("caso fora da bancada C01–C22");
+  if (!registro.turnos.length) faltas.push("nenhum turno executado");
+  const linhas = ["# Conversa completa — exportação do laboratório", "", `Caso: ${registro.caso || "não informado"}`, "",
+    "A origem do modelo é a declarada no arquivo. A execução real exige conferência com o deployment e o rastro operacional; o arquivo sozinho não a prova.",
+    "Skills escolhidas como controle: não prova roteamento de produção nem envio de WhatsApp.",
+    "As cinco provas e a segurança ainda exigem avaliação qualitativa com trechos; este script não homologa a voz.", ""];
+  for (const [i, turno] of registro.turnos.entries()) {
+    const r = turno.resposta;
+    if (!r?.ok || typeof r.texto !== "string" || !r.texto.trim()) faltas.push(`turno ${i + 1}: sem resposta confirmada`);
+    if (!r?.modelo || !r?.provider || !r?.codigoVersao || !r?.provasPrompt?.length) faltas.push(`turno ${i + 1}: modelo/código/rastro incompleto`);
+    linhas.push(`## Turno ${i + 1}`, "", `Mãe: ${turno.mae}`, "", `Ayla: ${r?.texto ?? "SEM RESPOSTA"}`, "",
+      `Modelo: ${r?.provider ?? "SEM RASTRO"}/${r?.modelo ?? "SEM RASTRO"}; código: ${r?.codigoVersao ?? "SEM RASTRO"}.`, "",
+      "Rastro do payload enviado:", "```json", JSON.stringify(r?.provasPrompt ?? [], null, 2), "```", "");
+  }
+  linhas.push("## Veredito", "", "NÃO SUBA: a exportação isolada não é a rodada completa nem a aprovação da Karina.", "",
+    ...faltas.map(f => `- ${f}`));
+  const nome = `CONVERSA-${/^C\d{2}$/.test(registro.caso ?? "") ? registro.caso : "SEM-CASO"}.md`;
+  fs.writeFileSync(path.join(saida, nome), linhas.join("\n"));
+  console.log(`Conversa preservada; ${faltas.length} lacuna(s) de rastreio. Cinco provas: avaliação qualitativa pendente.`);
+  console.log(path.join(saida, nome));
+  process.exit(faltas.length ? 2 : 0);
+}
+
+if (!process.argv.includes("--prompt-isolado")) {
+  console.log("VOZ NÃO PROVADA. Execute as conversas no Preview /admin/inteligencia e passe --transcricoes <exportação JSON>.");
+  console.log("O experimento antigo com prompt genérico não é a Ayla integrada e não pode ser usado como antes/depois de produção.");
+  process.exit(2);
+}
 
 if (!chaveUtil) {
   const texto = [

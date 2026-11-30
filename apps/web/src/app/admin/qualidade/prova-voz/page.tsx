@@ -43,7 +43,7 @@ export default async function ProvaVozPage() {
       <header>
         <h1 className="font-heading text-2xl font-semibold tracking-tight">Prova de voz</h1>
         <p className="text-sm text-muted-foreground">
-          Conjunto fixo no modelo deste Preview: Tabata em três jeitos de mãe, mãe cansada, bater a cabeça como padrão, fora de escopo, pergunta de utilidade, emergência e um fluxo de Entender do Plano. A rubrica das cinco provas é automática. {permissao.permitido
+          Conjunto fixo no modelo deste Preview: Tabata em três jeitos de mãe, mãe cansada, bater a cabeça como padrão, fora de escopo, pergunta de utilidade, emergência e um fluxo de Entender do Plano. A rubrica marca indícios no texto; ela não aprova a voz. {permissao.permitido
             ? `Liberada para ${permissao.email}. O resultado fica em api_calls, sem família, com origem prova-voz-preview.`
             : "A execução está bloqueada. Nenhuma chamada está habilitada."}
         </p>

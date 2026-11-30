@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { setAdminAtivo, setAdminRole, type AdminRole, type ActionResult } from "./actions";
+import { rotuloCargo } from "@/lib/auth/cargo-admin";
 
 const ROLE_OPTIONS: { value: AdminRole; label: string }[] = [
   { value: "admin_geral", label: "Geral" },
@@ -53,6 +54,9 @@ export function AdminRow({
             {r.label}
           </option>
         ))}
+        {!ROLE_OPTIONS.some((r) => r.value === role) && (
+          <option value={role}>{rotuloCargo(role)}</option>
+        )}
       </select>
       {ativo ? (
         <Button

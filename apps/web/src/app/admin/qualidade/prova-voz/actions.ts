@@ -68,6 +68,8 @@ async function gravar(db: ReturnType<typeof createServiceRoleClient>, item: Item
     custo_usd: item.custoUsd,
     meta: {
       origem: ORIGEM_CUSTO_PROVA_VOZ,
+      canal: "demo",
+      ambiente: "qa",
       caso: item.caso,
       perfil: item.perfil,
       modo: item.modo,

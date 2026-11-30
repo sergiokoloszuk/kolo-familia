@@ -207,6 +207,7 @@ export async function POST(req: NextRequest) {
             input_tokens: r.tokensIn,
             output_tokens: r.tokensOut,
             meta: {
+              canal: "web",
               conversa_id: conversaId,
               membro_atipico_id: (conversa.membro_atipico_id as string | null) ?? null,
               // PEND-041: canal e ORIGEM são coisas diferentes. "web" diz por

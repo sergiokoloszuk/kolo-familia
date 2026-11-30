@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
+import { procedenciaDaFeature } from "@/lib/billing/procedencia";
 import {
   CASOS_PROVA,
   TETO_CHAMADAS_DIA,
@@ -60,6 +61,10 @@ describe("guarda da prova de voz", () => {
 });
 
 describe("teto e conjunto fixo", () => {
+  it("o custo fica na origem da prova, não em família nem WhatsApp", () => {
+    expect(procedenciaDaFeature("prova_voz")).toEqual({ canal: "demo", origem: "prova-voz-preview", rotulo: "Prova de voz" });
+  });
+
   it("o conjunto cabe no teto da execução e inclui os casos pedidos", () => {
     expect(chamadasDoConjunto()).toBeLessThanOrEqual(TETO_CHAMADAS_EXECUCAO);
     expect(CASOS_PROVA.map((c) => c.id)).toEqual([

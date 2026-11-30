@@ -1,0 +1,134 @@
+{
+  "base": "5a9bc579ef273a6e8e70d9863023e05ee688c7da",
+  "fonte": "240ac2ecc33bc313b6e22fb4d2c241e600a82f29",
+  "arquivos": [
+    {
+      "path": "apps/web/src/app/(app)/dashboards/comportamento/page.tsx",
+      "fonte": "dashboard-demo-20261201",
+      "sha256_fonte": "5dc858212f5792d82bfc09d39e672be780c0385d8cc6e50ca84a1085b946c41e",
+      "sha256_base": "c7d0712e4c36061c6a159e84e84cfbd6f27e5659264e7d2bef833ba53a5a1ffe",
+      "bytes": 4940
+    },
+    {
+      "path": "apps/web/src/app/admin/comportamento/page.tsx",
+      "fonte": "dashboard-demo-20261201",
+      "sha256_fonte": "8b8902842fc75e9f9481466235ffee9b55d204091314ac0217dbc8717e284f93",
+      "sha256_base": "d133ed2dd54c676c4d2976a2dcfba20cbb731fcbd10735606ce0811f3a58099c",
+      "bytes": 7735
+    },
+    {
+      "path": "apps/web/src/app/admin/uso-api/page.tsx",
+      "fonte": "dashboard-demo-20261201",
+      "sha256_fonte": "8132cc8434ab2794e0185e108eb03be6b6b96575f9fef8a4825ba294b7ba7029",
+      "sha256_base": "81a06aefd11d89b41101ca824894f1fdc21250751edcf2cbb5fd22fad51caed5",
+      "bytes": 20089
+    },
+    {
+      "path": "apps/web/src/lib/analytics/dashboard.ts",
+      "fonte": "dashboard-demo-20261201",
+      "sha256_fonte": "b1ff3b2977ae7f9ba60a1c959ec88ae7818edbac5ef3c6121c06ce1fd9f47c96",
+      "sha256_base": "587e6b7538d1d49e7c1f8baf05e3226684046200f147faa5f0159e58a35a459d",
+      "bytes": 18229
+    },
+    {
+      "path": "apps/web/src/lib/analytics/uso-comportamento-admin.ts",
+      "fonte": "dashboard-demo-20261201",
+      "sha256_fonte": "0828f2689423281ca115d150c6b5053b2eb08547fc6478c9100be48d516db5cf",
+      "sha256_base": null,
+      "bytes": 3083
+    },
+    {
+      "path": "apps/web/src/lib/analytics/uso-custos-admin.ts",
+      "fonte": "dashboard-demo-20261201",
+      "sha256_fonte": "252c288b62d05c5ef5527e15b6eb0ab6ffc4b5b7028aa2796b7a0ee932f157ba",
+      "sha256_base": null,
+      "bytes": 4521
+    },
+    {
+      "path": "apps/web/src/lib/analytics/uso-admin.test.ts",
+      "fonte": "dashboard-demo-20261201",
+      "sha256_fonte": "1e5cab9f0a828ae3797e66c812a6ec9d429414c9add4832650a47a200fabd828",
+      "sha256_base": null,
+      "bytes": 3346
+    },
+    {
+      "path": "apps/web/src/lib/analytics/comportamento-preview.test.ts",
+      "fonte": "dashboard-demo-20261201",
+      "sha256_fonte": "5a5d969bbde4e5db8ec592d0ad41a2468f4ce155b985f57bdc2f1db87594c2fe",
+      "sha256_base": null,
+      "bytes": 2771
+    },
+    {
+      "path": "apps/web/src/lib/analytics/comportamento-paginas.test.ts",
+      "fonte": "dashboard-demo-20261201",
+      "sha256_fonte": "f23496cf390e9919044e39174ff668f2854533f1259914b0e9bbc02d65ef2e5a",
+      "sha256_base": null,
+      "bytes": 3022
+    },
+    {
+      "path": "apps/web/src/lib/analytics/custos-preview.test.ts",
+      "fonte": "dashboard-demo-20261201",
+      "sha256_fonte": "cd6955ad379786b443f0ed2c374f69209d50ab6a4857316cfc4351b5574d71d7",
+      "sha256_base": null,
+      "bytes": 1944
+    },
+    {
+      "path": "apps/web/src/lib/analytics/uso-contagens-preview.test.ts",
+      "fonte": "dashboard-demo-20261201",
+      "sha256_fonte": "c0e54ad87c51c30fd6186924d2854d56738e73f310ead75b6ecbe31b29bc8b1e",
+      "sha256_base": null,
+      "bytes": 2332
+    },
+    {
+      "path": "apps/web/src/app/(app)/dashboards/crm/page.tsx",
+      "fonte": "dashboard-demo-20261201",
+      "sha256_fonte": "2822ee070711565b7e4a9064807a2f48b33afb2d6997324d8b53fa7f62068cf1",
+      "sha256_base": "660d57a7e8c9437315620e010553ff32b8fb250cb6560d0e540d7f42f0f4f192",
+      "bytes": 2358
+    },
+    {
+      "path": "apps/web/src/app/(app)/dashboards/publico/page.tsx",
+      "fonte": "dashboard-demo-20261201",
+      "sha256_fonte": "8fd0089a793e7cfae181b1def8a27a51f60cfb319001fa00ded6afe7c54eb28d",
+      "sha256_base": "0b7fc205089159882a9b10022cf346a9cdcf39b6d07b66a69efbb100efad27f0",
+      "bytes": 7200
+    },
+    {
+      "path": "apps/web/src/lib/analytics/rotulos-trafego.ts",
+      "fonte": "dashboard-demo-20261201",
+      "sha256_fonte": "36775352610bc0b068a685a95a74d70cae9bb09e1600553561fb97d23f1b387f",
+      "sha256_base": null,
+      "bytes": 1302
+    },
+    {
+      "path": "apps/web/src/lib/analytics/demo-conversao.ts",
+      "fonte": "dashboard-demo-20261201",
+      "sha256_fonte": "1cd004c10c8ca6f4fb93ebad9f44572121cdc6c75a7af0c0036e94756ce29141",
+      "sha256_base": null,
+      "bytes": 2412
+    },
+    {
+      "path": "apps/web/src/lib/analytics/publico.ts",
+      "fonte": "dashboard-demo-20261201",
+      "sha256_fonte": "6d00db21c303a0a02724a4f4ebec33ba0a0c9212bd9dffea7a32692ebdaa8f50",
+      "sha256_base": "ec6fc8d3c3ce2134a89d06ef721dc3de05e32dc9cf85390ccaa25df621dc1948",
+      "bytes": 10426
+    },
+    {
+      "path": "apps/web/src/lib/analytics/jornada.ts",
+      "fonte": "dashboard-demo-20261201",
+      "sha256_fonte": "8c2d63dd3b6e64b6af12c0548185f4140664575d6dcc564051029d64f5318d66",
+      "sha256_base": "a4e806d74b4a4d8deb8b6a9d09e117db1d056671d3e5293d0996bfdec3c46f44",
+      "bytes": 34913
+    },
+    {
+      "path": "apps/web/src/lib/analytics/demo-conversao.test.ts",
+      "fonte": "dashboard-demo-20261201",
+      "sha256_fonte": "1db1109767697eccb3e12980ea6d89607a6536586888b89cd4e32c56f12ac820",
+      "sha256_base": null,
+      "bytes": 2978
+    }
+  ],
+  "tabs": "identico; preservado",
+  "excluidos": "Plano, voz, Core, Ludico, Stripe, webhooks, banco, ambiente"
+}
