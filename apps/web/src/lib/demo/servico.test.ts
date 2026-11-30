@@ -176,17 +176,17 @@ describe("2. confirmar e o 1 por número", () => {
     expect(Date.parse(linha.expira_em as string) - agora).toBe(DURACAO_MIN * 60 * 1000);
   });
 
-  it("código errado conta tentativa; na 5ª, bloqueia", async () => {
+  it("código errado conta tentativa; na 3ª, bloqueia conforme a regra aprovada", async () => {
     const p = await pedirCodigo(deps(), PESSOA);
     const demoId = (p as { demoId: string }).demoId;
     const certo = codigoEnviado();
     const errado = certo === "000000" ? "111111" : "000000";
     const motivos: string[] = [];
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 3; i++) {
       const r = await confirmarCodigo(deps(), { demoId, codigo: errado });
       motivos.push((r as { motivo: string }).motivo);
     }
-    expect(motivos).toEqual(["codigo_errado", "codigo_errado", "codigo_errado", "codigo_errado", "max_tentativas"]);
+    expect(motivos).toEqual(["codigo_errado", "codigo_errado", "max_tentativas"]);
     expect(await confirmarCodigo(deps(), { demoId, codigo: certo })).toEqual({ ok: false, motivo: "max_tentativas" });
   });
 

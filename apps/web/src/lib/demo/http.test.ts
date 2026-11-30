@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, afterEach } from "vitest";
-import type { NextRequest } from "next/server";
+import { describe, it, expect, vi, afterEach, beforeEach } from "vitest";
+import { NextRequest } from "next/server";
 
 /**
  * A casca HTTP da demonstração: FAIL-CLOSED sem a variável, e CORS só para a
@@ -21,16 +21,14 @@ vi.mock("@/lib/ia/provider", () => ({
 const { rotaDemo, preflight, statusDoMotivo } = await import("./http");
 
 function req(origem: string | null, corpo = "{}"): NextRequest {
-  return {
-    headers: { get: (k: string) => (k.toLowerCase() === "origin" ? origem : null) },
-    text: async () => corpo,
-  } as unknown as NextRequest;
+  return new NextRequest("https://demo-qa.vercel.app/api/demo/codigo", { method: "POST", headers: origem ? { origin: origem } : {}, body: corpo });
 }
 
-afterEach(() => {
-  delete process.env.DEMO_AYLA_HABILITADA;
-  delete process.env.DEMO_ORIGENS_PERMITIDAS;
+beforeEach(() => {
+  vi.stubEnv("DEMO_AYLA_HABILITADA", "0"); vi.stubEnv("VERCEL_ENV", "preview"); vi.stubEnv("VERCEL_GIT_COMMIT_REF", "codex/plano-v51-isolado-20261130");
+  vi.stubEnv("VERCEL_URL", "demo-qa.vercel.app"); vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://bufljbmabfknzynvgoti.supabase.co");
 });
+afterEach(() => vi.unstubAllEnvs());
 
 describe("liga/desliga", () => {
   it("MORDE: sem DEMO_AYLA_HABILITADA=1, responde 503 e não executa nada", async () => {
@@ -43,15 +41,13 @@ describe("liga/desliga", () => {
   it("ligada: corpo inválido é 400, sem executar", async () => {
     process.env.DEMO_AYLA_HABILITADA = "1";
     const executar = vi.fn(async () => ({ ok: true }));
-    const r = await rotaDemo(req(null, "não é json"), executar);
+    const r = await rotaDemo(req("https://demo-qa.vercel.app", "não é json"), executar);
     expect(r.status).toBe(400);
     expect(executar).not.toHaveBeenCalled();
   });
 
-  it("ligada: o status sai do motivo", async () => {
-    process.env.DEMO_AYLA_HABILITADA = "1";
-    const r = await rotaDemo(req(null), async () => ({ ok: false, motivo: "ja_usou" }));
-    expect(r.status).toBe(409);
+  it("o status sai do motivo sem contornar autenticação QA", () => {
+    expect(statusDoMotivo("ja_usou")).toBe(409);
     expect(statusDoMotivo("cooldown")).toBe(429);
     expect(statusDoMotivo("token_invalido")).toBe(401);
     expect(statusDoMotivo("qualquer")).toBe(500);
@@ -60,9 +56,8 @@ describe("liga/desliga", () => {
 
 describe("CORS", () => {
   it("só a origem permitida recebe o cabeçalho", async () => {
-    process.env.DEMO_ORIGENS_PERMITIDAS = "https://www.kolofamilia.com.br, https://landing.exemplo.com/";
-    const ok = preflight(req("https://landing.exemplo.com"));
-    expect(ok.headers.get("Access-Control-Allow-Origin")).toBe("https://landing.exemplo.com");
+    const ok = preflight(req("https://demo-qa.vercel.app"));
+    expect(ok.headers.get("Access-Control-Allow-Origin")).toBe("https://demo-qa.vercel.app");
     const fora = preflight(req("https://golpe.exemplo.com"));
     expect(fora.headers.get("Access-Control-Allow-Origin")).toBeNull();
   });

@@ -1,8 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { EntradaConversacional, SaidaConversacional } from "@/lib/ia/provider";
-import { MODELO_CONVERSA } from "@/lib/ia/provider";
+import { MODELO_CONVERSA, providerConversacionalParaFamilia } from "@/lib/ia/provider";
 import { resolverDocumento, lerRascunho } from "@/lib/ayla/documentos";
 import { logEvent } from "@/lib/log";
+import { logarUsoApi } from "@/lib/billing/logar";
+import { responderDemoCandidataQA, SCRIPT_DEMO_QA } from "./candidata-qa";
 import {
   COOLDOWN_REENVIO_SEG,
   DURACAO_MIN,
@@ -51,6 +53,8 @@ export type Dependencias = {
   enviarWhatsApp: (p: { phoneE164: string; texto: string }) => Promise<unknown>;
   gerar: (e: EntradaConversacional) => Promise<SaidaConversacional>;
   agora?: () => number;
+  /** Identidade QA conferida pelo adaptador HTTP; nunca aceita no body. */
+  qa?: { familyId: string };
 };
 
 const TABELA = "demonstracoes_ayla";
@@ -281,7 +285,7 @@ export async function confirmarCodigo(
 type MensagemHistorico = { papel: "pessoa" | "ayla"; texto: string };
 
 export type ResultadoConversa =
-  | { ok: true; resposta: string; segundosRestantes: number; estado: EstadoSessao }
+  | { ok: true; resposta: string; sugestoes?: string[]; segundosRestantes: number; estado: EstadoSessao; persistido?: boolean; aviso?: string }
   | { ok: false; motivo: "token_invalido" | "mensagem_invalida" | "indisponivel" | "concorrente" | "erro" }
   | { ok: false; motivo: "encerrada" | "tempo_esgotado" | "turnos_esgotados" };
 
@@ -335,6 +339,7 @@ export async function conversar(
   const texto = String(entrada.texto ?? "").trim();
   if (!texto || texto.length > MAX_CHARS_MENSAGEM) return { ok: false, motivo: "mensagem_invalida" };
   const { admin } = deps;
+  let cuidadoNaoSuprimivel: { resposta: string; segundosRestantes: number; estado: EstadoSessao } | null = null;
 
   try {
     const linha = await lerSessao(admin, entrada.token);
@@ -342,7 +347,7 @@ export async function conversar(
     const estado = estadoDaSessao(linha, agora);
     if (estado !== "ativa") return { ok: false, motivo: estado };
 
-    const conducao = await resolverDocumento(admin, "demonstracao");
+    const conducao = deps.qa ? { conteudo: SCRIPT_DEMO_QA, versao: null } : await resolverDocumento(admin, "demonstracao");
     if (!conducao.conteudo.trim()) {
       await registrar("demo_sem_documento", "error", "demonstração sem documento `demonstracao` ativo no Admin");
       return { ok: false, motivo: "indisponivel" };
@@ -364,13 +369,21 @@ export async function conversar(
       .from(MENSAGENS)
       .select("papel, texto")
       .eq("demonstracao_id", linha.id)
-      .order("created_at", { ascending: true });
+      // O par é inserido junto: now() pode ser igual nas duas linhas.
+      // IDs não codificam autoria; pessoa vem antes de Ayla no desempate.
+      .order("created_at", { ascending: true }).order("papel", { ascending: false }).order("id", { ascending: true });
     if (erroHist) throw erroHist;
 
     const segundos = segundosRestantes(linha.expira_em, agora);
     let resposta: string;
+    let candidata: Awaited<ReturnType<typeof responderDemoCandidataQA>> | null = null;
     try {
-      resposta = await gerarResposta(deps, {
+      if (deps.qa) {
+        candidata = await responderDemoCandidataQA({ admin, familyId: deps.qa.familyId, demoId: linha.id, turno: turnosAntes + 1,
+          nome: linha.nome, historico: (hist ?? []) as MensagemHistorico[], texto, segundos });
+        resposta = candidata.resposta;
+        if (candidata.prova.origem === "deterministica") cuidadoNaoSuprimivel = { resposta, segundosRestantes: segundos, estado };
+      } else resposta = await gerarResposta(deps, {
         conducao: conducao.conteudo,
         nome: linha.nome,
         historico: (hist ?? []) as MensagemHistorico[],
@@ -390,17 +403,27 @@ export async function conversar(
       { demonstracao_id: linha.id, papel: "ayla", texto: resposta },
     ]);
     if (erroMsgs) throw erroMsgs;
+    if (deps.qa && candidata) {
+      const { data: confirmadas, error: erroLeitura } = await admin.from(MENSAGENS).select("papel,texto")
+        .eq("demonstracao_id", linha.id).order("created_at", { ascending: true }).order("papel", { ascending: false }).order("id", { ascending: true });
+      const ultimas = confirmadas?.slice(-2);
+      if (erroLeitura || ultimas?.[0]?.papel !== "pessoa" || ultimas[0].texto !== texto || ultimas[1]?.papel !== "ayla" || ultimas[1].texto !== resposta) throw new Error("Histórico QA não confirmado após a gravação.");
+      await logEvent({ kind: "demo_qa_turno_confirmado", severity: "info", family_account_id: deps.qa.familyId, persistir: true,
+        payload: { demonstracao_id: linha.id, turno: turnosAntes + 1, resposta_sha256: hash(resposta), candidata_web: candidata.prova } });
+    }
 
     return {
       ok: true,
       resposta,
       segundosRestantes: segundos,
       estado: estadoDaSessao({ ...linha, turnos: turnosAntes + 1 }, agora),
+      ...(deps.qa ? { sugestoes: candidata?.sugestoes ?? [], persistido: true } : {}),
     };
   } catch (e) {
     await registrar("demo_conversa_erro", "error", "falha no turno da demonstração", {
       erro: e instanceof Error ? e.message : "erro",
     });
+    if (cuidadoNaoSuprimivel) return { ok: true, ...cuidadoNaoSuprimivel, sugestoes: [], persistido: false, aviso: "A orientação foi mostrada, mas o histórico não foi confirmado." };
     return { ok: false, motivo: "erro" };
   }
 }
@@ -408,7 +431,7 @@ export async function conversar(
 // ─── 4. encerrar e mandar o resumo ──────────────────────────────────────
 
 export type ResultadoEncerramento =
-  | { ok: true; resumoEnviado: boolean; linkCadastro: string }
+  | { ok: true; resumoEnviado: boolean; linkCadastro: string; resumoSimulado?: boolean; resumo?: string }
   | { ok: false; motivo: "token_invalido" | "envio_falhou" | "erro" };
 
 export async function encerrar(
@@ -441,13 +464,13 @@ export async function encerrar(
       .is("resumo_reservado_em", null)
       .select("id");
     if (erroReserva) throw erroReserva;
-    if (!Array.isArray(reserva) || reserva.length === 0) return { ok: true, resumoEnviado: true, linkCadastro };
+    if (!Array.isArray(reserva) || reserva.length === 0) return { ok: true, resumoEnviado: !deps.qa, ...(deps.qa ? { resumoSimulado: true } : {}), linkCadastro };
 
     const { data: hist, error: erroHist } = await admin
       .from(MENSAGENS)
       .select("papel, texto")
       .eq("demonstracao_id", linha.id)
-      .order("created_at", { ascending: true });
+      .order("created_at", { ascending: true }).order("papel", { ascending: false }).order("id", { ascending: true });
     if (erroHist) throw erroHist;
     const mensagens = (hist ?? []) as MensagemHistorico[];
     // Sem conversa não há o que resumir — e nada é enviado.
@@ -461,15 +484,23 @@ export async function encerrar(
         .map((m) => `${m.papel === "pessoa" ? linha.nome : "Ayla"}: ${m.texto}`)
         .join("\n\n");
       const saida = await deps.gerar({
-        provider: PROVIDER,
-        model: MODELO_CONVERSA[PROVIDER],
+        provider: deps.qa ? providerConversacionalParaFamilia(deps.qa.familyId) : PROVIDER,
+        model: MODELO_CONVERSA[deps.qa ? providerConversacionalParaFamilia(deps.qa.familyId) : PROVIDER],
         system: SYSTEM_RESUMO,
         messages: [{ role: "user", content: `<conversa>\n${transcricao}\n</conversa>` }],
         maxTokens: 1500,
         esforcoRaciocinio: "low",
       });
       const resumo = (saida.texto ?? "").trim();
+      if (deps.qa) await logarUsoApi(admin, { family_account_id: deps.qa.familyId, provider: saida.provider, model: saida.model,
+        feature: "demo_landing_resumo", input_tokens: saida.tokensIn, output_tokens: saida.tokensOut,
+        meta: { canal: "demo", origem: "demo_landing", ambiente: "qa", demonstracao_id: linha.id, duracao_ms: saida.ms, cache_read: saida.cacheRead, validacao: "pendente" } });
       if (!resumo) throw new Error("resumo vazio");
+      if (deps.qa) {
+        await logEvent({ kind: "demo_qa_resumo_simulado", severity: "info", family_account_id: deps.qa.familyId, persistir: true,
+          payload: { demonstracao_id: linha.id, resumo_sha256: hash(resumo), envio_real: false } });
+        return { ok: true, resumoEnviado: false, resumoSimulado: true, resumo, linkCadastro };
+      }
       await deps.enviarWhatsApp({
         phoneE164: linha.telefone_e164,
         texto: textoDoResumo({ nome: linha.nome.split(" ")[0], resumo, linkCadastro }),

@@ -1,38 +1,31 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { createServiceRoleClient } from "@/lib/supabase/server";
-import { enviarTexto } from "@/lib/ayla/whatsappSender";
+import { createClient } from "@supabase/supabase-js";
+import { createServerClient } from "@supabase/ssr";
 import { gerarConversacional } from "@/lib/ia/provider";
-import { appUrlPublica } from "@/lib/auth/acesso-link";
+import { resolveFamily } from "@/lib/auth/current-family";
+import { candidataWebPermitida } from "@/lib/ayla-web/candidata";
+import { ambienteLandingPreview, CABECALHOS_PREVIA, hostDaPreviaPermitido } from "./previa";
+import { chaveDoTelefone, hash, whatsappParaE164 } from "./regras";
+import { FIXTURES_DEMO_QA } from "./qa-fixtures";
 import type { Dependencias } from "./servico";
 
 /**
  * A casca HTTP de `/api/demo/*` (PEND-259).
  *
- * ⚠️ FAIL-CLOSED (§16 do protocolo): a demonstração consome modelo pago e
- * manda WhatsApp. Sem `DEMO_AYLA_HABILITADA=1` na Vercel, toda rota responde
- * 503 — ligar é um ato explícito, desligar é apagar a variável.
+ * Candidata QA, só no Preview isolado. A flag não basta: branch, host, banco,
+ * sessão, papel, família e fixture precisam ser confirmados antes da operação.
+ * Código e resumo são simulados; este adaptador não possui transporte WhatsApp.
  *
- * ⚠️ CORS SÓ PARA A LANDING. A landing pode morar em outro domínio (Base44).
- * Origens aceitas: `DEMO_ORIGENS_PERMITIDAS`, separadas por vírgula, mais a
- * própria origem do app. Origem fora da lista não recebe o cabeçalho, e o
- * navegador bloqueia a leitura da resposta.
+ * A requisição deve vir do próprio deployment QA autorizado.
  */
 
 export function demoHabilitada(): boolean {
   return process.env.DEMO_AYLA_HABILITADA === "1";
 }
 
-function origensPermitidas(): string[] {
-  const extra = (process.env.DEMO_ORIGENS_PERMITIDAS ?? "")
-    .split(",")
-    .map((o) => o.trim().replace(/\/+$/, ""))
-    .filter(Boolean);
-  return [appUrlPublica(), ...extra];
-}
-
 function cabecalhosCors(req: NextRequest): Record<string, string> {
   const origem = req.headers.get("origin");
-  if (!origem || !origensPermitidas().includes(origem)) return { Vary: "Origin" };
+  if (!origem || !req.nextUrl || !hostDaPreviaPermitido(req.nextUrl.hostname) || origem !== req.nextUrl.origin) return { Vary: "Origin" };
   return {
     "Access-Control-Allow-Origin": origem,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -43,7 +36,7 @@ function cabecalhosCors(req: NextRequest): Record<string, string> {
 }
 
 export function responder(req: NextRequest, corpo: unknown, status = 200): NextResponse {
-  return NextResponse.json(corpo, { status, headers: { ...cabecalhosCors(req), "Cache-Control": "no-store" } });
+  return NextResponse.json(corpo, { status, headers: { ...cabecalhosCors(req), ...CABECALHOS_PREVIA } });
 }
 
 export function preflight(req: NextRequest): NextResponse {
@@ -64,15 +57,48 @@ export async function lerCorpo(req: NextRequest): Promise<Record<string, unknown
 
 /** Para onde o resumo e o fim da demonstração levam: cadastro, sem teste. */
 export function linkCadastro(): string {
-  return `${appUrlPublica()}/signup?de=demonstracao`;
+  return "/signup?de=demonstracao";
 }
 
-export function dependenciasReais(): Dependencias {
-  return {
-    admin: createServiceRoleClient(),
-    enviarWhatsApp: ({ phoneE164, texto }) => enviarTexto({ phoneE164, texto, delaySegundos: 1 }),
-    gerar: gerarConversacional,
-  };
+async function prepararQA(req: NextRequest, corpo: Record<string, unknown>): Promise<
+  { ok: false; motivo: string; status: number } | { ok: true; deps: Dependencias; codigo: () => string | null }
+> {
+  if (!ambienteLandingPreview() || !hostDaPreviaPermitido(req.nextUrl.hostname)) return { ok: false, motivo: "qa_ambiente_invalido", status: 403 };
+  const cookies = req.cookies.getAll();
+  if (!cookies.some(c => c.name === "sb-bufljbmabfknzynvgoti-auth-token" || c.name.startsWith("sb-bufljbmabfknzynvgoti-auth-token."))) return { ok: false, motivo: "qa_nao_autenticado", status: 401 };
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!;
+  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const servidor = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!anon || !servidor) return { ok: false, motivo: "qa_indisponivel", status: 503 };
+  const auth = createServerClient(url, anon, { auth: { autoRefreshToken: false }, cookies: { getAll: () => cookies, setAll: () => {} } });
+  const { data: { user }, error } = await auth.auth.getUser();
+  if (error || !user) return { ok: false, motivo: "qa_nao_autenticado", status: 401 };
+  if (user.email !== "qa-admin-dashboard@example.invalid" || !user.email_confirmed_at) return { ok: false, motivo: "qa_conta_nao_permitida", status: 403 };
+  const { data: familia } = await resolveFamily(auth);
+  if (!familia || !candidataWebPermitida(familia.id)) return { ok: false, motivo: "qa_conta_nao_permitida", status: 403 };
+  const admin = createClient(url, servidor, { auth: { persistSession: false, autoRefreshToken: false } });
+  const { data: acesso, error: erroAcesso } = await admin.from("controle_acessos").select("role,ativo").eq("user_id", user.id).maybeSingle();
+  if (erroAcesso) return { ok: false, motivo: "qa_indisponivel", status: 503 };
+  if (!acesso?.ativo || !["admin_geral", "admin_conteudo", "admin_suporte"].includes(acesso.role)) return { ok: false, motivo: "qa_sem_permissao", status: 403 };
+  const rota = req.nextUrl.pathname.split("/").at(-1);
+  if (rota === "codigo") {
+    const fixture = FIXTURES_DEMO_QA.find(f => whatsappParaE164(String(corpo.whatsapp ?? "")) === whatsappParaE164(f.whatsapp));
+    if (!fixture || corpo.nome !== fixture.nome || corpo.email !== fixture.email || corpo.aceite !== true) return { ok: false, motivo: "qa_dados_nao_permitidos", status: 403 };
+  } else {
+    let consulta = admin.from("demonstracoes_ayla").select("nome,email,telefone_chave");
+    consulta = rota === "confirmar" ? consulta.eq("id", String(corpo.demoId ?? "")) : consulta.eq("token_hash", hash(String(corpo.token ?? "")));
+    const { data: sessao, error: erroSessao } = await consulta.maybeSingle();
+    if (erroSessao) return { ok: false, motivo: "qa_indisponivel", status: 503 };
+    if (!sessao || !FIXTURES_DEMO_QA.some(f => sessao.nome === f.nome && sessao.email === f.email && sessao.telefone_chave === chaveDoTelefone(whatsappParaE164(f.whatsapp)!))) return { ok: false, motivo: "qa_dados_nao_permitidos", status: 403 };
+  }
+  let codigo: string | null = null;
+  return { ok: true, codigo: () => codigo, deps: { admin, gerar: gerarConversacional, qa: { familyId: familia.id },
+    enviarWhatsApp: async ({ texto }) => {
+      if (rota !== "codigo") throw new Error("Envios reais indisponíveis na demonstração QA.");
+      codigo = texto.match(/\b\d{6}\b/)?.[0] ?? null;
+      if (!codigo) throw new Error("Código QA não foi gerado.");
+      return { messageId: "codigo-somente-ui-qa" };
+    } } };
 }
 
 /**
@@ -84,10 +110,17 @@ export async function rotaDemo(
   executar: (corpo: Record<string, unknown>, deps: Dependencias) => Promise<{ ok: boolean; motivo?: string }>,
 ): Promise<NextResponse> {
   if (!demoHabilitada()) return responder(req, { ok: false, motivo: "desligada" }, 503);
+  if (!req.nextUrl || !hostDaPreviaPermitido(req.nextUrl.hostname)) return responder(req, { ok: false, motivo: "qa_ambiente_invalido" }, 403);
+  if (req.headers.get("origin") !== req.nextUrl.origin) return responder(req, { ok: false, motivo: "origem_invalida" }, 403);
   const corpo = await lerCorpo(req);
   if (!corpo) return responder(req, { ok: false, motivo: "corpo_invalido" }, 400);
-  const r = await executar(corpo, dependenciasReais());
-  return responder(req, r, r.ok ? 200 : statusDoMotivo(r.motivo));
+  try {
+    const qa = await prepararQA(req, corpo);
+    if (!qa.ok) return responder(req, { ok: false, motivo: qa.motivo }, qa.status);
+    const r = await executar(corpo, qa.deps);
+    const codigo = r.ok && req.nextUrl.pathname.endsWith("/codigo") ? qa.codigo() : null;
+    return responder(req, { ...r, simulado: true, ...(codigo ? { codigoSimulado: codigo } : {}) }, r.ok ? 200 : statusDoMotivo(r.motivo));
+  } catch { return responder(req, { ok: false, motivo: "qa_indisponivel" }, 503); }
 }
 
 export function statusDoMotivo(motivo: string | undefined): number {
