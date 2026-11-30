@@ -1,0 +1,220 @@
+{
+  "repository": "sergiokoloszuk/kolo-familia",
+  "date": "2026-11-30",
+  "mainBefore": "5a9bc579ef273a6e8e70d9863023e05ee688c7da",
+  "mainAfter": "5a9bc579ef273a6e8e70d9863023e05ee688c7da",
+  "mainUnchanged": true,
+  "rows": [
+    {
+      "branch": "codex/ayla-v2-qa",
+      "sha": "f7356f909d26524932c69d8442bbea3486e64544",
+      "sourceBranch": "codex/ayla-v2-qa",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/repasse-brincadeira-release-check-20261130",
+      "sha": "1622d4e369bbc66deac2e202c0ae8f5ae0edb3c1",
+      "sourceBranch": "codex/repasse-brincadeira-release-check-20261130",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/black-friday-remediacao",
+      "sha": "b8a7017a7c0d50586a9933947c63319fb08daa2b",
+      "sourceBranch": "codex/black-friday-remediacao",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/ayla-e1-seguranca-local-20261126",
+      "sha": "992d6f5f24c19a887c48a28c63183ad63e92f890",
+      "sourceBranch": "codex/ayla-e1-seguranca-local-20261126",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/ayla-b03-coerencia-20261127",
+      "sha": "4a0e6c10103f4a5d0359ff51779f17b3a214a72e",
+      "sourceBranch": "codex/ayla-b03-coerencia-20261127",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/ayla-web-entrada-release-20261125",
+      "sha": "a11aaa818e04354d96defb2080441e08e1ed7a82",
+      "sourceBranch": "codex/ayla-web-entrada-release-20261125",
+      "previousRemote": "111a53434bc8eafb9c4ef1c5655b8e3a7c2bf65f",
+      "pushed": true
+    },
+    {
+      "branch": "codex/ayla-web-v5-interna-20261126",
+      "sha": "26ab966afc3347e23fcf1264998c6f29a62b6cfc",
+      "sourceBranch": "codex/ayla-web-v5-interna-20261126",
+      "previousRemote": "88821026ac2d7e105e938168d12ab52fe0673679",
+      "pushed": true
+    },
+    {
+      "branch": "codex/repasse-black-friday-central-next-20261130",
+      "sha": "d533caedd1b12b560192b2c900af222350a8cbae",
+      "sourceBranch": "codex/repasse-black-friday-central-next-20261130",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/dashboard-demo-20261201",
+      "sha": "613a2bf80126a5ca4e7f6cedff58398093091fb3",
+      "sourceBranch": "codex/dashboard-demo-20261201",
+      "previousRemote": "240ac2ecc33bc313b6e22fb4d2c241e600a82f29",
+      "pushed": true
+    },
+    {
+      "branch": "codex/repasse-fabrica-brincadeiras-prototipo-20261130",
+      "sha": "7fad0ff0b266e30948397af8a12823914205e356",
+      "sourceBranch": "codex/repasse-fabrica-brincadeiras-prototipo-20261130",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/kbc-f1-acervo",
+      "sha": "4a4872b47b193c7ff5dc34fd00a113a4ff56b306",
+      "sourceBranch": "codex/kbc-f1-acervo",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/landing-previa-otp-20261127",
+      "sha": "8bd8d426a81e6538f26432c9778de8e998da3925",
+      "sourceBranch": "codex/landing-previa-otp-20261127",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/admin-trafego-previa-20261130",
+      "sha": "5e7965b1318f19b30a2f5098fd3d549b8dfa618d",
+      "sourceBranch": "codex/admin-trafego-previa-20261130",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/ludico5-rotina-20261130",
+      "sha": "5042d7cdb2e5be1ca0222f18f7d04f58b49253aa",
+      "sourceBranch": "codex/ludico5-rotina-20261130",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/repasse-main-wip-20261130",
+      "sha": "8e782f9e090471b563687312ef8bdaa5a679e834",
+      "sourceBranch": "codex/repasse-main-wip-20261130",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/repasse-acolhimento-release-20261130",
+      "sha": "26a77fc9957cc3c07e86ab9605f51eb3dd44a5a7",
+      "sourceBranch": "codex/repasse-acolhimento-release-20261130",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/historia-whatsapp-entrega",
+      "sha": "3d25e1c1b867ad298ea1440fe4d5c5eea42d545f",
+      "sourceBranch": "codex/historia-whatsapp-entrega",
+      "previousRemote": "93d96a73cb9486c0998c7b10b73b0304d0518307",
+      "pushed": true
+    },
+    {
+      "branch": "codex/ayla-aviso-suporte-20261119",
+      "sha": "781d3ec456d5c36ab53574d90d9bec59bf97a94e",
+      "sourceBranch": "codex/ayla-aviso-suporte-20261119",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/ayla-catalogo-objetivos",
+      "sha": "8b8a3bd48d6d8b858ed81a9ae16a753b60788258",
+      "sourceBranch": "codex/ayla-catalogo-objetivos",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/repasse-ayla-conversa-manual-20261130",
+      "sha": "67622305e8d4b372aab6a4f89f433d053502a233",
+      "sourceBranch": "codex/repasse-ayla-conversa-manual-20261130",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/ayla-qualidade-brincadeiras",
+      "sha": "2a3a5426200094adabbce65f87b2a620354a5d2d",
+      "sourceBranch": "codex/ayla-qualidade-brincadeiras",
+      "previousRemote": "014580e2d790b96804f3c290024f391c291b3062",
+      "pushed": true
+    },
+    {
+      "branch": "codex/repasse-central-publicos-admin-20261130",
+      "sha": "f4f1790dc6bd2d60bec4538e18e46e680f4c5033",
+      "sourceBranch": "codex/repasse-central-publicos-admin-20261130",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/ayla-b-voz-contrato-20261127",
+      "sha": "d87e969a818a0b974f5783329eb7b22d17ea371f",
+      "sourceBranch": "codex/ayla-b-voz-contrato-20261127",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/ayla-biblioteca-conhecimento",
+      "sha": "69e5747d51e125aa88ed8f5d339c85c0d90a5a34",
+      "sourceBranch": "codex/ayla-biblioteca-conhecimento",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/ayla-brincar-tres",
+      "sha": "24404a14eb94b215c96a44805ca7c792a0ec42e1",
+      "sourceBranch": "codex/ayla-brincar-tres",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/ayla-formato-atual",
+      "sha": "2130ce9bb84d21077935d7acc3630baf355e66df",
+      "sourceBranch": "codex/ayla-formato-atual",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/ayla-latencia-v2",
+      "sha": "b0147033d75c093bdd68c6525a537d05bf11f186",
+      "sourceBranch": "codex/ayla-latencia-v2",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/ayla-v2-integracao",
+      "sha": "6e2eca1ece41aff5bc493e6c0698613912368744",
+      "sourceBranch": "codex/ayla-v2-integracao",
+      "previousRemote": null,
+      "pushed": true
+    },
+    {
+      "branch": "codex/prova-trial-bf-producao",
+      "sha": "25b82fdbf57ef34ad6d6bd5bd24fa900743f2794",
+      "sourceBranch": "codex/prova-trial-bf-producao",
+      "previousRemote": "5313738752f9967af11f3b8351224566184de74b",
+      "pushed": true
+    }
+  ],
+  "omitted": [
+    {
+      "branch": "codex/ayla-logs-privados",
+      "reason": "histórico contém arquivo de ambiente/template não revisado; mantido local",
+      "sha": "c2dad8f7f8207ddfcac39e902ce468c828ab8e3d"
+    }
+  ],
+  "status": "pushes confirmados por ls-remote"
+}

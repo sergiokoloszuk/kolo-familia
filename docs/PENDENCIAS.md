@@ -5688,6 +5688,9 @@ STATUS: **A INVESTIGAR** · Aberta em: 2026-08-19
 
 ---
 
+**Repasse de30/11/2026:** Karina fixou definitivamente o original prototipo-v51.html de26/11 (SHA256 a7899a119ea91c2bdf1fe2ab0f07c3877aa759ee76f692a9ca0b85ec942c7a2d). Exige conversa inicial, Entender adaptativo uma pergunta porvez e ficha progressiva. Auditoria local comprova divergências; correção funcional não entregue. Ver outputs/plano-v51-fidelidade-20261130/ e outputs/repasse-nuvem-20261130/LEIA-ME.md. Sem fechamento ou deploy.
+
+
 ### PEND-109
 **Central de Avisos no Admin — Trial · Pós-Trial · Todos**
 Bloco: **G · Comercial** · Prioridade: **P1** · **ORDEM DA FRENTE: —**
@@ -6826,6 +6829,9 @@ STATUS: **PUBLICADA · CTA BASE44 E PROVA DE NOVOS CADASTROS PENDENTES** · Aber
   comprova medição completa de conversão nem altera o fluxo de pagamentos.
 
 ---
+
+**Repasse de30/11/2026:** Admin base23a9fe34 preservado com WIP posterior em codex/admin-trafego-previa-20261130; 29branches enviadas e conferidas, sem main/produção. BudgetQA fictício e alerta80% conferidos no Preview. RetesteAdmin42/43,1falha estrutural e Atribuição incompleta; não homologado. Origem nova tem metadados; histórico desconhecido permanece sem confirmação. Ver outputs/repasse-nuvem-20261130/.
+
 
 ### PEND-128
 **O contato do suporte ainda está duplicado no documento `trial` v4**
@@ -11366,6 +11372,9 @@ STATUS: **MEDIDA EM PRODUÇÃO · NÃO CORRIGIDA** · Aberta em: 2026-11-01
   com contas de QA, sem usar família real.
 
 ---
+
+**Correção local de30/11/2026, não publicada:** área Testes exige Preview+bancoQA exato+conta autorizada+cargoAdminGeral antes de writes;50/50testes e lint focal. Não foram executados resets/seed reais. GuardaRBAC global permanece pendente e produção não recebeu o patch. Evidência outputs/demo-nucleo-auditoria-20261130/ADMIN-TESTES-E-QUALIDADE.md.
+
 
 ### PEND-245
 **Black Friday permite checkout duplicado, aviso incoerente e ativação por fatura de R$ 0**
