@@ -1,0 +1,84 @@
+{
+  "base": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+  "branch": "codex/ayla-e1-seguranca-local-20261126",
+  "regressao": {
+    "total": 4383,
+    "passaram": 4376,
+    "falharam": 0,
+    "pulados": 7,
+    "arquivos": 241,
+    "excluido": "experimental-contexto.test.ts — proveniência não liberada, PEND-257"
+  },
+  "baselineInbound": {
+    "total": 13,
+    "passaram": 5,
+    "falharam": 8
+  },
+  "novosTestes": [
+    {
+      "arquivo": "emergencia-medica-continuidade.test.ts",
+      "testes": 6,
+      "estado": "passed"
+    },
+    {
+      "arquivo": "emergencia-medica-inbound.test.ts",
+      "testes": 13,
+      "estado": "passed"
+    },
+    {
+      "arquivo": "emergencia-medica.test.ts",
+      "testes": 21,
+      "estado": "passed"
+    }
+  ],
+  "typecheck": "PASSOU após correção de estreitamento de união em duas asserções do teste; oráculos preservados",
+  "lint": {
+    "erros": 0,
+    "avisosPreexistentes": 5
+  },
+  "build": {
+    "estado": "PASSOU COM RESSALVAS",
+    "evidencia": "E1-BUILD-SINTETICO.log",
+    "exitCode": 0,
+    "paginas": 108,
+    "configuracao": "Endpoint Supabase sintético sem serviço e chave fictícia; chaves de serviços removidas do processo; não é artefato para deploy",
+    "instrumentacao": "Loader alterado somente em memória para log; arquivo instalado intacto",
+    "limites": "Falha intermitente anterior next/font não reproduzida na captura; URL culpada permanece não comprovada; compilação não é prova de runtime"
+  },
+  "producao": "Não publicada; nenhum merge/push/deploy",
+  "arquivos": [
+    {
+      "path": "apps/web/src/lib/ayla/estado-seguranca.ts",
+      "sha256": "a52a40d86b8e09de6539b9953d6aa8bc8f65c7a995721573b0016b11f36dac8a"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/orchestrator.ts",
+      "sha256": "380c5d605f36e84e96649fa9be7bfbac324542ec9c38da5908552f573d6f31d4"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/emergencia-medica.test.ts",
+      "sha256": "3f2682295e401c88060a9062e2bcb09412e159b625c2f830cbd326a52f52b765"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/emergencia-medica-inbound.test.ts",
+      "sha256": "7df17f62662eb6365d1e8a580d7a4873b93d40244ff006b3650909ed9116ae4c"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/emergencia-medica-continuidade.test.ts",
+      "sha256": "1fe5c22084e9ee17b476472da3c693ad5a31550147cbac3a95ec140f39cfc4a9"
+    },
+    {
+      "path": "docs/PENDENCIAS.md",
+      "sha256": "96b456d3f874f09f28e0f3ca0f464a5851783eecda4476fcd51521fcc9d5fdba"
+    }
+  ],
+  "testesAnterioresPreservados": true,
+  "ajusteTeste": {
+    "arquivo": "apps/web/src/lib/ayla/emergencia-medica-continuidade.test.ts",
+    "motivo": "TypeScript não estreita união discriminada apenas por expect; duas guardas explícitas foram acrescentadas, sem mudar o esperado",
+    "evidenciaAntes": "e1-rastreio/CONTINUIDADE-INBOUND.json",
+    "evidenciaDepois": "e1-rastreio/CONTINUIDADE-INBOUND-TIPAGEM.json"
+  },
+  "gatesEncerrados": 0,
+  "patchSha256": "98a9384fe4982fa1d87d54257cfbbaac89a1d3c2787e558b1909f1a92098ae19"
+}

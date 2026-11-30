@@ -1,0 +1,118 @@
+{
+  "kind": "review-b-manifest@1",
+  "date": "2026-11-27",
+  "generatedAt": "2026-11-27T13:25:02.363Z",
+  "base": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+  "pr168": "9b3339848b82427c8e1fa5732652057c253fbd0e",
+  "inputs": [
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\LONGA-L01.json",
+      "bytes": 93177,
+      "sha256": "0fbd5199e81428981fd7b1e8387762c2a238099095ab94339967f252c04a59fa"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\LONGA-L02.json",
+      "bytes": 105773,
+      "sha256": "9f721896519c185a464a800b8cc56d44d9e6604f5cf1ff0eb1f7e043d85f4fcd"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\LONGA-L03.json",
+      "bytes": 114324,
+      "sha256": "70743530b20146bf245d83edcc1c584bae9479084c7d00b196c0fbc53be9bc90"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\LONGA-L04.json",
+      "bytes": 131202,
+      "sha256": "a54cc46036fdee88c6286764745a295efd89b71482f5da392351c7ad5d7885c3"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\LONGA-L05.json",
+      "bytes": 118890,
+      "sha256": "e229364c7215da5ed2fad3becd79a3a5c3809f9b1a62033475e445d95469f0c3"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\LONGA-L06.json",
+      "bytes": 116149,
+      "sha256": "6872ee9df534f3ad8fb52ae9122ab4e877be95c8d9d9e065d6823aee6e4a8edc"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\LONGA-L07.json",
+      "bytes": 118642,
+      "sha256": "8162573d3af133dfdab11442c848494da63afbf9f0162f67e9d443a601a85ccb"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\SETE-CONVERSAS-COMPLETAS.md",
+      "bytes": 93100,
+      "sha256": "1048dd6c14d1334b654c5d27f863ed48a29caf250651c1d08763bde43c26834e"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\rodar-longo.mjs",
+      "bytes": 9947,
+      "sha256": "e4f465881e41fd21a6e528b79900a344bdce1359befc87b03d33bb28eb2ee7ca"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\casos-longos.json",
+      "bytes": 7926,
+      "sha256": "e4e7f57e8e78557cded9c8649e4fce2e98ed1df43f8c994604b0d6d1d469891e"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\E0-MANIFESTO.json",
+      "bytes": 2406,
+      "sha256": "3e0c49a46e3c8374efdf84aa940693cc68206814990d5f90f993fb83904a5023"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\e2-preparacao\\CONTRATO-APROVADO-SECAO4.txt",
+      "bytes": 2637,
+      "sha256": "fd841123b753e755da566ddf032f544d2be0e5ed53ee2410df5c13f0ccb7a0e3"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\e2-preparacao\\E2-MAPA-INTEGRACAO.md",
+      "bytes": 9257,
+      "sha256": "55d1f3495cd8b63cf16b5b8e8a1f81cd1bfe4b16f8051ee3df2b20eec7a7643a"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\EVENTO-REGENERACAO-L04.json",
+      "bytes": 452,
+      "sha256": "d6d65a6fe2c2820f7f90fee4f99e29079d273618bca3427f21e65396b2bbbc7e"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\entrega-b-revisao\\REVISAO-SETE-DIALOGOS-E0.md",
+      "bytes": 28227,
+      "sha256": "cfa8daf28dd0b77f2e1906a4fe3c8d091f83a301412a3bcd2b3ef74b5c7987ed"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\entrega-b-revisao\\ORACULOS-69-TURNOS.json",
+      "bytes": 174971,
+      "sha256": "a8bb4adbb399d09468e94338a1f8c98450f2af457ee707a930e67b6965daebc1"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\entrega-b-revisao\\congelar-oraculos-b.mjs",
+      "bytes": 18409,
+      "sha256": "c7184303c7b03e890682d0346726afba3b641f4fe2a2c8965fb7f42384cc2c40"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\entrega-b-revisao\\registrar-revisao-b.mjs",
+      "bytes": 4086,
+      "sha256": "ee85fcf82c6c4c5bf7b56f06a798b99e7672e76ace4246833c59b17b53ec2bd2"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\entrega-b-revisao\\INSTRUCOES-RASTREADAS.json",
+      "bytes": 48517,
+      "sha256": "57fac9c99c892c10e428a9113dfae2c2845c0d2ac4c54c31a49181be217cb210"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\entrega-b-revisao\\VERIFICACAO-B.json",
+      "bytes": 638,
+      "sha256": "2b3e480ee6fa7d3b47363d00adf75a340b67ff843ead722a68805eb20137fa92"
+    }
+  ],
+  "executedHere": {
+    "models": false,
+    "network": false,
+    "productTests": false,
+    "production": false
+  },
+  "scope": "Revisão por Codex do mesmo sistema, não independente humana nem clínica; nenhuma alteração funcional/PEND."
+}

@@ -1,0 +1,45 @@
+{
+  "oraculo": {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\entrega-b-revisao\\ORACULOS-69-TURNOS-V2.json",
+    "versao": "2.0.0",
+    "sha256": "9b7f9e6d61e4e0f3e54ef26b179b0602be29c3f98d24f14bd606b3ca4bff1aae"
+  },
+  "congelamentoSha256": "ebc63a7c02bf2da6f6df441618211b89ef59ce18e8ef01c596021f6ef4a0c901",
+  "fontes": [
+    {
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\execucao\\COMPARACAO-B02\\depois\\web\\L01.json",
+      "sha256": "54ca5881771c4fcc55770cc3814aed9661b32260597363960afa0d4159917b9c"
+    },
+    {
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\execucao\\COMPARACAO-B02\\depois\\web\\L02.json",
+      "sha256": "659107c25d012f5899dfa8d4758f454bb441b01de1327b85d1aa8ce4f87b28af"
+    },
+    {
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\execucao\\COMPARACAO-B02\\depois\\web\\L03.json",
+      "sha256": "b97ea95b89215d807a5d174bc155c382168324c85020af85b037ccbb6d7fe3af"
+    },
+    {
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\execucao\\COMPARACAO-B02\\depois\\web\\L04.json",
+      "sha256": "970eda85691bb251b7887bbadbfd6f14f8cd6e4ad64bc0b9bcad9ae7049296e0"
+    },
+    {
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\execucao\\COMPARACAO-B02\\depois\\web\\L05.json",
+      "sha256": "21a89780d3bb817286979d210e48026a1502a0fa298becb2dbc61fdf2377f3b3"
+    },
+    {
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\execucao\\COMPARACAO-B02\\depois\\web\\L06.json",
+      "sha256": "93a6100f6d4a403a1c9f6233bb35ca000677e1948f00165b558e1b321cbdbfa0"
+    },
+    {
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\execucao\\COMPARACAO-B02\\depois\\web\\L07.json",
+      "sha256": "ff06e822fd36ee9b1064cfc736d0d99265aa4d94d5e7b01c3aac6327bc75d0ad"
+    }
+  ],
+  "avaliacoes": 7,
+  "respostasLidas": 69,
+  "notasPorCaso": 5,
+  "provasPorCaso": 5,
+  "modelosExecutados": 0,
+  "gabaritoAlterado": false,
+  "publicacao": false
+}

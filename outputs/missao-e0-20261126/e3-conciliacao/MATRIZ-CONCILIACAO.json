@@ -1,0 +1,2293 @@
+{
+  "estado": "EDITORIAL LOCAL NÃO APLICADO",
+  "data": "2026-11-26",
+  "fato": {
+    "fontes": [
+      {
+        "arquivo": "data/import/pacote-ayla-v01/MAPEAMENTO-78.json",
+        "sha256": "1eeee0823ab3671fc8f759ef75a28f6702406e973d17aa33ce4bd7f952daedb4"
+      },
+      {
+        "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+        "sha256": "dda7592a6a5f66df7a3ea6ffe036c57c9a529e4f05a8379a582092b09126eecd"
+      },
+      {
+        "arquivo": "data/import/pacote-ayla-v01/BASELINE-BPS.json",
+        "sha256": "2527f1306110180492c5e47f1e68e0f35e614d8d0eefdf90ea3a608c2dcb4f85"
+      },
+      {
+        "arquivo": "C:/Users/karin/Downloads/pacote-comunicacao-v04/LEIA-ME.md",
+        "sha256": "f744edf9ea55a638e06f8556b7bf60f1f23037087ccff54c0e6a0130d7d2ddfe"
+      },
+      {
+        "arquivo": "C:/Users/karin/Downloads/pacote-comunicacao-v04/MATERIAL_CONHECIMENTO_COMUNICACAO_v04.md",
+        "sha256": "e14274b4b76c53c6f471ee9f0dc0b2a5a7478ee8e600f67be3f0c76a45448e65"
+      },
+      {
+        "arquivo": "C:/Users/karin/Downloads/pacote-comunicacao-v04/CONFRONTO_MATERIAL_A_BPS_COMUNICACAO_v02.md",
+        "sha256": "00c0584907c32725e2a4d13d9dfe84d556372d75944124e3f3c85a5fb0de3d64"
+      },
+      {
+        "arquivo": "C:/Users/karin/Downloads/pacote-comunicacao-v04/PACOTE_CODEX_COMUNICACAO_v01.md",
+        "sha256": "64e52caacb61ac49600a06af463f7fb4f94421ef9f0c4483f4e8ac3b80205236"
+      },
+      {
+        "arquivo": "supabase/migrations/0001_init.sql",
+        "sha256": "ff99999673316fcd83606a8e4968827f72ed357199a76b8454e3ff3e9383ea87"
+      }
+    ],
+    "unidades78": 78,
+    "destinos_historicos": {
+      "nova_unidade": 36,
+      "enriquecer_existente": 23,
+      "ja_coberto": 16,
+      "nao_incorporar": 3
+    },
+    "patches": 30,
+    "enriquecimentos": 12,
+    "novas_propostas": 18,
+    "reescritas": 22,
+    "tom": 14,
+    "rotulo_historico_ancoras": 12,
+    "ancoras_enumeradas": 13,
+    "uniao_editorial_por_rotulo": 39,
+    "limite": "A união de 39 códigos não prova 39 UUIDs distintos; falta o de-para completo."
+  },
+  "identidades_editoriais": [
+    {
+      "codigo_editorial": "BP-COM-01",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": true,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-02",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-03",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": true,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-04",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-05",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-06",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-12",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-14",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-15",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": true,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-16",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": true,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-18",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-19",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-20",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-25",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-26",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-29",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-34",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-35",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": true,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "363fd1e4",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": false,
+      "id_oficial": "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+      "identidade": "UUID confirmado por prefixo único no snapshot institucional",
+      "versao_snapshot": 1,
+      "faixa_snapshot": {
+        "min": null,
+        "max": null,
+        "regra": "nulo preserva incerteza; não representa todas as idades"
+      },
+      "unidades_78_confirmadas": [],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "854864cc",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": false,
+      "id_oficial": "854864cc-4189-4e77-bb7e-89498ff70193",
+      "identidade": "UUID confirmado por prefixo único no snapshot institucional",
+      "versao_snapshot": 1,
+      "faixa_snapshot": {
+        "min": null,
+        "max": null,
+        "regra": "nulo preserva incerteza; não representa todas as idades"
+      },
+      "unidades_78_confirmadas": [
+        "K-EST-14"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "709924d0",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": true,
+      "id_oficial": "709924d0-0d63-4c10-b513-258636ec01f7",
+      "identidade": "UUID confirmado por prefixo único no snapshot institucional",
+      "versao_snapshot": 1,
+      "faixa_snapshot": {
+        "min": null,
+        "max": null,
+        "regra": "nulo preserva incerteza; não representa todas as idades"
+      },
+      "unidades_78_confirmadas": [],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-FOC-21",
+      "reescrever": true,
+      "ajustar_tom": false,
+      "enriquecer": true,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-07",
+      "reescrever": false,
+      "ajustar_tom": true,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-08",
+      "reescrever": false,
+      "ajustar_tom": true,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-13",
+      "reescrever": false,
+      "ajustar_tom": true,
+      "enriquecer": true,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-17",
+      "reescrever": false,
+      "ajustar_tom": true,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-21",
+      "reescrever": false,
+      "ajustar_tom": true,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-22",
+      "reescrever": false,
+      "ajustar_tom": true,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-23",
+      "reescrever": false,
+      "ajustar_tom": true,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-24",
+      "reescrever": false,
+      "ajustar_tom": true,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-27",
+      "reescrever": false,
+      "ajustar_tom": true,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-28",
+      "reescrever": false,
+      "ajustar_tom": true,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-30",
+      "reescrever": false,
+      "ajustar_tom": true,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-31",
+      "reescrever": false,
+      "ajustar_tom": true,
+      "enriquecer": false,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-COM-33",
+      "reescrever": false,
+      "ajustar_tom": true,
+      "enriquecer": true,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "e1e083df",
+      "reescrever": false,
+      "ajustar_tom": true,
+      "enriquecer": true,
+      "id_oficial": "e1e083df-15ea-4297-9652-69530f8780e7",
+      "identidade": "UUID confirmado por prefixo único no snapshot institucional",
+      "versao_snapshot": 1,
+      "faixa_snapshot": {
+        "min": 1,
+        "max": 18,
+        "regra": "nulo preserva incerteza; não representa todas as idades"
+      },
+      "unidades_78_confirmadas": [
+        "K-COMP-07",
+        "K-EST-01",
+        "K-EST-05",
+        "K-EST-06",
+        "K-REG-01",
+        "K-CONV-03"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-IMI-14",
+      "reescrever": false,
+      "ajustar_tom": false,
+      "enriquecer": true,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-TRA-01",
+      "reescrever": false,
+      "ajustar_tom": false,
+      "enriquecer": true,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    },
+    {
+      "codigo_editorial": "BP-TRA-12",
+      "reescrever": false,
+      "ajustar_tom": false,
+      "enriquecer": true,
+      "id_oficial": null,
+      "identidade": "PENDENTE: de-para código editorial/UUID não disponível nas fontes consultadas",
+      "versao_snapshot": null,
+      "faixa_snapshot": null,
+      "unidades_78_confirmadas": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "decisao": "Preservar identidade; alterações apenas como proposta editorial local"
+    }
+  ],
+  "grupos_78": [
+    {
+      "acao_historica": "enriquecer_existente",
+      "id_oficial": "e1e083df-15ea-4297-9652-69530f8780e7",
+      "id_candidato_local": "e1e083df-15ea-4297-9652-69530f8780e7",
+      "unidades": [
+        "K-COMP-07",
+        "K-EST-01",
+        "K-EST-05",
+        "K-EST-06",
+        "K-REG-01",
+        "K-CONV-03"
+      ],
+      "titulo": "Puxar pela mão, apontar ou entregar objeto já é comunicação funcional",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "enriquecer_existente",
+      "id_oficial": "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d",
+      "id_candidato_local": "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d",
+      "unidades": [
+        "K-COMP-05"
+      ],
+      "titulo": "No primeiro teste no mercado, mude só o ambiente antes de concluir desatenção",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "enriquecer_existente",
+      "id_oficial": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+      "id_candidato_local": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+      "unidades": [
+        "K-COMP-08",
+        "K-EST-11"
+      ],
+      "titulo": "Não quer fazer: distinguir compreender, começar, sustentar e pré-requisito",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "enriquecer_existente",
+      "id_oficial": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+      "id_candidato_local": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+      "unidades": [
+        "K-COMP-06",
+        "K-EST-16"
+      ],
+      "titulo": "Controle estímulos sensoriais — menos cores simultâneas, menos brinquedos visíveis…",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "enriquecer_existente",
+      "id_oficial": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+      "id_candidato_local": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+      "unidades": [
+        "K-EST-17",
+        "K-REG-05"
+      ],
+      "titulo": "Na crise da criança, manter sua regulação é o que…",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "enriquecer_existente",
+      "id_oficial": "854864cc-4189-4e77-bb7e-89498ff70193",
+      "id_candidato_local": "854864cc-4189-4e77-bb7e-89498ff70193",
+      "unidades": [
+        "K-EST-14"
+      ],
+      "titulo": "Aviso prévio e previsibilidade adaptados à transição",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "enriquecer_existente",
+      "id_oficial": "c33b7a5f-0d4d-4cce-8efb-3a721ca1a170",
+      "id_candidato_local": "c33b7a5f-0d4d-4cce-8efb-3a721ca1a170",
+      "unidades": [
+        "K-EST-18"
+      ],
+      "titulo": "Oferça duas opções verbalmente: 'Quer maçã ou banana?' 'Vamos ao…",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "enriquecer_existente",
+      "id_oficial": "8e723425-863e-4297-acc2-ef64b072d3fa",
+      "id_candidato_local": "8e723425-863e-4297-acc2-ef64b072d3fa",
+      "unidades": [
+        "K-EST-19"
+      ],
+      "titulo": "Apoio à autonomia nos estudos, ajudando a organizar materiais e…",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "enriquecer_existente",
+      "id_oficial": "552e5358-4eb6-4823-979b-f71014f6aec0",
+      "id_candidato_local": "552e5358-4eb6-4823-979b-f71014f6aec0",
+      "unidades": [
+        "K-EST-09",
+        "K-CONV-02"
+      ],
+      "titulo": "Nomeie tudo ao seu redor — objetos, ações, pessoas. Quando…",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "enriquecer_existente",
+      "id_oficial": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+      "id_candidato_local": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+      "unidades": [
+        "K-EST-10",
+        "K-BRI-05",
+        "K-BRI-09"
+      ],
+      "titulo": "Cante músicas com coreografias: 'Cabeça, ombro, joelho e pé', 'Se…",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "enriquecer_existente",
+      "id_oficial": "64f90e54-b620-474e-8ae8-d4788fa3d68e",
+      "id_candidato_local": "64f90e54-b620-474e-8ae8-d4788fa3d68e",
+      "unidades": [
+        "K-BRI-12"
+      ],
+      "titulo": "Incentive brincadeiras de dramatização e papéis sociais: bombeiro, professor,...",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "enriquecer_existente",
+      "id_oficial": "5df76c49-d18f-4f7c-8665-19dd3268a16e",
+      "id_candidato_local": "5df76c49-d18f-4f7c-8665-19dd3268a16e",
+      "unidades": [
+        "K-REG-08"
+      ],
+      "titulo": "Quando criança está focada em brincadeira, deixe — mesmo que…",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "nova_unidade",
+      "id_oficial": null,
+      "id_candidato_local": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+      "unidades": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "titulo": "CAA: quando considerar, como explicar e quem indica",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "nova_unidade",
+      "id_oficial": null,
+      "id_candidato_local": "62751ec6-616f-4058-8df7-3b9a0d1bec0b",
+      "unidades": [
+        "K-COMP-02",
+        "K-EST-15"
+      ],
+      "titulo": "Meio × função: perguntar para que serve o comportamento",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "nova_unidade",
+      "id_oficial": null,
+      "id_candidato_local": "cd3128a4-1220-4730-8188-6e06f86eded5",
+      "unidades": [
+        "K-COMP-03"
+      ],
+      "titulo": "Apoio situacional: a necessidade de apoio muda com o contexto",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "nova_unidade",
+      "id_oficial": null,
+      "id_candidato_local": "fc81fb93-e6d4-4f14-8bbd-9186ae5a9e1a",
+      "unidades": [
+        "K-COMP-09",
+        "K-EVO-02"
+      ],
+      "titulo": "Degraus da comunicação para escolher o próximo passo (não é pré-requisito)",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "nova_unidade",
+      "id_oficial": null,
+      "id_candidato_local": "1f52aaa7-cbbc-4fa3-8e2b-fd3b7b1bfb0c",
+      "unidades": [
+        "K-EST-02",
+        "K-COMP-04",
+        "K-EST-07"
+      ],
+      "titulo": "Usar o interesse da criança como ponto de partida",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "nova_unidade",
+      "id_oficial": null,
+      "id_candidato_local": "5d99b399-4494-49c7-809e-6f0e06798f8f",
+      "unidades": [
+        "K-EST-08",
+        "K-BRI-06",
+        "K-BRI-11"
+      ],
+      "titulo": "Contar o que aconteceu com apoio concreto",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "nova_unidade",
+      "id_oficial": null,
+      "id_candidato_local": "b981c434-d489-4504-84ca-a1b6de308b28",
+      "unidades": [
+        "K-EST-12",
+        "K-REG-02",
+        "K-BRI-10"
+      ],
+      "titulo": "Chamar a atenção sem invadir e sem exigir olhar",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "nova_unidade",
+      "id_oficial": null,
+      "id_candidato_local": "05c249db-d10b-4072-8a9d-1268ec1f3d29",
+      "unidades": [
+        "K-EST-13",
+        "K-BRI-08"
+      ],
+      "titulo": "Vocabulário de sentimentos e de dor",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "nova_unidade",
+      "id_oficial": null,
+      "id_candidato_local": "efc19428-9549-4d1d-8ce0-debf174bc1ed",
+      "unidades": [
+        "K-EST-20",
+        "K-EST-21"
+      ],
+      "titulo": "Oportunidades na rotina e com outras pessoas (generalizar)",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "nova_unidade",
+      "id_oficial": null,
+      "id_candidato_local": "9f6c65a9-6cc0-47e5-8279-358da2686863",
+      "unidades": [
+        "K-EST-22"
+      ],
+      "titulo": "Lição de casa acessível: tarefa curta, concreta e com escolha",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "nova_unidade",
+      "id_oficial": null,
+      "id_candidato_local": "ecdf7270-af5a-4a65-87c2-29f948bec005",
+      "unidades": [
+        "K-EST-23"
+      ],
+      "titulo": "Família e escola: direitos, conversa e o que pedir",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "nova_unidade",
+      "id_oficial": null,
+      "id_candidato_local": "66cfbe69-149e-4b66-898e-d5284095c0ea",
+      "unidades": [
+        "K-EST-24"
+      ],
+      "titulo": "Família e terapeutas: levar observações e decidir juntos",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "nova_unidade",
+      "id_oficial": null,
+      "id_candidato_local": "3e81075b-f712-41d8-82c5-a3f16e4a6872",
+      "unidades": [
+        "K-BRI-01",
+        "K-BRI-03"
+      ],
+      "titulo": "Entrar na brincadeira dela (seguir a liderança)",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "nova_unidade",
+      "id_oficial": null,
+      "id_candidato_local": "18b76d94-3fb6-49f3-8e64-e7146e6c67b9",
+      "unidades": [
+        "K-BRI-02",
+        "K-BRI-07"
+      ],
+      "titulo": "Pausa-convite em brincadeira de rotina social",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "nova_unidade",
+      "id_oficial": null,
+      "id_candidato_local": "f12b6bba-79f0-4ad2-8e9c-9979a30c4763",
+      "unidades": [
+        "K-BRI-04"
+      ],
+      "titulo": "'O que é, o que é?' e caixa-surpresa (variando a ajuda)",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "nova_unidade",
+      "id_oficial": null,
+      "id_candidato_local": "0d264ca5-3cc0-448a-8672-6e00f18329e1",
+      "unidades": [
+        "K-CONV-01"
+      ],
+      "titulo": "Comentar mais, perguntar menos",
+      "status_local": "rascunho",
+      "retido": false,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "nova_unidade",
+      "id_oficial": null,
+      "id_candidato_local": "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+      "unidades": [
+        "K-EVO-03",
+        "K-SEG-04",
+        "K-SEG-05"
+      ],
+      "titulo": "Oscilação × perda de habilidade",
+      "status_local": "rascunho",
+      "retido": true,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    },
+    {
+      "acao_historica": "nova_unidade",
+      "id_oficial": null,
+      "id_candidato_local": "45ea012c-4ded-4fb2-80ef-6fffa2cba8ec",
+      "unidades": [
+        "K-SEG-02",
+        "K-SEG-03"
+      ],
+      "titulo": "Risco recorrente: proteger agora e buscar avaliação breve",
+      "status_local": "rascunho",
+      "retido": true,
+      "regra": "Preservar grupo e identidade; origem documental/estado local não comprovam ativação ou uso."
+    }
+  ],
+  "novas_propostas": [
+    {
+      "codigo": "N01",
+      "id_local": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+      "id_oficial": null,
+      "unidades": [
+        "K-EST-03",
+        "K-EST-04",
+        "K-REG-03",
+        "K-REG-04"
+      ],
+      "titulo": "CAA: quando considerar, como explicar e quem indica",
+      "faixa": "incerta",
+      "peso_local": 100,
+      "status": "rascunho local, não aplicado",
+      "alerta": null
+    },
+    {
+      "codigo": "N02",
+      "id_local": "62751ec6-616f-4058-8df7-3b9a0d1bec0b",
+      "id_oficial": null,
+      "unidades": [
+        "K-COMP-02",
+        "K-EST-15"
+      ],
+      "titulo": "Meio × função: perguntar para que serve o comportamento",
+      "faixa": {
+        "min": null,
+        "max": 12,
+        "limite": "não ampliar sem fonte"
+      },
+      "peso_local": 100,
+      "status": "rascunho local, não aplicado",
+      "alerta": null
+    },
+    {
+      "codigo": "N03",
+      "id_local": "cd3128a4-1220-4730-8188-6e06f86eded5",
+      "id_oficial": null,
+      "unidades": [
+        "K-COMP-03"
+      ],
+      "titulo": "Apoio situacional: a necessidade de apoio muda com o contexto",
+      "faixa": {
+        "min": null,
+        "max": 12,
+        "limite": "não ampliar sem fonte"
+      },
+      "peso_local": 100,
+      "status": "rascunho local, não aplicado",
+      "alerta": null
+    },
+    {
+      "codigo": "N04",
+      "id_local": "fc81fb93-e6d4-4f14-8bbd-9186ae5a9e1a",
+      "id_oficial": null,
+      "unidades": [
+        "K-COMP-09",
+        "K-EVO-02"
+      ],
+      "titulo": "Degraus da comunicação para escolher o próximo passo (não é pré-requisito)",
+      "faixa": {
+        "min": null,
+        "max": 12,
+        "limite": "não ampliar sem fonte"
+      },
+      "peso_local": 100,
+      "status": "rascunho local, não aplicado",
+      "alerta": null
+    },
+    {
+      "codigo": "N05",
+      "id_local": "1f52aaa7-cbbc-4fa3-8e2b-fd3b7b1bfb0c",
+      "id_oficial": null,
+      "unidades": [
+        "K-EST-02",
+        "K-COMP-04",
+        "K-EST-07"
+      ],
+      "titulo": "Usar o interesse da criança como ponto de partida",
+      "faixa": {
+        "min": null,
+        "max": 12,
+        "limite": "não ampliar sem fonte"
+      },
+      "peso_local": 100,
+      "status": "rascunho local, não aplicado",
+      "alerta": null
+    },
+    {
+      "codigo": "N06",
+      "id_local": "5d99b399-4494-49c7-809e-6f0e06798f8f",
+      "id_oficial": null,
+      "unidades": [
+        "K-EST-08",
+        "K-BRI-06",
+        "K-BRI-11"
+      ],
+      "titulo": "Contar o que aconteceu com apoio concreto",
+      "faixa": {
+        "min": null,
+        "max": 12,
+        "limite": "não ampliar sem fonte"
+      },
+      "peso_local": 100,
+      "status": "rascunho local, não aplicado",
+      "alerta": null
+    },
+    {
+      "codigo": "N07",
+      "id_local": "b981c434-d489-4504-84ca-a1b6de308b28",
+      "id_oficial": null,
+      "unidades": [
+        "K-EST-12",
+        "K-REG-02",
+        "K-BRI-10"
+      ],
+      "titulo": "Chamar a atenção sem invadir e sem exigir olhar",
+      "faixa": "incerta",
+      "peso_local": 100,
+      "status": "rascunho local, não aplicado",
+      "alerta": null
+    },
+    {
+      "codigo": "N08",
+      "id_local": "05c249db-d10b-4072-8a9d-1268ec1f3d29",
+      "id_oficial": null,
+      "unidades": [
+        "K-EST-13",
+        "K-BRI-08"
+      ],
+      "titulo": "Vocabulário de sentimentos e de dor",
+      "faixa": {
+        "min": null,
+        "max": 12,
+        "limite": "não ampliar sem fonte"
+      },
+      "peso_local": 100,
+      "status": "rascunho local, não aplicado",
+      "alerta": null
+    },
+    {
+      "codigo": "N09",
+      "id_local": "efc19428-9549-4d1d-8ce0-debf174bc1ed",
+      "id_oficial": null,
+      "unidades": [
+        "K-EST-20",
+        "K-EST-21"
+      ],
+      "titulo": "Oportunidades na rotina e com outras pessoas (generalizar)",
+      "faixa": {
+        "min": null,
+        "max": 12,
+        "limite": "não ampliar sem fonte"
+      },
+      "peso_local": 100,
+      "status": "rascunho local, não aplicado",
+      "alerta": null
+    },
+    {
+      "codigo": "N10",
+      "id_local": "9f6c65a9-6cc0-47e5-8279-358da2686863",
+      "id_oficial": null,
+      "unidades": [
+        "K-EST-22"
+      ],
+      "titulo": "Lição de casa acessível: tarefa curta, concreta e com escolha",
+      "faixa": {
+        "min": null,
+        "max": 12,
+        "limite": "não ampliar sem fonte"
+      },
+      "peso_local": 100,
+      "status": "rascunho local, não aplicado",
+      "alerta": null
+    },
+    {
+      "codigo": "N11",
+      "id_local": "ecdf7270-af5a-4a65-87c2-29f948bec005",
+      "id_oficial": null,
+      "unidades": [
+        "K-EST-23"
+      ],
+      "titulo": "Família e escola: direitos, conversa e o que pedir",
+      "faixa": {
+        "min": null,
+        "max": 12,
+        "limite": "não ampliar sem fonte"
+      },
+      "peso_local": 100,
+      "status": "rascunho local, não aplicado",
+      "alerta": null
+    },
+    {
+      "codigo": "N12",
+      "id_local": "66cfbe69-149e-4b66-898e-d5284095c0ea",
+      "id_oficial": null,
+      "unidades": [
+        "K-EST-24"
+      ],
+      "titulo": "Família e terapeutas: levar observações e decidir juntos",
+      "faixa": "incerta",
+      "peso_local": 100,
+      "status": "rascunho local, não aplicado",
+      "alerta": null
+    },
+    {
+      "codigo": "N13",
+      "id_local": "3e81075b-f712-41d8-82c5-a3f16e4a6872",
+      "id_oficial": null,
+      "unidades": [
+        "K-BRI-01",
+        "K-BRI-03"
+      ],
+      "titulo": "Entrar na brincadeira dela (seguir a liderança)",
+      "faixa": {
+        "min": null,
+        "max": 12,
+        "limite": "não ampliar sem fonte"
+      },
+      "peso_local": 100,
+      "status": "rascunho local, não aplicado",
+      "alerta": null
+    },
+    {
+      "codigo": "N14",
+      "id_local": "18b76d94-3fb6-49f3-8e64-e7146e6c67b9",
+      "id_oficial": null,
+      "unidades": [
+        "K-BRI-02",
+        "K-BRI-07"
+      ],
+      "titulo": "Pausa-convite em brincadeira de rotina social",
+      "faixa": {
+        "min": null,
+        "max": 12,
+        "limite": "não ampliar sem fonte"
+      },
+      "peso_local": 100,
+      "status": "rascunho local, não aplicado",
+      "alerta": null
+    },
+    {
+      "codigo": "N15",
+      "id_local": "f12b6bba-79f0-4ad2-8e9c-9979a30c4763",
+      "id_oficial": null,
+      "unidades": [
+        "K-BRI-04"
+      ],
+      "titulo": "'O que é, o que é?' e caixa-surpresa (variando a ajuda)",
+      "faixa": {
+        "min": null,
+        "max": 12,
+        "limite": "não ampliar sem fonte"
+      },
+      "peso_local": 100,
+      "status": "rascunho local, não aplicado",
+      "alerta": null
+    },
+    {
+      "codigo": "N16",
+      "id_local": "0d264ca5-3cc0-448a-8672-6e00f18329e1",
+      "id_oficial": null,
+      "unidades": [
+        "K-CONV-01"
+      ],
+      "titulo": "Comentar mais, perguntar menos",
+      "faixa": {
+        "min": null,
+        "max": 12,
+        "limite": "não ampliar sem fonte"
+      },
+      "peso_local": 100,
+      "status": "rascunho local, não aplicado",
+      "alerta": null
+    },
+    {
+      "codigo": "N17",
+      "id_local": "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+      "id_oficial": null,
+      "unidades": [
+        "K-EVO-03",
+        "K-SEG-04",
+        "K-SEG-05"
+      ],
+      "titulo": "Oscilação × perda de habilidade",
+      "faixa": "incerta",
+      "peso_local": 100,
+      "status": "RETIDA integralmente; não ativar",
+      "alerta": "N17/N18 retidos inclusive conteúdo misto K-EVO-03"
+    },
+    {
+      "codigo": "N18",
+      "id_local": "45ea012c-4ded-4fb2-80ef-6fffa2cba8ec",
+      "id_oficial": null,
+      "unidades": [
+        "K-SEG-02",
+        "K-SEG-03"
+      ],
+      "titulo": "Risco recorrente: proteger agora e buscar avaliação breve",
+      "faixa": "incerta",
+      "peso_local": 100,
+      "status": "RETIDA integralmente; não ativar",
+      "alerta": "N17/N18 retidos inclusive conteúdo misto K-EVO-03"
+    }
+  ],
+  "quatro_temas": [
+    {
+      "tema": "Atenção compartilhada relacional após 0–1",
+      "destino": "Enriquecer N07, sem nova BP automática",
+      "candidato": "b981c434-d489-4504-84ca-a1b6de308b28",
+      "relacao": "Aproximação sem exigir olhar já existe; novo material amplia leitura de sinais e conforto conjunto.",
+      "fontes": [
+        "Material A §3.3, estágio A, linhas95–107",
+        "Pós A05 S1-t000951–t001055; A06 S1-t001130",
+        "Cérebro Singular p.135,139–141"
+      ],
+      "limites": [
+        "Não expandir FOC21 para outras idades por inferência",
+        "Não transformar atenção em pré-requisito para CAA",
+        "Sem ampliar conteúdo de audição"
+      ]
+    },
+    {
+      "tema": "CAA/prancha/figuras",
+      "destino": "Enriquecer N01",
+      "candidato": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+      "relacao": "Mesmo tema e K-EST-03/04, K-REG-03/04; nova BP duplicaria o destino local já preparado.",
+      "fontes": [
+        "Material A §11, linhas545–559",
+        "Me Ajuda a Falar? p.95–105",
+        "Cérebro Singular p.157–162",
+        "Pós A05 S1-t001453–t001526"
+      ],
+      "limites": [
+        "Não prescrever marca, aparelho ou método",
+        "Não conduzir a mão para decidir a mensagem",
+        "CAA não depende de fala, olhar ou estágio anterior"
+      ]
+    },
+    {
+      "tema": "Mapa A–F de comunicação",
+      "destino": "Enriquecer N04, destino existente de K-COMP-09/K-EVO-02",
+      "candidato": "fc81fb93-e6d4-4f14-8bbd-9186ae5a9e1a",
+      "relacao": "Correspondência explícita da proposta com K-COMP-09, sem calendário universal ou escala diagnóstica.",
+      "fontes": [
+        "Material A §3.3, linhas91–179",
+        "Pós A00/A05/A06 e Me Ajuda a Falar?, localizadores no Material A"
+      ],
+      "limites": [
+        "Estágios orientam observação, não diagnóstico nem ordem obrigatória",
+        "Não transformar ausência de fala em ausência de comunicação",
+        "Não ampliar marcos por idade"
+      ]
+    },
+    {
+      "tema": "Modelo Singular como caminho relacional",
+      "destino": "Minuta de enriquecimento N13, relacionar N05/N07/N14; decisão sobre unidade própria somente se identidade distinta se demonstrar necessária",
+      "candidato": "3e81075b-f712-41d8-82c5-a3f16e4a6872",
+      "relacao": "Seguir liderança, observar e variar a brincadeira já estão em N13; novo aporte é o porquê relacional e sinais de aproximação/encerramento. Não somar automaticamente uma quarta identidade.",
+      "fontes": [
+        "Material A §3.5, linhas191–215",
+        "Cérebro Singular p.33–34,91–137,150–152",
+        "Pós A05 S1-t000841–t000911"
+      ],
+      "limites": [
+        "Não impor dez passos nem protocolo clínico à família",
+        "Não reter necessidades básicas nem meio de comunicação",
+        "Não converter zonas 1–9 em estágios A–F",
+        "Não exigir toque, olhar ou pedido para oferecer presença"
+      ]
+    }
+  ],
+  "overlay_78": [
+    {
+      "kId": "K-BRI-01",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "3e81075b-f712-41d8-82c5-a3f16e4a6872",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-BRI-02",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "18b76d94-3fb6-49f3-8e64-e7146e6c67b9",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-BRI-03",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "3e81075b-f712-41d8-82c5-a3f16e4a6872",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-BRI-04",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "f12b6bba-79f0-4ad2-8e9c-9979a30c4763",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-BRI-05",
+      "destino": "enriquecer_existente",
+      "idOficial": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+      "idCandidato": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-BRI-06",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "5d99b399-4494-49c7-809e-6f0e06798f8f",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-BRI-07",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "18b76d94-3fb6-49f3-8e64-e7146e6c67b9",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-BRI-08",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "05c249db-d10b-4072-8a9d-1268ec1f3d29",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-BRI-09",
+      "destino": "enriquecer_existente",
+      "idOficial": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+      "idCandidato": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-BRI-10",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "b981c434-d489-4504-84ca-a1b6de308b28",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-BRI-11",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "5d99b399-4494-49c7-809e-6f0e06798f8f",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-BRI-12",
+      "destino": "enriquecer_existente",
+      "idOficial": "64f90e54-b620-474e-8ae8-d4788fa3d68e",
+      "idCandidato": "64f90e54-b620-474e-8ae8-d4788fa3d68e",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-COMP-01",
+      "destino": "ja_coberto",
+      "arquivo": "Core v12 + lib/conducao/diretrizes.ts",
+      "motivo": null,
+      "ativado": false,
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado"
+    },
+    {
+      "kId": "K-COMP-02",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "62751ec6-616f-4058-8df7-3b9a0d1bec0b",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-COMP-03",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "cd3128a4-1220-4730-8188-6e06f86eded5",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-COMP-04",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "1f52aaa7-cbbc-4fa3-8e2b-fd3b7b1bfb0c",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-COMP-05",
+      "destino": "enriquecer_existente",
+      "idOficial": "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d",
+      "idCandidato": "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-COMP-06",
+      "destino": "enriquecer_existente",
+      "idOficial": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+      "idCandidato": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-COMP-07",
+      "destino": "enriquecer_existente",
+      "idOficial": "e1e083df-15ea-4297-9652-69530f8780e7",
+      "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-COMP-08",
+      "destino": "enriquecer_existente",
+      "idOficial": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+      "idCandidato": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-COMP-09",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "fc81fb93-e6d4-4f14-8bbd-9186ae5a9e1a",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-CONV-01",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "0d264ca5-3cc0-448a-8672-6e00f18329e1",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-CONV-02",
+      "destino": "enriquecer_existente",
+      "idOficial": "552e5358-4eb6-4823-979b-f71014f6aec0",
+      "idCandidato": "552e5358-4eb6-4823-979b-f71014f6aec0",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-CONV-03",
+      "destino": "enriquecer_existente",
+      "idOficial": "e1e083df-15ea-4297-9652-69530f8780e7",
+      "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-CONV-04",
+      "destino": "ja_coberto",
+      "arquivo": "lib/conducao/composicao.ts",
+      "motivo": null,
+      "ativado": false,
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado"
+    },
+    {
+      "kId": "K-CONV-05",
+      "destino": "ja_coberto",
+      "arquivo": "lib/conducao/diretrizes.ts",
+      "motivo": null,
+      "ativado": false,
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado"
+    },
+    {
+      "kId": "K-CONV-06",
+      "destino": "ja_coberto",
+      "arquivo": "lib/conducao/fronteiras.ts + Core v12",
+      "motivo": null,
+      "ativado": false,
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado"
+    },
+    {
+      "kId": "K-CONV-07",
+      "destino": "ja_coberto",
+      "arquivo": "lib/conducao/fronteiras.ts",
+      "motivo": null,
+      "ativado": false,
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado"
+    },
+    {
+      "kId": "K-CONV-08",
+      "destino": "ja_coberto",
+      "arquivo": "lib/onboarding/diagnostico.ts + lib/conducao/fronteiras.ts",
+      "motivo": null,
+      "ativado": false,
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado"
+    },
+    {
+      "kId": "K-CONV-09",
+      "destino": "ja_coberto",
+      "arquivo": "lib/conducao/formas.ts + PR167",
+      "motivo": null,
+      "ativado": false,
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado"
+    },
+    {
+      "kId": "K-EST-01",
+      "destino": "enriquecer_existente",
+      "idOficial": "e1e083df-15ea-4297-9652-69530f8780e7",
+      "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-02",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "1f52aaa7-cbbc-4fa3-8e2b-fd3b7b1bfb0c",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-03",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-04",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-05",
+      "destino": "enriquecer_existente",
+      "idOficial": "e1e083df-15ea-4297-9652-69530f8780e7",
+      "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-06",
+      "destino": "enriquecer_existente",
+      "idOficial": "e1e083df-15ea-4297-9652-69530f8780e7",
+      "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-07",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "1f52aaa7-cbbc-4fa3-8e2b-fd3b7b1bfb0c",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-08",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "5d99b399-4494-49c7-809e-6f0e06798f8f",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-09",
+      "destino": "enriquecer_existente",
+      "idOficial": "552e5358-4eb6-4823-979b-f71014f6aec0",
+      "idCandidato": "552e5358-4eb6-4823-979b-f71014f6aec0",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-10",
+      "destino": "enriquecer_existente",
+      "idOficial": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+      "idCandidato": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-11",
+      "destino": "enriquecer_existente",
+      "idOficial": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+      "idCandidato": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-12",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "b981c434-d489-4504-84ca-a1b6de308b28",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-13",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "05c249db-d10b-4072-8a9d-1268ec1f3d29",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-14",
+      "destino": "enriquecer_existente",
+      "idOficial": "854864cc-4189-4e77-bb7e-89498ff70193",
+      "idCandidato": "854864cc-4189-4e77-bb7e-89498ff70193",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-15",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "62751ec6-616f-4058-8df7-3b9a0d1bec0b",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-16",
+      "destino": "enriquecer_existente",
+      "idOficial": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+      "idCandidato": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-17",
+      "destino": "enriquecer_existente",
+      "idOficial": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+      "idCandidato": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-18",
+      "destino": "enriquecer_existente",
+      "idOficial": "c33b7a5f-0d4d-4cce-8efb-3a721ca1a170",
+      "idCandidato": "c33b7a5f-0d4d-4cce-8efb-3a721ca1a170",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-19",
+      "destino": "enriquecer_existente",
+      "idOficial": "8e723425-863e-4297-acc2-ef64b072d3fa",
+      "idCandidato": "8e723425-863e-4297-acc2-ef64b072d3fa",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-20",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "efc19428-9549-4d1d-8ce0-debf174bc1ed",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-21",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "efc19428-9549-4d1d-8ce0-debf174bc1ed",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-22",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "9f6c65a9-6cc0-47e5-8279-358da2686863",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-23",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "ecdf7270-af5a-4a65-87c2-29f948bec005",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EST-24",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "66cfbe69-149e-4b66-898e-d5284095c0ea",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EVO-01",
+      "destino": "ja_coberto",
+      "arquivo": "PR167/lib/plano-v51/dominio.ts",
+      "motivo": null,
+      "ativado": false,
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado"
+    },
+    {
+      "kId": "K-EVO-02",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "fc81fb93-e6d4-4f14-8bbd-9186ae5a9e1a",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-EVO-03",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "RETIDA; instrução atual prevalece sobre classificação histórica",
+      "motivo": "grupo misto N17 integralmente retido"
+    },
+    {
+      "kId": "K-EVO-04",
+      "destino": "ja_coberto",
+      "arquivo": "PR167/components/plano-v51/plano-v51.tsx",
+      "motivo": null,
+      "ativado": false,
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado"
+    },
+    {
+      "kId": "K-EVO-05",
+      "destino": "ja_coberto",
+      "arquivo": "PR167/lib/plano-v51/dominio.ts",
+      "motivo": null,
+      "ativado": false,
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado"
+    },
+    {
+      "kId": "K-EVO-06",
+      "destino": "ja_coberto",
+      "arquivo": "PR167/lib/plano-v51/dominio.ts + PEND-248",
+      "motivo": null,
+      "ativado": false,
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado"
+    },
+    {
+      "kId": "K-REG-01",
+      "destino": "enriquecer_existente",
+      "idOficial": "e1e083df-15ea-4297-9652-69530f8780e7",
+      "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-REG-02",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "b981c434-d489-4504-84ca-a1b6de308b28",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-REG-03",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-REG-04",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-REG-05",
+      "destino": "enriquecer_existente",
+      "idOficial": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+      "idCandidato": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-REG-06",
+      "destino": "ja_coberto",
+      "arquivo": "lib/conducao/fronteiras.ts",
+      "motivo": null,
+      "ativado": false,
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado"
+    },
+    {
+      "kId": "K-REG-07",
+      "destino": "ja_coberto",
+      "arquivo": "Core v12 + lib/conducao/fronteiras.ts",
+      "motivo": null,
+      "ativado": false,
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado"
+    },
+    {
+      "kId": "K-REG-08",
+      "destino": "enriquecer_existente",
+      "idOficial": "5df76c49-d18f-4f7c-8665-19dd3268a16e",
+      "idCandidato": "5df76c49-d18f-4f7c-8665-19dd3268a16e",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "ID conferido no snapshot; preservar faixas existentes.",
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado",
+      "motivo": null
+    },
+    {
+      "kId": "K-REG-09",
+      "destino": "ja_coberto",
+      "arquivo": "Core v12 + PR167 + G02",
+      "motivo": null,
+      "ativado": false,
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado"
+    },
+    {
+      "kId": "K-REG-10",
+      "destino": "ja_coberto",
+      "arquivo": "lib/conhecimento/recuperar.ts::blocoBoasPraticas",
+      "motivo": null,
+      "ativado": false,
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado"
+    },
+    {
+      "kId": "K-REG-11",
+      "destino": "ja_coberto",
+      "arquivo": "lib/conhecimento/recuperar.ts::idadeElegivel + PEND-100",
+      "motivo": null,
+      "ativado": false,
+      "estado_nesta_conciliacao": "sem autorização de publicação; destino histórico preservado"
+    },
+    {
+      "kId": "K-SEG-01",
+      "destino": "nao_incorporar",
+      "arquivo": "revisao_humana",
+      "motivo": "K-SEG-01..07 aguardam revisão",
+      "ativado": false,
+      "estado_nesta_conciliacao": "RETIDA; instrução atual prevalece sobre classificação histórica"
+    },
+    {
+      "kId": "K-SEG-02",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "45ea012c-4ded-4fb2-80ef-6fffa2cba8ec",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "RETIDA; instrução atual prevalece sobre classificação histórica",
+      "motivo": "K-SEG-01..07 aguardam revisão"
+    },
+    {
+      "kId": "K-SEG-03",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "45ea012c-4ded-4fb2-80ef-6fffa2cba8ec",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "RETIDA; instrução atual prevalece sobre classificação histórica",
+      "motivo": "K-SEG-01..07 aguardam revisão"
+    },
+    {
+      "kId": "K-SEG-04",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "RETIDA; instrução atual prevalece sobre classificação histórica",
+      "motivo": "K-SEG-01..07 aguardam revisão"
+    },
+    {
+      "kId": "K-SEG-05",
+      "destino": "nova_unidade",
+      "idOficial": null,
+      "idCandidato": "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "coberturaBaseline": 372,
+      "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real.",
+      "estado_nesta_conciliacao": "RETIDA; instrução atual prevalece sobre classificação histórica",
+      "motivo": "K-SEG-01..07 aguardam revisão"
+    },
+    {
+      "kId": "K-SEG-06",
+      "destino": "nao_incorporar",
+      "arquivo": "revisao_humana",
+      "motivo": "K-SEG-01..07 aguardam revisão",
+      "ativado": false,
+      "estado_nesta_conciliacao": "RETIDA; instrução atual prevalece sobre classificação histórica"
+    },
+    {
+      "kId": "K-SEG-07",
+      "destino": "nao_incorporar",
+      "arquivo": "revisao_humana",
+      "motivo": "K-SEG-01..07 aguardam revisão",
+      "ativado": false,
+      "estado_nesta_conciliacao": "RETIDA; instrução atual prevalece sobre classificação histórica"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "arquivos": [
+    {
+      "manifesto": "CONFRONTO_COMUNICACAO_v04_SHA256.txt",
+      "arquivo": "SIMULACAO_COMUNICACAO_v04.md",
+      "presente": true,
+      "shaEsperado": "eb12784712a05df92a361ffb0ebe30f1225d6dd74c42d3377ba02286c536b329",
+      "shaAtual": "eb12784712a05df92a361ffb0ebe30f1225d6dd74c42d3377ba02286c536b329"
+    },
+    {
+      "manifesto": "CONFRONTO_COMUNICACAO_v04_SHA256.txt",
+      "arquivo": "RASCUNHO_CONDUCAO_COMUNICACAO_v04.md",
+      "presente": true,
+      "shaEsperado": "764ff89b2d55d99bc2c12e534c566edf492156cdf52ac1a42ea200bf8d4aeb2b",
+      "shaAtual": "764ff89b2d55d99bc2c12e534c566edf492156cdf52ac1a42ea200bf8d4aeb2b"
+    },
+    {
+      "manifesto": "CONFRONTO_COMUNICACAO_v04_SHA256.txt",
+      "arquivo": "CONFRONTO_MATERIAL_A_BPS_COMUNICACAO_v01.md",
+      "presente": false,
+      "shaEsperado": "cf8611fce7a732420c651e4aa77d6435603d8970f727ac48eab7c0a93adf4e60",
+      "shaAtual": null
+    },
+    {
+      "manifesto": "PACOTE_CODEX_COMUNICACAO_v01_SHA256.txt",
+      "arquivo": "MATERIAL_CONHECIMENTO_COMUNICACAO_v04.md",
+      "presente": true,
+      "shaEsperado": "e14274b4b76c53c6f471ee9f0dc0b2a5a7478ee8e600f67be3f0c76a45448e65",
+      "shaAtual": "e14274b4b76c53c6f471ee9f0dc0b2a5a7478ee8e600f67be3f0c76a45448e65"
+    },
+    {
+      "manifesto": "PACOTE_CODEX_COMUNICACAO_v01_SHA256.txt",
+      "arquivo": "CONFRONTO_MATERIAL_A_BPS_COMUNICACAO_v02.md",
+      "presente": true,
+      "shaEsperado": "00c0584907c32725e2a4d13d9dfe84d556372d75944124e3f3c85a5fb0de3d64",
+      "shaAtual": "00c0584907c32725e2a4d13d9dfe84d556372d75944124e3f3c85a5fb0de3d64"
+    },
+    {
+      "manifesto": "PACOTE_CODEX_COMUNICACAO_v01_SHA256.txt",
+      "arquivo": "PACOTE_CODEX_COMUNICACAO_v01.md",
+      "presente": true,
+      "shaEsperado": "64e52caacb61ac49600a06af463f7fb4f94421ef9f0c4483f4e8ac3b80205236",
+      "shaAtual": "64e52caacb61ac49600a06af463f7fb4f94421ef9f0c4483f4e8ac3b80205236"
+    }
+  ],
+  "coreAprovadoSomenteTexto": "PACOTE_CODEX_COMUNICACAO_v01.md §4; aguarda ok do pacote E2 para banco",
+  "rascunhoConducao": "NÃO APROVADO",
+  "historico": "referência ausente no manifesto antigo não substitui v02 atual"
+}

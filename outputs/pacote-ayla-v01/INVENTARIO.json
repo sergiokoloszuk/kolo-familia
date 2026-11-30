@@ -1,0 +1,34 @@
+{
+  "criadoEm": "2026-11-26T20:51:10.823Z",
+  "base": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+  "pacote": {
+    "sha256": "f277f974643e1761a247cee63b5310d6b263c7c51407573e386fa90a97609dea",
+    "unidades": 78
+  },
+  "cenarios": {
+    "sha256": "f688bd649cdf19434d20a471c48a953c4ca83b2e0fb0224a518ebd0b90d8399c",
+    "n": 20
+  },
+  "snapshot": {
+    "sha256": "a64273c5b6281280fa5798ef7b9957ba23db207b29a20a1b10af27784456fc9f",
+    "criadoEm": "2026-11-23T07:55:34.053Z",
+    "n": 372,
+    "status": {
+      "ativo": 372
+    },
+    "coreVersao": 12,
+    "coreSha256": "d11c8134f04e8b7a02c9b55bf725deda29776d03565ba28ceee1095b5d25c7a7",
+    "skills": 13
+  },
+  "restricoes": {
+    "naoAtivar": [
+      "K-SEG-01",
+      "K-SEG-06",
+      "K-SEG-07"
+    ],
+    "primeirosSocorrosENumeros": true,
+    "escritasRemotas": 0,
+    "naoIncluiTextoOriginal": true,
+    "naoIncluiCoreIntegral": true
+  }
+}

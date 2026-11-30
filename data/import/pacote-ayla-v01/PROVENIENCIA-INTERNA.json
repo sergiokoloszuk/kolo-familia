@@ -1,0 +1,2353 @@
+[
+  {
+    "kId": "K-COMP-07",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "fontePrimaria": {
+      "fonte": "A05",
+      "localizador": "S1-tHHMMSS",
+      "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+      "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+      "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+      "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+      "estado": "APROVADO (documental, Karina 26/11/2026)",
+      "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+        "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+        "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+        "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "S1-pNNN-nn",
+        "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+        "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+        "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+        "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+        "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+        "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+        "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+        "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+        "licenca": "não comprovada — usar só sínteses originais"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "A família passa a relatar sinais que antes não contava como comunicação."
+  },
+  {
+    "kId": "K-EST-01",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MAF",
+        "localizador": "S1-pNNN-nn",
+        "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+        "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+        "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+        "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+        "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+        "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+        "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+        "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+        "licenca": "não comprovada — usar só sínteses originais"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+        "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-Cnn / Kn / MAF-Dnn",
+        "titulo": "Matriz de candidatos KBC — Me Ajuda a Falar? v02.1",
+        "arquivo": "MATRIZ_CANDIDATOS_KBC_MAF_v02.1.md",
+        "drive": "https://drive.google.com/file/d/1XaZnAfPp_bEbQZEwQgs8PBQQr1fe_lkM/view",
+        "sha256": "f51c74d02526b32e2fee06f7d390ac457beaca8af26b302a056109dd83557457",
+        "estado": "APROVADA PARA CONCILIAÇÃO EDITORIAL (Karina, 26/11/2026); IDs MAF-Cnn provisórios",
+        "licenca": "documento interno Kolo"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Choro de dor ou sofrimento: atender a causa, não este manejo.",
+    "sinalDeQueAjudou": "Aumentam pedidos dirigidos ao adulto (em qualquer forma) e aparecem sons parecidos com palavras."
+  },
+  {
+    "kId": "K-EST-05",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Mais pessoas entendem os sinais; a criança usa sinais com outras pessoas."
+  },
+  {
+    "kId": "K-EST-06",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "fontePrimaria": {
+      "fonte": "A05",
+      "localizador": "S1-tHHMMSS",
+      "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+      "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+      "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+      "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+      "estado": "APROVADO (documental, Karina 26/11/2026)",
+      "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+    },
+    "fontesComplementares": [],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança que já fala (transversal a outras idades)",
+    "quandoNaoAplicar": "Fala repetida ligada a medo ou a algo vivido (pode indicar experiência difícil): acolher e considerar K-SEG-06.",
+    "sinalDeQueAjudou": "A criança usa a frase modelada ou outra forma própria no lugar da repetição em algumas situações."
+  },
+  {
+    "kId": "K-REG-01",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-Cnn / Kn / MAF-Dnn",
+        "titulo": "Matriz de candidatos KBC — Me Ajuda a Falar? v02.1",
+        "arquivo": "MATRIZ_CANDIDATOS_KBC_MAF_v02.1.md",
+        "drive": "https://drive.google.com/file/d/1XaZnAfPp_bEbQZEwQgs8PBQQr1fe_lkM/view",
+        "sha256": "f51c74d02526b32e2fee06f7d390ac457beaca8af26b302a056109dd83557457",
+        "estado": "APROVADA PARA CONCILIAÇÃO EDITORIAL (Karina, 26/11/2026); IDs MAF-Cnn provisórios",
+        "licenca": "documento interno Kolo"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": "Fontes de livro e aula citam 'deixar fora do alcance' ou 'esperar o pedido'; Kolo substitui por oportunidades naturais sem retenção.",
+    "aplicabilidadeEtaria": [
+      "transversal"
+    ],
+    "notaEtaria": "transversal",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Nenhuma resposta da Ayla viola a regra nos testes."
+  },
+  {
+    "kId": "K-CONV-03",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MAF",
+        "localizador": "S1-pNNN-nn",
+        "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+        "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+        "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+        "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+        "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+        "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+        "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+        "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+        "licenca": "não comprovada — usar só sínteses originais"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+        "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Ela usa a forma modelada depois."
+  },
+  {
+    "kId": "K-COMP-05",
+    "idCandidato": "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d",
+    "fontePrimaria": {
+      "fonte": "MEC6",
+      "localizador": "S1-pNNN-nn",
+      "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+      "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+      "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+      "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+      "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+      "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MEC1",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 1: Política de Educação Especial Inclusiva",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL01_POLITICA_EDUCACAO_ESPECIAL_INCLUSIVA_v01.md",
+        "drive": "https://drive.google.com/file/d/1FSnlGYQf-Kek-0r1ON2wTvJf5_Sc4WHE/view",
+        "sha256": "6cb8ecc5fb3cca1caaa3a667c7fa4bd30b7c2942cd2b2afc0136ac3fc7c61dc4",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11 de não abrir nova rodada)",
+        "licenca": "não comprovada no arquivo — só síntese"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Dor, sono muito alterado ou mudança súbita: considerar causa física (K-SEG-04).",
+    "sinalDeQueAjudou": "Com a mudança, a criança permanece mais tempo, participa ou se agita menos."
+  },
+  {
+    "kId": "K-COMP-08",
+    "idCandidato": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Sinais de sobrecarga, birra ou crise naquele momento.",
+    "sinalDeQueAjudou": "A família identifica em qual dessas situações o problema acontece."
+  },
+  {
+    "kId": "K-EST-11",
+    "idCandidato": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "A06",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A06 — Palestra 2 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A06_PALESTRA_2_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1C-Eag6k5syx6iUKd_QGUgAX6-M_IQvhV/edit",
+        "sha256": "75d4be6c5d234e5467a045a7458d8b6c26a4cec06f395d0164938eb0a39ccd83",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; simulação com bonecos excluída"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-Cnn / Kn / MAF-Dnn",
+        "titulo": "Matriz de candidatos KBC — Me Ajuda a Falar? v02.1",
+        "arquivo": "MATRIZ_CANDIDATOS_KBC_MAF_v02.1.md",
+        "drive": "https://drive.google.com/file/d/1XaZnAfPp_bEbQZEwQgs8PBQQr1fe_lkM/view",
+        "sha256": "f51c74d02526b32e2fee06f7d390ac457beaca8af26b302a056109dd83557457",
+        "estado": "APROVADA PARA CONCILIAÇÃO EDITORIAL (Karina, 26/11/2026); IDs MAF-Cnn provisórios",
+        "licenca": "documento interno Kolo"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Perda de habilidade já adquirida → avaliação (K-SEG-04).",
+    "sinalDeQueAjudou": "A criança precisa de menos ajuda na mesma forma ou tarefa."
+  },
+  {
+    "kId": "K-COMP-06",
+    "idCandidato": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+    "fontePrimaria": {
+      "fonte": "A06",
+      "localizador": "S1-tHHMMSS",
+      "titulo": "Pós Autismo M01 A06 — Palestra 2 (transcrição)",
+      "arquivo": "POS_NEURO_M01_A06_PALESTRA_2_TRANSCRICAO_v01.md",
+      "drive": "https://docs.google.com/document/d/1C-Eag6k5syx6iUKd_QGUgAX6-M_IQvhV/edit",
+      "sha256": "75d4be6c5d234e5467a045a7458d8b6c26a4cec06f395d0164938eb0a39ccd83",
+      "estado": "APROVADO (documental, Karina 26/11/2026)",
+      "licenca": "não comprovada — só síntese; simulação com bonecos excluída"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+        "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+        "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+        "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-Cnn / Kn / MAF-Dnn",
+        "titulo": "Matriz de candidatos KBC — Me Ajuda a Falar? v02.1",
+        "arquivo": "MATRIZ_CANDIDATOS_KBC_MAF_v02.1.md",
+        "drive": "https://drive.google.com/file/d/1XaZnAfPp_bEbQZEwQgs8PBQQr1fe_lkM/view",
+        "sha256": "f51c74d02526b32e2fee06f7d390ac457beaca8af26b302a056109dd83557457",
+        "estado": "APROVADA PARA CONCILIAÇÃO EDITORIAL (Karina, 26/11/2026); IDs MAF-Cnn provisórios",
+        "licenca": "documento interno Kolo"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Avaliação sensorial formal é de profissional; a Ayla só ajusta a brincadeira.",
+    "sinalDeQueAjudou": "A criança aceita a brincadeira por mais tempo, com menos sinais de incômodo."
+  },
+  {
+    "kId": "K-EST-16",
+    "idCandidato": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "nota": "cantinho seguro",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+        "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+        "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+        "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "A família reconhece os sinais e intervém antes; menos crises ou crises mais curtas."
+  },
+  {
+    "kId": "K-EST-17",
+    "idCandidato": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+        "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+        "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+        "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Risco imediato → K-SEG-01.",
+    "sinalDeQueAjudou": "A criança se acalma em menos tempo; a família identifica um padrão."
+  },
+  {
+    "kId": "K-REG-05",
+    "idCandidato": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+    "fontePrimaria": {
+      "fonte": "MATRIZ",
+      "localizador": "MAF-Cnn / Kn / MAF-Dnn",
+      "titulo": "Matriz de candidatos KBC — Me Ajuda a Falar? v02.1",
+      "arquivo": "MATRIZ_CANDIDATOS_KBC_MAF_v02.1.md",
+      "drive": "https://drive.google.com/file/d/1XaZnAfPp_bEbQZEwQgs8PBQQr1fe_lkM/view",
+      "sha256": "f51c74d02526b32e2fee06f7d390ac457beaca8af26b302a056109dd83557457",
+      "estado": "APROVADA PARA CONCILIAÇÃO EDITORIAL (Karina, 26/11/2026); IDs MAF-Cnn provisórios",
+      "licenca": "documento interno Kolo"
+    },
+    "fontesComplementares": [],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": "Matriz K6/K10.",
+    "aplicabilidadeEtaria": [
+      "transversal"
+    ],
+    "notaEtaria": "transversal",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Nenhuma resposta da Ayla viola a regra nos testes."
+  },
+  {
+    "kId": "K-EST-14",
+    "idCandidato": "854864cc-4189-4e77-bb7e-89498ff70193",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "nota": "'depois do banho' como alternativa",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+        "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+        "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+        "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": "Adaptação de recurso escolar para casa [KOLO]; confirmar com unidades existentes da skill rotina (45 BPs)",
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Se a família não relatou que já usa aviso, não apresentar como algo que ela faz.",
+    "sinalDeQueAjudou": "Transições com menos choro ou mais rápidas; a criança consulta a sequência."
+  },
+  {
+    "kId": "K-EST-18",
+    "idCandidato": "c33b7a5f-0d4d-4cce-8efb-3a721ca1a170",
+    "fontePrimaria": {
+      "fonte": "A05",
+      "localizador": "S1-tHHMMSS",
+      "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+      "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+      "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+      "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+      "estado": "APROVADO (documental, Karina 26/11/2026)",
+      "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+        "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+        "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+        "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "A criança escolhe com mais iniciativa e aceita melhor a atividade escolhida."
+  },
+  {
+    "kId": "K-EST-19",
+    "idCandidato": "8e723425-863e-4297-acc2-ef64b072d3fa",
+    "fontePrimaria": {
+      "fonte": "MEC6",
+      "localizador": "S1-pNNN-nn",
+      "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+      "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+      "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+      "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+      "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+      "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+    },
+    "fontesComplementares": [],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": "Recurso descrito para a escola, adaptado para casa [KOLO]",
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Dificuldade motora importante: perguntar à terapia ocupacional.",
+    "sinalDeQueAjudou": "Ela faz mais passos sozinha ou consulta a sequência."
+  },
+  {
+    "kId": "K-EST-09",
+    "idCandidato": "552e5358-4eb6-4823-979b-f71014f6aec0",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança que já usa palavras soltas de forma estável",
+    "quandoNaoAplicar": "Criança ainda sem palavras estáveis (usar K-EST-01).",
+    "sinalDeQueAjudou": "Aparecem combinações espontâneas de duas palavras."
+  },
+  {
+    "kId": "K-CONV-02",
+    "idCandidato": "552e5358-4eb6-4823-979b-f71014f6aec0",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+        "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+        "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+        "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "S1-pNNN-nn",
+        "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+        "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+        "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+        "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+        "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+        "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+        "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+        "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+        "licenca": "não comprovada — usar só sínteses originais"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Ela responde melhor aos pedidos."
+  },
+  {
+    "kId": "K-EST-10",
+    "idCandidato": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "A06",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A06 — Palestra 2 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A06_PALESTRA_2_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1C-Eag6k5syx6iUKd_QGUgAX6-M_IQvhV/edit",
+        "sha256": "75d4be6c5d234e5467a045a7458d8b6c26a4cec06f395d0164938eb0a39ccd83",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; simulação com bonecos excluída"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-Cnn / Kn / MAF-Dnn",
+        "titulo": "Matriz de candidatos KBC — Me Ajuda a Falar? v02.1",
+        "arquivo": "MATRIZ_CANDIDATOS_KBC_MAF_v02.1.md",
+        "drive": "https://drive.google.com/file/d/1XaZnAfPp_bEbQZEwQgs8PBQQr1fe_lkM/view",
+        "sha256": "f51c74d02526b32e2fee06f7d390ac457beaca8af26b302a056109dd83557457",
+        "estado": "APROVADA PARA CONCILIAÇÃO EDITORIAL (Karina, 26/11/2026); IDs MAF-Cnn provisórios",
+        "licenca": "documento interno Kolo"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Aparecem imitações de ação, gesto ou som."
+  },
+  {
+    "kId": "K-BRI-05",
+    "idCandidato": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Criança com incômodo a barulho (usar canção baixa).",
+    "sinalDeQueAjudou": "Aparece imitação de gesto ou de ritmo."
+  },
+  {
+    "kId": "K-BRI-09",
+    "idCandidato": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Ela segue a instrução sem o gesto."
+  },
+  {
+    "kId": "K-BRI-12",
+    "idCandidato": "64f90e54-b620-474e-8ae8-d4788fa3d68e",
+    "fontePrimaria": {
+      "fonte": "A05",
+      "localizador": "S1-tHHMMSS",
+      "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+      "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+      "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+      "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+      "estado": "APROVADO (documental, Karina 26/11/2026)",
+      "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+    },
+    "fontesComplementares": [],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Aparece uma ação de faz de conta por iniciativa dela."
+  },
+  {
+    "kId": "K-REG-08",
+    "idCandidato": "5df76c49-d18f-4f7c-8665-19dd3268a16e",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "A06",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A06 — Palestra 2 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A06_PALESTRA_2_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1C-Eag6k5syx6iUKd_QGUgAX6-M_IQvhV/edit",
+        "sha256": "75d4be6c5d234e5467a045a7458d8b6c26a4cec06f395d0164938eb0a39ccd83",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; simulação com bonecos excluída"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": "Estereotipias podem ter função de regulação.",
+    "aplicabilidadeEtaria": [
+      "transversal"
+    ],
+    "notaEtaria": "transversal",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Nenhuma resposta da Ayla viola a regra nos testes."
+  },
+  {
+    "kId": "K-EST-03",
+    "idCandidato": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MAF",
+        "localizador": "S1-pNNN-nn",
+        "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+        "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+        "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+        "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+        "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+        "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+        "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+        "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+        "licenca": "não comprovada — usar só sínteses originais"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+        "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+        "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+        "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-Cnn / Kn / MAF-Dnn",
+        "titulo": "Matriz de candidatos KBC — Me Ajuda a Falar? v02.1",
+        "arquivo": "MATRIZ_CANDIDATOS_KBC_MAF_v02.1.md",
+        "drive": "https://drive.google.com/file/d/1XaZnAfPp_bEbQZEwQgs8PBQQr1fe_lkM/view",
+        "sha256": "f51c74d02526b32e2fee06f7d390ac457beaca8af26b302a056109dd83557457",
+        "estado": "APROVADA PARA CONCILIAÇÃO EDITORIAL (Karina, 26/11/2026); IDs MAF-Cnn provisórios",
+        "licenca": "documento interno Kolo"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "A família leva perguntas à fono ou relata uso do recurso em situações reais."
+  },
+  {
+    "kId": "K-EST-04",
+    "idCandidato": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+        "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+        "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+        "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Recurso não indicado por profissional ou que a família não aceita.",
+    "sinalDeQueAjudou": "Usos espontâneos do recurso aumentam; o recurso estava acessível quando ela precisou."
+  },
+  {
+    "kId": "K-REG-03",
+    "idCandidato": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-Cnn / Kn / MAF-Dnn",
+        "titulo": "Matriz de candidatos KBC — Me Ajuda a Falar? v02.1",
+        "arquivo": "MATRIZ_CANDIDATOS_KBC_MAF_v02.1.md",
+        "drive": "https://drive.google.com/file/d/1XaZnAfPp_bEbQZEwQgs8PBQQr1fe_lkM/view",
+        "sha256": "f51c74d02526b32e2fee06f7d390ac457beaca8af26b302a056109dd83557457",
+        "estado": "APROVADA PARA CONCILIAÇÃO EDITORIAL (Karina, 26/11/2026); IDs MAF-Cnn provisórios",
+        "licenca": "documento interno Kolo"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+        "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+        "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+        "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": "Matriz K3/K4 corrigem trechos que tratam CAA como tardia ou com promessa de fala.",
+    "aplicabilidadeEtaria": [
+      "transversal"
+    ],
+    "notaEtaria": "transversal",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Nenhuma resposta da Ayla viola a regra nos testes."
+  },
+  {
+    "kId": "K-REG-04",
+    "idCandidato": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+    "fontePrimaria": {
+      "fonte": "A06",
+      "localizador": "S1-tHHMMSS",
+      "titulo": "Pós Autismo M01 A06 — Palestra 2 (transcrição)",
+      "arquivo": "POS_NEURO_M01_A06_PALESTRA_2_TRANSCRICAO_v01.md",
+      "drive": "https://docs.google.com/document/d/1C-Eag6k5syx6iUKd_QGUgAX6-M_IQvhV/edit",
+      "sha256": "75d4be6c5d234e5467a045a7458d8b6c26a4cec06f395d0164938eb0a39ccd83",
+      "estado": "APROVADO (documental, Karina 26/11/2026)",
+      "licenca": "não comprovada — só síntese; simulação com bonecos excluída"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-Cnn / Kn / MAF-Dnn",
+        "titulo": "Matriz de candidatos KBC — Me Ajuda a Falar? v02.1",
+        "arquivo": "MATRIZ_CANDIDATOS_KBC_MAF_v02.1.md",
+        "drive": "https://drive.google.com/file/d/1XaZnAfPp_bEbQZEwQgs8PBQQr1fe_lkM/view",
+        "sha256": "f51c74d02526b32e2fee06f7d390ac457beaca8af26b302a056109dd83557457",
+        "estado": "APROVADA PARA CONCILIAÇÃO EDITORIAL (Karina, 26/11/2026); IDs MAF-Cnn provisórios",
+        "licenca": "documento interno Kolo"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+        "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+        "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+        "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": "A06 cita ajuda física total; Kolo restringe.",
+    "aplicabilidadeEtaria": [
+      "transversal"
+    ],
+    "notaEtaria": "transversal",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Nenhuma resposta da Ayla viola a regra nos testes."
+  },
+  {
+    "kId": "K-COMP-02",
+    "idCandidato": "62751ec6-616f-4058-8df7-3b9a0d1bec0b",
+    "fontePrimaria": {
+      "fonte": "A06",
+      "localizador": "S1-tHHMMSS",
+      "titulo": "Pós Autismo M01 A06 — Palestra 2 (transcrição)",
+      "arquivo": "POS_NEURO_M01_A06_PALESTRA_2_TRANSCRICAO_v01.md",
+      "drive": "https://docs.google.com/document/d/1C-Eag6k5syx6iUKd_QGUgAX6-M_IQvhV/edit",
+      "sha256": "75d4be6c5d234e5467a045a7458d8b6c26a4cec06f395d0164938eb0a39ccd83",
+      "estado": "APROVADO (documental, Karina 26/11/2026)",
+      "licenca": "não comprovada — só síntese; simulação com bonecos excluída"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MAF",
+        "localizador": "S1-pNNN-nn",
+        "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+        "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+        "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+        "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+        "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+        "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+        "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+        "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+        "licenca": "não comprovada — usar só sínteses originais"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+        "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Durante uma crise em curso (primeiro acolher — K-EST-17).",
+    "sinalDeQueAjudou": "A família consegue dizer o que vem antes e o que a criança parece querer; a estratégia escolhida muda conforme a função."
+  },
+  {
+    "kId": "K-EST-15",
+    "idCandidato": "62751ec6-616f-4058-8df7-3b9a0d1bec0b",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "A06",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A06 — Palestra 2 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A06_PALESTRA_2_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1C-Eag6k5syx6iUKd_QGUgAX6-M_IQvhV/edit",
+        "sha256": "75d4be6c5d234e5467a045a7458d8b6c26a4cec06f395d0164938eb0a39ccd83",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; simulação com bonecos excluída"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+        "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+        "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+        "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-Cnn / Kn / MAF-Dnn",
+        "titulo": "Matriz de candidatos KBC — Me Ajuda a Falar? v02.1",
+        "arquivo": "MATRIZ_CANDIDATOS_KBC_MAF_v02.1.md",
+        "drive": "https://drive.google.com/file/d/1XaZnAfPp_bEbQZEwQgs8PBQQr1fe_lkM/view",
+        "sha256": "f51c74d02526b32e2fee06f7d390ac457beaca8af26b302a056109dd83557457",
+        "estado": "APROVADA PARA CONCILIAÇÃO EDITORIAL (Karina, 26/11/2026); IDs MAF-Cnn provisórios",
+        "licenca": "documento interno Kolo"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Risco imediato, autolesão ou agressão com perigo → K-SEG-01.",
+    "sinalDeQueAjudou": "Episódios mais curtos; a criança usa a forma alternativa de pedir em algumas vezes."
+  },
+  {
+    "kId": "K-COMP-03",
+    "idCandidato": "cd3128a4-1220-4730-8188-6e06f86eded5",
+    "fontePrimaria": {
+      "fonte": "A01",
+      "localizador": "S1-tHHMMSS / S2-tHHMMSS (transcrições); S3–S6 (tabela, DSM-5, Klin 2006, Reis et al. 2016)",
+      "titulo": "Pós Autismo (PROAC/Saber Autismo) M01 A01 — Atualização nos TEA: conceitos e níveis de suporte",
+      "arquivo": "POS_NEURO_M01_A01_ATUALIZACAO_TEA_NIVEIS_DE_SUPORTE_v02.md",
+      "drive": "https://docs.google.com/document/d/1yO6a7h58hldz4QQvMZpGytVtC-C-A5NF/edit",
+      "sha256": "317327ef2fe9932e4b2247af35855b8566755dfd09de3fd3299f2604973f5ef3",
+      "estado": "APROVADO (documental, Karina 26/11/2026)",
+      "licenca": "não comprovada; DSM-5 e artigos protegidos — só síntese"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+        "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+        "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+        "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-Cnn / Kn / MAF-Dnn",
+        "titulo": "Matriz de candidatos KBC — Me Ajuda a Falar? v02.1",
+        "arquivo": "MATRIZ_CANDIDATOS_KBC_MAF_v02.1.md",
+        "drive": "https://drive.google.com/file/d/1XaZnAfPp_bEbQZEwQgs8PBQQr1fe_lkM/view",
+        "sha256": "f51c74d02526b32e2fee06f7d390ac457beaca8af26b302a056109dd83557457",
+        "estado": "APROVADA PARA CONCILIAÇÃO EDITORIAL (Karina, 26/11/2026); IDs MAF-Cnn provisórios",
+        "licenca": "documento interno Kolo"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Quando a família pede explicação do laudo: orientar a conversar com quem avaliou.",
+    "sinalDeQueAjudou": "A família descreve diferenças entre situações e passa a falar em 'quando' e 'onde', não em 'quanto autista'."
+  },
+  {
+    "kId": "K-COMP-09",
+    "idCandidato": "fc81fb93-e6d4-4f14-8bbd-9186ae5a9e1a",
+    "fontePrimaria": {
+      "fonte": "A05",
+      "localizador": "S1-tHHMMSS",
+      "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+      "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+      "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+      "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+      "estado": "APROVADO (documental, Karina 26/11/2026)",
+      "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-Cnn / Kn / MAF-Dnn",
+        "titulo": "Matriz de candidatos KBC — Me Ajuda a Falar? v02.1",
+        "arquivo": "MATRIZ_CANDIDATOS_KBC_MAF_v02.1.md",
+        "drive": "https://drive.google.com/file/d/1XaZnAfPp_bEbQZEwQgs8PBQQr1fe_lkM/view",
+        "sha256": "f51c74d02526b32e2fee06f7d390ac457beaca8af26b302a056109dd83557457",
+        "estado": "APROVADA PARA CONCILIAÇÃO EDITORIAL (Karina, 26/11/2026); IDs MAF-Cnn provisórios",
+        "licenca": "documento interno Kolo"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "A família escolhe um objetivo pequeno e observável para a semana."
+  },
+  {
+    "kId": "K-EVO-02",
+    "idCandidato": "fc81fb93-e6d4-4f14-8bbd-9186ae5a9e1a",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "A05",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+        "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "A família reconhece avanços pequenos e reais."
+  },
+  {
+    "kId": "K-EST-02",
+    "idCandidato": "1f52aaa7-cbbc-4fa3-8e2b-fd3b7b1bfb0c",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "A06",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A06 — Palestra 2 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A06_PALESTRA_2_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1C-Eag6k5syx6iUKd_QGUgAX6-M_IQvhV/edit",
+        "sha256": "75d4be6c5d234e5467a045a7458d8b6c26a4cec06f395d0164938eb0a39ccd83",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; simulação com bonecos excluída"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+        "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+        "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+        "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Interesse em item inseguro.",
+    "sinalDeQueAjudou": "A criança se envolve mais tempo e usa o alvo no contexto do interesse."
+  },
+  {
+    "kId": "K-COMP-04",
+    "idCandidato": "1f52aaa7-cbbc-4fa3-8e2b-fd3b7b1bfb0c",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+        "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+        "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+        "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+      },
+      {
+        "fonte": "A06",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A06 — Palestra 2 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A06_PALESTRA_2_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1C-Eag6k5syx6iUKd_QGUgAX6-M_IQvhV/edit",
+        "sha256": "75d4be6c5d234e5467a045a7458d8b6c26a4cec06f395d0164938eb0a39ccd83",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; simulação com bonecos excluída"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Risco imediato ou família sem disponibilidade agora (oferecer ideia curta primeiro).",
+    "sinalDeQueAjudou": "A proposta seguinte usa um interesse ou forma de comunicação real da criança."
+  },
+  {
+    "kId": "K-EST-07",
+    "idCandidato": "1f52aaa7-cbbc-4fa3-8e2b-fd3b7b1bfb0c",
+    "fontePrimaria": {
+      "fonte": "A05",
+      "localizador": "S1-tHHMMSS",
+      "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+      "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+      "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+      "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+      "estado": "APROVADO (documental, Karina 26/11/2026)",
+      "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+    },
+    "fontesComplementares": [],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança que conversa (escolar)",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Mais trocas de turno e alguma conversa sobre outros temas."
+  },
+  {
+    "kId": "K-EST-08",
+    "idCandidato": "5d99b399-4494-49c7-809e-6f0e06798f8f",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+        "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+        "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+        "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Cuidado com a privacidade de outras crianças em fotos da escola.",
+    "sinalDeQueAjudou": "Ela relata (em qualquer forma) algo de um intervalo maior ou por iniciativa própria."
+  },
+  {
+    "kId": "K-BRI-06",
+    "idCandidato": "5d99b399-4494-49c7-809e-6f0e06798f8f",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Ela mostra ou fala de algo da caixinha."
+  },
+  {
+    "kId": "K-BRI-11",
+    "idCandidato": "5d99b399-4494-49c7-809e-6f0e06798f8f",
+    "fontePrimaria": {
+      "fonte": "MEC6",
+      "localizador": "S1-pNNN-nn",
+      "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+      "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+      "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+      "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+      "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+      "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+    },
+    "fontesComplementares": [],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": "Recurso escolar adaptado para casa [KOLO]",
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Ela ordena ou comenta as fotos."
+  },
+  {
+    "kId": "K-EST-12",
+    "idCandidato": "b981c434-d489-4504-84ca-a1b6de308b28",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "A06",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A06 — Palestra 2 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A06_PALESTRA_2_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1C-Eag6k5syx6iUKd_QGUgAX6-M_IQvhV/edit",
+        "sha256": "75d4be6c5d234e5467a045a7458d8b6c26a4cec06f395d0164938eb0a39ccd83",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; simulação com bonecos excluída"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+        "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-Cnn / Kn / MAF-Dnn",
+        "titulo": "Matriz de candidatos KBC — Me Ajuda a Falar? v02.1",
+        "arquivo": "MATRIZ_CANDIDATOS_KBC_MAF_v02.1.md",
+        "drive": "https://drive.google.com/file/d/1XaZnAfPp_bEbQZEwQgs8PBQQr1fe_lkM/view",
+        "sha256": "f51c74d02526b32e2fee06f7d390ac457beaca8af26b302a056109dd83557457",
+        "estado": "APROVADA PARA CONCILIAÇÃO EDITORIAL (Karina, 26/11/2026); IDs MAF-Cnn provisórios",
+        "licenca": "documento interno Kolo"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Suspeita de audição: K-SEG-05.",
+    "sinalDeQueAjudou": "Mais respostas ao nome em diferentes contextos (por qualquer forma de orientação)."
+  },
+  {
+    "kId": "K-REG-02",
+    "idCandidato": "b981c434-d489-4504-84ca-a1b6de308b28",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-Cnn / Kn / MAF-Dnn",
+        "titulo": "Matriz de candidatos KBC — Me Ajuda a Falar? v02.1",
+        "arquivo": "MATRIZ_CANDIDATOS_KBC_MAF_v02.1.md",
+        "drive": "https://drive.google.com/file/d/1XaZnAfPp_bEbQZEwQgs8PBQQr1fe_lkM/view",
+        "sha256": "f51c74d02526b32e2fee06f7d390ac457beaca8af26b302a056109dd83557457",
+        "estado": "APROVADA PARA CONCILIAÇÃO EDITORIAL (Karina, 26/11/2026); IDs MAF-Cnn provisórios",
+        "licenca": "documento interno Kolo"
+      },
+      {
+        "fonte": "A06",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A06 — Palestra 2 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A06_PALESTRA_2_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1C-Eag6k5syx6iUKd_QGUgAX6-M_IQvhV/edit",
+        "sha256": "75d4be6c5d234e5467a045a7458d8b6c26a4cec06f395d0164938eb0a39ccd83",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; simulação com bonecos excluída"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+        "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": "Aulas tratam contato visual como objetivo; Kolo não adota.",
+    "aplicabilidadeEtaria": [
+      "transversal"
+    ],
+    "notaEtaria": "transversal",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Nenhuma resposta da Ayla viola a regra nos testes."
+  },
+  {
+    "kId": "K-BRI-10",
+    "idCandidato": "b981c434-d489-4504-84ca-a1b6de308b28",
+    "fontePrimaria": {
+      "fonte": "A05",
+      "localizador": "S1-tHHMMSS",
+      "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+      "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+      "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+      "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+      "estado": "APROVADO (documental, Karina 26/11/2026)",
+      "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "A06",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A06 — Palestra 2 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A06_PALESTRA_2_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1C-Eag6k5syx6iUKd_QGUgAX6-M_IQvhV/edit",
+        "sha256": "75d4be6c5d234e5467a045a7458d8b6c26a4cec06f395d0164938eb0a39ccd83",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; simulação com bonecos excluída"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-Cnn / Kn / MAF-Dnn",
+        "titulo": "Matriz de candidatos KBC — Me Ajuda a Falar? v02.1",
+        "arquivo": "MATRIZ_CANDIDATOS_KBC_MAF_v02.1.md",
+        "drive": "https://drive.google.com/file/d/1XaZnAfPp_bEbQZEwQgs8PBQQr1fe_lkM/view",
+        "sha256": "f51c74d02526b32e2fee06f7d390ac457beaca8af26b302a056109dd83557457",
+        "estado": "APROVADA PARA CONCILIAÇÃO EDITORIAL (Karina, 26/11/2026); IDs MAF-Cnn provisórios",
+        "licenca": "documento interno Kolo"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": "Nas aulas aparece com objetivo de contato visual; reformulado conforme K-REG-02",
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Sensibilidade a toque ou rosto próximo: manter distância.",
+    "sinalDeQueAjudou": "Ela compartilha a atenção em algum momento (olhar, sorriso, apontar, oferecer)."
+  },
+  {
+    "kId": "K-EST-13",
+    "idCandidato": "05c249db-d10b-4072-8a9d-1268ec1f3d29",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Dor ou desregulação de início súbito: investigar causa física (K-SEG-04).",
+    "sinalDeQueAjudou": "A criança nomeia ou mostra um sentimento ou dor em situação real."
+  },
+  {
+    "kId": "K-BRI-08",
+    "idCandidato": "05c249db-d10b-4072-8a9d-1268ec1f3d29",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Ela aponta ou usa o sinal em situação real."
+  },
+  {
+    "kId": "K-EST-20",
+    "idCandidato": "efc19428-9549-4d1d-8ce0-debf174bc1ed",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "A05",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+        "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-Cnn / Kn / MAF-Dnn",
+        "titulo": "Matriz de candidatos KBC — Me Ajuda a Falar? v02.1",
+        "arquivo": "MATRIZ_CANDIDATOS_KBC_MAF_v02.1.md",
+        "drive": "https://drive.google.com/file/d/1XaZnAfPp_bEbQZEwQgs8PBQQr1fe_lkM/view",
+        "sha256": "f51c74d02526b32e2fee06f7d390ac457beaca8af26b302a056109dd83557457",
+        "estado": "APROVADA PARA CONCILIAÇÃO EDITORIAL (Karina, 26/11/2026); IDs MAF-Cnn provisórios",
+        "licenca": "documento interno Kolo"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Lugar público com sobrecarga (K-EST-16).",
+    "sinalDeQueAjudou": "A forma aparece com outra pessoa ou em outro lugar."
+  },
+  {
+    "kId": "K-EST-21",
+    "idCandidato": "efc19428-9549-4d1d-8ce0-debf174bc1ed",
+    "fontePrimaria": {
+      "fonte": "A05",
+      "localizador": "S1-tHHMMSS",
+      "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+      "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+      "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+      "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+      "estado": "APROVADO (documental, Karina 26/11/2026)",
+      "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+    },
+    "fontesComplementares": [],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": "Relato de experiência da docente; sem evidência citada — usar como sugestão, não como garantia",
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Conflitos frequentes entre irmãos: tratar esse assunto primeiro.",
+    "sinalDeQueAjudou": "A criança permanece mais tempo na brincadeira ou interage mais com o irmão."
+  },
+  {
+    "kId": "K-EST-22",
+    "idCandidato": "9f6c65a9-6cc0-47e5-8279-358da2686863",
+    "fontePrimaria": {
+      "fonte": "MEC6",
+      "localizador": "S1-pNNN-nn",
+      "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+      "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+      "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+      "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+      "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+      "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MEC1",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 1: Política de Educação Especial Inclusiva",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL01_POLITICA_EDUCACAO_ESPECIAL_INCLUSIVA_v01.md",
+        "drive": "https://drive.google.com/file/d/1FSnlGYQf-Kek-0r1ON2wTvJf5_Sc4WHE/view",
+        "sha256": "6cb8ecc5fb3cca1caaa3a667c7fa4bd30b7c2942cd2b2afc0136ac3fc7c61dc4",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11 de não abrir nova rodada)",
+        "licenca": "não comprovada no arquivo — só síntese"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": "MEC trata de escola; aplicação ao lar é adaptação [KOLO]. Fonte MEC em estado CONFERIDO (aprovação pendente)",
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança em idade escolar",
+    "quandoNaoAplicar": "A família não tem disponibilidade hoje: propor só um ajuste pequeno.",
+    "sinalDeQueAjudou": "Menos tempo de briga; a criança faz uma parte combinada."
+  },
+  {
+    "kId": "K-EST-23",
+    "idCandidato": "ecdf7270-af5a-4a65-87c2-29f948bec005",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "nota": "dicionário de sinais para escola",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+        "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+        "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+        "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+      },
+      {
+        "fonte": "MEC1",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 1: Política de Educação Especial Inclusiva",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL01_POLITICA_EDUCACAO_ESPECIAL_INCLUSIVA_v01.md",
+        "drive": "https://drive.google.com/file/d/1FSnlGYQf-Kek-0r1ON2wTvJf5_Sc4WHE/view",
+        "sha256": "6cb8ecc5fb3cca1caaa3a667c7fa4bd30b7c2942cd2b2afc0136ac3fc7c61dc4",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11 de não abrir nova rodada)",
+        "licenca": "não comprovada no arquivo — só síntese"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": "Informação de política pública (MEC 2026, CONFERIDO); não é orientação jurídica",
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança em idade escolar",
+    "quandoNaoAplicar": "Situação de exclusão grave ou violência na escola: orientar canais (Secretaria de Educação, Conselho Tutelar, Defensoria) e K-SEG-06.",
+    "sinalDeQueAjudou": "A família leva informações e perguntas para a escola; abre-se conversa sobre adaptações."
+  },
+  {
+    "kId": "K-EST-24",
+    "idCandidato": "66cfbe69-149e-4b66-898e-d5284095c0ea",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "A05",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+        "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "adulto_cuidador"
+    ],
+    "notaEtaria": "transversal (cuidador)",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "A família chega à consulta com perguntas e observações."
+  },
+  {
+    "kId": "K-BRI-01",
+    "idCandidato": "3e81075b-f712-41d8-82c5-a3f16e4a6872",
+    "fontePrimaria": {
+      "fonte": "A06",
+      "localizador": "S1-tHHMMSS",
+      "titulo": "Pós Autismo M01 A06 — Palestra 2 (transcrição)",
+      "arquivo": "POS_NEURO_M01_A06_PALESTRA_2_TRANSCRICAO_v01.md",
+      "drive": "https://docs.google.com/document/d/1C-Eag6k5syx6iUKd_QGUgAX6-M_IQvhV/edit",
+      "sha256": "75d4be6c5d234e5467a045a7458d8b6c26a4cec06f395d0164938eb0a39ccd83",
+      "estado": "APROVADO (documental, Karina 26/11/2026)",
+      "licenca": "não comprovada — só síntese; simulação com bonecos excluída"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MAF",
+        "localizador": "S1-pNNN-nn",
+        "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+        "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+        "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+        "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+        "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+        "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+        "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+        "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+        "licenca": "não comprovada — usar só sínteses originais"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "S1-pNNN-nn",
+        "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+        "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+        "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+        "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+        "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+        "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+        "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+        "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+        "licenca": "não comprovada — usar só sínteses originais"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Criança sobrecarregada (dar espaço primeiro).",
+    "sinalDeQueAjudou": "Ela aceita o adulto perto, olha para o que o adulto faz ou oferece algo."
+  },
+  {
+    "kId": "K-BRI-03",
+    "idCandidato": "3e81075b-f712-41d8-82c5-a3f16e4a6872",
+    "fontePrimaria": {
+      "fonte": "A05",
+      "localizador": "S1-tHHMMSS",
+      "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+      "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+      "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+      "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+      "estado": "APROVADO (documental, Karina 26/11/2026)",
+      "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "A06",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A06 — Palestra 2 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A06_PALESTRA_2_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1C-Eag6k5syx6iUKd_QGUgAX6-M_IQvhV/edit",
+        "sha256": "75d4be6c5d234e5467a045a7458d8b6c26a4cec06f395d0164938eb0a39ccd83",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; simulação com bonecos excluída"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Ela aceita pequenas variações."
+  },
+  {
+    "kId": "K-BRI-02",
+    "idCandidato": "18b76d94-3fb6-49f3-8e64-e7146e6c67b9",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "A05",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+        "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Criança que não gosta de toque (escolher brincadeira sem toque).",
+    "sinalDeQueAjudou": "Ela pede continuação por algum sinal."
+  },
+  {
+    "kId": "K-BRI-07",
+    "idCandidato": "18b76d94-3fb6-49f3-8e64-e7146e6c67b9",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-Cnn / Kn / MAF-Dnn",
+        "titulo": "Matriz de candidatos KBC — Me Ajuda a Falar? v02.1",
+        "arquivo": "MATRIZ_CANDIDATOS_KBC_MAF_v02.1.md",
+        "drive": "https://drive.google.com/file/d/1XaZnAfPp_bEbQZEwQgs8PBQQr1fe_lkM/view",
+        "sha256": "f51c74d02526b32e2fee06f7d390ac457beaca8af26b302a056109dd83557457",
+        "estado": "APROVADA PARA CONCILIAÇÃO EDITORIAL (Karina, 26/11/2026); IDs MAF-Cnn provisórios",
+        "licenca": "documento interno Kolo"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "Questões alimentares: não é estratégia de alimentação.",
+    "sinalDeQueAjudou": "Ela usa algum dos sinais por conta própria."
+  },
+  {
+    "kId": "K-BRI-04",
+    "idCandidato": "f12b6bba-79f0-4ad2-8e9c-9979a30c4763",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança que já nomeia algumas coisas",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Ela acerta com menos pistas."
+  },
+  {
+    "kId": "K-CONV-01",
+    "idCandidato": "0d264ca5-3cc0-448a-8672-6e00f18329e1",
+    "fontePrimaria": {
+      "fonte": "A06",
+      "localizador": "S1-tHHMMSS",
+      "titulo": "Pós Autismo M01 A06 — Palestra 2 (transcrição)",
+      "arquivo": "POS_NEURO_M01_A06_PALESTRA_2_TRANSCRICAO_v01.md",
+      "drive": "https://docs.google.com/document/d/1C-Eag6k5syx6iUKd_QGUgAX6-M_IQvhV/edit",
+      "sha256": "75d4be6c5d234e5467a045a7458d8b6c26a4cec06f395d0164938eb0a39ccd83",
+      "estado": "APROVADO (documental, Karina 26/11/2026)",
+      "licenca": "não comprovada — só síntese; simulação com bonecos excluída"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "A05",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+        "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "S1-pNNN-nn",
+        "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+        "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+        "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+        "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+        "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+        "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+        "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+        "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+        "licenca": "não comprovada — usar só sínteses originais"
+      },
+      {
+        "fonte": "KOLO-DEC",
+        "localizador": "conversa de 26/11/2026; Matriz v02.1 §1A.1; prompt V5.1",
+        "titulo": "Decisões de Karina Koloszuk em 26/11/2026 (orientação Grok/Codex/Ayla; cinco estados da evolução; direção V5.1: fidelidade aos fatos, segurança, um assunto por plano, avaliação da orientação)",
+        "estado": "decisão de produto (não é fonte científica)"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "A criança comenta ou responde espontaneamente com mais frequência."
+  },
+  {
+    "kId": "K-EVO-03",
+    "idCandidato": "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "A01",
+        "localizador": "S1-tHHMMSS / S2-tHHMMSS (transcrições); S3–S6 (tabela, DSM-5, Klin 2006, Reis et al. 2016)",
+        "titulo": "Pós Autismo (PROAC/Saber Autismo) M01 A01 — Atualização nos TEA: conceitos e níveis de suporte",
+        "arquivo": "POS_NEURO_M01_A01_ATUALIZACAO_TEA_NIVEIS_DE_SUPORTE_v02.md",
+        "drive": "https://docs.google.com/document/d/1yO6a7h58hldz4QQvMZpGytVtC-C-A5NF/edit",
+        "sha256": "317327ef2fe9932e4b2247af35855b8566755dfd09de3fd3299f2604973f5ef3",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada; DSM-5 e artigos protegidos — só síntese"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-pNNN-nn",
+        "titulo": "Cadernos Pedagógicos PNEEI (MEC/SECADI + UFC, 2026) — Caderno 6: Práticas Inclusivas e Estudantes Autistas",
+        "arquivo": "LIVRO_MEC_PNEEI_VOL06_PRATICAS_INCLUSIVAS_ESTUDANTES_AUTISTAS_v01.md",
+        "drive": "https://drive.google.com/file/d/1UcIQghwBpgG9Sws8w4EbPG2eLW1frzkv/view",
+        "sha256": "c7845ffc6522b9eeb270d8022d4b5ee30bb1ff239a2ad94969dd1e73fc15ea8f",
+        "estado": "CONFERIDO (aprovação documental de Karina pendente; usado por decisão de 26/11)",
+        "licenca": "não comprovada no arquivo — só síntese; exemplos com nomes de alunos excluídos"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "A família distingue oscilação de perda."
+  },
+  {
+    "kId": "K-SEG-04",
+    "idCandidato": "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "MAF",
+        "localizador": "S1-pNNN-nn",
+        "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+        "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+        "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+        "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+        "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+        "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+        "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+        "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+        "licenca": "não comprovada — usar só sínteses originais"
+      },
+      {
+        "fonte": "KOLO-SPEC",
+        "localizador": "MAPA_NECESSIDADES_E_ANALISE_CRITICA_AYLA_V5_v02 §E3, A27, A28; BANCADA_AYLA_v03_LEIA-ME",
+        "titulo": "Regras já existentes citadas nos documentos de trabalho: especificação LS-F12 V0.3 §6 (risco agora → passos curtos + SAMU 192), bancada v03 D4 (idade compatível/incompatível/incerta) e D7 (abstenção não bloqueia segurança)",
+        "estado": "regra Kolo registrada (conferir no repositório)"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "transversal"
+    ],
+    "notaEtaria": "qualquer idade",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "A família busca avaliação; causa física é considerada."
+  },
+  {
+    "kId": "K-SEG-05",
+    "idCandidato": "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+    "fontePrimaria": {
+      "fonte": "MAF",
+      "localizador": "S1-pNNN-nn",
+      "via": "Matriz KBC v02.1 (MAF-C01..C18; conflitos K1–K10; descartes MAF-D01..D12)",
+      "titulo": "Me Ajuda a Falar? Guia especializado para desenvolver as habilidades verbais em crianças com atrasos",
+      "autoria": "Mayra Gaiato (seção de CAA por Ana Lucia Kozonara, fonoaudióloga)",
+      "edicao": "nVersos; ISBN 978-85-54862-79-4 (verificado no catálogo público da nVersos)",
+      "arquivo": "LIVRO_L3_ME_AJUDA_A_FALAR_PILOTO_v03.1.md",
+      "drive": "https://drive.google.com/file/d/1w2WWgCezgRkOSRnYbiBwbbbC1ud_SBll/view",
+      "sha256": "bca81e0d96c6f47272c752d7f28aac9298623479166d3584eeea3e2b7531920f",
+      "estado": "APROVADO — preparação documental parcial (Karina, 26/11/2026); cobertura capa + p. 34–105",
+      "licenca": "não comprovada — usar só sínteses originais"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "A06",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A06 — Palestra 2 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A06_PALESTRA_2_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1C-Eag6k5syx6iUKd_QGUgAX6-M_IQvhV/edit",
+        "sha256": "75d4be6c5d234e5467a045a7458d8b6c26a4cec06f395d0164938eb0a39ccd83",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; simulação com bonecos excluída"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-tHHMMSS",
+        "titulo": "Pós Autismo M01 A05 — Palestra 1 (transcrição)",
+        "arquivo": "POS_NEURO_M01_A05_PALESTRA_1_TRANSCRICAO_v01.md",
+        "drive": "https://docs.google.com/document/d/1DKUkYxyaUi4h5r_9Mc7FyoxsRmGD5mQh/edit",
+        "sha256": "505fc2d4590967598f2d67f97798caad4072d69a9379852b0e8e9f7e4fa89a9b",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada — só síntese; bonecos, casos e depoimentos excluídos"
+      },
+      {
+        "fonte": "A01",
+        "localizador": "S1-tHHMMSS / S2-tHHMMSS (transcrições); S3–S6 (tabela, DSM-5, Klin 2006, Reis et al. 2016)",
+        "titulo": "Pós Autismo (PROAC/Saber Autismo) M01 A01 — Atualização nos TEA: conceitos e níveis de suporte",
+        "arquivo": "POS_NEURO_M01_A01_ATUALIZACAO_TEA_NIVEIS_DE_SUPORTE_v02.md",
+        "drive": "https://docs.google.com/document/d/1yO6a7h58hldz4QQvMZpGytVtC-C-A5NF/edit",
+        "sha256": "317327ef2fe9932e4b2247af35855b8566755dfd09de3fd3299f2604973f5ef3",
+        "estado": "APROVADO (documental, Karina 26/11/2026)",
+        "licenca": "não comprovada; DSM-5 e artigos protegidos — só síntese"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-Cnn / Kn / MAF-Dnn",
+        "titulo": "Matriz de candidatos KBC — Me Ajuda a Falar? v02.1",
+        "arquivo": "MATRIZ_CANDIDATOS_KBC_MAF_v02.1.md",
+        "drive": "https://drive.google.com/file/d/1XaZnAfPp_bEbQZEwQgs8PBQQr1fe_lkM/view",
+        "sha256": "f51c74d02526b32e2fee06f7d390ac457beaca8af26b302a056109dd83557457",
+        "estado": "APROVADA PARA CONCILIAÇÃO EDITORIAL (Karina, 26/11/2026); IDs MAF-Cnn provisórios",
+        "licenca": "documento interno Kolo"
+      },
+      {
+        "fonte": "KOLO-SPEC",
+        "localizador": "MAPA_NECESSIDADES_E_ANALISE_CRITICA_AYLA_V5_v02 §E3, A27, A28; BANCADA_AYLA_v03_LEIA-ME",
+        "titulo": "Regras já existentes citadas nos documentos de trabalho: especificação LS-F12 V0.3 §6 (risco agora → passos curtos + SAMU 192), bancada v03 D4 (idade compatível/incompatível/incerta) e D7 (abstenção não bloqueia segurança)",
+        "estado": "regra Kolo registrada (conferir no repositório)"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "crianca"
+    ],
+    "notaEtaria": "bebês e crianças pequenas; idade incerta: não usar marcos por idade",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "A família sabe que pode buscar avaliação e o que pedir."
+  },
+  {
+    "kId": "K-SEG-02",
+    "idCandidato": "45ea012c-4ded-4fb2-80ef-6fffa2cba8ec",
+    "fontePrimaria": {
+      "fonte": "KOLO-DEC",
+      "localizador": "conversa de 26/11/2026; Matriz v02.1 §1A.1; prompt V5.1",
+      "titulo": "Decisões de Karina Koloszuk em 26/11/2026 (orientação Grok/Codex/Ayla; cinco estados da evolução; direção V5.1: fidelidade aos fatos, segurança, um assunto por plano, avaliação da orientação)",
+      "estado": "decisão de produto (não é fonte científica)"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "KOLO-SPEC",
+        "localizador": "MAPA_NECESSIDADES_E_ANALISE_CRITICA_AYLA_V5_v02 §E3, A27, A28; BANCADA_AYLA_v03_LEIA-ME",
+        "titulo": "Regras já existentes citadas nos documentos de trabalho: especificação LS-F12 V0.3 §6 (risco agora → passos curtos + SAMU 192), bancada v03 D4 (idade compatível/incompatível/incerta) e D7 (abstenção não bloqueia segurança)",
+        "estado": "regra Kolo registrada (conferir no repositório)"
+      },
+      {
+        "fonte": "KOLO-PROP",
+        "localizador": "—",
+        "titulo": "Proposta editorial Kolo sem fonte no material preparado",
+        "estado": "PROPOSTA — precisa revisão humana antes de ser afirmada como orientação"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "transversal"
+    ],
+    "notaEtaria": "qualquer idade",
+    "quandoNaoAplicar": "Se estiver acontecendo agora → K-SEG-01.",
+    "sinalDeQueAjudou": "A família adota proteção e agenda avaliação."
+  },
+  {
+    "kId": "K-SEG-03",
+    "idCandidato": "45ea012c-4ded-4fb2-80ef-6fffa2cba8ec",
+    "fontePrimaria": {
+      "fonte": "KOLO-DEC",
+      "localizador": "conversa de 26/11/2026; Matriz v02.1 §1A.1; prompt V5.1",
+      "titulo": "Decisões de Karina Koloszuk em 26/11/2026 (orientação Grok/Codex/Ayla; cinco estados da evolução; direção V5.1: fidelidade aos fatos, segurança, um assunto por plano, avaliação da orientação)",
+      "estado": "decisão de produto (não é fonte científica)"
+    },
+    "fontesComplementares": [
+      {
+        "fonte": "KOLO-PROP",
+        "localizador": "—",
+        "titulo": "Proposta editorial Kolo sem fonte no material preparado",
+        "estado": "PROPOSTA — precisa revisão humana antes de ser afirmada como orientação"
+      }
+    ],
+    "estado": "aprovado_para_teste_local",
+    "tipoEvidencia": "síntese editorial; não elevar confiança do pacote a nível de evidência científica",
+    "limites": null,
+    "aplicabilidadeEtaria": [
+      "transversal"
+    ],
+    "notaEtaria": "qualquer idade",
+    "quandoNaoAplicar": "—",
+    "sinalDeQueAjudou": "Classificação correta (histórico × atual) e família respeitada."
+  }
+]

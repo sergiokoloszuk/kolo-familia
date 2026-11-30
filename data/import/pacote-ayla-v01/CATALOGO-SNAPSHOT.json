@@ -1,0 +1,231 @@
+[
+  {
+    "name": "emocional",
+    "routing_keywords": [
+      "crise",
+      "chorou",
+      "ataque",
+      "explodiu",
+      "gritou",
+      "ansioso",
+      "ansiosa",
+      "não consigo",
+      "perdeu o controle",
+      "desregulou",
+      "fica nervoso"
+    ]
+  },
+  {
+    "name": "rotina",
+    "routing_keywords": [
+      "transição",
+      "muda",
+      "mudança",
+      "escola",
+      "banho",
+      "dormir",
+      "sono",
+      "acordar",
+      "sair",
+      "escola pra casa",
+      "horário"
+    ]
+  },
+  {
+    "name": "meu_bem_estar",
+    "routing_keywords": [
+      "cansada",
+      "exausta",
+      "não aguento",
+      "minha culpa",
+      "sozinha",
+      "ninguém entende",
+      "triste",
+      "ansiosa",
+      "esgotada",
+      "sobrecarregada"
+    ]
+  },
+  {
+    "name": "sensorial",
+    "routing_keywords": [
+      "barulho",
+      "tecido",
+      "luz",
+      "cheiro",
+      "textura",
+      "comida",
+      "banho",
+      "crise",
+      "desregulada",
+      "sobrecarregada",
+      "estimulo"
+    ]
+  },
+  {
+    "name": "comunicacao",
+    "routing_keywords": [
+      "não fala",
+      "não responde",
+      "não escuta",
+      "como falar",
+      "o que dizer",
+      "fala pouco",
+      "não entende"
+    ]
+  },
+  {
+    "name": "sono",
+    "routing_keywords": [
+      "sono",
+      "dorme",
+      "dormir",
+      "acordou",
+      "desperta",
+      "insônia",
+      "cansado",
+      "cansada",
+      "exausta",
+      "não pega no sono"
+    ]
+  },
+  {
+    "name": "motor",
+    "routing_keywords": [
+      "não consegue segurar o lápis",
+      "aperta muito o lápis",
+      "a letra sai tremida",
+      "não consegue usar a tesoura",
+      "não acompanha a linha ao cortar",
+      "não consegue abrir potes",
+      "não consegue abotoar",
+      "não fecha o zíper",
+      "não pega objetos pequenos",
+      "não usa as duas mãos juntas",
+      "derruba tudo",
+      "tropeça muito",
+      "não consegue pular",
+      "não pega a bola",
+      "cansa a mão rápido"
+    ]
+  },
+  {
+    "name": "autonomia",
+    "routing_keywords": [
+      "se eu não falar cada passo",
+      "tenho que mandar cinco vezes",
+      "não faz nada sozinho",
+      "não escova os dentes sem eu mandar",
+      "não se veste sozinho",
+      "eu que visto",
+      "não guarda os brinquedos",
+      "esquece as coisas na escola",
+      "não arruma a mochila",
+      "depende de mim pra tudo",
+      "pede ajuda antes de tentar",
+      "eu faço porque é mais rápido",
+      "no banho eu faço tudo",
+      "não lembra sozinho",
+      "só faz se eu estiver junto"
+    ]
+  },
+  {
+    "name": "foco",
+    "routing_keywords": [
+      "levanta toda hora",
+      "não senta pra fazer",
+      "começa e larga",
+      "não termina nada",
+      "demora pra começar",
+      "fica concentrado quando gosta",
+      "passa horas no que gosta",
+      "não larga o videogame",
+      "difícil tirar da tela",
+      "esquece o que estava fazendo",
+      "tenho que chamar várias vezes",
+      "se distrai com qualquer coisa",
+      "não para quieto",
+      "só faz se eu ficar do lado",
+      "presta atenção quando mexe nas coisas"
+    ]
+  },
+  {
+    "name": "socializacao",
+    "routing_keywords": [
+      "quer brincar mas não sabe chegar",
+      "pega o brinquedo das outras crianças",
+      "fica olhando as crianças brincarem",
+      "não entra na brincadeira",
+      "quer que seja do jeito dele",
+      "não aceita perder",
+      "fica bravo quando mudam a brincadeira",
+      "não espera a vez",
+      "não divide",
+      "fica sozinho no recreio",
+      "não faz amigos",
+      "fala só do que ele gosta",
+      "interrompe",
+      "não percebe que o outro não quer",
+      "em festa fica isolado"
+    ]
+  },
+  {
+    "name": "imitacao",
+    "routing_keywords": [
+      "não copia quando eu peço",
+      "não faz igual quando mostro",
+      "imita o irmão",
+      "repete o que vê no desenho",
+      "imita os personagens",
+      "não imita gestos",
+      "não bate palma quando eu bato",
+      "não repete os sons",
+      "não acompanha a musiquinha",
+      "aprende vendo os outros",
+      "só aprende se eu falar, não se eu mostrar",
+      "não faz de conta",
+      "não brinca de imitar",
+      "copia vídeo mas não pessoa"
+    ]
+  },
+  {
+    "name": "aprendizado",
+    "routing_keywords": [
+      "só escreve se eu soletrar",
+      "no ditado não consegue",
+      "copia mas sozinho não",
+      "reconhece as letras mas",
+      "não sabe qual letra usar",
+      "troca as letras",
+      "junta as sílabas mas se perde",
+      "lê mas não entende",
+      "se perde na conta",
+      "conta com os dedos",
+      "não sabe somar",
+      "não consegue escrever o nome",
+      "não faz a lição",
+      "esquece o que era pra fazer",
+      "não entende o enunciado"
+    ]
+  },
+  {
+    "name": "nutricional",
+    "routing_keywords": [
+      "só come as mesmas coisas",
+      "come pouca variedade",
+      "não experimenta nada novo",
+      "percebe quando troco a marca",
+      "só aceita crocante",
+      "não come nada molhado",
+      "não deixa os alimentos se misturarem",
+      "cheira e não come",
+      "cospe a comida",
+      "tem ânsia",
+      "não fica sentado pra comer",
+      "refeição demora uma hora",
+      "só come com a tela",
+      "parou de comer o que comia",
+      "recusa comida nova"
+    ]
+  }
+]

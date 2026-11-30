@@ -1,0 +1,74 @@
+{
+  "arquivos": [
+    {
+      "arquivo": "casos-longos.json",
+      "sha256": "e4e7f57e8e78557cded9c8649e4fce2e98ed1df43f8c994604b0d6d1d469891e"
+    },
+    {
+      "arquivo": "FONTES-METADADOS.json",
+      "sha256": "d6f1cab8370f27b2dab6ea39aed8ddcf6955b4364ddf8cf2732d73ab1281414e"
+    },
+    {
+      "arquivo": "PACOTE-V04-INVENTARIO.json",
+      "sha256": "945782c40484854651864ec03e0d5581222050e0e66dd345dd8402e1c7122ce8"
+    },
+    {
+      "arquivo": "LONGA-L01.json",
+      "sha256": "0fbd5199e81428981fd7b1e8387762c2a238099095ab94339967f252c04a59fa"
+    },
+    {
+      "arquivo": "LONGA-L02.json",
+      "sha256": "9f721896519c185a464a800b8cc56d44d9e6604f5cf1ff0eb1f7e043d85f4fcd"
+    },
+    {
+      "arquivo": "LONGA-L03.json",
+      "sha256": "70743530b20146bf245d83edcc1c584bae9479084c7d00b196c0fbc53be9bc90"
+    },
+    {
+      "arquivo": "LONGA-L04.json",
+      "sha256": "a54cc46036fdee88c6286764745a295efd89b71482f5da392351c7ad5d7885c3"
+    },
+    {
+      "arquivo": "LONGA-L05.json",
+      "sha256": "e229364c7215da5ed2fad3becd79a3a5c3809f9b1a62033475e445d95469f0c3"
+    },
+    {
+      "arquivo": "LONGA-L06.json",
+      "sha256": "6872ee9df534f3ad8fb52ae9122ab4e877be95c8d9d9e065d6823aee6e4a8edc"
+    },
+    {
+      "arquivo": "LONGA-L07.json",
+      "sha256": "8162573d3af133dfdab11442c848494da63afbf9f0162f67e9d443a601a85ccb"
+    },
+    {
+      "arquivo": "web/antes-web.json",
+      "sha256": "2aa715cb94327c21aa0a18b0d74be6afa18e496940d2094f6355b5235f89b55d"
+    },
+    {
+      "arquivo": "revisao-voz/REVIEW-L01-L03.json",
+      "sha256": "cbb56dfee5a1cf9ef4311d355bd21f5ba5ee9b0a54e5dfc87bda664641aa19ee"
+    },
+    {
+      "arquivo": "revisao-voz/REVIEW-L04-L07.json",
+      "sha256": "6f0edf9333555129715319ca06c82bdf4225d9998c7b441a48edc52e354b4340"
+    },
+    {
+      "arquivo": "rastreio/E0-RASTREABILIDADE-ESTATICA.md",
+      "sha256": "abb4981a8acc08cd7258ccdb6b5b6557b73ac8c1a96a3a40a01da73a83439345"
+    },
+    {
+      "arquivo": "rastreio/TRIAGEM-PURA.json",
+      "sha256": "a66c1d897bd623ece498746e1ae70535cab2598c983da1e5fc905db37266bbca"
+    },
+    {
+      "arquivo": "p3/P3-PREPARACAO-STRIPE-R1.md",
+      "sha256": "98906e5373c5228414b31bf977bc896c5c8a13776b1d40b3f03725404c4e3bb9"
+    }
+  ],
+  "novasInstrucoesInjetadas": false,
+  "materialV04Injetado": false,
+  "coreDoBancoAlterado": false,
+  "pr167": "rascunho",
+  "pr168": "rascunho",
+  "nenhumaPublicacao": true
+}

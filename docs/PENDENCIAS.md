@@ -4116,6 +4116,8 @@ Aberta em: 2026-08-15 · Origem: implementação da ponte do plano (Bloqueador 2
   chama `passouPeloExperimental`; nenhuma asserção vácua sobrevive.
 - **Agente recomendado:** AUDITAR
 
+**Atualização E0, 27/11/2026 — limite de prova corrigido.** Sete conversas locais,69 turnos, executaram `apurarEstadoDoTurno → decidirTurno → responderExperimental` da main8a com Core institucional v12 e modelo real, identidade/histórico fictícios. Não executaram `processInbound`, transporte ou aplicador posterior. A rodada curta antiga com classificador diferente foi preservada e não é prova do roteamento oficial atual. A E0 marcou tipo de mensagem no harness: não usar esse estado como prova da continuidade de segurança no orquestrador. Evidências: `outputs/missao-e0-20261126/E0-RELATORIO.md` e `SETE-CONVERSAS-COMPLETAS.md`. Nenhuma baixa por teste local.
+
 ---
 
 ### PEND-073
@@ -4507,6 +4509,10 @@ Corrigida em: 2026-08-15, commit `0fc1feb` (branch `feat/admin-core`, **não pub
 - **POR QUE NÃO BAIXEI:** o commit não está publicado. `feat/admin-core` não foi
   para produção. **Baixa só depois de publicar e de um smoke com número de QA.**
 - **Agente recomendado:** EXECUTAR (publicar + smoke)
+
+**Atualização E0/E1, 27/11/2026 — somente laboratório, sem baixa.** Base main `8a18707`. A reprodução pura da E0 não reconheceu “Agora ele desmaiou”, “não respira” e “está roxo” na triagem pré-acesso. O gerador, isoladamente, colocou192 primeiro nesses três agravamentos; isto não prova o percurso anterior ao gate. Retornos por interação/CRM e a janela de lote também precisam ser cobertos. A branch local `codex/ayla-e1-seguranca-local-20261126` prepara correção e testes controlados; não é publicação. Manter opt-out/identidade, não ativar unidades K-SEG retidas, não selecionar criança por suposição. Lacunas preexistentes de retry após falha de transporte, tradução e confirmação de persistência estão separadas em `outputs/missao-e0-20261126/e1-rastreio/E1-PONTO-DE-INTERCEPTACAO-E-HARNESS.md` e no plano E1. O estado histórico acima não comprova o runtime de hoje.
+
+**Prova adicional E1, 27/11/2026 — candidata local, sem baixa.** A reprodução de porta real teve13 testes (5 passaram/8 falharam antes); após o patch foram aprovados40 novos testes e a regressão final4.383 (4.376 aprovados/7 pulados/0 falhas). Typecheck passou após duas correções de tipagem apenas no teste; lint0 erros/5 avisos preexistentes; build sintético local exit0/108 páginas. O patch antecipa192 antes de interação/debounce/CRM/acesso, sem escolher criança ambígua. Permanecem falhas preexistentes de persistência pós-envio/replay, tradução nãoPT e corrida completa; Web não usa essa interceptação. Outra frente tem classificação por níveis no mesmo módulo: reconciliação obrigatória antes de integração. A etapa continua BLOQUEADA para encerramento/publicação. Evidência e hashes em `outputs/missao-e0-20261126/E1-RELATORIO.md`, `E1-RESUMO.json` e `e1-snapshot-final/INVENTARIO.json`.
 
 ---
 
@@ -5337,6 +5343,8 @@ STATUS: **A INVESTIGAR** · Aberta em: 2026-08-18
 - **Dependências:** 093, 095.
 - **CRITÉRIO DE BAIXA:** a Karina importa e publica um material do começo ao
   fim sem desenvolvedor, com revisão humana antes de qualquer chunk ficar ativo.
+
+**Atualização E0/E3, 27/11/2026 — conciliação local, sem importação.** Material de Comunicação v04 recebido e cinco hashes atuais conferidos; §4 do Pacote é Contrato aprovado pela responsável, aplicação ao banco somente em E2 após ok. Rascunho de condução não aprovado.78 unidades preservadas:23 enriquecimentos sobre12BPs existentes,36 unidades agrupadas em18 propostas novas; K-SEG-01 a07 e N17/N18 seguem retidas. Conciliação editorial identificou35 mapeamentos de códigos para UUID ainda não comprovados, COM19 sem reescrita e pesos100 incompatíveis com CHECK0..1 do esquema em código. Não inventar IDs nem importar a candidata antiga. Detalhes em `outputs/missao-e0-20261126/e3-conciliacao/E3-CONCILIACAO-EDITORIAL.md`. Material pendente de outra frente continua dependência externa; não bloqueia testes independentes.
 
 ---
 
@@ -8636,6 +8644,8 @@ Nao corrigido junto com a PEND-184 de proposito: acrescentar um emissor no
 caminho mais quente do produto e mudanca de escopo, e a missao pedia STOP nesse
 caso.
 
+**Atualização E0, 27/11/2026 — telemetria não é ainda reconciliada.** Foram capturadas139 chamadas HTTP nas69 trocas (69 decisões/70 gerações); L04T6 regenerou uma resposta por guarda clínica. O resultado nativo declara uma chamada e contabiliza somente a geração final, enquanto a captura comprova duas gerações. `fronteiraBarrou=false` não descreve a regeneração. Isso é falha local reproduzida, sem prova da telemetria publicada. Separar recuperado/projetado/aplicado; IDs de BP não comprovam uso semântico e não há KID autônomo exposto pelo recuperador. Fontes e evidências: `outputs/missao-e0-20261126/EVENTO-REGENERACAO-L04.json` e E0-RELATORIO.md. Correção funcional não incluída silenciosamente nesta E0.
+
 ### PEND-186
 **21,5% das decisoes de turno sao truncadas no teto de 300 tokens e viram o neutro — em silencio**
 Bloco: **B · Ayla** · Prioridade: **P0**
@@ -10690,6 +10700,8 @@ limites de aceite ficam documentados antes da implementação.
 **RELAÇÕES:** PEND-201 (cobertura de `turno_externo`) e PEND-213 (botões no
 WhatsApp).
 
+**Atualização E0, 27/11/2026 — baseline local, não latência de produção.** WhatsApp (decisor+gerador reais, DB/identidade/histórico fictícios):N69, P50=5611ms, P95=8264ms,0 falhas de geração. Web POST real com catálogo13:N6, P50=10585ms, P95=12331ms,0 falhas na rodada válida. Primeira resposta útil não medida. Excluídos rede de banco real, fila, debounce, transporte e persistência do canal; turnos correlacionados. Os GETs institucionais ficaram fora do tempo por turno. Falta runtime/configuração e medição operacional separada por canal. GitHub tem registro de deployment main8a, insuficiente para provar runtime servido. Não consultar /api/health nesta preparação: essa rota também chama Stripe. Evidências em `outputs/missao-e0-20261126/E0-RESUMO.json` e E0-RELATORIO.md.
+
 ---
 
 ### PEND-216
@@ -11348,6 +11360,8 @@ fonte canônica de preço atualizada em conjunto na Stripe, checkout, tela,
 comunicação da Ayla e testes de cobrança; publicação com prova em modo de teste
 antes de produção.
 
+**Atualização P3, 27/11/2026 — preparação somente, sem Stripe/banco.**75 testes locais com dependências simuladas passaram. Risco condicional: pagamento direto sem trial pode não ter linha em `subscription_accesses`; webhook confere zero linhas, mas sincronização/reconciliação inspecionadas nem sempre conferem quantidade afetada. Não é falha observada em produção nem reprodução integral do novoR1. Quatro arquivos comerciais diferem da outra frente; não sobrescrever. Aguardando status do Lauro e pacoteR1, preservando direitos Black Friday e aprovação explícita antes de qualquer intervenção. Evidência: `outputs/missao-e0-20261126/p3/P3-PREPARACAO-STRIPE-R1.md`.
+
 ### PEND-247
 **Memória é contexto, não pauta: interesse e conversa antigos chegavam à Ayla como atuais**
 Bloco: **C · Memória / A · Condução** · Prioridade: **P1**
@@ -11512,6 +11526,8 @@ anterior. Lacuna: o simulador (`admin/inteligencia`) **não guarda conversa** �
 "veja minha conversa" não tem como ser atendido; hoje só copiando o texto.
 **Critério:** três pedidos reais atendidos pelo rito, e decisão registrada sobre
 guardar (ou exportar) a conversa do simulador.
+
+**Atualização E0/E2, 27/11/2026 — voz ainda reprovada, sem publicação.** Foram preservadas sete conversas completas (69 respostas), seis referências Web e notas justificadas de Traduzir/Conectar/Encantar/Provocar/Valorizar. Viabilidade/adaptação reprovou nos sete casos; não exigir pergunta ritual, mas investigar somente quando muda a orientação. Observados cansaço com retomada de exigência e brincadeira nova apesar de pedido para aproveitar a existente. Texto aprovado do Contrato é §4 do Pacote de Comunicação; não redigir outro nem aplicar rascunho de condução. PRs167/168 permanecem drafts; revisão da voz e cinco provas seguem obrigatórias. Resultados técnicos não aprovam voz. Evidências/revisões em `outputs/missao-e0-20261126/E0-RELATORIO.md`. Nenhum dos11gates foi encerrado.
 
 ---
 

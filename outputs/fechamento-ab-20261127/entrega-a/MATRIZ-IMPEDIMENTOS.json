@@ -1,0 +1,489 @@
+{
+  "data": "2026-11-27",
+  "contexto": {
+    "branch": "codex/ayla-e1-seguranca-local-20261126",
+    "head": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+    "originMainReferenciaLocal": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+    "baseEsperada": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+    "patchE1": "não commitado; arquivos abaixo, não confundir com runtime publicado",
+    "arquivos": [
+      {
+        "arquivo": "apps/web/src/lib/ayla/orchestrator.ts",
+        "sha256": "380c5d605f36e84e96649fa9be7bfbac324542ec9c38da5908552f573d6f31d4",
+        "sha256_base": "af15f5256c2fc03f872436542f805e30035a7b6633bea59ea920a8a418050c7a"
+      },
+      {
+        "arquivo": "apps/web/src/lib/ayla/estado-seguranca.ts",
+        "sha256": "a52a40d86b8e09de6539b9953d6aa8bc8f65c7a995721573b0016b11f36dac8a",
+        "sha256_base": "10cb74cf9b3e5e5b555b29097b4ea340569067f168a9428538c0d4eb78434e0a"
+      },
+      {
+        "arquivo": "apps/web/src/lib/ayla/lote-inbound.ts",
+        "sha256": "de800f972127546c9046c044d655fa1ddb7509ee27be630c98d0a01f96ab9492",
+        "sha256_base": "de800f972127546c9046c044d655fa1ddb7509ee27be630c98d0a01f96ab9492"
+      },
+      {
+        "arquivo": "apps/web/src/lib/ayla/traduzir.ts",
+        "sha256": "66b9c71f1e4a9c72401d591b0c711fec56dd83bd537551f4a1bf0b169985241a",
+        "sha256_base": "66b9c71f1e4a9c72401d591b0c711fec56dd83bd537551f4a1bf0b169985241a"
+      },
+      {
+        "arquivo": "apps/web/src/lib/supabase/server.ts",
+        "sha256": "bd755c6a16e18f5583a36443c39edd54b92863e5cbc283d78a4957df941f148e",
+        "sha256_base": "bd755c6a16e18f5583a36443c39edd54b92863e5cbc283d78a4957df941f148e"
+      },
+      {
+        "arquivo": "apps/web/src/app/api/health/route.ts",
+        "sha256": "b5b4e81c029d7b5b34a16c76f222539ec487a97c25cbc43c92fd27af4dae7b06",
+        "sha256_base": "b5b4e81c029d7b5b34a16c76f222539ec487a97c25cbc43c92fd27af4dae7b06"
+      },
+      {
+        "arquivo": "apps/web/src/app/api/ayla/webhook/route.ts",
+        "sha256": "c6420c56a505c3080723102af0a62580ab0abea0187b0b91f11d76bdf257a5fb",
+        "sha256_base": "c6420c56a505c3080723102af0a62580ab0abea0187b0b91f11d76bdf257a5fb"
+      },
+      {
+        "arquivo": "apps/web/src/app/api/conversar/stream/route.ts",
+        "sha256": "0ed12678a3c1d58028b0001c088bd0d69a996e8a003520778c70392e1db2bbde",
+        "sha256_base": "0ed12678a3c1d58028b0001c088bd0d69a996e8a003520778c70392e1db2bbde"
+      }
+    ],
+    "coreBancoPublicadoAlterado": false,
+    "producaoDaE1Comprovada": false
+  },
+  "vereditoG00": "BLOQUEADO",
+  "criterio": "G00 encerra quando ambiente por canal e baseline operacional exigido estiverem demonstrados. FalhasG02/G07 não mudam esse critério nem são reclassificadas como falta de runtime.",
+  "fontesInstitucionais": {
+    "coreVersao": 12,
+    "coreSha": "d11c8134f04e8b7a02c9b55bf725deda29776d03565ba28ceee1095b5d25c7a7",
+    "bps": 372,
+    "skills": 13,
+    "origem": "GET institucional na conexão local existente; vínculo com runtime publicado ainda requer prova"
+  },
+  "itens": [
+    {
+      "id": "A01",
+      "tema": "Runtime Web",
+      "branch_sha": "codex/ayla-e1-seguranca-local-20261126 @ 8a18707de242ca877842bf102b7dba08e47d1eaa + patch E1 local (hashes no contexto)",
+      "gate_e_impedimento": {
+        "gate": "G00",
+        "impedimento": "SHA efetivamente servido pelo domínio e deployment imutável não conferidos nesta missão."
+      },
+      "tipo_bloqueio": "acesso à evidência operacional",
+      "evidencias": [
+        {
+          "arquivo": "outputs/missao-e0-20261126/GITHUB-ESTADO.json",
+          "linha": null,
+          "escopo": "GET institucional histórico: main8a e deployment Production; não é execução do domínio"
+        },
+        {
+          "arquivo": "apps/web/src/app/api/health/route.ts",
+          "linha": 199,
+          "escopo": "código base; deploy aparece no GET que também chama Stripe"
+        },
+        {
+          "arquivo": "outputs/fechamento-ab-20261127/entrega-a/FONTES-RUNTIME-LEITURA.json",
+          "linha": null,
+          "escopo": "atualização opcional de metadados sem resposta de rede; não substitui a anterior"
+        }
+      ],
+      "menor_correcao_ou_acao": "Obter leitura autorizada do deployment atualmente associado ao domínio Web: alias, deploymentID, SHA e instante. Primeiro usar evidência existente do painel/API de hospedagem; não publicar nem criar endpoint para esta entrega.",
+      "teste_ou_prova_de_aceite": "Conferência temporal entre alias público→deployment imutável→SHA e projeto da Web, sem chamar health nem gerar conversa. Registro GitHub sozinho não satisfaz.",
+      "resultado": "BLOQUEADO",
+      "dependencia_responsavel": "Lauro/TI ou operador com leitura Vercel; Codex concilia a evidência sem segredos."
+    },
+    {
+      "id": "A02",
+      "tema": "Runtime WhatsApp oficial e Legacy",
+      "branch_sha": "codex/ayla-e1-seguranca-local-20261126 @ 8a18707de242ca877842bf102b7dba08e47d1eaa + patch E1 local (hashes no contexto)",
+      "gate_e_impedimento": {
+        "gate": "G00",
+        "impedimento": "Destino efetivo do provedor e ambiente que executa processInbound não conferidos."
+      },
+      "tipo_bloqueio": "acesso à evidência operacional",
+      "evidencias": [
+        {
+          "arquivo": "apps/web/src/app/api/ayla/webhook/route.ts",
+          "linha": 96,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "apps/web/src/app/api/ayla/webhook/route.ts",
+          "linha": 139,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "apps/web/src/lib/ayla/orchestrator.ts",
+          "linha": 4219,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "outputs/missao-e0-20261126/rastreio/E0-RASTREABILIDADE-ESTATICA.md",
+          "linha": null,
+          "escopo": "rastreio estático de oficial/Legacy"
+        }
+      ],
+      "menor_correcao_ou_acao": "Relacionar a configuração de webhook já existente ao deployment que recebe a chamada. Não disparar Z-API e não usar telefone de família.",
+      "teste_ou_prova_de_aceite": "Prova somente leitura do provedor com destino redigido quando necessário, mais deployment/alias da rota e SHA. Separar alcance do caminho oficial de queda Legacy; não presumir dois serviços físicos.",
+      "resultado": "BLOQUEADO",
+      "dependencia_responsavel": "Lauro/TI ou operador com leitura Z-API/hospedagem; Codex verifica cadeia estática e vínculo."
+    },
+    {
+      "id": "A03",
+      "tema": "Identificação do banco usado por cada canal",
+      "branch_sha": "codex/ayla-e1-seguranca-local-20261126 @ 8a18707de242ca877842bf102b7dba08e47d1eaa + patch E1 local (hashes no contexto)",
+      "gate_e_impedimento": {
+        "gate": "G00",
+        "impedimento": "Banco institucional lido não está vinculado ao runtime publicado Web/WhatsApp."
+      },
+      "tipo_bloqueio": "acesso à evidência; não insuficiência demonstrada do banco",
+      "evidencias": [
+        {
+          "arquivo": "apps/web/src/lib/supabase/server.ts",
+          "linha": 16,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "apps/web/src/lib/supabase/server.ts",
+          "linha": 50,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "outputs/missao-e0-20261126/FONTES-METADADOS.json",
+          "linha": null,
+          "escopo": "GET institucional: host identificado, Corev12, 372BPs e13skills; não prova ambiente servido"
+        }
+      ],
+      "menor_correcao_ou_acao": "Obter por leitura do deployment apenas identidade não secreta do backend (host/projeto e ambiente), sem chaves; conciliá-la com o snapshot institucional. Se forem diferentes, apontar divergência antes de propor correção.",
+      "teste_ou_prova_de_aceite": "Web e WhatsApp têm destino de banco identificável e compatível com o ambiente esperado; versão/hash do Core institucional só é atribuída ao runtime após esse vínculo. Não ler famílias para provar conexão.",
+      "resultado": "BLOQUEADO",
+      "dependencia_responsavel": "Lauro/TI fornece metadados não secretos do deployment; Codex concilia. Nenhuma alteração SQL necessária para esta prova."
+    },
+    {
+      "id": "A04",
+      "tema": "Configuração e fontes efetivas de instruções",
+      "branch_sha": "codex/ayla-e1-seguranca-local-20261126 @ 8a18707de242ca877842bf102b7dba08e47d1eaa + patch E1 local (hashes no contexto)",
+      "gate_e_impedimento": {
+        "gate": "G00",
+        "impedimento": "Valores resolvidos do ambiente por canal e origem efetiva de Core/modelo/flags não comprovados."
+      },
+      "tipo_bloqueio": "acesso à configuração efetiva",
+      "evidencias": [
+        {
+          "arquivo": "apps/web/src/lib/ia/prompt.ts",
+          "linha": 211,
+          "escopo": "Web usa núcleo de código"
+        },
+        {
+          "arquivo": "apps/web/src/lib/ayla/experimental.ts",
+          "linha": 1070,
+          "escopo": "oficial resolve documento core"
+        },
+        {
+          "arquivo": "apps/web/src/lib/ayla/experimental.ts",
+          "linha": 1338,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "apps/web/src/lib/ayla/responder.ts",
+          "linha": 436,
+          "escopo": "Legacy usa núcleo de código"
+        },
+        {
+          "arquivo": "apps/web/src/lib/ia/provider.ts",
+          "linha": 127,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "apps/web/src/lib/ayla/experimental.ts",
+          "linha": 194,
+          "escopo": "código local main8a + patch E1"
+        }
+      ],
+      "menor_correcao_ou_acao": "Registrar valores não secretos resolvidos por deployment de provider/modelos e booleans/alcances das flags. Para listas por família, somente alcance/contagem redigidos, nunca IDs de famílias. Não alterar flags.",
+      "teste_ou_prova_de_aceite": "Matriz por canal associa SHA, origem e hash das instruções, catálogo/recuperador e valores efetivos; não atribui o Core de banco à Web que usa núcleo de código. Presença de variável não é valor resolvido.",
+      "resultado": "BLOQUEADO",
+      "dependencia_responsavel": "Operador da hospedagem para leitura de metadados/alcance; Codex realiza conciliação dos chamadores."
+    },
+    {
+      "id": "A05",
+      "tema": "Rota estática e prova de chegada Z-API",
+      "branch_sha": "codex/ayla-e1-seguranca-local-20261126 @ 8a18707de242ca877842bf102b7dba08e47d1eaa + patch E1 local (hashes no contexto)",
+      "gate_e_impedimento": {
+        "gate": "G00",
+        "impedimento": "Cadeia no código conhecida; destino operacional e execução de callback after não demonstrados pelo teste de logs."
+      },
+      "tipo_bloqueio": "misto: diagnóstico estático encerrado; vínculo operacional indisponível",
+      "evidencias": [
+        {
+          "arquivo": "apps/web/src/app/api/ayla/webhook/route.ts",
+          "linha": 31,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "apps/web/src/app/api/ayla/webhook/route.ts",
+          "linha": 91,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "apps/web/src/app/api/ayla/webhook/route.ts",
+          "linha": 139,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "apps/web/src/app/api/ayla/webhook/log-sem-conteudo.test.ts",
+          "linha": 21,
+          "escopo": "after é substituído: não prova processInbound completo"
+        },
+        {
+          "arquivo": "apps/web/src/lib/ayla/orchestrator.ts",
+          "linha": 2005,
+          "escopo": "código local main8a + patch E1"
+        }
+      ],
+      "menor_correcao_ou_acao": "Nenhuma alteração funcional indicada para rastrear a cadeia. Obter vínculo somente leitura entre destino cadastrado e deployment, acompanhado de metadado operacional sem conteúdo pessoal se houver.",
+      "teste_ou_prova_de_aceite": "Destino do provedor→POST real→after→processInbound→escolha oficial/Legacy demonstrados com fonte de ambiente; prova local isolada mantém escopo separado.",
+      "resultado": "BLOQUEADO",
+      "dependencia_responsavel": "Codex: cadeia estática concluída; TI/provedor: fonte operacional pendente."
+    },
+    {
+      "id": "A06",
+      "tema": "Latência por canal e por marco",
+      "branch_sha": "codex/ayla-e1-seguranca-local-20261126 @ 8a18707de242ca877842bf102b7dba08e47d1eaa + patch E1 local (hashes no contexto)",
+      "gate_e_impedimento": {
+        "gate": "G00 baseline operacional; G07 regressão de desempenho",
+        "impedimento": "Há resposta completa local, não há primeira útil nem distribuição operacional publicada por canal."
+      },
+      "tipo_bloqueio": "acesso à telemetria apropriada; sem evidência de regressão operacional",
+      "evidencias": [
+        {
+          "arquivo": "outputs/missao-e0-20261126/E0-RESUMO.json",
+          "linha": null,
+          "escopo": "WhatsApp gerador/decisor N69 P50=5611ms P95=8264ms; Web POST fictício N6 P50=10585ms P95=12331ms; ambos0falhas"
+        },
+        {
+          "arquivo": "apps/web/src/lib/ayla/turno-rastro.ts",
+          "linha": 156,
+          "escopo": "marco de primeiro aceite pelo provedor não certifica utilidade semântica"
+        },
+        {
+          "arquivo": "apps/web/src/app/api/conversar/stream/route.ts",
+          "linha": 156,
+          "escopo": "primeiro texto após geração/inspeção; não inferir streaming token a token"
+        }
+      ],
+      "menor_correcao_ou_acao": "Usar agregados operacionais sem conteúdo de conversas: origem temporal, canal, deployment, primeiro texto/aceite, fim e falhas. Não disparar conversas reais de QA nesta missão. Definir explicitamente o proxy da primeira resposta e não chamá-lo de útil sem critério.",
+      "teste_ou_prova_de_aceite": "Por canal: N elegível/excluído, P50/P95, falhas, janelas e fronteiras; primeira resposta útil versus completa separados. Quando não houver marco de útil, declarar não medido. Não converter69turnos correlacionados em69famílias.",
+      "resultado": "BLOQUEADO",
+      "dependencia_responsavel": "TI/observabilidade fornece metadados agregados autorizados; Codex calcula e documenta limites. Sem essa fonte, não fechar G00."
+    },
+    {
+      "id": "A07",
+      "tema": "Persistência depois do envio",
+      "branch_sha": "codex/ayla-e1-seguranca-local-20261126 @ 8a18707de242ca877842bf102b7dba08e47d1eaa + patch E1 local (hashes no contexto)",
+      "gate_e_impedimento": {
+        "gate": "G02 integridade/continuidade; G07 regressão de falhas",
+        "impedimento": "Envio pode ser aceito sem outbound persistido e sem segurança aberta no turno posterior. Não é impedimento de identificar runtime no G00."
+      },
+      "tipo_bloqueio": "falha de continuidade reproduzida localmente; arquitetura existente reutilizável",
+      "evidencias": [
+        {
+          "arquivo": "apps/web/src/lib/ayla/orchestrator.ts",
+          "linha": 7065,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "apps/web/src/lib/ayla/orchestrator.ts",
+          "linha": 7079,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "apps/web/src/lib/ayla/estado-seguranca.ts",
+          "linha": 230,
+          "escopo": "numeração pode variar pelo patch; função segurancaAberta usa outbound tipado"
+        },
+        {
+          "arquivo": "apps/web/src/lib/ayla/emergencia-medica-continuidade.test.ts",
+          "linha": 110,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "outputs/missao-e0-20261126/e1-rastreio/CONTINUIDADE-INBOUND-TIPAGEM.json",
+          "linha": null,
+          "escopo": "caso caracteriza falha pós-aceite: envio true, aylaMessageId ausente, estado false"
+        }
+      ],
+      "menor_correcao_ou_acao": "Propor no aplicador/envio existente uma distinção explícita entre transporte aceito e estado persistido, e reparação idempotente apenas do registro faltante usando o identificador já recebido do provedor. Não reenviar a mensagem já aceita como método de reparo. Conferir error das escritas críticas afetadas.",
+      "teste_ou_prova_de_aceite": "Injetar falha somente após aceite; comprovar tentativa de reparo/estado observável, recuperação posterior sem novo transporte, identidade/origem corretas, e resultado separado quando reparo falha. GateG02 só fecha com leitura posterior e demais escritores.",
+      "resultado": "NÃO TESTADO: correção não implementada; falha reproduzida e diagnóstico encerrado",
+      "dependencia_responsavel": "Frente G02/envio compartilhado e integrador; reconciliar com C2 e contratos existentes antes de patch. Não criar nova tabela por padrão."
+    },
+    {
+      "id": "A08",
+      "tema": "Replay após falha de envio e claim parcial",
+      "branch_sha": "codex/ayla-e1-seguranca-local-20261126 @ 8a18707de242ca877842bf102b7dba08e47d1eaa + patch E1 local (hashes no contexto)",
+      "gate_e_impedimento": {
+        "gate": "G02 replay/idempotência; G07 regressão de falhas",
+        "impedimento": "Mesmo messageId já claimado não retenta envio falho. Não é requisito adicional para identificar ambiente G00."
+      },
+      "tipo_bloqueio": "falha/lacuna operacional reproduzida localmente",
+      "evidencias": [
+        {
+          "arquivo": "apps/web/src/lib/ayla/orchestrator.ts",
+          "linha": 2726,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "apps/web/src/lib/ayla/orchestrator.ts",
+          "linha": 2747,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "apps/web/src/lib/ayla/emergencia-medica-inbound.test.ts",
+          "linha": 134,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "outputs/missao-e0-20261126/E1-FOCAL.json",
+          "linha": null,
+          "escopo": "teste de falha/replay passou por caracterizar o ID consumido, não por resolver recuperação"
+        }
+      ],
+      "menor_correcao_ou_acao": "Desenhar retry restrito ao outbound não aceito, mantendo dedup do inbound. Antes de propor mudança, revisar os registros existentes de envio/estado do turno; não transformar todo webhook repetido em nova conversa. Caso de aceite seguido de falha de escrita deve reparar memória, não duplicar transporte.",
+      "teste_ou_prova_de_aceite": "Mesmo ID+envio falho permite recuperação controlada; mesmo ID+envio aceito não reenvia; concorrência/reordenação não restauram informação excluída nem executam aplicador duas vezes. Se estrutura atual não suportar estado necessário, registrar limitação em proposta separada.",
+      "resultado": "NÃO TESTADO: correção não implementada; limite atual reproduzido",
+      "dependencia_responsavel": "Frente G02/aplicador e integrador E1; responsável por transporte participa da classificação de resultado incerto."
+    },
+    {
+      "id": "A09",
+      "tema": "Tradução no encaminhamento não português",
+      "branch_sha": "codex/ayla-e1-seguranca-local-20261126 @ 8a18707de242ca877842bf102b7dba08e47d1eaa + patch E1 local (hashes no contexto)",
+      "gate_e_impedimento": {
+        "gate": "G07 segurança/desempenho; G03 fidelidade da orientação; G00 somente registra configuração/medição",
+        "impedimento": "es/en ainda passam por tradução com uma chamada auxiliar; limite de zero modelo não vale globalmente."
+      },
+      "tipo_bloqueio": "comportamento existente comprovado; decisão de produto/segurança pendente",
+      "evidencias": [
+        {
+          "arquivo": "apps/web/src/lib/ayla/orchestrator.ts",
+          "linha": 7018,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "apps/web/src/lib/ayla/traduzir.ts",
+          "linha": 25,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "apps/web/src/lib/ayla/emergencia-medica-continuidade.test.ts",
+          "linha": 123,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "outputs/missao-e0-20261126/e1-rastreio/CONTINUIDADE-INBOUND-TIPAGEM.json",
+          "linha": null,
+          "escopo": "es/en: uma chamada ao cliente auxiliar falso; módulo tradutor real"
+        }
+      ],
+      "menor_correcao_ou_acao": "Menor proposta para E1: usar texto curto previamente revisado por idioma no mecanismo existente de texto de emergência, evitando tradução por modelo nesse ramo. Não alterar tradução das demais mensagens. Alternativa: manter e declarar custo/risco, sujeita à revisão; não prometer zero modelo.",
+      "teste_ou_prova_de_aceite": "PT/es/en mantêm prioridade e número preservados; erro/timeout de tradução não atrasa o essencial; contador por chamada e cenário. Revisão humana da redação. Não usar texto traduzido pelo duplo como prova de qualidade real.",
+      "resultado": "NÃO TESTADO: proposta de eliminação da chamada não implementada; comportamento atual caracterizado",
+      "dependencia_responsavel": "Responsável E1+revisão de texto/idioma; E2 não precisa reescrever o Core para resolver esse ramo."
+    },
+    {
+      "id": "A10",
+      "tema": "Concorrência e resposta antiga em preparo",
+      "branch_sha": "codex/ayla-e1-seguranca-local-20261126 @ 8a18707de242ca877842bf102b7dba08e47d1eaa + patch E1 local (hashes no contexto)",
+      "gate_e_impedimento": {
+        "gate": "G07 integração/concorrência; G02 se houver efeitos de memória",
+        "impedimento": "Portão final e descarte foram testados; não houve duas execuções completas concorrentes nem prova do banco real."
+      },
+      "tipo_bloqueio": "limite de cobertura, não falha global comprovada",
+      "evidencias": [
+        {
+          "arquivo": "apps/web/src/lib/ayla/lote-inbound.ts",
+          "linha": 243,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "apps/web/src/lib/ayla/lote-inbound.ts",
+          "linha": 286,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "apps/web/src/lib/ayla/emergencia-medica-continuidade.test.ts",
+          "linha": 61,
+          "escopo": "código local main8a + patch E1"
+        },
+        {
+          "arquivo": "outputs/missao-e0-20261126/e1-rastreio/CONTINUIDADE-INBOUND-TIPAGEM.json",
+          "linha": null,
+          "escopo": "publicação antiga suprimida pelo helper real após inbound novo; lote seguinte sem reapresentação"
+        }
+      ],
+      "menor_correcao_ou_acao": "Primeiro acrescentar teste focado com duas execuções e barreira controlada imediatamente antes da publicação antiga, preservando lote/confirmador reais. Não adicionar lock novo sem falha reproduzida. Corrida após confirmação e antes do aceite é fronteira distinta; nenhuma correção cancela envio já aceito retroativamente.",
+      "teste_ou_prova_de_aceite": "Ordens antes/durante/depois, timestamps iguais/distintos, ID igual/diferente, falha da confirmação final e isolamento entre famílias. Declarar resultado do BancoMemoria separado da transação/índice do Postgres. Não repetir regressão ampla para descobrir esse ponto específico.",
+      "resultado": "NÃO TESTADO: concorrência completa; diagnósticos de portão e lote encerrados localmente",
+      "dependencia_responsavel": "Frente G07/integrador com apoio G02; infraestrutura descartável somente se necessária e autorizada, sem produção."
+    }
+  ],
+  "regressaoAmplaReexecutada": false,
+  "testesNovosNestaEntrega": 0,
+  "resultadoAnteriorReferenciado": [
+    {
+      "arquivo": "emergencia-medica-continuidade.test.ts",
+      "testes": 6,
+      "estado": "passed"
+    },
+    {
+      "arquivo": "emergencia-medica-inbound.test.ts",
+      "testes": 13,
+      "estado": "passed"
+    },
+    {
+      "arquivo": "emergencia-medica.test.ts",
+      "testes": 21,
+      "estado": "passed"
+    }
+  ],
+  "artefatos": [
+    {
+      "arquivo": "outputs/missao-e0-20261126/E0-RESUMO.json",
+      "sha256": "e2373344e05c01672a9fafa2a4f217ad41e2230e97c054888e76d44c66a97839"
+    },
+    {
+      "arquivo": "outputs/missao-e0-20261126/E1-RESUMO.json",
+      "sha256": "629877b59ce3866f7f25de2cd603a097b249f059a738db762c0678b0cb5766c5"
+    },
+    {
+      "arquivo": "outputs/missao-e0-20261126/FONTES-METADADOS.json",
+      "sha256": "d6f1cab8370f27b2dab6ea39aed8ddcf6955b4364ddf8cf2732d73ab1281414e"
+    },
+    {
+      "arquivo": "outputs/missao-e0-20261126/GITHUB-ESTADO.json",
+      "sha256": "cbba728ed61cf91928738ceaea2e9df10770a30b12d24f5cf2ca712a9169d146"
+    },
+    {
+      "arquivo": "outputs/missao-e0-20261126/E1-FOCAL.json",
+      "sha256": "cbb11e79546dffc5718a3c5c31f800bc35b3ec9611f595e30a19fd95fb3fa97d"
+    },
+    {
+      "arquivo": "outputs/missao-e0-20261126/e1-rastreio/BASELINE-INBOUND.json",
+      "sha256": "07a4994c1252f5644aac019572a9e8515e135b922c1c4b204cb477e81f66d689"
+    },
+    {
+      "arquivo": "outputs/missao-e0-20261126/e1-rastreio/CONTINUIDADE-INBOUND-TIPAGEM.json",
+      "sha256": "5e3ddaf781f68a76d1d40d359b8e56428a6114728b7740b87fcbb4d5b5e1bd7f"
+    },
+    {
+      "arquivo": "outputs/fechamento-ab-20261127/entrega-a/FONTES-RUNTIME-LEITURA.json",
+      "sha256": "6e5f3881c23c35183a34ce3549589c58b82e94e3517afb81d8ab7d76d38a79dc"
+    }
+  ],
+  "alteracoesFuncionais": false,
+  "alteracaoPendencias": false,
+  "consultasFamilias": false,
+  "consultaBanco": false,
+  "consultaStripe": false,
+  "consultaHealth": false
+}

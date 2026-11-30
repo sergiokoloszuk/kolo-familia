@@ -1,0 +1,285 @@
+{
+  "schema": "local-review-manifest@1",
+  "dateReference": "2026-11-26 America/Sao_Paulo",
+  "generatedAt": "2026-11-27T02:42:57.745Z",
+  "task": "P2 Lúdico — matriz sem código funcional",
+  "base": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+  "checkout": "9b3339848b82427c8e1fa5732652057c253fbd0e",
+  "root": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família",
+  "evidenceLevel": "local source/document inspection only",
+  "executed": {
+    "browser": false,
+    "model": false,
+    "externalServices": false,
+    "functionalTests": false,
+    "deploy": false,
+    "dataWrites": false
+  },
+  "inputs": [
+    {
+      "path": "C:\\Users\\karin\\Downloads\\ludico5.html",
+      "bytes": 466075,
+      "sha256": "ee0338a5feac8cee15832f6fa65a36355f7b08dd64ed1c3275877c709ad658e6"
+    },
+    {
+      "path": "C:\\Users\\karin\\Downloads\\AVALIACAO_LUDICO5_v01.docx",
+      "bytes": 53420,
+      "sha256": "eae5b198e7a808d212efe20ced5192082013e7cb6c18e40c41c518ecc908cbd8"
+    },
+    {
+      "path": "C:\\Users\\karin\\Downloads\\PROMPT_CODEX_LUDICO_v01.md",
+      "bytes": 11017,
+      "sha256": "627a2a3a0632cace84cb0e8fa448c2ca5bd50f781558ac964e1d9db76b4cf94e"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-v5-interna-20261126\\Kolo Família\\outputs\\plano-v51\\CONSIDERACOES-LUDICO.md",
+      "bytes": 3633,
+      "sha256": "a7404279c49cd80ea5c88e7994fa9665aa3d08fa819157271a0a72187003f06b"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-v5-interna-20261126\\Kolo Família\\apps\\web\\src\\lib\\plano-v51\\contrato.ts",
+      "bytes": 4205,
+      "sha256": "dbe51654080812b278e5b66e48e29b6c4d9da2b247d2fcf95b10ddeb126af38a"
+    }
+  ],
+  "source": [
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\app\\(app)\\ludico\\page.tsx",
+      "bytes": 7719,
+      "sha256": "6b48dc85eaa2c4394cee48cb102376e935545f00382bf024119d59f47082749a",
+      "relativePath": "apps/web/src/app/(app)/ludico/page.tsx",
+      "sha256AtBase": "6b48dc85eaa2c4394cee48cb102376e935545f00382bf024119d59f47082749a",
+      "sameAsBase": true,
+      "planoV51": {
+        "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-v5-interna-20261126\\Kolo Família\\apps\\web\\src\\app\\(app)\\ludico\\page.tsx",
+        "bytes": 7719,
+        "sha256": "6b48dc85eaa2c4394cee48cb102376e935545f00382bf024119d59f47082749a"
+      },
+      "sameAsPlanoV51": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\lib\\ludico\\intencao.ts",
+      "bytes": 4434,
+      "sha256": "24d98b78ec22f8b702f12c2530848b4ff2089b11ceebfe7555a44e2f317ed1b5",
+      "relativePath": "apps/web/src/lib/ludico/intencao.ts",
+      "sha256AtBase": "24d98b78ec22f8b702f12c2530848b4ff2089b11ceebfe7555a44e2f317ed1b5",
+      "sameAsBase": true,
+      "planoV51": {
+        "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-v5-interna-20261126\\Kolo Família\\apps\\web\\src\\lib\\ludico\\intencao.ts",
+        "bytes": 4434,
+        "sha256": "24d98b78ec22f8b702f12c2530848b4ff2089b11ceebfe7555a44e2f317ed1b5"
+      },
+      "sameAsPlanoV51": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\lib\\ludico\\rotina-servico.ts",
+      "bytes": 10238,
+      "sha256": "dbcf8ca489ac3f5148787243f65f5516bdd71b9ed713e5055e87104be6f60eb8",
+      "relativePath": "apps/web/src/lib/ludico/rotina-servico.ts",
+      "sha256AtBase": "dbcf8ca489ac3f5148787243f65f5516bdd71b9ed713e5055e87104be6f60eb8",
+      "sameAsBase": true,
+      "planoV51": {
+        "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-v5-interna-20261126\\Kolo Família\\apps\\web\\src\\lib\\ludico\\rotina-servico.ts",
+        "bytes": 10238,
+        "sha256": "dbcf8ca489ac3f5148787243f65f5516bdd71b9ed713e5055e87104be6f60eb8"
+      },
+      "sameAsPlanoV51": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\lib\\ludico\\rotina-resultado.ts",
+      "bytes": 4082,
+      "sha256": "f5fbddd41bcf4dfaf737b047b6e8a979ab870da2e8733b84ecac5f67c0bde4d8",
+      "relativePath": "apps/web/src/lib/ludico/rotina-resultado.ts",
+      "sha256AtBase": "f5fbddd41bcf4dfaf737b047b6e8a979ab870da2e8733b84ecac5f67c0bde4d8",
+      "sameAsBase": true,
+      "planoV51": {
+        "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-v5-interna-20261126\\Kolo Família\\apps\\web\\src\\lib\\ludico\\rotina-resultado.ts",
+        "bytes": 4082,
+        "sha256": "f5fbddd41bcf4dfaf737b047b6e8a979ab870da2e8733b84ecac5f67c0bde4d8"
+      },
+      "sameAsPlanoV51": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\lib\\ludico\\desenho.ts",
+      "bytes": 15502,
+      "sha256": "0b45543bd85b3c3d6e7a7fa374259bae3e4b21f46338a429b70fd64ea704ab90",
+      "relativePath": "apps/web/src/lib/ludico/desenho.ts",
+      "sha256AtBase": "0b45543bd85b3c3d6e7a7fa374259bae3e4b21f46338a429b70fd64ea704ab90",
+      "sameAsBase": true,
+      "planoV51": {
+        "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-v5-interna-20261126\\Kolo Família\\apps\\web\\src\\lib\\ludico\\desenho.ts",
+        "bytes": 15502,
+        "sha256": "0b45543bd85b3c3d6e7a7fa374259bae3e4b21f46338a429b70fd64ea704ab90"
+      },
+      "sameAsPlanoV51": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\app\\(app)\\historias\\actions.ts",
+      "bytes": 22127,
+      "sha256": "cb315b7b4792e9ae70cdfdd4c4b1ffa2a75dcd503db48705a6638e4fabbc8813",
+      "relativePath": "apps/web/src/app/(app)/historias/actions.ts",
+      "sha256AtBase": "cb315b7b4792e9ae70cdfdd4c4b1ffa2a75dcd503db48705a6638e4fabbc8813",
+      "sameAsBase": true,
+      "planoV51": {
+        "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-v5-interna-20261126\\Kolo Família\\apps\\web\\src\\app\\(app)\\historias\\actions.ts",
+        "bytes": 22127,
+        "sha256": "cb315b7b4792e9ae70cdfdd4c4b1ffa2a75dcd503db48705a6638e4fabbc8813"
+      },
+      "sameAsPlanoV51": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\app\\(app)\\configuracoes\\avatar\\[id]\\actions.ts",
+      "bytes": 13753,
+      "sha256": "6edf7e0bca295240a815445f5f044c9312f6b8aedafc57101515c26d9be7e621",
+      "relativePath": "apps/web/src/app/(app)/configuracoes/avatar/[id]/actions.ts",
+      "sha256AtBase": "6edf7e0bca295240a815445f5f044c9312f6b8aedafc57101515c26d9be7e621",
+      "sameAsBase": true,
+      "planoV51": {
+        "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-v5-interna-20261126\\Kolo Família\\apps\\web\\src\\app\\(app)\\configuracoes\\avatar\\[id]\\actions.ts",
+        "bytes": 13753,
+        "sha256": "6edf7e0bca295240a815445f5f044c9312f6b8aedafc57101515c26d9be7e621"
+      },
+      "sameAsPlanoV51": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\app\\(app)\\registrar\\diario\\actions.ts",
+      "bytes": 9631,
+      "sha256": "1ebd0ddf6822198081ef871ccf847bf0bd7b4b54be5489431d611673bf35139c",
+      "relativePath": "apps/web/src/app/(app)/registrar/diario/actions.ts",
+      "sha256AtBase": "1ebd0ddf6822198081ef871ccf847bf0bd7b4b54be5489431d611673bf35139c",
+      "sameAsBase": true,
+      "planoV51": {
+        "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-v5-interna-20261126\\Kolo Família\\apps\\web\\src\\app\\(app)\\registrar\\diario\\actions.ts",
+        "bytes": 9631,
+        "sha256": "1ebd0ddf6822198081ef871ccf847bf0bd7b4b54be5489431d611673bf35139c"
+      },
+      "sameAsPlanoV51": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\lib\\storage\\imagens.ts",
+      "bytes": 3140,
+      "sha256": "9f18900ddfc49c0bc767ca6cff4780434bf52d618573b86c0bc1d6ac0a005faf",
+      "relativePath": "apps/web/src/lib/storage/imagens.ts",
+      "sha256AtBase": "9f18900ddfc49c0bc767ca6cff4780434bf52d618573b86c0bc1d6ac0a005faf",
+      "sameAsBase": true,
+      "planoV51": {
+        "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-web-v5-interna-20261126\\Kolo Família\\apps\\web\\src\\lib\\storage\\imagens.ts",
+        "bytes": 3140,
+        "sha256": "9f18900ddfc49c0bc767ca6cff4780434bf52d618573b86c0bc1d6ac0a005faf"
+      },
+      "sameAsPlanoV51": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\app\\(app)\\ludico\\timer\\timer-client.tsx",
+      "bytes": 14937,
+      "sha256": "521078f465587386d23da0d175fd3005c28e5c32dc7f88c0f7dd34f5eb038d24",
+      "relativePath": "apps/web/src/app/(app)/ludico/timer/timer-client.tsx",
+      "sha256AtBase": "521078f465587386d23da0d175fd3005c28e5c32dc7f88c0f7dd34f5eb038d24",
+      "sameAsBase": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\app\\(app)\\ludico\\rotinas\\assistente\\actions.ts",
+      "bytes": 8222,
+      "sha256": "b0a4caa7906cbb2810164a57ea3dc199145154e8ac3f003fb4ce23fc89c70736",
+      "relativePath": "apps/web/src/app/(app)/ludico/rotinas/assistente/actions.ts",
+      "sha256AtBase": "b0a4caa7906cbb2810164a57ea3dc199145154e8ac3f003fb4ce23fc89c70736",
+      "sameAsBase": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\app\\(app)\\ludico\\desenhos\\actions.ts",
+      "bytes": 8866,
+      "sha256": "bc0e53b648e54e41cb649dbd6e1ff61dd1a7502195a9c8dbb25c56e54a4111ff",
+      "relativePath": "apps/web/src/app/(app)/ludico/desenhos/actions.ts",
+      "sha256AtBase": "bc0e53b648e54e41cb649dbd6e1ff61dd1a7502195a9c8dbb25c56e54a4111ff",
+      "sameAsBase": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\app\\(app)\\ludico\\desenhos\\[id]\\page.tsx",
+      "bytes": 9789,
+      "sha256": "8aaa6a9957262d68356b8c4979af9561a73d4eedf6a302b95443cb386531d7c7",
+      "relativePath": "apps/web/src/app/(app)/ludico/desenhos/[id]/page.tsx",
+      "sha256AtBase": "8aaa6a9957262d68356b8c4979af9561a73d4eedf6a302b95443cb386531d7c7",
+      "sameAsBase": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\lib\\ludico\\meditacao.ts",
+      "bytes": 13661,
+      "sha256": "02468eb014aa8dd8d61e318e4961e62658eaf9cdc0e02a1b8964c4784d9f8d05",
+      "relativePath": "apps/web/src/lib/ludico/meditacao.ts",
+      "sha256AtBase": "02468eb014aa8dd8d61e318e4961e62658eaf9cdc0e02a1b8964c4784d9f8d05",
+      "sameAsBase": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\lib\\ludico\\rotina-cards.ts",
+      "bytes": 5411,
+      "sha256": "dca616996b182b0652cc498512b2f440ee0e6373c3a3cb28cfa650160aacf010",
+      "relativePath": "apps/web/src/lib/ludico/rotina-cards.ts",
+      "sha256AtBase": "dca616996b182b0652cc498512b2f440ee0e6373c3a3cb28cfa650160aacf010",
+      "sameAsBase": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\lib\\ludico\\gerar.ts",
+      "bytes": 12936,
+      "sha256": "a66dd9c3023791225d5eec57c96c25014a89eb2ef295f5f6871bc42c578fa48f",
+      "relativePath": "apps/web/src/lib/ludico/gerar.ts",
+      "sha256AtBase": "a66dd9c3023791225d5eec57c96c25014a89eb2ef295f5f6871bc42c578fa48f",
+      "sameAsBase": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\lib\\imagem\\generate.ts",
+      "bytes": 14811,
+      "sha256": "3495cea40e26f6ced02e4c558a00a354d4b9dad64369bd7dbce43e9520d4e7b4",
+      "relativePath": "apps/web/src/lib/imagem/generate.ts",
+      "sha256AtBase": "3495cea40e26f6ced02e4c558a00a354d4b9dad64369bd7dbce43e9520d4e7b4",
+      "sameAsBase": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\lib\\imagem\\avatar-prompt.ts",
+      "bytes": 8244,
+      "sha256": "2b639047110cad74bd4b2ec339d64e9669edf50c060372f147c8e8dbf89472cb",
+      "relativePath": "apps/web/src/lib/imagem/avatar-prompt.ts",
+      "sha256AtBase": "2b639047110cad74bd4b2ec339d64e9669edf50c060372f147c8e8dbf89472cb",
+      "sameAsBase": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\lib\\conducao\\ato-artefato.ts",
+      "bytes": 12878,
+      "sha256": "286adee0876e28222e4dc07057221e7520d329a9d1be288c03ac3eff6c0af27a",
+      "relativePath": "apps/web/src/lib/conducao/ato-artefato.ts",
+      "sha256AtBase": "286adee0876e28222e4dc07057221e7520d329a9d1be288c03ac3eff6c0af27a",
+      "sameAsBase": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\lib\\ayla\\rotina-guiada.ts",
+      "bytes": 184953,
+      "sha256": "32945e2d7de3936cab4fa7b223d568c8344f2ad039104226cc6702c704c0f970",
+      "relativePath": "apps/web/src/lib/ayla/rotina-guiada.ts",
+      "sha256AtBase": "32945e2d7de3936cab4fa7b223d568c8344f2ad039104226cc6702c704c0f970",
+      "sameAsBase": true
+    }
+  ],
+  "outputs": [
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\p2-ludico\\MATRIZ-REAPROVEITAMENTO-LUDICO.md",
+      "bytes": 27158,
+      "sha256": "b55a5ccb67c4f3457ce0637916116af90e6e2377b6fb1f9405d2ecfe1a996217"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\p2-ludico\\AVALIACAO-EXTRAIDA.txt",
+      "bytes": 32783,
+      "sha256": "8b802a557c8b341f30f967181dd6baf2537fb870b045427d349fd98a09517fd1"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\p2-ludico\\gerar-manifesto.mjs",
+      "bytes": 3616,
+      "sha256": "02e8da08cbc570eb28373520ea725d19e793da808d6d176de8b4b2d23327a1db"
+    }
+  ],
+  "summary": {
+    "comparedToBase": 20,
+    "sameAsBase": 20,
+    "comparedToPlanoV51": 9,
+    "sameAsPlanoV51": 9
+  },
+  "limitation": "Hashes fixam os arquivos observados, não provam runtime, esquema ou configuração de produção. O parecer recebido não é uma execução nova."
+}

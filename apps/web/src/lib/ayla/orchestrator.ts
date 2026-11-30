@@ -122,6 +122,8 @@ import { resolverMembroAlvo, textoDoTurnoSemResposta } from "./membro-alvo";
 import {
   segurancaAberta,
   mensagemPedeSeguranca,
+  mensagemPedeEmergenciaMedica,
+  textoEmergenciaMedica,
   textoSegurancaSemAcesso,
   notaDeSeguranca,
   respostaOrientouEmergencia,
@@ -2765,6 +2767,25 @@ async function processInboundInterno(
     }
   }
   marco(rastro, "persistencia_inbound_fim");
+
+  // E1: agravamento médico não espera escolha, lote, CRM ou assinatura. O
+  // claim acima mantém dedup; identidade ambígua do filho permanece null.
+  // A leitura adicional só ocorre para sinal que depende de risco já aberto.
+  const emergenciaMedica = mensagemPedeEmergenciaMedica(inbound.texto) ||
+    (mensagemPedeEmergenciaMedica(inbound.texto, true) &&
+      (await segurancaAberta(supabase, family.id, inbound.recebidaEm)).aberta);
+  if (emergenciaMedica) {
+    await descartarTurnoPendente(supabase, family.id);
+    const resposta = await enviarEPersistir(supabase, {
+      family_account_id: family.id,
+      membro_atipico_id: null,
+      phone: family.whatsapp_e164 ?? inbound.phoneE164,
+      texto: textoEmergenciaMedica(),
+      category: "reativa",
+      tipo: "seguranca",
+    });
+    return { tratada: true, familia: family.id, resposta };
+  }
 
   // O clique é uma continuação explícita, não uma fala a reclassificar. Ele
   // entra depois da trava de idempotência e antes de comando/lote/decisor.

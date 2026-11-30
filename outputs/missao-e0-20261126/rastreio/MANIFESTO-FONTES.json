@@ -1,0 +1,54 @@
+{
+  "base": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+  "somenteLeitura": true,
+  "fontes": [
+    {
+      "path": "apps/web/src/app/api/ayla/webhook/route.ts",
+      "sha256": "c6420c56a505c3080723102af0a62580ab0abea0187b0b91f11d76bdf257a5fb"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/orchestrator.ts",
+      "sha256": "af15f5256c2fc03f872436542f805e30035a7b6633bea59ea920a8a418050c7a"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/experimental.ts",
+      "sha256": "13962f88b9c16e0d6fb6959d230dea008d9af64b417394cefcc83ce2b51904dd"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/experimental-prompt.ts",
+      "sha256": "9aff07cdf59a9cd14789f26cfaa394c3831023c4361dca5608b9e547daf2573a"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/documentos.ts",
+      "sha256": "f25ef242c231bf3ddc716a5caed856bae004a8cc05ed7e99c4c1c54d33690ec0"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/estado-seguranca.ts",
+      "sha256": "10cb74cf9b3e5e5b555b29097b4ea340569067f168a9428538c0d4eb78434e0a"
+    },
+    {
+      "path": "apps/web/src/lib/conducao/decisao-do-turno.ts",
+      "sha256": "dc9d0c2cc32469258edfc39f304732f58e00dcb3438b0299bf7611c42525de7d"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/recuperar.ts",
+      "sha256": "6ff661b2783a952471e28742124d212eef73d87291c9a9ed091813d1a7d21c81"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/rastro.ts",
+      "sha256": "473a03b1041ac7ced1d08f7122d5fa9f19650d3188752aade1765db151981ff7"
+    },
+    {
+      "path": "apps/web/src/lib/ia/context.ts",
+      "sha256": "c60dc2b8c1c9d9beaac681da173ef620db98f65f7f6d83b125e624732b268d65"
+    },
+    {
+      "path": "apps/web/src/lib/ia/prompt.ts",
+      "sha256": "4af540a357b26266e110e3c583d169bdf7403753bbae33503aeb206d092c2c2c"
+    },
+    {
+      "path": "apps/web/src/lib/conducao/diretrizes.ts",
+      "sha256": "291f465166858515114a95fa5c155535fee254fadc78a7598505fbebdc833d38"
+    }
+  ]
+}

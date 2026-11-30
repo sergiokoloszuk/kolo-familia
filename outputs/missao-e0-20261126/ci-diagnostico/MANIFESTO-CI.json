@@ -1,0 +1,92 @@
+{
+  "kind": "ci-read-only-audit-manifest",
+  "date": "2026-11-27",
+  "generatedAt": "2026-11-27T12:55:06.063Z",
+  "checkout": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+  "source": [
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\E1-BUILD-REDE-AUTORIZADA.log",
+      "bytes": 9213,
+      "sha256": "a56e203077c2bede5117c2a8ab47d7a9ae4c9c6238fcfdc03fa5850c10056ad0"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\app\\layout.tsx",
+      "bytes": 3686,
+      "sha256": "e7a0121212942d4a1011b2939ab4a9132d897d025bff8a3e178049a7723762be"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\package.json",
+      "bytes": 1557,
+      "sha256": "6d6e1ca0402e00abeed800beee836022b23dd2f1952b041107740100fbd294ad"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\next.config.ts",
+      "bytes": 2178,
+      "sha256": "2d6fcc5a57fedb659dece053533e0f5d33e909afb05dfd8c98025b60bdbf3d9e"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\node_modules\\next\\dist\\compiled\\@next\\font\\dist\\google\\loader.js",
+      "bytes": 8547,
+      "sha256": "45e38a6da7efde1a8f53c29619af2eb8f202d352119dbc91c7714db07db385f4"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\node_modules\\next\\dist\\compiled\\@next\\font\\dist\\google\\find-font-files-in-css.js",
+      "bytes": 1528,
+      "sha256": "e5fc1ff64077832b12aad76778668ee5ba8f7720aed87e9f86613ecd0620cb2a"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\node_modules\\next\\dist\\compiled\\@next\\font\\dist\\google\\fetch-css-from-google-fonts.js",
+      "bytes": 1347,
+      "sha256": "7b279a573e0d7830c009de535e9289a8040fd37f22282b78373815a7b4eed95d"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\node_modules\\next\\dist\\compiled\\@next\\font\\dist\\google\\fetch-resource.js",
+      "bytes": 1994,
+      "sha256": "2aa946c7d175d3cffd5acb1beec308efdfc1cdf701605a4e782d88dcc7dabddf"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\node_modules\\next\\dist\\compiled\\@next\\font\\dist\\google\\get-google-fonts-url.js",
+      "bytes": 2248,
+      "sha256": "256637af1238a792fa8ad55c4dd8d38e4ec895ce94946dac2250c97be0ea3008"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\ci-diagnostico\\DIAGNOSTICO-NEXT-FONT.md",
+      "bytes": 9742,
+      "sha256": "79d4898b838a75d8c51ab1a18556d6ab700850f98d73fd9b91012215bd9d31f2"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\ci-diagnostico\\PARSER-DIAGNOSTICO.json",
+      "bytes": 4714,
+      "sha256": "a5916284b69c3b23956a9cc0ffe484e842a477e0e7414b9dc9c89c6f1f2407df"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\ci-diagnostico\\CACHE-FONTES-LEITURA.json",
+      "bytes": 3976,
+      "sha256": "f5c17c3d624f5a769902405138b530f720b59fc0144e261c46b45517ddd064f5"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\ci-diagnostico\\FONTES-DIAGNOSTICO-HISTORICO-9b333.json",
+      "bytes": 2376,
+      "sha256": "c4875354a69abedb58f20cba207e27693672807e0ed8ec77adf42bda6a73d6a8"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\ci-diagnostico\\inspecionar-cache-fontes.mjs",
+      "bytes": 2249,
+      "sha256": "81da2156f74331f66f091bcf37b2ac28544d27a1732f76b86cc472ed6f575986"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\ci-diagnostico\\diagnosticar-loader.mjs",
+      "bytes": 4329,
+      "sha256": "101e9eefe9b2c3464db221e6f017a57ba1cdfb42bd8b1e427d9600b26dea9434"
+    }
+  ],
+  "executed": {
+    "network": false,
+    "build": false,
+    "productTests": false,
+    "cacheMutation": false,
+    "envValueRead": false
+  }
+}

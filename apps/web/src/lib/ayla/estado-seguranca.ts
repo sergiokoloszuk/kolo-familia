@@ -112,6 +112,42 @@ export function mensagemPedeSeguranca(texto: string | null | undefined): boolean
 }
 
 /**
+ * Piso médico anterior aos fluxos comerciais/conversacionais. Não é diagnóstico
+ * nem substitui o Core: false significa apenas que esta triagem não decidiu.
+ * Cor sem sujeito só é interceptada quando já existe segurança aberta; uma
+ * camiseta roxa, negação ou exemplo hipotético não vira relato de emergência.
+ */
+export function mensagemPedeEmergenciaMedica(
+  texto: string | null | undefined,
+  contextoDeRisco = false,
+): boolean {
+  const t = (texto ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  // Citações sem afirmação própria não são tratadas como relato atual nesta
+  // fatia. Relato testemunhal citado é uma fronteira para avaliação posterior.
+  const trechos = t.replace(/["“”'‘’][^"“”'‘’]*["“”'‘’]/g, " ")
+    .split(/[.!?;,\n]|\bmas\b|\bporem\b/);
+  return trechos.some((trecho) => {
+    const atual = trecho.trim();
+    if (!atual || /^(?:e\s+)?se\b|\b(?:exemplo|hipotese|palestra)\b/.test(atual)) return false;
+    if (/\b(?:ontem|anteontem|antigamente|quando era|na infancia)\b/.test(atual) && !/\bagora\b/.test(atual)) return false;
+    if (/\b(?:roxo|roxa) de (?:rir|raiva|frio)\b/.test(atual)) return false;
+
+    const desmaio = /\bdesmaiou\b/.test(atual) && !/\bnao\s+(?:\w+\s+){0,2}desmaiou\b/.test(atual);
+    const respiracao = /\bnao\s+(?:esta\s+)?respira(?:ndo)?\b/.test(atual);
+    const inconsciente = /\besta\s+inconsciente\b/.test(atual) && !/\bnao\s+esta\s+inconsciente\b/.test(atual);
+    const corPessoal = /\b(?:ele|ela|meu filho|minha filha|a crianca|o bebe|a bebe)\s+(?:esta|ficou)\s+rox[oa]\b/.test(atual);
+    const corNegada = /\bnao\s+(?:esta|ficou)\s+rox[oa]\b/.test(atual);
+    const corSemSujeito = contextoDeRisco && /^(?:agora\s+)?esta\s+rox[oa]$/.test(atual);
+    return desmaio || respiracao || inconsciente || (!corNegada && (corPessoal || corSemSujeito));
+  });
+}
+
+/** Encaminhamento mínimo; não oferece procedimentos de primeiros socorros. */
+export function textoEmergenciaMedica(): string {
+  return "Ligue 192 (SAMU) agora. Diga o que está acontecendo e siga as orientações do atendente. Não espere esta conversa para buscar ajuda.";
+}
+
+/**
  * O TEXTO QUE VAI PARA QUEM O GATE BARROU E ESTÁ EM RISCO.
  *
  * ⚠️ NÃO É ORIENTAÇÃO PARENTAL, e a diferença importa: não há estratégia, plano,

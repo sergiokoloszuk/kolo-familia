@@ -1,0 +1,71 @@
+{
+  "antes": [
+    {
+      "arquivo": "data/import/pacote-ayla-v01/MAPEAMENTO-78.json",
+      "sha256": "1eeee0823ab3671fc8f759ef75a28f6702406e973d17aa33ce4bd7f952daedb4"
+    },
+    {
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "sha256": "dda7592a6a5f66df7a3ea6ffe036c57c9a529e4f05a8379a582092b09126eecd"
+    },
+    {
+      "arquivo": "data/import/pacote-ayla-v01/BASELINE-BPS.json",
+      "sha256": "2527f1306110180492c5e47f1e68e0f35e614d8d0eefdf90ea3a608c2dcb4f85"
+    },
+    {
+      "arquivo": "C:/Users/karin/Downloads/pacote-comunicacao-v04/LEIA-ME.md",
+      "sha256": "f744edf9ea55a638e06f8556b7bf60f1f23037087ccff54c0e6a0130d7d2ddfe"
+    },
+    {
+      "arquivo": "C:/Users/karin/Downloads/pacote-comunicacao-v04/MATERIAL_CONHECIMENTO_COMUNICACAO_v04.md",
+      "sha256": "e14274b4b76c53c6f471ee9f0dc0b2a5a7478ee8e600f67be3f0c76a45448e65"
+    },
+    {
+      "arquivo": "C:/Users/karin/Downloads/pacote-comunicacao-v04/CONFRONTO_MATERIAL_A_BPS_COMUNICACAO_v02.md",
+      "sha256": "00c0584907c32725e2a4d13d9dfe84d556372d75944124e3f3c85a5fb0de3d64"
+    },
+    {
+      "arquivo": "C:/Users/karin/Downloads/pacote-comunicacao-v04/PACOTE_CODEX_COMUNICACAO_v01.md",
+      "sha256": "64e52caacb61ac49600a06af463f7fb4f94421ef9f0c4483f4e8ac3b80205236"
+    },
+    {
+      "arquivo": "supabase/migrations/0001_init.sql",
+      "sha256": "ff99999673316fcd83606a8e4968827f72ed357199a76b8454e3ff3e9383ea87"
+    }
+  ],
+  "depois": [
+    {
+      "arquivo": "data/import/pacote-ayla-v01/MAPEAMENTO-78.json",
+      "sha256": "1eeee0823ab3671fc8f759ef75a28f6702406e973d17aa33ce4bd7f952daedb4"
+    },
+    {
+      "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "sha256": "dda7592a6a5f66df7a3ea6ffe036c57c9a529e4f05a8379a582092b09126eecd"
+    },
+    {
+      "arquivo": "data/import/pacote-ayla-v01/BASELINE-BPS.json",
+      "sha256": "2527f1306110180492c5e47f1e68e0f35e614d8d0eefdf90ea3a608c2dcb4f85"
+    },
+    {
+      "arquivo": "C:/Users/karin/Downloads/pacote-comunicacao-v04/LEIA-ME.md",
+      "sha256": "f744edf9ea55a638e06f8556b7bf60f1f23037087ccff54c0e6a0130d7d2ddfe"
+    },
+    {
+      "arquivo": "C:/Users/karin/Downloads/pacote-comunicacao-v04/MATERIAL_CONHECIMENTO_COMUNICACAO_v04.md",
+      "sha256": "e14274b4b76c53c6f471ee9f0dc0b2a5a7478ee8e600f67be3f0c76a45448e65"
+    },
+    {
+      "arquivo": "C:/Users/karin/Downloads/pacote-comunicacao-v04/CONFRONTO_MATERIAL_A_BPS_COMUNICACAO_v02.md",
+      "sha256": "00c0584907c32725e2a4d13d9dfe84d556372d75944124e3f3c85a5fb0de3d64"
+    },
+    {
+      "arquivo": "C:/Users/karin/Downloads/pacote-comunicacao-v04/PACOTE_CODEX_COMUNICACAO_v01.md",
+      "sha256": "64e52caacb61ac49600a06af463f7fb4f94421ef9f0c4483f4e8ac3b80205236"
+    },
+    {
+      "arquivo": "supabase/migrations/0001_init.sql",
+      "sha256": "ff99999673316fcd83606a8e4968827f72ed357199a76b8454e3ff3e9383ea87"
+    }
+  ],
+  "fontes_inalteradas": true
+}

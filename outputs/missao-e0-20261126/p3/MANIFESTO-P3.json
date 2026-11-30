@@ -1,0 +1,54 @@
+{
+  "dataLocal": "2026-11-26",
+  "timezone": "America/Sao_Paulo",
+  "head": "9b3339848b82427c8e1fa5732652057c253fbd0e",
+  "baseMain": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+  "modo": "somente leitura; mocks locais nos testes",
+  "fontes": [
+    {
+      "path": "apps/web/src/app/api/stripe/webhook/route.ts",
+      "sha256": "c362be2ed9ad150b2cec9982032ee5aeccb1e96ff3c737dda08b949aec0d4487"
+    },
+    {
+      "path": "apps/web/src/lib/fiscal/checkout.ts",
+      "sha256": "b24472ada1c3ea17369b9325a7a3c501cfc5e2a83278c3b71a22de9f6412b31c"
+    },
+    {
+      "path": "apps/web/src/lib/stripe/acesso.ts",
+      "sha256": "196cc218916920f6a072397f8343dfd01ea73b5b207b44b5f18703421e3863e1"
+    },
+    {
+      "path": "apps/web/src/lib/stripe/sync.ts",
+      "sha256": "7ee2ea25cfb005f444c4e362a63e9f321443249e10b93c3a62f3ba21c93330d5"
+    },
+    {
+      "path": "apps/web/src/lib/stripe/reconciliacao.ts",
+      "sha256": "dce1a94e7f734e26c62d8846e18653cbafdf16a26683a66f9ad6733bb93dc607"
+    },
+    {
+      "path": "apps/web/src/lib/billing/fatos-comerciais.ts",
+      "sha256": "229f757428c3d83d15b902b2f29efa40c1572f976059f524494315ad8876fa2f"
+    },
+    {
+      "path": "apps/web/src/lib/billing/black-friday-2026.ts",
+      "sha256": "824ffdd1e08690e6fc8b5a30e98c8f0142e492afed416ec67aad8671d7456b35"
+    },
+    {
+      "path": "apps/web/src/lib/auth/acesso.ts",
+      "sha256": "7bada90a141c42d5d80bf9b1a67e6a9f803607fa07383b2c4df1a0d26ee6bd5c"
+    },
+    {
+      "path": "apps/web/src/lib/auth/assinatura.ts",
+      "sha256": "141752a9e95e5f8d67fd7c133cf1a13838a352a36af9f106af9837a71b697401"
+    }
+  ],
+  "testes": {
+    "total": 75,
+    "aprovados": 75,
+    "falhos": 0,
+    "pulados": 0
+  },
+  "chamadasStripe": 0,
+  "chamadasBancoReal": 0,
+  "publicacao": false
+}

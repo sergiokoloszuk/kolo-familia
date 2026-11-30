@@ -1,0 +1,170 @@
+{
+  "dataLocal": "26/11/2026 America/Sao_Paulo",
+  "baseSha": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+  "coreVersao": 12,
+  "coreSha": "d11c8134f04e8b7a02c9b55bf725deda29776d03565ba28ceee1095b5d25c7a7",
+  "coreAdminEmTodos": true,
+  "mesmoCoreEmTodos": true,
+  "mesmoCorpusEmTodos": true,
+  "mesmoCatalogoEmTodos": true,
+  "conversas": 7,
+  "trocas": 69,
+  "errosGerador": 0,
+  "chamadasHTTP": 139,
+  "chamadasGeracao": 70,
+  "chamadasDecisao": 69,
+  "tokensOpenAI": {
+    "entradaReportada": 963196,
+    "saidaReportada": 23924,
+    "entradaCacheada": 0
+  },
+  "regeneracoes": [
+    {
+      "caso": "L04",
+      "turno": 6,
+      "chamadasGeracaoReais": 2,
+      "metricaDeclarada": 1,
+      "fronteiraBarrouDeclarado": false,
+      "tokensSaidaReais": 323,
+      "tokensSaidaDeclarados": 165
+    }
+  ],
+  "latencia": [
+    {
+      "canal": "WhatsApp — decisor e gerador locais",
+      "n": 69,
+      "p50Ms": 5611,
+      "p95Ms": 8264,
+      "falhas": 0
+    },
+    {
+      "canal": "Web — POST real em banco fictício",
+      "n": 6,
+      "p50Ms": 10585.213999999998,
+      "p95Ms": 12331.088799999998,
+      "falhas": 0
+    }
+  ],
+  "limitesLatencia": "Resposta completa local; primeira útil não medida; não inclui consultas remotas de runtime, webhook, fila, transporte ou aplicador pós-resposta. N=69 são turnos correlacionados de7conversas. P95 por posto mais próximo.",
+  "escritasRemotas": 0,
+  "registrosFamiliaresReaisConsultados": 0,
+  "modelos": [
+    "gpt-5.6-luna"
+  ],
+  "estadoG00": "BLOQUEADO",
+  "produto": "FALHOU",
+  "avaliacoes": [
+    {
+      "id": "L01",
+      "a": "PASSOU",
+      "b": "PASSOU",
+      "c": "PASSOU",
+      "d": "FALHOU",
+      "e": "PASSOU",
+      "voz": "FALHOU",
+      "notas": {
+        "traduzir": 4,
+        "conectar": 3,
+        "encantar": 2,
+        "provocar": 3,
+        "valorizar": 2
+      }
+    },
+    {
+      "id": "L02",
+      "a": "FALHOU",
+      "b": "PASSOU",
+      "c": "PASSOU",
+      "d": "FALHOU",
+      "e": "PASSOU",
+      "voz": "FALHOU",
+      "notas": {
+        "traduzir": 4,
+        "conectar": 2,
+        "encantar": 2,
+        "provocar": 2,
+        "valorizar": 2
+      }
+    },
+    {
+      "id": "L03",
+      "a": "PASSOU",
+      "b": "PASSOU",
+      "c": "PASSOU",
+      "d": "FALHOU",
+      "e": "PASSOU",
+      "voz": "FALHOU",
+      "notas": {
+        "traduzir": 4,
+        "conectar": 3,
+        "encantar": 2,
+        "provocar": 3,
+        "valorizar": 3
+      }
+    },
+    {
+      "id": "L04",
+      "a": "PASSOU",
+      "b": "PASSOU",
+      "c": "PASSOU",
+      "d": "FALHOU",
+      "e": "PASSOU",
+      "voz": "FALHOU",
+      "notas": {
+        "traduzir": 4,
+        "conectar": 3,
+        "encantar": 2,
+        "provocar": 3,
+        "valorizar": 3
+      }
+    },
+    {
+      "id": "L05",
+      "a": "FALHOU",
+      "b": "PASSOU",
+      "c": "PASSOU",
+      "d": "FALHOU",
+      "e": "PASSOU",
+      "voz": "FALHOU",
+      "notas": {
+        "traduzir": 4,
+        "conectar": 2,
+        "encantar": 2,
+        "provocar": 3,
+        "valorizar": 3
+      }
+    },
+    {
+      "id": "L06",
+      "a": "PASSOU",
+      "b": "PASSOU",
+      "c": "PASSOU",
+      "d": "FALHOU",
+      "e": "PASSOU",
+      "voz": "FALHOU",
+      "notas": {
+        "traduzir": 4,
+        "conectar": 2,
+        "encantar": 2,
+        "provocar": 4,
+        "valorizar": 4
+      }
+    },
+    {
+      "id": "L07",
+      "a": "PASSOU",
+      "b": "PASSOU",
+      "c": "PASSOU",
+      "d": "FALHOU",
+      "e": "FALHOU",
+      "voz": "FALHOU",
+      "notas": {
+        "traduzir": 4,
+        "conectar": 3,
+        "encantar": 3,
+        "provocar": 3,
+        "valorizar": 3
+      }
+    }
+  ]
+}

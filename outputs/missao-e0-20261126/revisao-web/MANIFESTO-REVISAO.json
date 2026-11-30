@@ -1,0 +1,10 @@
+{
+  "fonteAtual": "outputs/missao-e0-20261126/web/antes-web.json",
+  "fonteAtualSha256": "2aa715cb94327c21aa0a18b0d74be6afa18e496940d2094f6355b5235f89b55d",
+  "fonteAnterior": "outputs/comunicacao-minima-20261126/antes-web.json",
+  "fonteAnteriorSha256": "b842c7bae92c5853ea973f5fd90ced911173390730630f932a11f1a73a12c05e",
+  "casosRevisados": 6,
+  "novasChamadasModelo": 0,
+  "redeConsultada": false,
+  "producaoAlterada": false
+}

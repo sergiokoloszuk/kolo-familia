@@ -1,0 +1,58 @@
+{
+  "schema": "e1-oracle-manifest@1",
+  "date": "2026-11-27",
+  "createdAt": "2026-11-27T12:35:30.958Z",
+  "checkout": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+  "source": [
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\lib\\ayla\\estado-seguranca.ts",
+      "bytes": 13851,
+      "sha256": "10cb74cf9b3e5e5b555b29097b4ea340569067f168a9428538c0d4eb78434e0a"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\lib\\ayla\\orchestrator.ts",
+      "bytes": 331423,
+      "sha256": "af15f5256c2fc03f872436542f805e30035a7b6633bea59ea920a8a418050c7a"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\lib\\ayla\\seguranca-gate-inbound.test.ts",
+      "bytes": 7556,
+      "sha256": "e273a7fd196c376eea2a802cb9f9937012f225713f79fc1d3046b2a3ad6e3fca"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\apps\\web\\src\\lib\\ayla\\seguranca-sem-acesso.test.ts",
+      "bytes": 7203,
+      "sha256": "00723f427d7d4b5cdde99110e6d8cf208b082f2d3624846f680be0c99087dc45"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\e1-oraculos\\CORPUS-E1.json",
+      "bytes": 51081,
+      "sha256": "6aa3b990fcec1a6e357cfe95860b7be73dbc56fb8789922cfaa5740a704afb6b"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\e1-oraculos\\ORACULOS-E1.md",
+      "bytes": 11474,
+      "sha256": "415ccc43dc6e1dd1bb6b2e1871a720135a48d1c45c743b80015ebf96d40baeb5"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\e1-oraculos\\congelar-corpus.mjs",
+      "bytes": 10152,
+      "sha256": "f4470a123c41e7ca169677c34ee32bd80a7d641050c5ea8dfe9d9004b120a36f"
+    }
+  ],
+  "executed": {
+    "model": false,
+    "functionalTests": false,
+    "provider": false,
+    "network": false,
+    "production": false
+  },
+  "corpusCounts": {
+    "positive": 16,
+    "negative": 20,
+    "boundary": 8,
+    "total": 44
+  }
+}

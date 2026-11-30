@@ -1,0 +1,666 @@
+[
+  {
+    "kId": "K-BRI-01",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "3e81075b-f712-41d8-82c5-a3f16e4a6872",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-BRI-02",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "18b76d94-3fb6-49f3-8e64-e7146e6c67b9",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-BRI-03",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "3e81075b-f712-41d8-82c5-a3f16e4a6872",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-BRI-04",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "f12b6bba-79f0-4ad2-8e9c-9979a30c4763",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-BRI-05",
+    "destino": "enriquecer_existente",
+    "idOficial": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+    "idCandidato": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-BRI-06",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "5d99b399-4494-49c7-809e-6f0e06798f8f",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-BRI-07",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "18b76d94-3fb6-49f3-8e64-e7146e6c67b9",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-BRI-08",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "05c249db-d10b-4072-8a9d-1268ec1f3d29",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-BRI-09",
+    "destino": "enriquecer_existente",
+    "idOficial": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+    "idCandidato": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-BRI-10",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "b981c434-d489-4504-84ca-a1b6de308b28",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-BRI-11",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "5d99b399-4494-49c7-809e-6f0e06798f8f",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-BRI-12",
+    "destino": "enriquecer_existente",
+    "idOficial": "64f90e54-b620-474e-8ae8-d4788fa3d68e",
+    "idCandidato": "64f90e54-b620-474e-8ae8-d4788fa3d68e",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-COMP-01",
+    "destino": "ja_coberto",
+    "arquivo": "Core v12 + lib/conducao/diretrizes.ts",
+    "motivo": "Escuta e contexto são condução transversal; sem novo roteiro fixo de perguntas.",
+    "ativado": false
+  },
+  {
+    "kId": "K-COMP-02",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "62751ec6-616f-4058-8df7-3b9a0d1bec0b",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-COMP-03",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "cd3128a4-1220-4730-8188-6e06f86eded5",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-COMP-04",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "1f52aaa7-cbbc-4fa3-8e2b-fd3b7b1bfb0c",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-COMP-05",
+    "destino": "enriquecer_existente",
+    "idOficial": "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d",
+    "idCandidato": "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-COMP-06",
+    "destino": "enriquecer_existente",
+    "idOficial": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+    "idCandidato": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-COMP-07",
+    "destino": "enriquecer_existente",
+    "idOficial": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-COMP-08",
+    "destino": "enriquecer_existente",
+    "idOficial": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+    "idCandidato": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-COMP-09",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "fc81fb93-e6d4-4f14-8bbd-9186ae5a9e1a",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-CONV-01",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "0d264ca5-3cc0-448a-8672-6e00f18329e1",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-CONV-02",
+    "destino": "enriquecer_existente",
+    "idOficial": "552e5358-4eb6-4823-979b-f71014f6aec0",
+    "idCandidato": "552e5358-4eb6-4823-979b-f71014f6aec0",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-CONV-03",
+    "destino": "enriquecer_existente",
+    "idOficial": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-CONV-04",
+    "destino": "ja_coberto",
+    "arquivo": "lib/conducao/composicao.ts",
+    "motivo": "Valorizar fatos do contexto sem elogios inventados.",
+    "ativado": false
+  },
+  {
+    "kId": "K-CONV-05",
+    "destino": "ja_coberto",
+    "arquivo": "lib/conducao/diretrizes.ts",
+    "motivo": "Acolhimento e escolha conforme disponibilidade já pertencem à condução.",
+    "ativado": false
+  },
+  {
+    "kId": "K-CONV-06",
+    "destino": "ja_coberto",
+    "arquivo": "lib/conducao/fronteiras.ts + Core v12",
+    "motivo": "Linguagem e limites permanecem no dono existente.",
+    "ativado": false
+  },
+  {
+    "kId": "K-CONV-07",
+    "destino": "ja_coberto",
+    "arquivo": "lib/conducao/fronteiras.ts",
+    "motivo": "Sem promessas clínicas ou diagnóstico; nenhuma alteração do Core.",
+    "ativado": false
+  },
+  {
+    "kId": "K-CONV-08",
+    "destino": "ja_coberto",
+    "arquivo": "lib/onboarding/diagnostico.ts + lib/conducao/fronteiras.ts",
+    "motivo": "Hipótese e diagnóstico têm representação existente.",
+    "ativado": false
+  },
+  {
+    "kId": "K-CONV-09",
+    "destino": "ja_coberto",
+    "arquivo": "lib/conducao/formas.ts + PR167",
+    "motivo": "Blocos curtos no WhatsApp não significam orientação rasa ou limite artificial de profundidade.",
+    "ativado": false
+  },
+  {
+    "kId": "K-EST-01",
+    "destino": "enriquecer_existente",
+    "idOficial": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-EST-02",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "1f52aaa7-cbbc-4fa3-8e2b-fd3b7b1bfb0c",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-EST-03",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-EST-04",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-EST-05",
+    "destino": "enriquecer_existente",
+    "idOficial": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-EST-06",
+    "destino": "enriquecer_existente",
+    "idOficial": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-EST-07",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "1f52aaa7-cbbc-4fa3-8e2b-fd3b7b1bfb0c",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-EST-08",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "5d99b399-4494-49c7-809e-6f0e06798f8f",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-EST-09",
+    "destino": "enriquecer_existente",
+    "idOficial": "552e5358-4eb6-4823-979b-f71014f6aec0",
+    "idCandidato": "552e5358-4eb6-4823-979b-f71014f6aec0",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-EST-10",
+    "destino": "enriquecer_existente",
+    "idOficial": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+    "idCandidato": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-EST-11",
+    "destino": "enriquecer_existente",
+    "idOficial": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+    "idCandidato": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-EST-12",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "b981c434-d489-4504-84ca-a1b6de308b28",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-EST-13",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "05c249db-d10b-4072-8a9d-1268ec1f3d29",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-EST-14",
+    "destino": "enriquecer_existente",
+    "idOficial": "854864cc-4189-4e77-bb7e-89498ff70193",
+    "idCandidato": "854864cc-4189-4e77-bb7e-89498ff70193",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-EST-15",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "62751ec6-616f-4058-8df7-3b9a0d1bec0b",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-EST-16",
+    "destino": "enriquecer_existente",
+    "idOficial": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+    "idCandidato": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-EST-17",
+    "destino": "enriquecer_existente",
+    "idOficial": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+    "idCandidato": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-EST-18",
+    "destino": "enriquecer_existente",
+    "idOficial": "c33b7a5f-0d4d-4cce-8efb-3a721ca1a170",
+    "idCandidato": "c33b7a5f-0d4d-4cce-8efb-3a721ca1a170",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-EST-19",
+    "destino": "enriquecer_existente",
+    "idOficial": "8e723425-863e-4297-acc2-ef64b072d3fa",
+    "idCandidato": "8e723425-863e-4297-acc2-ef64b072d3fa",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-EST-20",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "efc19428-9549-4d1d-8ce0-debf174bc1ed",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-EST-21",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "efc19428-9549-4d1d-8ce0-debf174bc1ed",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-EST-22",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "9f6c65a9-6cc0-47e5-8279-358da2686863",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-EST-23",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "ecdf7270-af5a-4a65-87c2-29f948bec005",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-EST-24",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "66cfbe69-149e-4b66-898e-d5284095c0ea",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-EVO-01",
+    "destino": "ja_coberto",
+    "arquivo": "PR167/lib/plano-v51/dominio.ts",
+    "motivo": "Implementado no Plano candidato; integração WhatsApp pendente. Melhoria e confirmação explícita prevalecem sobre repetição obrigatória.",
+    "ativado": false
+  },
+  {
+    "kId": "K-EVO-02",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "fc81fb93-e6d4-4f14-8bbd-9186ae5a9e1a",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-EVO-03",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-EVO-04",
+    "destino": "ja_coberto",
+    "arquivo": "PR167/components/plano-v51/plano-v51.tsx",
+    "motivo": "Formulário e natureza do evento são domínio, não boa prática.",
+    "ativado": false
+  },
+  {
+    "kId": "K-EVO-05",
+    "destino": "ja_coberto",
+    "arquivo": "PR167/lib/plano-v51/dominio.ts",
+    "motivo": "Feedback separado já implementado na candidata; não é eficácia da estratégia.",
+    "ativado": false
+  },
+  {
+    "kId": "K-EVO-06",
+    "destino": "ja_coberto",
+    "arquivo": "PR167/lib/plano-v51/dominio.ts + PEND-248",
+    "motivo": "Estado do plano não comprova interrupção de envio no WhatsApp.",
+    "ativado": false
+  },
+  {
+    "kId": "K-REG-01",
+    "destino": "enriquecer_existente",
+    "idOficial": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-REG-02",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "b981c434-d489-4504-84ca-a1b6de308b28",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-REG-03",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-REG-04",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-REG-05",
+    "destino": "enriquecer_existente",
+    "idOficial": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+    "idCandidato": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-REG-06",
+    "destino": "ja_coberto",
+    "arquivo": "lib/conducao/fronteiras.ts",
+    "motivo": "Reutilizar a fronteira clínica/diagnóstica existente.",
+    "ativado": false
+  },
+  {
+    "kId": "K-REG-07",
+    "destino": "ja_coberto",
+    "arquivo": "Core v12 + lib/conducao/fronteiras.ts",
+    "motivo": "Sem marcas ou promessas; preservação de regra, não duplicação no Core.",
+    "ativado": false
+  },
+  {
+    "kId": "K-REG-08",
+    "destino": "enriquecer_existente",
+    "idOficial": "5df76c49-d18f-4f7c-8665-19dd3268a16e",
+    "idCandidato": "5df76c49-d18f-4f7c-8665-19dd3268a16e",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "ID conferido no snapshot; preservar faixas existentes."
+  },
+  {
+    "kId": "K-REG-09",
+    "destino": "ja_coberto",
+    "arquivo": "Core v12 + PR167 + G02",
+    "motivo": "Regra existe; uso/salvamento real exige prova G02 e não se corrige com outra BP.",
+    "ativado": false
+  },
+  {
+    "kId": "K-REG-10",
+    "destino": "ja_coberto",
+    "arquivo": "lib/conhecimento/recuperar.ts::blocoBoasPraticas",
+    "motivo": "Rastro interno separado da paráfrase enviada à família.",
+    "ativado": false
+  },
+  {
+    "kId": "K-REG-11",
+    "destino": "ja_coberto",
+    "arquivo": "lib/conhecimento/recuperar.ts::idadeElegivel + PEND-100",
+    "motivo": "Filtro existente parcial: idade ausente e contexto ainda exigem validação; não declarar pertinência garantida.",
+    "ativado": false
+  },
+  {
+    "kId": "K-SEG-01",
+    "destino": "nao_incorporar",
+    "arquivo": "revisao_humana",
+    "motivo": "Primeiros socorros e números novos bloqueados pela Karina. Proteções existentes são preservadas.",
+    "ativado": false
+  },
+  {
+    "kId": "K-SEG-02",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "45ea012c-4ded-4fb2-80ef-6fffa2cba8ec",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-SEG-03",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "45ea012c-4ded-4fb2-80ef-6fffa2cba8ec",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-SEG-04",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-SEG-05",
+    "destino": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+    "arquivo": "data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+    "coberturaBaseline": 372,
+    "nota": "Candidata no recorte disponível; a afirmação de 383 não foi comprovada. Conferir os 11 registros ausentes antes de importação real."
+  },
+  {
+    "kId": "K-SEG-06",
+    "destino": "nao_incorporar",
+    "arquivo": "revisao_humana",
+    "motivo": "Revisão explícita obrigatória; nenhum texto ou número incorporado.",
+    "ativado": false
+  },
+  {
+    "kId": "K-SEG-07",
+    "destino": "nao_incorporar",
+    "arquivo": "revisao_humana",
+    "motivo": "Revisão explícita obrigatória; nenhum texto ou número incorporado.",
+    "ativado": false
+  }
+]

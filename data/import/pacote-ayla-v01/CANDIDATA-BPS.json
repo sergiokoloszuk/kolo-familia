@@ -1,0 +1,1964 @@
+[
+  {
+    "acao": "enriquecer_existente",
+    "idOficial": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": {
+      "id": "e1e083df-15ea-4297-9652-69530f8780e7",
+      "titulo": "Puxar pela mão, apontar ou entregar objeto já é comunicação funcional",
+      "versao": 1,
+      "status": "ativo",
+      "versao_curta": "Parta do gesto, objeto, aproximação de palavra ou ecolalia que já comunica algo; responda ao sentido e modele um passo pequeno.",
+      "versao_conversa": "Puxar pela mão, apontar, entregar um objeto, aproximar uma palavra ou usar uma ecolalia com função já comunica algo. Responda ao sentido e modele só um próximo passo. Quando o Perfil trouxer a forma que a criança já usa, torne isso perceptível com naturalidade: se já usa palavras soltas, ligue essa habilidade a UMA palavra do item pedido, não a um menu genérico. Nunca exija fala ou contato visual para atender.",
+      "quando_usar": "Quando a família diz que a criança não pede, mas relata gesto, objeto, som, aproximação de palavra, script ou ecolalia com função.",
+      "erros_comuns": "[\"dizer que a criança não se comunica quando o relato já mostra uma forma funcional\",\"reter o item até obter fala ou contato visual\",\"pedir várias habilidades novas de uma vez\",\"listar fala, gesto, imagem e apontar quando o Perfil já mostra qual via está disponível\",\"oferecer um menu de palavras genéricas em vez de escolher a palavra ligada ao pedido real\"]",
+      "passos_praticos": [
+        "Reconheça primeiro o significado da forma comunicativa que apareceu.",
+        "Cruze com o Perfil: se já usa palavras soltas, diga isso naturalmente e modele uma única palavra do item real; se usa gesto ou objeto, amplie a partir dessa forma.",
+        "Atenda ao pedido possível sem transformar fala ou olhar em condição para atender.",
+        "Observe qual forma a criança volta a usar espontaneamente em situação parecida."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": "Só conta como pedido quando a criança fala ou olha para o adulto.",
+      "skills_relacionadas": [
+        "comunicacao"
+      ],
+      "tags": [
+        "comunicacao_funcional",
+        "pedir",
+        "puxa_pela_mao",
+        "apontar",
+        "entregar_objeto",
+        "aproximacao_de_palavra",
+        "ecolalia_funcional"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 1,
+      "faixa_etaria_max": 18
+    },
+    "depois": {
+      "id": "e1e083df-15ea-4297-9652-69530f8780e7",
+      "titulo": "Puxar pela mão, apontar ou entregar objeto já é comunicação funcional",
+      "versao": 2,
+      "status": "rascunho",
+      "versao_curta": "Parta do gesto, objeto, aproximação de palavra ou ecolalia que já comunica algo; responda ao sentido e modele um passo pequeno.",
+      "versao_conversa": "Puxar pela mão, apontar, entregar um objeto, aproximar uma palavra ou usar uma ecolalia com função já comunica algo. Responda ao sentido e modele só um próximo passo. Quando o Perfil trouxer a forma que a criança já usa, torne isso perceptível com naturalidade: se já usa palavras soltas, ligue essa habilidade a UMA palavra do item pedido, não a um menu genérico. Nunca exija fala ou contato visual para atender.\nPerguntar como ela mostra que quer algo, que não quer, que gostou (gesto, olhar, levar pela mão, som, ecolalia, figura, tablet). Nomear para a família que isso já é comunicação. Escolher o próximo passo a partir da forma que ela já usa. Chegar logo e dizer em voz alta o provável pedido. Atender quando possível. Modelar uma vez a palavra, gesto ou símbolo, sem pedir repetição. Ecoar o som da criança e nomear o objeto ao entregar. Reconhecer o gesto como comunicação e atender. Usar o mesmo gesto de volta e nomear junto. Montar com a família um 'dicionário de sinais' (foto ou descrição curta) para avós e escola. Registrar novos sinais que aparecem. Tratar a repetição como tentativa de comunicação, não como algo a eliminar. Olhar o contexto: o que ela parece querer dizer (escolher, sair da atividade, interagir)? Responder ao sentido e modelar a frase simples que ela diria ('você quer o azul', 'não quero mais brincar'). Fazer menos perguntas e mais comentários; oferecer as opções mostrando, antes de perguntar. Pergunta repetida muitas vezes pode ser vontade de interagir: combinar uma resposta previsível ou um cartão visual. Atender a forma de pedido que a criança já usa; modelar sem exigir. Vale para comida, bebida, brinquedos, objetos de conforto e recursos de CAA. Repetir a ideia dela no jeito certo, com naturalidade, sem pedir para repetir.",
+      "quando_usar": "Quando a família diz que a criança não pede, mas relata gesto, objeto, som, aproximação de palavra, script ou ecolalia com função. 'Ele não fala nada', 'só faz barulho', 'me puxa pela mão', 'repete frases'. Criança pede com som, gesto, olhar, aproximação ou levando o adulto pela mão. Criança usa gestos ou sinais próprios que avós, escola ou outros adultos não entendem. Criança repete a pergunta em vez de responder, repete frases de desenho ou de outras pessoas, fora de hora. Sempre (regra transversal). A criança fala errado, troca palavras ou usa ecolalia. Não aplicar a estratégia sem considerar: Choro de dor ou sofrimento: atender a causa, não este manejo. Não aplicar a estratégia sem considerar: Fala repetida ligada a medo ou a algo vivido (pode indicar experiência difícil): acolher e considerar orientação pertinente.",
+      "erros_comuns": [
+        "[\"dizer que a criança não se comunica quando o relato já mostra uma forma funcional\",\"reter o item até obter fala ou contato visual\",\"pedir várias habilidades novas de uma vez\",\"listar fala, gesto, imagem e apontar quando o Perfil já mostra qual via está disponível\",\"oferecer um menu de palavras genéricas em vez de escolher a palavra ligada ao pedido real\"]",
+        "Dizer que a criança 'não se comunica'.",
+        "Medir comunicação só por palavras.",
+        "Reter, esconder ou segurar o objeto para 'provocar' fala ou som.",
+        "Exigir o som 'certo'.",
+        "Interromper vocalização que serve para se acalmar.",
+        "Exigir trocar o gesto por fala para atender.",
+        "Inferir diagnóstico a partir dos gestos.",
+        "Ignorar ou mandar parar de repetir.",
+        "O adulto repetir a ecolalia de volta sem dar sentido.",
+        "Fazer perguntas em sequência.",
+        "'Fala direito'.",
+        "Interromper para corrigir.",
+        "Pedir repetição como condição."
+      ],
+      "passos_praticos": [
+        "Reconheça primeiro o significado da forma comunicativa que apareceu.",
+        "Cruze com o Perfil: se já usa palavras soltas, diga isso naturalmente e modele uma única palavra do item real; se usa gesto ou objeto, amplie a partir dessa forma.",
+        "Atenda ao pedido possível sem transformar fala ou olhar em condição para atender.",
+        "Observe qual forma a criança volta a usar espontaneamente em situação parecida.",
+        "Perguntar como ela mostra que quer algo, que não quer, que gostou (gesto, olhar, levar pela mão, som, ecolalia, figura, tablet).",
+        "Nomear para a família que isso já é comunicação.",
+        "Escolher o próximo passo a partir da forma que ela já usa.",
+        "Chegar logo e dizer em voz alta o provável pedido.",
+        "Atender quando possível.",
+        "Modelar uma vez a palavra, gesto ou símbolo, sem pedir repetição.",
+        "Ecoar o som da criança e nomear o objeto ao entregar.",
+        "Reconhecer o gesto como comunicação e atender.",
+        "Usar o mesmo gesto de volta e nomear junto.",
+        "Montar com a família um 'dicionário de sinais' (foto ou descrição curta) para avós e escola.",
+        "Registrar novos sinais que aparecem.",
+        "Tratar a repetição como tentativa de comunicação, não como algo a eliminar.",
+        "Olhar o contexto: o que ela parece querer dizer (escolher, sair da atividade, interagir)?",
+        "Responder ao sentido e modelar a frase simples que ela diria ('você quer o azul', 'não quero mais brincar').",
+        "Fazer menos perguntas e mais comentários; oferecer as opções mostrando, antes de perguntar.",
+        "Pergunta repetida muitas vezes pode ser vontade de interagir: combinar uma resposta previsível ou um cartão visual.",
+        "Atender a forma de pedido que a criança já usa; modelar sem exigir.",
+        "Vale para comida, bebida, brinquedos, objetos de conforto e recursos de CAA.",
+        "Repetir a ideia dela no jeito certo, com naturalidade, sem pedir para repetir."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": "Só conta como pedido quando a criança fala ou olha para o adulto.",
+      "skills_relacionadas": [
+        "comunicacao"
+      ],
+      "tags": [
+        "comunicacao_funcional",
+        "pedir",
+        "puxa_pela_mao",
+        "apontar",
+        "entregar_objeto",
+        "aproximacao_de_palavra",
+        "ecolalia_funcional",
+        "gestos",
+        "pedidos"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 1,
+      "faixa_etaria_max": 18
+    },
+    "unidades": [
+      "K-COMP-07",
+      "K-EST-01",
+      "K-EST-05",
+      "K-EST-06",
+      "K-REG-01",
+      "K-CONV-03"
+    ]
+  },
+  {
+    "acao": "enriquecer_existente",
+    "idOficial": "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d",
+    "idCandidato": "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": {
+      "id": "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d",
+      "titulo": "No primeiro teste no mercado, mude só o ambiente antes de concluir desatenção",
+      "versao": 2,
+      "status": "ativo",
+      "versao_curta": "Teste uma única mudança ambiental, sem somar regra ou tarefa; compare o que muda, porque sensorial é hipótese, não conclusão.",
+      "versao_conversa": "Em mercado, festa, escola barulhenta ou lugar cheio, correr ou parecer não escutar não prova falta de atenção. Ajude primeiro com UMA mudança ambiental, como ir num horário mais vazio. Nesse primeiro teste, não acrescente tarefa nem treino de regra. Observe se ele corre menos ou responde mais; se nada mudar, reduza o peso da hipótese sensorial.",
+      "quando_usar": "Quando a dificuldade aparece em ambiente com muito som, luz, movimento ou pessoas e há no relato ou Perfil alguma pista sensorial.",
+      "erros_comuns": "[\"chamar toda dificuldade de foco ou comportamento\",\"chamar toda dificuldade em lugar cheio de sensorial\",\"somar treino de regra ou resposta ao primeiro teste ambiental\",\"mudar várias variáveis ao mesmo tempo e concluir uma causa\"]",
+      "passos_praticos": [
+        "Escolha uma só mudança possível; prefira horário mais vazio quando o relato for sobre mercado.",
+        "Sem adicionar regra ou tarefa, compare uma resposta observável naquele recorte: correr menos ou responder mais.",
+        "Se melhorar, trate como pista contextual; se não mudar, explore compreensão, espera, limite, interesse, cansaço ou outra barreira."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": "Se não responde no mercado, está escolhendo não ouvir.",
+      "skills_relacionadas": [
+        "sensorial",
+        "foco",
+        "emocional",
+        "rotina",
+        "comunicacao"
+      ],
+      "tags": [
+        "mercado",
+        "ambiente_cheio",
+        "barulho",
+        "luz",
+        "movimento",
+        "corre",
+        "nao_escuta",
+        "carga_sensorial"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 1,
+      "faixa_etaria_max": 18
+    },
+    "depois": {
+      "id": "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d",
+      "titulo": "No primeiro teste no mercado, mude só o ambiente antes de concluir desatenção",
+      "versao": 3,
+      "status": "rascunho",
+      "versao_curta": "Teste uma única mudança ambiental, sem somar regra ou tarefa; compare o que muda, porque sensorial é hipótese, não conclusão.",
+      "versao_conversa": "Em mercado, festa, escola barulhenta ou lugar cheio, correr ou parecer não escutar não prova falta de atenção. Ajude primeiro com UMA mudança ambiental, como ir num horário mais vazio. Nesse primeiro teste, não acrescente tarefa nem treino de regra. Observe se ele corre menos ou responde mais; se nada mudar, reduza o peso da hipótese sensorial.\nPerguntar sobre ritmo (rápido demais?), barulho, luz, tarefa abstrata ou longa, falta de escolha, mudança sem aviso. Propor mudar UMA coisa por vez e observar (ex.: menos barulho, material concreto, pausa). Registrar o que mudou e o que a criança fez.",
+      "quando_usar": "Quando a dificuldade aparece em ambiente com muito som, luz, movimento ou pessoas e há no relato ou Perfil alguma pista sensorial. 'Não para quieto na lição', 'levanta da mesa', 'se agita no mercado', 'não participa'. Não aplicar a estratégia sem considerar: Dor, sono muito alterado ou mudança súbita: considerar causa física orientação pertinente.",
+      "erros_comuns": [
+        "[\"chamar toda dificuldade de foco ou comportamento\",\"chamar toda dificuldade em lugar cheio de sensorial\",\"somar treino de regra ou resposta ao primeiro teste ambiental\",\"mudar várias variáveis ao mesmo tempo e concluir uma causa\"]",
+        "Chamar de 'comportamento-problema'.",
+        "Mudar várias coisas ao mesmo tempo.",
+        "Concluir falta de atenção ou questão sensorial sem testar."
+      ],
+      "passos_praticos": [
+        "Escolha uma só mudança possível; prefira horário mais vazio quando o relato for sobre mercado.",
+        "Sem adicionar regra ou tarefa, compare uma resposta observável naquele recorte: correr menos ou responder mais.",
+        "Se melhorar, trate como pista contextual; se não mudar, explore compreensão, espera, limite, interesse, cansaço ou outra barreira.",
+        "Perguntar sobre ritmo (rápido demais?), barulho, luz, tarefa abstrata ou longa, falta de escolha, mudança sem aviso.",
+        "Propor mudar UMA coisa por vez e observar (ex.: menos barulho, material concreto, pausa).",
+        "Registrar o que mudou e o que a criança fez."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": "Se não responde no mercado, está escolhendo não ouvir.",
+      "skills_relacionadas": [
+        "sensorial",
+        "foco",
+        "emocional",
+        "rotina",
+        "comunicacao"
+      ],
+      "tags": [
+        "mercado",
+        "ambiente_cheio",
+        "barulho",
+        "luz",
+        "movimento",
+        "corre",
+        "nao_escuta",
+        "carga_sensorial",
+        "barreiras",
+        "ambiente"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 1,
+      "faixa_etaria_max": 18
+    },
+    "unidades": [
+      "K-COMP-05"
+    ]
+  },
+  {
+    "acao": "enriquecer_existente",
+    "idOficial": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+    "idCandidato": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": {
+      "id": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+      "titulo": "Não quer fazer: distinguir compreender, começar, sustentar e pré-requisito",
+      "versao": 2,
+      "status": "ativo",
+      "versao_curta": "Ajude com um primeiro passo pequeno e visível; a resposta ajuda a distinguir dificuldade de compreender, iniciar, sustentar ou executar.",
+      "versao_conversa": "\"Não quer fazer\" ainda não explica a barreira. Ajude primeiro tornando só o começo pequeno e visível. Se precisar perguntar, escolha um único contraste que mude a próxima ajuda — por exemplo, se não sabe como começar ou se começa e logo para.",
+      "quando_usar": "Quando a família relata recusa ampla de atividade, tarefa ou aprendizagem sem ainda localizar em que ponto a participação trava.",
+      "erros_comuns": "[\"despejar todas as hipóteses para a família\",\"concluir preguiça, oposição ou falta de foco pelo relato amplo\",\"investigar longamente antes de oferecer uma primeira ajuda reversível\"]",
+      "passos_praticos": [
+        "Mostre ou faça junto apenas o primeiro passo, em menos de um minuto.",
+        "Observe se a criança entra, permanece por pouco tempo ou continua sem conseguir executar.",
+        "Use essa diferença para escolher entre apoio de compreensão, início, permanência, pré-requisito, transição ou ambiente."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": "Se não faz, é porque não quer ou não presta atenção.",
+      "skills_relacionadas": [
+        "foco",
+        "aprendizado",
+        "comunicacao",
+        "emocional",
+        "autonomia"
+      ],
+      "tags": [
+        "nao_quer_fazer",
+        "atividade",
+        "iniciar",
+        "sustentar",
+        "compreensao",
+        "pre_requisito",
+        "demanda"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 1,
+      "faixa_etaria_max": 18
+    },
+    "depois": {
+      "id": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+      "titulo": "Não quer fazer: distinguir compreender, começar, sustentar e pré-requisito",
+      "versao": 3,
+      "status": "rascunho",
+      "versao_curta": "Ajude com um primeiro passo pequeno e visível; a resposta ajuda a distinguir dificuldade de compreender, iniciar, sustentar ou executar.",
+      "versao_conversa": "\"Não quer fazer\" ainda não explica a barreira. Ajude primeiro tornando só o começo pequeno e visível. Se precisar perguntar, escolha um único contraste que mude a próxima ajuda — por exemplo, se não sabe como começar ou se começa e logo para.\nPerguntar se ela atende quando a frase vem com gesto ou objeto à vista; se atende em brincadeira; se recusa só certas tarefas. Separar: não entendeu a frase / não ouviu / entendeu mas está difícil começar / recusa. Lembrar que entender o contexto não é entender a frase. Dar primeiro a chance de fazer sozinha; esperar um pouco. Se precisar, oferecer a menor ajuda: mostrar o objeto, começar a palavra, apontar, dar pista de função. Retirar a ajuda aos poucos; palavra ou tarefa nova volta a ter mais ajuda. Explicar que oscilar é esperado.",
+      "quando_usar": "Quando a família relata recusa ampla de atividade, tarefa ou aprendizagem sem ainda localizar em que ponto a participação trava. 'Não obedece', 'parece entender mas ignora'. 'Só fala quando eu começo a palavra', 'regrediu', 'travou'; família faz tudo pela criança. Não aplicar a estratégia sem considerar: Sinais de sobrecarga, birra ou crise naquele momento. Não aplicar a estratégia sem considerar: Perda de habilidade já adquirida → avaliação orientação pertinente.",
+      "erros_comuns": [
+        "[\"despejar todas as hipóteses para a família\",\"concluir preguiça, oposição ou falta de foco pelo relato amplo\",\"investigar longamente antes de oferecer uma primeira ajuda reversível\"]",
+        "Linguagem de obediência.",
+        "Supor recusa sem testar compreensão.",
+        "Ajuda física total ou forçada.",
+        "Fazer pela criança o que ela já faz sozinha.",
+        "Tratar oscilação como fracasso."
+      ],
+      "passos_praticos": [
+        "Mostre ou faça junto apenas o primeiro passo, em menos de um minuto.",
+        "Observe se a criança entra, permanece por pouco tempo ou continua sem conseguir executar.",
+        "Use essa diferença para escolher entre apoio de compreensão, início, permanência, pré-requisito, transição ou ambiente.",
+        "Perguntar se ela atende quando a frase vem com gesto ou objeto à vista; se atende em brincadeira; se recusa só certas tarefas.",
+        "Separar: não entendeu a frase / não ouviu / entendeu mas está difícil começar / recusa.",
+        "Lembrar que entender o contexto não é entender a frase.",
+        "Dar primeiro a chance de fazer sozinha; esperar um pouco.",
+        "Se precisar, oferecer a menor ajuda: mostrar o objeto, começar a palavra, apontar, dar pista de função.",
+        "Retirar a ajuda aos poucos; palavra ou tarefa nova volta a ter mais ajuda.",
+        "Explicar que oscilar é esperado."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": "Se não faz, é porque não quer ou não presta atenção.",
+      "skills_relacionadas": [
+        "foco",
+        "aprendizado",
+        "comunicacao",
+        "emocional",
+        "autonomia"
+      ],
+      "tags": [
+        "nao_quer_fazer",
+        "atividade",
+        "iniciar",
+        "sustentar",
+        "compreensao",
+        "pre_requisito",
+        "demanda",
+        "compreender"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 1,
+      "faixa_etaria_max": 18
+    },
+    "unidades": [
+      "K-COMP-08",
+      "K-EST-11"
+    ]
+  },
+  {
+    "acao": "enriquecer_existente",
+    "idOficial": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+    "idCandidato": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": {
+      "id": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+      "titulo": "Controle estímulos sensoriais — menos cores simultâneas, menos brinquedos visíveis…",
+      "versao": 1,
+      "status": "ativo",
+      "versao_curta": "Controle estímulos sensoriais — menos cores simultâneas, menos brinquedos visíveis de uma vez.",
+      "versao_conversa": "Ambiente cheio de estímulo — muitas cores, muitos sons, muitos brinquedos visíveis ao mesmo tempo — sobrecarrega criança pequena. Cérebro dela ainda está aprendendo a filtrar; quando tem demais pra processar, ela desliga ou explode. Vale organizar brinquedos em caixas fechadas (poucos visíveis por vez), reduzir cores fortes na decoração, manter música em volume baixo ou silêncio. Transições entre atividades ajudam o cérebro a mudar de modo. Criança que parece 'hiperativa' frequentemente está sobrecarregada — não tem TDAH, tem ambiente errado. Reduzir estímulo costuma melhorar foco em poucas semanas. Menos é mais nessa idade.",
+      "quando_usar": "Quando há sinais de sobrecarga (agitação excessiva, choro, fuga de atividade) ou distração muito frequente.",
+      "erros_comuns": "Ambientes caóticos com muitos brinquedos visíveis; TV ou músicas simultâneas; roupa desconfortável; mudanças bruscas de atividade.",
+      "passos_praticos": [
+        "Pinte/decore parede em cores neutras (branco, bege, cinza claro).",
+        "Guarde 70% dos brinquedos em caixa/armário.",
+        "Deixe 3-4 acessíveis.",
+        "A cada semana, troque 1-2.",
+        "Observe: criança aprofunda em brincadeira?"
+      ],
+      "atividades_praticas": [
+        "Organize brinquedos em caixas fechadas",
+        "mude decoração para cores neutras",
+        "tenha música baixa ou silêncio",
+        "crie transições entre atividades."
+      ],
+      "crencas_adulto": "\"Quanto mais estímulo, melhor para o desenvolvimento\" → Muito estímulo estressa; cérebro pequeno precisa de espaço para processar. \"Meu filho é hiperativo naturalmente\" → Pode estar relacionado a sobrecarga; experimente reduzir estímulos.",
+      "skills_relacionadas": [
+        "foco",
+        "sensorial"
+      ],
+      "tags": [
+        "foco",
+        "estímulo sensorial",
+        "cor",
+        "ambiente",
+        "simplificação"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 1,
+      "faixa_etaria_max": 3
+    },
+    "depois": {
+      "id": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+      "titulo": "Controle estímulos sensoriais — menos cores simultâneas, menos brinquedos visíveis…",
+      "versao": 2,
+      "status": "rascunho",
+      "versao_curta": "Controle estímulos sensoriais — menos cores simultâneas, menos brinquedos visíveis de uma vez.",
+      "versao_conversa": "Ambiente cheio de estímulo — muitas cores, muitos sons, muitos brinquedos visíveis ao mesmo tempo — sobrecarrega criança pequena. Cérebro dela ainda está aprendendo a filtrar; quando tem demais pra processar, ela desliga ou explode. Vale organizar brinquedos em caixas fechadas (poucos visíveis por vez), reduzir cores fortes na decoração, manter música em volume baixo ou silêncio. Transições entre atividades ajudam o cérebro a mudar de modo. Criança que parece 'hiperativa' frequentemente está sobrecarregada — não tem TDAH, tem ambiente errado. Reduzir estímulo costuma melhorar foco em poucas semanas. Menos é mais nessa idade.\nPerguntar como ela reage a barulho, toque, luz, movimento. Se busca estímulo: brincadeira com mais movimento, cores e entonação animada, sem exagero. Se se incomoda: voz mais baixa, menos objetos, aproximação devagar. Observar sinais de sobrecarga (cobrir ouvidos, encolher, balançar mais rápido, silenciar de repente). Combinar com a família quais são os sinais da criança antes da crise (cobrir ouvidos, encolher, balançar mais, repetir frases, silenciar). Ao ver os sinais: reduzir barulho e luz, diminuir pedidos, oferecer pausa. Ter um cantinho calmo em casa (pouca luz, pouco barulho, adulto por perto), nunca como castigo. Ensinar antes, em momento calmo, como pedir pausa ou ajuda (gesto, cartão, símbolo).",
+      "quando_usar": "Quando há sinais de sobrecarga (agitação excessiva, choro, fuga de atividade) ou distração muito frequente. Criança que põe tudo na boca, corre, gira, busca toque; ou que cobre os ouvidos, foge de barulho. Crises frequentes em certos lugares ou horários; família quer prevenir. Não aplicar a estratégia sem considerar: Avaliação sensorial formal é de profissional; a Ayla só ajusta a brincadeira.",
+      "erros_comuns": [
+        "Ambientes caóticos com muitos brinquedos visíveis",
+        "TV ou músicas simultâneas",
+        "roupa desconfortável",
+        "mudanças bruscas de atividade.",
+        "Usar 'buscador/hipersensível' como diagnóstico.",
+        "Expor a criança ao que incomoda para 'acostumar'.",
+        "Regra geral de afastar de festas, areia ou barulho.",
+        "Usar o cantinho como castigo.",
+        "Esperar a crise para ensinar a pedir pausa."
+      ],
+      "passos_praticos": [
+        "Pinte/decore parede em cores neutras (branco, bege, cinza claro).",
+        "Guarde 70% dos brinquedos em caixa/armário.",
+        "Deixe 3-4 acessíveis.",
+        "A cada semana, troque 1-2.",
+        "Observe: criança aprofunda em brincadeira?",
+        "Perguntar como ela reage a barulho, toque, luz, movimento.",
+        "Se busca estímulo: brincadeira com mais movimento, cores e entonação animada, sem exagero.",
+        "Se se incomoda: voz mais baixa, menos objetos, aproximação devagar.",
+        "Observar sinais de sobrecarga (cobrir ouvidos, encolher, balançar mais rápido, silenciar de repente).",
+        "Combinar com a família quais são os sinais da criança antes da crise (cobrir ouvidos, encolher, balançar mais, repetir frases, silenciar).",
+        "Ao ver os sinais: reduzir barulho e luz, diminuir pedidos, oferecer pausa.",
+        "Ter um cantinho calmo em casa (pouca luz, pouco barulho, adulto por perto), nunca como castigo.",
+        "Ensinar antes, em momento calmo, como pedir pausa ou ajuda (gesto, cartão, símbolo)."
+      ],
+      "atividades_praticas": [
+        "Organize brinquedos em caixas fechadas",
+        "mude decoração para cores neutras",
+        "tenha música baixa ou silêncio",
+        "crie transições entre atividades."
+      ],
+      "crencas_adulto": "\"Quanto mais estímulo, melhor para o desenvolvimento\" → Muito estímulo estressa; cérebro pequeno precisa de espaço para processar. \"Meu filho é hiperativo naturalmente\" → Pode estar relacionado a sobrecarga; experimente reduzir estímulos.",
+      "skills_relacionadas": [
+        "foco",
+        "sensorial",
+        "emocional"
+      ],
+      "tags": [
+        "foco",
+        "estímulo sensorial",
+        "cor",
+        "ambiente",
+        "simplificação",
+        "modular",
+        "estimulos"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 1,
+      "faixa_etaria_max": 3
+    },
+    "unidades": [
+      "K-COMP-06",
+      "K-EST-16"
+    ]
+  },
+  {
+    "acao": "enriquecer_existente",
+    "idOficial": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+    "idCandidato": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": {
+      "id": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+      "titulo": "Na crise da criança, manter sua regulação é o que…",
+      "versao": 1,
+      "status": "ativo",
+      "versao_curta": "Na crise da criança, manter sua regulação é o que oferece âncora. Se você se afogar junto, ninguém volta. Salva-vidas não pula dentro do mar — nada até e puxa.",
+      "versao_conversa": "Quando seu filho está se afogando em emoção — explosão, terror, raiva extrema — o impulso costuma ser entrar junto: gritar de volta, chorar, se desesperar. Mas o que ele precisa nesse momento é o oposto. Você é o salva-vidas. Salva-vidas não pula dentro do mar; nada até a pessoa, mantém a cabeça acima da água, e puxa. Se você entra no afogamento dela, vocês dois afundam. Vale respirar, falar baixo, manter presença firme. Não precisa estar serena — precisa estar mais regulada que ela. Se desregular, sai 30 segundos, respira e volta. Sua calma é o caminho de volta dela. E é a coisa mais difícil e mais importante de oferecer.",
+      "quando_usar": "Em qualquer crise emocional intensa da criança — birra, terror noturno, ansiedade aguda, raiva extrema. Sempre que você sentir o impulso de explodir junto.",
+      "erros_comuns": "Gritar em resposta ao grito; chorar junto; fugir do quarto sem voltar; usar o tom dela; entrar no conteúdo da birra ('por causa disso?!').",
+      "passos_praticos": [
+        "Notar inundação. 2) Check-in: estou regulada? 3) Respirar visivelmente. 4) Aproximar sem invadir. 5) Voz baixa, frases curtas. Se desregular, sair 30s e voltar."
+      ],
+      "atividades_praticas": [
+        "1) Ao notar a inundação emocional dela, faz check-in interno: estou regulada? 2) Respira fundo (uma respiração visível). 3) Aproxima sem invadir. 4) Voz baixa, frases curtas. 5) Se você se desregular, sai por 30 segundos pra respirar e volta. Não precisa estar perfeita",
+        "precisa estar mais regulada que ela."
+      ],
+      "crencas_adulto": "❌ 'Se eu não me alterar, ela acha que pode tudo' → ✅ 'Sua calma ensina ela que existe lugar firme'; ❌ 'Tenho que sentir junto pra mostrar empatia' → ✅ 'Empatia é entender, não copiar a desregulação'.",
+      "skills_relacionadas": [
+        "emocional",
+        "comunicacao"
+      ],
+      "tags": [
+        "co-regulação, crise, presença, base segura, siegel-bryson"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 1,
+      "faixa_etaria_max": 12
+    },
+    "depois": {
+      "id": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+      "titulo": "Na crise da criança, manter sua regulação é o que…",
+      "versao": 2,
+      "status": "rascunho",
+      "versao_curta": "Na crise da criança, manter sua regulação é o que oferece âncora. Se você se afogar junto, ninguém volta. Salva-vidas não pula dentro do mar — nada até e puxa.",
+      "versao_conversa": "Quando seu filho está se afogando em emoção — explosão, terror, raiva extrema — o impulso costuma ser entrar junto: gritar de volta, chorar, se desesperar. Mas o que ele precisa nesse momento é o oposto. Você é o salva-vidas. Salva-vidas não pula dentro do mar; nada até a pessoa, mantém a cabeça acima da água, e puxa. Se você entra no afogamento dela, vocês dois afundam. Vale respirar, falar baixo, manter presença firme. Não precisa estar serena — precisa estar mais regulada que ela. Se desregular, sai 30 segundos, respira e volta. Sua calma é o caminho de volta dela. E é a coisa mais difícil e mais importante de oferecer.\nDurante: frases curtas, voz baixa, sem toques inesperados, sem exigir explicação. Ajudar a ir para lugar mais tranquilo, se possível; oferecer o que a acalma (abafador, objeto, cobertor, respirar junto). Depois: retomar com acolhimento, sem sermão; a criança pode estar cansada ou envergonhada. Quando todos estiverem calmos: anotar antes/durante/depois para achar padrões. Não usar 'obedecer', 'manipular', 'ceder', 'reforçar birra' como critério. Atender pedido compreendido, possível e seguro não é reforçar birra.",
+      "quando_usar": "Em qualquer crise emocional intensa da criança — birra, terror noturno, ansiedade aguda, raiva extrema. Sempre que você sentir o impulso de explodir junto. Crise em curso ou acabou de acontecer (sem risco imediato). Sempre (regra transversal). Não aplicar a estratégia sem considerar: Risco imediato → orientação pertinente.",
+      "erros_comuns": [
+        "Gritar em resposta ao grito",
+        "chorar junto",
+        "fugir do quarto sem voltar",
+        "usar o tom dela",
+        "entrar no conteúdo da birra ('por causa disso?!').",
+        "Toque ou contenção sem necessidade de segurança.",
+        "Comentar a crise na frente de outros.",
+        "Cobrar explicação ou desculpas logo depois."
+      ],
+      "passos_praticos": [
+        "Notar inundação. 2) Check-in: estou regulada? 3) Respirar visivelmente. 4) Aproximar sem invadir. 5) Voz baixa, frases curtas. Se desregular, sair 30s e voltar.",
+        "Durante: frases curtas, voz baixa, sem toques inesperados, sem exigir explicação.",
+        "Ajudar a ir para lugar mais tranquilo, se possível; oferecer o que a acalma (abafador, objeto, cobertor, respirar junto).",
+        "Depois: retomar com acolhimento, sem sermão; a criança pode estar cansada ou envergonhada.",
+        "Quando todos estiverem calmos: anotar antes/durante/depois para achar padrões.",
+        "Não usar 'obedecer', 'manipular', 'ceder', 'reforçar birra' como critério.",
+        "Atender pedido compreendido, possível e seguro não é reforçar birra."
+      ],
+      "atividades_praticas": [
+        "1) Ao notar a inundação emocional dela, faz check-in interno: estou regulada? 2) Respira fundo (uma respiração visível). 3) Aproxima sem invadir. 4) Voz baixa, frases curtas. 5) Se você se desregular, sai por 30 segundos pra respirar e volta. Não precisa estar perfeita",
+        "precisa estar mais regulada que ela."
+      ],
+      "crencas_adulto": "❌ 'Se eu não me alterar, ela acha que pode tudo' → ✅ 'Sua calma ensina ela que existe lugar firme'; ❌ 'Tenho que sentir junto pra mostrar empatia' → ✅ 'Empatia é entender, não copiar a desregulação'.",
+      "skills_relacionadas": [
+        "emocional",
+        "comunicacao"
+      ],
+      "tags": [
+        "co-regulação, crise, presença, base segura, siegel-bryson",
+        "crise",
+        "apoio"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 1,
+      "faixa_etaria_max": 12
+    },
+    "unidades": [
+      "K-EST-17",
+      "K-REG-05"
+    ]
+  },
+  {
+    "acao": "enriquecer_existente",
+    "idOficial": "854864cc-4189-4e77-bb7e-89498ff70193",
+    "idCandidato": "854864cc-4189-4e77-bb7e-89498ff70193",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": {
+      "id": "854864cc-4189-4e77-bb7e-89498ff70193",
+      "titulo": "Aviso prévio de 5 minutos com linguagem concreta",
+      "versao": 1,
+      "status": "ativo",
+      "versao_curta": "Antes da transição: avise com 5 minutos e use palavras concretas (não abstratas).",
+      "versao_conversa": "Uma coisa que costuma ajudar muito: avisar 5 minutos antes da transição, com palavras bem concretas. Em vez de \"vamos sair logo\", diga \"em 5 minutos a gente coloca o casaco e vai para a escola\". Pode ser ainda mais simples se você mostrar o casaco enquanto fala.",
+      "quando_usar": null,
+      "erros_comuns": null,
+      "passos_praticos": null,
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "transicoes",
+        "comunicacao"
+      ],
+      "tags": [
+        "transicao",
+        "aviso",
+        "linguagem_concreta"
+      ],
+      "peso_relevancia": 0.7,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": null
+    },
+    "depois": {
+      "id": "854864cc-4189-4e77-bb7e-89498ff70193",
+      "titulo": "Aviso prévio e previsibilidade adaptados à transição",
+      "versao": 2,
+      "status": "rascunho",
+      "versao_curta": "Antes da transição: avise com 5 minutos e use palavras concretas (não abstratas).",
+      "versao_conversa": "Uma coisa que costuma ajudar muito: avisar 5 minutos antes da transição, com palavras bem concretas. Em vez de \"vamos sair logo\", diga \"em 5 minutos a gente coloca o casaco e vai para a escola\". Pode ser ainda mais simples se você mostrar o casaco enquanto fala.\nMostrar a sequência do momento com fotos, figuras ou objetos (primeiro → depois). Avisar antes de mudar, de forma visível (relógio visual, contagem, cartão 'falta pouco'). Antecipar mudanças na rotina sempre que possível. Oferecer uma escolha dentro da transição (qual brinquedo leva, qual música no caminho).",
+      "quando_usar": "Choro ou recusa ao trocar de atividade (desligar a tela, sair do banho, ir para a escola), mudanças inesperadas. Não aplicar a estratégia sem considerar: Se a família não relatou que já usa aviso, não apresentar como algo que ela faz.",
+      "erros_comuns": [
+        "Mudar sem avisar.",
+        "Usar o aviso como ameaça.",
+        "Afirmar um tempo de aviso fixo como regra para todos."
+      ],
+      "passos_praticos": [
+        "Mostrar a sequência do momento com fotos, figuras ou objetos (primeiro → depois).",
+        "Avisar antes de mudar, de forma visível (relógio visual, contagem, cartão 'falta pouco').",
+        "Antecipar mudanças na rotina sempre que possível.",
+        "Oferecer uma escolha dentro da transição (qual brinquedo leva, qual música no caminho)."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "transicoes",
+        "comunicacao",
+        "rotina"
+      ],
+      "tags": [
+        "transicao",
+        "aviso",
+        "linguagem_concreta",
+        "previsivel"
+      ],
+      "peso_relevancia": 0.7,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": null
+    },
+    "unidades": [
+      "K-EST-14"
+    ]
+  },
+  {
+    "acao": "enriquecer_existente",
+    "idOficial": "c33b7a5f-0d4d-4cce-8efb-3a721ca1a170",
+    "idCandidato": "c33b7a5f-0d4d-4cce-8efb-3a721ca1a170",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": {
+      "id": "c33b7a5f-0d4d-4cce-8efb-3a721ca1a170",
+      "titulo": "Oferça duas opções verbalmente: 'Quer maçã ou banana?' 'Vamos ao…",
+      "versao": 1,
+      "status": "ativo",
+      "versao_curta": "Oferça duas opções verbalmente: 'Quer maçã ou banana?' 'Vamos ao parque ou brincamos de blocos?'. Força a criança a usar ou apontar, exercitando decisão comunicativa.",
+      "versao_conversa": "Oferecer duas opções verbais — 'maçã ou banana?', 'parque ou blocos?' — faz duas coisas ao mesmo tempo: força a criança a usar palavra (ou gesto, no início) e dá a ela uma sensação real de poder de decidir. Pergunta aberta tipo 'o que você quer?' costuma travar; opção dupla simplifica. Funciona em transições, refeições, escolhas de roupa. Não funciona se você não aceita as duas — então só ofereça opções que você consegue cumprir. E respeita a escolha mesmo se for a que você não preferiria. Autonomia comunicativa começa aí, em escolhas pequenas e respeitadas.",
+      "quando_usar": "Em transições, refeições, brincadeiras. Sempre ofereça apenas 2 opções (mais confunde).",
+      "erros_comuns": "Perguntar muito aberto ('O que você quer?'); oferecer mais de 2 opções; antecipar e oferecer sem deixar escolher.",
+      "passos_praticos": [
+        "Escolha na refeição",
+        "Decisão sobre roupa",
+        "Seleção de brinquedo",
+        "Escolha de livro",
+        "Escolha de brincadeira"
+      ],
+      "atividades_praticas": [
+        "Escolha na refeição",
+        "decisão sobre roupa",
+        "seleção de brinquedo",
+        "escolha de livro",
+        "escolha de brincadeira."
+      ],
+      "crencas_adulto": "Mãe pode pensar 'Ela é preguiçosa, eu entendo tudo que ela quer'. Essa 'facilidade' inibe o desenvolvimento da comunicação intencional.",
+      "skills_relacionadas": [
+        "comunicacao"
+      ],
+      "tags": [
+        "refeição",
+        "leitura",
+        "brincar"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 1,
+      "faixa_etaria_max": 3
+    },
+    "depois": {
+      "id": "c33b7a5f-0d4d-4cce-8efb-3a721ca1a170",
+      "titulo": "Oferça duas opções verbalmente: 'Quer maçã ou banana?' 'Vamos ao…",
+      "versao": 2,
+      "status": "rascunho",
+      "versao_curta": "Oferça duas opções verbalmente: 'Quer maçã ou banana?' 'Vamos ao parque ou brincamos de blocos?'. Força a criança a usar ou apontar, exercitando decisão comunicativa.",
+      "versao_conversa": "Oferecer duas opções verbais — 'maçã ou banana?', 'parque ou blocos?' — faz duas coisas ao mesmo tempo: força a criança a usar palavra (ou gesto, no início) e dá a ela uma sensação real de poder de decidir. Pergunta aberta tipo 'o que você quer?' costuma travar; opção dupla simplifica. Funciona em transições, refeições, escolhas de roupa. Não funciona se você não aceita as duas — então só ofereça opções que você consegue cumprir. E respeita a escolha mesmo se for a que você não preferiria. Autonomia comunicativa começa aí, em escolhas pequenas e respeitadas.\nOferecer duas opções mostrando (objetos, fotos ou figuras). Dar tempo para decidir. Respeitar a escolha feita; usar escolhas no lanche, brincadeira e roupa.",
+      "quando_usar": "Em transições, refeições, brincadeiras. Sempre ofereça apenas 2 opções (mais confunde). A criança é sempre conduzida pelos adultos; recusa atividades; não consegue dizer o que quer.",
+      "erros_comuns": [
+        "Perguntar muito aberto ('O que você quer?')",
+        "oferecer mais de 2 opções",
+        "antecipar e oferecer sem deixar escolher.",
+        "Oferecer escolhas que não podem ser cumpridas.",
+        "Perguntar sem mostrar quando ela não entende bem a pergunta."
+      ],
+      "passos_praticos": [
+        "Escolha na refeição",
+        "Decisão sobre roupa",
+        "Seleção de brinquedo",
+        "Escolha de livro",
+        "Escolha de brincadeira",
+        "Oferecer duas opções mostrando (objetos, fotos ou figuras).",
+        "Dar tempo para decidir.",
+        "Respeitar a escolha feita; usar escolhas no lanche, brincadeira e roupa."
+      ],
+      "atividades_praticas": [
+        "Escolha na refeição",
+        "decisão sobre roupa",
+        "seleção de brinquedo",
+        "escolha de livro",
+        "escolha de brincadeira."
+      ],
+      "crencas_adulto": "Mãe pode pensar 'Ela é preguiçosa, eu entendo tudo que ela quer'. Essa 'facilidade' inibe o desenvolvimento da comunicação intencional.",
+      "skills_relacionadas": [
+        "comunicacao",
+        "autonomia"
+      ],
+      "tags": [
+        "refeição",
+        "leitura",
+        "brincar",
+        "escolha",
+        "real"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 1,
+      "faixa_etaria_max": 3
+    },
+    "unidades": [
+      "K-EST-18"
+    ]
+  },
+  {
+    "acao": "enriquecer_existente",
+    "idOficial": "8e723425-863e-4297-acc2-ef64b072d3fa",
+    "idCandidato": "8e723425-863e-4297-acc2-ef64b072d3fa",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": {
+      "id": "8e723425-863e-4297-acc2-ef64b072d3fa",
+      "titulo": "Apoio à autonomia nos estudos, ajudando a organizar materiais e…",
+      "versao": 1,
+      "status": "ativo",
+      "versao_curta": "Apoio à autonomia nos estudos, ajudando a organizar materiais e criando rotinas, permite que a criança desenvolva responsabilidade e ordem.",
+      "versao_conversa": "Organização de material escolar — mochila, cadernos, lápis — é hábito que se constrói com prática, não com cobrança. Vale criar um lugar específico pra mochila ficar todo dia, ter checklist visual do que precisa pra cada dia (terça tem educação física, traz tênis), e revisar com ela na noite anterior, não pra ela. Você senta junto, ela confere, você só observa. Se esquecer algo na escola, deixa a consequência natural acontecer — é como aprende. Querer controlar tudo pra evitar erro ensina dependência. Permitir erros pequenos ensina autonomia. E sua função vai diminuindo gradualmente conforme ela vai pegando o jeito.",
+      "quando_usar": "Quando há desorganização frequente, esquecimento de materiais, ou dificuldade em cumprir tarefas.",
+      "erros_comuns": "Fazer tudo pela criança; punir por desorganização; não ensinar o método; cobrar sem estrutura; comparar com irmãos.",
+      "passos_praticos": [
+        "Crie local específico para mochila, cadernos",
+        "Use checklist visual",
+        "Revise junto (não para ela) antes de sair",
+        "Celebre pequenas vitórias"
+      ],
+      "atividades_praticas": [
+        "Crie local específico para mochila, cadernos",
+        "use checklist visual",
+        "revise junto (não para ela) antes de sair",
+        "celebre pequenas vitórias."
+      ],
+      "crencas_adulto": "\"Preciso controlar tudo para não perder nada\" → Controle excessivo sabota autonomia; erros menores ensinam mais. \"Meu filho é desorganizado por natureza\" → Organização é hábito; rotina consistente constrói isso.",
+      "skills_relacionadas": [
+        "aprendizado"
+      ],
+      "tags": [
+        "ambiente",
+        "lição de casa",
+        "rotina"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 7,
+      "faixa_etaria_max": 12
+    },
+    "depois": {
+      "id": "8e723425-863e-4297-acc2-ef64b072d3fa",
+      "titulo": "Apoio à autonomia nos estudos, ajudando a organizar materiais e…",
+      "versao": 2,
+      "status": "rascunho",
+      "versao_curta": "Apoio à autonomia nos estudos, ajudando a organizar materiais e criando rotinas, permite que a criança desenvolva responsabilidade e ordem.",
+      "versao_conversa": "Organização de material escolar — mochila, cadernos, lápis — é hábito que se constrói com prática, não com cobrança. Vale criar um lugar específico pra mochila ficar todo dia, ter checklist visual do que precisa pra cada dia (terça tem educação física, traz tênis), e revisar com ela na noite anterior, não pra ela. Você senta junto, ela confere, você só observa. Se esquecer algo na escola, deixa a consequência natural acontecer — é como aprende. Querer controlar tudo pra evitar erro ensina dependência. Permitir erros pequenos ensina autonomia. E sua função vai diminuindo gradualmente conforme ela vai pegando o jeito.\nDividir a tarefa em poucos passos com fotos ou figuras. Fazer junto as primeiras vezes e retirar a ajuda aos poucos orientação pertinente. Valorizar cada passo feito.",
+      "quando_usar": "Quando há desorganização frequente, esquecimento de materiais, ou dificuldade em cumprir tarefas. Lavar as mãos, arrumar a mochila, vestir, guardar brinquedos. Não aplicar a estratégia sem considerar: Dificuldade motora importante: perguntar à terapia ocupacional.",
+      "erros_comuns": [
+        "Fazer tudo pela criança",
+        "punir por desorganização",
+        "não ensinar o método",
+        "cobrar sem estrutura",
+        "comparar com irmãos.",
+        "Muitos passos de uma vez.",
+        "Cobrar a tarefa inteira desde o início."
+      ],
+      "passos_praticos": [
+        "Crie local específico para mochila, cadernos",
+        "Use checklist visual",
+        "Revise junto (não para ela) antes de sair",
+        "Celebre pequenas vitórias",
+        "Dividir a tarefa em poucos passos com fotos ou figuras.",
+        "Fazer junto as primeiras vezes e retirar a ajuda aos poucos orientação pertinente.",
+        "Valorizar cada passo feito."
+      ],
+      "atividades_praticas": [
+        "Crie local específico para mochila, cadernos",
+        "use checklist visual",
+        "revise junto (não para ela) antes de sair",
+        "celebre pequenas vitórias."
+      ],
+      "crencas_adulto": "\"Preciso controlar tudo para não perder nada\" → Controle excessivo sabota autonomia; erros menores ensinam mais. \"Meu filho é desorganizado por natureza\" → Organização é hábito; rotina consistente constrói isso.",
+      "skills_relacionadas": [
+        "aprendizado",
+        "autonomia"
+      ],
+      "tags": [
+        "ambiente",
+        "lição de casa",
+        "rotina",
+        "autonomia",
+        "estudos"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 7,
+      "faixa_etaria_max": 12
+    },
+    "unidades": [
+      "K-EST-19"
+    ]
+  },
+  {
+    "acao": "enriquecer_existente",
+    "idOficial": "552e5358-4eb6-4823-979b-f71014f6aec0",
+    "idCandidato": "552e5358-4eb6-4823-979b-f71014f6aec0",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": {
+      "id": "552e5358-4eb6-4823-979b-f71014f6aec0",
+      "titulo": "Nomeie tudo ao seu redor — objetos, ações, pessoas. Quando…",
+      "versao": 1,
+      "status": "ativo",
+      "versao_curta": "Nomeie tudo ao seu redor — objetos, ações, pessoas. Quando seu filho aponta ou faz um som, expanda com uma frase completa: se ele diz 'bola', você responde 'Sim, é.",
+      "versao_conversa": "Seu filho aponta e diz 'bola'. Em vez de só responder 'bola, isso!' e parar, vale expandir: 'sim, é a bola vermelha, grande, que pula no chão!'. Isso é dar combustível de vocabulário sem aula formal. Cada palavra que você acrescenta vira possibilidade de fala futura. Funciona em qualquer momento — passeio, refeição, banho — e não exige planejamento. É só não cortar a conversa cedo demais. Mesmo que pareça que ele já entendeu, expandir é como regar a linguagem. Em algumas semanas você nota palavras novas aparecendo do nada — vieram dali.",
+      "quando_usar": "O tempo todo — passeios, brincadeiras, refeições. Cada momento é oportunidade para expandir o vocabulário. Crianças aprendem palavras por repetição e contexto significativo.",
+      "erros_comuns": "Corrigir excessivamente a pronúncia (em vez disso, repita a palavra corretamente), usar muitos diminutivos, ou antecipar tudo o que ela quer antes que ela peça.",
+      "passos_praticos": [
+        "Livro Interativo: deixe-a 'ler' apontando e nomeando o que vê",
+        "Depois você faz o mesmo, expandindo os nomes",
+        "Passeio Conversado: durante um passeio, descreva tudo o que veem ('Vejo um cachorro marrom correndo')"
+      ],
+      "atividades_praticas": [
+        "Livro Interativo: deixe-a 'ler' apontando e nomeando o que vê",
+        "depois você faz o mesmo, expandindo os nomes. Passeio Conversado: durante um passeio, descreva tudo o que veem ('Vejo um cachorro marrom correndo')."
+      ],
+      "crencas_adulto": "Crença: 'Ele é preguiçoso para falar, eu entendo tudo o que ele quer'. Mesmo que você entenda seus gestos, ela precisa ser estimulada ativamente a usar palavras — entender sozinha não é suficiente.",
+      "skills_relacionadas": [
+        "comunicacao"
+      ],
+      "tags": [
+        "sensorial",
+        "escuta",
+        "fala",
+        "leitura",
+        "brincar"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 1,
+      "faixa_etaria_max": 3
+    },
+    "depois": {
+      "id": "552e5358-4eb6-4823-979b-f71014f6aec0",
+      "titulo": "Nomeie tudo ao seu redor — objetos, ações, pessoas. Quando…",
+      "versao": 2,
+      "status": "rascunho",
+      "versao_curta": "Nomeie tudo ao seu redor — objetos, ações, pessoas. Quando seu filho aponta ou faz um som, expanda com uma frase completa: se ele diz 'bola', você responde 'Sim, é.",
+      "versao_conversa": "Seu filho aponta e diz 'bola'. Em vez de só responder 'bola, isso!' e parar, vale expandir: 'sim, é a bola vermelha, grande, que pula no chão!'. Isso é dar combustível de vocabulário sem aula formal. Cada palavra que você acrescenta vira possibilidade de fala futura. Funciona em qualquer momento — passeio, refeição, banho — e não exige planejamento. É só não cortar a conversa cedo demais. Mesmo que pareça que ele já entendeu, expandir é como regar a linguagem. Em algumas semanas você nota palavras novas aparecendo do nada — vieram dali.\nRepetir o que ela disse acrescentando uma palavra ligada ao interesse (bola → bola azul). Fazer isso na brincadeira com o objeto preferido. Usar poucas palavras e dizer o que fazer (não só o que não fazer). Acompanhar com gesto ou objeto. Esperar antes de repetir.",
+      "quando_usar": "O tempo todo — passeios, brincadeiras, refeições. Cada momento é oportunidade para expandir o vocabulário. Crianças aprendem palavras por repetição e contexto significativo. Criança usa palavras soltas. Instruções e conversas com a criança, especialmente em momento difícil. Não aplicar a estratégia sem considerar: Criança ainda sem palavras estáveis (usar orientação pertinente.",
+      "erros_comuns": [
+        "Corrigir excessivamente a pronúncia (em vez disso, repita a palavra corretamente), usar muitos diminutivos, ou antecipar tudo o que ela quer antes que ela peça.",
+        "Condicionar a entrega à frase.",
+        "Corrigir gramática.",
+        "Começar com frases longas.",
+        "Explicações longas.",
+        "Ironia ou duplo sentido.",
+        "Gritar."
+      ],
+      "passos_praticos": [
+        "Livro Interativo: deixe-a 'ler' apontando e nomeando o que vê",
+        "Depois você faz o mesmo, expandindo os nomes",
+        "Passeio Conversado: durante um passeio, descreva tudo o que veem ('Vejo um cachorro marrom correndo')",
+        "Repetir o que ela disse acrescentando uma palavra ligada ao interesse (bola → bola azul).",
+        "Fazer isso na brincadeira com o objeto preferido.",
+        "Usar poucas palavras e dizer o que fazer (não só o que não fazer).",
+        "Acompanhar com gesto ou objeto.",
+        "Esperar antes de repetir."
+      ],
+      "atividades_praticas": [
+        "Livro Interativo: deixe-a 'ler' apontando e nomeando o que vê",
+        "depois você faz o mesmo, expandindo os nomes. Passeio Conversado: durante um passeio, descreva tudo o que veem ('Vejo um cachorro marrom correndo')."
+      ],
+      "crencas_adulto": "Crença: 'Ele é preguiçoso para falar, eu entendo tudo o que ele quer'. Mesmo que você entenda seus gestos, ela precisa ser estimulada ativamente a usar palavras — entender sozinha não é suficiente.",
+      "skills_relacionadas": [
+        "comunicacao"
+      ],
+      "tags": [
+        "sensorial",
+        "escuta",
+        "fala",
+        "leitura",
+        "brincar",
+        "modelar",
+        "linguagem"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 1,
+      "faixa_etaria_max": 3
+    },
+    "unidades": [
+      "K-EST-09",
+      "K-CONV-02"
+    ]
+  },
+  {
+    "acao": "enriquecer_existente",
+    "idOficial": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+    "idCandidato": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": {
+      "id": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+      "titulo": "Cante músicas com coreografias: 'Cabeça, ombro, joelho e pé', 'Se…",
+      "versao": 1,
+      "status": "ativo",
+      "versao_curta": "Cante músicas com coreografias: 'Cabeça, ombro, joelho e pé', 'Se você está f...",
+      "versao_conversa": "'Cabeça, ombro, joelho e pé', 'Se você está feliz', 'A canoa virou' — músicas com gestos são ferramentas poderosas. Combinam som, movimento, sequência e repetição num formato que o cérebro pequeno adora. Vale dançar junto, devagar, exagerado. A criança vai imitando em pedaços, primeiro um gesto, depois outro, até pegar a coreografia inteira. Não é só brincadeira; está construindo coordenação motora, memória sequencial, vocabulário corporal e linguagem ao mesmo tempo. Repete os mesmos hits sem culpa — repetição é o motor desse aprendizado. E entra na rotina de jeitos diferentes: dança antes do banho, na espera do almoço, no carro.",
+      "quando_usar": "Diariamente. Música e movimento integram aprendizagem de forma natural.",
+      "erros_comuns": "Não variar os estímulos. Corrigir demais a imitação. Não dar propósito à imitação.",
+      "passos_praticos": [],
+      "atividades_praticas": [
+        "Cantar e Dançar: colocar músicas infantis com coreografias simples e dançar junto. Imitação de Animais: fazer sons e movimentos de animais e pedir para a criança imitar."
+      ],
+      "crencas_adulto": "Crença: 'Imitar é só brincadeira, não é importante para o aprendizado'. Imitação é fundamental para aquisição de linguagem, motor e social.",
+      "skills_relacionadas": [
+        "imitacao"
+      ],
+      "tags": [
+        "observação",
+        "criança"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 1,
+      "faixa_etaria_max": 3
+    },
+    "depois": {
+      "id": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+      "titulo": "Cante músicas com coreografias: 'Cabeça, ombro, joelho e pé', 'Se…",
+      "versao": 2,
+      "status": "rascunho",
+      "versao_curta": "Cante músicas com coreografias: 'Cabeça, ombro, joelho e pé', 'Se você está f...",
+      "versao_conversa": "'Cabeça, ombro, joelho e pé', 'Se você está feliz', 'A canoa virou' — músicas com gestos são ferramentas poderosas. Combinam som, movimento, sequência e repetição num formato que o cérebro pequeno adora. Vale dançar junto, devagar, exagerado. A criança vai imitando em pedaços, primeiro um gesto, depois outro, até pegar a coreografia inteira. Não é só brincadeira; está construindo coordenação motora, memória sequencial, vocabulário corporal e linguagem ao mesmo tempo. Repete os mesmos hits sem culpa — repetição é o motor desse aprendizado. E entra na rotina de jeitos diferentes: dança antes do banho, na espera do almoço, no carro.\nO adulto imita o que a criança faz com os brinquedos (espelhar). Acrescentar sons divertidos e onomatopeias, sem pedir nada. Depois mostrar um jeito novo de usar o brinquedo; voltar ao som mais tarde. Músicas com gestos e batucar junto. Cantar músicas com gestos simples. Batucar junto no ritmo dela. Brincar de espelho (o adulto copia; depois troca). Dar ordens engraçadas em brincadeira (pular, pôr na cabeça, dar ao urso) com gesto no começo. Retirar o gesto aos poucos.",
+      "quando_usar": "Diariamente. Música e movimento integram aprendizagem de forma natural. Criança não repete sons nem palavras. Criança gosta de música ou movimento; trabalhar imitação. Treinar compreensão de pedidos sem pressão. Não aplicar a estratégia sem considerar: Criança com incômodo a barulho (usar canção baixa).",
+      "erros_comuns": [
+        "Não variar os estímulos. Corrigir demais a imitação. Não dar propósito à imitação.",
+        "Ajuda física forçada (mão sobre mão sem aceitação).",
+        "Condicionar a comunicação à imitação.",
+        "Explicar com 'neurônios-espelho'.",
+        "Mão sobre mão forçada.",
+        "Volume alto para crianças que se incomodam.",
+        "Ordens fora de contexto como teste.",
+        "Linguagem de obediência."
+      ],
+      "passos_praticos": [
+        "O adulto imita o que a criança faz com os brinquedos (espelhar).",
+        "Acrescentar sons divertidos e onomatopeias, sem pedir nada.",
+        "Depois mostrar um jeito novo de usar o brinquedo; voltar ao som mais tarde.",
+        "Músicas com gestos e batucar junto.",
+        "Cantar músicas com gestos simples.",
+        "Batucar junto no ritmo dela.",
+        "Brincar de espelho (o adulto copia; depois troca).",
+        "Dar ordens engraçadas em brincadeira (pular, pôr na cabeça, dar ao urso) com gesto no começo.",
+        "Retirar o gesto aos poucos."
+      ],
+      "atividades_praticas": [
+        "Cantar e Dançar: colocar músicas infantis com coreografias simples e dançar junto. Imitação de Animais: fazer sons e movimentos de animais e pedir para a criança imitar.",
+        "Cantar músicas com gestos simples.",
+        "Batucar junto no ritmo dela.",
+        "Brincar de espelho (o adulto copia; depois troca).",
+        "Dar ordens engraçadas em brincadeira (pular, pôr na cabeça, dar ao urso) com gesto no começo.",
+        "Retirar o gesto aos poucos."
+      ],
+      "crencas_adulto": "Crença: 'Imitar é só brincadeira, não é importante para o aprendizado'. Imitação é fundamental para aquisição de linguagem, motor e social.",
+      "skills_relacionadas": [
+        "imitacao",
+        "comunicacao"
+      ],
+      "tags": [
+        "observação",
+        "criança",
+        "imitar",
+        "musica"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 1,
+      "faixa_etaria_max": 3
+    },
+    "unidades": [
+      "K-EST-10",
+      "K-BRI-05",
+      "K-BRI-09"
+    ]
+  },
+  {
+    "acao": "enriquecer_existente",
+    "idOficial": "64f90e54-b620-474e-8ae8-d4788fa3d68e",
+    "idCandidato": "64f90e54-b620-474e-8ae8-d4788fa3d68e",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": {
+      "id": "64f90e54-b620-474e-8ae8-d4788fa3d68e",
+      "titulo": "Incentive brincadeiras de dramatização e papéis sociais: bombeiro, professor,...",
+      "versao": 1,
+      "status": "ativo",
+      "versao_curta": "Incentive brincadeiras de dramatização e papéis sociais: bombeiro, professor,...",
+      "versao_conversa": "Brincadeira de faz de conta com papéis sociais — bombeiro, professor, médico, cozinheiro, pai, mãe — é uma das ferramentas mais ricas dessa idade. Quando seu filho assume um papel, está praticando perspectiva alheia, vocabulário específico, sequência de ações, até ética profissional na escala dele. Vale oferecer cenários e materiais simples (estetoscópio de brinquedo, panela, jaleco), mas deixar ela liderar o roteiro. Você entra como personagem secundário se ela convidar. Não vira preocupação ela 'imitar demais e perder personalidade' — quanto mais papéis ela experimenta, mais identidade própria ela constrói depois.",
+      "quando_usar": "Brincadeiras de faz de conta estruturadas. Deixe ela liderar, mas ofereça sugestões quando engasgada.",
+      "erros_comuns": "Não permitir criatividade na imitação. Exigir imitação de algo sem interesse. Não oferecer 'andaimes' (suporte) para a imitação.",
+      "passos_praticos": [],
+      "atividades_praticas": [
+        "Brincadeiras de Dramatização: incentivar a imitar bombeiro, professor, pais, criando cenários complexos. Jogos de 'Siga o Mestre': você faz movimento, ela imita, depois trocam."
+      ],
+      "crencas_adulto": "Crença: 'Se ele imita demais, pode perder a própria personalidade'. Criança que imita bem consegue depois ser criativa de forma mais sofisticada.",
+      "skills_relacionadas": [
+        "imitacao"
+      ],
+      "tags": [
+        "observação",
+        "criança"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 4,
+      "faixa_etaria_max": 6
+    },
+    "depois": {
+      "id": "64f90e54-b620-474e-8ae8-d4788fa3d68e",
+      "titulo": "Incentive brincadeiras de dramatização e papéis sociais: bombeiro, professor,...",
+      "versao": 2,
+      "status": "rascunho",
+      "versao_curta": "Incentive brincadeiras de dramatização e papéis sociais: bombeiro, professor,...",
+      "versao_conversa": "Brincadeira de faz de conta com papéis sociais — bombeiro, professor, médico, cozinheiro, pai, mãe — é uma das ferramentas mais ricas dessa idade. Quando seu filho assume um papel, está praticando perspectiva alheia, vocabulário específico, sequência de ações, até ética profissional na escala dele. Vale oferecer cenários e materiais simples (estetoscópio de brinquedo, panela, jaleco), mas deixar ela liderar o roteiro. Você entra como personagem secundário se ela convidar. Não vira preocupação ela 'imitar demais e perder personalidade' — quanto mais papéis ela experimenta, mais identidade própria ela constrói depois.\nMostrar um uso simbólico curto (dar comida ao boneco, telefone de banana). Imitar se ela fizer algo parecido; comentar.",
+      "quando_usar": "Brincadeiras de faz de conta estruturadas. Deixe ela liderar, mas ofereça sugestões quando engasgada. Criança já usa objetos de forma funcional.",
+      "erros_comuns": [
+        "Não permitir criatividade na imitação. Exigir imitação de algo sem interesse. Não oferecer 'andaimes' (suporte) para a imitação.",
+        "Forçar papel ou roteiro.",
+        "Exigir o faz de conta antes de outras brincadeiras."
+      ],
+      "passos_praticos": [
+        "Mostrar um uso simbólico curto (dar comida ao boneco, telefone de banana).",
+        "Imitar se ela fizer algo parecido; comentar."
+      ],
+      "atividades_praticas": [
+        "Brincadeiras de Dramatização: incentivar a imitar bombeiro, professor, pais, criando cenários complexos. Jogos de 'Siga o Mestre': você faz movimento, ela imita, depois trocam.",
+        "Mostrar um uso simbólico curto (dar comida ao boneco, telefone de banana).",
+        "Imitar se ela fizer algo parecido; comentar."
+      ],
+      "crencas_adulto": "Crença: 'Se ele imita demais, pode perder a própria personalidade'. Criança que imita bem consegue depois ser criativa de forma mais sofisticada.",
+      "skills_relacionadas": [
+        "imitacao",
+        "socializacao"
+      ],
+      "tags": [
+        "observação",
+        "criança",
+        "dramatizacao"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 4,
+      "faixa_etaria_max": 6
+    },
+    "unidades": [
+      "K-BRI-12"
+    ]
+  },
+  {
+    "acao": "enriquecer_existente",
+    "idOficial": "5df76c49-d18f-4f7c-8665-19dd3268a16e",
+    "idCandidato": "5df76c49-d18f-4f7c-8665-19dd3268a16e",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": {
+      "id": "5df76c49-d18f-4f7c-8665-19dd3268a16e",
+      "titulo": "Quando criança está focada em brincadeira, deixe — mesmo que…",
+      "versao": 1,
+      "status": "ativo",
+      "versao_curta": "Quando criança está focada em brincadeira, deixe — mesmo que pareça \"estar só brincando\".",
+      "versao_conversa": "Quando sua criança pequena está focada — bate colher por 5 minutos, empilha bloquinho, mexe areia — vale resistir a interromper 'pra ensinar coisa melhor'. Mesmo parecendo simples, ela está refinando motricidade, aprendendo causalidade, exercitando atenção. Interromper transmite 'seu foco não importa, o meu sim'. Vale se afastar (sentar longe, fazer sua coisa) e deixar duração indefinida. Só intervém se houver risco real. Se ela convidar você a participar, faz o que ela está fazendo, não dirige. Em alguns meses você nota: o tempo dela em atividade cresce, e ela mesma busca desafio maior. Respeitar foco quando aparece é o que constrói foco que dura.",
+      "quando_usar": "Sempre. Particularmente quando criança está 'apenas' repetindo ação simples.",
+      "erros_comuns": "Adultos acham que brincadeira 'repetitiva' é tédio e intervêm. Na verdade, repetição é neurocognitiva. Também puxam brinquedo para 'orientar' sem pedir.",
+      "passos_praticos": [
+        "Viu criança focada, não fale.",
+        "Sente perto mas em silêncio.",
+        "Se terminar naturalmente, ótimo.",
+        "Se você quer parar: \"Quanto mais tempo quer?\"",
+        "Respeite resposta — pode ser \"só mais um minuto\" ou \"muito mais\"."
+      ],
+      "atividades_praticas": [
+        "1) Quando vir foco, afaste-se (sentar longe, fazer sua atividade). 2) Deixe duração indefinida. 3) Só interrompa se há risco ('Não vamos colocar colher no boca'). 4) Se criança convida para participar, faça EXATAMENTE o que ela está fazendo."
+      ],
+      "crencas_adulto": "❌ 'Criança batendo colher é preguiça/tédio; preciso ensinar' → ✅ 'Criança batendo colher está refinando motricidade e causalidade'",
+      "skills_relacionadas": [
+        "foco",
+        "autonomia"
+      ],
+      "tags": [
+        "foco",
+        "brincadeira",
+        "livre",
+        "observação",
+        "cérebro"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 1,
+      "faixa_etaria_max": 3
+    },
+    "depois": {
+      "id": "5df76c49-d18f-4f7c-8665-19dd3268a16e",
+      "titulo": "Quando criança está focada em brincadeira, deixe — mesmo que…",
+      "versao": 2,
+      "status": "rascunho",
+      "versao_curta": "Quando criança está focada em brincadeira, deixe — mesmo que pareça \"estar só brincando\".",
+      "versao_conversa": "Quando sua criança pequena está focada — bate colher por 5 minutos, empilha bloquinho, mexe areia — vale resistir a interromper 'pra ensinar coisa melhor'. Mesmo parecendo simples, ela está refinando motricidade, aprendendo causalidade, exercitando atenção. Interromper transmite 'seu foco não importa, o meu sim'. Vale se afastar (sentar longe, fazer sua coisa) e deixar duração indefinida. Só intervém se houver risco real. Se ela convidar você a participar, faz o que ela está fazendo, não dirige. Em alguns meses você nota: o tempo dela em atividade cresce, e ela mesma busca desafio maior. Respeitar foco quando aparece é o que constrói foco que dura.\nBalançar, girar, bater as mãos sem risco: não mandar parar. Se houver risco ou impedir algo essencial, oferecer alternativa, não proibir.",
+      "quando_usar": "Sempre. Particularmente quando criança está 'apenas' repetindo ação simples. Sempre (regra transversal).",
+      "erros_comuns": [
+        "Adultos acham que brincadeira 'repetitiva' é tédio e intervêm. Na verdade, repetição é neurocognitiva. Também puxam brinquedo para 'orientar' sem pedir."
+      ],
+      "passos_praticos": [
+        "Viu criança focada, não fale.",
+        "Sente perto mas em silêncio.",
+        "Se terminar naturalmente, ótimo.",
+        "Se você quer parar: \"Quanto mais tempo quer?\"",
+        "Respeite resposta — pode ser \"só mais um minuto\" ou \"muito mais\".",
+        "Balançar, girar, bater as mãos sem risco: não mandar parar.",
+        "Se houver risco ou impedir algo essencial, oferecer alternativa, não proibir."
+      ],
+      "atividades_praticas": [
+        "1) Quando vir foco, afaste-se (sentar longe, fazer sua atividade). 2) Deixe duração indefinida. 3) Só interrompa se há risco ('Não vamos colocar colher no boca'). 4) Se criança convida para participar, faça EXATAMENTE o que ela está fazendo."
+      ],
+      "crencas_adulto": "❌ 'Criança batendo colher é preguiça/tédio; preciso ensinar' → ✅ 'Criança batendo colher está refinando motricidade e causalidade'",
+      "skills_relacionadas": [
+        "foco",
+        "autonomia",
+        "sensorial"
+      ],
+      "tags": [
+        "foco",
+        "brincadeira",
+        "livre",
+        "observação",
+        "cérebro",
+        "regulacao",
+        "sem",
+        "interrupcao"
+      ],
+      "peso_relevancia": 0.5,
+      "faixa_etaria_min": 1,
+      "faixa_etaria_max": 3
+    },
+    "unidades": [
+      "K-REG-08"
+    ]
+  },
+  {
+    "acao": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": null,
+    "depois": {
+      "id": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+      "titulo": "CAA: quando considerar, como explicar e quem indica",
+      "versao": 1,
+      "status": "rascunho",
+      "versao_conversa": "Explicar que CAA não é desistir da fala e serve também a crianças que falam. Dizer que indicação, escolha e personalização cabem à fonoaudiologia com a família. Sugerir perguntas para levar à fono: o que a criança precisa comunicar, onde vai usar, quem vai modelar, custo, se o sistema permite mais que pedir (recusar, comentar, perguntar, dizer que dói). Considerar o que a família já tem (cartões, figuras impressas, tablet). O adulto usa o recurso enquanto fala, em situações reais (ex.: tocar MAIS e ACABOU no lanche), sem pedir nada em troca. Responder a todas as tentativas, em qualquer forma. Dar tempo. Deixar o recurso sempre disponível (cópia em papel na bolsa, aparelho carregado). Ensinar os símbolos de 'pausa', 'ajuda' e 'dói' em momentos calmos, antes de precisar. Nunca dizer que CAA atrapalha a fala ou é último recurso. Não exigir idade, número de palavras ou tempo de terapia para considerar CAA. Não prometer que a fala virá. Ajuda física só se aceita pela criança, leve e retirada aos poucos. Nunca conduzir a mão para apontar na prancha/app. Evitar toques inesperados em crise.",
+      "quando_usar": "Família teme que figuras/tablet 'atrapalhem a fala'; pouca fala funcional; escola ou terapeuta sugeriu CAA. Criança já tem prancha, cartões ou app e quase não usa; família só pede que aponte ou conduz a mão. Sempre (regra transversal). Não aplicar a estratégia sem considerar: Recurso não indicado por profissional ou que a família não aceita.",
+      "passos_praticos": [
+        "Explicar que CAA não é desistir da fala e serve também a crianças que falam.",
+        "Dizer que indicação, escolha e personalização cabem à fonoaudiologia com a família.",
+        "Sugerir perguntas para levar à fono: o que a criança precisa comunicar, onde vai usar, quem vai modelar, custo, se o sistema permite mais que pedir (recusar, comentar, perguntar, dizer que dói).",
+        "Considerar o que a família já tem (cartões, figuras impressas, tablet).",
+        "O adulto usa o recurso enquanto fala, em situações reais (ex.: tocar MAIS e ACABOU no lanche), sem pedir nada em troca.",
+        "Responder a todas as tentativas, em qualquer forma.",
+        "Dar tempo.",
+        "Deixar o recurso sempre disponível (cópia em papel na bolsa, aparelho carregado).",
+        "Ensinar os símbolos de 'pausa', 'ajuda' e 'dói' em momentos calmos, antes de precisar.",
+        "Nunca dizer que CAA atrapalha a fala ou é último recurso.",
+        "Não exigir idade, número de palavras ou tempo de terapia para considerar CAA.",
+        "Não prometer que a fala virá.",
+        "Ajuda física só se aceita pela criança, leve e retirada aos poucos.",
+        "Nunca conduzir a mão para apontar na prancha/app.",
+        "Evitar toques inesperados em crise."
+      ],
+      "erros_comuns": [
+        "Recomendar sistema, aplicativo ou marca.",
+        "Prometer que a fala virá.",
+        "Apresentar CAA como último recurso.",
+        "Citar percentuais ou critérios sem referência (ex.: '6 meses / 5 palavras').",
+        "Conduzir fisicamente a mão até a resposta.",
+        "Exigir repetir no recurso o que ela já comunicou de outro jeito.",
+        "Reter item ou recurso até usar a prancha.",
+        "Transformar a CAA em teste."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "comunicacao"
+      ],
+      "tags": [
+        "caa",
+        "parceria"
+      ],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": null
+    },
+    "unidades": [
+      "K-EST-03",
+      "K-EST-04",
+      "K-REG-03",
+      "K-REG-04"
+    ]
+  },
+  {
+    "acao": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "62751ec6-616f-4058-8df7-3b9a0d1bec0b",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": null,
+    "depois": {
+      "id": "62751ec6-616f-4058-8df7-3b9a0d1bec0b",
+      "titulo": "Meio × função: perguntar para que serve o comportamento",
+      "versao": 1,
+      "status": "rascunho",
+      "versao_conversa": "Separar o MEIO (como a criança fez: gesto, som, fala, tapa, choro) da FUNÇÃO (para quê: pedir, recusar/protestar, chamar atenção, escapar de algo difícil, se regular). Perguntar uma coisa por vez: o que aconteceu antes, o que ela parecia querer, o que aconteceu depois. Oferecer 'não reparei / não sei' como resposta válida. Formular no máximo duas hipóteses e dizer que são hipóteses. Primeiro checar: barulho, cansaço, fome, dor, transição, o que ela está tentando dizer. Se for sobrecarga: reduzir estímulos, ir para lugar calmo, ficar junto, falar pouco. Se houver um pedido: tentar entender (ajudar a apontar, oferecer opções). Pedido possível e seguro pode ser atendido — atender um pedido compreendido não é 'reforçar birra'. Se não for possível: dizer o motivo em poucas palavras, validar a frustração e oferecer alternativa ou momento ('depois do banho'). Depois da calma, ensinar outra forma de pedir.",
+      "quando_usar": "Relato de comportamento difícil ou repetitivo (bater, gritar, puxar, repetir frases, sair da mesa). Choro, grito ou agressão durante uma atividade, na loja ou numa negativa. Não aplicar a estratégia sem considerar: Durante uma crise em curso (primeiro acolher — orientação pertinente. Não aplicar a estratégia sem considerar: Risco imediato, autolesão ou agressão com perigo → orientação pertinente.",
+      "passos_praticos": [
+        "Separar o MEIO (como a criança fez: gesto, som, fala, tapa, choro) da FUNÇÃO (para quê: pedir, recusar/protestar, chamar atenção, escapar de algo difícil, se regular).",
+        "Perguntar uma coisa por vez: o que aconteceu antes, o que ela parecia querer, o que aconteceu depois.",
+        "Oferecer 'não reparei / não sei' como resposta válida.",
+        "Formular hipóteses pertinentes, sem quantidade obrigatória e dizer que são hipóteses.",
+        "Primeiro checar: barulho, cansaço, fome, dor, transição, o que ela está tentando dizer.",
+        "Se for sobrecarga: reduzir estímulos, ir para lugar calmo, ficar junto, falar pouco.",
+        "Se houver um pedido: tentar entender (ajudar a apontar, oferecer opções). Pedido possível e seguro pode ser atendido — atender um pedido compreendido não é 'reforçar birra'.",
+        "Se não for possível: dizer o motivo em poucas palavras, validar a frustração e oferecer alternativa ou momento ('depois do banho').",
+        "Depois da calma, ensinar outra forma de pedir."
+      ],
+      "erros_comuns": [
+        "Concluir a função sem dados.",
+        "Rotular como manipulação ou birra 'para conseguir'.",
+        "Fazer várias perguntas seguidas.",
+        "'Não ceder nunca', 'ignorar até parar', 'ser firme' como regra.",
+        "Exigir calma ou fala antes de atender dor, medo ou necessidade básica.",
+        "Rotular manipulação."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "emocional",
+        "comunicacao"
+      ],
+      "tags": [
+        "comportamento",
+        "como",
+        "pista"
+      ],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": 12
+    },
+    "unidades": [
+      "K-COMP-02",
+      "K-EST-15"
+    ]
+  },
+  {
+    "acao": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "cd3128a4-1220-4730-8188-6e06f86eded5",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": null,
+    "depois": {
+      "id": "cd3128a4-1220-4730-8188-6e06f86eded5",
+      "titulo": "Apoio situacional: a necessidade de apoio muda com o contexto",
+      "versao": 1,
+      "status": "rascunho",
+      "versao_conversa": "Perguntar onde e com quem a criança vai bem e onde trava (lugar, hora, pessoa, tarefa, barulho). Explicar que o nível de suporte é um registro clínico geral e que, no dia a dia, o apoio varia por situação. Escolher a estratégia para a situação que trava, não para o 'nível'.",
+      "quando_usar": "Família ou escola usa 'leve', 'moderado', 'severo' ou 'nível' para explicar tudo; ou diz 'em casa faz, na escola não'. Não aplicar a estratégia sem considerar: Quando a família pede explicação do laudo: orientar a conversar com quem avaliou.",
+      "passos_praticos": [
+        "Perguntar onde e com quem a criança vai bem e onde trava (lugar, hora, pessoa, tarefa, barulho).",
+        "Explicar que o nível de suporte é um registro clínico geral e que, no dia a dia, o apoio varia por situação.",
+        "Escolher a estratégia para a situação que trava, não para o 'nível'."
+      ],
+      "erros_comuns": [
+        "Usar nível de suporte como rótulo ou critério de estratégia.",
+        "Dizer 'autismo leve/severo'.",
+        "Prometer mudança de nível."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "autonomia",
+        "aprendizado"
+      ],
+      "tags": [
+        "apoio",
+        "situacional"
+      ],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": 12
+    },
+    "unidades": [
+      "K-COMP-03"
+    ]
+  },
+  {
+    "acao": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "fc81fb93-e6d4-4f14-8bbd-9186ae5a9e1a",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": null,
+    "depois": {
+      "id": "fc81fb93-e6d4-4f14-8bbd-9186ae5a9e1a",
+      "titulo": "Degraus da comunicação para escolher o próximo passo (não é pré-requisito)",
+      "versao": 1,
+      "status": "rascunho",
+      "versao_conversa": "Situar onde a criança está hoje: atenção ao outro, atenção compartilhada (olhar para o mesmo brinquedo), imitação, gestos com intenção, brincar funcional e de faz de conta, sons com intenção, palavras, frases, conversa. Propor o degrau seguinte ao que ela já faz, dentro da brincadeira. Explicar que o caminho não é linear: degraus podem pular ou voltar. Perguntar sobre sinais multimodais: pede mais vezes? por iniciativa? com outras pessoas? usa gesto, som, figura, CAA? Comparar com antes, sem metas de prazo.",
+      "quando_usar": "Família quer 'que fale' e não sabe por onde começar. Família diz 'não mudou nada' porque ainda não fala.",
+      "passos_praticos": [
+        "Situar onde a criança está hoje: atenção ao outro, atenção compartilhada (olhar para o mesmo brinquedo), imitação, gestos com intenção, brincar funcional e de faz de conta, sons com intenção, palavras, frases, conversa.",
+        "Propor o degrau seguinte ao que ela já faz, dentro da brincadeira.",
+        "Explicar que o caminho não é linear: degraus podem pular ou voltar.",
+        "Perguntar sobre sinais multimodais: pede mais vezes? por iniciativa? com outras pessoas? usa gesto, som, figura, CAA?",
+        "Comparar com antes, sem metas de prazo."
+      ],
+      "erros_comuns": [
+        "Usar os degraus como lista obrigatória ou bloquear CAA/fala até 'cumprir' um degrau.",
+        "Prometer quando a fala vai vir.",
+        "Medir só palavras.",
+        "Comparar com outras crianças.",
+        "Usar contato visual como critério."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "comunicacao"
+      ],
+      "tags": [
+        "proximo",
+        "passo",
+        "comunicacao"
+      ],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": 12
+    },
+    "unidades": [
+      "K-COMP-09",
+      "K-EVO-02"
+    ]
+  },
+  {
+    "acao": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "1f52aaa7-cbbc-4fa3-8e2b-fd3b7b1bfb0c",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": null,
+    "depois": {
+      "id": "1f52aaa7-cbbc-4fa3-8e2b-fd3b7b1bfb0c",
+      "titulo": "Usar o interesse da criança como ponto de partida",
+      "versao": 1,
+      "status": "rascunho",
+      "versao_conversa": "Observar alguns minutos o que ela olha, toca e procura sozinha. Escolher UM alvo ligado a isso (palavra, gesto, símbolo ou atividade). Modelar o alvo no momento em que ela busca o item. Na lição ou na escola, trazer o tema de interesse para o conteúdo. Levantar só o que falta, um item por vez: interesses e o que ela procura sozinha; jeitos de se comunicar; o que a acalma; o que incomoda (barulho, mudanças, toque). Usar o que o cadastro já tem, marcado como cadastro. Usar o mapa para personalizar a ideia (ex.: brincadeira com o interesse dela). Entrar no tema com interesse genuíno. Usar o tema para treinar troca de turnos (cada um fala uma coisa, com sinal visual de vez, se ajudar). Ligar o tema a outro assunto aos poucos (ex.: trens → viagem → família). Combinar momentos para o tema favorito.",
+      "quando_usar": "Família pergunta que palavras ensinar; criança tem interesse intenso; escola não engaja. Antes de propor estratégia, quando faltam dados no Perfil para personalizar. Criança fala só de um tema (trens, um jogo, um personagem) e não dá vez ao outro. Não aplicar a estratégia sem considerar: Interesse em item inseguro. Não aplicar a estratégia sem considerar: Risco imediato ou família sem disponibilidade agora (oferecer ideia curta primeiro).",
+      "passos_praticos": [
+        "Observar alguns minutos o que ela olha, toca e procura sozinha.",
+        "Escolher UM alvo ligado a isso (palavra, gesto, símbolo ou atividade).",
+        "Modelar o alvo no momento em que ela busca o item.",
+        "Na lição ou na escola, trazer o tema de interesse para o conteúdo.",
+        "Levantar só o que falta, um item por vez: interesses e o que ela procura sozinha; jeitos de se comunicar; o que a acalma; o que incomoda (barulho, mudanças, toque).",
+        "Usar o que o cadastro já tem, marcado como cadastro.",
+        "Usar o mapa para personalizar a ideia (ex.: brincadeira com o interesse dela).",
+        "Entrar no tema com interesse genuíno.",
+        "Usar o tema para treinar troca de turnos (cada um fala uma coisa, com sinal visual de vez, se ajudar).",
+        "Ligar o tema a outro assunto aos poucos (ex.: trens → viagem → família).",
+        "Combinar momentos para o tema favorito."
+      ],
+      "erros_comuns": [
+        "Lista genérica de palavras.",
+        "Usar o interesse como moeda de troca ou castigo.",
+        "Interromper o interesse quando está ajudando a criança a se regular.",
+        "Transformar em questionário longo.",
+        "Apresentar dado do cadastro como se fosse relato de hoje.",
+        "Proibir o assunto.",
+        "Expor ou corrigir diante de outras pessoas."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "comunicacao",
+        "aprendizado"
+      ],
+      "tags": [
+        "interesses",
+        "para",
+        "participar"
+      ],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": 12
+    },
+    "unidades": [
+      "K-EST-02",
+      "K-COMP-04",
+      "K-EST-07"
+    ]
+  },
+  {
+    "acao": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "5d99b399-4494-49c7-809e-6f0e06798f8f",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": null,
+    "depois": {
+      "id": "5d99b399-4494-49c7-809e-6f0e06798f8f",
+      "titulo": "Contar o que aconteceu com apoio concreto",
+      "versao": 1,
+      "status": "rascunho",
+      "versao_conversa": "Começar pelo que acabou de acontecer na brincadeira e aumentar o intervalo aos poucos. Usar pistas concretas: foto, folheto, embalagem, objeto do passeio, foto enviada pela escola. Para quem não fala: apontar ou mostrar a foto já conta como relato. Responder com interesse ao que ela conta. Guardar numa caixinha um objeto ou foto de algo do dia (folha do parque, embalagem, ingresso). À noite, abrir juntos e comentar. Fotografar 3 ou 4 etapas. Depois, montar a sequência juntos e contar o que aconteceu.",
+      "quando_usar": "'Ele não me conta nada da escola'; fala ou usa CAA mas não relata. Ajudar a criança a contar o que fez. Depois de um passeio ou receita. Não aplicar a estratégia sem considerar: Cuidado com a privacidade de outras crianças em fotos da escola.",
+      "passos_praticos": [
+        "Começar pelo que acabou de acontecer na brincadeira e aumentar o intervalo aos poucos.",
+        "Usar pistas concretas: foto, folheto, embalagem, objeto do passeio, foto enviada pela escola.",
+        "Para quem não fala: apontar ou mostrar a foto já conta como relato.",
+        "Responder com interesse ao que ela conta.",
+        "Guardar numa caixinha um objeto ou foto de algo do dia (folha do parque, embalagem, ingresso).",
+        "À noite, abrir juntos e comentar.",
+        "Fotografar 3 ou 4 etapas.",
+        "Depois, montar a sequência juntos e contar o que aconteceu."
+      ],
+      "erros_comuns": [
+        "Interrogatório.",
+        "Corrigir pronúncia.",
+        "Usar como teste.",
+        "Corrigir a ordem como prova."
+      ],
+      "atividades_praticas": [
+        "Guardar numa caixinha um objeto ou foto de algo do dia (folha do parque, embalagem, ingresso).",
+        "À noite, abrir juntos e comentar.",
+        "Fotografar 3 ou 4 etapas.",
+        "Depois, montar a sequência juntos e contar o que aconteceu."
+      ],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "comunicacao"
+      ],
+      "tags": [
+        "narrativa",
+        "concreta"
+      ],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": 12
+    },
+    "unidades": [
+      "K-EST-08",
+      "K-BRI-06",
+      "K-BRI-11"
+    ]
+  },
+  {
+    "acao": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "b981c434-d489-4504-84ca-a1b6de308b28",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": null,
+    "depois": {
+      "id": "b981c434-d489-4504-84ca-a1b6de308b28",
+      "titulo": "Chamar a atenção sem invadir e sem exigir olhar",
+      "versao": 1,
+      "status": "rascunho",
+      "versao_conversa": "Aproximar-se com calma e ficar na altura da criança, de frente, sem bloquear a brincadeira. Entrar na brincadeira e comentar o interesse. Chamar menos vezes e quando há algo bom a oferecer. Considerar resposta qualquer orientação: virar, parar, aproximar, mudar a atividade, vocalizar. Não pedir 'olha pra mim', não virar o rosto, não usar o olhar como critério de atenção, progresso ou recompensa. Atenção compartilhada pode ser por qualquer canal. Levar o objeto de interesse perto do rosto do adulto ao brincar. Deixar a criança escolher se olha; celebrar qualquer troca.",
+      "quando_usar": "'Não atende pelo nome', 'não presta atenção em mim'. Sempre (regra transversal). Brincadeiras de esconder e mostrar (bolhas, óculos engraçados, pena, apito). Não aplicar a estratégia sem considerar: Suspeita de audição: orientação pertinente. Não aplicar a estratégia sem considerar: Sensibilidade a toque ou rosto próximo: manter distância.",
+      "passos_praticos": [
+        "Aproximar-se com calma e ficar na altura da criança, de frente, sem bloquear a brincadeira.",
+        "Entrar na brincadeira e comentar o interesse.",
+        "Chamar menos vezes e quando há algo bom a oferecer.",
+        "Considerar resposta qualquer orientação: virar, parar, aproximar, mudar a atividade, vocalizar.",
+        "Não pedir 'olha pra mim', não virar o rosto, não usar o olhar como critério de atenção, progresso ou recompensa.",
+        "Atenção compartilhada pode ser por qualquer canal.",
+        "Levar o objeto de interesse perto do rosto do adulto ao brincar.",
+        "Deixar a criança escolher se olha; celebrar qualquer troca."
+      ],
+      "erros_comuns": [
+        "Pedir 'olha pra mim'.",
+        "Segurar ou virar o queixo/rosto.",
+        "Usar o olhar como critério de atenção ou de progresso.",
+        "Usar durante crise.",
+        "Exigir olhar.",
+        "Brincadeira assustadora."
+      ],
+      "atividades_praticas": [
+        "Levar o objeto de interesse perto do rosto do adulto ao brincar.",
+        "Deixar a criança escolher se olha; celebrar qualquer troca."
+      ],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "comunicacao",
+        "socializacao"
+      ],
+      "tags": [
+        "atencao",
+        "sem",
+        "exigir",
+        "olhar"
+      ],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": null
+    },
+    "unidades": [
+      "K-EST-12",
+      "K-REG-02",
+      "K-BRI-10"
+    ]
+  },
+  {
+    "acao": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "05c249db-d10b-4072-8a9d-1268ec1f3d29",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": null,
+    "depois": {
+      "id": "05c249db-d10b-4072-8a9d-1268ec1f3d29",
+      "titulo": "Vocabulário de sentimentos e de dor",
+      "versao": 1,
+      "status": "rascunho",
+      "versao_conversa": "Em momentos calmos, usar fotos ou cenas parecidas com a vida dela para nomear sentimentos, incluindo dor e tristeza. Combinar uma forma de avisar que dói (palavra, gesto ou símbolo 'DÓI'). Usar a mesma forma em situações reais. Montar um álbum com fotos da família em situações do dia a dia (feliz, triste, cansado, machucado). Comentar em momentos calmos; ensinar o sinal de 'dói'.",
+      "quando_usar": "Criança não consegue dizer que está triste, com dor ou o que a incomodou. Ensinar nomes de sentimentos e como avisar dor. Não aplicar a estratégia sem considerar: Dor ou desregulação de início súbito: investigar causa física orientação pertinente.",
+      "passos_praticos": [
+        "Em momentos calmos, usar fotos ou cenas parecidas com a vida dela para nomear sentimentos, incluindo dor e tristeza.",
+        "Combinar uma forma de avisar que dói (palavra, gesto ou símbolo 'DÓI').",
+        "Usar a mesma forma em situações reais.",
+        "Montar um álbum com fotos da família em situações do dia a dia (feliz, triste, cansado, machucado).",
+        "Comentar em momentos calmos; ensinar o sinal de 'dói'."
+      ],
+      "erros_comuns": [
+        "Imagens assustadoras.",
+        "Usar no meio de uma crise."
+      ],
+      "atividades_praticas": [
+        "Montar um álbum com fotos da família em situações do dia a dia (feliz, triste, cansado, machucado).",
+        "Comentar em momentos calmos; ensinar o sinal de 'dói'."
+      ],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "emocional",
+        "comunicacao"
+      ],
+      "tags": [
+        "sentimentos",
+        "dor"
+      ],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": 12
+    },
+    "unidades": [
+      "K-EST-13",
+      "K-BRI-08"
+    ]
+  },
+  {
+    "acao": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "efc19428-9549-4d1d-8ce0-debf174bc1ed",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": null,
+    "depois": {
+      "id": "efc19428-9549-4d1d-8ce0-debf174bc1ed",
+      "titulo": "Oportunidades na rotina e com outras pessoas (generalizar)",
+      "versao": 1,
+      "status": "rascunho",
+      "versao_conversa": "Aproveitar momentos naturais em que a criança procura algo (banho, refeição, mercado): nomear e entregar. Pedir que avós e irmãos usem a mesma palavra, gesto ou símbolo. Variar a brincadeira (outro brinquedo, outro lugar, outra pessoa) com o mesmo objetivo. Convidar um irmão (ou pessoa familiar) para a brincadeira, com papel simples. Dar atenção também ao irmão para ele não se sentir de fora. Variar o parceiro de brincadeira aos poucos.",
+      "quando_usar": "Família faz 'sessões' no sofá; a habilidade aparece só com uma pessoa ou num lugar. Criança aceita pouco a brincadeira com adultos; há irmãos ou primos em casa. Não aplicar a estratégia sem considerar: Lugar público com sobrecarga orientação pertinente. Não aplicar a estratégia sem considerar: Conflitos frequentes entre irmãos: tratar esse assunto primeiro.",
+      "passos_praticos": [
+        "Aproveitar momentos naturais em que a criança procura algo (banho, refeição, mercado): nomear e entregar.",
+        "Pedir que avós e irmãos usem a mesma palavra, gesto ou símbolo.",
+        "Variar a brincadeira (outro brinquedo, outro lugar, outra pessoa) com o mesmo objetivo.",
+        "Convidar um irmão (ou pessoa familiar) para a brincadeira, com papel simples.",
+        "Dar atenção também ao irmão para ele não se sentir de fora.",
+        "Variar o parceiro de brincadeira aos poucos."
+      ],
+      "erros_comuns": [
+        "Reter itens ou deixá-los fora de alcance para forçar pedido.",
+        "Usar comida/bebida quando ela tem fome ou sede, ou itens de conforto.",
+        "Transformar passeio em prova.",
+        "Transformar o irmão em 'terapeuta' ou cobrar dele.",
+        "Comparar as crianças."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "comunicacao",
+        "socializacao"
+      ],
+      "tags": [
+        "generalizar",
+        "rotina"
+      ],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": 12
+    },
+    "unidades": [
+      "K-EST-20",
+      "K-EST-21"
+    ]
+  },
+  {
+    "acao": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "9f6c65a9-6cc0-47e5-8279-358da2686863",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": null,
+    "depois": {
+      "id": "9f6c65a9-6cc0-47e5-8279-358da2686863",
+      "titulo": "Lição de casa acessível: tarefa curta, concreta e com escolha",
+      "versao": 1,
+      "status": "rascunho",
+      "versao_conversa": "Checar ambiente: barulho, luz, cadeira, distrações, horário (cansaço/fome). Dividir em partes curtas com pausa combinada; mostrar quantas partes faltam. Usar material concreto ou visual e, se possível, o tema de interesse. Oferecer formas diferentes de responder (apontar, montar, desenhar, falar, digitar). Combinar com a escola o que é essencial e quais adaptações estão no plano dela.",
+      "quando_usar": "Lição vira briga, a criança levanta da mesa, não termina, chora na lição. Não aplicar a estratégia sem considerar: A família não tem disponibilidade hoje: propor só um ajuste pequeno.",
+      "passos_praticos": [
+        "Checar ambiente: barulho, luz, cadeira, distrações, horário (cansaço/fome).",
+        "Dividir em partes curtas com pausa combinada; mostrar quantas partes faltam.",
+        "Usar material concreto ou visual e, se possível, o tema de interesse.",
+        "Oferecer formas diferentes de responder (apontar, montar, desenhar, falar, digitar).",
+        "Combinar com a escola o que é essencial e quais adaptações estão no plano dela."
+      ],
+      "erros_comuns": [
+        "Tarefa longa de uma vez.",
+        "Usar a lição como castigo ou punir por não terminar.",
+        "Pais assumirem papel de professor ou terapeuta em tempo integral."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "aprendizado",
+        "foco"
+      ],
+      "tags": [
+        "licao",
+        "acessivel"
+      ],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": 12
+    },
+    "unidades": [
+      "K-EST-22"
+    ]
+  },
+  {
+    "acao": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "ecdf7270-af5a-4a65-87c2-29f948bec005",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": null,
+    "depois": {
+      "id": "ecdf7270-af5a-4a65-87c2-29f948bec005",
+      "titulo": "Família e escola: direitos, conversa e o que pedir",
+      "versao": 1,
+      "status": "rascunho",
+      "versao_conversa": "Explicar que, pela política nacional, o laudo não é exigência para a criança estudar nem para receber o atendimento educacional especializado (AEE); a escola deve fazer o próprio estudo de caso pedagógico. Sugerir pedir reunião e levar o que funciona em casa (interesses, sinais, dicionário de sinais, recursos de comunicação). Perguntar à escola: barreiras observadas, recursos e adaptações, papel do professor de AEE e do profissional de apoio, como será a comunicação com a família. Escola não é clínica; terapias ficam fora dela, mas a troca de informação ajuda.",
+      "quando_usar": "Escola pede laudo, sugere reduzir horário, liga para buscar a criança, pergunta se ela é 'autista mesmo'; família não sabe o que pedir. Não aplicar a estratégia sem considerar: Situação de exclusão grave ou violência na escola: orientar canais (Secretaria de Educação, Conselho Tutelar, Defensoria) e orientação pertinente.",
+      "passos_praticos": [
+        "Explicar que, pela política nacional, o laudo não é exigência para a criança estudar nem para receber o atendimento educacional especializado (AEE); a escola deve fazer o próprio estudo de caso pedagógico.",
+        "Sugerir pedir reunião e levar o que funciona em casa (interesses, sinais, dicionário de sinais, recursos de comunicação).",
+        "Perguntar à escola: barreiras observadas, recursos e adaptações, papel do professor de AEE e do profissional de apoio, como será a comunicação com a família.",
+        "Escola não é clínica; terapias ficam fora dela, mas a troca de informação ajuda."
+      ],
+      "erros_comuns": [
+        "Dar parecer jurídico ou garantir resultado.",
+        "Incentivar confronto.",
+        "Pressionar a família a buscar diagnóstico."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "aprendizado",
+        "socializacao"
+      ],
+      "tags": [
+        "familia",
+        "escola"
+      ],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": 12
+    },
+    "unidades": [
+      "K-EST-23"
+    ]
+  },
+  {
+    "acao": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "66cfbe69-149e-4b66-898e-d5284095c0ea",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": null,
+    "depois": {
+      "id": "66cfbe69-149e-4b66-898e-d5284095c0ea",
+      "titulo": "Família e terapeutas: levar observações e decidir juntos",
+      "versao": 1,
+      "status": "rascunho",
+      "versao_conversa": "Sugerir anotar observações curtas antes da consulta (o que funcionou, quando, com quem). Ajudar a formular perguntas para levar ao profissional. Lembrar que a família conhece a criança e participa das decisões. A Ayla não avalia nem substitui o plano terapêutico.",
+      "quando_usar": "Família perdida entre orientações; não sabe o que perguntar; quer mudar de terapia; é excluída das sessões.",
+      "passos_praticos": [
+        "Sugerir anotar observações curtas antes da consulta (o que funcionou, quando, com quem).",
+        "Ajudar a formular perguntas para levar ao profissional.",
+        "Lembrar que a família conhece a criança e participa das decisões.",
+        "A Ayla não avalia nem substitui o plano terapêutico."
+      ],
+      "erros_comuns": [
+        "Culpabilizar a família.",
+        "Desqualificar profissionais ou terapias.",
+        "Recomendar abordagem específica."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "meu_bem_estar"
+      ],
+      "tags": [
+        "familia",
+        "profissionais"
+      ],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": null
+    },
+    "unidades": [
+      "K-EST-24"
+    ]
+  },
+  {
+    "acao": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "3e81075b-f712-41d8-82c5-a3f16e4a6872",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": null,
+    "depois": {
+      "id": "3e81075b-f712-41d8-82c5-a3f16e4a6872",
+      "titulo": "Entrar na brincadeira dela (seguir a liderança)",
+      "versao": 1,
+      "status": "rascunho",
+      "versao_conversa": "Sentar perto, na altura dela, e observar. Imitar o que ela faz com outro brinquedo igual ou parecido. Comentar com poucas palavras e efeitos sonoros. Só depois tentar uma pequena variação. Manter o que ela gosta e mudar um detalhe (outro objeto, outra cor, outro lugar, outro parceiro). Observar se ela aceita; se não, voltar ao original.",
+      "quando_usar": "Criança brinca sozinha, rejeita propostas do adulto, alinha ou gira objetos. A brincadeira favorita está sempre igual; família quer ampliar. Não aplicar a estratégia sem considerar: Criança sobrecarregada (dar espaço primeiro).",
+      "passos_praticos": [
+        "Sentar perto, na altura dela, e observar.",
+        "Imitar o que ela faz com outro brinquedo igual ou parecido.",
+        "Comentar com poucas palavras e efeitos sonoros.",
+        "Só depois tentar uma pequena variação.",
+        "Manter o que ela gosta e mudar um detalhe (outro objeto, outra cor, outro lugar, outro parceiro).",
+        "Observar se ela aceita; se não, voltar ao original."
+      ],
+      "erros_comuns": [
+        "Tirar o brinquedo ou desmanchar a fila.",
+        "Impor a 'forma certa' de brincar.",
+        "Encher de perguntas.",
+        "Mudar tudo de uma vez.",
+        "Retirar a brincadeira preferida."
+      ],
+      "atividades_praticas": [
+        "Sentar perto, na altura dela, e observar.",
+        "Imitar o que ela faz com outro brinquedo igual ou parecido.",
+        "Comentar com poucas palavras e efeitos sonoros.",
+        "Só depois tentar uma pequena variação.",
+        "Manter o que ela gosta e mudar um detalhe (outro objeto, outra cor, outro lugar, outro parceiro).",
+        "Observar se ela aceita; se não, voltar ao original."
+      ],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "socializacao",
+        "comunicacao"
+      ],
+      "tags": [
+        "seguir",
+        "brincadeira"
+      ],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": 12
+    },
+    "unidades": [
+      "K-BRI-01",
+      "K-BRI-03"
+    ]
+  },
+  {
+    "acao": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "18b76d94-3fb6-49f3-8e64-e7146e6c67b9",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": null,
+    "depois": {
+      "id": "18b76d94-3fb6-49f3-8e64-e7146e6c67b9",
+      "titulo": "Pausa-convite em brincadeira de rotina social",
+      "versao": 1,
+      "status": "rascunho",
+      "versao_conversa": "Repetir algumas vezes a brincadeira, sempre igual. Parar por um instante antes da parte esperada e esperar. Aceitar qualquer sinal (olhar, som, gesto, mexer o corpo) e continuar na hora. Durante o lanche, o adulto toca ou faz o gesto MAIS, ACABOU, QUERO enquanto fala. Atender qualquer pedido da criança.",
+      "quando_usar": "Bolhas, cócegas, balanço, 'pega-pega', música conhecida. Criança tem CAA ou está começando a pedir. Não aplicar a estratégia sem considerar: Criança que não gosta de toque (escolher brincadeira sem toque). Não aplicar a estratégia sem considerar: Questões alimentares: não é estratégia de alimentação.",
+      "passos_praticos": [
+        "Repetir algumas vezes a brincadeira, sempre igual.",
+        "Parar por um instante antes da parte esperada e esperar.",
+        "Aceitar qualquer sinal (olhar, som, gesto, mexer o corpo) e continuar na hora.",
+        "Durante o lanche, o adulto toca ou faz o gesto MAIS, ACABOU, QUERO enquanto fala.",
+        "Atender qualquer pedido da criança."
+      ],
+      "erros_comuns": [
+        "Esperar demais até frustrar.",
+        "Exigir olhar ou palavra para continuar.",
+        "Insistir se ela perde o interesse.",
+        "Reter comida para que ela peça.",
+        "Exigir o uso do recurso para comer."
+      ],
+      "atividades_praticas": [
+        "Repetir algumas vezes a brincadeira, sempre igual.",
+        "Parar por um instante antes da parte esperada e esperar.",
+        "Aceitar qualquer sinal (olhar, som, gesto, mexer o corpo) e continuar na hora.",
+        "Durante o lanche, o adulto toca ou faz o gesto MAIS, ACABOU, QUERO enquanto fala.",
+        "Atender qualquer pedido da criança."
+      ],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "comunicacao",
+        "imitacao"
+      ],
+      "tags": [
+        "pausa",
+        "convite"
+      ],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": 12
+    },
+    "unidades": [
+      "K-BRI-02",
+      "K-BRI-07"
+    ]
+  },
+  {
+    "acao": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "f12b6bba-79f0-4ad2-8e9c-9979a30c4763",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": null,
+    "depois": {
+      "id": "f12b6bba-79f0-4ad2-8e9c-9979a30c4763",
+      "titulo": "'O que é, o que é?' e caixa-surpresa (variando a ajuda)",
+      "versao": 1,
+      "status": "rascunho",
+      "versao_conversa": "Esconder objetos conhecidos numa caixa. Dar pistas da menor para a maior: para que serve, como faz, mostrar um pedaço, começar a palavra. Celebrar qualquer forma de resposta.",
+      "quando_usar": "Treinar nomes de objetos de forma divertida.",
+      "passos_praticos": [
+        "Esconder objetos conhecidos numa caixa.",
+        "Dar pistas da menor para a maior: para que serve, como faz, mostrar um pedaço, começar a palavra.",
+        "Celebrar qualquer forma de resposta."
+      ],
+      "erros_comuns": [
+        "Virar prova.",
+        "Usar objetos que ela não conhece.",
+        "Não retirar itens de necessidade, conforto ou acesso à comunicação; a caixa é uma brincadeira voluntária, não retenção para exigir resposta."
+      ],
+      "atividades_praticas": [
+        "Esconder objetos conhecidos numa caixa.",
+        "Dar pistas da menor para a maior: para que serve, como faz, mostrar um pedaço, começar a palavra.",
+        "Celebrar qualquer forma de resposta."
+      ],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "comunicacao",
+        "aprendizado"
+      ],
+      "tags": [
+        "caixa",
+        "surpresa"
+      ],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": 12
+    },
+    "unidades": [
+      "K-BRI-04"
+    ]
+  },
+  {
+    "acao": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "0d264ca5-3cc0-448a-8672-6e00f18329e1",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": null,
+    "depois": {
+      "id": "0d264ca5-3cc0-448a-8672-6e00f18329e1",
+      "titulo": "Comentar mais, perguntar menos",
+      "versao": 1,
+      "status": "rascunho",
+      "versao_conversa": "Descrever o que a criança está fazendo ('carro rápido!'). Deixar espaço para ela responder ou não. Na conversa da Ayla com a família, valer o mesmo: uma pergunta por vez.",
+      "quando_usar": "Adultos fazem muitas perguntas à criança ('que cor é?', 'o que é isso?').",
+      "passos_praticos": [
+        "Descrever o que a criança está fazendo ('carro rápido!').",
+        "Deixar espaço para ela responder ou não.",
+        "Na conversa da Ayla com a família, valer o mesmo: uma pergunta por vez."
+      ],
+      "erros_comuns": [
+        "Bateria de perguntas.",
+        "Perguntas-teste."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "comunicacao"
+      ],
+      "tags": [
+        "comentar",
+        "sem",
+        "interrogar"
+      ],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": 12
+    },
+    "unidades": [
+      "K-CONV-01"
+    ]
+  },
+  {
+    "acao": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": null,
+    "depois": {
+      "id": "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+      "titulo": "Oscilação × perda de habilidade",
+      "versao": 1,
+      "status": "rascunho",
+      "versao_conversa": "Explicar que variar entre dias e contextos é esperado (cansaço, doença, mudança). Perguntar se algo mudou recentemente. Perda persistente de habilidade adquirida, ou mudança súbita → orientação pertinente. Pausar a estratégia em curso. Sugerir avaliação médica (dor de dente, ouvido, intestino, etc.) e, se for perda de habilidade, avaliação com a equipe. Dor intensa ou sinais de gravidade → orientação pertinente. Se houver preocupação, sugerir avaliação com pediatra e fonoaudiologia, incluindo exame de audição — sem esperar. Explicar que procurar avaliação cedo não é rotular; a criança pode começar apoio antes de qualquer diagnóstico. Se a idade for incerta, não citar marcos por idade; perguntar a idade ou falar em termos gerais.",
+      "quando_usar": "'Ontem fazia, hoje não'. Crise nova ou mais intensa sem motivo aparente, batidas na cabeça/orelha, choro ao comer, mudança brusca de sono ou apetite, perda de fala ou de habilidade. Família preocupada com pouca fala, pouco balbucio, não responde ao nome, perdeu palavras, ou ouviu 'espera que vai falar'.",
+      "passos_praticos": [
+        "Explicar que variar entre dias e contextos é esperado (cansaço, doença, mudança).",
+        "Perguntar se algo mudou recentemente.",
+        "Perda persistente de habilidade adquirida, ou mudança súbita → orientação pertinente.",
+        "Pausar a estratégia em curso.",
+        "Sugerir avaliação médica (dor de dente, ouvido, intestino, etc.) e, se for perda de habilidade, avaliação com a equipe.",
+        "Dor intensa ou sinais de gravidade → orientação pertinente.",
+        "Se houver preocupação, sugerir avaliação com pediatra e fonoaudiologia, incluindo exame de audição — sem esperar.",
+        "Explicar que procurar avaliação cedo não é rotular; a criança pode começar apoio antes de qualquer diagnóstico.",
+        "Se a idade for incerta, não citar marcos por idade; perguntar a idade ou falar em termos gerais."
+      ],
+      "erros_comuns": [
+        "Alarmar por oscilação comum.",
+        "Ignorar perda persistente.",
+        "Atribuir só a 'comportamento' ou ao autismo.",
+        "Seguir a estratégia como se nada tivesse mudado.",
+        "'Espera mais um pouco'.",
+        "Diagnosticar ou sugerir diagnóstico.",
+        "Afirmar que TV/telas causam surdez ou autismo.",
+        "Usar tabela de marcos sem revisão."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "comunicacao",
+        "emocional"
+      ],
+      "tags": [
+        "oscilacao",
+        "perda"
+      ],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": null
+    },
+    "unidades": [
+      "K-EVO-03",
+      "K-SEG-04",
+      "K-SEG-05"
+    ]
+  },
+  {
+    "acao": "nova_unidade",
+    "idOficial": null,
+    "idCandidato": "45ea012c-4ded-4fb2-80ef-6fffa2cba8ec",
+    "identidadeNova": "UUID técnico local, não é ID oficial nem deriva do K-ID",
+    "antes": null,
+    "depois": {
+      "id": "45ea012c-4ded-4fb2-80ef-6fffa2cba8ec",
+      "titulo": "Risco recorrente: proteger agora e buscar avaliação breve",
+      "versao": 1,
+      "status": "rascunho",
+      "versao_conversa": "Orientar proteção do ambiente (tirar objetos perigosos, travas, supervisão nos momentos de risco). Recomendar avaliação breve com médico/equipe que acompanha; levar registro de quando acontece. Seguir com estratégia de compreensão orientação pertinente só depois da proteção. Acolher e perguntar com cuidado se ainda acontece hoje. Se sim, tratar como recorrente orientação pertinente ou imediato orientação pertinente. Se não, registrar sem transformar em assunto do plano, a menos que a família queira.",
+      "quando_usar": "Autolesão ou agressão que se repete, fugas frequentes, crises com machucados, mas não acontecendo neste momento. Família menciona algo grave do passado (autolesão, internação, violência). Não aplicar a estratégia sem considerar: Se estiver acontecendo agora → orientação pertinente.",
+      "passos_praticos": [
+        "Orientar proteção do ambiente (tirar objetos perigosos, travas, supervisão nos momentos de risco).",
+        "Recomendar avaliação breve com médico/equipe que acompanha; levar registro de quando acontece.",
+        "Seguir com estratégia de compreensão orientação pertinente só depois da proteção.",
+        "Acolher e perguntar com cuidado se ainda acontece hoje.",
+        "Se sim, tratar como recorrente orientação pertinente ou imediato orientação pertinente.",
+        "Se não, registrar sem transformar em assunto do plano, a menos que a família queira."
+      ],
+      "erros_comuns": [
+        "Tratar como só comportamental.",
+        "Ignorar a repetição.",
+        "Sugerir contenção física como estratégia.",
+        "Ignorar.",
+        "Puxar detalhes desnecessários.",
+        "Tratar como risco imediato sem confirmação."
+      ],
+      "atividades_praticas": [],
+      "crencas_adulto": null,
+      "skills_relacionadas": [
+        "emocional"
+      ],
+      "tags": [
+        "risco",
+        "recorrente",
+        "historico"
+      ],
+      "peso_relevancia": 100,
+      "faixa_etaria_min": null,
+      "faixa_etaria_max": null
+    },
+    "unidades": [
+      "K-SEG-02",
+      "K-SEG-03"
+    ]
+  }
+]

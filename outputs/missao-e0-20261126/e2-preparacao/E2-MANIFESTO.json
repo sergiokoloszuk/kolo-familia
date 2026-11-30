@@ -1,0 +1,416 @@
+{
+  "data": "2026-11-27",
+  "estado": "preparacao_local_nao_executada",
+  "staging": "C:/Users/karin/.codex/visualizations/2026/11/23/01a2072a-7294-7d60-9ffa-553f2e30788b/e2-preparacao",
+  "destinoOficialAposRevisao": "C:/Users/karin/.codex/worktrees/ayla-conhecimentos-v01-20261126/Kolo Família/outputs/missao-e0-20261126/e2-preparacao",
+  "autorizacao": {
+    "secao4": "aprovada diretamente por Karina em26/11; prevalece sobre cabeçalho antigo",
+    "banco": "aguarda ok do pacote E2",
+    "rascunhoConducao": "nao aprovado; nao lido/injetado"
+  },
+  "contrato": {
+    "arquivo": "C:/Users/karin/Downloads/pacote-comunicacao-v04/PACOTE_CODEX_COMUNICACAO_v01.md",
+    "fonteSha256": "64e52caacb61ac49600a06af463f7fb4f94421ef9f0c4483f4e8ac3b80205236",
+    "corpoSha256": "fd841123b753e755da566ddf032f544d2be0e5ed53ee2410df5c13f0ccb7a0e3",
+    "caracteres": 2518,
+    "paragrafos": 13,
+    "offsetInicioCaracter": 4397,
+    "offsetFimCaracterExclusivo": 6915,
+    "quebras": "LF",
+    "arquivoLocal": "CONTRATO-APROVADO-SECAO4.txt",
+    "extracao": "somente corpo instrucional §4; sem reescrita ou newline extra",
+    "igualLiteralmente": true
+  },
+  "baselineE0": {
+    "main": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+    "coreVersao": 12,
+    "coreSha256": "d11c8134f04e8b7a02c9b55bf725deda29776d03565ba28ceee1095b5d25c7a7",
+    "alterado": false,
+    "coreIntegralCopiado": false
+  },
+  "PR168": {
+    "commit": "9b3339848b82427c8e1fa5732652057c253fbd0e",
+    "metodo": "somente git show; nenhum status atual de GitHub/produção presumido",
+    "apoioSeisLinhasSha256": "4fffaa61511c50ea7552a2d5f143d4143593548de14f74f3345d64e017691dc7",
+    "segurancaCompartilhadaSha256": "76535ba13c084656c0c8a90b35bd32d40666b610f1562a9117ebe896f7d428b4",
+    "propostasPreservadasNaoPublicadas": true
+  },
+  "git": [
+    {
+      "ref": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+      "file": "apps/web/src/lib/conducao/diretrizes.ts",
+      "sha256": "291f465166858515114a95fa5c155535fee254fadc78a7598505fbebdc833d38",
+      "anchors": [
+        {
+          "texto": "export const APOIO_AO_ADULTO",
+          "linhas": []
+        },
+        {
+          "texto": "export const SEGURANCA_COMPARTILHADA",
+          "linhas": []
+        },
+        {
+          "texto": "REGRA DE OURO",
+          "linhas": [
+            40
+          ]
+        },
+        {
+          "texto": "DESCUBRA A NECESSIDADE",
+          "linhas": [
+            39
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+      "file": "apps/web/src/lib/ayla/experimental-prompt.ts",
+      "sha256": "9aff07cdf59a9cd14789f26cfaa394c3831023c4361dca5608b9e547daf2573a",
+      "anchors": [
+        {
+          "texto": "${APOIO_AO_ADULTO}",
+          "linhas": []
+        },
+        {
+          "texto": "${SEGURANCA_COMPARTILHADA}",
+          "linhas": []
+        }
+      ]
+    },
+    {
+      "ref": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+      "file": "apps/web/src/lib/ia/prompt.ts",
+      "sha256": "4af540a357b26266e110e3c583d169bdf7403753bbae33503aeb206d092c2c2c",
+      "anchors": [
+        {
+          "texto": "${SEGURANCA_COMPARTILHADA}",
+          "linhas": []
+        },
+        {
+          "texto": "export const VOZ_CONVERSA",
+          "linhas": [
+            114
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+      "file": "apps/web/src/lib/conhecimento/recuperar.ts",
+      "sha256": "6ff661b2783a952471e28742124d212eef73d87291c9a9ed091813d1a7d21c81",
+      "anchors": [
+        {
+          "texto": "CRENÇA A DESFAZER\" é",
+          "linhas": [
+            377
+          ]
+        },
+        {
+          "texto": "ATIVIDADES\" são",
+          "linhas": [
+            376
+          ]
+        },
+        {
+          "texto": "const tagSegura",
+          "linhas": []
+        }
+      ]
+    },
+    {
+      "ref": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+      "file": "apps/web/src/lib/conducao/formas.ts",
+      "sha256": "b503be3650c561efa66ee3b98320f0b13dab8bce7ccbf3f8d73d0bd73d2b080c",
+      "anchors": [
+        {
+          "texto": "No máximo UMA pergunta",
+          "linhas": [
+            196
+          ]
+        },
+        {
+          "texto": "nem faça bullet único",
+          "linhas": [
+            192
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+      "file": "apps/web/src/lib/conhecimento/rastro.ts",
+      "sha256": "473a03b1041ac7ced1d08f7122d5fa9f19650d3188752aade1765db151981ff7",
+      "anchors": [
+        {
+          "texto": "turno_id:",
+          "linhas": []
+        },
+        {
+          "texto": "turnoConhecimento",
+          "linhas": []
+        },
+        {
+          "texto": "registrarRastroConhecimento(montarRastro",
+          "linhas": []
+        }
+      ]
+    },
+    {
+      "ref": "8a18707de242ca877842bf102b7dba08e47d1eaa",
+      "file": "apps/web/src/lib/ayla/experimental.ts",
+      "sha256": "13962f88b9c16e0d6fb6959d230dea008d9af64b417394cefcc83ce2b51904dd",
+      "anchors": [
+        {
+          "texto": "turno_id:",
+          "linhas": []
+        },
+        {
+          "texto": "turnoConhecimento",
+          "linhas": []
+        },
+        {
+          "texto": "registrarRastroConhecimento(montarRastro",
+          "linhas": []
+        }
+      ]
+    },
+    {
+      "ref": "9b3339848b82427c8e1fa5732652057c253fbd0e",
+      "file": "apps/web/src/lib/conducao/diretrizes.ts",
+      "sha256": "24576281fdfc7fcee6307955f28311d4225ed739265284e0eb32d305fd867629",
+      "anchors": [
+        {
+          "texto": "export const APOIO_AO_ADULTO",
+          "linhas": [
+            27
+          ]
+        },
+        {
+          "texto": "export const SEGURANCA_COMPARTILHADA",
+          "linhas": [
+            105
+          ]
+        },
+        {
+          "texto": "REGRA DE OURO",
+          "linhas": [
+            50
+          ]
+        },
+        {
+          "texto": "DESCUBRA A NECESSIDADE",
+          "linhas": [
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "9b3339848b82427c8e1fa5732652057c253fbd0e",
+      "file": "apps/web/src/lib/ayla/experimental-prompt.ts",
+      "sha256": "4f2837fb888f7debb71cac659f78ce3f34fa2d4c5fcfe9b8ef5339a45d941975",
+      "anchors": [
+        {
+          "texto": "${APOIO_AO_ADULTO}",
+          "linhas": [
+            35
+          ]
+        },
+        {
+          "texto": "${SEGURANCA_COMPARTILHADA}",
+          "linhas": [
+            388
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "9b3339848b82427c8e1fa5732652057c253fbd0e",
+      "file": "apps/web/src/lib/ia/prompt.ts",
+      "sha256": "13b81db0dd7434abd52064f76a89d617eea1f4c4ddda7201546d57b5b78f1db5",
+      "anchors": [
+        {
+          "texto": "${SEGURANCA_COMPARTILHADA}",
+          "linhas": [
+            90
+          ]
+        },
+        {
+          "texto": "export const VOZ_CONVERSA",
+          "linhas": [
+            114
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "9b3339848b82427c8e1fa5732652057c253fbd0e",
+      "file": "apps/web/src/lib/conhecimento/recuperar.ts",
+      "sha256": "004ea89c79eaacda937c60010912b81053298e420a3d1eecef58596007ce6c7b",
+      "anchors": [
+        {
+          "texto": "CRENÇA A DESFAZER\" é",
+          "linhas": [
+            384
+          ]
+        },
+        {
+          "texto": "ATIVIDADES\" são",
+          "linhas": [
+            383
+          ]
+        },
+        {
+          "texto": "const tagSegura",
+          "linhas": [
+            191
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "9b3339848b82427c8e1fa5732652057c253fbd0e",
+      "file": "apps/web/src/lib/conducao/formas.ts",
+      "sha256": "b503be3650c561efa66ee3b98320f0b13dab8bce7ccbf3f8d73d0bd73d2b080c",
+      "anchors": [
+        {
+          "texto": "No máximo UMA pergunta",
+          "linhas": [
+            196
+          ]
+        },
+        {
+          "texto": "nem faça bullet único",
+          "linhas": [
+            192
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "9b3339848b82427c8e1fa5732652057c253fbd0e",
+      "file": "apps/web/src/lib/conhecimento/rastro.ts",
+      "sha256": "de789f7c5549ae688587b26b267f4dd75b907da1e19fcd14870c8a388731f15c",
+      "anchors": [
+        {
+          "texto": "turno_id:",
+          "linhas": [
+            170
+          ]
+        },
+        {
+          "texto": "turnoConhecimento",
+          "linhas": []
+        },
+        {
+          "texto": "registrarRastroConhecimento(montarRastro",
+          "linhas": []
+        }
+      ]
+    },
+    {
+      "ref": "9b3339848b82427c8e1fa5732652057c253fbd0e",
+      "file": "apps/web/src/lib/ayla/experimental.ts",
+      "sha256": "674ec163f68493a1752266cca72968d9e0b8ec796041d11591407064caba5d5a",
+      "anchors": [
+        {
+          "texto": "turno_id:",
+          "linhas": []
+        },
+        {
+          "texto": "turnoConhecimento",
+          "linhas": [
+            1312,
+            1320
+          ]
+        },
+        {
+          "texto": "registrarRastroConhecimento(montarRastro",
+          "linhas": [
+            1316
+          ]
+        }
+      ]
+    }
+  ],
+  "fontesLidas": [
+    {
+      "arquivo": "C:/Users/karin/Downloads/pacote-comunicacao-v04/LEIA-ME.md",
+      "sha256": "f744edf9ea55a638e06f8556b7bf60f1f23037087ccff54c0e6a0130d7d2ddfe"
+    },
+    {
+      "arquivo": "C:/Users/karin/Downloads/pacote-comunicacao-v04/PACOTE_CODEX_COMUNICACAO_v01.md",
+      "sha256": "64e52caacb61ac49600a06af463f7fb4f94421ef9f0c4483f4e8ac3b80205236"
+    },
+    {
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\E0-RELATORIO.md",
+      "sha256": "1819bbe509e74aa50370287e1d42dff15c51936a042003592c8bac1631f84217"
+    },
+    {
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\E0-RESUMO.json",
+      "sha256": "e2373344e05c01672a9fafa2a4f217ad41e2230e97c054888e76d44c66a97839"
+    },
+    {
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\revisao-voz\\REVIEW-L01-L03.json",
+      "sha256": "cbb56dfee5a1cf9ef4311d355bd21f5ba5ee9b0a54e5dfc87bda664641aa19ee"
+    },
+    {
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\revisao-voz\\REVIEW-L04-L07.md",
+      "sha256": "5757eb42eeab3526a35bb1c69535d0b1c16610c8e6f032f78863ff3c1ce65078"
+    },
+    {
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\revisao-voz\\REVIEW-L04-L07.json",
+      "sha256": "6f0edf9333555129715319ca06c82bdf4225d9998c7b441a48edc52e354b4340"
+    },
+    {
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\revisao-web\\REVISAO-WEB-13-SKILLS.md",
+      "sha256": "909fb947506e4596aef1752116166c40924d8e09d142bf86c6bbe770f2bc3a9e"
+    },
+    {
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\revisao-web\\AVALIACAO-WEB-13-SKILLS.json",
+      "sha256": "8d702cde196f253e54665b2b3028a5d2ade86a8702bf3f814faada9fa82ab733"
+    }
+  ],
+  "artefatos": [
+    {
+      "arquivo": "CONTRATO-APROVADO-SECAO4.txt",
+      "sha256": "fd841123b753e755da566ddf032f544d2be0e5ed53ee2410df5c13f0ccb7a0e3",
+      "bytes": 2637
+    },
+    {
+      "arquivo": "E2-MAPA-INTEGRACAO.md",
+      "sha256": "55d1f3495cd8b63cf16b5b8e8a1f81cd1bfe4b16f8051ee3df2b20eec7a7643a",
+      "bytes": 9257
+    },
+    {
+      "arquivo": "E2-PLANO-PROVAS.md",
+      "sha256": "070eed43799b16caf31edfe10944f0a3206d0d60dc98bf2965e2036200952ee6",
+      "bytes": 7196
+    }
+  ],
+  "provas": {
+    "modelosExecutados": 0,
+    "testesFuncionaisExecutados": 0,
+    "escritasDB": 0,
+    "publicacoes": 0,
+    "extracaoLiteralConferida": true
+  },
+  "pendenciasIntegracao": [
+    "root revisa/copia para destino oficial preservando hashes",
+    "E1 segurança compartilhada/triagem/entrega",
+    "E3/Outra Codex BPs, IDs/aliases, versões, condições e divergência12/13 textual",
+    "P2/Outra Codex aproveitar brincadeira existente sem gatilho de nova entrega",
+    "G02/G05/G06/UI recibos, persistência, retomada e capacidades",
+    "Karina ok do pacote E2 antes de DB"
+  ],
+  "foraEscopo": [
+    "K-SEG-01 a07 retidas",
+    "apraxia",
+    "audição como conteúdo (encaminhamento §4preservado)",
+    "marcos por idade",
+    "bilinguismo/COM-32",
+    "landing/Stripe/flags/cron/PR/PEND/código"
+  ],
+  "veredito": "PASSOU COM RESSALVAS para preparação; nenhuma homologação de candidata ou produção"
+}

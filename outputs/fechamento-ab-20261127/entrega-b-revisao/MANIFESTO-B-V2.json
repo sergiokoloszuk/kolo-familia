@@ -1,0 +1,60 @@
+{
+  "schema": "review-b-oracle-adendum-manifest@2",
+  "date": "2026-11-27",
+  "generatedAt": "2026-11-27T13:35:15.849Z",
+  "reason": "Refinamento explícito da usuária comunicado antes da execução da candidata; resultados permanecem vazios",
+  "files": [
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\entrega-b-revisao\\ORACULOS-69-TURNOS.json",
+      "bytes": 174971,
+      "sha256": "a8bb4adbb399d09468e94338a1f8c98450f2af457ee707a930e67b6965daebc1"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\entrega-b-revisao\\ORACULOS-69-TURNOS-V2.json",
+      "bytes": 223631,
+      "sha256": "9b7f9e6d61e4e0f3e54ef26b179b0602be29c3f98d24f14bd606b3ca4bff1aae"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\entrega-b-revisao\\CONTRASTIVOS-ESCOPO-R1-V2.json",
+      "bytes": 20033,
+      "sha256": "d9f101d2872a5914d5470eeec4af50d070e010ebc5cb2e65a02496b98302ebe3"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\entrega-b-revisao\\ADENDO-ORACULOS-V2.md",
+      "bytes": 15915,
+      "sha256": "07176c6bea009b41d48d83a07f91a5687133dd67556cf4a6bbe106b1842b24bd"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\entrega-b-revisao\\congelar-oraculos-b-v2.mjs",
+      "bytes": 21037,
+      "sha256": "5d4dfcade19a4e70ccc0753318a7f1189921e0cd189e838804313a2f6d605ba1"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\fechamento-ab-20261127\\entrega-b-revisao\\VERIFICACAO-B-V2.json",
+      "bytes": 565,
+      "sha256": "476fbc8a09003095c600b3dcc33bce929efd415740750895ae74afbeb141e3d3"
+    }
+  ],
+  "verification": {
+    "kind": "oracle-artifact-verification-only",
+    "date": "2026-11-27",
+    "v1Preserved": true,
+    "v1Sha": "a8bb4adbb399d09468e94338a1f8c98450f2af457ee707a930e67b6965daebc1",
+    "cases": 7,
+    "turns": 69,
+    "same69InputTextsAndHashes": true,
+    "same69HistoricalAnswers": true,
+    "allCandidateResultsEmpty": true,
+    "specificOverrides": 24,
+    "contrasts": 20,
+    "threeTurnSequences": 2,
+    "sevenReportFieldsPresent": true,
+    "contrastResultStatus": [
+      "não testado"
+    ],
+    "seed": null,
+    "candidateExecutionPerformedHere": false,
+    "modelsExecutedHere": false
+  },
+  "scope": "Artefatos somente; V1/histórico preservados, sem produto/PEND/modelo/rede/produção"
+}
