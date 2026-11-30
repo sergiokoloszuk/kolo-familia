@@ -25,6 +25,30 @@ export type RoutedSkill = {
   matchedKeywords: string[];
 };
 
+/** Mesmo conteúdo de identidade usado por Web, demo e WhatsApp. */
+export function blocoIdentidadeSkills(skills: readonly SkillRow[]): string {
+  return skills.map((s, i) => `## Skill ${i + 1}: ${s.display_name}
+- Objetivo: ${s.objective}
+- Tom: ${s.tone}
+- Escopo: ${s.scope}
+- Limites: ${s.limits}`).join("\n\n");
+}
+
+/** Reaproveita a classificação existente; na lacuna, lentes transversais reais. */
+export function selecionarSkillsParaConversa(
+  input: string,
+  skills: readonly SkillRow[],
+  nomesClassificados: readonly string[] = [],
+): SkillRow[] {
+  const porNome = new Map(skills.map((skill) => [skill.name, skill]));
+  const classificadas = [...new Set(nomesClassificados)]
+    .flatMap((nome) => porNome.has(nome) ? [porNome.get(nome)!] : []);
+  if (classificadas.length) return classificadas;
+  const claras = routeSkills(input, [...skills]).filter((s) => s.matchedKeywords.length > 0);
+  if (claras.length) return claras.map((s) => s.skill);
+  return skills.filter((s) => ["comunicacao", "emocional", "rotina", "sensorial"].includes(s.name));
+}
+
 /**
  * Roteamento por contexto — PRD §7.4.1.
  *

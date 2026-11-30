@@ -1,0 +1,1192 @@
+{
+  "estado": "Auditoria de conteúdo local; não comprova deploy nem runtime",
+  "branch": "codex/dashboard-demo-20261201",
+  "head": "36a4ba969b06df0954cc657c50e3ea7cbf0a4d76",
+  "mainReferenciada": "37d61eabceb63b1abddf834792aa7c7818f3e88f",
+  "basePreview": "31ef2a2b15f5a23aab97839988639c6891f428bd",
+  "arquivos": [
+    {
+      "arquivo": "apps/web/src/app/(app)/crianca-em-troca.ts",
+      "origem": "codex/dashboard-demo-20261201 — ludico_prototipo, rodada de retorno Grok",
+      "detalhe": "Colagem original e barreira efêmera durante troca; sem nova identidade persistida; reteste visual pendente",
+      "sha256": "4a36ee4568971af710694be45eb232f2dd3ced5507c41363b8739a7773803ceb"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/page.tsx",
+      "origem": "codex/dashboard-demo-20261201 — agente ludico_prototipo",
+      "detalhe": "Incluído no Preview 36a4ba96; UI e preservação do rascunho; avaliação humana pendente",
+      "sha256": "c1884d07525ed4ae16c9484f9ff102105f48045908d07206cbda3c5fe2d44cfd"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/rotinas/[id]/page.tsx",
+      "origem": "codex/dashboard-demo-20261201 — agente ludico_prototipo",
+      "detalhe": "Incluído no Preview 36a4ba96; UI e preservação do rascunho; avaliação humana pendente",
+      "sha256": "a75e390c6b3960e64b7420e08985c0f1a6f5a6eb83fd563ce6f2c6b6aec1cf54"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/rotinas/[id]/rotina-editor.tsx",
+      "origem": "codex/dashboard-demo-20261201 — ludico_prototipo + root + revisão independente",
+      "detalhe": "UI de cartões parciais/rascunho preservada; título confirmado protegido contra props atrasadas; sugestão de tema editável",
+      "sha256": "369d2bae0a88dd153365d06c2e9477a68be0fe52b9ab0fb4de2ab3c8e6f0ae59"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/rotinas/actions.ts",
+      "origem": "codex/dashboard-demo-20261201 — integração root",
+      "detalhe": "Incluído no Preview 36a4ba96; callers Web/API existente, CAS e regressão; produção intacta",
+      "sha256": "b9b9ab1cb5784d172392503dc0d57a647cd3e046189d6a65aa18bf2e98cf2b60"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/rotinas/conteudo-crianca.tsx",
+      "origem": "codex/dashboard-demo-20261201 — ludico_prototipo, rodada de retorno Grok",
+      "detalhe": "Colagem original e barreira efêmera durante troca; sem nova identidade persistida; reteste visual pendente",
+      "sha256": "243272628becd83ffadf2c5cf688a774f9779a87adbf3e91a2a9bc1639764a3c"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/rotinas/criar-rotina-visual.tsx",
+      "origem": "codex/dashboard-demo-20261201 — ludico_prototipo, rodada de retorno Grok",
+      "detalhe": "Colagem original e barreira efêmera durante troca; sem nova identidade persistida; reteste visual pendente",
+      "sha256": "f1a447b222d6bfef72c74a8698a91cec621018b10bc08ec23cfc530f659c3fd8"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/rotinas/page.tsx",
+      "origem": "codex/dashboard-demo-20261201 — ludico_prototipo, rodada de retorno Grok",
+      "detalhe": "Colagem original e barreira efêmera durante troca; sem nova identidade persistida; reteste visual pendente",
+      "sha256": "9093f65dc03ac4aad8fa820d9b7ce5388d5ddaf5f792a392ae81b9a15a1b493a"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/seletor-crianca.tsx",
+      "origem": "codex/dashboard-demo-20261201 — ludico_prototipo, rodada de retorno Grok",
+      "detalhe": "Colagem original e barreira efêmera durante troca; sem nova identidade persistida; reteste visual pendente",
+      "sha256": "ce14feb901778b2ff6ae7a8e0e2a60f2960fc8b51c394111ec95acae439dabfa"
+    },
+    {
+      "arquivo": "apps/web/src/app/admin/demonstracao/simulador-demo.tsx",
+      "origem": "codex/dashboard-demo-20261201",
+      "detalhe": "Detalhes internos de IDs recuperados/enviados; sem exposição à família.",
+      "sha256": "6c18ae6edbde084ed7e6179dffeb9a27a4bcd75feb3693bd6b1ce2d7aff34ba5"
+    },
+    {
+      "arquivo": "apps/web/src/app/api/conversar/stream/route.ts",
+      "origem": "codex/dashboard-demo-20261201 — integração root; preserva integração anterior de crenças",
+      "detalhe": "Incluído no Preview 36a4ba96; energia pelo histórico já lido e Comunicação transversal; assinatura comercial intacta; modelo real pendente",
+      "sha256": "7ca06317e201d3affab1884c23c07f34595de70bd65e9541ebf38e103bcd2904"
+    },
+    {
+      "arquivo": "apps/web/src/app/api/ludico/gerar-rotina/route.ts",
+      "origem": "codex/dashboard-demo-20261201 — integração root",
+      "detalhe": "Incluído no Preview 36a4ba96; callers Web/API existente, CAS e regressão; produção intacta",
+      "sha256": "8f242f2088a591bf7fcfd2aa9d887ef35955e7cea275ae3cef1be4e36f6dbcb9"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/disponibilidade-inbound.ts",
+      "origem": "codex/dashboard-demo-20261201 — ludico_diagnostico; preserva integração de crenças anterior",
+      "detalhe": "Incluído no Preview 36a4ba96; cansaço por fonte inbound e alvo individual; webhook real/concorrência integral pendentes",
+      "sha256": "a3979514e459c1b56252c5d08450b3a08b42718690f458db38f4ada0e3c7e639"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/estado-seguranca.ts",
+      "origem": "codex/ayla-b03-coerencia-20261127 @ d87e969a818a0b974f5783329eb7b22d17ea371f",
+      "detalhe": "Reuso do encaminhamento E1 commitado; não equivale à homologação integral de segurança.",
+      "sha256": "ab845c7e2703d6881586ce3bf76fce8cc7e11a7a981c22107c60c9b9faca7819"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/experimental.ts",
+      "origem": "codex/dashboard-demo-20261201 — ludico_diagnostico; preserva integração de crenças anterior",
+      "detalhe": "Incluído no Preview 36a4ba96; cansaço por fonte inbound e alvo individual; webhook real/concorrência integral pendentes",
+      "sha256": "b5a9143b10e02c3e1e511ab7688d939929e26c07c68d5caf100a7f5e5f134935"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/lote-inbound.ts",
+      "origem": "codex/dashboard-demo-20261201 — ludico_diagnostico; preserva integração de crenças anterior",
+      "detalhe": "Incluído no Preview 36a4ba96; cansaço por fonte inbound e alvo individual; webhook real/concorrência integral pendentes",
+      "sha256": "61570a2662a1e74211b0dd1452bd7fb9ffa781d8b49c26fe8a2fad7a9a448dfc"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/orchestrator.ts",
+      "origem": "codex/dashboard-demo-20261201 — ludico_diagnostico; preserva integração de crenças anterior",
+      "detalhe": "Incluído no Preview 36a4ba96; cansaço por fonte inbound e alvo individual; webhook real/concorrência integral pendentes",
+      "sha256": "47e389054fa26e84465fac06c54ca13d17b1c8e3f6a18a3f8dcb32d986073da8"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/continuidade.ts",
+      "origem": "codex/ayla-b03-coerencia-20261127",
+      "detalhe": "Somente disponibilidade do adulto, reconstruída sem armazenamento novo.",
+      "sha256": "2c7aef6e5eeb56805f569aa49e593e2140997385eccb6664d9d9fd39c4fa1a48"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/diretrizes.ts",
+      "origem": "codex/ayla-b03-coerencia-20261127",
+      "detalhe": "Somente regra compartilhada de crenças e complemento do Core; outras diferenças da voz não copiadas.",
+      "sha256": "5c448a9dcb1b6da483972a202823924b0f6a0a6cc935c382f92cf4368ad7b076"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conhecimento/crencas-memoria.test.ts",
+      "origem": "codex/ayla-b03-coerencia-20261127",
+      "detalhe": "18 testes fictícios Web/WhatsApp, sem modelo.",
+      "sha256": "2b52afc61b75735a499f93966915b514404a8189e6c952518274892111adc087"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conhecimento/extrair.ts",
+      "origem": "codex/ayla-b03-coerencia-20261127",
+      "detalhe": "Natureza opcional no extrator existente.",
+      "sha256": "d6422426a62cb549950df0b4cff522f31ed7cf84aedd2807d4bb5f5575445828"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conhecimento/fato.ts",
+      "origem": "codex/ayla-b03-coerencia-20261127",
+      "detalhe": "Natureza, procedência e proteção contra hipótese como fato.",
+      "sha256": "3f7dbc4e35b46d7b69d5f6027e551f61831afdd112451f77fd2839169e44f006"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conhecimento/recuperar.test.ts",
+      "origem": "codex/ayla-b03-coerencia-20261127",
+      "detalhe": "Oráculo alinhado à diretriz aprovada; versão anterior preservada.",
+      "sha256": "d8ea7998f8b91d8ed185b9f02dff080179a69545915e558f1cc992bd4a76733e"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conhecimento/recuperar.ts",
+      "origem": "codex/ayla-b03-coerencia-20261127",
+      "detalhe": "Mudanças de crenças e aplicabilidade etária; base anterior idêntica.",
+      "sha256": "15a9c33d1ee46593fb883741f5382594302aea63a922368f449756269c97e027"
+    },
+    {
+      "arquivo": "apps/web/src/lib/demo/conhecimento.test.ts",
+      "origem": "codex/dashboard-demo-20261201",
+      "detalhe": "Fixtures sintéticas e gerador falso; não demonstram acervo real nem qualidade de voz.",
+      "sha256": "10cf891b046d51f869490fb0eff56247b96c7bf474bcd19470732d4abede1cc0"
+    },
+    {
+      "arquivo": "apps/web/src/lib/demo/regras.ts",
+      "origem": "codex/dashboard-demo-20261201",
+      "detalhe": "Integração local da regra compartilhada, repertório e energia no system existente.",
+      "sha256": "6bd58f87a31c8745b2f744bcfd59403af4c586c1d58fa95ef6912eeb9ef60756"
+    },
+    {
+      "arquivo": "apps/web/src/lib/demo/servico.ts",
+      "origem": "codex/dashboard-demo-20261201",
+      "detalhe": "Adaptador para recuperador existente, temas transversais ativos e rastro interno.",
+      "sha256": "a91c8f9b35481e7f4d09c0ea41f3675c6d763690291af3c4d8dbc9bc8eff4e28"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/context.ts",
+      "origem": "codex/dashboard-demo-20261201 — integração root; preserva integração anterior de crenças",
+      "detalhe": "Incluído no Preview 36a4ba96; energia pelo histórico já lido e Comunicação transversal; assinatura comercial intacta; modelo real pendente",
+      "sha256": "48e5fa47983f728dab5b72309beba8869bbb821babc687413a093205c5745ec6"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/engine.ts",
+      "origem": "codex/dashboard-demo-20261201 — integração root; preserva integração anterior de crenças",
+      "detalhe": "Incluído no Preview 36a4ba96; energia pelo histórico já lido e Comunicação transversal; assinatura comercial intacta; modelo real pendente",
+      "sha256": "bbfe80cbd36d5cdc4e74aa6170f73eede61e568c322201573f8d07eb33dcee90"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/prompt.ts",
+      "origem": "codex/dashboard-demo-20261201 — integração root; preserva integração anterior de crenças",
+      "detalhe": "Incluído no Preview 36a4ba96; energia pelo histórico já lido e Comunicação transversal; assinatura comercial intacta; modelo real pendente",
+      "sha256": "13f18390986990c81447c2d134c252f16e6e99aae7cd001e66c11bbba02e754c"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/gerar-persistencia.test.ts",
+      "origem": "codex/dashboard-demo-20261201 — agente ludico_diagnostico",
+      "detalhe": "Backend parcial e testes locais; corrida residual não corrigida",
+      "sha256": "8dfbc03b148c9c44f96403846333a41e1b7efb375bec69dc2061352b1ef44c13"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/gerar.ts",
+      "origem": "codex/dashboard-demo-20261201 — agente ludico_diagnostico",
+      "detalhe": "Backend parcial e testes locais; corrida residual não corrigida",
+      "sha256": "480a67e8f53567d9e22a24c0f1c9685d89ed5eff884cc26361b367401873b85c"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-cards.test.ts",
+      "origem": "codex/dashboard-demo-20261201 — agente ludico_diagnostico",
+      "detalhe": "Backend parcial e testes locais; corrida residual não corrigida",
+      "sha256": "2738b01258837681108d5842a7dce9462a205dc28431c374440527ea3d5654da"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-cards.ts",
+      "origem": "codex/dashboard-demo-20261201 — agente ludico_diagnostico",
+      "detalhe": "Backend parcial e testes locais; corrida residual não corrigida",
+      "sha256": "7361dc69c1c43e65b77cdd3b4df65fc27c298af3a7451a7627216e7f8389081b"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-colagem-troca.test.tsx",
+      "origem": "codex/dashboard-demo-20261201 — testes congelados dos agentes, integrados por root",
+      "detalhe": "Oráculos preservados: 19 colagem/troca e 11 identidade; não substituem hidratação/modelo real",
+      "sha256": "41c622f0cda18b012c336d17b1be2db6e0439afc47208bfadd619698da24fee8"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-edicao.test.tsx",
+      "origem": "codex/dashboard-demo-20261201 — root + revisão ayla_contexto_auditoria",
+      "detalhe": "Regressões permanentes de título/tema e props atrasadas; antes/depois em outputs",
+      "sha256": "ff0d45008693571e7627428f19e28219186bba6eb78b98930343d6ad190fa84a"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-identidade.test.ts",
+      "origem": "codex/dashboard-demo-20261201 — testes congelados dos agentes, integrados por root",
+      "detalhe": "Oráculos preservados: 19 colagem/troca e 11 identidade; não substituem hidratação/modelo real",
+      "sha256": "afcc1eb5a22b58690561e7f5410400a8579bf92a5eb0d1515781d87e07bb5451"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-tema-ui.test.tsx",
+      "origem": "codex/dashboard-demo-20261201 — root + revisão ayla_contexto_auditoria",
+      "detalhe": "Regressões permanentes de título/tema e props atrasadas; antes/depois em outputs",
+      "sha256": "b1ed8dc931cd9dd813032283a53e57428053399b6e01510042bbd310a7f291d0"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-titulo-polling.test.tsx",
+      "origem": "codex/dashboard-demo-20261201 — root + revisão ayla_contexto_auditoria",
+      "detalhe": "Regressões permanentes de título/tema e props atrasadas; antes/depois em outputs",
+      "sha256": "27329366d61675c5e2864b56b763feb324d44677c6eaa7a0c26e3fcbc16b0ed7"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-visual.test.ts",
+      "origem": "codex/dashboard-demo-20261201 — integração root",
+      "detalhe": "Incluído no Preview 36a4ba96; callers Web/API existente, CAS e regressão; produção intacta",
+      "sha256": "3993188ae21384f47861aa8df965ee3a1e7adaf1581da60c3427a81cfe3d0de7"
+    },
+    {
+      "arquivo": "docs/PENDENCIAS.md",
+      "origem": "codex/dashboard-demo-20261201 — integração root",
+      "detalhe": "Preserva fichas anteriores; atualiza PEND-004/018/023/100/160/259, sem baixa",
+      "sha256": "09810103cf4a59cde0344e0059ac1aff856b990f31bcd4ac12cb51ad6a7282fe"
+    }
+  ],
+  "protegidos": [
+    {
+      "arquivo": "apps/web/scripts/zapi-force-received-webhook.mjs",
+      "hashGit": "d3a1e56cd035bdd33879d650f07406a174320476",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/scripts/zapi-set-all-webhooks.mjs",
+      "hashGit": "70b299ea4c2cbc2d4e6a73ee22a5cf6f723822f7",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/scripts/zapi-set-webhook.mjs",
+      "hashGit": "4b52f2e249df39c146d3abf33d23fc07ec8c9aab",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/scripts/zapi-webhook-status.mjs",
+      "hashGit": "d47f1b043837f6997bcfdd3d0ce82d7d2c83450b",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/assinatura/actions.ts",
+      "hashGit": "b144581077e623a6c369c80c23581052b8a75fc6",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/assinatura/assinatura-actions.tsx",
+      "hashGit": "eec6fba3af6bcf3f72973cca20699d394366b326",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/assinatura/dados-fiscais-form.tsx",
+      "hashGit": "bcfb8ee277704313a0a2401a94ea1b0207ab9309",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/assinatura/page.tsx",
+      "hashGit": "9666e9a2b85fa92954f1093fea9ef5953e42f118",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/dashboards/onboarding/actions.ts",
+      "hashGit": "2486bf90835160d12724071f43915a1042cdf081",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/dashboards/onboarding/editor.tsx",
+      "hashGit": "4df579d61a08f9cefadf16d63a2fa4cdd36122d8",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/dashboards/onboarding/page.tsx",
+      "hashGit": "652076630c3d87c39c6f1f4a10e1394abdff31b4",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/dashboards/onboarding/preview.tsx",
+      "hashGit": "3ed18d1e5cdc0582dd0a7c1b4869dd13196b5bdf",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/dashboards/onboarding/testar-cadastro.tsx",
+      "hashGit": "8aa2a587de3f745a4d1a6aa6b1a1b192cb584fc6",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/pagamento-gate.tsx",
+      "hashGit": "ea855f302e84bc786121cc04859e7d23e2cde08c",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/(public)/precos/cta-por-estado.ts",
+      "hashGit": "d97ef0313a324a218495d0c61a1e83c694417a69",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/(public)/precos/funil-comercial.test.ts",
+      "hashGit": "56491928d447aa42a64ecdb5f81f0ec453809352",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/(public)/precos/marco-origem.tsx",
+      "hashGit": "d1c2c622311574aae0092c919ca309a14e71ba21",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/(public)/precos/origem.ts",
+      "hashGit": "e5ca78bbcd94bb974dcf877a6fbfef49c52014f9",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/(public)/precos/page.tsx",
+      "hashGit": "fbdc0512380e9c39ddb80d8e12e7a6f2acd66584",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/admin/cortesias/sincronizar-stripe-form.tsx",
+      "hashGit": "b73206c625e57178aaff98743d6a92bb2394586e",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/api/ayla/webhook/log-sem-conteudo.test.ts",
+      "hashGit": "ef179faf5e0e214b9f1b11312d473c5ccb6b4ada",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/api/ayla/webhook/route.ts",
+      "hashGit": "60f8a8d74c12a72d38cc9530a5141781f63303d0",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/api/cron/exclusao-pagamento/route.ts",
+      "hashGit": "d7ebd49a31f372faa8dbe0ea28e4712e67883d0d",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/api/stripe/checkout/route.ts",
+      "hashGit": "52715e8ebc18d174fb09f547b592ad515d26c3a1",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/api/stripe/portal/route.ts",
+      "hashGit": "4bed07a5948c723e59c2dfac3d30ff38da0fb49f",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/api/stripe/webhook/route.test.ts",
+      "hashGit": "9420207402d8101034a1db1890cbcba1ae317874",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/api/stripe/webhook/route.ts",
+      "hashGit": "6211028c66f6b9a43bf90b88181eacf9e5c1eba4",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/onboarding/actions-conversacional.ts",
+      "hashGit": "cd00b9d26a5c9f0e8e06865e3239a5d3a8b412b9",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/onboarding/actions.ts",
+      "hashGit": "ec9db4b7a91141e21560537e8142fed0b8ee5a51",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/onboarding/conversacional.tsx",
+      "hashGit": "b1e5370a37aa9ba3233912db9ded2eaba424b3f4",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/onboarding/layout.tsx",
+      "hashGit": "aaf0ed670f4c89ee25afa4a612dc5b480afa850a",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/onboarding/marcos-onboarding.test.ts",
+      "hashGit": "8e23dcdb46dbff836245d48b8cbe57e3eddece31",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/onboarding/page.tsx",
+      "hashGit": "ef38bfc6ad1c01a9429c7f8520f2fd609cb40a23",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/onboarding/steps/tela-1-mae.tsx",
+      "hashGit": "a7b792dc4afaeb647f84543c3eb0eacc299500d0",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/onboarding/steps/tela-2-membros.tsx",
+      "hashGit": "22b7161f5d1b9a628b2cdaa0a2713a00dcbb4da8",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/onboarding/steps/tela-3-contexto.tsx",
+      "hashGit": "0e28294a01615a5314559e82c2a5fabcc0803837",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/onboarding/steps/tela-4-quick-kolo-vivo.tsx",
+      "hashGit": "b98fe521f1b2d6734d1f0fa74a16334012eaaab2",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/onboarding/steps/tela-5-termos.tsx",
+      "hashGit": "a8537c3e2ad9e7cfc03479640787cb7d74af4575",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/onboarding/steps/tela-6-confirmacao.tsx",
+      "hashGit": "7011cdad7f9b3842600dc841dccb96a2e6e14840",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/onboarding/wizard.tsx",
+      "hashGit": "8fd34b281805f7202dfafbf310cf4e074280136c",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/app/testar-onboarding/route.ts",
+      "hashGit": "0407a15a9adf1d74c4ceb9e6e29dad9075919e83",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/analytics/funil-assinatura.test.ts",
+      "hashGit": "2c760051a8f47463149f808a15a45be5cb7e20bd",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/assinatura/boas-vindas.test.ts",
+      "hashGit": "849d5fe76054e62a0c7f2359020547361b25bb86",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/assinatura/boas-vindas.ts",
+      "hashGit": "af069159a8e4329a043f9a2fb2019eb6065bdd69",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/assinatura/retomada.ts",
+      "hashGit": "9849df3d79e64810b2bd7498ad961f062a57a8a2",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/auth/assinatura.ts",
+      "hashGit": "86f3d890ae8c93e82041e824f2555f4b0a7e78e5",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/experimental-onboarding.test.ts",
+      "hashGit": "bb6426b3b0704a1b24045e0dbb408aa6d5399e1b",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/black-friday-2026.test.ts",
+      "hashGit": "37b5ca076f64e41bf6fcea6f43d1a77d43a5dcd8",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/black-friday-2026.ts",
+      "hashGit": "6a1641343ea9ec0975ef584c4838787a37bffc10",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/black-friday-governanca.test.ts",
+      "hashGit": "cc1fd66d3cfc959210cdd8c4c06e4ca348aab6d9",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/black-friday-remediacao.test.ts",
+      "hashGit": "1a9b1b6dbc688d56d24ec149c598c3f07718748c",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/destino-comercial.test.ts",
+      "hashGit": "8b9aabad3246df5acee9f04792af9ba0ae729313",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/destino-comercial.ts",
+      "hashGit": "d7a56446f7492f9ad3590229c5c5892f72d4f933",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/estado-black-friday.ts",
+      "hashGit": "020c88d73b54695be24f26ae807593339fdf9e5f",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/fatos-comerciais-black-friday.test.ts",
+      "hashGit": "5e7cbc355cb18af3195313751e9b04bc0a3f1e59",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/fatos-comerciais.ts",
+      "hashGit": "43e15a969bf8cc0f241ff7f4913f86982cc1ce5e",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/fim-de-teste-nunca-vende-teste.test.ts",
+      "hashGit": "4920c4bf782a1a4ab22e037cf1531d7eb6b6440c",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/link-comercial.test.ts",
+      "hashGit": "afdc9794ac022e0e74fdeb401c92032b65077a39",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/link-comercial.ts",
+      "hashGit": "f5472be76e63eb9323895e0e8ad4e36ec6f7fe7f",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/logar.ts",
+      "hashGit": "028b16110ea735a248e48c6295ad0bfa545dc663",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/oferta-black-friday.test.ts",
+      "hashGit": "b4ce45cf99c2d16f1316fc0095a93830148bcf46",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/oferta-black-friday.ts",
+      "hashGit": "8a995936c4ddaaa7a079f7a5894e43a943596576",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/oferta-familia.test.ts",
+      "hashGit": "f4497fb09e271a57a5a3ff057cf54d5db6b82bd0",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/oferta-familia.ts",
+      "hashGit": "536af9ebbf0668d97b7ae67837ecd65ce934ba70",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/planos.test.ts",
+      "hashGit": "39336504fd5fa886a625c74b5c7bb7a5d222f200",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/planos.ts",
+      "hashGit": "65c632aabc6d495955213d3e4c3ca0627e4ab282",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/prices.test.ts",
+      "hashGit": "80b4692bfd074e1b0439cbb08d049745769ad8e9",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/prices.ts",
+      "hashGit": "0fd1bb926b3a0aad01b867041e93ecc7b5ab7e14",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/trial-texto.test.ts",
+      "hashGit": "ba24debb31afb8021fa15b4e7bb8b4f7f01f697e",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/virada-comercial.test.ts",
+      "hashGit": "694501932047e32e3cb85e4f670e816edede6f78",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/billing/virada-comercial.ts",
+      "hashGit": "e77028b045cacc6984e52d89fe49b51d9f177f1d",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/fiscal/checkout.test.ts",
+      "hashGit": "ac8f47d54e1e1f3bc44f813900dcbe226a8b8ff3",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/fiscal/checkout.ts",
+      "hashGit": "9f20e356fe0a054fa7ad56b9fd79e2e509bb5266",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/fiscal/elegibilidade-checkout.test.ts",
+      "hashGit": "9c1b7a45de034d7c20e83f4b3c500875de8a63e6",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/fiscal/elegibilidade-checkout.ts",
+      "hashGit": "84553f0d7d3c2c7f546bc59665dc03ed0b186f34",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/onboarding/copy-default.ts",
+      "hashGit": "b85bc4f833d317da7c7a84b9d04e38167f80fc9c",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/onboarding/copy-schema.ts",
+      "hashGit": "13e0d7501d13ffe18369837c128d7ce0957e2be7",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/onboarding/copy-store.ts",
+      "hashGit": "d65f7ca827f052695bab54b1ceec8c3fa90ede9d",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/onboarding/diagnostico.ts",
+      "hashGit": "bf8b737da28c2d773876286f39f6bb887c9fef45",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/onboarding/modo.ts",
+      "hashGit": "0b4080371f7cb3eb5886582eff9d916c70b8ad4b",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/onboarding/salvar-conversacional.ts",
+      "hashGit": "e8b4dce04a7d87407b669ec6abb61dec56833b61",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/stripe/acesso.ts",
+      "hashGit": "087eab5856def66341eb87542f6c6aaefef04726",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/stripe/client.ts",
+      "hashGit": "9896395b3dfe6aedf382a45916083fd86b4ae162",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/stripe/reconciliacao.test.ts",
+      "hashGit": "e9deea93abe69421e13ef00ec8961b880e97df4b",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/stripe/reconciliacao.ts",
+      "hashGit": "1062d6b8f89396bcfe0a12c9d37485533b6e2583",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/stripe/semear-vinculo.test.ts",
+      "hashGit": "a0ea08975a86ef3cadd9e4c754c04d554574ee54",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/stripe/status.ts",
+      "hashGit": "6371e4233e9b7a718d9a2116d600d610041a39a8",
+      "identico": true
+    },
+    {
+      "arquivo": "apps/web/src/lib/stripe/sync.ts",
+      "hashGit": "cc85166b1d30d261e260cd9993eec4498cddba00",
+      "identico": true
+    },
+    {
+      "arquivo": "docs/AYLA_ONBOARDING_ATUAL_2026-09.md",
+      "hashGit": "30b59dfbff775082f97b3cb89bbfd2713ed79eab",
+      "identico": true
+    },
+    {
+      "arquivo": "docs/specs/dados-fiscais-pagamento.md",
+      "hashGit": "25ca9511fbec6637d46f2d7fe7804cdf8809cfb7",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0001_init.sql",
+      "hashGit": "4db9196a683e13bb2e4493b9a54af6c41fc4d30b",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0002_rls.sql",
+      "hashGit": "382d2931416d561f50b36a3e141b43c9e6dbb2f4",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0003_seed.sql",
+      "hashGit": "171870442a8d34fe895a3f584129d08629d2778b",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0004_auth_trigger_and_onboarding.sql",
+      "hashGit": "e1b416e8d957debeee14a8cd308580644f3e4f31",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0005_storage_imagens.sql",
+      "hashGit": "2f5e91a0bdaec71384a23d5aaed8ea9f57428fa2",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0006_eventos_app.sql",
+      "hashGit": "7a183755f7701e076921f2fb216db9ac97eb263b",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0007_rules_engine.sql",
+      "hashGit": "f443089e466be7d9801477dde947de294b4830f0",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0008_beta.sql",
+      "hashGit": "fb2d9dbbf0925da2a9258939880bd19871bb10e8",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0009_termos_aceite.sql",
+      "hashGit": "2a684935f3e602e828d90a0ae8784484be8e47df",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0010_ayla_message_templates.sql",
+      "hashGit": "72f991fbc43e2d9c8df53fcb8325957483f28768",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0011_fix_ayla_message_templates_schema.sql",
+      "hashGit": "bf145b745e9ce5dd13ee785ece65d00e3cb53f6a",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0012_ai_prompts.sql",
+      "hashGit": "ec4d99f862a4103c5b9ed37aa66bba6abc42fec9",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0013_ai_prompts_validador.sql",
+      "hashGit": "e411627ab27564eafdbf8311a68e27f23b0928f3",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0014_kolo_vivo_categorias_extras.sql",
+      "hashGit": "e8926235ad8e69f854d82f7bea1f694a02e1478c",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0015_ai_validator_vetos.sql",
+      "hashGit": "f043406e376620168abedfe8741c956723fd749f",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0016_mapa_familiar.sql",
+      "hashGit": "048fcc1c27b288a9ae0fc541f1936418dddb9ff8",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0017_boas_praticas_devolutiva.sql",
+      "hashGit": "c18c279659947d20695c0dc59e283f6647f2e90b",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0018_boas_praticas_referencias.sql",
+      "hashGit": "14f1987bf9bcd899ae5cf0b9efa3662bbbd7a7ed",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0019_ayla_manual_v2_foundation.sql",
+      "hashGit": "18423f274ab0a6f58317c282a45628f62906f643",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0020_ayla_eventos_etl.sql",
+      "hashGit": "876c75c9a26fffc2a970c7366989f8e2456d3e94",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0021_ayla_tipos_eventos_extra.sql",
+      "hashGit": "3c92769e246bccf5b79befc5d1b004b66246192d",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0022_ayla_padroes_rastreabilidade.sql",
+      "hashGit": "a6c27bf5a79308e0ebde4e295c08ac2d4d86c418",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0023_data_nascimento.sql",
+      "hashGit": "449229463bf7406f285c6ba1c407c4cbb5aac7f1",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0023_responsavel_parentesco_genero.sql",
+      "hashGit": "c9e085bd8c28ad0b95012f4eeebb0a75cc8623bc",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0024_papel_responsavel.sql",
+      "hashGit": "f922ecba0a24916502e28029f6c10433c07523ae",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0025_avatar_estilos.sql",
+      "hashGit": "3ba767d663a0964094951d776afc7be0d33bfd6f",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0026_storage_grants.sql",
+      "hashGit": "3f87a9fbfaa57d1db7f7a6d8f0e965a3bdbf3e01",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0027_afiliados_fase1.sql",
+      "hashGit": "162d1566b0d324c4c282bb0efb0dfac94cf091c6",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0028_historias_paginas.sql",
+      "hashGit": "94041723750e79b2cd406f2c511b10884e15ff8b",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0029_historia_paginas_cena.sql",
+      "hashGit": "ba1dcbd30f44af15858b8309bfdb568bafb7f648",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0030_boas_vindas.sql",
+      "hashGit": "f74fadd3d2949421e5556190daa2e628f3f5445d",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0031_painel_balao_primeiros_passos.sql",
+      "hashGit": "29e93cec33cdca8ccd0b30500eed662f3a8a97b2",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0032_membro_genero.sql",
+      "hashGit": "ea35220e907b36b4d1234b07a35664abb5399b9d",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0033_ayla_templates_neutros.sql",
+      "hashGit": "025e570b901be1efe3099fe834b5b6be830f7b0f",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0034_ayla_templates_neutros_pt2.sql",
+      "hashGit": "8b1b3792092efbe25d3a313c5213df89eb351b42",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0035_api_usage.sql",
+      "hashGit": "c013d3c9afa522e94512dfdb0f47824355a07d7b",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0036_planos.sql",
+      "hashGit": "b05e41e608c21428b71668e1c5457a347f3040a5",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0037_plano_feedback.sql",
+      "hashGit": "400e7227e6924f1d8b220d0c8ee7f100dda035d1",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0038_whatsapp_unico.sql",
+      "hashGit": "59a33c3c74ddb5e8e7418f33baf345b263783f50",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0039_rotinas.sql",
+      "hashGit": "0339c288215b6e5c915b112a1475e2cd043d26c6",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0040_desenhos.sql",
+      "hashGit": "83d69834f3f999dfe270b1989a055cacf1e6c277",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0041_meditacoes.sql",
+      "hashGit": "22642e3b503cc971a610b5c205f3f1005258535d",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0042_avatares_multiplos.sql",
+      "hashGit": "88712e6d508b64b7ac3abcd09e86645f573b6707",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0043_avatar_estilos_3d.sql",
+      "hashGit": "13344976e3e050a8369b7fbef44e02573d462981",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0043_imagens_bucket_privado.sql",
+      "hashGit": "7d9f73db0816d46219c51ca96013ceafeeebd378",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0044_cortesia.sql",
+      "hashGit": "4fbb2b03213db5a0144e0b019b6dbadb55965f60",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0045_co_acesso.sql",
+      "hashGit": "c4577775da112430f4417085ffd4811911efa776",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0046_diario_area.sql",
+      "hashGit": "d15e28cbd6def6c12537c6e95f45278254b48d92",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0047_trial_7_dias.sql",
+      "hashGit": "2e4eb00cea24c335495924bbb410cc78557fe11f",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0048_rotina_modo_exibicao.sql",
+      "hashGit": "fdc5394d168805f383f0e210ec988810c12dce94",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0049_evolucao_snapshots.sql",
+      "hashGit": "0dc81a90834ffc6728bc391d3b331fd77e0337fd",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0050_user_events.sql",
+      "hashGit": "d3fa74061ee45dffd7137a54012a5e976dde9eb5",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0051_trial_7_dias.sql",
+      "hashGit": "ae801f4f6d8bff0b4f818efe32232802a1c668a9",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0052_utm_attribution.sql",
+      "hashGit": "3177360e1165c4138c96547fbe88bf3b8320b4bd",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0053_ayla_idempotencia.sql",
+      "hashGit": "73e24acf3db51eb532cba062aa55125c43a54feb",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0054_idioma.sql",
+      "hashGit": "1f9eafa132a1460f83a62d2b1125c242596e2ba7",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0055_crm.sql",
+      "hashGit": "cba1000500e27e55ba9d7e9ef83106142f67a3f4",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0056_feedbacks.sql",
+      "hashGit": "5e68fb32324ffa0146103a2a43d1111c84caf448",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0057_crm_fase_c.sql",
+      "hashGit": "51356366623f1aa267c3b4cacbcf0bf68048ebe9",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0058_ayla_cadencia.sql",
+      "hashGit": "b903081df1b9793f1c670ec81013dfdabdc27e36",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0059_onboarding_copy.sql",
+      "hashGit": "ba1fdcc4f31c1d68ead40a45fea980038580656a",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0060_onboarding_modo.sql",
+      "hashGit": "9b06e7bd2da8a14880730a0c0f496c2e5e6b1f86",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0061_pagamento_falhou.sql",
+      "hashGit": "7f210c7095819f95e0cd20b62ed11b80e9207a84",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0062_rotina_semana.sql",
+      "hashGit": "87ed45d273c97cb5f273a3427c08bbab8ede2e6e",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0063_eventos_membro.sql",
+      "hashGit": "8006237063e541eb11cb2b13fa719a41785428be",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0064_acessos_app.sql",
+      "hashGit": "0ffc77f409d2360da8b8fba5ba9865104e6d7be6",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0065_testes_usados.sql",
+      "hashGit": "a39c35f12bbe63f99f7f50d9755a94cc3f1b6c94",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0066_hash_sem_pgcrypto.sql",
+      "hashGit": "80e2a91e8628d035a7cfe66f6759be0a972ff29b",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0067_onboarding_rascunho.sql",
+      "hashGit": "b971dd53c347732562d1cdddf48b2bb476012ef0",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0068_configuracao_geral.sql",
+      "hashGit": "b045568b9640a5ce818f07132dd108e442b9087c",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0069_ledger_trial_telefone.sql",
+      "hashGit": "a16db8005582bb324a1371f75a73aad55c692736",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0070_inbound_processada.sql",
+      "hashGit": "6241f282465c99686e09e3c08d0e3e1f8205b8df",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0071_bia.sql",
+      "hashGit": "08e6f51e487a912429b5bd2cd331c99aa12f822d",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0071_rollback.sql",
+      "hashGit": "d7045660582ab0cfae5b49e0f1d20aa6fb577f95",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0075_rotina_resultado.sql",
+      "hashGit": "4546bd162b77a5401184e3341075ed665633fc7c",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0077_ayla_documentos.sql",
+      "hashGit": "fbcd953e130348358bf15ccade2bc48522ebd083",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0078_checkins_upsert.sql",
+      "hashGit": "ecb50ff73d2124d3e3f97508eef12852e2376198",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0079_planos_espelho_stripe.sql",
+      "hashGit": "cc53dc5d3e217662e2beff731cf6d54b4ddb3598",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0080_verificacoes_whatsapp.sql",
+      "hashGit": "3bc86bc02b1f7e78fc2839b2209016312bfacbf9",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0081_iniciar_trial_se_apto.sql",
+      "hashGit": "b6a94c16f6f1ddcfaadd5ecb939a9eb8f435ccea",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0082_trial_sai_do_cadastro.sql",
+      "hashGit": "ee89d00c1529332a75519f5f51bbdacd2cf4efe3",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0083_rollback_0082.sql",
+      "hashGit": "f2c62c96684dcdea1f9cbf2ae2c8d1ff58b6efac",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0084_trial_legado_elegivel.sql",
+      "hashGit": "17f638bc9bd4c739419f5fec035047e98009e8c1",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0086_bia_pressupoe_ausencia.sql",
+      "hashGit": "438074230818a6cdc516e276d6ce34bc042a0017",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0088_fiscal_alertas.sql",
+      "hashGit": "d50ec3906da7ab9394440f5cc511540b3020c1a8",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0089_pos_neurodesenvolvimento_cirurgica.sql",
+      "hashGit": "bcae5b712dfefe5b53c5455112e7dc3679d1b302",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0090_aprofundamento_contextual_whatsapp.sql",
+      "hashGit": "6ae63fef0ca6f13ded2eccc510f233f6e4905f68",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0091_aprofundamento_service_role_grant.sql",
+      "hashGit": "2fb7be80499ab798ae7bc8981dad18ca7ee42c38",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0092_aprofundamento_ambos_e_turno.sql",
+      "hashGit": "f6cf4dcebb835f6f7ab78da647d55e3444405fd3",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0093_historia_objetivo_whatsapp.sql",
+      "hashGit": "2c73449e43cdba33f3cb6d9c7aed3d617793f73f",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0094_ludico_intencoes_whatsapp.sql",
+      "hashGit": "accb182242e1b16a4bdb4deeff7686f737cc8434",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0096_black_friday_2026.sql",
+      "hashGit": "3b5d3d35f50d8934c80f8a109b60a25dce88e7d2",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0097_aceites_e_marketing.sql",
+      "hashGit": "0a371fb14d1fda66d41483dd7c50a7f4f082a613",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0100_bloquear_checkout_duplicado_bf2026.sql",
+      "hashGit": "6b5d99dc0659d1c53b7dacc5835bc14d6ea94488",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/0101_demonstracao_ayla.sql",
+      "hashGit": "2418a1e417d20ada596521928075bb562d6ada53",
+      "identico": true
+    },
+    {
+      "arquivo": "supabase/migrations/APLICAR_LUDICO_0039_0040_0041.sql",
+      "hashGit": "f16f85b5034590244ce31c42267b94b87dbaa340",
+      "identico": true
+    }
+  ],
+  "protegidosAlterados": [],
+  "cronsIdenticos": true,
+  "guardPreview": false,
+  "deployPreviewAutorizado": true,
+  "googleForaDaFonteAtiva": true
+}

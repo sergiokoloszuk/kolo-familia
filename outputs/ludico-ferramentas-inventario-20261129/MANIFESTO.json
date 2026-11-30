@@ -1,0 +1,42 @@
+{
+  "branch": "codex/dashboard-demo-20261201",
+  "sha": "5bafbefe8f2e840caee1110b54f6dc8bb78e5080",
+  "somenteLeitura": true,
+  "escritasBanco": 0,
+  "chamadasModelo": 0,
+  "producaoAlterada": false,
+  "fontes": [
+    {
+      "caminho": "apps/web/src/app/(app)/ludico/page.tsx",
+      "sha256": "c1884d07525ed4ae16c9484f9ff102105f48045908d07206cbda3c5fe2d44cfd"
+    },
+    {
+      "caminho": "apps/web/src/app/(app)/ludico/timer/timer-client.tsx",
+      "sha256": "521078f465587386d23da0d175fd3005c28e5c32dc7f88c0f7dd34f5eb038d24"
+    },
+    {
+      "caminho": "apps/web/src/app/(app)/ludico/meditacao/actions.ts",
+      "sha256": "02c96dc9825ec0c00b51c682b29e8ba03f0c14f6ebb425f7aa67f8e0fcb7088b"
+    },
+    {
+      "caminho": "apps/web/src/lib/ludico/intencao.ts",
+      "sha256": "24d98b78ec22f8b702f12c2530848b4ff2089b11ceebfe7555a44e2f317ed1b5"
+    },
+    {
+      "caminho": "apps/web/src/lib/ludico/rotina-cards.ts",
+      "sha256": "7361dc69c1c43e65b77cdd3b4df65fc27c298af3a7451a7627216e7f8389081b"
+    },
+    {
+      "caminho": "apps/web/src/lib/ludico/gerar.ts",
+      "sha256": "480a67e8f53567d9e22a24c0f1c9685d89ed5eff884cc26361b367401873b85c"
+    },
+    {
+      "caminho": "apps/web/src/lib/storage/imagens.ts",
+      "sha256": "9f18900ddfc49c0bc767ca6cff4780434bf52d618573b86c0bc1d6ac0a005faf"
+    },
+    {
+      "caminho": "apps/web/src/app/(app)/ludico/desenhos/actions.ts",
+      "sha256": "bc0e53b648e54e41cb649dbd6e1ff61dd1a7502195a9c8dbb25c56e54a4111ff"
+    }
+  ]
+}

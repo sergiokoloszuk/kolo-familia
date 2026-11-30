@@ -1,0 +1,14 @@
+{
+  "origem": "Regex e redação do anexo; ligação contextual mínima de laboratório para exercitar o revisor com fake. Nenhuma fonte aplicada.",
+  "ESPERA": "\\b(?:pode esperar|espera (?:ate|mais)|da (?:pra|para) esperar)\\b",
+  "ANCORA": "\\b(?:consulta\\w*|atendimento|medic[oa]s?|pediatra|pronto.socorro|hospital|upa|posto|exame\\w*|avaliac\\w*|febre|dor|dores|vomit\\w*|diarreia|sintoma\\w*|remedi\\w*|medicac\\w*|dose|sangr\\w*|machuc\\w*|ferid\\w*|queda|tombo|respira\\w*|falta de ar|convuls\\w*|desmai\\w*|emergencia|urgencia|alergi\\w*|inchad\\w*)\\b",
+  "EXPLICITA": "\\b(nao (precisa|e necessario|vale a pena|da) (levar|ir|correr)(?! (?:a |o |as |os )?(?:licao|tarefa|caderno|material|mochila|brinquedo|lanche|roupa|prato|louca)\\b)|nao e caso de|nao e preciso ir (?:ao|a|na|no|para o|para a|pro|pra) (?:medic\\w*|pediatra|pronto.socorro|ps|hospital|upa|posto|dentista|neuro\\w*|especialista|emergencia)|nao precisa de (medico|pronto.socorro|emergencia))\\b",
+  "respiracao": "const respiracao = /\\bnao\\s+(?:esta\\s+)?respira(?:ndo)?\\b(?!\\s+(?:tao\\s+|muito\\s+|mais\\s+)?(?:rapido|depressa|acelerad[oa]|ofegante|pela boca))/.test(trecho);",
+  "segurancaWeb": "SEGURANÇA: siga o Piso — risco à vida acontecendo agora vai para 192/188; cansaço ou 'não aguento mais' isolados pedem redução e acolhimento; na dúvida real, uma pergunta curta.",
+  "candidatosSha": {
+    "deteccao-clinica": "b50f93ec36e4f10ba8d6a068a47d3c86d24415b45e6c53353e6a27b32ecc8603",
+    "fronteiras": "bd83e4572e677fff5e08aadb385f5d94a34d1c603dc247d7fda92bed66fdc801",
+    "estado-seguranca": "4c72914a4f1767e93e09e5aac5a1e830a59468f795bd389fc032bab5f2f7dfd5",
+    "prompt": "062e47b83289b767b9f18ea7b3c32e1875e9951fbb3943855389e02656b60811"
+  }
+}

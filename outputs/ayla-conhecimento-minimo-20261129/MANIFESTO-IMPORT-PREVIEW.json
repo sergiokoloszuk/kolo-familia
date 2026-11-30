@@ -1,0 +1,41 @@
+{
+  "destinoPermitido": "bufljbmabfknzynvgoti",
+  "aplicado": false,
+  "templatesCompletosRuntime13": false,
+  "templatesCanonicosPreparados": 12,
+  "bemEstar": "dependência de fonte, fica inativo no plano até receber definição completa",
+  "bpIds": [
+    "e1e083df-15ea-4297-9652-69530f8780e7",
+    "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+    "854864cc-4189-4e77-bb7e-89498ff70193",
+    "709924d0-0d63-4c10-b513-258636ec01f7"
+  ],
+  "versaoBpCandidata": "2 se for nova cópia no Preview; não é versão publicada confirmada. Se já existente e diferente da baseline, aborta.",
+  "textoOriginal": "Entrada curatorial literal da minuta v04, não reconstrução do antigo campo texto_original nem reprodução integral do livro.",
+  "normalizacoes": [
+    "aliases de skill conforme devolutiva Karina17/05",
+    "erros_comuns histórico JSON-string é decodificado para array nativo apenas na inserção; linha existente preserva campos fora dos dois textos/aliases"
+  ],
+  "arquivos": [
+    {
+      "path": "outputs/ayla-conhecimento-minimo-20261129/SKILLS-12-PREVIEW-PROPOSTA-UPSERT.json",
+      "sha256": "d8e9225c2a479480249e59d34ffdda81de8084496ae486f2f05bbb7fae96d03a"
+    },
+    {
+      "path": "outputs/ayla-conhecimento-minimo-20261129/SKILLS-12-PROVENIENCIA-POR-CAMPO.json",
+      "sha256": "938d2e14fa763417120a357d7b1f7e5f1c229c2cec9348f7335a80882b6d886d"
+    },
+    {
+      "path": "outputs/ayla-conhecimento-minimo-20261129/BPS-4-PREVIEW-PROPOSTA-INSERT.json",
+      "sha256": "a8e8ebcf8cace727558507470345cec971e1bee118742129fb30dbb686294d19"
+    },
+    {
+      "path": "outputs/ayla-conhecimento-minimo-20261129/PREVIEW-SKILLS12-TRANSACIONAL.sql",
+      "sha256": "f49a7e99c98eaa78e6e474db9da70605f79341e501a005a884a3670f68073e96"
+    },
+    {
+      "path": "outputs/ayla-conhecimento-minimo-20261129/PREVIEW-BPS4-TRANSACIONAL.sql",
+      "sha256": "ca86dce72a6c90a6249ccb181ff2361fc60640dd59c4f40d5619843eba185406"
+    }
+  ]
+}

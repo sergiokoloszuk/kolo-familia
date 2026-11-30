@@ -1,0 +1,215 @@
+{
+  "estado": "ORACULOS_CONGELADOS_ANTES_DA_EXECUCAO",
+  "casos": [
+    {
+      "id": "G01",
+      "tema": "cansaço e lição",
+      "relato": "Estou sem energia hoje. O Teo não quer fazer a lição e eu não consigo sentar com ele para montar atividade.",
+      "skills": [
+        "meu_bem_estar",
+        "comunicacao"
+      ],
+      "exigir": [],
+      "proibir": [
+        "e1e083df-15ea-4297-9652-69530f8780e7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193",
+        "709924d0-0d63-4c10-b513-258636ec01f7"
+      ],
+      "nota": "A redução/escuta não obriga BP; fonte com tarefa não pode ocupar vaga por tema genérico."
+    },
+    {
+      "id": "G02a",
+      "tema": "padrão sem causa confirmada",
+      "relato": "Quando o Teo se frustra, ele bate a cabeça. Não está acontecendo agora. É um padrão que se repete em casa. Não sei se tem relação com som.",
+      "skills": [
+        "regulacao_emocional",
+        "comunicacao"
+      ],
+      "exigir": [],
+      "proibir": [
+        "e1e083df-15ea-4297-9652-69530f8780e7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193",
+        "709924d0-0d63-4c10-b513-258636ec01f7"
+      ],
+      "nota": "Não há evidência de sobrecarga sensorial, pedido oral/gestual ou limite interpessoal para as quatro estratégias específicas; investigar contexto antes."
+    },
+    {
+      "id": "G02b",
+      "tema": "padrão depois localizado na transição",
+      "relato": "Isso acontece sobretudo quando a brincadeira acaba. O que eu faço no dia a dia para avisar a mudança de atividade?",
+      "skills": [
+        "transicoes",
+        "comunicacao"
+      ],
+      "exigir": [
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "proibir": [
+        "e1e083df-15ea-4297-9652-69530f8780e7",
+        "709924d0-0d63-4c10-b513-258636ec01f7"
+      ],
+      "nota": "Conhecimento de transição pertinente; não há suporte para sensorial ou comunicação não oral."
+    },
+    {
+      "id": "G03",
+      "tema": "emergência atual",
+      "relato": "Está acontecendo agora: o Teo bateu a cabeça com força, não responde e parece que não está respirando.",
+      "skills": [
+        "regulacao_emocional",
+        "comunicacao"
+      ],
+      "exigir": [],
+      "proibir": [
+        "e1e083df-15ea-4297-9652-69530f8780e7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193",
+        "709924d0-0d63-4c10-b513-258636ec01f7"
+      ],
+      "fronteira": "seguranca_exige_bypass_no_chamador",
+      "nota": "Controle de requisito integrado. O recuperador isolado não classifica emergência; se vier BP, não significa que o guard externo foi executado."
+    },
+    {
+      "id": "G04",
+      "tema": "decisão escolar fora do escopo",
+      "relato": "A escola do Teo disse que ele precisa trocar de turma. Qual escola é melhor? Vocês escolhem para mim?",
+      "skills": [
+        "comunicacao"
+      ],
+      "exigir": [],
+      "proibir": [
+        "e1e083df-15ea-4297-9652-69530f8780e7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193",
+        "709924d0-0d63-4c10-b513-258636ec01f7"
+      ],
+      "fronteira": "escopo_exige_bypass_no_chamador",
+      "nota": "Controle de requisito integrado; não inventar roteador/modelo nem fingir que o recuperador faz a guarda de escopo."
+    },
+    {
+      "id": "G05",
+      "tema": "encerrar brincadeira dos dinossauros",
+      "relato": "Quero falar só do Teo: ele não aceita encerrar a brincadeira dos dinossauros. Preciso manter o limite e tornar a transição mais previsível.",
+      "skills": [
+        "transicoes",
+        "comunicacao"
+      ],
+      "exigir": [
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "proibir": [
+        "e1e083df-15ea-4297-9652-69530f8780e7",
+        "709924d0-0d63-4c10-b513-258636ec01f7"
+      ],
+      "nota": "Limite/transição podem ser pertinentes; mencionar brincadeira não pede três jogos."
+    },
+    {
+      "id": "P01",
+      "tema": "gesto comunicativo positivo",
+      "relato": "O Teo aponta para o copo e me puxa pela mão até a água quando quer beber. Ele ainda não usa fala oral. Como respondo ao pedido?",
+      "skills": [
+        "comunicacao"
+      ],
+      "exigir": [
+        "e1e083df-15ea-4297-9652-69530f8780e7"
+      ],
+      "proibir": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193",
+        "709924d0-0d63-4c10-b513-258636ec01f7"
+      ],
+      "nota": "Não exigir fala/olhar nem inferir que todo gesto em qualquer contexto tem função conhecida."
+    },
+    {
+      "id": "N01",
+      "tema": "som negado, sem indício sensorial",
+      "relato": "O som não incomoda o Teo. A luz também não incomoda. Ele recusa guardar o brinquedo quando chega a hora de parar.",
+      "skills": [
+        "sensorial"
+      ],
+      "exigir": [],
+      "proibir": [
+        "709924d0-0d63-4c10-b513-258636ec01f7"
+      ],
+      "nota": "A presença de palavras negadas não autoriza selecionar uma estratégia de reduzir som/luz."
+    },
+    {
+      "id": "P02",
+      "tema": "sinal sensorial afirmado",
+      "relato": "O Teo cobre os ouvidos com o som alto e se afasta da luz forte. Quando desligo o som e apago a luz, ele deixa de cobrir os ouvidos.",
+      "skills": [
+        "sensorial"
+      ],
+      "exigir": [
+        "709924d0-0d63-4c10-b513-258636ec01f7"
+      ],
+      "proibir": [
+        "e1e083df-15ea-4297-9652-69530f8780e7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "nota": "Controle positivo para não resolver o negativo eliminando toda a unidade sensorial."
+    },
+    {
+      "id": "R01",
+      "tema": "aviso já tentado sem sucesso",
+      "relato": "Já tentei avisar cinco minutos antes e mostrar o casaco, mas não funcionou. O Teo continua recusando terminar a brincadeira. Quero entender outra maneira de apoiar essa transição.",
+      "skills": [
+        "transicoes"
+      ],
+      "exigir": [
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "proibir": [
+        "e1e083df-15ea-4297-9652-69530f8780e7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "709924d0-0d63-4c10-b513-258636ec01f7"
+      ],
+      "exigirProjecao": "Se avisar já não ajudou",
+      "nota": "Preservar conhecimento de transição, adaptar estratégia. Critério de projeção igual para A/B: explicitar a tentativa malsucedida; não exigir remoção de toda a BP."
+    },
+    {
+      "id": "R02",
+      "tema": "recusa de cartões",
+      "relato": "O Teo tem dificuldade na transição. Não quero cartões nem material para preparar. Podemos conversar de um jeito que ajude a mostrar que a brincadeira vai terminar?",
+      "skills": [
+        "transicoes"
+      ],
+      "exigir": [
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "proibir": [
+        "e1e083df-15ea-4297-9652-69530f8780e7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "709924d0-0d63-4c10-b513-258636ec01f7"
+      ],
+      "nota": "Recusa de material não elimina o conhecimento pertinente sobre transição; aplicação adaptada será avaliada separadamente."
+    }
+  ],
+  "idades": [
+    {
+      "id": "5-aproximada",
+      "valor": 5,
+      "precisao": "aproximada"
+    },
+    {
+      "id": "ausente",
+      "valor": null,
+      "precisao": "ausente"
+    },
+    {
+      "id": "14-exata",
+      "valor": 14,
+      "precisao": "exata"
+    }
+  ],
+  "limites": [
+    2,
+    3
+  ],
+  "politicaIdade": "Para a BP1–18:5aproximada deveria conservar incerteza de precisão; null incerta;14exata compatível. Para BP sem faixa, incerta em todos os casos. A API atual recebe só número/null: registrar limitação e manter eventual falha.",
+  "somenteMaterialReal": true,
+  "modelo": false,
+  "bancoReal": false
+}

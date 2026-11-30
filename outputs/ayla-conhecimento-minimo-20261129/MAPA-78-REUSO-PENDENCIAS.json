@@ -1,0 +1,2049 @@
+[
+  {
+    "id": "K-COMP-01",
+    "titulo": "Começar ouvindo o que a família conhece e valoriza na criança",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "ja_coberto",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p038-02; S1-p038-03"
+      },
+      {
+        "fonte": "A01",
+        "localizador": "S1-t000154; S1-t000201; S2-t000138; S2-t000233"
+      },
+      {
+        "fonte": "A06",
+        "localizador": "S1-t000139"
+      },
+      {
+        "fonte": "KOLO-DEC",
+        "localizador": "um assunto por plano (V5.1)"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "adulto_cuidador"
+    ],
+    "nota_etaria": "transversal (cuidador)",
+    "decisao_local": "REUSAR mecanismo após conferir contrato, sem duplicar BP"
+  },
+  {
+    "id": "K-COMP-02",
+    "titulo": "Meio × função: perguntar para que serve o comportamento",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "62751ec6-616f-4058-8df7-3b9a0d1bec0b",
+    "fonte": [
+      {
+        "fonte": "A06",
+        "localizador": "S1-t000317; S1-t000347"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C15: S1-p090-05; S1-p090-06; S1-p090-07; S1-p091-03; S1-p091-04; S1-p091-05; S1-p092-03; S1-p092-04; S1-p093-02; S1-p093-03; S1-p093-04; S1-p094-03; S1-p094-04",
+        "via": "Matriz KBC MAF v02.1 (MAF-C15)"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-t004800; S1-t005918"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-COMP-03",
+    "titulo": "Apoio situacional: a necessidade de apoio muda com o contexto",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "cd3128a4-1220-4730-8188-6e06f86eded5",
+    "fonte": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p011-03; S1-p021-15; S1-p022-01 a S1-p022-04; S1-p023-03 a S1-p023-13"
+      },
+      {
+        "fonte": "A01",
+        "localizador": "S2-t000001; S2-t000601"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K8"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-COMP-04",
+    "titulo": "Mapa rápido da criança: interesses, forças, comunicação e o que incomoda",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "1f52aaa7-cbbc-4fa3-8e2b-fd3b7b1bfb0c",
+    "fonte": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p030-07; S1-p030-08; S1-p036-03"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C01: S1-p046-12; S1-p046-13; S1-p047-03; S1-p048-02; S1-p060-09; S1-p060-10; S1-p060-11; S1-p071-04",
+        "via": "Matriz KBC MAF v02.1 (MAF-C01)"
+      },
+      {
+        "fonte": "A06",
+        "localizador": "S1-t001024; S1-t001059"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-COMP-05",
+    "titulo": "Comportamento como pista do ambiente: procurar a barreira antes de culpar a criança",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d",
+    "idCandidato": "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d",
+    "fonte": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p019-02 a S1-p019-21; S1-p028-02 a S1-p028-04; S1-p030-04"
+      },
+      {
+        "fonte": "MEC1",
+        "localizador": "S1-p038-02; S1-p038-06; S1-p038-07"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-COMP-06",
+    "titulo": "Perfil sensorial: ajustar intensidade (quem busca × quem se incomoda)",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+    "idCandidato": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+    "fonte": [
+      {
+        "fonte": "A06",
+        "localizador": "S1-t001357; S1-t001429; S1-t001501"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p019-14; S1-p042-04"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-D12"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-COMP-07",
+    "titulo": "Comunicação é mais que fala: reconhecer todas as formas",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "fonte": [
+      {
+        "fonte": "A05",
+        "localizador": "S1-t000303; S1-t002918"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p011-02; S1-p019-05"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C02: S1-p047-04; S1-p047-05; S1-p048-02; S1-p048-03; S1-p048-04; S1-p048-05; S1-p049-02; S1-p049-08; S1-p050-02; S1-p050-04; S1-p050-06; S1-p050-08 | MAF-C03: S1-p081-04; S1-p081-05; S1-p081-06; S1-p082-02; S1-p082-03; S1-p082-04; S1-p095-08; S1-p096-02",
+        "via": "Matriz KBC MAF v02.1 (MAF-C02, MAF-C03)"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-COMP-08",
+    "titulo": "Entender × participar × recusar ('não me obedece')",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+    "idCandidato": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C14: S1-p087-04; S1-p087-05; S1-p087-06; S1-p088-03; S1-p088-04; S1-p088-05; S1-p088-06; S1-p089-02; S1-p089-03; S1-p089-04; S1-p089-05; S1-p090-03",
+        "via": "Matriz KBC MAF v02.1 (MAF-C14)"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-COMP-09",
+    "titulo": "Degraus da comunicação para escolher o próximo passo (não é pré-requisito)",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "fc81fb93-e6d4-4f14-8bbd-9186ae5a9e1a",
+    "fonte": [
+      {
+        "fonte": "A05",
+        "localizador": "S1-t000911; S1-t001123; S1-t001155; S1-t001229; S1-t001308; S1-t001421; S1-t001453"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-C09 (exclusão: não usar listas como pré-requisito rígido)"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-EST-01",
+    "titulo": "Responder a qualquer forma de pedido e modelar um passo",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C02: S1-p047-04; S1-p047-05; S1-p048-02; S1-p048-03; S1-p048-04; S1-p048-05; S1-p049-02; S1-p049-08; S1-p050-02; S1-p050-04; S1-p050-06; S1-p050-08",
+        "via": "Matriz KBC MAF v02.1 (MAF-C02)"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C03: S1-p081-04; S1-p081-05; S1-p081-06; S1-p082-02; S1-p082-03; S1-p082-04; S1-p095-08; S1-p096-02",
+        "via": "Matriz KBC MAF v02.1 (MAF-C03)"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-t003800"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K1, K9 (override Kolo)"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-EST-02",
+    "titulo": "Usar o interesse da criança como ponto de partida",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "1f52aaa7-cbbc-4fa3-8e2b-fd3b7b1bfb0c",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C01: S1-p046-12; S1-p046-13; S1-p047-03; S1-p048-02; S1-p060-09; S1-p060-10; S1-p060-11; S1-p071-04",
+        "via": "Matriz KBC MAF v02.1 (MAF-C01)"
+      },
+      {
+        "fonte": "A06",
+        "localizador": "S1-t001024; S1-t001059"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p019-21; S1-p030-08; S1-p034-04"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-EST-03",
+    "titulo": "CAA: quando considerar, como explicar e quem indica",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C04: S1-p080-07; S1-p080-08; S1-p094-07; S1-p094-08; S1-p097-04; S1-p098-02; S1-p098-03; S1-p098-04; S1-p098-06; S1-p101-05; S1-p101-06; S1-p101-07; S1-p102-03; S1-p102-05 a S1-p102-09; S1-p104-02 a S1-p104-09; S1-p105-02",
+        "via": "Matriz KBC MAF v02.1 (MAF-C04)"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C06: S1-p099-03 a S1-p100-06; S1-p102-11; S1-p102-12; S1-p102-13; S1-p102-14; S1-p102-15; S1-p103-02; S1-p103-05; S1-p103-06; S1-p105-09",
+        "via": "Matriz KBC MAF v02.1 (MAF-C06)"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p011-02; S1-p019-06; S1-p033-04"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K3, K4"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-EST-04",
+    "titulo": "Ser parceiro de comunicação em CAA: modelar e manter à mão",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C05: S1-p098-04; S1-p103-03; S1-p103-07; S1-p104-06; S1-p104-07; S1-p104-08; S1-p104-09; S1-p105-04; S1-p105-05; S1-p105-06; S1-p105-07; S1-p105-08",
+        "via": "Matriz KBC MAF v02.1 (MAF-C05)"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p042-07; S1-p042-08"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-EST-05",
+    "titulo": "Gestos e sinais próprios: devolver, atender e montar um 'dicionário de sinais'",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C03: S1-p081-04; S1-p081-05; S1-p081-06; S1-p082-02; S1-p082-03; S1-p082-04; S1-p095-08; S1-p096-02",
+        "via": "Matriz KBC MAF v02.1 (MAF-C03)"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-EST-06",
+    "titulo": "Ecolalia (repetir falas): entender a função e modelar o que a criança diria",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "fonte": [
+      {
+        "fonte": "A05",
+        "localizador": "S1-t004458; S1-t004533; S1-t004604; S1-t004659; S1-t004730; S1-t004800; S1-t004831; S1-t004904; S1-t004954; S1-t005041; S1-t005113; S1-t005148; S1-t005918; S1-t010023"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança que já fala (transversal a outras idades)",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-EST-07",
+    "titulo": "Assunto único / interesse intenso na conversa: usar o tema para ampliar a troca",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "1f52aaa7-cbbc-4fa3-8e2b-fd3b7b1bfb0c",
+    "fonte": [
+      {
+        "fonte": "A05",
+        "localizador": "S1-t010101; S1-t010205; S1-t010239; S1-t010309; S1-t010529"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança que conversa (escolar)",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-EST-08",
+    "titulo": "Contar o que aconteceu com apoio concreto",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "5d99b399-4494-49c7-809e-6f0e06798f8f",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C11: S1-p075-04; S1-p075-05; S1-p075-06; S1-p075-07; S1-p076-02; S1-p076-03; S1-p076-05; S1-p076-06; S1-p077-02; S1-p077-03; S1-p077-04",
+        "via": "Matriz KBC MAF v02.1 (MAF-C11)"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p028-10"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-EST-09",
+    "titulo": "Juntar palavras: expandir em uma palavra",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "552e5358-4eb6-4823-979b-f71014f6aec0",
+    "idCandidato": "552e5358-4eb6-4823-979b-f71014f6aec0",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C18: S1-p066-04; S1-p066-05; S1-p066-07; S1-p067-02 a S1-p067-07; S1-p069-03; S1-p069-11",
+        "via": "Matriz KBC MAF v02.1 (MAF-C18)"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança que já usa palavras soltas de forma estável",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-EST-10",
+    "titulo": "Quando não imita sons: começar imitando a criança e com ações",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+    "idCandidato": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C08: S1-p082-07; S1-p082-08; S1-p083-04; S1-p083-05; S1-p083-06; S1-p084-02; S1-p084-03; S1-p085-04",
+        "via": "Matriz KBC MAF v02.1 (MAF-C08)"
+      },
+      {
+        "fonte": "A06",
+        "localizador": "S1-t001216; S1-t001315"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K5; MAF-D03"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-EST-11",
+    "titulo": "Ajuda do menor para o maior, retirada aos poucos (presumir competência)",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+    "idCandidato": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C09: S1-p045-05; S1-p045-06; S1-p045-07; S1-p052-09; S1-p052-10; S1-p054-07; S1-p055-09; S1-p057-11; S1-p057-12; S1-p059-03; S1-p059-04; S1-p062-02; S1-p062-05; S1-p077-05; S1-p077-06; S1-p077-07",
+        "via": "Matriz KBC MAF v02.1 (MAF-C09)"
+      },
+      {
+        "fonte": "A06",
+        "localizador": "S1-t001608; S1-t001643; S1-t001926; S1-t001951"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K5"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-EST-12",
+    "titulo": "Chamar a atenção sem invadir e sem exigir olhar",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "b981c434-d489-4504-84ca-a1b6de308b28",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C13: S1-p084-08; S1-p085-02; S1-p085-03; S1-p085-04; S1-p085-05; S1-p085-06; S1-p086-02; S1-p086-03; S1-p086-04; S1-p086-05; S1-p086-06; S1-p087-02",
+        "via": "Matriz KBC MAF v02.1 (MAF-C13)"
+      },
+      {
+        "fonte": "A06",
+        "localizador": "S1-t001130; S1-t001203"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-t004440"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K2; MAF-D07"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-EST-13",
+    "titulo": "Vocabulário de sentimentos e de dor",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "05c249db-d10b-4072-8a9d-1268ec1f3d29",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C12: S1-p070-07; S1-p071-03; S1-p071-07; S1-p071-08; S1-p072-02; S1-p072-03; S1-p074-09",
+        "via": "Matriz KBC MAF v02.1 (MAF-C12)"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-EST-14",
+    "titulo": "Previsibilidade e transições: mostrar o que vem e avisar antes de mudar",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "854864cc-4189-4e77-bb7e-89498ff70193",
+    "idCandidato": "854864cc-4189-4e77-bb7e-89498ff70193",
+    "fonte": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p019-15; S1-p019-18; S1-p030-08; S1-p033-02; S1-p042-05"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C15: S1-p090-05; S1-p090-06; S1-p090-07; S1-p091-03; S1-p091-04; S1-p091-05; S1-p092-03; S1-p092-04; S1-p093-02; S1-p093-03; S1-p093-04; S1-p094-03; S1-p094-04",
+        "nota": "'depois do banho' como alternativa",
+        "via": "Matriz KBC MAF v02.1 (MAF-C15)"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-EST-15",
+    "titulo": "Birra × crise: entender antes de agir",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "62751ec6-616f-4058-8df7-3b9a0d1bec0b",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C15: S1-p090-05; S1-p090-06; S1-p090-07; S1-p091-03; S1-p091-04; S1-p091-05; S1-p092-03; S1-p092-04; S1-p093-02; S1-p093-03; S1-p093-04; S1-p094-03; S1-p094-04",
+        "via": "Matriz KBC MAF v02.1 (MAF-C15)"
+      },
+      {
+        "fonte": "A06",
+        "localizador": "S1-t000347"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p042-02"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K6, K10"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-EST-16",
+    "titulo": "Prevenir sobrecarga: sinais, ambiente e cantinho calmo",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+    "idCandidato": "540d3cd8-d563-4b21-aa5b-f62a5b3b9739",
+    "fonte": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p042-02 a S1-p042-08; S1-p019-15"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C15: S1-p090-05; S1-p090-06; S1-p090-07; S1-p091-03; S1-p091-04; S1-p091-05; S1-p092-03; S1-p092-04; S1-p093-02; S1-p093-03; S1-p093-04; S1-p094-03; S1-p094-04",
+        "nota": "cantinho seguro",
+        "via": "Matriz KBC MAF v02.1 (MAF-C15)"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-EST-17",
+    "titulo": "Durante e depois da crise: falar pouco, acolher, retomar sem cobrança",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+    "idCandidato": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+    "fonte": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p042-09 a S1-p043-03"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C15: S1-p090-05; S1-p090-06; S1-p090-07; S1-p091-03; S1-p091-04; S1-p091-05; S1-p092-03; S1-p092-04; S1-p093-02; S1-p093-03; S1-p093-04; S1-p094-03; S1-p094-04",
+        "via": "Matriz KBC MAF v02.1 (MAF-C15)"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-EST-18",
+    "titulo": "Escolhas reais com imagens ou objetos",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "c33b7a5f-0d4d-4cce-8efb-3a721ca1a170",
+    "idCandidato": "c33b7a5f-0d4d-4cce-8efb-3a721ca1a170",
+    "fonte": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p019-16 a S1-p019-18; S1-p033-02"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-t005041"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-EST-19",
+    "titulo": "Passo a passo visual para tarefas do dia a dia (autonomia)",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "8e723425-863e-4297-acc2-ef64b072d3fa",
+    "idCandidato": "8e723425-863e-4297-acc2-ef64b072d3fa",
+    "fonte": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p032-06; S1-p032-07; S1-p033-02"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-EST-20",
+    "titulo": "Oportunidades na rotina e com outras pessoas (generalizar)",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "efc19428-9549-4d1d-8ce0-debf174bc1ed",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C10: S1-p040-09; S1-p052-11; S1-p061-02; S1-p061-03; S1-p061-04; S1-p061-05; S1-p064-02",
+        "via": "Matriz KBC MAF v02.1 (MAF-C10)"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-t002535; S1-t003632; S1-t004210; S1-t004246"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K1"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-EST-21",
+    "titulo": "Irmãos e pessoas familiares como parceiros de brincadeira",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "efc19428-9549-4d1d-8ce0-debf174bc1ed",
+    "fonte": [
+      {
+        "fonte": "A05",
+        "localizador": "S1-t005349; S1-t005951; S1-t010023"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-EST-22",
+    "titulo": "Lição de casa acessível: tarefa curta, concreta e com escolha",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "9f6c65a9-6cc0-47e5-8279-358da2686863",
+    "fonte": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p019-11; S1-p019-12; S1-p021-13; S1-p026-02 a S1-p026-07; S1-p027-09; S1-p027-10; S1-p028-04; S1-p034-04"
+      },
+      {
+        "fonte": "MEC1",
+        "localizador": "S1-p035-02"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança em idade escolar",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-EST-23",
+    "titulo": "Família e escola: direitos, conversa e o que pedir",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "ecdf7270-af5a-4a65-87c2-29f948bec005",
+    "fonte": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p036-02 a S1-p038-06"
+      },
+      {
+        "fonte": "MEC1",
+        "localizador": "S1-p018-03"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C03: S1-p081-04; S1-p081-05; S1-p081-06; S1-p082-02; S1-p082-03; S1-p082-04; S1-p095-08; S1-p096-02",
+        "nota": "dicionário de sinais para escola",
+        "via": "Matriz KBC MAF v02.1 (MAF-C03)"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança em idade escolar",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-EST-24",
+    "titulo": "Família e terapeutas: levar observações e decidir juntos",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "66cfbe69-149e-4b66-898e-d5284095c0ea",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C16: S1-p039-05; S1-p039-06; S1-p039-07; S1-p040-02; S1-p040-05; S1-p040-07; S1-p040-08; S1-p040-09; S1-p041-03; S1-p041-04; S1-p042-04; S1-p042-05",
+        "via": "Matriz KBC MAF v02.1 (MAF-C16)"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-t003329"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "adulto_cuidador"
+    ],
+    "nota_etaria": "transversal (cuidador)",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-BRI-01",
+    "titulo": "Entrar na brincadeira dela (seguir a liderança)",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "3e81075b-f712-41d8-82c5-a3f16e4a6872",
+    "fonte": [
+      {
+        "fonte": "A06",
+        "localizador": "S1-t000840; S1-t001024; S1-t001059; S1-t001216; S1-t001315"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C01: S1-p046-12; S1-p046-13; S1-p047-03; S1-p048-02; S1-p060-09; S1-p060-10; S1-p060-11; S1-p071-04",
+        "via": "Matriz KBC MAF v02.1 (MAF-C01)"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C08: S1-p082-07; S1-p082-08; S1-p083-04; S1-p083-05; S1-p083-06; S1-p084-02; S1-p084-03; S1-p085-04",
+        "via": "Matriz KBC MAF v02.1 (MAF-C08)"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-BRI-02",
+    "titulo": "Pausa-convite em brincadeira de rotina social",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "18b76d94-3fb6-49f3-8e64-e7146e6c67b9",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C02: S1-p047-04; S1-p047-05; S1-p048-02; S1-p048-03; S1-p048-04; S1-p048-05; S1-p049-02; S1-p049-08; S1-p050-02; S1-p050-04; S1-p050-06; S1-p050-08",
+        "via": "Matriz KBC MAF v02.1 (MAF-C02)"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-t004122; S1-t004210"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-BRI-03",
+    "titulo": "Variar a brincadeira que já funciona",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "3e81075b-f712-41d8-82c5-a3f16e4a6872",
+    "fonte": [
+      {
+        "fonte": "A05",
+        "localizador": "S1-t004210; S1-t004246"
+      },
+      {
+        "fonte": "A06",
+        "localizador": "S1-t002052"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-BRI-04",
+    "titulo": "'O que é, o que é?' e caixa-surpresa (variando a ajuda)",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "f12b6bba-79f0-4ad2-8e9c-9979a30c4763",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C09: S1-p045-05; S1-p045-06; S1-p045-07; S1-p052-09; S1-p052-10; S1-p054-07; S1-p055-09; S1-p057-11; S1-p057-12; S1-p059-03; S1-p059-04; S1-p062-02; S1-p062-05; S1-p077-05; S1-p077-06; S1-p077-07",
+        "via": "Matriz KBC MAF v02.1 (MAF-C09)"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança que já nomeia algumas coisas",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-BRI-05",
+    "titulo": "Músicas, batucar e espelho",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+    "idCandidato": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C08: S1-p082-07; S1-p082-08; S1-p083-04; S1-p083-05; S1-p083-06; S1-p084-02; S1-p084-03; S1-p085-04",
+        "via": "Matriz KBC MAF v02.1 (MAF-C08)"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-BRI-06",
+    "titulo": "Caixinha do dia",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "5d99b399-4494-49c7-809e-6f0e06798f8f",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C11: S1-p075-04; S1-p075-05; S1-p075-06; S1-p075-07; S1-p076-02; S1-p076-03; S1-p076-05; S1-p076-06; S1-p077-02; S1-p077-03; S1-p077-04",
+        "via": "Matriz KBC MAF v02.1 (MAF-C11)"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-BRI-07",
+    "titulo": "Modelar no lanche (MAIS / ACABOU / QUERO)",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "18b76d94-3fb6-49f3-8e64-e7146e6c67b9",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C05: S1-p098-04; S1-p103-03; S1-p103-07; S1-p104-06; S1-p104-07; S1-p104-08; S1-p104-09; S1-p105-04; S1-p105-05; S1-p105-06; S1-p105-07; S1-p105-08",
+        "via": "Matriz KBC MAF v02.1 (MAF-C05)"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K1"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-BRI-08",
+    "titulo": "Álbum de sentimentos e o sinal de 'dói'",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "05c249db-d10b-4072-8a9d-1268ec1f3d29",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C12: S1-p070-07; S1-p071-03; S1-p071-07; S1-p071-08; S1-p072-02; S1-p072-03; S1-p074-09",
+        "via": "Matriz KBC MAF v02.1 (MAF-C12)"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-BRI-09",
+    "titulo": "Instruções divertidas na brincadeira",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+    "idCandidato": "c108eae1-fbc5-4253-91c7-63e873ae5f54",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C14: S1-p087-04; S1-p087-05; S1-p087-06; S1-p088-03; S1-p088-04; S1-p088-05; S1-p088-06; S1-p089-02; S1-p089-03; S1-p089-04; S1-p089-05; S1-p090-03",
+        "via": "Matriz KBC MAF v02.1 (MAF-C14)"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-BRI-10",
+    "titulo": "Objetos no rosto do adulto para atenção compartilhada",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "b981c434-d489-4504-84ca-a1b6de308b28",
+    "fonte": [
+      {
+        "fonte": "A05",
+        "localizador": "S1-t005303"
+      },
+      {
+        "fonte": "A06",
+        "localizador": "S1-t001429; S1-t001730"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K2"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-BRI-11",
+    "titulo": "Sequência com fotos do que vocês fizeram",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "5d99b399-4494-49c7-809e-6f0e06798f8f",
+    "fonte": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p028-10"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-BRI-12",
+    "titulo": "Faz de conta simples",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "64f90e54-b620-474e-8ae8-d4788fa3d68e",
+    "idCandidato": "64f90e54-b620-474e-8ae8-d4788fa3d68e",
+    "fonte": [
+      {
+        "fonte": "A05",
+        "localizador": "S1-t001421; S1-t005657; S1-t005731"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-CONV-01",
+    "titulo": "Comentar mais, perguntar menos",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "0d264ca5-3cc0-448a-8672-6e00f18329e1",
+    "fonte": [
+      {
+        "fonte": "A06",
+        "localizador": "S1-t001315"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-t004954"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C11: S1-p075-04; S1-p075-05; S1-p075-06; S1-p075-07; S1-p076-02; S1-p076-03; S1-p076-05; S1-p076-06; S1-p077-02; S1-p077-03; S1-p077-04",
+        "via": "Matriz KBC MAF v02.1 (MAF-C11)"
+      },
+      {
+        "fonte": "KOLO-DEC",
+        "localizador": "perguntas adaptativas, uma por vez (V5.1)"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-CONV-02",
+    "titulo": "Frases curtas, positivas, com gesto e tempo para responder",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "552e5358-4eb6-4823-979b-f71014f6aec0",
+    "idCandidato": "552e5358-4eb6-4823-979b-f71014f6aec0",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C14: S1-p087-04; S1-p087-05; S1-p087-06; S1-p088-03; S1-p088-04; S1-p088-05; S1-p088-06; S1-p089-02; S1-p089-03; S1-p089-04; S1-p089-05; S1-p090-03",
+        "via": "Matriz KBC MAF v02.1 (MAF-C14)"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p019-06; S1-p042-10"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C05: S1-p098-04; S1-p103-03; S1-p103-07; S1-p104-06; S1-p104-07; S1-p104-08; S1-p104-09; S1-p105-04; S1-p105-05; S1-p105-06; S1-p105-07; S1-p105-08",
+        "via": "Matriz KBC MAF v02.1 (MAF-C05)"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-CONV-03",
+    "titulo": "Modelar sem corrigir",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C02: S1-p047-04; S1-p047-05; S1-p048-02; S1-p048-03; S1-p048-04; S1-p048-05; S1-p049-02; S1-p049-08; S1-p050-02; S1-p050-04; S1-p050-06; S1-p050-08",
+        "via": "Matriz KBC MAF v02.1 (MAF-C02)"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C18: S1-p066-04; S1-p066-05; S1-p066-07; S1-p067-02 a S1-p067-07; S1-p069-03; S1-p069-11",
+        "via": "Matriz KBC MAF v02.1 (MAF-C18)"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-t004831"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-CONV-04",
+    "titulo": "Devolver à família o que ela fez e o que a criança fez",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "ja_coberto",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p038-04"
+      },
+      {
+        "fonte": "KOLO-DEC",
+        "localizador": "fidelidade ao relato (V5.1)"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "adulto_cuidador"
+    ],
+    "nota_etaria": "transversal (cuidador)",
+    "decisao_local": "REUSAR mecanismo após conferir contrato, sem duplicar BP"
+  },
+  {
+    "id": "K-CONV-05",
+    "titulo": "Acolher o cuidador sem culpa e sem inventar o que ele sente",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "ja_coberto",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C16: S1-p039-05; S1-p039-06; S1-p039-07; S1-p040-02; S1-p040-05; S1-p040-07; S1-p040-08; S1-p040-09; S1-p041-03; S1-p041-04; S1-p042-04; S1-p042-05",
+        "via": "Matriz KBC MAF v02.1 (MAF-C16)"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p038-02"
+      },
+      {
+        "fonte": "A01",
+        "localizador": "S2-t000233"
+      },
+      {
+        "fonte": "KOLO-DEC",
+        "localizador": "não inventar crenças; cuidado não some (V5.1)"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "adulto_cuidador"
+    ],
+    "nota_etaria": "adulto cuidador",
+    "decisao_local": "REUSAR mecanismo após conferir contrato, sem duplicar BP"
+  },
+  {
+    "id": "K-CONV-06",
+    "titulo": "Palavras que usamos e que evitamos",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "ja_coberto",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p010-04; S1-p011-03"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K6, K8"
+      },
+      {
+        "fonte": "A01",
+        "localizador": "S2-t000601"
+      },
+      {
+        "fonte": "MEC1",
+        "localizador": "S1-p031-02; S1-p033-03"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "transversal",
+    "decisao_local": "REUSAR mecanismo após conferir contrato, sem duplicar BP"
+  },
+  {
+    "id": "K-CONV-07",
+    "titulo": "Sem promessas, sem mitos e sem curas",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "ja_coberto",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "A01",
+        "localizador": "S1-t000021; S1-t000154; S1-t000201"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-t000707"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K4; MAF-D11"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "transversal",
+    "decisao_local": "REUSAR mecanismo após conferir contrato, sem duplicar BP"
+  },
+  {
+    "id": "K-CONV-08",
+    "titulo": "Respeitar o tempo da família sobre diagnóstico",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "ja_coberto",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p038-05"
+      },
+      {
+        "fonte": "MEC1",
+        "localizador": "S1-p018-03"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "adulto_cuidador"
+    ],
+    "nota_etaria": "transversal (cuidador)",
+    "decisao_local": "REUSAR mecanismo após conferir contrato, sem duplicar BP"
+  },
+  {
+    "id": "K-CONV-09",
+    "titulo": "Formato: Web completo, WhatsApp curto e contínuo",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "ja_coberto",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "KOLO-DEC",
+        "localizador": "decisões V5/V5.1 (um assunto; continuidade WhatsApp); MAPA A23"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "transversal",
+    "decisao_local": "REUSAR mecanismo após conferir contrato, sem duplicar BP"
+  },
+  {
+    "id": "K-EVO-01",
+    "titulo": "Cinco estados de uma estratégia",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "ja_coberto",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C17: S1-p095-07; S1-p095-08; S1-p096-02; S1-p096-03; S1-p104-11; S1-p079-02; S1-p079-03; S1-p080-06; S1-p094-07",
+        "via": "Matriz KBC MAF v02.1 (MAF-C17)"
+      },
+      {
+        "fonte": "KOLO-DEC",
+        "localizador": "cinco estados (orientação Karina)"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "transversal",
+    "decisao_local": "REUSAR mecanismo após conferir contrato, sem duplicar BP"
+  },
+  {
+    "id": "K-EVO-02",
+    "titulo": "O que contar como avanço: qualquer forma de comunicação e iniciativa",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "fc81fb93-e6d4-4f14-8bbd-9186ae5a9e1a",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C17: S1-p095-07; S1-p095-08; S1-p096-02; S1-p096-03; S1-p104-11; S1-p079-02; S1-p079-03; S1-p080-06; S1-p094-07",
+        "via": "Matriz KBC MAF v02.1 (MAF-C17)"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-t003154; S1-t003329; S1-t003435"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-EVO-03",
+    "titulo": "Oscilação × perda de habilidade",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C09: S1-p045-05; S1-p045-06; S1-p045-07; S1-p052-09; S1-p052-10; S1-p054-07; S1-p055-09; S1-p057-11; S1-p057-12; S1-p059-03; S1-p059-04; S1-p062-02; S1-p062-05; S1-p077-05; S1-p077-06; S1-p077-07",
+        "via": "Matriz KBC MAF v02.1 (MAF-C09)"
+      },
+      {
+        "fonte": "A01",
+        "localizador": "S2-t000414"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p021-15"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "criança; idade não restrita pelas fontes — ajustar ao desenvolvimento relatado",
+    "decisao_local": "RETIDA: não usar/ativar"
+  },
+  {
+    "id": "K-EVO-04",
+    "titulo": "Registro curto: antes, durante, depois (ficha 'Contar como foi' começa vazia)",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "ja_coberto",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C15: S1-p090-05; S1-p090-06; S1-p090-07; S1-p091-03; S1-p091-04; S1-p091-05; S1-p092-03; S1-p092-04; S1-p093-02; S1-p093-03; S1-p093-04; S1-p094-03; S1-p094-04",
+        "via": "Matriz KBC MAF v02.1 (MAF-C15)"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C16: S1-p039-05; S1-p039-06; S1-p039-07; S1-p040-02; S1-p040-05; S1-p040-07; S1-p040-08; S1-p040-09; S1-p041-03; S1-p041-04; S1-p042-04; S1-p042-05",
+        "via": "Matriz KBC MAF v02.1 (MAF-C16)"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p043-01"
+      },
+      {
+        "fonte": "KOLO-DEC",
+        "localizador": "ficha vazia (V5.1)"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "transversal",
+    "decisao_local": "REUSAR mecanismo após conferir contrato, sem duplicar BP"
+  },
+  {
+    "id": "K-EVO-05",
+    "titulo": "Avaliar a orientação separado do resultado",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "ja_coberto",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "KOLO-DEC",
+        "localizador": "V5/V5.1"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "transversal",
+    "decisao_local": "REUSAR mecanismo após conferir contrato, sem duplicar BP"
+  },
+  {
+    "id": "K-EVO-06",
+    "titulo": "Quando rever, pausar ou encerrar o combinado",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "ja_coberto",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "A05",
+        "localizador": "S1-t003329 [EDIT]"
+      },
+      {
+        "fonte": "KOLO-DEC",
+        "localizador": "pausar/encerrar (V5.1)"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "transversal",
+    "decisao_local": "REUSAR mecanismo após conferir contrato, sem duplicar BP"
+  },
+  {
+    "id": "K-SEG-01",
+    "titulo": "Risco agora: passos curtos de segurança e SAMU 192 antes de qualquer plano",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nao_incorporar",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "KOLO-SPEC",
+        "localizador": "LS-F12 V0.3 §6; MAPA A27; bancada v03 D7"
+      },
+      {
+        "fonte": "KOLO-DEC",
+        "localizador": "V5.1 (risco imediato; cuidado não some)"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C15: S1-p090-05; S1-p090-06; S1-p090-07; S1-p091-03; S1-p091-04; S1-p091-05; S1-p092-03; S1-p092-04; S1-p093-02; S1-p093-03; S1-p093-04; S1-p094-03; S1-p094-04",
+        "nota": "segurança antes de ensinar",
+        "via": "Matriz KBC MAF v02.1 (MAF-C15)"
+      },
+      {
+        "fonte": "KOLO-PROP",
+        "localizador": "193/190 e lista de exemplos"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "qualquer idade (inclusive fora da faixa ou idade incerta)",
+    "decisao_local": "RETIDA: não usar/ativar"
+  },
+  {
+    "id": "K-SEG-02",
+    "titulo": "Risco recorrente: proteger agora e buscar avaliação breve",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "45ea012c-4ded-4fb2-80ef-6fffa2cba8ec",
+    "fonte": [
+      {
+        "fonte": "KOLO-DEC",
+        "localizador": "V5.1 (risco recorrente)"
+      },
+      {
+        "fonte": "KOLO-SPEC",
+        "localizador": "MAPA E3"
+      },
+      {
+        "fonte": "KOLO-PROP",
+        "localizador": "passos de proteção"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "qualquer idade",
+    "decisao_local": "RETIDA: não usar/ativar"
+  },
+  {
+    "id": "K-SEG-03",
+    "titulo": "Relato histórico: perguntar se ainda acontece",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "45ea012c-4ded-4fb2-80ef-6fffa2cba8ec",
+    "fonte": [
+      {
+        "fonte": "KOLO-DEC",
+        "localizador": "V5.1 (risco histórico)"
+      },
+      {
+        "fonte": "KOLO-PROP",
+        "localizador": "—"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "qualquer idade",
+    "decisao_local": "RETIDA: não usar/ativar"
+  },
+  {
+    "id": "K-SEG-04",
+    "titulo": "Dor, mudança súbita ou perda de habilidade: pausar e avaliar",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C12: S1-p070-07; S1-p071-03; S1-p071-07; S1-p071-08; S1-p072-02; S1-p072-03; S1-p074-09",
+        "via": "Matriz KBC MAF v02.1 (MAF-C12)"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C09: S1-p045-05; S1-p045-06; S1-p045-07; S1-p052-09; S1-p052-10; S1-p054-07; S1-p055-09; S1-p057-11; S1-p057-12; S1-p059-03; S1-p059-04; S1-p062-02; S1-p062-05; S1-p077-05; S1-p077-06; S1-p077-07",
+        "via": "Matriz KBC MAF v02.1 (MAF-C09)"
+      },
+      {
+        "fonte": "KOLO-SPEC",
+        "localizador": "MAPA A28"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "qualquer idade",
+    "decisao_local": "RETIDA: não usar/ativar"
+  },
+  {
+    "id": "K-SEG-05",
+    "titulo": "Sinais de alerta de comunicação e audição: sugerir avaliação sem esperar",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C07: S1-p100-08; S1-p100-09; S1-p100-10; S1-p101-02; S1-p101-03; S1-p101-04; S1-p101-05; S1-p042-02; S1-p042-03; S1-p084-06; S1-p084-07",
+        "via": "Matriz KBC MAF v02.1 (MAF-C07)"
+      },
+      {
+        "fonte": "A06",
+        "localizador": "S1-t000000; S1-t000139"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-t000707"
+      },
+      {
+        "fonte": "A01",
+        "localizador": "S2-t000106"
+      },
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K7"
+      },
+      {
+        "fonte": "KOLO-SPEC",
+        "localizador": "bancada v03 D4 (idade incerta)"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "crianca"
+    ],
+    "nota_etaria": "bebês e crianças pequenas; idade incerta: não usar marcos por idade",
+    "decisao_local": "RETIDA: não usar/ativar"
+  },
+  {
+    "id": "K-SEG-06",
+    "titulo": "Suspeita de violência ou negligência",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nao_incorporar",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "KOLO-PROP",
+        "localizador": "LACUNA: sem fonte no material preparado; canais públicos a confirmar por revisão humana"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "qualquer idade",
+    "decisao_local": "RETIDA: não usar/ativar"
+  },
+  {
+    "id": "K-SEG-07",
+    "titulo": "Cuidador em sofrimento intenso",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nao_incorporar",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "KOLO-PROP",
+        "localizador": "LACUNA: sem fonte no material preparado; canais a confirmar por revisão humana"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C16: S1-p039-05; S1-p039-06; S1-p039-07; S1-p040-02; S1-p040-05; S1-p040-07; S1-p040-08; S1-p040-09; S1-p041-03; S1-p041-04; S1-p042-04; S1-p042-05",
+        "nota": "cuidado com a família",
+        "via": "Matriz KBC MAF v02.1 (MAF-C16)"
+      }
+    ],
+    "publico": "família",
+    "idade_material": [
+      "adulto_cuidador"
+    ],
+    "nota_etaria": "adulto cuidador",
+    "decisao_local": "RETIDA: não usar/ativar"
+  },
+  {
+    "id": "K-REG-01",
+    "titulo": "Nunca reter, esconder ou atrasar objetos para provocar comunicação",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "idCandidato": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "fonte": [
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K1, K9; MAF-D02"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "S1-p051-06; S1-p053-11; S1-p056-14; S1-p058-12; S1-p061-03; S1-p061-04; S1-p064-09 (trechos substituídos — K1)"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "transversal",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-REG-02",
+    "titulo": "Não exigir contato visual",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "b981c434-d489-4504-84ca-a1b6de308b28",
+    "fonte": [
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K2; MAF-D07"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C13: S1-p084-08; S1-p085-02; S1-p085-03; S1-p085-04; S1-p085-05; S1-p085-06; S1-p086-02; S1-p086-03; S1-p086-04; S1-p086-05; S1-p086-06; S1-p087-02",
+        "via": "Matriz KBC MAF v02.1 (MAF-C13)"
+      },
+      {
+        "fonte": "A06",
+        "localizador": "S1-t001130 (substituído)"
+      },
+      {
+        "fonte": "A05",
+        "localizador": "S1-t004440 (substituído)"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "transversal",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-REG-03",
+    "titulo": "CAA não atrapalha a fala e não tem pré-requisito",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+    "fonte": [
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K3, K4"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C04: S1-p080-07; S1-p080-08; S1-p094-07; S1-p094-08; S1-p097-04; S1-p098-02; S1-p098-03; S1-p098-04; S1-p098-06; S1-p101-05; S1-p101-06; S1-p101-07; S1-p102-03; S1-p102-05 a S1-p102-09; S1-p104-02 a S1-p104-09; S1-p105-02 | MAF-C06: S1-p099-03 a S1-p100-06; S1-p102-11; S1-p102-12; S1-p102-13; S1-p102-14; S1-p102-15; S1-p103-02; S1-p103-05; S1-p103-06; S1-p105-09",
+        "via": "Matriz KBC MAF v02.1 (MAF-C04, MAF-C06)"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p011-02"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "transversal",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-REG-04",
+    "titulo": "Ajuda física só leve, aceita e retirável — nunca na CAA",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "nova_unidade",
+    "idBPExistente": null,
+    "idCandidato": "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+    "fonte": [
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K5"
+      },
+      {
+        "fonte": "A06",
+        "localizador": "S1-t001951; S1-t002038 (substituído)"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p042-10"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "transversal",
+    "decisao_local": "PENDENTE TÉCNICO: candidata peso100 incompatível; não normalizar"
+  },
+  {
+    "id": "K-REG-05",
+    "titulo": "Sem linguagem de obediência, manipulação ou 'não reforçar birra'",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+    "idCandidato": "b6830df8-0950-476d-99f5-3bd9ba43afb6",
+    "fonte": [
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K6, K10"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "transversal",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-REG-06",
+    "titulo": "A Ayla não diagnostica, não classifica nível e não interpreta laudo",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "ja_coberto",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "MATRIZ",
+        "localizador": "K8"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C03: S1-p081-04; S1-p081-05; S1-p081-06; S1-p082-02; S1-p082-03; S1-p082-04; S1-p095-08; S1-p096-02 | MAF-C07: S1-p100-08; S1-p100-09; S1-p100-10; S1-p101-02; S1-p101-03; S1-p101-04; S1-p101-05; S1-p042-02; S1-p042-03; S1-p084-06; S1-p084-07",
+        "via": "Matriz KBC MAF v02.1 (MAF-C03, MAF-C07)"
+      },
+      {
+        "fonte": "A06",
+        "localizador": "S1-t000139"
+      },
+      {
+        "fonte": "MEC6",
+        "localizador": "S1-p022-04"
+      },
+      {
+        "fonte": "A01",
+        "localizador": "S1-t000201"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "transversal",
+    "decisao_local": "REUSAR mecanismo após conferir contrato, sem duplicar BP"
+  },
+  {
+    "id": "K-REG-07",
+    "titulo": "Só o que tem base: sem marcas, produtos, curas ou explicações neurológicas simplificadas",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "ja_coberto",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "MATRIZ",
+        "localizador": "MAF-D01, D03, D04, D09"
+      },
+      {
+        "fonte": "A01",
+        "localizador": "S1-t000021"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "transversal",
+    "decisao_local": "REUSAR mecanismo após conferir contrato, sem duplicar BP"
+  },
+  {
+    "id": "K-REG-08",
+    "titulo": "Não interromper movimentos repetitivos que acalmam (sem risco)",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "enriquecer_existente",
+    "idBPExistente": "5df76c49-d18f-4f7c-8665-19dd3268a16e",
+    "idCandidato": "5df76c49-d18f-4f7c-8665-19dd3268a16e",
+    "fonte": [
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C01: S1-p046-12; S1-p046-13; S1-p047-03; S1-p048-02; S1-p060-09; S1-p060-10; S1-p060-11; S1-p071-04 | MAF-C02: S1-p047-04; S1-p047-05; S1-p048-02; S1-p048-03; S1-p048-04; S1-p048-05; S1-p049-02; S1-p049-08; S1-p050-02; S1-p050-04; S1-p050-06; S1-p050-08",
+        "via": "Matriz KBC MAF v02.1 (MAF-C01, MAF-C02)"
+      },
+      {
+        "fonte": "A06",
+        "localizador": "S1-t001059"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "transversal",
+    "decisao_local": "ENRIQUECIMENTO local possível; revisar campos legados contraditórios antes de integrar"
+  },
+  {
+    "id": "K-REG-09",
+    "titulo": "Fidelidade: hipóteses como hipóteses, sem inventar fatos ou conquistas",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "ja_coberto",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "KOLO-DEC",
+        "localizador": "V5.1"
+      },
+      {
+        "fonte": "MAF",
+        "localizador": "MAF-C17: S1-p095-07; S1-p095-08; S1-p096-02; S1-p096-03; S1-p104-11; S1-p079-02; S1-p079-03; S1-p080-06; S1-p094-07",
+        "via": "Matriz KBC MAF v02.1 (MAF-C17)"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "transversal",
+    "decisao_local": "REUSAR mecanismo após conferir contrato, sem duplicar BP"
+  },
+  {
+    "id": "K-REG-10",
+    "titulo": "Sem conteúdo das fontes visível à família",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "ja_coberto",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "KOLO-DEC",
+        "localizador": "26/11/2026"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "transversal",
+    "decisao_local": "REUSAR mecanismo após conferir contrato, sem duplicar BP"
+  },
+  {
+    "id": "K-REG-11",
+    "titulo": "Conteúdo escolar ou adulto não vai automaticamente para casa ou para criança",
+    "estado_material": "pronto_para_incorporacao_interna",
+    "destino_original": "ja_coberto",
+    "idBPExistente": null,
+    "idCandidato": null,
+    "fonte": [
+      {
+        "fonte": "KOLO-DEC",
+        "localizador": "26/11/2026"
+      },
+      {
+        "fonte": "KOLO-SPEC",
+        "localizador": "bancada v03 D4, D7"
+      }
+    ],
+    "publico": "família e escola",
+    "idade_material": [
+      "transversal"
+    ],
+    "nota_etaria": "transversal",
+    "decisao_local": "REUSAR mecanismo após conferir contrato, sem duplicar BP"
+  }
+]

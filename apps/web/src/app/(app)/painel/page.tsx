@@ -8,10 +8,10 @@ import { buttonVariants } from "@/components/ui/button";
 import { Eyebrow } from "@/components/brand/eyebrow";
 import { IconCard } from "@/components/brand/icon-card";
 import { loadFamilyContext } from "@/lib/auth/require-user";
-import { resolverCriancaAtivaId } from "@/lib/crianca-ativa";
+import { lerCriancaAtivaId } from "@/lib/crianca-ativa";
 import { deNome, primeiroNome } from "@/lib/nome";
 import { cn } from "@/lib/utils";
-import { RegistroRapido } from "../registrar/diario/registro-rapido";
+import { EntradaPlano } from "./entrada-plano";
 import { BalaoPrimeirosPassos } from "./balao-primeiros-passos";
 import { BannerGenero } from "./banner-genero";
 import { AtalhosKolo } from "./atalhos-kolo";
@@ -181,7 +181,8 @@ export default async function PainelPage({
     .select("id, nome, genero")
     .eq("family_account_id", familyId)
     .eq("ativo", true);
-  const ativaId = (await resolverCriancaAtivaId(membros ?? [])) ?? null;
+  const cookieMembro = await lerCriancaAtivaId();
+  const ativaId = cookieMembro ? membros?.find(m => m.id === cookieMembro)?.id ?? null : membros?.length === 1 ? membros[0].id : null;
   const filtroMembro = ativaId ?? "00000000-0000-0000-0000-000000000000";
 
   // ⚠️ UMA ONDA SÓ, DE PROPÓSITO — 26/08/2026.
@@ -307,7 +308,7 @@ export default async function PainelPage({
     profile?.nome_mae?.trim() ||
     user.email?.split("@")[0] ||
     "Você";
-  const primeiraCrianca = (membros ?? []).find((m) => m.id === ativaId) ?? membros?.[0];
+  const primeiraCrianca = (membros ?? []).find((m) => m.id === ativaId);
 
   // Criança ativa: nome (1º) + gênero, reusados na saudação e no card Perfil.
   const nomeCA = primeiraCrianca?.nome ? primeiroNome(primeiraCrianca.nome as string) : null;
@@ -384,29 +385,7 @@ export default async function PainelPage({
 
         <PrimeiroPasso nomeCA={nomeCA} desafios={desafiosMarcados} aylaAtiva={aylaAtiva} />
 
-        {/* Registro do dia — inline, preservado */}
-        <section>
-          <Card className="relative overflow-hidden border-brand-yellow/30">
-            <span
-              aria-hidden
-              className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-yellow via-brand-yellow/50 to-transparent"
-            />
-            <CardHeader className="pb-3">
-              <CardTitle className="text-base">Registro do dia</CardTitle>
-              <CardDescription>
-                Escreva do seu jeito — a Kolo organiza e guarda na Evolução.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <RegistroRapido
-                key={ativaId ?? "none"}
-                nomeCrianca={primeiraCrianca?.nome ? primeiroNome(primeiraCrianca.nome as string) : null}
-                genero={(primeiraCrianca?.genero as string | null) ?? null}
-                membroId={ativaId}
-              />
-            </CardContent>
-          </Card>
-        </section>
+        <EntradaPlano db={supabase} familyId={familyId} membroId={ativaId} />
 
         {/* Ativar a Ayla — quando ainda não informou o WhatsApp */}
         {mostrarAtivarAyla && <AtivarAylaCard numeroAtual={family!.whatsapp_e164 ?? null} />}
@@ -826,33 +805,7 @@ export default async function PainelPage({
         ))}
       </section>
 
-      {/* ============================================================
-       * REGISTRO DO DIA — inline, sem sair da Home. Segue a criança ativa.
-       * A IA limpa o texto e etiqueta por área; em sinal de crise pede o
-       * possível gatilho. Substitui o antigo card que levava pra outra tela.
-       * ============================================================ */}
-      <section>
-        <Card className="relative overflow-hidden border-brand-yellow/30">
-          <span
-            aria-hidden
-            className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-yellow via-brand-yellow/50 to-transparent"
-          />
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base">Registro do dia</CardTitle>
-            <CardDescription>
-              Escreva do seu jeito — a Kolo organiza e guarda na Evolução.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <RegistroRapido
-              key={ativaId ?? "none"}
-              nomeCrianca={primeiraCrianca?.nome ? primeiroNome(primeiraCrianca.nome as string) : null}
-              genero={(primeiraCrianca?.genero as string | null) ?? null}
-              membroId={ativaId}
-            />
-          </CardContent>
-        </Card>
-      </section>
+      <EntradaPlano db={supabase} familyId={familyId} membroId={ativaId} />
 
       {/* ============================================================
        * ATIVAR A AYLA — fica fixo na Home enquanto a família não informou o

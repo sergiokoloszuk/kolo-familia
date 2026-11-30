@@ -1,0 +1,52 @@
+{
+  "base": "488d52f5bad3cff6861ce68370f44e6316c2218f",
+  "branch": "codex/dashboard-demo-20261201",
+  "arquivos": [
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/page.tsx",
+      "sha256Antes": "6b48dc85eaa2c4394cee48cb102376e935545f00382bf024119d59f47082749a",
+      "sha256Depois": "c1884d07525ed4ae16c9484f9ff102105f48045908d07206cbda3c5fe2d44cfd"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/rotinas/[id]/page.tsx",
+      "sha256Antes": "5cebcb48e871a2d946bd9b4b9c082c0864aeb9085b4e0c8817eb63eb7a0fac3e",
+      "sha256Depois": "a75e390c6b3960e64b7420e08985c0f1a6f5a6eb83fd563ce6f2c6b6aec1cf54"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/ludico/rotinas/[id]/rotina-editor.tsx",
+      "sha256Antes": "ee449c15c79eb86c3ff8e0e8e917efbc4be85139b6983a723329f1646f5b8837",
+      "sha256Depois": "8d02a1915c75043111ae4b499d17cc04d5fe4c6b69cf583ecb5c08d9288e9b5a"
+    }
+  ],
+  "testesFixosIntactos": true,
+  "testes": [
+    {
+      "arquivo": "EDITOR-ANTES.json",
+      "total": 5,
+      "passaram": 2,
+      "falharam": 3,
+      "pulados": 0
+    },
+    {
+      "arquivo": "EDITOR-DEPOIS-V02.json",
+      "total": 5,
+      "passaram": 5,
+      "falharam": 0,
+      "pulados": 0
+    },
+    {
+      "arquivo": "EDITOR-SINCRONIZACAO-V02.json",
+      "total": 7,
+      "passaram": 7,
+      "falharam": 0,
+      "pulados": 0
+    },
+    {
+      "arquivo": "PAGE-LEITURA.json",
+      "total": 2,
+      "passaram": 2,
+      "falharam": 0,
+      "pulados": 0
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "arquivo": "recuperacao-projecao.test.ts",
+    "sha256": "826988bef52d14685398fc1e10bbd9d42b3ed9bb9051cc5c4717411bb10779dc"
+  },
+  {
+    "arquivo": "congelar.cjs",
+    "sha256": "c74f3bac3e1bb4310a6497a1a49d77d69252c9fb2b33258a7ca587c7c3e0f08c"
+  },
+  {
+    "arquivo": "vitest.config.mts",
+    "sha256": "dc7353deb92eb557becdaabf95c6591948e7612cecaba16ee79170154a913dec"
+  }
+]

@@ -13,15 +13,17 @@ type Chamada = {
   custo_usd: number; input_tokens: number; output_tokens: number;
   ambiente: string | null; origem: string | null; canal: string | null;
 };
-export function classificarUso(c: Pick<Chamada,"feature" | "ambiente" | "origem" | "canal">, preview: boolean) {
+export function classificarUso(c: Pick<Chamada,"feature" | "ambiente" | "origem" | "canal">, _preview: boolean) {
+  // Parâmetro mantido por compatibilidade; o leitor não define a origem da chamada.
+  void _preview;
   const f = c.feature;
   const fonte = f.includes("simulador") || c.origem === "simulador" ? "Simulador" :
-    preview || ["teste","qa","preview"].includes(c.ambiente ?? "") ? "Teste" :
+    ["teste","qa","preview"].includes(c.ambiente ?? "") ? "Teste" :
     (c.ambiente === "production" && c.origem === "landing") || c.origem === "real" ? "Uso real identificado" : "Origem sem confirmação";
   let recurso = "Outros recursos";
   if (/^(historias?|rotina|meditacao|desenho|avatar)_/.test(f) || f === "ludico_rotina_ia") {
     const atividade = f === "ludico_rotina_ia" ? "rotina" : f.split("_")[0];
-    recurso = "Lúdico · " + ({historias:"Histórias",historia:"Histórias",rotina:"Rotina",meditacao:"Meditação",desenho:"Desenho",avatar:"Avatar"}[atividade] ?? atividade);
+    recurso = "Lúdico · " + ({historias:"Histórias",historia:"Histórias",rotina:"Rotina",meditacao:"Meditação",desenho:"Desenhos",avatar:"Avatar"}[atividade] ?? atividade);
   } else if (f.startsWith("plano_v51_")) recurso = "Plano V5.1";
   else if (f.startsWith("demo_") || c.canal === "demo") recurso = "Ayla · demo";
   else if (f === "conversa_web" || c.canal === "web") recurso = "Ayla · Web";
@@ -60,4 +62,14 @@ export function agruparCustos(chamadas: Chamada[], mes: string, preview: boolean
     }
   }
   return Array.from(grupos.values()).sort((a,b) => b.periodo.localeCompare(a.periodo) || b.usd - a.usd);
+}
+
+export function completarAtividadesMes(linhas: ReturnType<typeof agruparCustos>, mes: string) {
+  const recursos = ["Ayla · Web", "Ayla · WhatsApp", "Ayla · demo", "Ayla · simulador", "Plano V5.1", "Lúdico · Rotina", "Lúdico · Meditação", "Lúdico · Histórias", "Lúdico · Desenhos", "Lúdico · Avatar"];
+  return [...linhas, ...recursos.filter(recurso => !linhas.some(l => l.periodo === mes && l.recurso === recurso))
+    .map(recurso => ({ periodo: mes, recurso, fonte: "Sem chamadas registradas", chamadas: 0, entrada: 0, saida: 0, usd: 0 }))];
+}
+
+export function deltaValidacao(nosso: number, provider: number): number | null {
+  return provider > 0 ? ((nosso - provider) / provider) * 100 : null;
 }

@@ -1,0 +1,388 @@
+{
+  "destinoExclusivo": "bufljbmabfknzynvgoti",
+  "fontes": [
+    {
+      "arquivo": "supabase/migrations/0005_storage_imagens.sql",
+      "bytes": 2244,
+      "sha256": "8a8ab5c9c9385c6213d1fae89358089482a4944d8e76c272986c3e0e45eb8ded",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 1990,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0027_afiliados_fase1.sql",
+      "bytes": 2844,
+      "sha256": "083924d6c0faaffebe8a68ba92839deb1d44175da36bab0ba3c0db4768a45706",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 4361,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0028_historias_paginas.sql",
+      "bytes": 2028,
+      "sha256": "1d39ab2b7d2e28dc4b5a62bf60a2a8144ed5ef883e5b7bb634e1ff703e5865fc",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 7334,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0029_historia_paginas_cena.sql",
+      "bytes": 635,
+      "sha256": "90210196ab6359eaeeae1481557333be7d38445b47673cf881d1721b4d180e34",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 9497,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0030_boas_vindas.sql",
+      "bytes": 756,
+      "sha256": "0dbfc47f5a92030b1f8eaf79541e4f43a7afa286440117d0cc19eeae031c212b",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 10261,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0031_painel_balao_primeiros_passos.sql",
+      "bytes": 626,
+      "sha256": "0a34ce06fafb4232094d5eb4396a4e236d0722233783d58b205aa27450556ab9",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 11154,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0032_membro_genero.sql",
+      "bytes": 1316,
+      "sha256": "cc03d6037a034f5c2aa39be30a4e4b36863f3f767805cd5ecce3ae324ada0445",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 11919,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0033_ayla_templates_neutros.sql",
+      "bytes": 3719,
+      "sha256": "d20869c44cc05911abc21624e691398d9a5f3c37f0941d7fd651ad707e23d9e6",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 13367,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0034_ayla_templates_neutros_pt2.sql",
+      "bytes": 2697,
+      "sha256": "018e598c6e456ad9f9a7b3f75d87ab9f7f6ada34ebe30f8a2eef6874fffd33a8",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 17231,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0035_api_usage.sql",
+      "bytes": 3563,
+      "sha256": "8af34d316da7848024f479781ef77b960bb6c1d423147d489c7d131093fbc384",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 20060,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0036_planos.sql",
+      "bytes": 2488,
+      "sha256": "0e0a7c1438eccf6d1bbe89dfecd44455e022ab821498a28f640096da85930a38",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 23735,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0037_plano_feedback.sql",
+      "bytes": 797,
+      "sha256": "c02deb060a0f79b471eac8c31d3e5291d93ebf350c30aa3ca79e8e88ad894cd7",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 26340,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0038_whatsapp_unico.sql",
+      "bytes": 868,
+      "sha256": "667ff8c72875992f5bb1b872089de6e69eed5d651e817200654b92c42cf1f971",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 27262,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0039_rotinas.sql",
+      "bytes": 5300,
+      "sha256": "4f13f489790c278cbd46292411a82d9a74441fbd68cfdda0eff85847094f6e41",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 28248,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0040_desenhos.sql",
+      "bytes": 2282,
+      "sha256": "b3ddfd989c74bcc0e9cdfc61db7f23943ac82c1e9a46fb3b16ac48b0fd8b67f7",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 33660,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0041_meditacoes.sql",
+      "bytes": 2290,
+      "sha256": "5bc1a5fac23208a2a5439129f65c8f6d695d54adbe69e8fc61614243ec1c3827",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 36057,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0042_avatares_multiplos.sql",
+      "bytes": 1835,
+      "sha256": "f24ee91d51cbe6f680d0a451849c5bafd39bf530148a6e6ed180dced73a44d1c",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 38472,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0043_avatar_estilos_3d.sql",
+      "bytes": 975,
+      "sha256": "71c369a11db93a30015f8360f680f741daae6ca40f902ac1ed03b836478f2517",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 40439,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0043_imagens_bucket_privado.sql",
+      "bytes": 2773,
+      "sha256": "b92b8cf12fd3f04a794f84b1358677110ade760114890941e6426a5d8fe4effa",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 41550,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0044_cortesia.sql",
+      "bytes": 832,
+      "sha256": "8d20e154c97a8a00886df2b2c6843eb461143053ea2e64e1521b22cc112d4a1b",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 44450,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0045_co_acesso.sql",
+      "bytes": 3600,
+      "sha256": "1c267d58332a0e47037ddbac4a800f021fe90502fa52173a1e542d8179ab1178",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 45396,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0046_diario_area.sql",
+      "bytes": 722,
+      "sha256": "b7ca34955248a6eb5221e7c06725f64ede9802f0c463a8556caf4997784d320a",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 49113,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0047_trial_7_dias.sql",
+      "bytes": 1407,
+      "sha256": "c61af87c82f6930b6a09baf883cc709af6f7138d7f0471a7cb24504cb9a9f3a0",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 49955,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0048_rotina_modo_exibicao.sql",
+      "bytes": 697,
+      "sha256": "cf6e96e15a14320e7e5c390d83b483e46d5a65ad5b1ff3d9ac707eb9061ea2ba",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 51491,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0049_evolucao_snapshots.sql",
+      "bytes": 2186,
+      "sha256": "24aed5d069d720528604d49a0ae1a562c537de5791978f500dc77294647fdc34",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 52323,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0050_user_events.sql",
+      "bytes": 2316,
+      "sha256": "d0e272f2e995a1596f19970fddd13cbff863a49b4cdafedb82015875a5c866da",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 54635,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0051_trial_7_dias.sql",
+      "bytes": 1487,
+      "sha256": "ca18bdd037a509bca78c8cd13faebbb4e81f63496a10365c862dd28fd1adad0e",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 57071,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0052_utm_attribution.sql",
+      "bytes": 1086,
+      "sha256": "b72a607cc9b113fc81d0abf62d4be7f89079b475a6bd9545fcfbfc84006c60e3",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 58682,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0053_ayla_idempotencia.sql",
+      "bytes": 947,
+      "sha256": "e1635a3a1dbc0cc7c60a441ede476cde141344d2b7b15b04011958b93544f4b2",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 59897,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0054_idioma.sql",
+      "bytes": 1022,
+      "sha256": "e0b9d8fa956255f40ee8a61e93cc378588be47d65764cc1a138210be5cee1a7a",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 60964,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0055_crm.sql",
+      "bytes": 2414,
+      "sha256": "826e665198727c62ef21dc9a98963686094cb77c4bae08ee7689a94c663e2e3f",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 62092,
+      "bytesConferem": true
+    },
+    {
+      "arquivo": "supabase/migrations/0056_feedbacks.sql",
+      "bytes": 1823,
+      "sha256": "76f588ea5c4b613af1162f64a8be367adeb51f2d06319462a74ab76683aad816",
+      "adaptacao": "NENHUMA; bytes originais",
+      "topLevelTransactionControl": false,
+      "offsetNoLote": 64615,
+      "bytesConferem": true
+    }
+  ],
+  "parserPuroSha256": "6945bd5bf77093f5c649199b446bc0352dbb5e7b916ec7aec21f2723abfc2f19",
+  "sql": "LOTE03_0005_0027_0056_PRIVADO_TESTE.sql",
+  "sqlBytes": 72507,
+  "sqlSha256": "005d1f5239d43c4d1b66808c5acfd30bc7e8eae7589eb54be9c820961dae9a06",
+  "arquivos": 32,
+  "topLevelTransactionControlNosOriginais": false,
+  "adaptacaoOriginais": false,
+  "escritasTopLevel": [
+    {
+      "arquivo": "supabase/migrations/0005_storage_imagens.sql",
+      "operacao": "INSERT",
+      "alvo": "storage.buckets"
+    },
+    {
+      "arquivo": "supabase/migrations/0027_afiliados_fase1.sql",
+      "operacao": "UPDATE",
+      "alvo": "public.afiliados"
+    },
+    {
+      "arquivo": "supabase/migrations/0032_membro_genero.sql",
+      "operacao": "UPDATE",
+      "alvo": "public.membros_atipicos"
+    },
+    {
+      "arquivo": "supabase/migrations/0033_ayla_templates_neutros.sql",
+      "operacao": "INSERT",
+      "alvo": "public.ayla_message_templates"
+    },
+    {
+      "arquivo": "supabase/migrations/0033_ayla_templates_neutros.sql",
+      "operacao": "INSERT",
+      "alvo": "public.ayla_message_templates"
+    },
+    {
+      "arquivo": "supabase/migrations/0034_ayla_templates_neutros_pt2.sql",
+      "operacao": "INSERT",
+      "alvo": "public.ayla_message_templates"
+    },
+    {
+      "arquivo": "supabase/migrations/0034_ayla_templates_neutros_pt2.sql",
+      "operacao": "INSERT",
+      "alvo": "public.ayla_message_templates"
+    },
+    {
+      "arquivo": "supabase/migrations/0042_avatares_multiplos.sql",
+      "operacao": "UPDATE",
+      "alvo": "public.avatares_membros_atipicos"
+    },
+    {
+      "arquivo": "supabase/migrations/0043_imagens_bucket_privado.sql",
+      "operacao": "UPDATE",
+      "alvo": "storage.buckets"
+    }
+  ],
+  "esperado": {
+    "public_tables": 78,
+    "rls_tables": 78,
+    "public_policies": 126,
+    "storage_policies": 3,
+    "buckets_publicos": 0,
+    "bucket_imagens_privado": true,
+    "regras_estaticas": 4,
+    "templates_estaticos": 13,
+    "familias": 0,
+    "membros": 0,
+    "auth_users": 0,
+    "storage_objects": 0,
+    "outras76tabelas_linhas": 0
+  },
+  "tabelasRlsSemPolicy": [
+    "family_acessos"
+  ],
+  "execucao": "NAO EXECUTADA; apenas revisao estatica/preparo",
+  "artefatos": [
+    {
+      "arquivo": "DIFERENCAS-ORIGINAIS.md",
+      "sha256": "688ab2eee3fdb57307e9fdd48bbea6912ddf524f257aca1fa55112e302b07f99"
+    },
+    {
+      "arquivo": "gerar-lote03.py",
+      "sha256": "9791b2e7078dbcb954b681121f2e2d81da9a5196da3f40031b3c02a2248798ba"
+    },
+    {
+      "arquivo": "LEIA-ME-LOTE03.md",
+      "sha256": "9797f59bdcf315ebc811a0cabe8884ca77b6649cc12886822f498591a290b15a"
+    },
+    {
+      "arquivo": "LOTE03_0005_0027_0056_PRIVADO_TESTE.sql",
+      "sha256": "005d1f5239d43c4d1b66808c5acfd30bc7e8eae7589eb54be9c820961dae9a06"
+    },
+    {
+      "arquivo": "VERIFICAR-LOTE03.sql",
+      "sha256": "c143dbcd74df0885df0b0a59e80244cf8863d42fab480c08287d89e8d4087773"
+    }
+  ]
+}

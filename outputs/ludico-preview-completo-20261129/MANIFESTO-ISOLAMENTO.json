@@ -1,0 +1,60 @@
+{
+  "base": "5bafbefe8f2e840caee1110b54f6dc8bb78e5080",
+  "wipConferido": [
+    {
+      "path": "apps/web/src/app/(app)/ludico/page.tsx",
+      "sha256": "60dc4cf5ec2e9c3e0c94853af8a8b96ed8adeda1ba9b59e790417c3688b0a77d"
+    },
+    {
+      "path": "apps/web/src/app/(app)/seletor-crianca.tsx",
+      "sha256": "5fc3f208d110b77f863133264effb6bd1427c10b89fe14bb4f872e9194e1f5d2"
+    },
+    {
+      "path": "apps/web/src/lib/ludico/rotina-cards.test.ts",
+      "sha256": "a7a766bcaf06089ca70f5ae08c4d63097d0139820302187bca3a1f3f1f27c9ba"
+    },
+    {
+      "path": "apps/web/src/lib/ludico/rotina-cards.ts",
+      "sha256": "8ed211fead74f5e231d1f8a3e8976d3dfe7137679c24bac70753c2f21d498d77"
+    }
+  ],
+  "webSourceProtegida": 921,
+  "divergencias": [],
+  "sharedConferido": [
+    {
+      "path": "packages/shared/package.json",
+      "igualBase": true
+    },
+    {
+      "path": "packages/shared/src/index.ts",
+      "igualBase": true
+    },
+    {
+      "path": "packages/shared/src/types/ayla.ts",
+      "igualBase": true
+    },
+    {
+      "path": "packages/shared/src/types/check-in.ts",
+      "igualBase": true
+    },
+    {
+      "path": "packages/shared/src/types/diario.ts",
+      "igualBase": true
+    },
+    {
+      "path": "packages/shared/src/types/family.ts",
+      "igualBase": true
+    },
+    {
+      "path": "packages/shared/src/types/skill.ts",
+      "igualBase": true
+    },
+    {
+      "path": "packages/shared/tsconfig.json",
+      "igualBase": true
+    }
+  ],
+  "envLidos": false,
+  "dependencia": "Resolução normal de módulos ancestrais para node_modules da raiz; junção não criada devido bloqueio do filesystem. @kolo/shared tem identidade de bytes verificada.",
+  "previewOuProducaoAcessados": false
+}

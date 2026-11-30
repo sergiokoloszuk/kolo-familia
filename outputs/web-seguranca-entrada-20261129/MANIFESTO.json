@@ -1,0 +1,81 @@
+{
+  "branch": "codex/dashboard-demo-20261201",
+  "base": "36a4ba969b06df0954cc657c50e3ea7cbf0a4d76",
+  "capturado_em": "2026-11-29T02:02:57.605632-03:00",
+  "focal_final": {
+    "pulados": 0,
+    "falharam": 0,
+    "total": 40,
+    "passaram": 40
+  },
+  "regressao_energia": {
+    "pulados": 0,
+    "falharam": 0,
+    "total": 13,
+    "passaram": 13
+  },
+  "modelo_real": false,
+  "banco_real": false,
+  "preview_testado": false,
+  "producao_alterada": false,
+  "fontes": [
+    {
+      "sha256": "34334d60d094beb4f79d26b8c284b7f78bad1981ac9142fefb2fbbc36a8e8029",
+      "caminho": "apps/web/src/app/api/conversar/stream/route.ts"
+    },
+    {
+      "sha256": "895f9458d363a7a9cf6df2d970932863da714cfc1927d3ec8cc5005da4835bab",
+      "caminho": "apps/web/src/lib/ayla/estado-seguranca.ts"
+    }
+  ],
+  "artefatos": [
+    {
+      "sha256": "dd799668d494a571ee436b50f2f7845ee0dccad81e917ea0087e0e29d1bb04e8",
+      "caminho": "outputs/web-seguranca-entrada-20261129/route.test.ts"
+    },
+    {
+      "sha256": "0a76911d86707e7eb18303c924e15923b508ae73861e8f37560a7bd8896b8349",
+      "caminho": "outputs/web-seguranca-entrada-20261129/ANTES-CORPUS-FINAL.json"
+    },
+    {
+      "sha256": "e62a3502002691e8da3a14086fe9144269a1c5c7c906419a601b94914322e676",
+      "caminho": "outputs/web-seguranca-entrada-20261129/CONTRASTE-NOME-ANTES.json"
+    },
+    {
+      "sha256": "dce78066988260310cb6f282682fe3a90b9ac7153b582b8c17f1782f42155f2c",
+      "caminho": "outputs/web-seguranca-entrada-20261129/CONTROLE-FONTE-ANTES.json"
+    },
+    {
+      "sha256": "337b079ab4fb1a6f4fab8d3b6a34cd410dcec25098ded7f04ce89c8a4dc1393b",
+      "caminho": "outputs/web-seguranca-entrada-20261129/DEPOIS-40.json"
+    },
+    {
+      "sha256": "fc0876371a9143e3e3e308cd4a989fab3ada50cf7b00eb3ae12fd15dae186b4e",
+      "caminho": "outputs/web-seguranca-entrada-20261129/REGRESSAO-ENERGIA.json"
+    },
+    {
+      "sha256": "0c6e47b796906a1b1c839046d7141ecc5e6e9fef3ee4372a1c621e7a2a4ad1c0",
+      "caminho": "outputs/web-seguranca-entrada-20261129/REGRESSAO-ENERGIA-CAPTURAS.json"
+    },
+    {
+      "sha256": "6bc1d3a18cf9dae48d8119eb6a066aea77a775128bfab9b145ed7d4239630474",
+      "caminho": "outputs/web-seguranca-entrada-20261129/RELATORIO.md"
+    },
+    {
+      "sha256": "32f95ad9910b3830a67a0632c9b2aa97738a15f53cc5655ba6580d809c7bd3c1",
+      "caminho": "outputs/web-seguranca-entrada-20261129/DIFF.patch"
+    }
+  ],
+  "fechamento_tipagem": {
+    "evidencias": [
+      "TYPECHECK-TIPAGEM.txt",
+      "DEPOIS-TIPAGEM-40.json"
+    ],
+    "pulados": 0,
+    "tsc_exit": 0,
+    "head": "5bafbefe8f2e840caee1110b54f6dc8bb78e5080",
+    "testes": 40,
+    "patch_wip": true,
+    "falhas": 0
+  }
+}

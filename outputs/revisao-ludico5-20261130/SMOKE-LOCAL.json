@@ -1,0 +1,24 @@
+{
+  "escopo": "Protótipo local; não é aplicação integrada nem dados persistidos",
+  "erros": [],
+  "requestsFalhas": [],
+  "frames": [
+    {
+      "url": "/original-comparacao.html",
+      "app": true,
+      "buttons": 10,
+      "bridge": true,
+      "overflow": false,
+      "amostra": "Kolo.FAMÍLIAAylaPlanoLúdicoPerfilManuLÚDICODo que vocês precisam agora?Escolha pelo momento que vocês estão vivendo.\n 5123456slurp!★ Parte 1!Esperar ou trocar d"
+    },
+    {
+      "url": "/corrigido-visual.html",
+      "app": true,
+      "buttons": 7,
+      "bridge": true,
+      "overflow": false,
+      "amostra": "Kolo.FAMÍLIALúdicoManuLÚDICODo que vocês precisam agora?Escolha pelo momento que vocês estão vivendo.\n 5123456slurp!★ Parte 1!Esperar ou trocar de atividadePara"
+    }
+  ],
+  "ok": true
+}

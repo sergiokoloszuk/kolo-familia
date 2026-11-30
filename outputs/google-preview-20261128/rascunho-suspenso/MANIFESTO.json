@@ -1,0 +1,31 @@
+{
+  "estado": "SUSPENSO: codigo Google fora da fonte ativa; nao publicado",
+  "motivo": "Direcao atual: acesso temporario da conta ficticia pelo mecanismo existente, sem Google",
+  "inventario": [
+    {
+      "arquivo": "apps/web/src/app/(auth)/login/page.tsx",
+      "copia": "outputs\\google-preview-20261128\\rascunho-suspenso\\apps__web__src__app__(auth)__login__page.tsx.snapshot",
+      "sha256": "ab7e14085043ecc3fb8f8c364d5cf07e80c7c4cae57a2f369e5a1b1a0aa3cab1"
+    },
+    {
+      "arquivo": "apps/web/src/components/auth/google-button.tsx",
+      "copia": "outputs\\google-preview-20261128\\rascunho-suspenso\\apps__web__src__components__auth__google-button.tsx.snapshot",
+      "sha256": "1df4adfac14ceea0090f52d4fac845e2a689eee5245847d7dd42ddda30cc7469"
+    },
+    {
+      "arquivo": "apps/web/src/app/(auth)/login/login-form.tsx",
+      "copia": "outputs\\google-preview-20261128\\rascunho-suspenso\\apps__web__src__app__(auth)__login__login-form.tsx.snapshot",
+      "sha256": "957958e88217b98beba3c6b07d63d80637cac411a417215e961eab995cc03b55"
+    },
+    {
+      "arquivo": "apps/web/src/lib/auth/google-preview.ts",
+      "copia": "outputs\\google-preview-20261128\\rascunho-suspenso\\apps__web__src__lib__auth__google-preview.ts.snapshot",
+      "sha256": "f2a99333ac3e3162cf08b914cbf1f553f2bf8a386803983506ea9f43f3f0d288"
+    },
+    {
+      "arquivo": "apps/web/src/lib/auth/google-preview.test.ts",
+      "copia": "outputs\\google-preview-20261128\\rascunho-suspenso\\apps__web__src__lib__auth__google-preview.test.ts.snapshot",
+      "sha256": "a477a2f13d7118610a74054f5157f3570163d8d0b9176a9859012badd06ad415"
+    }
+  ]
+}

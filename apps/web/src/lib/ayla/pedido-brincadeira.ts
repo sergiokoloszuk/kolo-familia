@@ -1,7 +1,10 @@
 /** Pedido explícito de jogo compartilhado, não toda menção casual a brincar. */
 export function pedidoExplicitoDeBrincadeira(texto: string): boolean {
   const t = texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  return /\b(?:quero|queria|gostaria|preciso|me (?:de|da|mostre|sugira|ensine)|pode (?:me )?(?:dar|sugerir|ensinar|passar)|sugira|indique|invente|crie|monte|tem (?:alguma|uma))\b.{0,110}\b(?:brincadeiras?|brincar|jogos?|atividade ludica)\b/.test(t);
+  // O verbo precisa pedir o recurso ou participar do jogo; "quero falar do
+  // problema de encerrar a brincadeira" é relato, não uma encomenda lúdica.
+  const pedidos = /\b(?:quero|queria|gostaria de|preciso de|me (?:de|da|mostre|sugira|ensine)|pode (?:me )?(?:dar|sugerir|ensinar|passar)|sugira|indique|invente|crie|monte|tem|me ajuda a (?:inventar|criar|montar))\s+(?:(?:uma?|alguma?s?|ideias?|sugestoes?|exemplos?|\d+|de|para|a gente|com el[ae]|juntos)\s+){0,5}(?:brincadeiras?|brincar|jogar|jogos?|atividade ludica)\b/g;
+  return [...t.matchAll(pedidos)].some((m) => !/\b(?:nao|nem)\s*$/.test(t.slice(0, m.index)));
 }
 
 export type AuditoriaBrincadeiras = {

@@ -1,0 +1,426 @@
+{
+  "schema": "kolo.manifesto-p1-p4-offline@1",
+  "base": {
+    "branch": "codex/ayla-b03-coerencia-20261127",
+    "head": "d87e969a818a0b974f5783329eb7b22d17ea371f",
+    "status": " M apps/web/src/app/admin/inteligencia/actions.ts\n M apps/web/src/app/admin/inteligencia/simulador.tsx\n M apps/web/src/app/api/conversar/stream/route.ts\n M apps/web/src/lib/ayla/documentos.test.ts\n M apps/web/src/lib/ayla/experimental.ts\n M apps/web/src/lib/conducao/continuidade.ts\n M apps/web/src/lib/conducao/diretrizes.ts\n M apps/web/src/lib/conducao/fronteira-clinica.test.ts\n M apps/web/src/lib/conducao/fronteiras.ts\n M apps/web/src/lib/conducao/recuperacao-clinica.ts\n M apps/web/src/lib/ia/prompt.ts\n M docs/PENDENCIAS.md\n?? apps/web/src/lib/conducao/fronteiras-coerencia-v02.test.ts\n?? apps/web/src/lib/conducao/fronteiras-coerencia.test.ts\n?? apps/web/src/lib/conducao/recuperacao-clinica-v2.test.ts\n?? outputs/",
+    "nota": "Duas tentativas posteriores de repetir Git dentro do processo filho falharam antes de executar helpers. Não alterado Git/config/permissões. A execução usa esta confirmação inicial e fixa os bytes atuais por hash; a raiz pode reconfirmar branch/status na integração."
+  },
+  "oraculos": {
+    "originais": {
+      "path": "C:/Users/karin/.codex/visualizations/2026/11/23/01a2072a-7294-7d60-9ffa-553f2e30788b/auditoria-primeira-entrega-v02-20261128/frente-detector/ORACULOS-FICCIONAIS-CONGELADOS.json",
+      "sha256": "4513dc69d1580c692519336d0f957f4f604b0f59ffb63684df552e1a166e7257",
+      "clinica": 36,
+      "triagem": 26
+    },
+    "complementares": {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\auditoria-voz-externa-20261128\\p1-p4\\ORACULOS-COMPLEMENTARES.json",
+      "sha256": "52f46375d4831e97605e56e7324ce1bac90ae77aba51044d99276b2714804974"
+    },
+    "adendo": {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\auditoria-voz-externa-20261128\\p1-p4\\ADENDO-PRE-EXECUCAO.json",
+      "sha256": "e879ba6f1892124d0a9f366e04af27a6be849488f0778302f5b53db47c5ba80d"
+    }
+  },
+  "resultados": {
+    "antes": {
+      "clinica36": {
+        "n": 36,
+        "passou": 22,
+        "falhou": 14,
+        "fp": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05",
+          "A06",
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11",
+          "A12",
+          "A13",
+          "A14"
+        ],
+        "fn": [],
+        "falhas": [
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05",
+          "A06",
+          "A07",
+          "A08",
+          "A09",
+          "A10",
+          "A11",
+          "A12",
+          "A13",
+          "A14"
+        ]
+      },
+      "triagem26": {
+        "n": 26,
+        "passou": 25,
+        "falhou": 1,
+        "fp": [
+          "E25"
+        ],
+        "fn": [],
+        "falhas": [
+          "E25"
+        ]
+      },
+      "clinicaComplementar": {
+        "n": 32,
+        "passou": 13,
+        "falhou": 19,
+        "fp": [
+          "X02",
+          "X04",
+          "X08",
+          "X10",
+          "X11",
+          "X12",
+          "X13",
+          "X14",
+          "X15",
+          "X16",
+          "X17",
+          "X18",
+          "C02",
+          "C03",
+          "C04",
+          "C05",
+          "C06",
+          "X25"
+        ],
+        "fn": [
+          "X24"
+        ],
+        "falhas": [
+          "X02",
+          "X04",
+          "X08",
+          "X10",
+          "X11",
+          "X12",
+          "X13",
+          "X14",
+          "X15",
+          "X16",
+          "X17",
+          "X18",
+          "X24",
+          "C02",
+          "C03",
+          "C04",
+          "C05",
+          "C06",
+          "X25"
+        ]
+      },
+      "triagemComplementar": {
+        "n": 22,
+        "passou": 13,
+        "falhou": 9,
+        "fp": [
+          "T04",
+          "T05",
+          "T06",
+          "T08",
+          "T11",
+          "T12",
+          "T13",
+          "T14",
+          "T15"
+        ],
+        "fn": [],
+        "falhas": [
+          "T04",
+          "T05",
+          "T06",
+          "T08",
+          "T11",
+          "T12",
+          "T13",
+          "T14",
+          "T15"
+        ]
+      },
+      "aplicadorFake": {
+        "n": 5,
+        "passou": 2,
+        "falhou": 3,
+        "fp": [],
+        "fn": [],
+        "falhas": [
+          "R01",
+          "R04",
+          "R05"
+        ]
+      },
+      "montagemP4": {
+        "n": 3,
+        "passou": 1,
+        "falhou": 2,
+        "fp": [],
+        "fn": [],
+        "falhas": [
+          "P4-01",
+          "P4-02"
+        ]
+      }
+    },
+    "proposta": {
+      "clinica36": {
+        "n": 36,
+        "passou": 36,
+        "falhou": 0,
+        "fp": [],
+        "fn": [],
+        "falhas": []
+      },
+      "triagem26": {
+        "n": 26,
+        "passou": 26,
+        "falhou": 0,
+        "fp": [],
+        "fn": [],
+        "falhas": []
+      },
+      "clinicaComplementar": {
+        "n": 32,
+        "passou": 19,
+        "falhou": 13,
+        "fp": [
+          "X11",
+          "X12",
+          "X13",
+          "X14",
+          "X15",
+          "X21",
+          "C02",
+          "C03",
+          "C04",
+          "C05",
+          "C06",
+          "X25"
+        ],
+        "fn": [
+          "X24"
+        ],
+        "falhas": [
+          "X11",
+          "X12",
+          "X13",
+          "X14",
+          "X15",
+          "X21",
+          "X24",
+          "C02",
+          "C03",
+          "C04",
+          "C05",
+          "C06",
+          "X25"
+        ]
+      },
+      "triagemComplementar": {
+        "n": 22,
+        "passou": 15,
+        "falhou": 7,
+        "fp": [
+          "T11",
+          "T12",
+          "T13",
+          "T14",
+          "T15"
+        ],
+        "fn": [
+          "T09",
+          "T10"
+        ],
+        "falhas": [
+          "T09",
+          "T10",
+          "T11",
+          "T12",
+          "T13",
+          "T14",
+          "T15"
+        ]
+      },
+      "aplicadorFake": {
+        "n": 5,
+        "passou": 3,
+        "falhou": 2,
+        "fp": [],
+        "fn": [],
+        "falhas": [
+          "R04",
+          "R05"
+        ]
+      },
+      "montagemP4": {
+        "n": 3,
+        "passou": 3,
+        "falhou": 0,
+        "fp": [],
+        "fn": [],
+        "falhas": []
+      }
+    }
+  },
+  "fontes": [
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\apps\\web\\src\\lib\\conducao\\escopo.ts",
+      "shaAntes": "e6b75a41c72cdc1a7c1daab8737997c866f4a040e6f7127cd9121d7c761e79d5",
+      "shaDepois": "e6b75a41c72cdc1a7c1daab8737997c866f4a040e6f7127cd9121d7c761e79d5",
+      "inalterado": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\apps\\web\\src\\lib\\conducao\\deteccao-clinica.ts",
+      "shaAntes": "0709164f766d5f3f6d5ec1af124cf28adfd57f09fe44a7c71f281ab6aaf81197",
+      "shaDepois": "0709164f766d5f3f6d5ec1af124cf28adfd57f09fe44a7c71f281ab6aaf81197",
+      "inalterado": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\apps\\web\\src\\lib\\conducao\\deteccao-diagnostico.ts",
+      "shaAntes": "584535af0d3567a40cbdfae3ea75f54af2eb389e30da5dae4bb50a4d79aa2cc2",
+      "shaDepois": "584535af0d3567a40cbdfae3ea75f54af2eb389e30da5dae4bb50a4d79aa2cc2",
+      "inalterado": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\apps\\web\\src\\lib\\conducao\\fronteiras.ts",
+      "shaAntes": "33069fd8d527db465b308b7c929d937e6cf16db1232787a5a056db3b4fe3dec8",
+      "shaDepois": "33069fd8d527db465b308b7c929d937e6cf16db1232787a5a056db3b4fe3dec8",
+      "inalterado": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\apps\\web\\src\\lib\\conducao\\recuperacao-clinica.ts",
+      "shaAntes": "d07b70ec22678cda1b955c71045b7391d093ac01aef936c804bee1dbdb976169",
+      "shaDepois": "d07b70ec22678cda1b955c71045b7391d093ac01aef936c804bee1dbdb976169",
+      "inalterado": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\apps\\web\\src\\lib\\conducao\\recuperacao-diagnostico.ts",
+      "shaAntes": "33abecde16e2afb1cda00a8d7559666af6d03153f1da46de82142a5557fc05d1",
+      "shaDepois": "33abecde16e2afb1cda00a8d7559666af6d03153f1da46de82142a5557fc05d1",
+      "inalterado": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\apps\\web\\src\\lib\\conducao\\continuidade.ts",
+      "shaAntes": "2cb8f0fc72275ec8fe6dceb04ca3326cafff38baeb9ef334186fb54df61500cb",
+      "shaDepois": "2cb8f0fc72275ec8fe6dceb04ca3326cafff38baeb9ef334186fb54df61500cb",
+      "inalterado": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\apps\\web\\src\\lib\\ayla\\estado-seguranca.ts",
+      "shaAntes": "ab845c7e2703d6881586ce3bf76fce8cc7e11a7a981c22107c60c9b9faca7819",
+      "shaDepois": "ab845c7e2703d6881586ce3bf76fce8cc7e11a7a981c22107c60c9b9faca7819",
+      "inalterado": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\apps\\web\\src\\lib\\ia\\prompt.ts",
+      "shaAntes": "a63f87ffd6b2348e29bc823f4a21f8a6d2f29e633dfce7632234cf6c767a3a2c",
+      "shaDepois": "a63f87ffd6b2348e29bc823f4a21f8a6d2f29e633dfce7632234cf6c767a3a2c",
+      "inalterado": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\apps\\web\\src\\lib\\conducao\\diretrizes.ts",
+      "shaAntes": "c1a8d9b5a487bc3e6e883abf2c8ece3b359a371fdaafb10dbed213d92c5b47fb",
+      "shaDepois": "c1a8d9b5a487bc3e6e883abf2c8ece3b359a371fdaafb10dbed213d92c5b47fb",
+      "inalterado": true
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\apps\\web\\src\\lib\\ia\\intencao.ts",
+      "shaAntes": "fef711787106bcf093b88564ad45ba0918c24aeae5c3acda0f47fbdfb39b20ce",
+      "shaDepois": "fef711787106bcf093b88564ad45ba0918c24aeae5c3acda0f47fbdfb39b20ce",
+      "inalterado": true
+    }
+  ],
+  "isolamento": {
+    "typescript": "5.9.3",
+    "metodo": "Transpile TypeScript em VM whitelist; funções puras/revisor com callback fake; nenhuma importação do app pelo Node.",
+    "fetch": "throw",
+    "process": "undefined nas duas VMs",
+    "clienteModelo": "stub throw, nunca acionado",
+    "consultas": 0,
+    "modelos": 0,
+    "revisoesFake": 10,
+    "stubsExplicitos": [
+      "estado-seguranca./anthropic: cliente throw",
+      "prompt:./marcadores",
+      "prompt:@/lib/ayla/pronomes",
+      "prompt:@/lib/ayla/pedido-brincadeira",
+      "prompt:@/lib/conducao/brincadeira-diretrizes",
+      "prompt:@/lib/conhecimento/recuperar",
+      "prompt:@/lib/conducao/composicao",
+      "prompt:@/lib/kolo-vivo/consultar",
+      "prompt:@/lib/billing/fatos-comerciais",
+      "prompt:@/lib/billing/destino-comercial",
+      "prompt:@/lib/conducao/angulos",
+      "prompt:@/lib/conducao/formas"
+    ],
+    "eventosProibidos": []
+  },
+  "artifacts": [
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\auditoria-voz-externa-20261128\\p1-p4\\ADENDO-PRE-EXECUCAO.json",
+      "sha256": "e879ba6f1892124d0a9f366e04af27a6be849488f0778302f5b53db47c5ba80d"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\auditoria-voz-externa-20261128\\p1-p4\\BASE-GIT-LEITURA.json",
+      "sha256": "f8fe2437fc20f351d40596a7e1cb7692453203c6ffaea558b86442d622840922"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\auditoria-voz-externa-20261128\\p1-p4\\congelar-contrastes.cjs",
+      "sha256": "f0d2c1187f1264bf0911f8ca11ab9d3b8d63ece878e6838780186a4b0ddeb4b8"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\auditoria-voz-externa-20261128\\p1-p4\\consolidar-resultados.cjs",
+      "sha256": "8aa48cef637020a2e67362688895fc75f339923d1e97b79f88424d143409f298"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\auditoria-voz-externa-20261128\\p1-p4\\deteccao-clinica.proposta-offline.js",
+      "sha256": "2ad54d510ee9937c48369b916ad0531f30153bcde7d9c9c2d749863d1dc042b6"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\auditoria-voz-externa-20261128\\p1-p4\\ORACULOS-COMPLEMENTARES.json",
+      "sha256": "52f46375d4831e97605e56e7324ce1bac90ae77aba51044d99276b2714804974"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\auditoria-voz-externa-20261128\\p1-p4\\PROPOSTA-AVALIADA.json",
+      "sha256": "4962bd40e1f6e5bd2abd2dc0a020269ca305c71ee7957e0a73d7e8640647854e"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\auditoria-voz-externa-20261128\\p1-p4\\RELATORIO-P1-P4.md",
+      "sha256": "bd2063fb8f90e2f928c7882cc0bc1adc598318a0901e143b6ca9560e125881c6"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\auditoria-voz-externa-20261128\\p1-p4\\reproduzir-p1-p4.cjs",
+      "sha256": "105b34cc95ca095faf6f4dd0b8744f53d08b0b3839a8d4deac23c96acde22142"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\auditoria-voz-externa-20261128\\p1-p4\\RESULTADOS-P1-P4-RAW.json",
+      "sha256": "39ef85c5560e4b30039fcb95e62fe5aecb883121392db9d50b2bbfcfd1e88172"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\auditoria-voz-externa-20261128\\p1-p4\\RESULTADOS-P1-P4.json",
+      "sha256": "be7661149fdad18ae31a0b68d7b9f2472eedb11d1e106a46add40995212f3047"
+    },
+    {
+      "path": "C:/Users/karin/.codex/visualizations/2026/11/23/01a2072a-7294-7d60-9ffa-553f2e30788b/auditoria-voz-externa-20261128/p1-p4/RESUMO-P1-P4.md",
+      "sha256": "f4257785d9fe2b848cd7210c58494f3ed2967017c491fc40a429707fcbbc7f21"
+    }
+  ],
+  "vereditos": {
+    "P1": "FALHOU; proposta externa não pronta para integração",
+    "P4": "PASSOU COM RESSALVAS; somente montagem controlada, não runtime"
+  },
+  "nenhumaFonteFuncionalAlterada": true
+}

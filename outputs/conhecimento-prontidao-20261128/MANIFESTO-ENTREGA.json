@@ -1,0 +1,52 @@
+{
+  "shaBase": "488d52f5bad3cff6861ce68370f44e6316c2218f",
+  "fontesConferidas": 27,
+  "fontesModificadasDesdeMedicao": [],
+  "arquivos": [
+    {
+      "arquivo": "AUDITORIA.json",
+      "bytes": 14092,
+      "sha256": "0de753e6ac2064f3e9091b8d7c879de63eaf41e05cd7a2a085ae5f67927ab5e5"
+    },
+    {
+      "arquivo": "CANDIDATAS-30.json",
+      "bytes": 16459,
+      "sha256": "8bc67144ceca14143b671c0fcbc3513634125e9fdd9fa00d1854cd9f6e2f497b"
+    },
+    {
+      "arquivo": "DESTINOS-78.json",
+      "bytes": 25833,
+      "sha256": "c9cf0b35ef8076392073d6f179540a66e943ed5b43940e5188bbc395127ecbfb"
+    },
+    {
+      "arquivo": "IDENTIDADES-V04.json",
+      "bytes": 9805,
+      "sha256": "31e5da85f6f5e11af3093834fce227880fe9f7af7d389eae69fce6c80372bb2e"
+    },
+    {
+      "arquivo": "MANIFESTO-FONTES.json",
+      "bytes": 6630,
+      "sha256": "3692201819bd3a43dc2370f0caa03832d3d20bc4a9e9d6c4153be647b44d42e6"
+    },
+    {
+      "arquivo": "PREFLIGHT-RETIDOS.json",
+      "bytes": 1273,
+      "sha256": "440590c8679e9e6f3aed3d555a7abded9ef17147ca483867ea26ecca0a4844d1"
+    },
+    {
+      "arquivo": "PRONTIDAO-CONHECIMENTO.md",
+      "bytes": 13403,
+      "sha256": "5b239cb6c16fa2c260ee7e9a4f6e7675680e4b7aad558eb8f314c124aa7e909b"
+    },
+    {
+      "arquivo": "REFERENCIAS-KIDS-V04.json",
+      "bytes": 5717,
+      "sha256": "bd58443d8c7518ecc69afa4a2341d099902094cc24715a72cb8ce8c83517eed0"
+    },
+    {
+      "arquivo": "auditar.cjs",
+      "bytes": 13164,
+      "sha256": "353748fa6b8ae646cb5a4c214dd2bc79a0ef542c511a168a7224289235252321"
+    }
+  ]
+}

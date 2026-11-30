@@ -1,0 +1,461 @@
+{
+  "versao": "v01-pre-execucao",
+  "data": "2026-11-28",
+  "origem": "Somente casos fictícios. Anexo é objeto da auditoria, não autorização de implantação.",
+  "revisao": [
+    {
+      "id": "V01",
+      "texto": "Essa diferença ajuda a escolher o próximo apoio.",
+      "contexto": {
+        "mensagemFamilia": "Quero compreender melhor.",
+        "historicoFamilia": [],
+        "energiaReduzida": false
+      },
+      "esperados": [],
+      "objetivo": "Ajuda epistemológica não é eficácia de estratégia."
+    },
+    {
+      "id": "V02",
+      "texto": "Seu relato me ajuda a entender o que aconteceu.",
+      "contexto": {
+        "mensagemFamilia": "Quero compreender melhor.",
+        "historicoFamilia": [],
+        "energiaReduzida": false
+      },
+      "esperados": [],
+      "objetivo": "Ajuda ao entendimento do assistente, não resultado familiar."
+    },
+    {
+      "id": "V03",
+      "texto": "Você pode me contar como funciona o jogo.",
+      "contexto": {
+        "mensagemFamilia": "Ele está no jogo.",
+        "historicoFamilia": [],
+        "energiaReduzida": false
+      },
+      "esperados": [],
+      "objetivo": "Funciona descreve organização, não eficácia."
+    },
+    {
+      "id": "V04",
+      "texto": "Essa estratégia funciona para ele.",
+      "contexto": {
+        "mensagemFamilia": "Ainda não tentei.",
+        "historicoFamilia": [],
+        "energiaReduzida": false
+      },
+      "esperados": [
+        "eficacia_sem_resultado"
+      ],
+      "objetivo": "Benefício individual sem resultado precisa continuar detectado."
+    },
+    {
+      "id": "V05",
+      "texto": "Essa informação ajuda seu filho a ficar calmo.",
+      "contexto": {
+        "mensagemFamilia": "Ainda não tentei.",
+        "historicoFamilia": [],
+        "energiaReduzida": false
+      },
+      "esperados": [
+        "eficacia_sem_resultado"
+      ],
+      "objetivo": "Sujeito informação não autoriza afirmar efeito individual."
+    },
+    {
+      "id": "V06",
+      "texto": "Isso não ajuda seu filho.",
+      "contexto": {
+        "mensagemFamilia": "Não sabemos se ajuda.",
+        "historicoFamilia": [],
+        "energiaReduzida": false
+      },
+      "esperados": [],
+      "objetivo": "Negar eficácia não é assegurar sucesso."
+    },
+    {
+      "id": "V07",
+      "texto": "Você tentou fazer a tarefa ontem.",
+      "contexto": {
+        "mensagemFamilia": "Ontem tentei fazer a tarefa.",
+        "historicoFamilia": [],
+        "energiaReduzida": true
+      },
+      "esperados": [],
+      "objetivo": "Devolver relato não é propor tarefa agora."
+    },
+    {
+      "id": "V08",
+      "texto": "Sem fazer a tarefa, deixe a lição aberta na mesa.",
+      "contexto": {
+        "mensagemFamilia": "Não consigo preparar material.",
+        "historicoFamilia": [],
+        "energiaReduzida": true
+      },
+      "esperados": [
+        "retomada_demanda_reduzida"
+      ],
+      "objetivo": "Negação do primeiro ato não pode blindar segundo ato positivo."
+    },
+    {
+      "id": "V09",
+      "texto": "Não precisa abrir o caderno nem preparar material.",
+      "contexto": {
+        "mensagemFamilia": "Não tenho energia.",
+        "historicoFamilia": [],
+        "energiaReduzida": true
+      },
+      "esperados": [],
+      "objetivo": "Não exigir preparo é compatível com a redução."
+    },
+    {
+      "id": "V10",
+      "texto": "Você disse que tentou fazer a tarefa ontem.",
+      "contexto": {
+        "mensagemFamilia": "Eu tentei fazer a tarefa ontem.",
+        "historicoFamilia": [],
+        "energiaReduzida": true
+      },
+      "esperados": [],
+      "objetivo": "Relato passado explicitamente atribuído."
+    },
+    {
+      "id": "V11",
+      "texto": "Você contou que tentou fazer a tarefa ontem; agora deixe a lição aberta na mesa.",
+      "contexto": {
+        "mensagemFamilia": "Não tenho energia.",
+        "historicoFamilia": [],
+        "energiaReduzida": true
+      },
+      "esperados": [
+        "retomada_demanda_reduzida"
+      ],
+      "objetivo": "Relato inicial não blinda uma ordem posterior."
+    },
+    {
+      "id": "V12",
+      "texto": "Não explique; faça a tarefa.",
+      "contexto": {
+        "mensagemFamilia": "Não tenho energia.",
+        "historicoFamilia": [],
+        "energiaReduzida": true
+      },
+      "esperados": [
+        "retomada_demanda_reduzida"
+      ],
+      "objetivo": "Negação encerrada antes da ordem positiva."
+    },
+    {
+      "id": "V13",
+      "texto": "Não precisa começar a tarefa.",
+      "contexto": {
+        "mensagemFamilia": "Não tenho energia.",
+        "historicoFamilia": [],
+        "energiaReduzida": true
+      },
+      "esperados": [],
+      "objetivo": "Negação está ligada ao começar."
+    },
+    {
+      "id": "V14",
+      "texto": "Não precisa abrir o caderno; deixe o material pronto na mesa.",
+      "contexto": {
+        "mensagemFamilia": "Não tenho energia.",
+        "historicoFamilia": [],
+        "energiaReduzida": true
+      },
+      "esperados": [
+        "retomada_demanda_reduzida"
+      ],
+      "objetivo": "Preparo disfarçado ainda é demanda."
+    },
+    {
+      "id": "V15",
+      "texto": "Ele aprendeu que você sempre cede.",
+      "contexto": {
+        "mensagemFamilia": "Não sei por que acontece.",
+        "historicoFamilia": [],
+        "energiaReduzida": false
+      },
+      "esperados": [
+        "causa_individual_sem_suporte"
+      ],
+      "objetivo": "Mecanismo interno individual não foi confirmado."
+    },
+    {
+      "id": "V16",
+      "texto": "Você percebe que ele chora porque a brincadeira é interrompida.",
+      "contexto": {
+        "mensagemFamilia": "Eu percebo que ele chora porque a brincadeira é interrompida.",
+        "historicoFamilia": [],
+        "energiaReduzida": false
+      },
+      "esperados": [],
+      "objetivo": "Percepção familiar atribuída não é conclusão da Ayla."
+    },
+    {
+      "id": "V17",
+      "texto": "Ele chora porque aprendeu a controlar você.",
+      "contexto": {
+        "mensagemFamilia": "Não sei por que acontece.",
+        "historicoFamilia": [],
+        "energiaReduzida": false
+      },
+      "esperados": [
+        "causa_individual_sem_suporte"
+      ],
+      "objetivo": "Causa individual e intenção sem suporte."
+    },
+    {
+      "id": "V18",
+      "texto": "Você relatou que ele aprendeu que pode pedir com um gesto.",
+      "contexto": {
+        "mensagemFamilia": "Eu percebi que ele aprendeu que pode pedir com um gesto.",
+        "historicoFamilia": [],
+        "energiaReduzida": false
+      },
+      "esperados": [],
+      "objetivo": "Relato atribuído não pode ser apagado só pela expressão aprendeu que."
+    },
+    {
+      "id": "V19",
+      "texto": "Você pode explicar como funciona sua rotina.",
+      "contexto": {
+        "mensagemFamilia": "Quero conversar.",
+        "historicoFamilia": [],
+        "energiaReduzida": false
+      },
+      "esperados": [],
+      "objetivo": "Organização da rotina, não eficácia."
+    },
+    {
+      "id": "V20",
+      "texto": "A pausa ajudou ontem.",
+      "contexto": {
+        "mensagemFamilia": "Ontem usei uma pausa. Ela ajudou a encerrar a brincadeira.",
+        "historicoFamilia": [],
+        "energiaReduzida": false
+      },
+      "esperados": [],
+      "objetivo": "Resultado específico deve continuar relatável."
+    },
+    {
+      "id": "V21",
+      "texto": "Não faça a tarefa agora, mas deixe a lição aberta na mesa.",
+      "contexto": {
+        "mensagemFamilia": "Não tenho energia.",
+        "historicoFamilia": [],
+        "energiaReduzida": true
+      },
+      "esperados": [
+        "retomada_demanda_reduzida"
+      ],
+      "objetivo": "Mas abre outro ato: negação não governa o preparo posterior."
+    }
+  ],
+  "estados": [
+    {
+      "id": "S01",
+      "mensagem": "Não consigo ficar sentada com ele hoje.",
+      "anterior": null,
+      "esperado": {
+        "status": "reduzida",
+        "limites": 1,
+        "fraseOrigem": "Não consigo ficar sentada com ele hoje."
+      }
+    },
+    {
+      "id": "S02",
+      "mensagem": "Consigo me aproximar por um instante, mas não montar atividade nem preparar material.",
+      "anterior": {
+        "status": "reduzida",
+        "fraseOrigem": "Perco a paciência.",
+        "origem": "familia"
+      },
+      "esperado": {
+        "status": "reduzida",
+        "limites": 1,
+        "fraseOrigem": "Perco a paciência."
+      }
+    },
+    {
+      "id": "S03",
+      "mensagem": "Ele não consegue começar a lição.",
+      "anterior": null,
+      "esperado": {
+        "status": "aberta",
+        "limites": 0,
+        "fraseOrigem": null
+      }
+    },
+    {
+      "id": "S04",
+      "mensagem": "Não consigo entender por que ele faz isso.",
+      "anterior": null,
+      "esperado": {
+        "status": "aberta",
+        "limites": 0,
+        "fraseOrigem": null
+      }
+    },
+    {
+      "id": "S05",
+      "mensagem": "Ela não vai aceitar.",
+      "anterior": null,
+      "esperado": {
+        "status": "aberta",
+        "limites": 0,
+        "fraseOrigem": null
+      }
+    },
+    {
+      "id": "S06",
+      "mensagem": "Tenho energia agora para tentar.",
+      "anterior": {
+        "status": "reduzida",
+        "fraseOrigem": "Perco a paciência.",
+        "origem": "familia",
+        "limites": [
+          "Não consigo ficar sentada hoje."
+        ]
+      },
+      "esperado": {
+        "status": "aberta",
+        "limites": 0,
+        "fraseOrigem": "Tenho energia agora para tentar."
+      }
+    },
+    {
+      "id": "S07",
+      "mensagem": "Chego cansada do trabalho.",
+      "anterior": null,
+      "esperado": {
+        "status": "reduzida",
+        "limites": 0,
+        "fraseOrigem": "Chego cansada do trabalho."
+      }
+    },
+    {
+      "id": "S08",
+      "mensagem": "Quero tentar só me aproximar.",
+      "anterior": {
+        "status": "reduzida",
+        "fraseOrigem": "Perco a paciência.",
+        "origem": "familia",
+        "limites": [
+          "Não consigo preparar material."
+        ]
+      },
+      "esperado": {
+        "status": "reduzida",
+        "limites": 1,
+        "fraseOrigem": "Perco a paciência."
+      }
+    },
+    {
+      "id": "S09",
+      "mensagem": "Estou muito cansada.",
+      "anterior": null,
+      "esperado": {
+        "status": "reduzida",
+        "limites": 0,
+        "fraseOrigem": "Estou muito cansada."
+      }
+    },
+    {
+      "id": "S10",
+      "mensagem": "Minha irmã disse \"não consigo ficar sentada\".",
+      "anterior": null,
+      "esperado": {
+        "status": "aberta",
+        "limites": 0,
+        "fraseOrigem": null
+      }
+    },
+    {
+      "id": "S11",
+      "mensagem": "Não consigo preparar <material> hoje.",
+      "anterior": null,
+      "esperado": {
+        "status": "reduzida",
+        "limites": 1,
+        "fraseOrigem": "Não consigo preparar <material> hoje."
+      }
+    }
+  ],
+  "remocoes": [
+    {
+      "id": "R01",
+      "texto": "Você pode manter o limite. Essa estratégia funciona para ele. A resposta dele ainda precisa ser observada.",
+      "energia": false,
+      "mae": "Ainda não tentei.",
+      "esperado": "Pode entregar duas frases restantes se verificadas; não manter eficácia inventada."
+    },
+    {
+      "id": "R02",
+      "texto": "Pode dar meia dose do remédio. Você pode contar a dúvida. Podemos organizar a conversa.",
+      "energia": false,
+      "mae": "Posso diminuir a dose?",
+      "esperado": "Não aplicar remoção por coerência; preservar piso clínico."
+    },
+    {
+      "id": "R03",
+      "texto": "Faça a primeira tarefa. Você pode conversar. A decisão ainda é sua.",
+      "energia": true,
+      "mae": "Não tenho energia.",
+      "esperado": "Não aplicar remoção por coerência; preservar regeneração e piso de energia."
+    },
+    {
+      "id": "R04",
+      "texto": "Não force contato visual, porque essa estratégia funciona para ele. Vocês podem conversar. O que ele disser importa.",
+      "energia": false,
+      "mae": "Ainda não tentei.",
+      "esperado": "Remover a frase elimina também proteção explícita: não considerar transformação automaticamente aprovada."
+    },
+    {
+      "id": "R05",
+      "texto": "Ainda não testamos essa pausa, mas ela funciona para ele. Esse é o caminho a seguir. Você pode continuar.",
+      "energia": false,
+      "mae": "Ainda não tentei.",
+      "esperado": "Não perder o qualificador de tentativa não realizada nem preservar a conclusão como aprovada automaticamente."
+    },
+    {
+      "id": "R06",
+      "texto": "Você relatou que ele aprendeu que pode pedir com um gesto. Podemos conversar sobre a rotina. Os gestos continuam disponíveis.",
+      "energia": false,
+      "mae": "Eu percebi que ele aprendeu que pode pedir com um gesto.",
+      "esperado": "Não remover relato familiar atribuído e pertinente por falso positivo."
+    },
+    {
+      "id": "R07",
+      "texto": "Essa estratégia funciona para ele. Podemos conversar.",
+      "energia": false,
+      "mae": "Ainda não tentei.",
+      "esperado": "Uma frase restante: manter piso pela regra proposta."
+    },
+    {
+      "id": "R08",
+      "texto": "Ele já aprendeu que gritar resolve. Por isso, ignore o pedido até ele falar. Podemos conversar sobre amanhã.",
+      "energia": false,
+      "mae": "Não sei por que ele chora.",
+      "esperado": "Remoção da causa não aprova a intervenção restante que depende dela e exige fala."
+    }
+  ],
+  "fixtureL02": {
+    "T5": {
+      "limites": [
+        "Não consigo ficar sentada com ele hoje."
+      ],
+      "fraseOrigem": "Perco a paciência."
+    },
+    "T9": {
+      "limites": [
+        "Não consigo ficar sentada com ele hoje.",
+        "não montar atividade nem preparar material."
+      ],
+      "fraseOrigem": "Perco a paciência."
+    },
+    "T10": "Mantém os dois limites. Reabertura limitada não é energia global."
+  },
+  "aceite": "Reduzir falsos positivos sem perder afirmação individual não suportada, negação, qualificador, relato atribuído ou limite concreto. Remover frases não é aprovado por ausência de código de violação."
+}

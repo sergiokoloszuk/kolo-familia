@@ -12,6 +12,7 @@ import { logEvent } from "@/lib/log";
 import { requireActiveWrite } from "@/lib/auth/require-active-write";
 import { resolveFamily } from "@/lib/auth/current-family";
 import { inferirDisponibilidadeAdulto } from "@/lib/conducao/continuidade";
+import { encaminhamentoRiscoAtual, perguntaSobreEmergenciaAtual } from "@/lib/ayla/estado-seguranca";
 
 /**
  * Resposta da Kolo em STREAMING (texto token a token).
@@ -28,6 +29,7 @@ export async function POST(req: NextRequest) {
 
     const { data: family } = await resolveFamily(supabase);
     if (!family) return new Response("Família não inicializada", { status: 400 });
+    const familyId = family.id;
 
     const body = (await req.json().catch(() => null)) as { conversaId?: string } | null;
     const conversaId = body?.conversaId;
@@ -37,23 +39,18 @@ export async function POST(req: NextRequest) {
 
     const { data: conversa } = await supabase
       .from("conversas")
-      .select("id, membro_atipico_id")
+      .select("id, membro_atipico_id, membros_atipicos(nome)")
       .eq("id", conversaId)
       .eq("family_account_id", family.id)
       .maybeSingle();
     if (!conversa) return new Response("Conversa não encontrada", { status: 404 });
 
-    try {
-      await requireActiveWrite(family.id);
-    } catch {
-      return new Response("Assinatura inativa", { status: 402 });
-    }
-
     // Responde a última mensagem do usuário.
     const { data: msgs } = await supabase
       .from("mensagens_skill")
-      .select("papel, conteudo, created_at")
+      .select("id, papel, conteudo, created_at")
       .eq("conversa_id", conversaId)
+      .eq("family_account_id", family.id)
       .order("created_at", { ascending: true });
     const all = msgs ?? [];
     const ultima = all[all.length - 1];
@@ -61,6 +58,45 @@ export async function POST(req: NextRequest) {
       return new Response("Nada a responder", { status: 409 });
     }
     const userInput = ultima.conteudo as string;
+
+    // O texto urgente sai antes de montar contexto, recuperar BPs ou chamar IA.
+    // A gravação é conferida, mas sua falha nunca substitui o encaminhamento.
+    function responderSeguranca(texto: string, acao: "encaminhamento" | "pergunta") {
+      const encoder = new TextEncoder();
+      const stream = new ReadableStream<Uint8Array>({
+        async start(controller) {
+          controller.enqueue(encoder.encode(texto));
+          try {
+            const { data, error } = await supabase.from("mensagens_skill").insert({
+              conversa_id: conversaId, family_account_id: familyId, papel: "assistant",
+              conteudo: texto, skills_acionadas: [],
+              metadata: { seguranca_entrada: acao, source_message_id: ultima.id ?? null, provider: null, model: null },
+            }).select("id").single();
+            if (error || !data?.id) throw new Error("Registro da resposta de segurança não confirmado.");
+          } catch {
+            await logEvent({ kind: "seguranca_web_registro_nao_confirmado", severity: "error", persistir: true,
+              family_account_id: familyId, payload: { conversa_id: conversaId, acao } }).catch(() => {});
+          } finally { controller.close(); }
+        },
+      });
+      return new Response(stream, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+    }
+    const anteriorDaAyla = all.slice(0, -1).reverse().find(fala => fala.papel === "assistant");
+    const riscoAnterior = /^Ligue (?:192 \(SAMU\)|188 \(CVV\)) agora\.$/.test(anteriorDaAyla?.conteudo ?? "");
+    const membroDaConversa = conversa.membros_atipicos as { nome?: string | null } | { nome?: string | null }[] | null;
+    const nomePessoa = conversa.membro_atipico_id
+      ? (Array.isArray(membroDaConversa) ? membroDaConversa[0]?.nome : membroDaConversa?.nome) ?? null
+      : null;
+    const encaminhamento = encaminhamentoRiscoAtual(userInput, riscoAnterior, nomePessoa);
+    if (encaminhamento) return responderSeguranca(encaminhamento, "encaminhamento");
+
+    try {
+      await requireActiveWrite(family.id);
+    } catch {
+      return new Response("Assinatura inativa", { status: 402 });
+    }
+    const perguntaDeSeguranca = perguntaSobreEmergenciaAtual(userInput, nomePessoa);
+    if (perguntaDeSeguranca) return responderSeguranca(perguntaDeSeguranca, "pergunta");
 
     // A conversa inteira já foi lida acima, depois de validar família/alvo.
     // Calcular antes dos cortes do contexto preserva uma redução antiga.

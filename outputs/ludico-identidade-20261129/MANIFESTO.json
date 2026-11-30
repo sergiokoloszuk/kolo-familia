@@ -1,0 +1,67 @@
+{
+  "branch": "codex/dashboard-demo-20261201",
+  "base": "36a4ba969b06df0954cc657c50e3ea7cbf0a4d76",
+  "capturado_em": "2026-11-29T01:37:44.2256295-03:00",
+  "funcionais": [
+    {
+      "sha256": "480a67e8f53567d9e22a24c0f1c9685d89ed5eff884cc26361b367401873b85c",
+      "caminho": "apps/web/src/lib/ludico/gerar.ts"
+    }
+  ],
+  "focal_antes": {
+    "falharam": 9,
+    "passaram": 2
+  },
+  "focal_final": {
+    "falharam": 0,
+    "pulados": 0,
+    "passaram": 11
+  },
+  "regressao_final": {
+    "falharam": 0,
+    "pulados": 0,
+    "passaram": 94
+  },
+  "preview_acessado": false,
+  "modelo_real": false,
+  "banco_alterado": false,
+  "producao_alterada": false,
+  "artefatos": [
+    {
+      "sha256": "afcc1eb5a22b58690561e7f5410400a8579bf92a5eb0d1515781d87e07bb5451",
+      "caminho": "outputs/ludico-identidade-20261129/identidade.test.ts"
+    },
+    {
+      "sha256": "ee399767eb6dbae8cacc319139d58b57eb792fa030fb3ef049d0ca66bd625257",
+      "caminho": "outputs/ludico-identidade-20261129/vitest.config.mts"
+    },
+    {
+      "sha256": "830ea4361caff5af51bb4c548a19d58df9c664febc6b0842004819c986dd7431",
+      "caminho": "outputs/ludico-identidade-20261129/vitest.regressao.config.mts"
+    },
+    {
+      "sha256": "faf1ebea995b0b1687efac127eefdec097ff46cae9fc9e6473b3137b97aa8684",
+      "caminho": "outputs/ludico-identidade-20261129/ANTES.json"
+    },
+    {
+      "sha256": "9fa00b950142371862adb1df7aa1c90f5cbad79db6397a89dbcdf84233dd507c",
+      "caminho": "outputs/ludico-identidade-20261129/DEPOIS-FINAL.json"
+    },
+    {
+      "sha256": "7da1f5bb8bdf10a898ff82565de9b4345f7e7a5c4e81fc26a91e10451fac4444",
+      "caminho": "outputs/ludico-identidade-20261129/REGRESSAO.json"
+    },
+    {
+      "sha256": "44a24e965510743db95977bf4e26c55ab967f51bcb13834a2b5172becc98cac8",
+      "caminho": "outputs/ludico-identidade-20261129/REGRESSAO-FINAL.json"
+    },
+    {
+      "sha256": "ef9289234d4c0f3d35dc48e057c423a0919112dd47689a39a75a1a0826b044c8",
+      "caminho": "outputs/ludico-identidade-20261129/RELATORIO.md"
+    },
+    {
+      "sha256": "6dd6d1b3c230b43115e08c0475dd66c621e626e0b90c45f16c691443e7a97921",
+      "caminho": "outputs/ludico-identidade-20261129/DIFF-GERAR.patch"
+    }
+  ]
+}

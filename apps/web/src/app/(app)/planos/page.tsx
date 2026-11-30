@@ -3,32 +3,34 @@ import { VideoAjuda } from "@/components/video-guia";
 import { ChevronRight, FileText } from "lucide-react";
 import { Eyebrow } from "@/components/brand/eyebrow";
 import { loadFamilyContext } from "@/lib/auth/require-user";
-import { resolverCriancaAtivaId } from "@/lib/crianca-ativa";
+import { lerCriancaAtivaId } from "@/lib/crianca-ativa";
 import { capitalizarNome } from "@/lib/nome";
 import { SeletorCrianca } from "../seletor-crianca";
 
-export default async function PlanosPage() {
+export default async function PlanosPage({ searchParams }: { searchParams?: Promise<{ membro?: string }> } = {}) {
   const { supabase, family } = await loadFamilyContext();
+  if (!family) return <p>Família não inicializada.</p>;
 
-  const [{ data: planos }, { data: membros }] = await Promise.all([
+  const [{ data: planos, error: erroPlanos }, { data: membros, error: erroMembros }] = await Promise.all([
     supabase
       .from("planos")
       .select("id, titulo, tema, resultado, created_at, membro_atipico_id, membros_atipicos(nome)")
-      .eq("family_account_id", family!.id)
+      .eq("family_account_id", family.id)
       .order("created_at", { ascending: false }),
     supabase
       .from("membros_atipicos")
       .select("id, nome")
-      .eq("family_account_id", family!.id)
+      .eq("family_account_id", family.id)
       .eq("ativo", true)
       .order("created_at", { ascending: true }),
   ]);
+  if (erroPlanos || erroMembros) return <p role="alert">Não foi possível confirmar seus planos anteriores.</p>;
 
   const criancas = (membros ?? []).map((m) => ({ id: m.id as string, nome: m.nome as string }));
-  const ativaId = (await resolverCriancaAtivaId(membros ?? [])) ?? null;
-  const lista = (planos ?? []).filter(
-    (p) => !ativaId || (p.membro_atipico_id as string | null) === ativaId,
-  );
+  const solicitado = (await searchParams)?.membro || await lerCriancaAtivaId();
+  const ativaId = solicitado ? membros?.find(m => m.id === solicitado)?.id ?? null : membros?.length === 1 ? membros[0].id : null;
+  const lista = (planos ?? []).filter(p => ativaId && p.membro_atipico_id === ativaId);
+  const semMembro = (planos ?? []).filter(p => p.membro_atipico_id === null);
 
   const RESULTADO_CHIP: Record<string, { label: string; classe: string }> = {
     funcionou: { label: "Funcionou", classe: "bg-emerald-500/10 text-emerald-700" },
@@ -46,6 +48,7 @@ export default async function PlanosPage() {
             Seus planos <em className="not-italic text-brand-purple">guardados</em>
           </h1>
         </div>
+        <Link className="inline-flex min-h-11 items-center text-sm text-brand-purple underline" href="/planos/desenvolvimento">Voltar ao Plano de Desenvolvimento</Link>
         {criancas.length > 1 && ativaId && (
           <div className="w-fit">
             <SeletorCrianca criancas={criancas} ativaId={ativaId} variant="screen" />
@@ -55,12 +58,12 @@ export default async function PlanosPage() {
 
       {/* Ajuda contextual — invisível enquanto não houver URL em lib/video-ajuda. */}
       <VideoAjuda area="meus_planos" />
+      {!ativaId && <section className="flex flex-col gap-2 text-sm"><p>Escolha a criança para consultar seus planos anteriores.</p>{criancas.map(c => <Link className="inline-flex min-h-11 items-center underline" key={c.id} href={`?membro=${encodeURIComponent(c.id)}`}>{c.nome}</Link>)}</section>}
+      {semMembro.length > 0 && <details><summary className="min-h-11 cursor-pointer">Planos antigos sem criança vinculada</summary><p className="text-sm text-muted-foreground">Registros da família que não identificavam uma criança. Nenhum vínculo novo foi atribuído.</p><ul>{semMembro.map(p => <li key={p.id}><Link className="inline-flex min-h-11 items-center underline" href={`/planos/${p.id}`}>{p.titulo as string}</Link></li>)}</ul></details>}
 
-      {lista.length === 0 ? (
+      {!ativaId ? null : lista.length === 0 ? (
         <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
-          Você ainda não montou nenhum plano. Vá nas Estratégias, conte um desafio e
-          toque em “Montar plano completo” — ele fica guardado aqui pra você voltar e
-          imprimir quando quiser.
+          Você ainda não montou nenhum plano para esta criança. Abra o Plano de Desenvolvimento para conversar com a Ayla e escolher por onde começar.
         </p>
       ) : (
         <ul className="flex flex-col">

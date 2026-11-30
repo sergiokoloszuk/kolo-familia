@@ -1,0 +1,34 @@
+{
+  "aplicado": false,
+  "destino": "Preview bufljbmabfknzynvgoti",
+  "fonte": [
+    {
+      "fonte": "A05",
+      "localizador": "S1-t001421; S1-t005657; S1-t005731"
+    }
+  ],
+  "idReal": "64f90e54-b620-474e-8ae8-d4788fa3d68e",
+  "versaoOrigem": 1,
+  "versaoCandidataPlanejada": 2,
+  "idadePreservada": [
+    4,
+    6
+  ],
+  "pesoPreservado": 0.5,
+  "skillsRelacionadas": [
+    "imitacao",
+    "socializacao",
+    "comunicacao"
+  ],
+  "fonteDasSkills": "K-BRI-12.skillsExistentes; associação sem duplicar a BP",
+  "arquivos": [
+    {
+      "path": "outputs/ayla-conhecimento-minimo-20261129/brincadeira-real/BP-PREVIEW-INTEGRACAO.json",
+      "sha256": "4d158bfd9e8e837e1b0ec7b5fc5fec6dd2adf780e51a3a3268939d8ac21ca113"
+    },
+    {
+      "path": "outputs/ayla-conhecimento-minimo-20261129/brincadeira-real/PREVIEW-BP-LUDICA-TRANSACIONAL.sql",
+      "sha256": "fd3cec6422f63cc1f9d33d8eb02a60e2602e3e29c4d0282c6b8f7c526393467b"
+    }
+  ]
+}

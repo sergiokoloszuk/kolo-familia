@@ -1,0 +1,26 @@
+{
+  "recuperar": "6f9466e9dbfc81e9d7af7d00e3605a6e5c687ea35edf9734c826f7ad0bc44a6c",
+  "hashesPreservados": [
+    {
+      "path": "outputs/ayla-som-negado-20261129/contrastes.test.ts",
+      "ok": true
+    },
+    {
+      "path": "outputs/ayla-som-negado-20261129/vitest.config.mts",
+      "ok": true
+    },
+    {
+      "path": "outputs/ayla-conhecimento-selecao-20261129/ORACULOS.json",
+      "ok": true
+    },
+    {
+      "path": "outputs/ayla-conhecimento-selecao-20261129/CORPUS-A.json",
+      "ok": true
+    },
+    {
+      "path": "outputs/ayla-conhecimento-selecao-20261129/CORPUS-B.json",
+      "ok": true
+    }
+  ],
+  "testParcialPreservado": true
+}

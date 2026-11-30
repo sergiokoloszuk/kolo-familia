@@ -1,0 +1,10 @@
+{
+  "congelado_antes_da_execucao": true,
+  "data": "2026-11-28",
+  "ambiente": "BancoMemoria + gerador oficial com provider falso; fetch proibido",
+  "T01": "Fonte de cansaço do alvo dentro da janela chega ao gerador oficial",
+  "T02": "Mesma fonte não pode desaparecer apenas porque há12mensagens da irmã; negativo deve reprovar se desaparecer",
+  "T03": "Controle da janela familiar:12mensagens da irmã excluem fonte e carry anterior da consulta atual",
+  "T04": "Consulta proposta com família+membro+direção antes do corte preserva fonte sem escrever",
+  "limites": ["não prova voz", "não usa Core ativo", "não prova RLS Postgres", "não exercita webhook inteiro", "não implementa carry no oficial", "T04 não prova duração ilimitada:12mensagens neutras do próprio alvo ainda poderiam expulsar a fonte"]
+}

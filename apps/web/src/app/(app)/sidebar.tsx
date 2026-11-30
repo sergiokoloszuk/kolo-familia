@@ -7,13 +7,11 @@ import {
   BarChart3,
   ChevronRight,
   CreditCard,
-  FileText,
   HelpCircle,
   Home,
   Leaf,
   LogOut,
   Menu,
-  NotebookPen,
   Settings,
   Shapes,
   Shield,
@@ -33,12 +31,8 @@ type NavItem = {
 };
 
 /**
- * Menu principal — exatamente o protótipo (19/05/2026):
- *   Home · Kolo Vivo · Estratégias · Evolução · Histórias
- *
- * Rotas `/estrategias`, `/evolucao` e `/historias` ainda não existem
- * como rotas próprias — apontam temporariamente para o conteúdo legacy
- * mais próximo. Substituídos nas fases NAV-3, NAV-4 e NAV-5.
+ * Menu familiar: Home · Perfil · Plano · Evolução · Lúdico.
+ * Diário e planos anteriores ficam dentro do Plano; rotas preservadas.
  *
  * Configurações e Assinatura saem do menu principal — viram links
  * discretos no rodapé, ao lado do user.
@@ -49,14 +43,14 @@ type NavItem = {
  */
 const NAV_ITEMS: NavItem[] = [
   { href: "/painel", label: "Home", icon: Home },
-  { href: "/registrar/diario", label: "Registro Diário", icon: NotebookPen },
   { href: "/kolo-vivo", label: "Perfil", icon: Leaf },
-  { href: "/estrategias", label: "Estratégias", icon: Sparkles },
+  { href: "/planos/desenvolvimento", label: "Plano", icon: Sparkles },
   { href: "/evolucao", label: "Evolução", icon: TrendingUp },
-  { href: "/ludico", label: "Lúdico (Histórias, Rotina…)", icon: Shapes }, // rótulo revela o que tem dentro, gera curiosidade
+  { href: "/ludico", label: "Lúdico", icon: Shapes },
 ];
 
 function isActive(pathname: string, href: string): boolean {
+  if (href === "/planos/desenvolvimento") return pathname === "/estrategias" || pathname === "/planos" || pathname.startsWith("/planos/");
   return pathname === href || pathname.startsWith(href + "/");
 }
 
@@ -70,7 +64,7 @@ interface SidebarProps {
   criancas: { id: string; nome: string; idade: number | null }[];
   criancaAtivaId: string | null;
   sugestoesPendentes: number;
-  /** "Meus Planos" só aparece quando há ao menos um plano salvo. */
+  /** Compatibilidade com o layout; a lista agora vive dentro do Plano. */
   temPlanos: boolean;
 }
 
@@ -83,19 +77,11 @@ export function Sidebar({
   criancas,
   criancaAtivaId,
   sugestoesPendentes,
-  temPlanos,
 }: SidebarProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  // "Meus Planos" entra após Estratégias, só quando há plano salvo.
-  const navItems: NavItem[] = temPlanos
-    ? NAV_ITEMS.flatMap((it) =>
-        it.href === "/estrategias"
-          ? [it, { href: "/planos", label: "Meus Planos", icon: FileText }]
-          : [it],
-      )
-    : NAV_ITEMS;
+  const navItems = NAV_ITEMS;
 
   // Fecha o drawer ao mudar de rota (mobile).
   useEffect(() => {

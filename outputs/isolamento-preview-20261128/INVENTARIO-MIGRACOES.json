@@ -1,0 +1,3605 @@
+{
+  "data": "2026-11-28T15:52:48.806Z",
+  "metodo": "Inventário lexical local; não é parser SQL nem autorização para execução.",
+  "arquivos": 96,
+  "acessoRede": false,
+  "arquivosAmbienteLidos": 0,
+  "consultasBanco": 0,
+  "valoresPessoaisOuSegredosIncluidos": false,
+  "prefixosRepetidos": [
+    {
+      "prefixo": "0023",
+      "arquivos": [
+        "supabase/migrations/0023_data_nascimento.sql",
+        "supabase/migrations/0023_responsavel_parentesco_genero.sql"
+      ]
+    },
+    {
+      "prefixo": "0043",
+      "arquivos": [
+        "supabase/migrations/0043_avatar_estilos_3d.sql",
+        "supabase/migrations/0043_imagens_bucket_privado.sql"
+      ]
+    },
+    {
+      "prefixo": "0071",
+      "arquivos": [
+        "supabase/migrations/0071_bia.sql",
+        "supabase/migrations/0071_rollback.sql"
+      ]
+    }
+  ],
+  "migracoes": [
+    {
+      "arquivo": "supabase/migrations/0001_init.sql",
+      "bytes": 33609,
+      "sha256": "ff99999673316fcd83606a8e4968827f72ed357199a76b8454e3ff3e9383ea87",
+      "prefixo": "0001",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.family_accounts",
+            "linha": 25
+          },
+          {
+            "identificador": "public.family_profiles",
+            "linha": 40
+          },
+          {
+            "identificador": "public.membros_atipicos",
+            "linha": 52
+          },
+          {
+            "identificador": "public.controle_acessos",
+            "linha": 68
+          },
+          {
+            "identificador": "public.perfil_vivo_familia",
+            "linha": 98
+          },
+          {
+            "identificador": "public.perfil_vivo_membro",
+            "linha": 112
+          },
+          {
+            "identificador": "public.sugestao_perfil_vivos",
+            "linha": 129
+          },
+          {
+            "identificador": "public.diarios",
+            "linha": 148
+          },
+          {
+            "identificador": "public.check_ins_diarios",
+            "linha": 179
+          },
+          {
+            "identificador": "public.check_ins_semanais",
+            "linha": 192
+          },
+          {
+            "identificador": "public.reflexoes_semanais",
+            "linha": 206
+          },
+          {
+            "identificador": "public.dass21_aplicacoes",
+            "linha": 218
+          },
+          {
+            "identificador": "public.specialist_prompt_templates",
+            "linha": 238
+          },
+          {
+            "identificador": "public.output_types",
+            "linha": 260
+          },
+          {
+            "identificador": "public.videos_fundadora",
+            "linha": 275
+          },
+          {
+            "identificador": "public.trilhas",
+            "linha": 290
+          },
+          {
+            "identificador": "public.aulas",
+            "linha": 305
+          },
+          {
+            "identificador": "public.boas_praticas",
+            "linha": 326
+          },
+          {
+            "identificador": "public.conversas",
+            "linha": 365
+          },
+          {
+            "identificador": "public.mensagens_skill",
+            "linha": 379
+          },
+          {
+            "identificador": "public.ayla_messages",
+            "linha": 398
+          },
+          {
+            "identificador": "public.ayla_daily_checkins",
+            "linha": 416
+          },
+          {
+            "identificador": "public.ayla_preferences",
+            "linha": 434
+          },
+          {
+            "identificador": "public.ayla_insights",
+            "linha": 449
+          },
+          {
+            "identificador": "public.ayla_send_log",
+            "linha": 463
+          },
+          {
+            "identificador": "public.subscription_accesses",
+            "linha": 479
+          },
+          {
+            "identificador": "public.assinaturas",
+            "linha": 493
+          },
+          {
+            "identificador": "public.avatares_membros_atipicos",
+            "linha": 507
+          },
+          {
+            "identificador": "public.galeria_imagens",
+            "linha": 520
+          },
+          {
+            "identificador": "public.relatorios_gerados",
+            "linha": 537
+          },
+          {
+            "identificador": "public.links_vivos",
+            "linha": 552
+          },
+          {
+            "identificador": "public.campanhas",
+            "linha": 574
+          },
+          {
+            "identificador": "public.campanhas_destinatarios",
+            "linha": 597
+          },
+          {
+            "identificador": "public.categorias_optout",
+            "linha": 611
+          },
+          {
+            "identificador": "public.afiliados",
+            "linha": 623
+          },
+          {
+            "identificador": "public.parceiros",
+            "linha": 633
+          },
+          {
+            "identificador": "public.cupons",
+            "linha": 642
+          },
+          {
+            "identificador": "public.depoimentos",
+            "linha": 655
+          },
+          {
+            "identificador": "public.contato_inclusao",
+            "linha": 666
+          },
+          {
+            "identificador": "public.sobre_plataforma",
+            "linha": 675
+          },
+          {
+            "identificador": "public.configuracao_precos",
+            "linha": 682
+          },
+          {
+            "identificador": "public.configuracao_vozes",
+            "linha": 690
+          },
+          {
+            "identificador": "public.avaliacao_maes",
+            "linha": 703
+          },
+          {
+            "identificador": "public.historias",
+            "linha": 713
+          }
+        ],
+        "criaFuncao": [
+          {
+            "identificador": "public.set_updated_at",
+            "linha": 12
+          },
+          {
+            "identificador": "public.current_family_account_id",
+            "linha": 80
+          },
+          {
+            "identificador": "public.is_admin",
+            "linha": 85
+          }
+        ],
+        "criaExtensao": [
+          {
+            "identificador": "\"uuid-ossp\"",
+            "linha": 8
+          },
+          {
+            "identificador": "\"pgcrypto\"",
+            "linha": 9
+          }
+        ],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "on",
+            "linha": 36
+          },
+          {
+            "identificador": "on",
+            "linha": 48
+          },
+          {
+            "identificador": "on",
+            "linha": 64
+          },
+          {
+            "identificador": "on",
+            "linha": 75
+          },
+          {
+            "identificador": "on",
+            "linha": 108
+          },
+          {
+            "identificador": "on",
+            "linha": 125
+          },
+          {
+            "identificador": "on",
+            "linha": 172
+          },
+          {
+            "identificador": "on",
+            "linha": 256
+          },
+          {
+            "identificador": "on",
+            "linha": 271
+          },
+          {
+            "identificador": "on",
+            "linha": 286
+          },
+          {
+            "identificador": "on",
+            "linha": 301
+          },
+          {
+            "identificador": "on",
+            "linha": 322
+          },
+          {
+            "identificador": "on",
+            "linha": 361
+          },
+          {
+            "identificador": "on",
+            "linha": 376
+          },
+          {
+            "identificador": "on",
+            "linha": 446
+          },
+          {
+            "identificador": "on",
+            "linha": 490
+          },
+          {
+            "identificador": "on",
+            "linha": 517
+          },
+          {
+            "identificador": "on",
+            "linha": 594
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0002_rls.sql",
+      "bytes": 14149,
+      "sha256": "c1db7885d0be270cf8b1d9008950f65d056a65404a01a1b3ea0bcd3cb65a2494",
+      "prefixo": "0002",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0003_seed.sql",
+      "bytes": 14789,
+      "sha256": "485a642c13c91886c60093cdc9834e254b90ce4ddf6de1bf3201deee8e299361",
+      "prefixo": "0003",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.output_types",
+            "linha": 7
+          },
+          {
+            "identificador": "public.specialist_prompt_templates",
+            "linha": 40
+          },
+          {
+            "identificador": "public.boas_praticas",
+            "linha": 146
+          },
+          {
+            "identificador": "public.configuracao_precos",
+            "linha": 196
+          },
+          {
+            "identificador": "public.sobre_plataforma",
+            "linha": 202
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "set",
+            "linha": 28
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0004_auth_trigger_and_onboarding.sql",
+      "bytes": 2545,
+      "sha256": "7016177249bb5471b9acb21af35435bff487914025a63191f1c47b37e0382b17",
+      "prefixo": "0004",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [
+          {
+            "identificador": "public.handle_new_user",
+            "linha": 29
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.family_accounts",
+            "linha": 39
+          },
+          {
+            "identificador": "public.subscription_accesses",
+            "linha": 44
+          },
+          {
+            "identificador": "public.ayla_preferences",
+            "linha": 51
+          }
+        ],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0005_storage_imagens.sql",
+      "bytes": 2244,
+      "sha256": "8a8ab5c9c9385c6213d1fae89358089482a4944d8e76c272986c3e0e45eb8ded",
+      "prefixo": "0005",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "storage.buckets",
+            "linha": 14
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "set",
+            "linha": 22
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0006_eventos_app.sql",
+      "bytes": 3083,
+      "sha256": "5157393f7eaa1c0a5c36e359f76ac08e78958d0d2c329d0b1cf3b8da3acf766a",
+      "prefixo": "0006",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.eventos_app",
+            "linha": 13
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0007_rules_engine.sql",
+      "bytes": 11700,
+      "sha256": "b2e241a713f0dfeeeebf654bd62500b529474e22a80208b2e381b5bc58607eea",
+      "prefixo": "0007",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.regras_definicoes",
+            "linha": 15
+          },
+          {
+            "identificador": "public.alertas",
+            "linha": 33
+          },
+          {
+            "identificador": "public.regras_overrides",
+            "linha": 63
+          },
+          {
+            "identificador": "public.adaptacoes_sugeridas",
+            "linha": 76
+          },
+          {
+            "identificador": "public.regras_eventos_log",
+            "linha": 106
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.regras_definicoes",
+            "linha": 197
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "on",
+            "linha": 29
+          },
+          {
+            "identificador": "set",
+            "linha": 235
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0008_beta.sql",
+      "bytes": 5647,
+      "sha256": "197f65e052b4c3743cc8d06c468cd6c83cedd8d8a2cc8930d0b33357a1d592f9",
+      "prefixo": "0008",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.beta_invites",
+            "linha": 15
+          },
+          {
+            "identificador": "public.beta_invite_uses",
+            "linha": 30
+          },
+          {
+            "identificador": "public.feedback_beta",
+            "linha": 41
+          }
+        ],
+        "criaFuncao": [
+          {
+            "identificador": "public.increment_invite_uses",
+            "linha": 101
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "public.beta_invites",
+            "linha": 107
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0009_termos_aceite.sql",
+      "bytes": 629,
+      "sha256": "61f7a38cb6e6d9460b62379e7b7397ff579cd58d8dfaf5132a1c4a63c78b7015",
+      "prefixo": "0009",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0010_ayla_message_templates.sql",
+      "bytes": 7463,
+      "sha256": "6b08e048d1d902f8a0fd64ec646c4565cfe15ef5c7bd6b6319ef7ba651a9a46a",
+      "prefixo": "0010",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.ayla_message_templates",
+            "linha": 8
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.ayla_message_templates",
+            "linha": 34
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "on",
+            "linha": 22
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0011_fix_ayla_message_templates_schema.sql",
+      "bytes": 8007,
+      "sha256": "ff4113e3b3a00a594c54911a5fe417930fdc96de61a93223f76a7d5154df916c",
+      "prefixo": "0011",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.ayla_message_templates",
+            "linha": 18
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.ayla_message_templates",
+            "linha": 42
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "on",
+            "linha": 32
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0012_ai_prompts.sql",
+      "bytes": 1378,
+      "sha256": "5781a7300f00fa28fea84ff0342a9d9746a75c561a3e2ec328a62f0f365eb3c9",
+      "prefixo": "0012",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.ai_prompts",
+            "linha": 11
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "on",
+            "linha": 24
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0013_ai_prompts_validador.sql",
+      "bytes": 567,
+      "sha256": "2b2f578ac37a5910d47e9905e2dc58c62a2c67a422eb0b9fa76328029c03d3b4",
+      "prefixo": "0013",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0014_kolo_vivo_categorias_extras.sql",
+      "bytes": 1347,
+      "sha256": "d1dc1f145d1fbf865142cf6b8fe4b1f686186e78d0c5f146aaa96a7d6f3531a1",
+      "prefixo": "0014",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0015_ai_validator_vetos.sql",
+      "bytes": 1612,
+      "sha256": "c2afd12c5b97d9b08d518f177a7cc2ced0e5094d9654437225312a084511ae43",
+      "prefixo": "0015",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.ai_validator_vetos",
+            "linha": 11
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "on",
+            "linha": 28
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0016_mapa_familiar.sql",
+      "bytes": 3887,
+      "sha256": "a8fdf3c8f712461b1320eb1e3a0e580b35c6d7b48df69af7d2a2c1914ade167f",
+      "prefixo": "0016",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.pessoas_familia",
+            "linha": 16
+          },
+          {
+            "identificador": "public.papeis_cuidado",
+            "linha": 57
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "on",
+            "linha": 40
+          },
+          {
+            "identificador": "on",
+            "linha": 74
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0017_boas_praticas_devolutiva.sql",
+      "bytes": 1611,
+      "sha256": "a4eb9478dc4cfdf7c1457cf032eb2ef153d2718062a1f7f92aacf6eb9fa7a799",
+      "prefixo": "0017",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0018_boas_praticas_referencias.sql",
+      "bytes": 1246,
+      "sha256": "492280cad67ac445cfa0c2cb3686f4c4f1b9164e812c6abc316f6eb910e466b5",
+      "prefixo": "0018",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0019_ayla_manual_v2_foundation.sql",
+      "bytes": 9008,
+      "sha256": "2cbeeecddf6ac9a5b3cbc757e3283bf0b1911a8cd002156b11fcb50d1d9b42fd",
+      "prefixo": "0019",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "ayla_eventos_longitudinais",
+            "linha": 28
+          },
+          {
+            "identificador": "ayla_padroes",
+            "linha": 88
+          },
+          {
+            "identificador": "ayla_silencio_estado",
+            "linha": 142
+          },
+          {
+            "identificador": "ayla_proativo_log",
+            "linha": 188
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0020_ayla_eventos_etl.sql",
+      "bytes": 10960,
+      "sha256": "07b1538b9847fcef4569b2cc4c32742520f49657362130f9bbdde485db1132bd",
+      "prefixo": "0020",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [
+          {
+            "identificador": "fn_ayla_evento_from_message",
+            "linha": 62
+          },
+          {
+            "identificador": "fn_ayla_evento_from_diario",
+            "linha": 154
+          },
+          {
+            "identificador": "fn_ayla_evento_from_check_in_diario",
+            "linha": 263
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "ayla_eventos_longitudinais",
+            "linha": 95
+          },
+          {
+            "identificador": "ayla_eventos_longitudinais",
+            "linha": 169
+          },
+          {
+            "identificador": "ayla_eventos_longitudinais",
+            "linha": 193
+          },
+          {
+            "identificador": "ayla_eventos_longitudinais",
+            "linha": 218
+          },
+          {
+            "identificador": "ayla_eventos_longitudinais",
+            "linha": 287
+          }
+        ],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0021_ayla_tipos_eventos_extra.sql",
+      "bytes": 2250,
+      "sha256": "5929018aed45ae231089a7d12fda688b7dfb1e0260872a1933fb33ca5041bbc7",
+      "prefixo": "0021",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0022_ayla_padroes_rastreabilidade.sql",
+      "bytes": 2574,
+      "sha256": "e953f58cf9910e332c1520fd24b66d708bdf01dc692d95a765b1f165a64e312f",
+      "prefixo": "0022",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "USING",
+            "linha": 53
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0023_data_nascimento.sql",
+      "bytes": 1428,
+      "sha256": "0d5bc6c7658b4b6586ff12abab9cb6f699e06137f132056f338f19172bf6c030",
+      "prefixo": "0023",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "public.family_profiles",
+            "linha": 18
+          },
+          {
+            "identificador": "public.membros_atipicos",
+            "linha": 22
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0023_responsavel_parentesco_genero.sql",
+      "bytes": 1126,
+      "sha256": "1ae06cca4044d2dd7376c6dcaef2e03831b5657008b0d97398ee0638b2016c9c",
+      "prefixo": "0023",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0024_papel_responsavel.sql",
+      "bytes": 782,
+      "sha256": "40b335d7d639d68bf1c8da1c93e5b759965c591911d149cca52bb2cbb9af4172",
+      "prefixo": "0024",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0025_avatar_estilos.sql",
+      "bytes": 981,
+      "sha256": "a75b4e080e5adecb9dfd0b82a3568a4a57c82fc2a057f48d91db9041366c59be",
+      "prefixo": "0025",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0026_storage_grants.sql",
+      "bytes": 1330,
+      "sha256": "d4bd36eae9f028630a1ccd3a423d92d7e45467ee600b00cef9d0116fc7df8b75",
+      "prefixo": "0026",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0027_afiliados_fase1.sql",
+      "bytes": 2844,
+      "sha256": "083924d6c0faaffebe8a68ba92839deb1d44175da36bab0ba3c0db4768a45706",
+      "prefixo": "0027",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.afiliado_cliques",
+            "linha": 35
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "public.afiliados",
+            "linha": 23
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0028_historias_paginas.sql",
+      "bytes": 2028,
+      "sha256": "1d39ab2b7d2e28dc4b5a62bf60a2a8144ed5ef883e5b7bb634e1ff703e5865fc",
+      "prefixo": "0028",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.historia_paginas",
+            "linha": 21
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0029_historia_paginas_cena.sql",
+      "bytes": 635,
+      "sha256": "90210196ab6359eaeeae1481557333be7d38445b47673cf881d1721b4d180e34",
+      "prefixo": "0029",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0030_boas_vindas.sql",
+      "bytes": 756,
+      "sha256": "0dbfc47f5a92030b1f8eaf79541e4f43a7afa286440117d0cc19eeae031c212b",
+      "prefixo": "0030",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0031_painel_balao_primeiros_passos.sql",
+      "bytes": 626,
+      "sha256": "0a34ce06fafb4232094d5eb4396a4e236d0722233783d58b205aa27450556ab9",
+      "prefixo": "0031",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0032_membro_genero.sql",
+      "bytes": 1316,
+      "sha256": "cc03d6037a034f5c2aa39be30a4e4b36863f3f767805cd5ecce3ae324ada0445",
+      "prefixo": "0032",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "public.membros_atipicos",
+            "linha": 16
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0033_ayla_templates_neutros.sql",
+      "bytes": 3719,
+      "sha256": "d20869c44cc05911abc21624e691398d9a5f3c37f0941d7fd651ad707e23d9e6",
+      "prefixo": "0033",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.ayla_message_templates",
+            "linha": 29
+          },
+          {
+            "identificador": "public.ayla_message_templates",
+            "linha": 52
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "set",
+            "linha": 45
+          },
+          {
+            "identificador": "set",
+            "linha": 66
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0034_ayla_templates_neutros_pt2.sql",
+      "bytes": 2697,
+      "sha256": "018e598c6e456ad9f9a7b3f75d87ab9f7f6ada34ebe30f8a2eef6874fffd33a8",
+      "prefixo": "0034",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.ayla_message_templates",
+            "linha": 20
+          },
+          {
+            "identificador": "public.ayla_message_templates",
+            "linha": 40
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "set",
+            "linha": 33
+          },
+          {
+            "identificador": "set",
+            "linha": 53
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0035_api_usage.sql",
+      "bytes": 3563,
+      "sha256": "8af34d316da7848024f479781ef77b960bb6c1d423147d489c7d131093fbc384",
+      "prefixo": "0035",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.api_calls",
+            "linha": 26
+          },
+          {
+            "identificador": "public.api_provider_snapshots",
+            "linha": 56
+          },
+          {
+            "identificador": "public.api_budgets",
+            "linha": 72
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "on",
+            "linha": 81
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0036_planos.sql",
+      "bytes": 2488,
+      "sha256": "0e0a7c1438eccf6d1bbe89dfecd44455e022ab821498a28f640096da85930a38",
+      "prefixo": "0036",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.planos",
+            "linha": 8
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "on",
+            "linha": 28
+          },
+          {
+            "identificador": "using",
+            "linha": 43
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0037_plano_feedback.sql",
+      "bytes": 797,
+      "sha256": "c02deb060a0f79b471eac8c31d3e5291d93ebf350c30aa3ca79e8e88ad894cd7",
+      "prefixo": "0037",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0038_whatsapp_unico.sql",
+      "bytes": 868,
+      "sha256": "667ff8c72875992f5bb1b872089de6e69eed5d651e817200654b92c42cf1f971",
+      "prefixo": "0038",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0039_rotinas.sql",
+      "bytes": 5300,
+      "sha256": "4f13f489790c278cbd46292411a82d9a74441fbd68cfdda0eff85847094f6e41",
+      "prefixo": "0039",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.rotinas",
+            "linha": 8
+          },
+          {
+            "identificador": "public.rotina_tarefas",
+            "linha": 34
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "on",
+            "linha": 57
+          },
+          {
+            "identificador": "using",
+            "linha": 72
+          },
+          {
+            "identificador": "using",
+            "linha": 104
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0040_desenhos.sql",
+      "bytes": 2282,
+      "sha256": "b3ddfd989c74bcc0e9cdfc61db7f23943ac82c1e9a46fb3b16ac48b0fd8b67f7",
+      "prefixo": "0040",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.desenhos",
+            "linha": 9
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "using",
+            "linha": 40
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0041_meditacoes.sql",
+      "bytes": 2290,
+      "sha256": "5bc1a5fac23208a2a5439129f65c8f6d695d54adbe69e8fc61614243ec1c3827",
+      "prefixo": "0041",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.meditacoes",
+            "linha": 9
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "using",
+            "linha": 38
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0042_avatares_multiplos.sql",
+      "bytes": 1835,
+      "sha256": "f24ee91d51cbe6f680d0a451849c5bafd39bf530148a6e6ed180dced73a44d1c",
+      "prefixo": "0042",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "public.avatares_membros_atipicos",
+            "linha": 39
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0043_avatar_estilos_3d.sql",
+      "bytes": 975,
+      "sha256": "71c369a11db93a30015f8360f680f741daae6ca40f902ac1ed03b836478f2517",
+      "prefixo": "0043",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0043_imagens_bucket_privado.sql",
+      "bytes": 2773,
+      "sha256": "b92b8cf12fd3f04a794f84b1358677110ade760114890941e6426a5d8fe4effa",
+      "prefixo": "0043",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "storage.buckets",
+            "linha": 19
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0044_cortesia.sql",
+      "bytes": 832,
+      "sha256": "8d20e154c97a8a00886df2b2c6843eb461143053ea2e64e1521b22cc112d4a1b",
+      "prefixo": "0044",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0045_co_acesso.sql",
+      "bytes": 3600,
+      "sha256": "1c267d58332a0e47037ddbac4a800f021fe90502fa52173a1e542d8179ab1178",
+      "prefixo": "0045",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.family_acessos",
+            "linha": 10
+          }
+        ],
+        "criaFuncao": [
+          {
+            "identificador": "public.current_family_account_id",
+            "linha": 29
+          },
+          {
+            "identificador": "public.handle_new_user",
+            "linha": 52
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.family_accounts",
+            "linha": 61
+          },
+          {
+            "identificador": "public.subscription_accesses",
+            "linha": 65
+          },
+          {
+            "identificador": "public.ayla_preferences",
+            "linha": 68
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "public.family_acessos",
+            "linha": 72
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0046_diario_area.sql",
+      "bytes": 722,
+      "sha256": "b7ca34955248a6eb5221e7c06725f64ede9802f0c463a8556caf4997784d320a",
+      "prefixo": "0046",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0047_trial_7_dias.sql",
+      "bytes": 1407,
+      "sha256": "c61af87c82f6930b6a09baf883cc709af6f7138d7f0471a7cb24504cb9a9f3a0",
+      "prefixo": "0047",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [
+          {
+            "identificador": "public.handle_new_user",
+            "linha": 9
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.family_accounts",
+            "linha": 18
+          },
+          {
+            "identificador": "public.subscription_accesses",
+            "linha": 22
+          },
+          {
+            "identificador": "public.ayla_preferences",
+            "linha": 25
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "public.family_acessos",
+            "linha": 29
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0048_rotina_modo_exibicao.sql",
+      "bytes": 697,
+      "sha256": "cf6e96e15a14320e7e5c390d83b483e46d5a65ad5b1ff3d9ac707eb9061ea2ba",
+      "prefixo": "0048",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0049_evolucao_snapshots.sql",
+      "bytes": 2186,
+      "sha256": "24aed5d069d720528604d49a0ae1a562c537de5791978f500dc77294647fdc34",
+      "prefixo": "0049",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.evolucao_snapshots",
+            "linha": 10
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0050_user_events.sql",
+      "bytes": 2316,
+      "sha256": "d0e272f2e995a1596f19970fddd13cbff863a49b4cdafedb82015875a5c866da",
+      "prefixo": "0050",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.user_events",
+            "linha": 15
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0051_trial_7_dias.sql",
+      "bytes": 1487,
+      "sha256": "ca18bdd037a509bca78c8cd13faebbb4e81f63496a10365c862dd28fd1adad0e",
+      "prefixo": "0051",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [
+          {
+            "identificador": "public.handle_new_user",
+            "linha": 10
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.family_accounts",
+            "linha": 19
+          },
+          {
+            "identificador": "public.subscription_accesses",
+            "linha": 23
+          },
+          {
+            "identificador": "public.ayla_preferences",
+            "linha": 26
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "public.family_acessos",
+            "linha": 30
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0052_utm_attribution.sql",
+      "bytes": 1086,
+      "sha256": "b72a607cc9b113fc81d0abf62d4be7f89079b475a6bd9545fcfbfc84006c60e3",
+      "prefixo": "0052",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0053_ayla_idempotencia.sql",
+      "bytes": 947,
+      "sha256": "e1635a3a1dbc0cc7c60a441ede476cde141344d2b7b15b04011958b93544f4b2",
+      "prefixo": "0053",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0054_idioma.sql",
+      "bytes": 1022,
+      "sha256": "e0b9d8fa956255f40ee8a61e93cc378588be47d65764cc1a138210be5cee1a7a",
+      "prefixo": "0054",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0055_crm.sql",
+      "bytes": 2414,
+      "sha256": "826e665198727c62ef21dc9a98963686094cb77c4bae08ee7689a94c663e2e3f",
+      "prefixo": "0055",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.crm_leads",
+            "linha": 19
+          },
+          {
+            "identificador": "public.crm_mensagens",
+            "linha": 28
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0056_feedbacks.sql",
+      "bytes": 1823,
+      "sha256": "76f588ea5c4b613af1162f64a8be367adeb51f2d06319462a74ab76683aad816",
+      "prefixo": "0056",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.feedbacks",
+            "linha": 15
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0057_crm_fase_c.sql",
+      "bytes": 3417,
+      "sha256": "3d9b005293933f8efa007fb2df630965fa8a280aeea655f4dbfe96e1d51f16f3",
+      "prefixo": "0057",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.crm_fase_scripts",
+            "linha": 19
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.crm_fase_scripts",
+            "linha": 31
+          }
+        ],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0058_ayla_cadencia.sql",
+      "bytes": 2434,
+      "sha256": "5f0f873c3e2be6b4e8ade1200c3976abf56908e1bd32231d235807462b229d52",
+      "prefixo": "0058",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.crm_ayla_cadencia",
+            "linha": 11
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.crm_ayla_cadencia",
+            "linha": 24
+          }
+        ],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0059_onboarding_copy.sql",
+      "bytes": 647,
+      "sha256": "154fb081ef193de9d5a1a90862b00273c2adef372d2e5a94b13b1b3f58190ec4",
+      "prefixo": "0059",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.onboarding_copy",
+            "linha": 6
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.onboarding_copy",
+            "linha": 15
+          }
+        ],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0060_onboarding_modo.sql",
+      "bytes": 368,
+      "sha256": "897ad00baeec5b7f36b656018f8578061ebb32595d0484005903c6b54725f744",
+      "prefixo": "0060",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0061_pagamento_falhou.sql",
+      "bytes": 349,
+      "sha256": "17f37e78fdd40fa6fe0eaa235822cab37ab734337905166b79b6490a6100dde8",
+      "prefixo": "0061",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0062_rotina_semana.sql",
+      "bytes": 601,
+      "sha256": "4930c5bb866457d500e604db79a8f64b085ab919a93f25544012049e7209b77d",
+      "prefixo": "0062",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0063_eventos_membro.sql",
+      "bytes": 2400,
+      "sha256": "a77bfbb336e676c05adde4686ba769c549420aeff231ebe61904573c72746ce7",
+      "prefixo": "0063",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.eventos_membro",
+            "linha": 14
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0064_acessos_app.sql",
+      "bytes": 2506,
+      "sha256": "c9ad946e7ba08f2c1dfcb16ba136c143dbd3ce187fbfa8fe8b37d094a3a8dcbc",
+      "prefixo": "0064",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.acessos_app",
+            "linha": 19
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0065_testes_usados.sql",
+      "bytes": 7167,
+      "sha256": "2f7fd7f317a1d3c397fdcd02071d64579ba586230eee89de962e76007ad137e0",
+      "prefixo": "0065",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.testes_usados",
+            "linha": 25
+          }
+        ],
+        "criaFuncao": [
+          {
+            "identificador": "public.hash_identificador",
+            "linha": 46
+          },
+          {
+            "identificador": "public.registrar_teste_usado",
+            "linha": 59
+          },
+          {
+            "identificador": "public.teste_ja_usado",
+            "linha": 87
+          },
+          {
+            "identificador": "public.handle_new_user",
+            "linha": 111
+          },
+          {
+            "identificador": "public.checar_teste_pelo_whatsapp",
+            "linha": 149
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.testes_usados",
+            "linha": 74
+          },
+          {
+            "identificador": "public.testes_usados",
+            "linha": 79
+          },
+          {
+            "identificador": "public.family_accounts",
+            "linha": 121
+          },
+          {
+            "identificador": "public.subscription_accesses",
+            "linha": 127
+          },
+          {
+            "identificador": "public.ayla_preferences",
+            "linha": 134
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "public.family_acessos",
+            "linha": 138
+          },
+          {
+            "identificador": "public.subscription_accesses",
+            "linha": 160
+          },
+          {
+            "identificador": "of",
+            "linha": 172
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0066_hash_sem_pgcrypto.sql",
+      "bytes": 4130,
+      "sha256": "e16bf03aae461d8e36c2303c18d275e0f7198cfe0bd2101d44fe1ff88382191e",
+      "prefixo": "0066",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [
+          {
+            "identificador": "public.hash_identificador",
+            "linha": 22
+          },
+          {
+            "identificador": "public.handle_new_user",
+            "linha": 38
+          },
+          {
+            "identificador": "public.checar_teste_pelo_whatsapp",
+            "linha": 80
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.family_accounts",
+            "linha": 48
+          },
+          {
+            "identificador": "public.subscription_accesses",
+            "linha": 59
+          },
+          {
+            "identificador": "public.ayla_preferences",
+            "linha": 66
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "public.family_acessos",
+            "linha": 70
+          },
+          {
+            "identificador": "public.subscription_accesses",
+            "linha": 99
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 1,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0067_onboarding_rascunho.sql",
+      "bytes": 1338,
+      "sha256": "8ff4e0895abe4b9ae434a64206bfbca346f59d3435e0f3d8f60a3a4ddfc84a02",
+      "prefixo": "0067",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0068_configuracao_geral.sql",
+      "bytes": 1752,
+      "sha256": "e107069cd3f8b08f29418d16df0bb14bdb6805fdf1fa05b7b7ffbce435a8d6b6",
+      "prefixo": "0068",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.configuracao_geral",
+            "linha": 15
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.configuracao_geral",
+            "linha": 34
+          }
+        ],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0069_ledger_trial_telefone.sql",
+      "bytes": 8209,
+      "sha256": "440a76e5ff88cbc3ff1d3d66c09bb816516d797f096b1b770b719cf3167e5d65",
+      "prefixo": "0069",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [
+          {
+            "identificador": "public.registrar_teste_usado",
+            "linha": 45
+          },
+          {
+            "identificador": "public.teste_ja_usado_por_outro",
+            "linha": 77
+          },
+          {
+            "identificador": "public.checar_teste_pelo_whatsapp",
+            "linha": 116
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.testes_usados",
+            "linha": 61
+          },
+          {
+            "identificador": "public.testes_usados",
+            "linha": 66
+          },
+          {
+            "identificador": "public.testes_usados",
+            "linha": 171
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "public.subscription_accesses",
+            "linha": 144
+          },
+          {
+            "identificador": "of",
+            "linha": 165
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0070_inbound_processada.sql",
+      "bytes": 2566,
+      "sha256": "007d1095dce4bbf82a3255302558a3bc8fc5a7e8c35f28819dbed4a509a5e4a6",
+      "prefixo": "0070",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "public.ayla_messages",
+            "linha": 37
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0071_bia.sql",
+      "bytes": 9668,
+      "sha256": "2cab5eddcc74546806f2cdb916d0c92e762625db83f19d513cf52bcca3ff84f2",
+      "prefixo": "0071",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.bia_chunks",
+            "linha": 29
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "on",
+            "linha": 193
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0071_rollback.sql",
+      "bytes": 1618,
+      "sha256": "1c98878a1ade53b71c4f3eb95e051b7af19449e6ac5db01e3fa12b77a9ef1968",
+      "prefixo": "0071",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0075_rotina_resultado.sql",
+      "bytes": 2934,
+      "sha256": "7a54ef79c8830f4edffedb97f3f0c554e5e3f1f78e83586e649e9dc99c592fcc",
+      "prefixo": "0075",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0077_ayla_documentos.sql",
+      "bytes": 4144,
+      "sha256": "f84098bf3677e22467d9d4d5d4d3cadd2182e3c882c123ae3151c1d4da3024b3",
+      "prefixo": "0077",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.ayla_documentos",
+            "linha": 23
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "on",
+            "linha": 62
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0078_checkins_upsert.sql",
+      "bytes": 1957,
+      "sha256": "d49190376669bad09be1c1930261564f7a4bf83fcd0d8cb78f05b2fd68f072a1",
+      "prefixo": "0078",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0079_planos_espelho_stripe.sql",
+      "bytes": 3477,
+      "sha256": "0450e01cfe9da82683088e134afb95876e0b4faddc957a150ffc6e455117aa45",
+      "prefixo": "0079",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "public.configuracao_precos",
+            "linha": 49
+          },
+          {
+            "identificador": "public.configuracao_precos",
+            "linha": 53
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0080_verificacoes_whatsapp.sql",
+      "bytes": 3999,
+      "sha256": "8c7ec49cb9d1f1a814d5703ef7823c5c926f5756f8620decde771446ad5396f6",
+      "prefixo": "0080",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.verificacoes_whatsapp",
+            "linha": 26
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "on",
+            "linha": 61
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0081_iniciar_trial_se_apto.sql",
+      "bytes": 6214,
+      "sha256": "7fefe2c6dcede574190c66d80da84441d19bae0c50e4f59611dcf0671767fcb5",
+      "prefixo": "0081",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [
+          {
+            "identificador": "public.iniciar_trial_se_apto",
+            "linha": 39
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.subscription_accesses",
+            "linha": 129
+          }
+        ],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0082_trial_sai_do_cadastro.sql",
+      "bytes": 3373,
+      "sha256": "ade81039e76415886d9bbb198623b0a825a16329a1d314146f824a7e5825ea2a",
+      "prefixo": "0082",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [
+          {
+            "identificador": "public.handle_new_user",
+            "linha": 22
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.family_accounts",
+            "linha": 31
+          },
+          {
+            "identificador": "public.ayla_preferences",
+            "linha": 44
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "public.family_acessos",
+            "linha": 48
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0083_rollback_0082.sql",
+      "bytes": 3280,
+      "sha256": "fa82c856502997faf87a0d369c1a48c9e5865ad0167e9c153d2992667b125137",
+      "prefixo": "0083",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [
+          {
+            "identificador": "public.handle_new_user",
+            "linha": 32
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.family_accounts",
+            "linha": 42
+          },
+          {
+            "identificador": "public.subscription_accesses",
+            "linha": 53
+          },
+          {
+            "identificador": "public.ayla_preferences",
+            "linha": 60
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "public.family_acessos",
+            "linha": 64
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0084_trial_legado_elegivel.sql",
+      "bytes": 16583,
+      "sha256": "e76ac73de04da53cae4467965b6d42bddcdf399627afc8bf6755a4d16736fe54",
+      "prefixo": "0084",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.trial_legado_elegivel",
+            "linha": 36
+          }
+        ],
+        "criaFuncao": [
+          {
+            "identificador": "public.iniciar_trial_se_apto",
+            "linha": 194
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.trial_legado_elegivel",
+            "linha": 62
+          },
+          {
+            "identificador": "public.subscription_accesses",
+            "linha": 316
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "public.trial_legado_elegivel",
+            "linha": 271
+          },
+          {
+            "identificador": "public.subscription_accesses",
+            "linha": 281
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0086_bia_pressupoe_ausencia.sql",
+      "bytes": 4019,
+      "sha256": "57a27c70e255b5aff6165f15264dd9ca515055363fb5cbd17565b3148a3b401e",
+      "prefixo": "0086",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0088_fiscal_alertas.sql",
+      "bytes": 1164,
+      "sha256": "1ad92905aada48229867d2db8bd7917939b3ca41fd0ec79d15d6a4afe069860a",
+      "prefixo": "0088",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.fiscal_alertas",
+            "linha": 4
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0089_pos_neurodesenvolvimento_cirurgica.sql",
+      "bytes": 12820,
+      "sha256": "f22be72a9d10e7cd74f5cecaa2611bb6af83426d5e5790dbf8ffa9817ffddb52",
+      "prefixo": "0089",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.boas_praticas",
+            "linha": 13
+          },
+          {
+            "identificador": "public.boas_praticas",
+            "linha": 166
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "public.boas_praticas",
+            "linha": 67
+          },
+          {
+            "identificador": "public.boas_praticas",
+            "linha": 118
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0090_aprofundamento_contextual_whatsapp.sql",
+      "bytes": 4416,
+      "sha256": "8e26b56397bb646c9bcb4974c8dd8b2b57b2f06e42c027b340e2120fa58c5774",
+      "prefixo": "0090",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.ayla_aprofundamento_ofertas",
+            "linha": 6
+          }
+        ],
+        "criaFuncao": [
+          {
+            "identificador": "public.reivindicar_aprofundamento_ayla",
+            "linha": 68
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "public.ayla_aprofundamento_ofertas",
+            "linha": 87
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0091_aprofundamento_service_role_grant.sql",
+      "bytes": 361,
+      "sha256": "52e363de3ace7fa0ffd344c38cbc480e27126285926bfefb19c1e515dceb00fa",
+      "prefixo": "0091",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0092_aprofundamento_ambos_e_turno.sql",
+      "bytes": 2498,
+      "sha256": "30e8c656ab9521adc0bb56511dae173b18cb76f97e247848de887dfcfbf934a7",
+      "prefixo": "0092",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [
+          {
+            "identificador": "public.reivindicar_aprofundamento_ayla",
+            "linha": 21
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "public.ayla_messages",
+            "linha": 41
+          },
+          {
+            "identificador": "public.ayla_aprofundamento_ofertas",
+            "linha": 48
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0093_historia_objetivo_whatsapp.sql",
+      "bytes": 4977,
+      "sha256": "945ed7367a560c189822499b547427ee63da61867f1ed389a9f5ff736988ab06",
+      "prefixo": "0093",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.ayla_historia_objetivo_ofertas",
+            "linha": 7
+          }
+        ],
+        "criaFuncao": [
+          {
+            "identificador": "public.reivindicar_objetivo_historia_ayla",
+            "linha": 76
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "public.ayla_messages",
+            "linha": 97
+          },
+          {
+            "identificador": "public.ayla_historia_objetivo_ofertas",
+            "linha": 104
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0094_ludico_intencoes_whatsapp.sql",
+      "bytes": 2393,
+      "sha256": "941726b4117af0829524d5a01a220fc28ad173dda129ba2a803f389444f77441",
+      "prefixo": "0094",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.ludico_intencoes",
+            "linha": 7
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": false,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0096_black_friday_2026.sql",
+      "bytes": 13300,
+      "sha256": "40fe4997c658afac6e3f63747b53f24f73787ff7fe8a9eee190ec6c48d63a692",
+      "prefixo": "0096",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.black_friday_2026_participacoes",
+            "linha": 13
+          },
+          {
+            "identificador": "public.black_friday_2026_auditoria",
+            "linha": 49
+          }
+        ],
+        "criaFuncao": [
+          {
+            "identificador": "public.bf2026_fim_oferta_exclusivo",
+            "linha": 61
+          },
+          {
+            "identificador": "public.bf2026_proteger_trial",
+            "linha": 77
+          },
+          {
+            "identificador": "public.ativar_meu_trial_black_friday_2026",
+            "linha": 136
+          },
+          {
+            "identificador": "public.minha_oferta_black_friday_2026",
+            "linha": 191
+          },
+          {
+            "identificador": "public.registrar_meu_checkout_black_friday_2026",
+            "linha": 210
+          },
+          {
+            "identificador": "public.ativar_black_friday_2026",
+            "linha": 253
+          },
+          {
+            "identificador": "public.pausar_black_friday_2026",
+            "linha": 321
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.configuracao_geral",
+            "linha": 8
+          },
+          {
+            "identificador": "public.black_friday_2026_participacoes",
+            "linha": 120
+          },
+          {
+            "identificador": "public.black_friday_2026_participacoes",
+            "linha": 293
+          },
+          {
+            "identificador": "public.configuracao_geral",
+            "linha": 307
+          },
+          {
+            "identificador": "public.black_friday_2026_auditoria",
+            "linha": 311
+          },
+          {
+            "identificador": "public.black_friday_2026_auditoria",
+            "linha": 339
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "on",
+            "linha": 42
+          },
+          {
+            "identificador": "of",
+            "linha": 132
+          },
+          {
+            "identificador": "public.subscription_accesses",
+            "linha": 176
+          },
+          {
+            "identificador": "public.black_friday_2026_participacoes",
+            "linha": 236
+          },
+          {
+            "identificador": "public.subscription_accesses",
+            "linha": 302
+          },
+          {
+            "identificador": "set",
+            "linha": 309
+          },
+          {
+            "identificador": "public.configuracao_geral",
+            "linha": 337
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0097_aceites_e_marketing.sql",
+      "bytes": 7400,
+      "sha256": "67ade3e52c051216abe4cb43b2bc26f943f68ce195b05dba83dced3ee89298dd",
+      "prefixo": "0097",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.aceites_documentos",
+            "linha": 11
+          },
+          {
+            "identificador": "public.exclusao_conta_solicitacoes",
+            "linha": 50
+          }
+        ],
+        "criaFuncao": [
+          {
+            "identificador": "public.registrar_meus_aceites_kolo",
+            "linha": 77
+          },
+          {
+            "identificador": "public.alterar_meu_consentimento_marketing",
+            "linha": 135
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [
+          {
+            "identificador": "public.aceites_documentos",
+            "linha": 108
+          },
+          {
+            "identificador": "public.aceites_documentos",
+            "linha": 115
+          },
+          {
+            "identificador": "public.categorias_optout",
+            "linha": 123
+          },
+          {
+            "identificador": "public.categorias_optout",
+            "linha": 160
+          },
+          {
+            "identificador": "public.aceites_documentos",
+            "linha": 165
+          }
+        ],
+        "atualiza": [
+          {
+            "identificador": "using",
+            "linha": 73
+          },
+          {
+            "identificador": "on",
+            "linha": 75
+          },
+          {
+            "identificador": "public.family_accounts",
+            "linha": 95
+          },
+          {
+            "identificador": "public.family_accounts",
+            "linha": 150
+          }
+        ],
+        "excluiDe": [
+          {
+            "identificador": "public.categorias_optout",
+            "linha": 120
+          },
+          {
+            "identificador": "public.categorias_optout",
+            "linha": 157
+          }
+        ],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0100_bloquear_checkout_duplicado_bf2026.sql",
+      "bytes": 1900,
+      "sha256": "239346c340e9a1a95cf64cced2655fe93b2513a13b631ceab6f4e33c574e5443",
+      "prefixo": "0100",
+      "ocorrencias": {
+        "criaTabela": [],
+        "criaFuncao": [
+          {
+            "identificador": "public.registrar_meu_checkout_black_friday_2026",
+            "linha": 4
+          }
+        ],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "public.black_friday_2026_participacoes",
+            "linha": 30
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/0101_demonstracao_ayla.sql",
+      "bytes": 4376,
+      "sha256": "cc1900c132a1f4a1214e284df24b1d87dac50e44ab9285a597e096d4f7753cfe",
+      "prefixo": "0101",
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.demonstracoes_ayla",
+            "linha": 34
+          },
+          {
+            "identificador": "public.demonstracao_mensagens",
+            "linha": 75
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "on",
+            "linha": 91
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    },
+    {
+      "arquivo": "supabase/migrations/APLICAR_LUDICO_0039_0040_0041.sql",
+      "bytes": 8923,
+      "sha256": "dcbff2e3b11369ca2fd64520f684aa24a9b69271dbf9f30aae0d1cf3b1704262",
+      "prefixo": null,
+      "ocorrencias": {
+        "criaTabela": [
+          {
+            "identificador": "public.rotinas",
+            "linha": 18
+          },
+          {
+            "identificador": "public.rotina_tarefas",
+            "linha": 39
+          },
+          {
+            "identificador": "public.desenhos",
+            "linha": 97
+          },
+          {
+            "identificador": "public.meditacoes",
+            "linha": 128
+          }
+        ],
+        "criaFuncao": [],
+        "criaExtensao": [],
+        "insereEm": [],
+        "atualiza": [
+          {
+            "identificador": "on",
+            "linha": 58
+          },
+          {
+            "identificador": "using",
+            "linha": 69
+          },
+          {
+            "identificador": "using",
+            "linha": 86
+          },
+          {
+            "identificador": "using",
+            "linha": 120
+          },
+          {
+            "identificador": "using",
+            "linha": 150
+          }
+        ],
+        "excluiDe": [],
+        "agendaCron": [],
+        "requisicaoExterna": [],
+        "alteraSistema": []
+      },
+      "sinaisParaRevisao": {
+        "emailsNoArquivo": 0,
+        "urlsNoArquivo": 0,
+        "escritaDados": true,
+        "potencialIntegracaoExterna": false
+      }
+    }
+  ]
+}

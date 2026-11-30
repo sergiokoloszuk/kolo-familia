@@ -3,6 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { familiasInternas } from "./internos";
 import { idadeAnos } from "@/lib/idade";
 import { localizacaoWhatsapp } from "@/lib/geo/telefone-uf";
+import { MARCADOR_V51 } from "@/lib/plano-v51/contrato";
 
 /**
  * Dashboard 3 — Público. "Quem estamos atingindo?": perfil dos filhos, laudo,
@@ -16,6 +17,7 @@ const MS_DIA = 86_400_000;
 export type Rank = { label: string; n: number };
 
 export type PublicoData = {
+  planosV51: { planos: number; familias: number } | null;
   totalFamilias: number;
   totalFilhos: number;
   perfilFilho: Rank[];
@@ -75,7 +77,19 @@ function bump(c: Map<string, number>, k: string, by = 1) {
   c.set(k, (c.get(k) ?? 0) + by);
 }
 
-export async function carregarPublico(admin: SupabaseClient): Promise<PublicoData> {
+async function familiasComPlano(admin: SupabaseClient, desde: string) {
+  const contagens = new Map<string, number>();
+  for (let offset = 0; ; offset += 500) {
+    const { data, error } = await admin.from("planos").select("family_account_id")
+      .contains("secoes", JSON.stringify([{ tipo: MARCADOR_V51 }])).gte("created_at", desde)
+      .order("id").range(offset, offset + 499);
+    if (error || !data) return null;
+    for (const row of data) bump(contagens, row.family_account_id);
+    if (data.length < 500) return contagens;
+  }
+}
+
+export async function carregarPublico(admin: SupabaseClient, incluirTestes = false): Promise<PublicoData> {
   const desde90 = new Date(Date.now() - 90 * MS_DIA).toISOString();
 
   const [
@@ -85,6 +99,7 @@ export async function carregarPublico(admin: SupabaseClient): Promise<PublicoDat
     { data: subs },
     { data: diarios },
     internas,
+    porFamilia,
   ] = await Promise.all([
     admin.from("family_accounts").select("id, whatsapp_e164, utm_source"),
     admin
@@ -100,12 +115,17 @@ export async function carregarPublico(admin: SupabaseClient): Promise<PublicoDat
       .select("family_account_id, desafio_area")
       .not("desafio_area", "is", null)
       .gte("created_at", desde90),
-    familiasInternas(admin),
+    incluirTestes ? Promise.resolve(new Set<string>()) : familiasInternas(admin),
+    familiasComPlano(admin, desde90),
   ]);
 
   const real = (fid: string | null | undefined): fid is string => !!fid && !internas.has(fid);
 
   const fams = (accounts ?? []).filter((a) => real(a.id as string));
+  const planosV51 = porFamilia ? { planos: 0, familias: 0 } : null;
+  if (porFamilia && planosV51) for (const [id, n] of porFamilia) {
+    if (real(id)) { planosV51.planos += n; planosV51.familias++; }
+  }
   const origemDe = (utm: string | null | undefined): string => {
     if (!utm) return "Direto";
     return ORIGEM_LABEL[utm.toLowerCase()] ?? "Outras origens";
@@ -211,6 +231,7 @@ export async function carregarPublico(admin: SupabaseClient): Promise<PublicoDat
   }
 
   return {
+    planosV51,
     totalFamilias: fams.length,
     totalFilhos,
     perfilFilho: rank(perfilC),

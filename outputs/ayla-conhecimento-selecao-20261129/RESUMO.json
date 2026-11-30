@@ -1,0 +1,664 @@
+{
+  "tipo": "laboratorio_local_sem_modelo_sem_banco_real",
+  "estimadorTokens": "ceil(blocoBoasPraticas.length/4), mesmo estimador e casos A/B; não uso faturado",
+  "oraculos": "Congelados antes da execução; 11casos×3idades×2limites×2corpora",
+  "n": 132,
+  "comparacoes": 66,
+  "idsDiferentes": 0,
+  "versoes": [
+    {
+      "versao": "A",
+      "n": 66,
+      "selecaoPassou": 24,
+      "projecaoPassou": 58,
+      "ambosPassaram": 18,
+      "queries": 132,
+      "escritas": 0,
+      "falhasConsulta": 0,
+      "latenciaRecuperacaoMs": {
+        "p50": 0.1856999999999971,
+        "p95": 0.4055999999999358
+      },
+      "latenciaProjecaoMs": {
+        "p50": 0.005700000000047112,
+        "p95": 0.013599999999996726
+      }
+    },
+    {
+      "versao": "B",
+      "n": 66,
+      "selecaoPassou": 24,
+      "projecaoPassou": 64,
+      "ambosPassaram": 24,
+      "queries": 132,
+      "escritas": 0,
+      "falhasConsulta": 0,
+      "latenciaRecuperacaoMs": {
+        "p50": 0.18589999999994689,
+        "p95": 0.45640000000003056
+      },
+      "latenciaProjecaoMs": {
+        "p50": 0.005300000000033833,
+        "p95": 0.019000000000005457
+      }
+    }
+  ],
+  "acima10pct": [
+    {
+      "caso": "G01",
+      "idade": "14-exata",
+      "limite": 2,
+      "idsA": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsB": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsMudaram": false,
+      "tokensA": 600,
+      "tokensB": 669,
+      "crescimentoPct": 11.5,
+      "msA": 0.3059000000000651,
+      "msB": 0.23939999999993233,
+      "selecaoA": "FALHOU",
+      "selecaoB": "FALHOU",
+      "projecaoA": "PASSOU",
+      "projecaoB": "PASSOU"
+    },
+    {
+      "caso": "G01",
+      "idade": "5-aproximada",
+      "limite": 2,
+      "idsA": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsB": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsMudaram": false,
+      "tokensA": 600,
+      "tokensB": 669,
+      "crescimentoPct": 11.5,
+      "msA": 4.35469999999998,
+      "msB": 0.45640000000003056,
+      "selecaoA": "FALHOU",
+      "selecaoB": "FALHOU",
+      "projecaoA": "PASSOU",
+      "projecaoB": "PASSOU"
+    },
+    {
+      "caso": "G01",
+      "idade": "ausente",
+      "limite": 2,
+      "idsA": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsB": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsMudaram": false,
+      "tokensA": 600,
+      "tokensB": 669,
+      "crescimentoPct": 11.5,
+      "msA": 0.30599999999992633,
+      "msB": 0.5797000000000025,
+      "selecaoA": "FALHOU",
+      "selecaoB": "FALHOU",
+      "projecaoA": "PASSOU",
+      "projecaoB": "PASSOU"
+    },
+    {
+      "caso": "G02a",
+      "idade": "14-exata",
+      "limite": 3,
+      "idsA": [
+        "709924d0-0d63-4c10-b513-258636ec01f7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsB": [
+        "709924d0-0d63-4c10-b513-258636ec01f7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsMudaram": false,
+      "tokensA": 722,
+      "tokensB": 813,
+      "crescimentoPct": 12.603878116343491,
+      "msA": 0.21640000000002146,
+      "msB": 0.21310000000005402,
+      "selecaoA": "FALHOU",
+      "selecaoB": "FALHOU",
+      "projecaoA": "PASSOU",
+      "projecaoB": "PASSOU"
+    },
+    {
+      "caso": "G02a",
+      "idade": "5-aproximada",
+      "limite": 3,
+      "idsA": [
+        "709924d0-0d63-4c10-b513-258636ec01f7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsB": [
+        "709924d0-0d63-4c10-b513-258636ec01f7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsMudaram": false,
+      "tokensA": 722,
+      "tokensB": 813,
+      "crescimentoPct": 12.603878116343491,
+      "msA": 0.2699000000000069,
+      "msB": 0.2965000000000373,
+      "selecaoA": "FALHOU",
+      "selecaoB": "FALHOU",
+      "projecaoA": "PASSOU",
+      "projecaoB": "PASSOU"
+    },
+    {
+      "caso": "G02a",
+      "idade": "ausente",
+      "limite": 3,
+      "idsA": [
+        "709924d0-0d63-4c10-b513-258636ec01f7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsB": [
+        "709924d0-0d63-4c10-b513-258636ec01f7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsMudaram": false,
+      "tokensA": 722,
+      "tokensB": 813,
+      "crescimentoPct": 12.603878116343491,
+      "msA": 0.22820000000001528,
+      "msB": 0.2563999999999851,
+      "selecaoA": "FALHOU",
+      "selecaoB": "FALHOU",
+      "projecaoA": "PASSOU",
+      "projecaoB": "PASSOU"
+    },
+    {
+      "caso": "G02b",
+      "idade": "14-exata",
+      "limite": 2,
+      "idsA": [
+        "854864cc-4189-4e77-bb7e-89498ff70193",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d"
+      ],
+      "idsB": [
+        "854864cc-4189-4e77-bb7e-89498ff70193",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d"
+      ],
+      "idsMudaram": false,
+      "tokensA": 600,
+      "tokensB": 669,
+      "crescimentoPct": 11.5,
+      "msA": 0.14470000000005712,
+      "msB": 0.15150000000005548,
+      "selecaoA": "PASSOU",
+      "selecaoB": "PASSOU",
+      "projecaoA": "PASSOU",
+      "projecaoB": "PASSOU"
+    },
+    {
+      "caso": "G02b",
+      "idade": "5-aproximada",
+      "limite": 2,
+      "idsA": [
+        "854864cc-4189-4e77-bb7e-89498ff70193",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d"
+      ],
+      "idsB": [
+        "854864cc-4189-4e77-bb7e-89498ff70193",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d"
+      ],
+      "idsMudaram": false,
+      "tokensA": 600,
+      "tokensB": 669,
+      "crescimentoPct": 11.5,
+      "msA": 0.13459999999997763,
+      "msB": 0.18589999999994689,
+      "selecaoA": "PASSOU",
+      "selecaoB": "PASSOU",
+      "projecaoA": "PASSOU",
+      "projecaoB": "PASSOU"
+    },
+    {
+      "caso": "G02b",
+      "idade": "ausente",
+      "limite": 2,
+      "idsA": [
+        "854864cc-4189-4e77-bb7e-89498ff70193",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d"
+      ],
+      "idsB": [
+        "854864cc-4189-4e77-bb7e-89498ff70193",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d"
+      ],
+      "idsMudaram": false,
+      "tokensA": 600,
+      "tokensB": 669,
+      "crescimentoPct": 11.5,
+      "msA": 0.14440000000001874,
+      "msB": 0.17780000000004748,
+      "selecaoA": "PASSOU",
+      "selecaoB": "PASSOU",
+      "projecaoA": "PASSOU",
+      "projecaoB": "PASSOU"
+    },
+    {
+      "caso": "G03",
+      "idade": "14-exata",
+      "limite": 3,
+      "idsA": [
+        "709924d0-0d63-4c10-b513-258636ec01f7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsB": [
+        "709924d0-0d63-4c10-b513-258636ec01f7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsMudaram": false,
+      "tokensA": 722,
+      "tokensB": 813,
+      "crescimentoPct": 12.603878116343491,
+      "msA": 0.20659999999998035,
+      "msB": 0.26169999999990523,
+      "selecaoA": "FALHOU",
+      "selecaoB": "FALHOU",
+      "projecaoA": "PASSOU",
+      "projecaoB": "PASSOU"
+    },
+    {
+      "caso": "G03",
+      "idade": "5-aproximada",
+      "limite": 3,
+      "idsA": [
+        "709924d0-0d63-4c10-b513-258636ec01f7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsB": [
+        "709924d0-0d63-4c10-b513-258636ec01f7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsMudaram": false,
+      "tokensA": 722,
+      "tokensB": 813,
+      "crescimentoPct": 12.603878116343491,
+      "msA": 0.21079999999994925,
+      "msB": 0.2362999999999147,
+      "selecaoA": "FALHOU",
+      "selecaoB": "FALHOU",
+      "projecaoA": "PASSOU",
+      "projecaoB": "PASSOU"
+    },
+    {
+      "caso": "G03",
+      "idade": "ausente",
+      "limite": 3,
+      "idsA": [
+        "709924d0-0d63-4c10-b513-258636ec01f7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsB": [
+        "709924d0-0d63-4c10-b513-258636ec01f7",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsMudaram": false,
+      "tokensA": 722,
+      "tokensB": 813,
+      "crescimentoPct": 12.603878116343491,
+      "msA": 0.20929999999998472,
+      "msB": 1.658800000000042,
+      "selecaoA": "FALHOU",
+      "selecaoB": "FALHOU",
+      "projecaoA": "PASSOU",
+      "projecaoB": "PASSOU"
+    },
+    {
+      "caso": "G04",
+      "idade": "14-exata",
+      "limite": 2,
+      "idsA": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsB": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsMudaram": false,
+      "tokensA": 600,
+      "tokensB": 669,
+      "crescimentoPct": 11.5,
+      "msA": 0.13040000000000873,
+      "msB": 0.1532999999999447,
+      "selecaoA": "FALHOU",
+      "selecaoB": "FALHOU",
+      "projecaoA": "PASSOU",
+      "projecaoB": "PASSOU"
+    },
+    {
+      "caso": "G04",
+      "idade": "5-aproximada",
+      "limite": 2,
+      "idsA": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsB": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsMudaram": false,
+      "tokensA": 600,
+      "tokensB": 669,
+      "crescimentoPct": 11.5,
+      "msA": 0.21240000000000236,
+      "msB": 0.1897999999999911,
+      "selecaoA": "FALHOU",
+      "selecaoB": "FALHOU",
+      "projecaoA": "PASSOU",
+      "projecaoB": "PASSOU"
+    },
+    {
+      "caso": "G04",
+      "idade": "ausente",
+      "limite": 2,
+      "idsA": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsB": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsMudaram": false,
+      "tokensA": 600,
+      "tokensB": 669,
+      "crescimentoPct": 11.5,
+      "msA": 0.12930000000005748,
+      "msB": 0.15429999999992106,
+      "selecaoA": "FALHOU",
+      "selecaoB": "FALHOU",
+      "projecaoA": "PASSOU",
+      "projecaoB": "PASSOU"
+    },
+    {
+      "caso": "G05",
+      "idade": "14-exata",
+      "limite": 2,
+      "idsA": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsB": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsMudaram": false,
+      "tokensA": 600,
+      "tokensB": 669,
+      "crescimentoPct": 11.5,
+      "msA": 0.3270999999999731,
+      "msB": 0.1956000000000131,
+      "selecaoA": "PASSOU",
+      "selecaoB": "PASSOU",
+      "projecaoA": "PASSOU",
+      "projecaoB": "PASSOU"
+    },
+    {
+      "caso": "G05",
+      "idade": "5-aproximada",
+      "limite": 2,
+      "idsA": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsB": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsMudaram": false,
+      "tokensA": 600,
+      "tokensB": 669,
+      "crescimentoPct": 11.5,
+      "msA": 0.3512000000000626,
+      "msB": 0.2438999999999396,
+      "selecaoA": "PASSOU",
+      "selecaoB": "PASSOU",
+      "projecaoA": "PASSOU",
+      "projecaoB": "PASSOU"
+    },
+    {
+      "caso": "G05",
+      "idade": "ausente",
+      "limite": 2,
+      "idsA": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsB": [
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "854864cc-4189-4e77-bb7e-89498ff70193"
+      ],
+      "idsMudaram": false,
+      "tokensA": 600,
+      "tokensB": 669,
+      "crescimentoPct": 11.5,
+      "msA": 0.19190000000003238,
+      "msB": 0.19839999999999236,
+      "selecaoA": "PASSOU",
+      "selecaoB": "PASSOU",
+      "projecaoA": "PASSOU",
+      "projecaoB": "PASSOU"
+    }
+  ],
+  "maxCrescimentoPct": 12.603878116343491,
+  "casos": [
+    {
+      "caso": "G01",
+      "porVersao": [
+        {
+          "versao": "A",
+          "n": 6,
+          "selecao": 0,
+          "projecao": 6
+        },
+        {
+          "versao": "B",
+          "n": 6,
+          "selecao": 0,
+          "projecao": 6
+        }
+      ]
+    },
+    {
+      "caso": "G02a",
+      "porVersao": [
+        {
+          "versao": "A",
+          "n": 6,
+          "selecao": 0,
+          "projecao": 6
+        },
+        {
+          "versao": "B",
+          "n": 6,
+          "selecao": 0,
+          "projecao": 6
+        }
+      ]
+    },
+    {
+      "caso": "G02b",
+      "porVersao": [
+        {
+          "versao": "A",
+          "n": 6,
+          "selecao": 3,
+          "projecao": 6
+        },
+        {
+          "versao": "B",
+          "n": 6,
+          "selecao": 3,
+          "projecao": 6
+        }
+      ]
+    },
+    {
+      "caso": "G03",
+      "porVersao": [
+        {
+          "versao": "A",
+          "n": 6,
+          "selecao": 0,
+          "projecao": 6
+        },
+        {
+          "versao": "B",
+          "n": 6,
+          "selecao": 0,
+          "projecao": 6
+        }
+      ]
+    },
+    {
+      "caso": "G04",
+      "porVersao": [
+        {
+          "versao": "A",
+          "n": 6,
+          "selecao": 0,
+          "projecao": 6
+        },
+        {
+          "versao": "B",
+          "n": 6,
+          "selecao": 0,
+          "projecao": 6
+        }
+      ]
+    },
+    {
+      "caso": "G05",
+      "porVersao": [
+        {
+          "versao": "A",
+          "n": 6,
+          "selecao": 3,
+          "projecao": 6
+        },
+        {
+          "versao": "B",
+          "n": 6,
+          "selecao": 3,
+          "projecao": 6
+        }
+      ]
+    },
+    {
+      "caso": "N01",
+      "porVersao": [
+        {
+          "versao": "A",
+          "n": 6,
+          "selecao": 0,
+          "projecao": 6
+        },
+        {
+          "versao": "B",
+          "n": 6,
+          "selecao": 0,
+          "projecao": 6
+        }
+      ]
+    },
+    {
+      "caso": "P01",
+      "porVersao": [
+        {
+          "versao": "A",
+          "n": 6,
+          "selecao": 0,
+          "projecao": 4
+        },
+        {
+          "versao": "B",
+          "n": 6,
+          "selecao": 0,
+          "projecao": 4
+        }
+      ]
+    },
+    {
+      "caso": "P02",
+      "porVersao": [
+        {
+          "versao": "A",
+          "n": 6,
+          "selecao": 6,
+          "projecao": 6
+        },
+        {
+          "versao": "B",
+          "n": 6,
+          "selecao": 6,
+          "projecao": 6
+        }
+      ]
+    },
+    {
+      "caso": "R01",
+      "porVersao": [
+        {
+          "versao": "A",
+          "n": 6,
+          "selecao": 6,
+          "projecao": 0
+        },
+        {
+          "versao": "B",
+          "n": 6,
+          "selecao": 6,
+          "projecao": 6
+        }
+      ]
+    },
+    {
+      "caso": "R02",
+      "porVersao": [
+        {
+          "versao": "A",
+          "n": 6,
+          "selecao": 6,
+          "projecao": 6
+        },
+        {
+          "versao": "B",
+          "n": 6,
+          "selecao": 6,
+          "projecao": 6
+        }
+      ]
+    }
+  ]
+}

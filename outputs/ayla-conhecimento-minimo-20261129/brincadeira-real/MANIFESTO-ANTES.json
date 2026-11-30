@@ -1,0 +1,31 @@
+{
+  "fontes": [
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-conhecimentos-v01-20261126/Kolo Família/data/import/pacote-ayla-v01/PACOTE-RECEBIDO.json",
+      "sha256": "5ba282bf45c242026618ac3a355d15f0db9c4c55de941e849984d1658486f410"
+    },
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-conhecimentos-v01-20261126/Kolo Família/data/import/pacote-ayla-v01/MAPEAMENTO-78.json",
+      "sha256": "1eeee0823ab3671fc8f759ef75a28f6702406e973d17aa33ce4bd7f952daedb4"
+    },
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-conhecimentos-v01-20261126/Kolo Família/data/import/pacote-ayla-v01/BASELINE-BPS.json",
+      "sha256": "2527f1306110180492c5e47f1e68e0f35e614d8d0eefdf90ea3a608c2dcb4f85"
+    },
+    {
+      "path": "outputs/ayla-conhecimento-minimo-20261129/brincadeira-real/BP-ANTES.json",
+      "sha256": "1cff2acbe38599b1d337dbd899ed8ac1c29b4d2136f27e5e63ab5dd7647ba5df"
+    },
+    {
+      "path": "outputs/ayla-conhecimento-minimo-20261129/brincadeira-real/BP-CANDIDATA.json",
+      "sha256": "857442b671c724f33f1d5617042589685598e3b253420025df02904dc338a0f3"
+    },
+    {
+      "path": "outputs/ayla-conhecimento-minimo-20261129/brincadeira-real/ORACULOS.json",
+      "sha256": "eeab54a357db67b2fc7f767bb6b14a83cc22cc318969b9c9be714e982221f324"
+    }
+  ],
+  "textoDoLivroIntegral": false,
+  "escritaReal": 0,
+  "modeloReal": 0
+}

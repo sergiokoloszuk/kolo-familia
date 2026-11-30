@@ -1,0 +1,84 @@
+{
+  "branch": "codex/ayla-b03-coerencia-20261127",
+  "sha": "d87e969a818a0b974f5783329eb7b22d17ea371f",
+  "nota": "WIP preservado; hashes dos bytes efetivos. False em igualAoCongelamento do resultado bruto para os dois módulos diagnósticos significa ausência no manifesto17, não divergência.",
+  "fontes": [
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/conducao/escopo.ts",
+      "sha256": "e6b75a41c72cdc1a7c1daab8737997c866f4a040e6f7127cd9121d7c761e79d5",
+      "inalterado": true,
+      "sha256Central": "e6b75a41c72cdc1a7c1daab8737997c866f4a040e6f7127cd9121d7c761e79d5",
+      "estado": "CONFERE_COM_CONGELAMENTO"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/conducao/continuidade.ts",
+      "sha256": "2cb8f0fc72275ec8fe6dceb04ca3326cafff38baeb9ef334186fb54df61500cb",
+      "inalterado": true,
+      "sha256Central": "2cb8f0fc72275ec8fe6dceb04ca3326cafff38baeb9ef334186fb54df61500cb",
+      "estado": "CONFERE_COM_CONGELAMENTO"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/conducao/deteccao-clinica.ts",
+      "sha256": "0709164f766d5f3f6d5ec1af124cf28adfd57f09fe44a7c71f281ab6aaf81197",
+      "inalterado": true,
+      "sha256Central": "0709164f766d5f3f6d5ec1af124cf28adfd57f09fe44a7c71f281ab6aaf81197",
+      "estado": "CONFERE_COM_CONGELAMENTO"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/conducao/deteccao-diagnostico.ts",
+      "sha256": "584535af0d3567a40cbdfae3ea75f54af2eb389e30da5dae4bb50a4d79aa2cc2",
+      "inalterado": true,
+      "sha256Central": null,
+      "estado": "NAO_CONSTAVA_NO_MANIFESTO17_FIXADO_NESTA_RODADA"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/conducao/recuperacao-clinica.ts",
+      "sha256": "d07b70ec22678cda1b955c71045b7391d093ac01aef936c804bee1dbdb976169",
+      "inalterado": true,
+      "sha256Central": "d07b70ec22678cda1b955c71045b7391d093ac01aef936c804bee1dbdb976169",
+      "estado": "CONFERE_COM_CONGELAMENTO"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/conducao/recuperacao-diagnostico.ts",
+      "sha256": "33abecde16e2afb1cda00a8d7559666af6d03153f1da46de82142a5557fc05d1",
+      "inalterado": true,
+      "sha256Central": null,
+      "estado": "NAO_CONSTAVA_NO_MANIFESTO17_FIXADO_NESTA_RODADA"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/conducao/fronteiras.ts",
+      "sha256": "33069fd8d527db465b308b7c929d937e6cf16db1232787a5a056db3b4fe3dec8",
+      "inalterado": true,
+      "sha256Central": "33069fd8d527db465b308b7c929d937e6cf16db1232787a5a056db3b4fe3dec8",
+      "estado": "CONFERE_COM_CONGELAMENTO"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/ayla/experimental.ts",
+      "sha256": "dcdeeb8662f5b7e5df5fc86a0b2c161a4436e97b7ab1d80080604833698f45c2",
+      "inalterado": "Somente leitura; sem baseline próprio anterior, confere com manifesto central quando presente.",
+      "sha256Central": "dcdeeb8662f5b7e5df5fc86a0b2c161a4436e97b7ab1d80080604833698f45c2",
+      "estado": "CONFERE_COM_CONGELAMENTO"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/ayla/orchestrator.ts",
+      "sha256": "5dc921fc38d1a0f333f01f14b65cb604152256440c7c52b7f4cd84a74458a602",
+      "inalterado": "Somente leitura; sem baseline próprio anterior, confere com manifesto central quando presente.",
+      "sha256Central": null,
+      "estado": "NAO_CONSTAVA_NO_MANIFESTO17_FIXADO_NESTA_RODADA"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/ia/context.ts",
+      "sha256": "1cc9b6c76aa6effdc517fd966cab46928c07d42e3d3537243ca9bcef8310a6cf",
+      "inalterado": "Somente leitura; sem baseline próprio anterior, confere com manifesto central quando presente.",
+      "sha256Central": "1cc9b6c76aa6effdc517fd966cab46928c07d42e3d3537243ca9bcef8310a6cf",
+      "estado": "CONFERE_COM_CONGELAMENTO"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/app/api/conversar/stream/route.ts",
+      "sha256": "43c968f129275fb6e211e27ef0b5650075740c2b7af8da24bba50369bc77071d",
+      "inalterado": "Somente leitura; sem baseline próprio anterior, confere com manifesto central quando presente.",
+      "sha256Central": "43c968f129275fb6e211e27ef0b5650075740c2b7af8da24bba50369bc77071d",
+      "estado": "CONFERE_COM_CONGELAMENTO"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "base": "d87e969a818a0b974f5783329eb7b22d17ea371f",
+  "estado": "APLICADO_LOCALMENTE_NAO_TESTADO",
+  "arquivos": [
+    {
+      "rel": "apps/web/src/lib/conducao/diretrizes.ts",
+      "shaAntes": "c1a8d9b5a487bc3e6e883abf2c8ece3b359a371fdaafb10dbed213d92c5b47fb",
+      "shaDepois": "9ca33a6635deec146ec85bb42e25ff6784a52d46abd316b59fa5e0a148b93dbd"
+    },
+    {
+      "rel": "apps/web/src/lib/ayla/experimental.ts",
+      "shaAntes": "dcdeeb8662f5b7e5df5fc86a0b2c161a4436e97b7ab1d80080604833698f45c2",
+      "shaDepois": "8af81c105b728b99cca48160c6fd67d35083f8ee45d46592cdbf8c69d85dbb22"
+    },
+    {
+      "rel": "apps/web/src/lib/ia/prompt.ts",
+      "shaAntes": "a63f87ffd6b2348e29bc823f4a21f8a6d2f29e633dfce7632234cf6c767a3a2c",
+      "shaDepois": "4d3a8803cf36eef18de3c0850bf096d744d80aa6d2d7901509f393748795651a"
+    },
+    {
+      "rel": "apps/web/src/lib/conhecimento/recuperar.ts",
+      "shaAntes": "6ff661b2783a952471e28742124d212eef73d87291c9a9ed091813d1a7d21c81",
+      "shaDepois": "15a9c33d1ee46593fb883741f5382594302aea63a922368f449756269c97e027"
+    },
+    {
+      "rel": "apps/web/src/lib/conhecimento/fato.ts",
+      "shaAntes": "068a5bc5f53ee01131a666a39e9d5bb8dcc1d2abf7da0e0ff2b54951f5a62696",
+      "shaDepois": "ae3e49f555f12bcbd2f296f6843ee038d2b272b9352f73d992f4fd3fd298ef0d"
+    },
+    {
+      "rel": "apps/web/src/lib/conhecimento/extrair.ts",
+      "shaAntes": "687291cdd4ba0fdececb162487a98fc3fe2020ebd81982f5472b7d1407e447bb",
+      "shaDepois": "d6422426a62cb549950df0b4cff522f31ed7cf84aedd2807d4bb5f5575445828"
+    }
+  ]
+}

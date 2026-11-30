@@ -128,6 +128,8 @@ import {
   respostaOrientouEmergencia,
   riscoEhAtual,
   segurancaFoiEncaminhada,
+  encaminhamentoRiscoAtual,
+  perguntaSobreEmergenciaAtual,
 } from "./estado-seguranca";
 import { primeiroNomeConfiavel, primeiroNomeCriancaConfiavel } from "./crianca-nome";
 import { criarOuReusarIntencaoLudico } from "@/lib/ludico/intencao";
@@ -2767,6 +2769,33 @@ async function processInboundInterno(
     }
   }
   marco(rastro, "persistencia_inbound_fim");
+
+  // Risco ATUAL inequívoco não espera lote, clique pendente ou gerador.
+  // Padrão/passado/negação não são emergência; incerteza recebe só a pergunta
+  // discriminativa compartilhada. Não atribuir o relato a um primeiro filho.
+  const encaminhamentoAtual = encaminhamentoRiscoAtual(inbound.texto);
+  const perguntaRiscoAtual = encaminhamentoAtual ? null : perguntaSobreEmergenciaAtual(inbound.texto);
+  const textoTriagemAtual = encaminhamentoAtual ?? perguntaRiscoAtual;
+  if (textoTriagemAtual) {
+    rastro.familia = family.id;
+    rastro.saida = encaminhamentoAtual ? "emergencia_atual" : "checagem_emergencia_atual";
+    const resposta = await enviarEPersistir(supabase, {
+      family_account_id: family.id,
+      membro_atipico_id: null,
+      phone: inbound.phoneE164,
+      texto: textoTriagemAtual,
+      category: "reativa",
+      tipo: encaminhamentoAtual ? "seguranca" : "clarificacao_conteudo",
+      // Encaminhamento brasileiro em português; não é cobertura internacional.
+      // Nenhum tradutor/modelo pode ficar antes desta saída operacional.
+      traduzir: false,
+      metadataMensagem: {
+        triagem_risco: { estado: encaminhamentoAtual ? "atual" : "incerto", fonte_inbound_id: inboundMessageRowId },
+      },
+      meta: { triagem_risco: encaminhamentoAtual ? "atual" : "incerto", idioma_operacional: "pt", traducao_modelo: false },
+    });
+    return { tratada: true, familia: family.id, resposta };
+  }
 
   // O clique é uma continuação explícita, não uma fala a reclassificar. Ele
   // entra depois da trava de idempotência e antes de comando/lote/decisor.
@@ -6963,6 +6992,8 @@ export async function enviarEPersistir(
      * da mãe retomar o fluxo em vez de virar assunto novo.
      */
     metadataMensagem?: Record<string, unknown>;
+    /** Texto operacional fixo da triagem não espera tradução por modelo. */
+    traduzir?: boolean;
     /** Janela segura do inbound; ausente em proativas e envios fora de turno. */
     controleTurno?: ControleTurno | null;
   },
@@ -7033,8 +7064,10 @@ export async function enviarEPersistir(
   }
 
   let texto = limparNomeAusente(params.texto);
-  const idioma = await idiomaDaFamilia(supabase, params.family_account_id);
-  if (idioma !== "pt") texto = limparNomeAusente(await traduzirProativa(texto, idioma));
+  if (params.traduzir !== false) {
+    const idioma = await idiomaDaFamilia(supabase, params.family_account_id);
+    if (idioma !== "pt") texto = limparNomeAusente(await traduzirProativa(texto, idioma));
+  }
 
   let resultado: EnvioResultado;
   let providerResp: unknown = null;

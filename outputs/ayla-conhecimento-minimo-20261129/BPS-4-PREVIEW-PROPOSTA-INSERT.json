@@ -1,0 +1,125 @@
+[
+  {
+    "id": "e1e083df-15ea-4297-9652-69530f8780e7",
+    "texto_original": "Puxar pela mão, apontar, entregar um objeto ou repetir uma frase já pode comunicar alguma coisa. Se ela repete “quer suco?” e vai até a geladeira, isso pode ser um pedido; o contexto ajuda a compreender. Você pode reconhecer o que entendeu, sem exigir que repita uma palavra. Se ainda houver dúvida, pode confirmar com o jeito de comunicação que ela usa. Compreender um pedido não obriga a atender tudo. Fala e olhar não são condições para acesso às necessidades ou à comunicação.",
+    "titulo": "Puxar pela mão, apontar ou entregar objeto já é comunicação funcional",
+    "versao_curta": "Puxar pela mão, apontar, entregar um objeto ou repetir uma frase já pode comunicar alguma coisa.",
+    "versao_conversa": "Puxar pela mão, apontar, entregar um objeto ou repetir uma frase já pode comunicar alguma coisa. Se ela repete “quer suco?” e vai até a geladeira, isso pode ser um pedido; o contexto ajuda a compreender. Você pode reconhecer o que entendeu, sem exigir que repita uma palavra. Se ainda houver dúvida, pode confirmar com o jeito de comunicação que ela usa. Compreender um pedido não obriga a atender tudo. Fala e olhar não são condições para acesso às necessidades ou à comunicação.",
+    "quando_usar": "Quando a família diz que a criança não pede, mas relata gesto, objeto, som, aproximação de palavra, script ou ecolalia com função.",
+    "erros_comuns": [
+      "dizer que a criança não se comunica quando o relato já mostra uma forma funcional",
+      "reter o item até obter fala ou contato visual",
+      "pedir várias habilidades novas de uma vez",
+      "listar fala, gesto, imagem e apontar quando o Perfil já mostra qual via está disponível",
+      "oferecer um menu de palavras genéricas em vez de escolher a palavra ligada ao pedido real"
+    ],
+    "passos_praticos": [
+      "Reconheça primeiro o significado da forma comunicativa que apareceu.",
+      "Cruze com o Perfil: se já usa palavras soltas, diga isso naturalmente e modele uma única palavra do item real; se usa gesto ou objeto, amplie a partir dessa forma.",
+      "Atenda ao pedido possível sem transformar fala ou olhar em condição para atender.",
+      "Observe qual forma a criança volta a usar espontaneamente em situação parecida."
+    ],
+    "atividades_praticas": [],
+    "crencas_adulto": "Só conta como pedido quando a criança fala ou olha para o adulto.",
+    "skills_relacionadas": [
+      "comunicacao"
+    ],
+    "tags": [
+      "comunicacao_funcional",
+      "pedir",
+      "puxa_pela_mao",
+      "apontar",
+      "entregar_objeto",
+      "aproximacao_de_palavra",
+      "ecolalia_funcional"
+    ],
+    "peso_relevancia": 0.5,
+    "faixa_etaria_min": 1,
+    "faixa_etaria_max": 18,
+    "origem": "admin",
+    "versao": 2,
+    "status": "ativo"
+  },
+  {
+    "id": "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+    "texto_original": "Quando for preciso manter um limite, clareza e presença podem andar juntas. Se a criança estiver batendo, uma possibilidade é dizer, com voz firme e sem gritar: “Não vou deixar você bater. Eu fico aqui com você.” O limite permanece; acolher não exige concordar com o pedido. A frase precisa caber na situação e na capacidade do adulto, sem afirmar uma emoção que ele não relatou.",
+    "titulo": "Limite firme + acolhimento na mesma frase",
+    "versao_curta": "Quando for preciso manter um limite, clareza e presença podem andar juntas.",
+    "versao_conversa": "Quando for preciso manter um limite, clareza e presença podem andar juntas. Se a criança estiver batendo, uma possibilidade é dizer, com voz firme e sem gritar: “Não vou deixar você bater. Eu fico aqui com você.” O limite permanece; acolher não exige concordar com o pedido. A frase precisa caber na situação e na capacidade do adulto, sem afirmar uma emoção que ele não relatou.",
+    "quando_usar": null,
+    "erros_comuns": [],
+    "passos_praticos": [],
+    "atividades_praticas": [],
+    "crencas_adulto": null,
+    "skills_relacionadas": [
+      "comportamento_e_limites",
+      "comunicacao"
+    ],
+    "tags": [
+      "limite",
+      "acolhimento",
+      "frase_pronta"
+    ],
+    "peso_relevancia": 0.7,
+    "faixa_etaria_min": null,
+    "faixa_etaria_max": null,
+    "origem": "admin",
+    "versao": 2,
+    "status": "ativo"
+  },
+  {
+    "id": "854864cc-4189-4e77-bb7e-89498ff70193",
+    "texto_original": "Antes de uma transição, um aviso com palavras concretas pode ajudar a criança a se situar. O tempo do aviso se ajusta à situação e ao que ela compreende; cinco minutos não são uma regra universal. Uma possibilidade é dizer “Daqui a pouco a gente põe o casaco e vai para a escola”, mostrando o casaco se esse apoio fizer sentido. Se avisar já não ajudou, vale compreender o que tornou a mudança difícil antes de repetir a mesma estratégia.",
+    "titulo": "Aviso prévio de 5 minutos com linguagem concreta",
+    "versao_curta": "Antes de uma transição, um aviso com palavras concretas pode ajudar a criança a se situar.",
+    "versao_conversa": "Antes de uma transição, um aviso com palavras concretas pode ajudar a criança a se situar. O tempo do aviso se ajusta à situação e ao que ela compreende; cinco minutos não são uma regra universal. Uma possibilidade é dizer “Daqui a pouco a gente põe o casaco e vai para a escola”, mostrando o casaco se esse apoio fizer sentido. Se avisar já não ajudou, vale compreender o que tornou a mudança difícil antes de repetir a mesma estratégia.",
+    "quando_usar": null,
+    "erros_comuns": [],
+    "passos_praticos": [],
+    "atividades_praticas": [],
+    "crencas_adulto": null,
+    "skills_relacionadas": [
+      "rotina",
+      "comunicacao"
+    ],
+    "tags": [
+      "transicao",
+      "aviso",
+      "linguagem_concreta"
+    ],
+    "peso_relevancia": 0.7,
+    "faixa_etaria_min": null,
+    "faixa_etaria_max": null,
+    "origem": "admin",
+    "versao": 2,
+    "status": "ativo"
+  },
+  {
+    "id": "709924d0-0d63-4c10-b513-258636ec01f7",
+    "texto_original": "Quando houver sinais de sobrecarga, pode ajudar reduzir o som, a luz e a quantidade de fala, conforme o que a criança tolera. Falar mais baixo e devagar é uma possibilidade; conversar sobre o ocorrido pode esperar. Isso não determina a causa da crise e não substitui a resposta imediata a um risco atual.",
+    "titulo": "Baixar o estímulo antes de tentar conversar",
+    "versao_curta": "Quando houver sinais de sobrecarga, pode ajudar reduzir o som, a luz e a quantidade de fala, conforme o que a criança tolera.",
+    "versao_conversa": "Quando houver sinais de sobrecarga, pode ajudar reduzir o som, a luz e a quantidade de fala, conforme o que a criança tolera. Falar mais baixo e devagar é uma possibilidade; conversar sobre o ocorrido pode esperar. Isso não determina a causa da crise e não substitui a resposta imediata a um risco atual.",
+    "quando_usar": null,
+    "erros_comuns": [],
+    "passos_praticos": [],
+    "atividades_praticas": [],
+    "crencas_adulto": null,
+    "skills_relacionadas": [
+      "emocional",
+      "sensorial"
+    ],
+    "tags": [
+      "crise",
+      "desregulacao",
+      "estimulo",
+      "ambiente"
+    ],
+    "peso_relevancia": 0.8,
+    "faixa_etaria_min": null,
+    "faixa_etaria_max": null,
+    "origem": "admin",
+    "versao": 2,
+    "status": "ativo"
+  }
+]

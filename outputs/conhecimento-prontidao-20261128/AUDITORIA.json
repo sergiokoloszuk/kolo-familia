@@ -1,0 +1,544 @@
+{
+  "escopo": "auditoria estática sem banco/modelo/rede/publicação; não é nova aprovação editorial",
+  "pacote": {
+    "unidades": 78,
+    "idsUnicos": 78,
+    "shaConfereInventario": false,
+    "anexo": {
+      "presente": true,
+      "unidades": 78,
+      "equivalenteAoPacoteLocal": true,
+      "shaBrutoConfereInventario": true
+    },
+    "alvoHashHistorico": "anexo bruto recebido, incluindo cabeçalho; o JSON convertido tem bytes distintos e conteúdo JSON idêntico"
+  },
+  "snapshot": {
+    "bps": 372,
+    "status": {
+      "ativo": 372
+    },
+    "skills": 13,
+    "versaoCoreDeclaradaNoInventario": 12,
+    "naoComprovaRuntime": true
+  },
+  "destinos": {
+    "nova_unidade": 36,
+    "enriquecer_existente": 23,
+    "ja_coberto": 16,
+    "nao_incorporar": 3
+  },
+  "candidatas": {
+    "total": 30,
+    "enriquecimentos": 12,
+    "novas": 18,
+    "status": {
+      "rascunho": 30
+    },
+    "pesosForaDoCheckVersionado": [
+      "2c7ef95a-37d3-439b-8cb1-97ec3696bce8",
+      "62751ec6-616f-4058-8df7-3b9a0d1bec0b",
+      "cd3128a4-1220-4730-8188-6e06f86eded5",
+      "fc81fb93-e6d4-4f14-8bbd-9186ae5a9e1a",
+      "1f52aaa7-cbbc-4fa3-8e2b-fd3b7b1bfb0c",
+      "5d99b399-4494-49c7-809e-6f0e06798f8f",
+      "b981c434-d489-4504-84ca-a1b6de308b28",
+      "05c249db-d10b-4072-8a9d-1268ec1f3d29",
+      "efc19428-9549-4d1d-8ce0-debf174bc1ed",
+      "9f6c65a9-6cc0-47e5-8279-358da2686863",
+      "ecdf7270-af5a-4a65-87c2-29f948bec005",
+      "66cfbe69-149e-4b66-898e-d5284095c0ea",
+      "3e81075b-f712-41d8-82c5-a3f16e4a6872",
+      "18b76d94-3fb6-49f3-8e64-e7146e6c67b9",
+      "f12b6bba-79f0-4ad2-8e9c-9979a30c4763",
+      "0d264ca5-3cc0-448a-8672-6e00f18329e1",
+      "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+      "45ea012c-4ded-4fb2-80ef-6fffa2cba8ec"
+    ],
+    "permitidasPeloOverlay": 28,
+    "unidadesNessasCandidatas": 54,
+    "proveniencias": 59
+  },
+  "retencao": {
+    "kIds": [
+      "K-EVO-03",
+      "K-SEG-01",
+      "K-SEG-02",
+      "K-SEG-03",
+      "K-SEG-04",
+      "K-SEG-05",
+      "K-SEG-06",
+      "K-SEG-07"
+    ],
+    "grupos": [
+      {
+        "codigo": "N17",
+        "id_local": "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+        "unidades": [
+          "K-EVO-03",
+          "K-SEG-04",
+          "K-SEG-05"
+        ]
+      },
+      {
+        "codigo": "N18",
+        "id_local": "45ea012c-4ded-4fb2-80ef-6fffa2cba8ec",
+        "unidades": [
+          "K-SEG-02",
+          "K-SEG-03"
+        ]
+      }
+    ],
+    "ativacaoHistorica": [
+      {
+        "linha": 49,
+        "colecao": "todos os patches",
+        "statusNoTestDouble": "ativo"
+      }
+    ]
+  },
+  "v04": {
+    "minutas": 8,
+    "rotulos": 39,
+    "rotulosSemId": [
+      "BP-COM-01",
+      "BP-COM-02",
+      "BP-COM-03",
+      "BP-COM-04",
+      "BP-COM-05",
+      "BP-COM-06",
+      "BP-COM-12",
+      "BP-COM-14",
+      "BP-COM-15",
+      "BP-COM-16",
+      "BP-COM-18",
+      "BP-COM-19",
+      "BP-COM-20",
+      "BP-COM-25",
+      "BP-COM-26",
+      "BP-COM-29",
+      "BP-COM-34",
+      "BP-COM-35",
+      "BP-FOC-21",
+      "BP-COM-07",
+      "BP-COM-08",
+      "BP-COM-13",
+      "BP-COM-17",
+      "BP-COM-21",
+      "BP-COM-22",
+      "BP-COM-23",
+      "BP-COM-24",
+      "BP-COM-27",
+      "BP-COM-28",
+      "BP-COM-30",
+      "BP-COM-31",
+      "BP-COM-33",
+      "BP-IMI-14",
+      "BP-TRA-01",
+      "BP-TRA-12"
+    ],
+    "hashes": [
+      {
+        "manifesto": "CONFRONTO_COMUNICACAO_v04_SHA256.txt",
+        "arquivo": "SIMULACAO_COMUNICACAO_v04.md",
+        "presente": true,
+        "shaEsperado": "eb12784712a05df92a361ffb0ebe30f1225d6dd74c42d3377ba02286c536b329",
+        "shaAtual": "eb12784712a05df92a361ffb0ebe30f1225d6dd74c42d3377ba02286c536b329",
+        "confere": true
+      },
+      {
+        "manifesto": "CONFRONTO_COMUNICACAO_v04_SHA256.txt",
+        "arquivo": "RASCUNHO_CONDUCAO_COMUNICACAO_v04.md",
+        "presente": true,
+        "shaEsperado": "764ff89b2d55d99bc2c12e534c566edf492156cdf52ac1a42ea200bf8d4aeb2b",
+        "shaAtual": "764ff89b2d55d99bc2c12e534c566edf492156cdf52ac1a42ea200bf8d4aeb2b",
+        "confere": true
+      },
+      {
+        "manifesto": "CONFRONTO_COMUNICACAO_v04_SHA256.txt",
+        "arquivo": "CONFRONTO_MATERIAL_A_BPS_COMUNICACAO_v01.md",
+        "presente": false,
+        "shaEsperado": "cf8611fce7a732420c651e4aa77d6435603d8970f727ac48eab7c0a93adf4e60",
+        "shaAtual": null,
+        "confere": false
+      },
+      {
+        "manifesto": "PACOTE_CODEX_COMUNICACAO_v01_SHA256.txt",
+        "arquivo": "MATERIAL_CONHECIMENTO_COMUNICACAO_v04.md",
+        "presente": true,
+        "shaEsperado": "e14274b4b76c53c6f471ee9f0dc0b2a5a7478ee8e600f67be3f0c76a45448e65",
+        "shaAtual": "e14274b4b76c53c6f471ee9f0dc0b2a5a7478ee8e600f67be3f0c76a45448e65",
+        "confere": true
+      },
+      {
+        "manifesto": "PACOTE_CODEX_COMUNICACAO_v01_SHA256.txt",
+        "arquivo": "CONFRONTO_MATERIAL_A_BPS_COMUNICACAO_v02.md",
+        "presente": true,
+        "shaEsperado": "00c0584907c32725e2a4d13d9dfe84d556372d75944124e3f3c85a5fb0de3d64",
+        "shaAtual": "00c0584907c32725e2a4d13d9dfe84d556372d75944124e3f3c85a5fb0de3d64",
+        "confere": true
+      },
+      {
+        "manifesto": "PACOTE_CODEX_COMUNICACAO_v01_SHA256.txt",
+        "arquivo": "PACOTE_CODEX_COMUNICACAO_v01.md",
+        "presente": true,
+        "shaEsperado": "64e52caacb61ac49600a06af463f7fb4f94421ef9f0c4483f4e8ac3b80205236",
+        "shaAtual": "64e52caacb61ac49600a06af463f7fb4f94421ef9f0c4483f4e8ac3b80205236",
+        "confere": true
+      }
+    ]
+  },
+  "refsPos": {
+    "arquivoPresente": true,
+    "idsNoArquivo": 45,
+    "referencias": [
+      {
+        "id": "pos-b-t1-niveis",
+        "exato": true
+      },
+      {
+        "id": "pos-b-t4-limiares",
+        "exato": true
+      },
+      {
+        "id": "pos-a-08-protocolo-sensorial",
+        "exato": true
+      },
+      {
+        "id": "pos-a-07-entende-tudo",
+        "exato": true
+      },
+      {
+        "id": "pos-a-03-mao",
+        "exato": true
+      },
+      {
+        "id": "pos-a-03-contato",
+        "exato": true
+      },
+      {
+        "id": "pos-b-seg-dor",
+        "exato": true
+      },
+      {
+        "id": "pos-a-07-sensorial-publico",
+        "exato": true
+      }
+    ]
+  },
+  "fontesDesconhecidas": [],
+  "preflight": {
+    "casos": [
+      {
+        "caso": "ativador histórico exatamente como rodar.mjs",
+        "linhasNoTestDouble": 390,
+        "idsCandidatosPresentes": 30,
+        "retidosPresentes": [
+          {
+            "id": "c854f961-6189-40e7-8f66-4b9c4b4724fb",
+            "kIds": [
+              "K-EVO-03",
+              "K-SEG-04",
+              "K-SEG-05"
+            ],
+            "origem": "nova candidata local"
+          },
+          {
+            "id": "45ea012c-4ded-4fb2-80ef-6fffa2cba8ec",
+            "kIds": [
+              "K-SEG-02",
+              "K-SEG-03"
+            ],
+            "origem": "nova candidata local"
+          }
+        ],
+        "veredito": "FALHOU",
+        "esperado": "FALHOU",
+        "escopo": "somente exclusão dos IDs retidos; não aprovação editorial, de schema ou de consulta"
+      },
+      {
+        "caso": "mesmos dados e IDs com overlay E3 antes de montar o test double",
+        "linhasNoTestDouble": 388,
+        "idsCandidatosPresentes": 28,
+        "retidosPresentes": [],
+        "veredito": "PASSOU",
+        "esperado": "PASSOU",
+        "escopo": "somente exclusão dos IDs retidos; não aprovação editorial, de schema ou de consulta"
+      }
+    ],
+    "positivosPreservados": true,
+    "snapshotPreservado": true,
+    "nenhumCorpusNovoPersistido": true,
+    "nenhumaAtivacaoReal": true
+  },
+  "medicao": {
+    "duracaoMs": 72.1945,
+    "consultasBanco": 0,
+    "chamadasModelo": 0,
+    "observacao": "tempo local de parse/hash/AST; não é latência da Ayla nem contagem de tokens"
+  },
+  "referenciasKNoV04": [
+    {
+      "arquivo": "LEIA-ME.md",
+      "ids": [
+        {
+          "id": "K-SEG-01",
+          "existeNoPacote78": true
+        }
+      ],
+      "limite": "não localizado no pacote78 não significa inexistência em outro acervo; igualdade de código não comprova equivalência semântica"
+    },
+    {
+      "arquivo": "MATERIAL_CONHECIMENTO_COMUNICACAO_v04.md",
+      "ids": [
+        {
+          "id": "K-BRI-01",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-BRI-02",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-BRI-11",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-BRI-12",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-COMP-05",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-COMP-07",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-COMP-08",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-COMP-09",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-CONV-02",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-CONV-03",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-CONV-06",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-CONV-07",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-CONV-10",
+          "existeNoPacote78": false
+        },
+        {
+          "id": "K-CONV-11",
+          "existeNoPacote78": false
+        },
+        {
+          "id": "K-EST-01",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-EST-03",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-EST-04",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-EST-05",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-EST-08",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-EST-09",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-EST-10",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-EST-11",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-EST-15",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-EST-23",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-EST-24",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-EST-26",
+          "existeNoPacote78": false
+        },
+        {
+          "id": "K-EST-28",
+          "existeNoPacote78": false
+        },
+        {
+          "id": "K-EVO-02",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-EVO-03",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-EVO-04",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-EVO-06",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-REG-01",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-REG-02",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-REG-03",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-REG-04",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-REG-05",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-REG-06",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-REG-07",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-REG-08",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-REG-11",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-SEG-01",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-SEG-04",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-SEG-05",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-SEG-07",
+          "existeNoPacote78": true
+        }
+      ],
+      "limite": "não localizado no pacote78 não significa inexistência em outro acervo; igualdade de código não comprova equivalência semântica"
+    },
+    {
+      "arquivo": "CONFRONTO_MATERIAL_A_BPS_COMUNICACAO_v02.md",
+      "ids": [
+        {
+          "id": "K-COMP-09",
+          "existeNoPacote78": true
+        }
+      ],
+      "limite": "não localizado no pacote78 não significa inexistência em outro acervo; igualdade de código não comprova equivalência semântica"
+    },
+    {
+      "arquivo": "PACOTE_CODEX_COMUNICACAO_v01.md",
+      "ids": [
+        {
+          "id": "K-COMP-09",
+          "existeNoPacote78": true
+        }
+      ],
+      "limite": "não localizado no pacote78 não significa inexistência em outro acervo; igualdade de código não comprova equivalência semântica"
+    },
+    {
+      "arquivo": "RASCUNHO_CONDUCAO_COMUNICACAO_v04.md",
+      "ids": [
+        {
+          "id": "K-EST-24",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-EVO-02",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-EVO-03",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-EVO-06",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-REG-01",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-REG-02",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-REG-04",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-REG-05",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-REG-07",
+          "existeNoPacote78": true
+        },
+        {
+          "id": "K-SEG-04",
+          "existeNoPacote78": true
+        }
+      ],
+      "limite": "não localizado no pacote78 não significa inexistência em outro acervo; igualdade de código não comprova equivalência semântica"
+    },
+    {
+      "arquivo": "SIMULACAO_COMUNICACAO_v04.md",
+      "ids": [],
+      "limite": "não localizado no pacote78 não significa inexistência em outro acervo; igualdade de código não comprova equivalência semântica"
+    }
+  ]
+}

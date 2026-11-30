@@ -13,6 +13,7 @@ import { idadeAnos } from "@/lib/idade";
 import { descricaoCuidador, type Genero } from "@/lib/ayla/pronomes";
 import { resumirComposicao } from "@/lib/familia/composicao";
 import type { DisponibilidadeAdultoPersistida } from "@/lib/conducao/continuidade";
+import { resolverAlvoConversa } from "@/lib/kolo-vivo/fontes-conversa";
 
 // Campos jsonb top-level em perfil_vivo_membro (legados, mantidos)
 const KOLO_VIVO_FIELDS_MEMBRO_TOPLEVEL = [
@@ -122,6 +123,8 @@ export type ContextoSkillResposta = {
   historico: Array<{ papel: "user" | "assistant"; conteudo: string }>;
   /** Derivado no servidor; não é fato novo no Perfil nem estado aceito do body. */
   disponibilidadeAdulto?: DisponibilidadeAdultoPersistida;
+  /** Alvo efêmero do relato atual; não muda o membro cadastrado da conversa. */
+  alvoDoRelato?: { estado: "foco" | "outro_membro" | "ambiguo" | "sem_referencia"; membroId: string | null; nome: string | null; citados: string[] };
 };
 
 /**
@@ -249,7 +252,7 @@ export async function buildContext(
     // snapshot de cada) mesmo quando a conversa é sobre "a família em geral".
     supabase
       .from("membros_atipicos")
-      .select("nome, data_nascimento, genero, perfil")
+      .select("id, nome, data_nascimento, genero, perfil")
       .eq("family_account_id", familyId)
       .eq("ativo", true)
       .order("created_at", { ascending: true }),
@@ -281,6 +284,7 @@ export async function buildContext(
   );
 
   const membros = ((membrosResult.data ?? []) as Array<{
+    id: string;
     nome: string;
     data_nascimento: string | null;
     genero: Genero;
@@ -418,6 +422,14 @@ export async function buildContext(
     .reverse()
     .map((h) => ({ papel: h.papel as "user" | "assistant", conteudo: h.conteudo }));
 
+  const elenco = (membrosResult.data ?? []) as Array<{ id: string; nome: string; genero: Genero }>;
+  const alvo = params.relato ? resolverAlvoConversa(params.relato, elenco, membroAtipicoId) : null;
+  const alvoDoRelato: ContextoSkillResposta["alvoDoRelato"] = alvo?.tipo === "resolvido"
+    ? { estado: alvo.membroId === membroAtipicoId ? "foco" : "outro_membro", membroId: alvo.membroId,
+        nome: elenco.find((m) => m.id === alvo.membroId)?.nome ?? null, citados: [] }
+    : { estado: alvo?.tipo === "ambiguo" ? "ambiguo" : "sem_referencia", membroId: null, nome: null,
+        citados: alvo?.tipo === "ambiguo" ? alvo.candidatos.map((m) => m.nome ?? "").filter(Boolean) : [] };
+
   return {
     base2,
     perfilConsultavel,
@@ -429,6 +441,7 @@ export async function buildContext(
     ultimoCheckin,
     boasPraticas,
     historico,
+    alvoDoRelato,
   };
 }
 

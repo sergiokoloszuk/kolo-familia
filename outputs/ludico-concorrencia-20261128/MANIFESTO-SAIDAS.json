@@ -1,0 +1,31 @@
+{
+  "arquivos": [
+    {
+      "arquivo": "CONTRATO-MINIMO-PROPOSTO.json",
+      "sha256": "90edf33dda1a5a8dd33e390aa427fc975c27c62eadebd2b790902ad99cb078c7"
+    },
+    {
+      "arquivo": "corrida-entre-tabelas.test.ts",
+      "sha256": "b6ab5335f26910ccdd34efbc2213aa1e9fc8dc4f85a17b9f627dc75bd2772435"
+    },
+    {
+      "arquivo": "EVIDENCIAS.json",
+      "sha256": "69336671973df28ac39eebe47e18b7e33a6feec2ff5317d85c854c9b831d392f"
+    },
+    {
+      "arquivo": "RELATORIO-CONCORRENCIA.md",
+      "sha256": "7b9d06a8d692366568cb2ef953d45372ae67e6623451cc6a630e43bc898da9d5"
+    },
+    {
+      "arquivo": "REPRODUCAO-01.json",
+      "sha256": "81d65609b3628049207a6348093a86431b6d4fe405fe1357f6a20531fb219659"
+    },
+    {
+      "arquivo": "vitest-reproducao.config.mts",
+      "sha256": "86295e5151bf0573e2af1bc2262797917cc450f2b5db30662ac27b2729d5431e"
+    }
+  ],
+  "dependenciasAlteradasDuranteRevisao": [],
+  "alteracoesFuncionaisAutorizadasOuRealizadas": false,
+  "testeNegativoPermaneceReprovado": true
+}

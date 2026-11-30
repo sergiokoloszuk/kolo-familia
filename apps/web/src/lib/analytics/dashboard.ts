@@ -142,15 +142,37 @@ function temConteudo(v: unknown): boolean {
 
 export async function carregarComportamento(
   admin: SupabaseClient,
+  opcoes: { incluirTestes?: boolean; agregado?: boolean } = {},
 ): Promise<ComportamentoData> {
   const desde90 = diasAtrasISO(90);
 
-  const internas = await familiasInternas(admin);
+  const internas = opcoes.incluirTestes ? new Set<string>() : await familiasInternas(admin);
   const foraInterna = <T extends { family_account_id?: unknown; id?: unknown }>(
     rows: T[] | null,
     campo: "id" | "family_account_id",
   ): T[] => (rows ?? []).filter((r) => !internas.has(r[campo] as string));
 
+  const consultas = await Promise.all([
+    admin.from("family_accounts").select("id, created_at, afiliado_id, ref_codigo, utm_source, utm_campaign"),
+    admin.from("subscription_accesses").select("family_account_id, status, trial_ends_at"),
+    admin.from("perfil_vivo_membro").select("family_account_id, completude_pct, essencial, como_e, corpo_rotina, desafios_regulacao, sensorial, categorias_extras"),
+    admin.from("diarios").select("family_account_id, desafio_area, created_at").gte("created_at", desde90),
+    admin.from("planos").select("family_account_id, tema, created_at"),
+    admin.from("ayla_messages").select("family_account_id, direcao, created_at").gte("created_at", desde90),
+    admin.from("conversas").select("family_account_id, created_at").gte("created_at", desde90),
+    admin.from("rotinas").select("family_account_id, created_at"),
+    admin.from("meditacoes").select("family_account_id, created_at"),
+    admin.from("desenhos").select("family_account_id, created_at"),
+    admin.from("historias").select("family_account_id, created_at"),
+    admin.from("user_events").select("family_account_id, evento, detalhe, created_at").gte("created_at", desde90),
+    opcoes.agregado ? Promise.resolve({ data: [], error: null }) : admin.from("family_profiles").select("family_account_id, nome_mae"),
+    opcoes.agregado ? Promise.resolve({ data: [], error: null }) : admin.from("afiliados").select("id, nome, codigo_unico"),
+    opcoes.agregado ? Promise.resolve({ data: [], error: null }) : admin.from("beta_invite_uses").select("family_account_id, invite_id"),
+    opcoes.agregado ? Promise.resolve({ data: [], error: null }) : admin.from("beta_invites").select("id, rotulo, codigo"),
+  ]);
+  if (consultas.some(resultado => resultado.error)) throw new Error("Erro ao consultar comportamento. Não é possível confirmar os totais.");
+  const { data: afiliadosRows } = consultas[13];
+  const { data: convites } = consultas[15];
   let [
     { data: familiasRows },
     { data: subs },
@@ -165,42 +187,10 @@ export async function carregarComportamento(
     { data: historias },
     { data: events },
     { data: perfisFam },
-    { data: afiliadosRows },
+    ,
     { data: convUsos },
-    { data: convites },
-  ] = await Promise.all([
-    admin
-      .from("family_accounts")
-      .select("id, created_at, afiliado_id, ref_codigo, utm_source, utm_campaign"),
-    admin.from("subscription_accesses").select("family_account_id, status, trial_ends_at"),
-    admin
-      .from("perfil_vivo_membro")
-      .select(
-        "family_account_id, completude_pct, essencial, como_e, corpo_rotina, desafios_regulacao, sensorial, categorias_extras",
-      ),
-    admin
-      .from("diarios")
-      .select("family_account_id, desafio_area, created_at")
-      .gte("created_at", desde90),
-    admin.from("planos").select("family_account_id, tema, created_at"),
-    admin
-      .from("ayla_messages")
-      .select("family_account_id, direcao, created_at")
-      .gte("created_at", desde90),
-    admin.from("conversas").select("family_account_id, created_at").gte("created_at", desde90),
-    admin.from("rotinas").select("family_account_id, created_at"),
-    admin.from("meditacoes").select("family_account_id, created_at"),
-    admin.from("desenhos").select("family_account_id, created_at"),
-    admin.from("historias").select("family_account_id, created_at"),
-    admin
-      .from("user_events")
-      .select("family_account_id, evento, detalhe, created_at")
-      .gte("created_at", desde90),
-    admin.from("family_profiles").select("family_account_id, nome_mae"),
-    admin.from("afiliados").select("id, nome, codigo_unico"),
-    admin.from("beta_invite_uses").select("family_account_id, invite_id"),
-    admin.from("beta_invites").select("id, rotulo, codigo"),
-  ]);
+    ,
+  ] = consultas;
 
   // Tira admin + analista de tráfego (uso interno inflaria os números).
   if (internas.size > 0) {
@@ -299,7 +289,7 @@ export async function carregarComportamento(
   const nomePorFam = new Map(
     (perfisFam ?? []).map((p) => [p.family_account_id as string, (p.nome_mae as string | null) ?? null]),
   );
-  const emailPorFam = await emailsPorFamilia(admin);
+  const emailPorFam = opcoes.agregado ? new Map<string, string>() : await emailsPorFamilia(admin);
   const fam = new Map<string, FamRow>();
   const get = (id: string | null): FamRow | null => {
     if (!id) return null;
@@ -433,9 +423,9 @@ export async function carregarComportamento(
     ludico,
     telaRank,
     featureRank,
-    topEngajadas,
-    risco,
+    topEngajadas: opcoes.agregado ? [] : topEngajadas,
+    risco: opcoes.agregado ? [] : risco,
     ativacao,
-    leadsTrial,
+    leadsTrial: opcoes.agregado ? [] : leadsTrial,
   };
 }

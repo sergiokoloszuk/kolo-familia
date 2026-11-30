@@ -1,13 +1,12 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { EntradaConversacional, SaidaConversacional } from "@/lib/ia/provider";
 import { MODELO_CONVERSA } from "@/lib/ia/provider";
-import { resolverDocumento, lerRascunho } from "@/lib/ayla/documentos";
 import { logEvent } from "@/lib/log";
-import { loadActiveSkills, routeSkills } from "@/lib/ia/router";
+import { blocoIdentidadeSkills, loadActiveSkills, routeSkills } from "@/lib/ia/router";
 import { recuperarBoasPraticas, blocoBoasPraticas } from "@/lib/conhecimento/recuperar";
 import { montarRastro, registrarRastroConhecimento, type RastroConhecimento } from "@/lib/conhecimento/rastro";
 import { inferirDisponibilidadeAdulto, blocoRestricaoEnergia } from "@/lib/conducao/continuidade";
-import { encaminhamentoRiscoAtual } from "@/lib/ayla/estado-seguranca";
+import { encaminhamentoRiscoAtual, perguntaSobreEmergenciaAtual } from "@/lib/ayla/estado-seguranca";
 import {
   COOLDOWN_REENVIO_SEG,
   DURACAO_MIN,
@@ -42,10 +41,8 @@ import {
  * ⚠️ "1 NÚMERO = 1 DEMONSTRAÇÃO" é do banco (índice único da 0101). Aqui o app
  * só antecipa a recusa para dar a mensagem certa; a corrida é do Postgres.
  *
- * ⚠️ A CONDUÇÃO É DA RESPONSÁVEL. O texto que orienta a demonstração é o
- * documento `demonstracao` do Admin (versionado, ativar/voltar como o Core).
- * Sem documento ativo, a demonstração NÃO abre: não existe condução de reserva
- * no código, porque ela viraria uma segunda fonte para a mesma decisão.
+ * A condução reutiliza o núcleo compartilhado da candidata Web. O documento
+ * antigo `demonstracao` e o Core do banco não são outra personalidade aqui.
  *
  * Toda dependência externa (banco, Z-API, modelo) entra por `Dependencias`,
  * para os testes exercitarem o fluxo de verdade sem rede.
@@ -56,11 +53,21 @@ export type Dependencias = {
   enviarWhatsApp: (p: { phoneE164: string; texto: string }) => Promise<unknown>;
   gerar: (e: EntradaConversacional) => Promise<SaidaConversacional>;
   agora?: () => number;
+  /** Somente o adaptador QA autenticado injeta transporte fictício. */
+  enviosSimulados?: boolean;
 };
 
 const TABELA = "demonstracoes_ayla";
 const MENSAGENS = "demonstracao_mensagens";
 const PROVIDER = "openai" as const;
+
+/** ID comprova aceite pelo provedor, nunca entrega ou leitura no aparelho. */
+function exigirAceiteDoEnvio(resultado: unknown): void {
+  if (!resultado || typeof resultado !== "object" ||
+    !("messageId" in resultado) || typeof resultado.messageId !== "string" || !resultado.messageId.trim()) {
+    throw new Error("Envio não confirmado pelo provedor");
+  }
+}
 
 type LinhaDemo = {
   id: string;
@@ -98,10 +105,10 @@ async function registrar(kind: string, severity: "info" | "warn" | "error", mess
 // ─── 1. pedir o código ──────────────────────────────────────────────────
 
 export type ResultadoPedido =
-  | { ok: true; demoId: string }
+  | { ok: true; demoId: string; simulado?: boolean }
   | { ok: false; motivo: "dados_invalidos"; campo: string }
   | { ok: false; motivo: "cooldown"; segundosRestantes: number }
-  | { ok: false; motivo: "ja_usou" | "max_reenvios" | "limite_global" | "envio_falhou" | "erro" };
+  | { ok: false; motivo: "ja_usou" | "max_reenvios" | "limite_global" | "envio_falhou" | "concorrente" | "erro" };
 
 export async function pedirCodigo(
   deps: Dependencias,
@@ -165,10 +172,14 @@ export async function pedirCodigo(
         .from(TABELA)
         .update({ ...comum, reenvios: linha.reenvios + 1 })
         .eq("id", linha.id)
+        .eq("reenvios", linha.reenvios)
+        .eq("tentativas", linha.tentativas)
+        .eq("codigo_hash", linha.codigo_hash)
+        .eq("codigo_expira_em", linha.codigo_expira_em)
         .is("verificado_em", null)
         .select("id");
       if (error) throw error;
-      if (!Array.isArray(upd) || upd.length === 0) return { ok: false, motivo: "ja_usou" };
+      if (!Array.isArray(upd) || upd.length === 0) return { ok: false, motivo: "concorrente" };
       demoId = linha.id;
     } else {
       const { data: ins, error } = await admin
@@ -194,7 +205,7 @@ export async function pedirCodigo(
     }
 
     try {
-      await deps.enviarWhatsApp({ phoneE164: telefoneE164, texto: textoDoCodigo(codigo) });
+      exigirAceiteDoEnvio(await deps.enviarWhatsApp({ phoneE164: telefoneE164, texto: textoDoCodigo(codigo) }));
     } catch (e) {
       await registrar("demo_codigo_envio_falhou", "error", "código da demonstração não saiu pela Z-API", {
         demo_id: demoId,
@@ -202,8 +213,8 @@ export async function pedirCodigo(
       });
       return { ok: false, motivo: "envio_falhou" };
     }
-    await registrar("demo_codigo_enviado", "info", "código da demonstração enviado", { demo_id: demoId });
-    return { ok: true, demoId };
+    await registrar(deps.enviosSimulados ? "demo_codigo_simulado" : "demo_codigo_enviado", "info", deps.enviosSimulados ? "código da demonstração capturado pelo transporte QA" : "código da demonstração enviado", { demo_id: demoId });
+    return { ok: true, demoId, ...(deps.enviosSimulados ? { simulado: true } : {}) };
   } catch (e) {
     await registrar("demo_pedido_erro", "error", "falha ao pedir código da demonstração", {
       erro: e instanceof Error ? e.message : "erro",
@@ -216,7 +227,7 @@ export async function pedirCodigo(
 
 export type ResultadoConfirmacao =
   | { ok: true; token: string; segundosRestantes: number }
-  | { ok: false; motivo: "sem_pedido" | "expirado" | "max_tentativas" | "codigo_errado" | "ja_usou" | "erro" };
+  | { ok: false; motivo: "sem_pedido" | "expirado" | "max_tentativas" | "codigo_errado" | "ja_usou" | "concorrente" | "erro" };
 
 export async function confirmarCodigo(
   deps: Dependencias,
@@ -243,11 +254,18 @@ export async function confirmarCodigo(
 
     if (hash(codigo) !== linha.codigo_hash) {
       const tentativas = linha.tentativas + 1;
-      const { error: erroTent } = await admin
+      const { data: gravada, error: erroTent } = await admin
         .from(TABELA)
         .update({ tentativas })
-        .eq("id", linha.id);
+        .eq("id", linha.id)
+        .eq("tentativas", linha.tentativas)
+        .eq("codigo_hash", linha.codigo_hash)
+        .eq("codigo_expira_em", linha.codigo_expira_em)
+        .gt("codigo_expira_em", iso(deps.agora?.() ?? Date.now()))
+        .is("verificado_em", null)
+        .select("id");
       if (erroTent) throw erroTent;
+      if (!Array.isArray(gravada) || gravada.length !== 1) return { ok: false, motivo: "concorrente" };
       return { ok: false, motivo: tentativas >= MAX_TENTATIVAS ? "max_tentativas" : "codigo_errado" };
     }
 
@@ -263,6 +281,10 @@ export async function confirmarCodigo(
         expira_em: expiraEm,
       })
       .eq("id", linha.id)
+      .eq("tentativas", linha.tentativas)
+      .eq("codigo_hash", linha.codigo_hash)
+      .eq("codigo_expira_em", linha.codigo_expira_em)
+      .gt("codigo_expira_em", iso(deps.agora?.() ?? Date.now()))
       .is("verificado_em", null)
       .select("id");
     if (erroUpd) {
@@ -270,7 +292,7 @@ export async function confirmarCodigo(
       if (erroUpd.code === UNIQUE) return { ok: false, motivo: "ja_usou" };
       throw erroUpd;
     }
-    if (!Array.isArray(upd) || upd.length === 0) return { ok: false, motivo: "sem_pedido" };
+    if (!Array.isArray(upd) || upd.length === 0) return { ok: false, motivo: "concorrente" };
     await registrar("demo_iniciada", "info", "demonstração confirmada e iniciada", { demo_id: linha.id });
     return { ok: true, token, segundosRestantes: segundosRestantes(expiraEm, agora) };
   } catch (e) {
@@ -323,7 +345,7 @@ async function conhecimentoDaDemo(deps: Dependencias, historico: MensagemHistori
   // Cansaço restringe estratégias, não exclui o conhecimento para compreender.
   const enviadas = disponibilidade.status === "reduzida" ? recuperadas.map(bp => ({ ...bp, atividades_praticas: [], passos_praticos: [] })) : recuperadas;
   const rastro = montarRastro({ canal: "web", familyId: null, membroId: null, skills, tags: tags.length, idade, recuperadas, enviadas, catalogoIndisponivel, erroNaConsulta });
-  return { repertorio: blocoBoasPraticas(enviadas), restricaoEnergia: blocoRestricaoEnergia(disponibilidade), rastro };
+  return { repertorio: [blocoIdentidadeSkills(selecionadas), blocoBoasPraticas(enviadas)].filter(Boolean).join("\n\n"), restricaoEnergia: blocoRestricaoEnergia(disponibilidade), rastro };
 }
 
 export type ResultadoConversa =
@@ -346,23 +368,21 @@ async function lerSessao(admin: SupabaseClient, token: unknown): Promise<LinhaDe
  */
 async function gerarResposta(
   deps: Dependencias,
-  params: { conducao: string; nome: string; historico: MensagemHistorico[]; texto: string; segundos: number },
+  params: { nome: string; historico: MensagemHistorico[]; texto: string; segundos: number },
 ): Promise<{ resposta: string; conhecimento: RastroConhecimento }> {
   const riscoAberto = params.historico.filter(m => m.papel === "ayla").slice(-1).some(m => /Ligue (192|188)/.test(m.texto));
-  const encaminhamento = encaminhamentoRiscoAtual(params.texto, riscoAberto);
+  const encaminhamento = encaminhamentoRiscoAtual(params.texto, riscoAberto) ?? perguntaSobreEmergenciaAtual(params.texto);
   if (encaminhamento) {
     return { resposta: encaminhamento, conhecimento: montarRastro({ canal: "web", familyId: null, membroId: null, skills: [], recuperadas: [], enviadas: [] }) };
   }
   const conhecimento = await conhecimentoDaDemo(deps, params.historico, params.texto);
-  const core = await resolverDocumento(deps.admin, "core");
   const saida = await deps.gerar({
     provider: PROVIDER,
     model: MODELO_CONVERSA[PROVIDER],
     system: montarSystemDemonstracao({
-      core: core.conteudo,
-      conducao: params.conducao,
       nomePessoa: params.nome,
       segundosRestantes: params.segundos,
+      primeiraResposta: !params.historico.some(m => m.papel === "ayla"),
       repertorio: conhecimento.repertorio,
       restricaoEnergia: conhecimento.restricaoEnergia,
     }),
@@ -397,18 +417,12 @@ export async function conversar(
     const estado = estadoDaSessao(linha, agora);
     if (estado !== "ativa") return { ok: false, motivo: estado };
 
-    const conducao = await resolverDocumento(admin, "demonstracao");
-    if (!conducao.conteudo.trim()) {
-      await registrar("demo_sem_documento", "error", "demonstração sem documento `demonstracao` ativo no Admin");
-      return { ok: false, motivo: "indisponivel" };
-    }
-
     // Reserva o turno ANTES de gastar o modelo: duas mensagens ao mesmo tempo
     // não podem passar do teto (a segunda perde a corrida e é avisada).
     const turnosAntes = linha.turnos;
     const { data: reservado, error: erroReserva } = await admin
       .from(TABELA)
-      .update({ turnos: turnosAntes + 1, documento_versao: conducao.versao })
+      .update({ turnos: turnosAntes + 1, documento_versao: null })
       .eq("id", linha.id)
       .eq("turnos", turnosAntes)
       .select("id");
@@ -426,7 +440,6 @@ export async function conversar(
     let resposta: string;
     try {
       const geracao = await gerarResposta(deps, {
-        conducao: conducao.conteudo,
         nome: linha.nome,
         historico: (hist ?? []) as MensagemHistorico[],
         texto,
@@ -447,11 +460,12 @@ export async function conversar(
     ]);
     if (erroMsgs) throw erroMsgs;
 
+    const aoResponder = deps.agora?.() ?? Date.now();
     return {
       ok: true,
       resposta,
-      segundosRestantes: segundos,
-      estado: estadoDaSessao({ ...linha, turnos: turnosAntes + 1 }, agora),
+      segundosRestantes: segundosRestantes(linha.expira_em, aoResponder),
+      estado: estadoDaSessao({ ...linha, turnos: turnosAntes + 1 }, aoResponder),
     };
   } catch (e) {
     await registrar("demo_conversa_erro", "error", "falha no turno da demonstração", {
@@ -464,7 +478,7 @@ export async function conversar(
 // ─── 4. encerrar e mandar o resumo ──────────────────────────────────────
 
 export type ResultadoEncerramento =
-  | { ok: true; resumoEnviado: boolean; linkCadastro: string }
+  | { ok: true; resumoEnviado: boolean; linkCadastro: string; resumo?: string; resumoPendente?: boolean; resumoSimulado?: boolean }
   | { ok: false; motivo: "token_invalido" | "envio_falhou" | "erro" };
 
 export async function encerrar(
@@ -487,7 +501,7 @@ export async function encerrar(
         .is("encerrada_em", null);
       if (error) throw error;
     }
-    if (linha.resumo_enviado_em) return { ok: true, resumoEnviado: true, linkCadastro };
+    if (linha.resumo_enviado_em) return { ok: true, resumoEnviado: !deps.enviosSimulados, ...(deps.enviosSimulados ? { resumoSimulado: true } : {}), linkCadastro };
 
     // Reserva primeiro: dois "encerrar" ao mesmo tempo mandam UM resumo.
     const { data: reserva, error: erroReserva } = await admin
@@ -497,7 +511,7 @@ export async function encerrar(
       .is("resumo_reservado_em", null)
       .select("id");
     if (erroReserva) throw erroReserva;
-    if (!Array.isArray(reserva) || reserva.length === 0) return { ok: true, resumoEnviado: true, linkCadastro };
+    if (!Array.isArray(reserva) || reserva.length === 0) return { ok: true, resumoEnviado: false, resumoPendente: true, ...(deps.enviosSimulados ? { resumoSimulado: true } : {}), linkCadastro };
 
     const { data: hist, error: erroHist } = await admin
       .from(MENSAGENS)
@@ -512,6 +526,7 @@ export async function encerrar(
     const liberarReserva = () =>
       admin.from(TABELA).update({ resumo_reservado_em: null }).eq("id", linha.id);
 
+    let resumo: string;
     try {
       const transcricao = mensagens
         .map((m) => `${m.papel === "pessoa" ? linha.nome : "Ayla"}: ${m.texto}`)
@@ -524,12 +539,12 @@ export async function encerrar(
         maxTokens: 1500,
         esforcoRaciocinio: "low",
       });
-      const resumo = (saida.texto ?? "").trim();
+      resumo = (saida.texto ?? "").trim();
       if (!resumo) throw new Error("resumo vazio");
-      await deps.enviarWhatsApp({
+      exigirAceiteDoEnvio(await deps.enviarWhatsApp({
         phoneE164: linha.telefone_e164,
         texto: textoDoResumo({ nome: linha.nome.split(" ")[0], resumo, linkCadastro }),
-      });
+      }));
     } catch (e) {
       // Devolve a reserva: um novo "encerrar" pode tentar de novo.
       await liberarReserva();
@@ -540,13 +555,20 @@ export async function encerrar(
       return { ok: false, motivo: "envio_falhou" };
     }
 
-    const { error: erroEnviado } = await admin
+    if (deps.enviosSimulados) {
+      await registrar("demo_resumo_simulado", "info", "resumo disponível somente na simulação QA", { demo_id: linha.id });
+      return { ok: true, resumoEnviado: false, resumoSimulado: true, resumo, linkCadastro };
+    }
+
+    const { data: enviado, error: erroEnviado } = await admin
       .from(TABELA)
       .update({ resumo_enviado_em: iso(deps.agora?.() ?? Date.now()) })
-      .eq("id", linha.id);
+      .eq("id", linha.id)
+      .select("id");
     if (erroEnviado) throw erroEnviado;
+    if (!Array.isArray(enviado) || enviado.length !== 1) throw new Error("Confirmação do resumo não foi gravada");
     await registrar("demo_resumo_enviado", "info", "resumo da demonstração enviado", { demo_id: linha.id });
-    return { ok: true, resumoEnviado: true, linkCadastro };
+    return { ok: true, resumoEnviado: true, resumo, linkCadastro };
   } catch (e) {
     await registrar("demo_encerramento_erro", "error", "falha ao encerrar a demonstração", {
       erro: e instanceof Error ? e.message : "erro",
@@ -560,25 +582,21 @@ export async function encerrar(
 /**
  * A simulação do Admin: mesma montagem de prompt da demonstração real, sem
  * linha no banco, sem código, sem limite por número e sem WhatsApp. Usa o
- * RASCUNHO do documento `demonstracao` quando existir — é assim que a
- * responsável testa a condução antes de ativar.
+ * mesmo núcleo compartilhado da candidata local, sem documento antigo ou
+ * rascunho. `usarRascunho` é mantido apenas como compatibilidade de entrada.
  */
 export async function simularNoAdmin(
   deps: Dependencias,
   entrada: { historico: MensagemHistorico[]; texto: string; nome?: string; usarRascunho?: boolean },
-): Promise<{ ok: true; resposta: string; versao: number | null; origem: "rascunho" | "ativo"; conhecimento: RastroConhecimento } | { ok: false; motivo: "sem_documento" | "indisponivel" }> {
-  const rascunho = entrada.usarRascunho !== false ? await lerRascunho(deps.admin, "demonstracao") : null;
-  const doc = await resolverDocumento(deps.admin, "demonstracao", rascunho);
-  if (!doc.conteudo.trim()) return { ok: false, motivo: "sem_documento" };
+): Promise<{ ok: true; resposta: string; versao: number | null; origem: "integrada"; conhecimento: RastroConhecimento } | { ok: false; motivo: "sem_documento" | "indisponivel" }> {
   try {
     const geracao = await gerarResposta(deps, {
-      conducao: doc.conteudo,
       nome: entrada.nome?.trim() || "Visitante",
       historico: entrada.historico.slice(-40),
       texto: entrada.texto.slice(0, MAX_CHARS_MENSAGEM),
       segundos: DURACAO_MIN * 60,
     });
-    return { ok: true, resposta: geracao.resposta, conhecimento: geracao.conhecimento, versao: doc.versao, origem: rascunho ? "rascunho" : "ativo" };
+    return { ok: true, resposta: geracao.resposta, conhecimento: geracao.conhecimento, versao: null, origem: "integrada" };
   } catch {
     return { ok: false, motivo: "indisponivel" };
   }

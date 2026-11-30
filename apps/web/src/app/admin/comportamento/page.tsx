@@ -13,10 +13,12 @@ import { Bloco, BarList, Stat, TabelaFamilias, Vazio } from "@/components/dashbo
  */
 export const dynamic = "force-dynamic";
 
-export default async function AdminComportamentoPage() {
+export default async function AdminComportamentoPage({ searchParams }: { searchParams?: Promise<{ testes?: string }> } = {}) {
   await requireAdmin();
+  const preview = process.env.VERCEL_ENV === "preview";
+  const incluirTestes = preview && (await searchParams)?.testes === "1";
   const db = createServiceRoleClient();
-  const [d, uso] = await Promise.all([carregarComportamento(db), comportamentoAtual(db, new Date())]);
+  const [d, uso] = await Promise.all([carregarComportamento(db, { incluirTestes }), comportamentoAtual(db, new Date(), { incluirTestes })]);
   const labelFam = (f: FamRow) => (f.nome ? capitalizarNome(f.nome) : `${f.id.slice(0, 8)}…`);
 
   return (
@@ -31,6 +33,10 @@ export default async function AdminComportamentoPage() {
           do tracking; o resto é histórico (90 dias onde aplicável).
         </p>
       </header>
+      <div className="rounded-xl border p-3 text-sm">
+        <p>{incluirTestes ? "Inclui contas internas e de teste deste banco de prévia." : "Contas internas e de teste excluídas."}</p>
+        {preview && <a className="mt-2 inline-block min-h-11 underline" href={incluirTestes ? "/admin/comportamento" : "?testes=1"}>{incluirTestes ? "Excluir contas de teste" : "Incluir contas de teste"}</a>}
+      </div>
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Famílias" value={d.totalFamilias} />
@@ -68,7 +74,7 @@ export default async function AdminComportamentoPage() {
         </div>
       </Bloco>
 
-      <Bloco titulo="Uso e retorno" desc="Contagens deste ambiente, incluindo contas de teste. O retorno considera visitas autenticadas em dois dias distintos, no horário de Brasília.">
+      <Bloco titulo="Uso e retorno" desc="Mesmo filtro de contas do restante da página, exceto demos: sessões de visitantes sem vínculo familiar. Retorno = visitas autenticadas em dois dias distintos, em Brasília.">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Stat label="Voltaram à Web (90 dias)" value={uso.retorno.voltaram} sub={`De ${uso.retorno.visitaram} famílias com visita registrada`} />
           <Stat label="Timer iniciado (90 dias)" value={uso.timer} sub="Partidas registradas desde a instrumentação do botão Iniciar" />
@@ -103,10 +109,10 @@ export default async function AdminComportamentoPage() {
           <BarList items={d.planoRank} />
         </Bloco>
         <Bloco titulo="Telas mais visitadas" desc="Do tracking novo — enche a partir do deploy.">
-          {d.telaRank.length ? <BarList items={rotulosTrafego(d.telaRank)} /> : <Vazio />}
+          {d.telaRank.length ? <BarList items={rotulosTrafego(d.telaRank)} /> : <Vazio texto="Sem visitas registradas neste recorte; não representa uso anterior ao tracking." />}
         </Bloco>
         <Bloco titulo="Features mais usadas" desc="Eventos de feature (registro, conversa, lúdico, plano…).">
-          {d.featureRank.length ? <BarList items={rotulosTrafego(d.featureRank)} /> : <Vazio />}
+          {d.featureRank.length ? <BarList items={rotulosTrafego(d.featureRank)} /> : <Vazio texto="Sem eventos registrados neste recorte; não comprova ausência de uso." />}
         </Bloco>
       </div>
 

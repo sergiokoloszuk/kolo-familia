@@ -1,0 +1,62 @@
+{
+  "arquivo": "apps/web/src/app/(app)/ludico/rotinas/[id]/rotina-editor.tsx",
+  "sha256Antes": "8d02a1915c75043111ae4b499d17cc04d5fe4c6b69cf583ecb5c08d9288e9b5a",
+  "sha256Depois": "a6afbe36618a982df1cbccc9a826d0272927fe3c737105cb0dbdf2792d4436b7",
+  "testesFixosEditorIntactos": true,
+  "testes": [
+    {
+      "nome": "TESTES-ANTES.json",
+      "total": 23,
+      "passaram": 13,
+      "falharam": 10,
+      "pulados": 0,
+      "suites": [
+        {
+          "arquivo": "rascunho.test.tsx",
+          "status": "failed",
+          "passaram": 1,
+          "falharam": 10
+        },
+        {
+          "arquivo": "editor-baseline.test.tsx",
+          "status": "passed",
+          "passaram": 5,
+          "falharam": 0
+        },
+        {
+          "arquivo": "editor-sincronizacao.test.tsx",
+          "status": "passed",
+          "passaram": 7,
+          "falharam": 0
+        }
+      ]
+    },
+    {
+      "nome": "TESTES-DEPOIS.json",
+      "total": 23,
+      "passaram": 23,
+      "falharam": 0,
+      "pulados": 0,
+      "suites": [
+        {
+          "arquivo": "rascunho.test.tsx",
+          "status": "passed",
+          "passaram": 11,
+          "falharam": 0
+        },
+        {
+          "arquivo": "editor-baseline.test.tsx",
+          "status": "passed",
+          "passaram": 5,
+          "falharam": 0
+        },
+        {
+          "arquivo": "editor-sincronizacao.test.tsx",
+          "status": "passed",
+          "passaram": 7,
+          "falharam": 0
+        }
+      ]
+    }
+  ]
+}

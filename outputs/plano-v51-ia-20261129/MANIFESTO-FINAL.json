@@ -1,0 +1,58 @@
+{
+  "branch": "codex/dashboard-demo-20261201",
+  "headObservado": "d4d3925ac39c94ab04b89101358f0b7ea2c5a8b5",
+  "estado": "LOCAL_CONGELADO_PARA_INTEGRADOR",
+  "planTests": {
+    "total": 76,
+    "passed": 76,
+    "failed": 0,
+    "skipped": 0
+  },
+  "webSafety": {
+    "total": 40,
+    "passed": 40,
+    "failed": 0
+  },
+  "typecheck": "Integrador centraliza",
+  "productionChangedByThisAgent": false,
+  "databaseAccessed": false,
+  "providerRealCalled": false,
+  "files": [
+    {
+      "path": "apps/web/src/lib/plano-v51/gerador.ts",
+      "sha256": "3fdf357327a1a787b64dcb9adab7d4d15915b37e78b02066f0c4720fb7dc29a2"
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/servico.ts",
+      "sha256": "c620c37a0988d2cbc04a6d6b19f40ef0af52eeab9c5aada10f13b71125e334d9"
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/conversa.ts",
+      "sha256": "daa99f0d2d8cc79c8bbe1e3640e14d9b16b220b2efdde71d322076baf7882c90"
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/gerador.test.ts",
+      "sha256": "51379ee015c2dda45d958fc92330d544e6e5ded69564a3e65ebcbee25e6057b4"
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/gerador-integracao.test.ts",
+      "sha256": "9d90c92ad8ca18b3f4f81f5576a89dc7b2f14d74243bf71c025df45feab3e204"
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/conversa.test.ts",
+      "sha256": "2dbd5e9cbadfc6cd92555e084929cb01b59fdfdf456519c367c46b7e9457c487"
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/seguranca-contraste.test.ts",
+      "sha256": "9b3f7a7c24f6b41588ce4dcdb160a1ea1a58e33a455ada1377797151ccc1fce6"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/estado-seguranca.ts",
+      "sha256": "719fa31048b1cd18a97c93f809845f9b1e0ce3fb2a8b33487e70a0a81b43dbb1"
+    }
+  ],
+  "actionHunk": "apps/web/src/app/(app)/planos/desenvolvimento/actions.ts",
+  "pendenciasRelacionadas": [
+    "PEND-217"
+  ]
+}

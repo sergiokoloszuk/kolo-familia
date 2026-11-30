@@ -19,10 +19,12 @@ class BancoDemo {
   get escritas() { return this.base.escritas; }
   semear(tabela: string, linhas: Parameters<BancoMemoria["semear"]>[1]) { this.base.semear(tabela, linhas); }
   consultasOr: string[]=[];
+  tabelasConsultadas: string[]=[];
   tabelaComFalha: string|null=null;
   cliente(): SupabaseClient {
     const base=this.base.cliente() as SupabaseClient,from=base.from.bind(base);
     return Object.assign(base,{from:(t:string)=>{
+      this.tabelasConsultadas.push(t);
       if(t===this.tabelaComFalha)throw Error("FALHA_FICTICIA_CONSULTA");
       const q=from(t);
       if(t==="boas_praticas")Object.assign(q,{or:(expr:string)=>{
@@ -52,6 +54,23 @@ function deps(db:BancoDemo){
 beforeEach(()=>{esquecerCacheDeDocumentos();vi.stubGlobal("fetch",vi.fn(()=>{throw Error("REDE_PROIBIDA");}));});
 
 describe("demo consulta o recuperador existente, sem modelo real",()=>{
+  it("identidade das skills vem do catálogo roteado, sem segunda consulta ou catálogo fixo",async()=>{
+    const db=banco();
+    const com=db.tabelas.get("specialist_prompt_templates")!.find(s=>s.name==="comunicacao")!;
+    com.objective="OBJETIVO-COM-REAL-DA-FIXTURE";com.scope="ESCOPO-COM-REAL-DA-FIXTURE";com.limits="LIMITE-COM-REAL-DA-FIXTURE";
+    const motor=db.tabelas.get("specialist_prompt_templates")!.find(s=>s.name==="motor")!;motor.objective="OBJETIVO-MOTOR-NAO-ROTEADO";
+    db.semear("boas_praticas",[bp("qa-bp-comunicacao","comunicacao")]);const d=deps(db);
+    const r=await simularNoAdmin(d,{historico:[],texto:"Meu filho tem 4 anos e aponta para mostrar o pedido."});
+    expect(r.ok).toBe(true);if(!r.ok)throw Error(r.motivo);
+    expect(d.prompts[0].system).toContain("OBJETIVO-COM-REAL-DA-FIXTURE");
+    expect(d.prompts[0].system).toContain("ESCOPO-COM-REAL-DA-FIXTURE");
+    expect(d.prompts[0].system).toContain("LIMITE-COM-REAL-DA-FIXTURE");
+    expect(d.prompts[0].system).not.toContain("OBJETIVO-MOTOR-NAO-ROTEADO");
+    expect(db.tabelasConsultadas.filter(t=>t==="specialist_prompt_templates")).toHaveLength(1);
+    expect(r.conhecimento.skills).toEqual(["comunicacao"]);
+    expect(r.conhecimento.enviados).toEqual(["qa-bp-comunicacao"]);
+    expect(d.gerar).toHaveBeenCalledTimes(1);
+  });
   it("crença e brincadeira chegam ao contexto e o rastro separa recuperado/enviado",async()=>{
     const db=banco();db.semear("boas_praticas",[bp("qa-bp-comunicacao","comunicacao"),bp("qa-bp-outra-skill","motor",{peso_relevancia:999}),bp("qa-bp-rascunho","comunicacao",{status:"rascunho"}),bp("qa-bp-adulto","comunicacao",{faixa_etaria_min:18})]);
     const d=deps(db);const r=await simularNoAdmin(d,{historico:[],texto:"Meu filho tem 4 anos e aponta quando não entendo o pedido.",usarRascunho:false});

@@ -1,0 +1,63 @@
+{
+  "branch": "codex/dashboard-demo-20261201",
+  "base": "b4fea6a309e514c966df97dc47aa6ab0f92a67dc",
+  "estado": "LOCAL SEM DEPLOY",
+  "testes": "43/43",
+  "arquivos": [
+    {
+      "path": "apps/web/src/app/(app)/dashboards/comportamento/page.tsx",
+      "sha256": "5dc858212f5792d82bfc09d39e672be780c0385d8cc6e50ca84a1085b946c41e",
+      "bytes": 4940
+    },
+    {
+      "path": "apps/web/src/app/admin/comportamento/page.tsx",
+      "sha256": "8b8902842fc75e9f9481466235ffee9b55d204091314ac0217dbc8717e284f93",
+      "bytes": 7735
+    },
+    {
+      "path": "apps/web/src/app/admin/uso-api/page.tsx",
+      "sha256": "8132cc8434ab2794e0185e108eb03be6b6b96575f9fef8a4825ba294b7ba7029",
+      "bytes": 20089
+    },
+    {
+      "path": "apps/web/src/lib/analytics/dashboard.ts",
+      "sha256": "b1ff3b2977ae7f9ba60a1c959ec88ae7818edbac5ef3c6121c06ce1fd9f47c96",
+      "bytes": 18229
+    },
+    {
+      "path": "apps/web/src/lib/analytics/uso-comportamento-admin.ts",
+      "sha256": "0828f2689423281ca115d150c6b5053b2eb08547fc6478c9100be48d516db5cf",
+      "bytes": 3083
+    },
+    {
+      "path": "apps/web/src/lib/analytics/uso-custos-admin.ts",
+      "sha256": "252c288b62d05c5ef5527e15b6eb0ab6ffc4b5b7028aa2796b7a0ee932f157ba",
+      "bytes": 4521
+    },
+    {
+      "path": "apps/web/src/lib/analytics/uso-admin.test.ts",
+      "sha256": "1e5cab9f0a828ae3797e66c812a6ec9d429414c9add4832650a47a200fabd828",
+      "bytes": 3346
+    },
+    {
+      "path": "apps/web/src/lib/analytics/comportamento-preview.test.ts",
+      "sha256": "5a5d969bbde4e5db8ec592d0ad41a2468f4ce155b985f57bdc2f1db87594c2fe",
+      "bytes": 2771
+    },
+    {
+      "path": "apps/web/src/lib/analytics/comportamento-paginas.test.ts",
+      "sha256": "f23496cf390e9919044e39174ff668f2854533f1259914b0e9bbc02d65ef2e5a",
+      "bytes": 3022
+    },
+    {
+      "path": "apps/web/src/lib/analytics/custos-preview.test.ts",
+      "sha256": "cd6955ad379786b443f0ed2c374f69209d50ab6a4857316cfc4351b5574d71d7",
+      "bytes": 1944
+    },
+    {
+      "path": "apps/web/src/lib/analytics/uso-contagens-preview.test.ts",
+      "sha256": "c0e54ad87c51c30fd6186924d2854d56738e73f310ead75b6ecbe31b29bc8b1e",
+      "bytes": 2332
+    }
+  ]
+}

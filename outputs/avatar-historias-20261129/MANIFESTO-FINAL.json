@@ -1,0 +1,34 @@
+{
+  "testFrozenUnchanged": true,
+  "files": [
+    {
+      "path": "apps/web/src/app/(app)/configuracoes/avatar/page.tsx",
+      "sha256": "0a0b37f77de8599ec7737437def60e20986a37f76b3f3dbe4d5c0c390e7f5a40"
+    },
+    {
+      "path": "apps/web/src/app/(app)/configuracoes/avatar/[id]/page.tsx",
+      "sha256": "3d6b82e15a4517a8714c2a21b417a1643b3b45567bf5a14566ce30a457d972ef"
+    },
+    {
+      "path": "outputs/avatar-historias-20261129/historias-diagnostico.test.tsx",
+      "sha256": "a66695247812acc1b39655a4ebd0f3ca584e82a169a344d5fc73b48506823449"
+    },
+    {
+      "path": "outputs/avatar-historias-20261129/DEPOIS-COM-HISTORIAS.json",
+      "sha256": "3395417a2b50c3f70a9de7dba183c7224eb4ea1de586745b8ac7543c0a446db9"
+    }
+  ],
+  "baseline": {
+    "total": 12,
+    "pass": 2,
+    "fail": 10
+  },
+  "after": {
+    "total": 15,
+    "pass": 15,
+    "fail": 0
+  },
+  "network": false,
+  "db": false,
+  "model": false
+}

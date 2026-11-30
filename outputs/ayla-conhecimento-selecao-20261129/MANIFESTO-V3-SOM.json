@@ -1,0 +1,43 @@
+{
+  "tipo": "freeze_codigo_v2_antes_nova_execucao; corpora_e_oraculos_originais_inalterados",
+  "fontes": [
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-conhecimentos-v01-20261126/Kolo Família/data/import/pacote-ayla-v01/BASELINE-BPS.json",
+      "sha256": "2527f1306110180492c5e47f1e68e0f35e614d8d0eefdf90ea3a608c2dcb4f85"
+    },
+    {
+      "path": "outputs/ayla-conhecimento-minimo-20261129/RECORTE-QUATRO-IDENTIDADES.json",
+      "sha256": "f0e98b4990decce5d6f91d028fb04719d50f6cabf98139bf812b08af06544720"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/recuperar.ts",
+      "sha256": "386ce67bbc7e178c397fe06842e05d9e28e8ce3235819058af86dfd0d57e576d",
+      "sha256Anterior": "c14160c5a8a9719ca212f9dde3754a174e07a693d03cfadda350e961b999b043"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/aderencia.ts",
+      "sha256": "136f00ae94e31b74e1676bf98fc0d20075124ab4095e8d2613d2c1a749caa854"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/__harness/banco-memoria.ts",
+      "sha256": "2b13a4e94345444513a84bca81e04e988ffdb224a2f6a0760ed3cf2ffc26223c"
+    },
+    {
+      "path": "outputs/ayla-conhecimento-selecao-20261129/CORPUS-A.json",
+      "sha256": "d283d6ad6ce90382cc5edac3c82cf6e9f43ad9897361321581a0b0db1ca6b88b"
+    },
+    {
+      "path": "outputs/ayla-conhecimento-selecao-20261129/CORPUS-B.json",
+      "sha256": "6714197e6a8b5f2027c3da6bf79c44e78a3204f4b7bacd8a02a41b2e91075ab6"
+    },
+    {
+      "path": "outputs/ayla-conhecimento-selecao-20261129/ORACULOS.json",
+      "sha256": "f70c2c46488fbd838db99f19c40a758192a74713fe5b8e13b6417bf205d8f61f"
+    }
+  ],
+  "deltasPermitidos": [
+    "versao_curta",
+    "versao_conversa"
+  ],
+  "status": "status ativo é fotografia histórica no duplo em memória, não ativação no Preview"
+}

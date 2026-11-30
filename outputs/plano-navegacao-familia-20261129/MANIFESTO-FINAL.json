@@ -1,0 +1,123 @@
+{
+  "branch": "codex/dashboard-demo-20261201",
+  "headObservado": "240ac2ecc33bc313b6e22fb4d2c241e600a82f29",
+  "estado": "LOCAL SEM DEPLOY",
+  "testes": "117/117",
+  "arquivos": [
+    {
+      "path": "apps/web/src/app/(app)/sidebar.tsx",
+      "sha256": "7b3463d3702555a21ff3e438ee8a6f021fc1b74a6211efa4750745d78554d303",
+      "bytes": 14230
+    },
+    {
+      "path": "apps/web/src/app/(app)/tour-guiado.tsx",
+      "sha256": "07052be1d4028f3b7318ed08c6efc79563c2e41ab321db5447181d68641997e0",
+      "bytes": 7286
+    },
+    {
+      "path": "apps/web/src/app/(app)/painel/page.tsx",
+      "sha256": "c00bb2fb3fcc17e483ed8a272682992e15fd05d8acb3c75b913ee46b98f582ad",
+      "bytes": 52381
+    },
+    {
+      "path": "apps/web/src/app/(app)/painel/atalhos-kolo.tsx",
+      "sha256": "b8405fb6e429e2a889be580eb3d2a3632572fafe5e7c908a7bd28455d0ebad0f",
+      "bytes": 7117
+    },
+    {
+      "path": "apps/web/src/app/(app)/painel/entrada-plano.tsx",
+      "sha256": "6a3fd0060c7fbda430d50a12c24c5098571e499a7c14ea44982038e02da5c495",
+      "bytes": 1695
+    },
+    {
+      "path": "apps/web/src/app/(app)/registrar/diario/page.tsx",
+      "sha256": "adec60e96bb03928f3c89f810f0abbcb364cdb86c5a373d239b69c09b3aeca88",
+      "bytes": 326
+    },
+    {
+      "path": "apps/web/src/app/(app)/evolucao/registros/page.tsx",
+      "sha256": "1c54074a0dfc37b1da737f7e5e0fc5f415e257feab6a6b66771b931099b339ea",
+      "bytes": 6156
+    },
+    {
+      "path": "apps/web/src/app/(app)/planos/page.tsx",
+      "sha256": "dc1b5d41a267a6fdf3a0ac5acd03518ac1a8c5040b6b0ef91a9c05904d004452",
+      "bytes": 6273
+    },
+    {
+      "path": "apps/web/src/app/(app)/planos/desenvolvimento/page.tsx",
+      "sha256": "097549eb5b7390afc3d84e47c5efa829b56c6a31b518608b5ce37de296ad8587",
+      "bytes": 1717
+    },
+    {
+      "path": "apps/web/src/app/(app)/planos/desenvolvimento/actions.ts",
+      "sha256": "0eb5d16f0590fb1cdb75441e762292d937b2792169cd8991e828f94dcea63ebc",
+      "bytes": 3188
+    },
+    {
+      "path": "apps/web/src/app/(app)/planos/desenvolvimento/plano-conectado.tsx",
+      "sha256": "0984eec5697bd798d6e9f4bb926d4d6491ba431b6a66a9bcb45fb0f98f9fcc01",
+      "bytes": 3380
+    },
+    {
+      "path": "apps/web/src/components/plano-v51/plano-v51.tsx",
+      "sha256": "d8cd22f2c4ea9c1eb360067544952c5bda5d11aeecfeeefb5fba5caffe86a1a4",
+      "bytes": 38555
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/acesso.ts",
+      "sha256": "93ac713bc30c6b0550f6fbb6f1533647aa47f12cbd1a5e665dcf88aaaddb3cef",
+      "bytes": 685
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/entrada.ts",
+      "sha256": "a8593f87f56c65c5b7a38efd1385a0e7ac978f6d882b592795167ec9661c380f",
+      "bytes": 828
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/transporte-conversa.ts",
+      "sha256": "549258d9434f1b3545b42da5e12ff6faa493de0312ee4c7d641ff5c4cfad7432",
+      "bytes": 2188
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/acesso.test.ts",
+      "sha256": "07103fa8c6be5b30894143972714adb445b672010c9c7bda9c16370ae27d1c9e",
+      "bytes": 1856
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/entrada.test.ts",
+      "sha256": "567fdc444fa6ba7514b6838266e5ea11469b3e6790507ba5e708c8eaddd5c283",
+      "bytes": 1835
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/transporte-conversa.test.ts",
+      "sha256": "3ca21135033889dba58bdba125f4fe487f2b22199e6586075297b299d17ff7b1",
+      "bytes": 4640
+    },
+    {
+      "path": "apps/web/src/app/(app)/navegacao-familia.test.tsx",
+      "sha256": "5a94ac7622ccb15b943b688a43bb06aea22db6705707ef85c45994d60dffcf06",
+      "bytes": 1254
+    },
+    {
+      "path": "apps/web/src/app/(app)/historicos-plano.test.tsx",
+      "sha256": "5e927bd4a8f3d643d7bad360f0022905215ece763ef9f3b0d1544e01845867db",
+      "bytes": 4139
+    },
+    {
+      "path": "apps/web/src/app/(app)/painel/entrada-plano.test.tsx",
+      "sha256": "1e7ef8f2ed6d714b8037b655ab16f2c69f6d9765922cfb6da46170d3b828b476",
+      "bytes": 1576
+    },
+    {
+      "path": "apps/web/src/app/(app)/planos/desenvolvimento/actions.test.ts",
+      "sha256": "cc0c2655b053f0d76eb4006eb8889cc92c947f45cd9add2ec94db586aa145c3c",
+      "bytes": 3283
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/conversa.test.ts",
+      "sha256": "a778d24077a7b16768d426784b9e6e019f449e43a86deffdae8f2dd02ec014ca",
+      "bytes": 17123
+    }
+  ]
+}

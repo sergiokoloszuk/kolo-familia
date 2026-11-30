@@ -14,7 +14,7 @@ import { simularNoAdmin } from "@/lib/demo/servico";
 export async function simularDemonstracao(entrada: {
   historico: Array<{ papel: "pessoa" | "ayla"; texto: string }>;
   texto: string;
-  usarRascunho: boolean;
+  usarRascunho?: boolean;
 }) {
   await requireAdmin();
   const admin = createServiceRoleClient();

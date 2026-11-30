@@ -11,9 +11,8 @@ type Passo = { target: string; titulo: string; texto: string };
 
 const PASSOS: Passo[] = [
   { target: "/painel", titulo: "Home", texto: "Onde o dia começa: o resumo do que está acontecendo e dois ou três caminhos pra seguir agora." },
-  { target: "/registrar/diario", titulo: "Registro Diário", texto: "Conte em 30 segundos como foi o dia — humor, sono, o que pegou. Cada registro vira um ponto na Evolução." },
   { target: "/kolo-vivo", titulo: "Perfil", texto: "Conte a socialização, a comunicação, o foco — as orientações saem daqui." },
-  { target: "/estrategias", titulo: "Estratégias", texto: "Conte um desafio e receba um plano prático." },
+  { target: "/planos/desenvolvimento", titulo: "Plano", texto: "Conte um desafio, escolha um combinado e volte para contar como foi. Seus planos e registros anteriores continuam acessíveis aqui." },
   { target: "/evolucao", titulo: "Evolução", texto: "Conforme você registra os dias, o que mudou vai aparecendo aqui." },
   { target: "/ludico", titulo: "Lúdico", texto: "Histórias, rotina visual, leitura dos desenhos e avatar." },
 ];

@@ -15,7 +15,8 @@ describe("Uso, custos e recorrência", () => {
   });
   it("separa simulador, teste, marca explícita e legado sem origem", () => {
     expect(classificarUso({...amostra,feature:"demo_simulador"},true).fonte).toBe("Simulador");
-    expect(classificarUso(amostra,true).fonte).toBe("Teste");
+    // A origem pertence à chamada, não ao ambiente que abriu este painel.
+    expect(classificarUso({...amostra,ambiente:"preview"},true).fonte).toBe("Teste");
     expect(classificarUso(amostra,false).fonte).toBe("Origem sem confirmação");
     expect(classificarUso({...amostra,ambiente:"production",origem:"landing"},false).fonte).toBe("Uso real identificado");
   });

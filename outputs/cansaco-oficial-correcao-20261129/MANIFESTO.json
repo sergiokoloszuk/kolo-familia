@@ -1,0 +1,70 @@
+{
+  "branch": "codex/dashboard-demo-20261201",
+  "head": "488d52f5bad3cff6861ce68370f44e6316c2218f",
+  "capturado_em": "2026-11-29T01:13:15.9159889-03:00",
+  "total": 35,
+  "passaram": 35,
+  "falharam": 0,
+  "pulados": 0,
+  "baseline_preservada": true,
+  "modelo_real": false,
+  "banco_real": false,
+  "preview_testado": false,
+  "producao_alterada": false,
+  "fontes": [
+    {
+      "caminho": "apps/web/src/lib/ayla/disponibilidade-inbound.ts",
+      "sha256": "a3979514e459c1b56252c5d08450b3a08b42718690f458db38f4ada0e3c7e639"
+    },
+    {
+      "caminho": "apps/web/src/lib/ayla/experimental.ts",
+      "sha256": "b5a9143b10e02c3e1e511ab7688d939929e26c07c68d5caf100a7f5e5f134935"
+    },
+    {
+      "caminho": "apps/web/src/lib/ayla/lote-inbound.ts",
+      "sha256": "61570a2662a1e74211b0dd1452bd7fb9ffa781d8b49c26fe8a2fad7a9a448dfc"
+    },
+    {
+      "caminho": "apps/web/src/lib/ayla/orchestrator.ts",
+      "sha256": "47e389054fa26e84465fac06c54ca13d17b1c8e3f6a18a3f8dcb32d986073da8"
+    }
+  ],
+  "saidas": [
+    {
+      "caminho": "outputs/cansaco-oficial-correcao-20261129/integracao.test.ts",
+      "sha256": "4a42c64a4dbe3ff7ceb6f6e4635d4fe8dfdd85d3649916a7d661713f87b338ce"
+    },
+    {
+      "caminho": "outputs/cansaco-oficial-correcao-20261129/leitor-writer.test.ts",
+      "sha256": "a6d85b83ca431f38f959ebc3711a0aebb8e545afa2146f1d4d6882a0a78cea06"
+    },
+    {
+      "caminho": "outputs/cansaco-oficial-correcao-20261129/oficial-ampliado.test.ts",
+      "sha256": "b422f660f19e42e5648ae49f16e4c9ebc7d2d03b7538933274f836b0cc41d994"
+    },
+    {
+      "caminho": "outputs/cansaco-oficial-correcao-20261129/duplo-focal.ts",
+      "sha256": "2f1e0827a5803f03167ca45567a5e18038aaab03303ddf24ac5efc857a1b8152"
+    },
+    {
+      "caminho": "outputs/cansaco-oficial-correcao-20261129/vitest.config.mts",
+      "sha256": "abe686ffb8130276fb7d57a1eaf465fb14992b59e460dd023d0d1a8212b99a37"
+    },
+    {
+      "caminho": "outputs/cansaco-oficial-correcao-20261129/ANTES.json",
+      "sha256": "96414f674d4abab47174d2d0a28d0ef464f046c06654c2503028197779ceff24"
+    },
+    {
+      "caminho": "outputs/cansaco-oficial-correcao-20261129/DEPOIS-FINAL.json",
+      "sha256": "f210a4cc1317aae48275f2bec70a4ba7bd1c618f6ce90970a65d1265c268da45"
+    },
+    {
+      "caminho": "outputs/cansaco-oficial-correcao-20261129/DIFF-RUNTIME.patch",
+      "sha256": "c5176449e5ae05e7da135db5d34fa2c6f730f92a8f2964ceeb61656f28b43bc9"
+    },
+    {
+      "caminho": "outputs/cansaco-oficial-correcao-20261129/RELATORIO.md",
+      "sha256": "5e5957f9e4c92df7523631e43bcdcc0d362345277bb85e9ffe163784b5c98f61"
+    }
+  ]
+}

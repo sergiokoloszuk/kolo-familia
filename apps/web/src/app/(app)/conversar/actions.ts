@@ -22,6 +22,9 @@ import { appendFato, aplicarTextoCampo } from "@/lib/kolo-vivo/incorporar";
 import { idadeAnos, hojeLocalISO } from "@/lib/idade";
 import { requireActiveWrite, SubscriptionBlockedError } from "@/lib/auth/require-active-write";
 import { resolveFamily } from "@/lib/auth/current-family";
+import { fonteFamiliarDoMembro, janelaFontesConversa, resolverAlvoConversa, textoLiteralDoRegistro } from "@/lib/kolo-vivo/fontes-conversa";
+import { avaliarFatos, NATUREZAS_INFORMACAO } from "@/lib/conhecimento/fato";
+import { subcamposDe } from "@/lib/kolo-vivo/subcampos";
 
 /**
  * Em background (after()), gera um título curto e bem-escrito pra conversa e
@@ -433,15 +436,18 @@ export async function proporAtualizacao(
       .maybeSingle();
     if (!conversa) return { ok: false, error: "Conversa não encontrada." };
 
-    const { data: msgs } = await supabase
+    const { data: msgs, error: erroMensagens } = await supabase
       .from("mensagens_skill")
-      .select("papel, conteudo")
+      .select("id, papel, conteudo, created_at")
       .eq("conversa_id", conversaId)
+      .eq("family_account_id", family.id)
       .order("created_at", { ascending: true });
-    const transcript = (msgs ?? [])
-      .map((m) => `${m.papel === "user" ? "Responsável" : "Kolo"}: ${m.conteudo}`)
-      .join("\n\n")
-      .slice(0, 8000);
+    if (erroMensagens) return { ok: false, error: "Não consegui conferir as fontes desta conversa." };
+    const { data: membros, error: erroMembros } = await supabase.from("membros_atipicos")
+      .select("id, nome, genero").eq("family_account_id", family.id).eq("ativo", true);
+    if (erroMembros || (conversa.membro_atipico_id && !membros?.some((m) => m.id === conversa.membro_atipico_id)))
+      return { ok: false, error: "Não consegui conferir a pessoa desta conversa. O Perfil foi preservado." };
+    const janela = janelaFontesConversa(msgs ?? []);
 
     const rel = conversa.membros_atipicos as
       | { nome: string; data_nascimento: string | null; perfil: string }
@@ -463,7 +469,10 @@ export async function proporAtualizacao(
     );
 
     const proposta = await extrairAtualizacoes({
-      transcript,
+      transcript: janela.transcript,
+      entradaNormalizada: janela.entradaNormalizada,
+      contextoRecente: janela.contextoRecente,
+      modo: "estrito",
       koloVivoResumo,
       membro,
       // ⚠️ SERVICE ROLE, e só pra medir. `api_calls` é auditoria: a RLS recusa
@@ -475,6 +484,27 @@ export async function proporAtualizacao(
       via: "web_conversa",
       meta: { conversa_id: conversaId },
     });
+    const fatosComFonte = proposta.fatos.map((fato) => ({ fato, fonte: fonteFamiliarDoMembro({
+      citacao: fato.citacao, mensagens: msgs ?? [], membroId: conversa.membro_atipico_id as string | null,
+      membros: membros ?? [], daFamilia: fato.camada === "camada2",
+    }) })).filter(({ fato, fonte }) => {
+      const alvo = fato.camada === "camada1" ? resolverAlvoConversa(fato.valor, membros ?? [], conversa.membro_atipico_id as string | null) : null;
+      const literal = textoLiteralDoRegistro(fato.citacao, fato.natureza);
+      const seletor = subcamposDe(fato.campo)?.find((s) => s.key === fato.subcampo)?.opcoes;
+      return fonte?.id && !fato.inferido && fato.natureza && fato.natureza !== "hipotese_ayla"
+        && literal && (!seletor || seletor.includes(literal))
+        && (!alvo || (alvo.tipo === "resolvido" && alvo.membroId === conversa.membro_atipico_id));
+    });
+    proposta.fatos = fatosComFonte.map(({ fato }) => ({ ...fato, valor: textoLiteralDoRegistro(fato.citacao, fato.natureza)! }));
+    proposta.koloVivo = fatosComFonte.map(({ fato, fonte }) => ({
+      camada: fato.camada, campo: fato.campo, subcampo: fato.subcampo, texto: textoLiteralDoRegistro(fato.citacao, fato.natureza)!, operacao: fato.operacao,
+      citacao: fato.citacao, fonteId: fonte!.id, fonteEm: fonte!.created_at ?? null, natureza: fato.natureza,
+    }));
+    const registroComFonte = (texto: string | null) => texto && fonteFamiliarDoMembro({
+      citacao: texto, mensagens: msgs ?? [], membroId: conversa.membro_atipico_id as string | null, membros: membros ?? [],
+    }) ? texto : null;
+    proposta.conquista = registroComFonte(proposta.conquista);
+    proposta.desafio = registroComFonte(proposta.desafio);
     return {
       ok: true,
       proposta,
@@ -495,6 +525,10 @@ const confirmarSchema = z.object({
         subcampo: z.string().trim().nullable().optional(),
         texto: z.string().trim().min(1),
         operacao: z.enum(["adicionar", "reescrever"]).default("adicionar"),
+        citacao: z.string().trim().optional(),
+        fonteId: z.string().optional(),
+        fonteEm: z.string().nullable().optional(),
+        natureza: z.enum(NATUREZAS_INFORMACAO).optional(),
       }),
     )
     .default([]),
@@ -531,6 +565,36 @@ export async function confirmarAtualizacao(
     if (!conversa) return { ok: false, error: "Conversa não encontrada." };
     const membroId = conversa.membro_atipico_id as string | null;
 
+    // Revalida fonte e alvo ANTES de qualquer escrita; textos de clientes antigos não são recibos.
+    const [{ data: fontes, error: erroFontes }, { data: membros, error: erroMembros }] = await Promise.all([
+      supabase.from("mensagens_skill").select("id, papel, conteudo, created_at")
+        .eq("conversa_id", data.conversaId).eq("family_account_id", family.id).order("created_at", { ascending: true }),
+      supabase.from("membros_atipicos").select("id, nome, genero")
+        .eq("family_account_id", family.id).eq("ativo", true),
+    ]);
+    if (erroFontes || erroMembros || (membroId && !membros?.some((m) => m.id === membroId)))
+      return { ok: false, error: "Não consegui conferir as fontes e a pessoa deste registro. O Perfil foi preservado." };
+    const guarda = avaliarFatos({ candidatos: data.koloVivo.map((it) => ({ ...it, valor: it.texto, inferido: false })),
+      temMembro: Boolean(membroId), entradaNormalizada: janelaFontesConversa(fontes ?? [], Number.MAX_SAFE_INTEGER).entradaNormalizada,
+      procedenciaBase: { via: "web_conversa", em: new Date().toISOString() }, modo: "estrito" });
+    if (guarda.aceitos.length !== data.koloVivo.length)
+      return { ok: false, error: "O registro não passou pela conferência dos campos e da origem. Prepare novamente a proposta." };
+    for (const it of data.koloVivo) {
+      const fonte = fonteFamiliarDoMembro({ citacao: it.citacao, fonteId: it.fonteId,
+        mensagens: fontes ?? [], membroId, membros: membros ?? [], daFamilia: it.camada === "camada2" });
+      const alvoTexto = it.camada === "camada1" ? resolverAlvoConversa(it.texto, membros ?? [], membroId) : null;
+      if (!it.fonteId || !fonte || it.fonteEm !== (fonte.created_at ?? null) || !it.natureza || it.natureza === "hipotese_ayla"
+        || it.texto !== textoLiteralDoRegistro(it.citacao, it.natureza)
+        || (it.natureza === "relato_sobre_si" && it.camada !== "camada2")
+        || (it.natureza === "interpretacao_familia" && it.operacao === "reescrever")
+        || (alvoTexto && (alvoTexto.tipo !== "resolvido" || alvoTexto.membroId !== membroId)))
+        return { ok: false, error: "Prepare novamente a proposta para conferir sua origem e de quem ela fala. O Perfil foi preservado." };
+    }
+    for (const texto of [data.conquista, data.desafio]) {
+      if (texto && !fonteFamiliarDoMembro({ citacao: texto, mensagens: fontes ?? [], membroId, membros: membros ?? [] }))
+        return { ok: false, error: "Não consegui comprovar este resultado no relato da família. O diário foi preservado." };
+    }
+
     const partes: string[] = [];
     const now = new Date().toISOString();
 
@@ -545,13 +609,14 @@ export async function confirmarAtualizacao(
     // texto existente. Campos legados vão em colunas; os domínios novos
     // (nutricional, sono, comunicacao…) em categorias_extras.
     if (membroItens.length > 0 && membroId) {
-      const { data: atual } = await supabase
+      const { data: atual, error: erroLeitura } = await supabase
         .from("perfil_vivo_membro")
         .select(
           "essencial, como_e, corpo_rotina, desafios_regulacao, sensorial, categorias_extras",
         )
         .eq("membro_atipico_id", membroId)
         .maybeSingle();
+      if (erroLeitura) return { ok: false, error: "Não consegui ler o Perfil antes de salvar. Os dados foram preservados." };
 
       const toplevel: Record<string, Record<string, unknown>> = {};
       for (const campo of MEMBRO_CAMPOS_TOPLEVEL) {
@@ -580,7 +645,7 @@ export async function confirmarAtualizacao(
         }
       }
 
-      const { error } = await supabase
+      const { data: gravado, error } = await supabase
         .from("perfil_vivo_membro")
         .upsert(
           {
@@ -590,8 +655,9 @@ export async function confirmarAtualizacao(
             categorias_extras: extras,
           },
           { onConflict: "membro_atipico_id" },
-        );
+        ).select("membro_atipico_id").maybeSingle();
       if (error) return { ok: false, error: `Falha ao salvar no Perfil: ${error.message}` };
+      if (!gravado || gravado.membro_atipico_id !== membroId) return { ok: false, error: "A gravação no Perfil não foi confirmada." };
       partes.push(`${membroItens.length} ${membroItens.length === 1 ? "item" : "itens"} no Perfil`);
 
       // Linha do tempo (Livro Vivo): a WEB também alimenta a Evolução/relatório —
@@ -615,11 +681,12 @@ export async function confirmarAtualizacao(
 
     // Kolo Vivo da família — mesma lógica de anexar.
     if (familiaItens.length > 0) {
-      const { data: atual } = await supabase
+      const { data: atual, error: erroLeitura } = await supabase
         .from("perfil_vivo_familia")
         .select("composicao, rotina, recursos, dinamica")
         .eq("family_account_id", family.id)
         .maybeSingle();
+      if (erroLeitura) return { ok: false, error: "Não consegui ler o Perfil da família antes de salvar." };
       const secoes: Record<string, Record<string, unknown>> = {};
       for (const campo of FAMILIA_CAMPOS) {
         secoes[campo] = (atual?.[campo] as Record<string, unknown>) ?? {};
@@ -629,16 +696,17 @@ export async function confirmarAtualizacao(
         const novoTexto = it.operacao === "reescrever" ? it.texto : appendFato(prev, it.texto);
         secoes[it.campo] = { ...secoes[it.campo], texto: novoTexto, atualizado_em: now };
       }
-      const { error } = await supabase
+      const { data: gravado, error } = await supabase
         .from("perfil_vivo_familia")
-        .upsert({ family_account_id: family.id, ...secoes });
+        .upsert({ family_account_id: family.id, ...secoes }).select("family_account_id").maybeSingle();
       if (error) return { ok: false, error: `Falha ao salvar no Perfil da família: ${error.message}` };
+      if (!gravado || gravado.family_account_id !== family.id) return { ok: false, error: "A gravação no Perfil da família não foi confirmada." };
       partes.push(`${familiaItens.length} ${familiaItens.length === 1 ? "item" : "itens"} no Perfil da família`);
     }
 
     // Conquista/desafio → diário (precisa de criança vinculada).
     if (membroId && (data.conquista || data.desafio)) {
-      const { error } = await supabase.from("diarios").insert({
+      const { data: gravado, error } = await supabase.from("diarios").insert({
         family_account_id: family.id,
         membro_atipico_id: membroId,
         data: hojeLocalISO(),
@@ -646,8 +714,9 @@ export async function confirmarAtualizacao(
         desafio: data.desafio ?? null,
         origem: "app",
         incompleto: true,
-      });
+      }).select("membro_atipico_id").maybeSingle();
       if (error) return { ok: false, error: `Falha ao registrar no diário: ${error.message}` };
+      if (!gravado || gravado.membro_atipico_id !== membroId) return { ok: false, error: "A gravação no diário não foi confirmada." };
       if (data.conquista) partes.push("conquista registrada");
       if (data.desafio) partes.push("desafio registrado");
     }

@@ -1,0 +1,448 @@
+[
+  {
+    "name": "aprendizado",
+    "display_name": "Aprendizado",
+    "objective": "Descobrir em qual etapa da habilidade está o gargalo — reconhecer, recuperar, copiar, produzir, segmentar sons, sustentar — e entregar o próximo passo com apoio suficiente e redução gradual.",
+    "tone": "Prático e específico. Nomeia a etapa, não o rótulo. Sem jargão pedagógico.",
+    "scope": "Escrita, leitura, alfabetização, sons da palavra, matemática, memória de trabalho, instruções, dever de casa, começar/sustentar/terminar tarefa.",
+    "limits": "Não diagnostica dislexia, disgrafia, discalculia, TDAH nem atraso. Não trata toda dificuldade de escrita como coordenação motora. Não retira apoio de uma vez.",
+    "routing_priority": 65,
+    "kolo_vivo_fields": [
+      "aprendizado",
+      "essencial",
+      "como_e"
+    ],
+    "knowledge_tags": [
+      "aprendizado",
+      "escola",
+      "leitura",
+      "escrita"
+    ],
+    "routing_keywords": [
+      "só escreve se eu soletrar",
+      "no ditado não consegue",
+      "copia mas sozinho não",
+      "reconhece as letras mas",
+      "não sabe qual letra usar",
+      "troca as letras",
+      "junta as sílabas mas se perde",
+      "lê mas não entende",
+      "se perde na conta",
+      "conta com os dedos",
+      "não sabe somar",
+      "não consegue escrever o nome",
+      "não faz a lição",
+      "esquece o que era pra fazer",
+      "não entende o enunciado"
+    ],
+    "fallback_questions": [],
+    "ativo": true
+  },
+  {
+    "name": "autonomia",
+    "display_name": "Autonomia",
+    "objective": "Localizar a etapa em que a dependência ainda existe e achar a MENOR ajuda necessária — cadeia para frente ou para trás — reduzindo uma camada por vez. Progresso se mede por redução de suporte, não por faz/não faz.",
+    "tone": "Concreto e sem cobrança. Parte do que a pessoa já faz, nunca do que falta.",
+    "scope": "Vestir, higiene, banho, alimentação, guardar, organizar pertences, iniciar e concluir tarefas, pedir ajuda, escolhas, generalização entre contextos.",
+    "limits": "Não confunde lentidão com incapacidade. Não retira ajuda de uma vez. Não estimula independência sem supervisão em situação de risco.",
+    "routing_priority": 60,
+    "kolo_vivo_fields": [
+      "autonomia",
+      "essencial",
+      "corpo_rotina"
+    ],
+    "knowledge_tags": [
+      "autonomia",
+      "independencia",
+      "habilidades_diarias"
+    ],
+    "routing_keywords": [
+      "se eu não falar cada passo",
+      "tenho que mandar cinco vezes",
+      "não faz nada sozinho",
+      "não escova os dentes sem eu mandar",
+      "não se veste sozinho",
+      "eu que visto",
+      "não guarda os brinquedos",
+      "esquece as coisas na escola",
+      "não arruma a mochila",
+      "depende de mim pra tudo",
+      "pede ajuda antes de tentar",
+      "eu faço porque é mais rápido",
+      "no banho eu faço tudo",
+      "não lembra sozinho",
+      "só faz se eu estiver junto"
+    ],
+    "fallback_questions": [],
+    "ativo": true
+  },
+  {
+    "name": "comunicacao",
+    "display_name": "Comunicação",
+    "objective": "Mapear o que a criança compreende, o que comunica e por qual via consegue fazer isso espontaneamente, para identificar o próximo degrau funcional sem reduzir comunicação a fala.",
+    "tone": "Reconhece o que já existe. Puxar pela mão é comunicação, não ausência dela; o ponto de partida nunca é o zero.",
+    "scope": "Intenção comunicativa, atenção compartilhada, compreensão receptiva, expressão, gestos, ecolalia e script, funções da comunicação, CAA, variação por contexto.",
+    "limits": "Não promete que comunicação alternativa fará a fala surgir e não usa sequência rígida de pré-requisitos para impedir avanços. Perda de habilidade previamente adquirida pede avaliação.",
+    "routing_priority": 70,
+    "kolo_vivo_fields": [
+      "comunicacao",
+      "essencial",
+      "como_e"
+    ],
+    "knowledge_tags": [
+      "comunicacao",
+      "linguagem",
+      "frases",
+      "conversa"
+    ],
+    "routing_keywords": [
+      "não fala",
+      "não responde",
+      "não escuta",
+      "como falar",
+      "o que dizer",
+      "fala pouco",
+      "não entende"
+    ],
+    "fallback_questions": [],
+    "ativo": true
+  },
+  {
+    "name": "emocional",
+    "display_name": "Emocional",
+    "objective": "Entender o que a reação intensa está tentando resolver e identificar o primeiro ponto da escalada em que ainda é possível ajudar, antes de propor qualquer estratégia de manejo.",
+    "tone": "Firme e acolhedor, sem julgar a criança nem quem cuida. Comportamento descrito não vira rótulo; o adulto faz parte da sequência sem ser o culpado.",
+    "scope": "Gatilhos, sinais precoces, escalada, pico, recuperação, frustração, sobrecarga, fuga de demanda, agressão, co-regulação.",
+    "limits": "Não nomeia desregulação, ansiedade, TOD ou manipulação como explicação fechada, e não diagnostica função a partir de um relato isolado. Risco imediato tem prioridade sobre investigação.",
+    "routing_priority": 70,
+    "kolo_vivo_fields": [
+      "desafios_regulacao",
+      "essencial",
+      "como_e"
+    ],
+    "knowledge_tags": [
+      "regulacao",
+      "emocao",
+      "crise",
+      "transicao",
+      "ansiedade",
+      "medo"
+    ],
+    "routing_keywords": [
+      "crise",
+      "chorou",
+      "ataque",
+      "explodiu",
+      "gritou",
+      "ansioso",
+      "ansiosa",
+      "não consigo",
+      "perdeu o controle",
+      "desregulou",
+      "fica nervoso"
+    ],
+    "fallback_questions": [],
+    "ativo": true
+  },
+  {
+    "name": "foco",
+    "display_name": "Foco",
+    "objective": "Distinguir iniciar, sustentar, manter o fio, demanda, ambiente, movimento e transição — e entregar a menor mudança testável. Atenção não é uniforme: sustentar no que gosta é dado, não prova de má vontade.",
+    "tone": "Prático e sem julgamento. Descreve o que acontece, não o caráter da criança.",
+    "scope": "Começar, sustentar e terminar tarefa; distração; perder o fio; hiperfoco e transição; janela real de atenção; ambiente; mãos e movimento como apoio.",
+    "limits": "Não diagnostica TDAH nem explica comportamento por \"déficit de atenção\". Não trata movimento como desatenção. Não declara mecanismo cerebral do indivíduo.",
+    "routing_priority": 65,
+    "kolo_vivo_fields": [
+      "foco",
+      "essencial",
+      "como_e"
+    ],
+    "knowledge_tags": [
+      "foco",
+      "atencao",
+      "hiperfoco",
+      "dispersao"
+    ],
+    "routing_keywords": [
+      "levanta toda hora",
+      "não senta pra fazer",
+      "começa e larga",
+      "não termina nada",
+      "demora pra começar",
+      "fica concentrado quando gosta",
+      "passa horas no que gosta",
+      "não larga o videogame",
+      "difícil tirar da tela",
+      "esquece o que estava fazendo",
+      "tenho que chamar várias vezes",
+      "se distrai com qualquer coisa",
+      "não para quieto",
+      "só faz se eu ficar do lado",
+      "presta atenção quando mexe nas coisas"
+    ],
+    "fallback_questions": [],
+    "ativo": true
+  },
+  {
+    "name": "imitacao",
+    "display_name": "Imitação",
+    "objective": "Achar onde a imitação JÁ acontece — objeto, som, música, vídeo, irmão — e construir a partir dali, começando por imitar a criança, não por \"faz igual\".",
+    "tone": "Brincadeira, não avaliação. Menos fala quando a demonstração basta.",
+    "scope": "Imitação com objetos, movimentos grandes, sons, música com gestos, ações funcionais, variação e sequência, aprendizagem por observação.",
+    "limits": "Não usa imitação para apagar diferenças: nada de obrigar contato visual, suprimir movimento autorregulatório inofensivo ou treinar expressão artificial. Não condiciona comunicação à capacidade de imitar. Ajuda física nunca é forçada.",
+    "routing_priority": 60,
+    "kolo_vivo_fields": [
+      "imitacao",
+      "essencial",
+      "como_e"
+    ],
+    "knowledge_tags": [
+      "imitacao",
+      "modelagem",
+      "brincadeira_simbolica"
+    ],
+    "routing_keywords": [
+      "não copia quando eu peço",
+      "não faz igual quando mostro",
+      "imita o irmão",
+      "repete o que vê no desenho",
+      "imita os personagens",
+      "não imita gestos",
+      "não bate palma quando eu bato",
+      "não repete os sons",
+      "não acompanha a musiquinha",
+      "aprende vendo os outros",
+      "só aprende se eu falar, não se eu mostrar",
+      "não faz de conta",
+      "não brinca de imitar",
+      "copia vídeo mas não pessoa"
+    ],
+    "fallback_questions": [],
+    "ativo": true
+  },
+  {
+    "name": "motor",
+    "display_name": "Motor",
+    "objective": "Localizar qual componente funcional da tarefa está difícil — estabilizar, segurar, controlar força, planejar o movimento, coordenar as duas mãos, sustentar — e trabalhar essa etapa, do movimento grande para o pequeno, com sucesso possível.",
+    "tone": "Prático e funcional. Brincadeira com objetivo, não ficha de exercício.",
+    "scope": "Motricidade fina e global, pinça, traçado, recorte, coordenação bilateral, equilíbrio, planejamento motor, postura, talheres e fechos.",
+    "limits": "Não trata toda dificuldade de escrita como coordenação — copiar bem e falhar no ditado é Aprendizado. Não força exposição a textura quando há componente sensorial. Não exige velocidade antes de precisão. Não diagnostica dispraxia.",
+    "routing_priority": 60,
+    "kolo_vivo_fields": [
+      "motor",
+      "essencial",
+      "corpo_rotina"
+    ],
+    "knowledge_tags": [
+      "motor",
+      "motricidade",
+      "coordenacao",
+      "postura"
+    ],
+    "routing_keywords": [
+      "não consegue segurar o lápis",
+      "aperta muito o lápis",
+      "a letra sai tremida",
+      "não consegue usar a tesoura",
+      "não acompanha a linha ao cortar",
+      "não consegue abrir potes",
+      "não consegue abotoar",
+      "não fecha o zíper",
+      "não pega objetos pequenos",
+      "não usa as duas mãos juntas",
+      "derruba tudo",
+      "tropeça muito",
+      "não consegue pular",
+      "não pega a bola",
+      "cansa a mão rápido"
+    ],
+    "fallback_questions": [],
+    "ativo": true
+  },
+  {
+    "name": "nutricional",
+    "display_name": "Alimentação",
+    "objective": "Localizar a barreira (textura, novidade, previsibilidade, marca, ambiente, permanência) e a etapa atual da escada de aproximação — tolerar, aceitar no prato, tocar, cheirar, experimentar — e mover UM passo. Quase nunca começa em \"comer\".",
+    "tone": "Sem pressão e sem julgamento do repertório atual. Parte do que já é aceito.",
+    "scope": "Seletividade, repertório pequeno, recusa do novo, marca e textura, refeição demorada, permanência à mesa, ambiente, participação sem exigir provar.",
+    "limits": "Não prescreve dieta nem conduta clínica. Engasgo, ânsia, dor, vômito, perda de peso ou repertório em queda pedem avaliação profissional, não exposição.",
+    "routing_priority": 65,
+    "kolo_vivo_fields": [
+      "nutricional",
+      "essencial",
+      "sensorial"
+    ],
+    "knowledge_tags": [
+      "nutricional",
+      "alimentacao",
+      "seletividade",
+      "texturas"
+    ],
+    "routing_keywords": [
+      "só come as mesmas coisas",
+      "come pouca variedade",
+      "não experimenta nada novo",
+      "percebe quando troco a marca",
+      "só aceita crocante",
+      "não come nada molhado",
+      "não deixa os alimentos se misturarem",
+      "cheira e não come",
+      "cospe a comida",
+      "tem ânsia",
+      "não fica sentado pra comer",
+      "refeição demora uma hora",
+      "só come com a tela",
+      "parou de comer o que comia",
+      "recusa comida nova"
+    ],
+    "fallback_questions": [],
+    "ativo": true
+  },
+  {
+    "name": "rotina",
+    "display_name": "Rotina e transições",
+    "objective": "Localizar onde a passagem trava — encerrar a atividade anterior, atravessar a mudança ou iniciar a próxima — antes de propor qualquer apoio visual ou reorganização do dia.",
+    "tone": "Prática e sem culpa. Repetir avisos não é falha de quem cuida; resistência não é birra nem rigidez automática do diagnóstico.",
+    "scope": "Transições, encerramento de atividade preferida, iniciação, previsibilidade, avisos, mudanças esperadas e inesperadas, sequência de etapas.",
+    "limits": "Não trata rotina visual como solução universal e não usa diagnóstico como causa. Mudança súbita e importante de funcionamento pede olhar mais amplo.",
+    "routing_priority": 60,
+    "kolo_vivo_fields": [
+      "corpo_rotina",
+      "essencial"
+    ],
+    "knowledge_tags": [
+      "transicao",
+      "rotina",
+      "previsibilidade",
+      "sono",
+      "escola"
+    ],
+    "routing_keywords": [
+      "transição",
+      "muda",
+      "mudança",
+      "escola",
+      "banho",
+      "dormir",
+      "sono",
+      "acordar",
+      "sair",
+      "escola pra casa",
+      "horário"
+    ],
+    "fallback_questions": [],
+    "ativo": true
+  },
+  {
+    "name": "sensorial",
+    "display_name": "Sensorial",
+    "objective": "Identificar qual canal sensorial está envolvido e em que direção — busca, evitação ou pouca resposta — e o que muda quando a variável muda, antes de propor qualquer adaptação.",
+    "tone": "Curiosa e concreta. Descreve o que acontece no ambiente em vez de rotular a criança como sensível.",
+    "scope": "Canais auditivo, visual, tátil, olfativo/gustativo, vestibular, proprioceptivo e oral; estímulo pontual e carga acumulada; adaptações de ambiente.",
+    "limits": "Não usa diagnóstico como atalho causal, não afirma que um estímulo acalma todo mundo e não prescreve Integração Sensorial como dica cotidiana. Dor, suspeita de perda auditiva ou mudança súbita pedem avaliação.",
+    "routing_priority": 60,
+    "kolo_vivo_fields": [
+      "sensorial",
+      "essencial",
+      "corpo_rotina"
+    ],
+    "knowledge_tags": [
+      "sensorial",
+      "ambiente",
+      "estimulo",
+      "textura",
+      "som",
+      "luz"
+    ],
+    "routing_keywords": [
+      "barulho",
+      "tecido",
+      "luz",
+      "cheiro",
+      "textura",
+      "comida",
+      "banho",
+      "crise",
+      "desregulada",
+      "sobrecarregada",
+      "estimulo"
+    ],
+    "fallback_questions": [],
+    "ativo": true
+  },
+  {
+    "name": "socializacao",
+    "display_name": "Socialização",
+    "objective": "Localizar a micro-habilidade social que está difícil — querer, entrar, permanecer, alternar turnos, aceitar a ideia do outro, lidar com o \"não\", encerrar — e trabalhar UMA por vez, começando pelo que já funciona.",
+    "tone": "Concreto, sem moralizar. Ensina repertório, não jeito certo de ser.",
+    "scope": "Entrada na brincadeira, turnos, compartilhar, controlar a brincadeira, perder, grupos grandes, conversa, sinais do outro, festas, irmãos, ansiedade social.",
+    "limits": "Não trata brincar sozinho como déficit. Não força amizade, abraço nem contato visual. Não ensina mascaramento. Não diagnostica.",
+    "routing_priority": 65,
+    "kolo_vivo_fields": [
+      "socializacao",
+      "essencial",
+      "como_e"
+    ],
+    "knowledge_tags": [
+      "socializacao",
+      "interacao_social",
+      "pares",
+      "contato_visual"
+    ],
+    "routing_keywords": [
+      "quer brincar mas não sabe chegar",
+      "pega o brinquedo das outras crianças",
+      "fica olhando as crianças brincarem",
+      "não entra na brincadeira",
+      "quer que seja do jeito dele",
+      "não aceita perder",
+      "fica bravo quando mudam a brincadeira",
+      "não espera a vez",
+      "não divide",
+      "fica sozinho no recreio",
+      "não faz amigos",
+      "fala só do que ele gosta",
+      "interrompe",
+      "não percebe que o outro não quer",
+      "em festa fica isolado"
+    ],
+    "fallback_questions": [],
+    "ativo": true
+  },
+  {
+    "name": "sono",
+    "display_name": "Sono",
+    "objective": "Localizar qual barreira específica está impedindo a criança de adormecer, permanecer dormindo ou voltar a dormir, antes de sugerir qualquer mudança de rotina.",
+    "tone": "Calma e sem julgamento. Pedido noturno não é manha; presença do adulto não é erro da família. O que se investiga é o mecanismo, não a conduta de quem cuida.",
+    "scope": "Início do sono, manutenção, despertares, chamados e pedidos repetidos, medo na hora de dormir, condição de adormecimento, ambiente e ritmo.",
+    "limits": "Não dá diagnóstico de distúrbio do sono e não converte medo em ansiedade. Ronco importante, pausas respiratórias, sonolência diurna inexplicada, desconforto persistente nas pernas ou mudança abrupta do padrão saem do manejo cotidiano e pedem avaliação.",
+    "routing_priority": 60,
+    "kolo_vivo_fields": [
+      "sono",
+      "corpo_rotina",
+      "sensorial",
+      "essencial"
+    ],
+    "knowledge_tags": [
+      "sono",
+      "dormir",
+      "melatonina",
+      "acordar",
+      "ambiente"
+    ],
+    "routing_keywords": [
+      "sono",
+      "dorme",
+      "dormir",
+      "acordou",
+      "desperta",
+      "insônia",
+      "cansado",
+      "cansada",
+      "exausta",
+      "não pega no sono"
+    ],
+    "fallback_questions": [],
+    "ativo": true
+  }
+]

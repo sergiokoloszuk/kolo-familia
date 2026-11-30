@@ -1,0 +1,35 @@
+{
+  "destinoExclusivo": "bufljbmabfknzynvgoti",
+  "regiaoInformada": "sa-east-1",
+  "planoInformado": "Free",
+  "originais": [
+    {
+      "arquivo": "supabase/migrations/0001_init.sql",
+      "sha256": "ff99999673316fcd83606a8e4968827f72ed357199a76b8454e3ff3e9383ea87",
+      "bytes": 33609,
+      "offsetNoLote": 2025,
+      "bytesOriginaisConferemNoLote": true
+    },
+    {
+      "arquivo": "supabase/migrations/0002_rls.sql",
+      "sha256": "c1db7885d0be270cf8b1d9008950f65d056a65404a01a1b3ea0bcd3cb65a2494",
+      "bytes": 14149,
+      "offsetNoLote": 35697,
+      "bytesOriginaisConferemNoLote": true
+    }
+  ],
+  "sql": "LOTE01_0001_0002_TESTE.sql",
+  "sqlSha256": "1737ed61addab226b51338a3de938fb7aa9a4fc6dd2246714654af1e6d18f4da",
+  "sqlBytes": 53304,
+  "esperado": {
+    "public_tables": 44,
+    "rls_tables": 44,
+    "public_policies": 60,
+    "auth_users": 0,
+    "storage_objects": 0,
+    "public_rows": 0
+  },
+  "referenciasPublicAntecipadas": [],
+  "execucaoBanco": "NAO EXECUTADA POR ESTE AGENTE",
+  "validacao": "Revisao estatica e correspondencia byte a byte; nao e teste PostgreSQL real."
+}

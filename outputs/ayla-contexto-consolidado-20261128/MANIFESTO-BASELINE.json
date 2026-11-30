@@ -1,0 +1,30 @@
+[
+  {
+    "Path": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\apps\\web\\src\\lib\\ia\\prompt.ts",
+    "Hash": "CA405213D98FFB57D7CC55377DCBC0C6DBBDD1AE02EC2C993E8275F65CB8C68A"
+  },
+  {
+    "Path": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\apps\\web\\src\\lib\\ia\\context.ts",
+    "Hash": "F62848DAF1EE8CFCDBFA2893699FEDCCE2768C4C0A0B664E0CD9F738EA14CC48"
+  },
+  {
+    "Path": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\apps\\web\\src\\lib\\ayla\\experimental.ts",
+    "Hash": "EF0FDA5C5BEC755C0A7F9E6DA755A598EDE5DD61D191A3AC42F3930C1AC73C02"
+  },
+  {
+    "Path": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\apps\\web\\src\\lib\\conducao\\continuidade.ts",
+    "Hash": "2C7AEF6E5EEB56805F569AA49E593E2140997385ECCB6664D9D9FD39C4FA1A48"
+  },
+  {
+    "Path": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\apps\\web\\src\\lib\\demo\\servico.ts",
+    "Hash": "A91C8F9B35481E7F4D09C0EA41F3675C6D763690291AF3C4D8DBC9BC8EFF4E28"
+  },
+  {
+    "Path": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\outputs\\ayla-contexto-consolidado-20261128\\energia-prompt.test.ts",
+    "Hash": "BD98789BC2A56AAFB58CF1575CD9DDEFF003B4BCCC5EBDB179CF8F4329E39B3D"
+  },
+  {
+    "Path": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\outputs\\ayla-contexto-consolidado-20261128\\demo-contexto.test.ts",
+    "Hash": "FBEBCBE3920AC4859E3F68495AC53A3CF75460FC2000870A43FB3DEDB8EECF16"
+  }
+]

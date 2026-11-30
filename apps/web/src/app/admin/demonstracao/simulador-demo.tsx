@@ -9,7 +9,6 @@ type Mensagem = { papel: "pessoa" | "ayla"; texto: string; conhecimento?: Rastro
 export function SimuladorDemo() {
   const [historico, setHistorico] = useState<Mensagem[]>([]);
   const [texto, setTexto] = useState("");
-  const [usarRascunho, setUsarRascunho] = useState(true);
   const [aviso, setAviso] = useState<string | null>(null);
   const [pendente, iniciar] = useTransition();
 
@@ -18,7 +17,7 @@ export function SimuladorDemo() {
     if (!t || pendente) return;
     setAviso(null);
     iniciar(async () => {
-      const r = await simularDemonstracao({ historico, texto: t, usarRascunho });
+      const r = await simularDemonstracao({ historico, texto: t });
       if (!r.ok) {
         setAviso(
           r.motivo === "sem_documento"
@@ -29,16 +28,13 @@ export function SimuladorDemo() {
       }
       setHistorico((h) => [...h, { papel: "pessoa", texto: t }, { papel: "ayla", texto: r.resposta, conhecimento: r.conhecimento }]);
       setTexto("");
-      setAviso(`Condução usada: ${r.origem === "rascunho" ? "rascunho" : "versão ativa"}${r.versao ? ` v${r.versao}` : ""}.`);
+      setAviso("Condução usada: núcleo compartilhado da candidata integrada. O documento antigo da demo não é utilizado.");
     });
   }
 
   return (
     <div className="space-y-4">
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={usarRascunho} onChange={(e) => setUsarRascunho(e.target.checked)} />
-        Usar o rascunho do documento, se houver (desmarque para testar a versão ativa)
-      </label>
+      <p className="text-sm text-muted-foreground">Mesma condução da candidata integrada, com referências rastreáveis por resposta.</p>
 
       <div className="space-y-3 rounded-2xl border bg-white p-4">
         {historico.length === 0 ? (

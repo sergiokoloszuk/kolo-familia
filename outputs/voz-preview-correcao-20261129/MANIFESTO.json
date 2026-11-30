@@ -1,0 +1,173 @@
+{
+  "branch": "codex/dashboard-demo-20261201",
+  "baseSha": "36a4ba969b06df0954cc657c50e3ea7cbf0a4d76",
+  "escopo": "Patch local sem modelo; Preview ainda depende da integração e provas reais do responsável central.",
+  "arquivos": [
+    {
+      "caminho": "apps/web/src/lib/ia/prompt.ts",
+      "sha256": "42ab4865f7d87c9aa1263417fe3d456f2646b37d78b5777b8f96cdb01e0acc22"
+    },
+    {
+      "caminho": "apps/web/src/lib/conducao/diretrizes.ts",
+      "sha256": "765d8ee491dd4b45aa3d90644d02465102061e3a0b5851c7bf56274d316d5538"
+    },
+    {
+      "caminho": "apps/web/src/lib/ayla/pedido-brincadeira.ts",
+      "sha256": "7b56d8dbaa2f86fbcdf89d9af13472b9a4c6a840b36b465e49494d245f1ef0a8"
+    },
+    {
+      "caminho": "outputs/voz-preview-correcao-20261129/alvo-relato.test.ts",
+      "sha256": "fdac9eaa87509334602c703f8f9f6aa0a16508877ec073b2d1d329da9eb619a7"
+    },
+    {
+      "caminho": "outputs/voz-preview-correcao-20261129/conflitos-diretrizes.test.ts",
+      "sha256": "b652bf11e956b791e0c1e2505e915880b389747c68e4bd92a2e06f571c50d1bc"
+    },
+    {
+      "caminho": "outputs/voz-preview-correcao-20261129/diretrizes.ts.ANTES.snapshot",
+      "sha256": "5c448a9dcb1b6da483972a202823924b0f6a0a6cc935c382f92cf4368ad7b076"
+    },
+    {
+      "caminho": "outputs/voz-preview-correcao-20261129/pedido-brincadeira-contrastes.test.ts",
+      "sha256": "671396ef373370411486fbdcc11f8507d807f44001a5358e89645e2885af61cd"
+    },
+    {
+      "caminho": "outputs/voz-preview-correcao-20261129/pedido-brincadeira.ts.ANTES.snapshot",
+      "sha256": "9a071c871b8a53fb23517a6044ed12f984dbbbc5358a79a6f0a02153c7e478ad"
+    },
+    {
+      "caminho": "outputs/voz-preview-correcao-20261129/pedido-negacao-quantidade.test.ts",
+      "sha256": "e2aeee1ac7ab2e5867ee8b119dea3034efb2688623242f25e79a42b9e05f1060"
+    },
+    {
+      "caminho": "outputs/voz-preview-correcao-20261129/prompt.ts.ANTES.snapshot",
+      "sha256": "13f18390986990c81447c2d134c252f16e6e99aae7cd001e66c11bbba02e754c"
+    },
+    {
+      "caminho": "outputs/voz-preview-correcao-20261129/voz-contexto.test.ts",
+      "sha256": "bd50fcb4c51fda38ef3fe78246d9dd34dcf9c037d2e0d220687d0bd8ada2500f"
+    }
+  ],
+  "resultados": [
+    {
+      "arquivo": "ANTES.json",
+      "total": 10,
+      "passaram": 4,
+      "falharam": 6,
+      "pulados": 0
+    },
+    {
+      "arquivo": "ANTES-COM-CONTRASTES.json",
+      "total": 20,
+      "passaram": 9,
+      "falharam": 11,
+      "pulados": 0
+    },
+    {
+      "arquivo": "ALVO-ANTES.json",
+      "total": 23,
+      "passaram": 20,
+      "falharam": 3,
+      "pulados": 0
+    },
+    {
+      "arquivo": "CONFLITOS-ANTES.json",
+      "total": 26,
+      "passaram": 23,
+      "falharam": 3,
+      "pulados": 0
+    },
+    {
+      "arquivo": "NEGACAO-ANTES.json",
+      "total": 31,
+      "passaram": 26,
+      "falharam": 5,
+      "pulados": 0
+    },
+    {
+      "arquivo": "DEPOIS-FINAL.json",
+      "total": 31,
+      "passaram": 31,
+      "falharam": 0,
+      "pulados": 0
+    },
+    {
+      "arquivo": "REGRESSAO-PEDIDO.json",
+      "total": 10,
+      "passaram": 10,
+      "falharam": 0,
+      "pulados": 0
+    },
+    {
+      "arquivo": "REGRESSAO-CANSACO.json",
+      "total": 13,
+      "passaram": 13,
+      "falharam": 0,
+      "pulados": 0
+    },
+    {
+      "arquivo": "REGRESSAO-RELACIONADA.json",
+      "total": 321,
+      "passaram": 321,
+      "falharam": 0,
+      "pulados": 0
+    },
+    {
+      "arquivo": "REGRESSAO-FINAL.json",
+      "total": 321,
+      "passaram": 321,
+      "falharam": 0,
+      "pulados": 0
+    }
+  ],
+  "tokens": [
+    {
+      "cenario": "Quero brincadeiras para guardar os brinquedos.",
+      "antes": 18203,
+      "depois": 17755,
+      "crescimentoPct": -2.4611327803109373
+    },
+    {
+      "cenario": "Agora me explique com exemplos como apoiar.",
+      "antes": 17635,
+      "depois": 17774,
+      "crescimentoPct": 0.7882052736036371
+    },
+    {
+      "cenario": "Não tenho energia. Quero brincadeiras para guardar.",
+      "antes": 18616,
+      "depois": 18005,
+      "crescimentoPct": -3.282122905027929
+    },
+    {
+      "cenario": "Entendi.",
+      "antes": 17868,
+      "depois": 18006,
+      "crescimentoPct": 0.7723304231027628
+    },
+    {
+      "cenario": "Obrigada.",
+      "antes": 17893,
+      "depois": 18031,
+      "crescimentoPct": 0.7712513273347099
+    },
+    {
+      "cenario": "Como isso ajuda?",
+      "antes": 17920,
+      "depois": 18058,
+      "crescimentoPct": 0.7700892857142927
+    },
+    {
+      "cenario": "Quero brincadeiras para guardar os brinquedos.",
+      "antes": 18385,
+      "depois": 18314,
+      "crescimentoPct": -0.3861843894479189
+    },
+    {
+      "cenario": "Escreva o formato pedido.",
+      "antes": 4832,
+      "depois": 4864,
+      "crescimentoPct": 0.6622516556291425
+    }
+  ]
+}

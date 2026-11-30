@@ -1,0 +1,823 @@
+{
+  "destinoExclusivo": "bufljbmabfknzynvgoti",
+  "incluidos34": [
+    {
+      "arquivo": "supabase/migrations/0057_crm_fase_c.sql",
+      "originalSha256": "3d9b005293933f8efa007fb2df630965fa8a280aeea655f4dbfe96e1d51f16f3",
+      "originalBytes": 3417,
+      "efetivoSha256": "3d9b005293933f8efa007fb2df630965fa8a280aeea655f4dbfe96e1d51f16f3",
+      "efetivoBytes": 3417,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0058_ayla_cadencia.sql",
+      "originalSha256": "5f0f873c3e2be6b4e8ade1200c3976abf56908e1bd32231d235807462b229d52",
+      "originalBytes": 2434,
+      "efetivoSha256": "5f0f873c3e2be6b4e8ade1200c3976abf56908e1bd32231d235807462b229d52",
+      "efetivoBytes": 2434,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0059_onboarding_copy.sql",
+      "originalSha256": "154fb081ef193de9d5a1a90862b00273c2adef372d2e5a94b13b1b3f58190ec4",
+      "originalBytes": 647,
+      "efetivoSha256": "154fb081ef193de9d5a1a90862b00273c2adef372d2e5a94b13b1b3f58190ec4",
+      "efetivoBytes": 647,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0060_onboarding_modo.sql",
+      "originalSha256": "897ad00baeec5b7f36b656018f8578061ebb32595d0484005903c6b54725f744",
+      "originalBytes": 368,
+      "efetivoSha256": "897ad00baeec5b7f36b656018f8578061ebb32595d0484005903c6b54725f744",
+      "efetivoBytes": 368,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0061_pagamento_falhou.sql",
+      "originalSha256": "17f37e78fdd40fa6fe0eaa235822cab37ab734337905166b79b6490a6100dde8",
+      "originalBytes": 349,
+      "efetivoSha256": "17f37e78fdd40fa6fe0eaa235822cab37ab734337905166b79b6490a6100dde8",
+      "efetivoBytes": 349,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0062_rotina_semana.sql",
+      "originalSha256": "4930c5bb866457d500e604db79a8f64b085ab919a93f25544012049e7209b77d",
+      "originalBytes": 601,
+      "efetivoSha256": "4930c5bb866457d500e604db79a8f64b085ab919a93f25544012049e7209b77d",
+      "efetivoBytes": 601,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0063_eventos_membro.sql",
+      "originalSha256": "a77bfbb336e676c05adde4686ba769c549420aeff231ebe61904573c72746ce7",
+      "originalBytes": 2400,
+      "efetivoSha256": "a77bfbb336e676c05adde4686ba769c549420aeff231ebe61904573c72746ce7",
+      "efetivoBytes": 2400,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0064_acessos_app.sql",
+      "originalSha256": "c9ad946e7ba08f2c1dfcb16ba136c143dbd3ce187fbfa8fe8b37d094a3a8dcbc",
+      "originalBytes": 2506,
+      "efetivoSha256": "c9ad946e7ba08f2c1dfcb16ba136c143dbd3ce187fbfa8fe8b37d094a3a8dcbc",
+      "efetivoBytes": 2506,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0065_testes_usados.sql",
+      "originalSha256": "2f7fd7f317a1d3c397fdcd02071d64579ba586230eee89de962e76007ad137e0",
+      "originalBytes": 7167,
+      "efetivoSha256": "2f7fd7f317a1d3c397fdcd02071d64579ba586230eee89de962e76007ad137e0",
+      "efetivoBytes": 7167,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0066_hash_sem_pgcrypto.sql",
+      "originalSha256": "e16bf03aae461d8e36c2303c18d275e0f7198cfe0bd2101d44fe1ff88382191e",
+      "originalBytes": 4130,
+      "efetivoSha256": "e16bf03aae461d8e36c2303c18d275e0f7198cfe0bd2101d44fe1ff88382191e",
+      "efetivoBytes": 4130,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0067_onboarding_rascunho.sql",
+      "originalSha256": "8ff4e0895abe4b9ae434a64206bfbca346f59d3435e0f3d8f60a3a4ddfc84a02",
+      "originalBytes": 1338,
+      "efetivoSha256": "8ff4e0895abe4b9ae434a64206bfbca346f59d3435e0f3d8f60a3a4ddfc84a02",
+      "efetivoBytes": 1338,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0068_configuracao_geral.sql",
+      "originalSha256": "e107069cd3f8b08f29418d16df0bb14bdb6805fdf1fa05b7b7ffbce435a8d6b6",
+      "originalBytes": 1752,
+      "efetivoSha256": "00ae6c17b0761d8cdeec09da70cfce5829d483cfce77a4ed101e49ab19eb72bf",
+      "efetivoBytes": 1615,
+      "originalIntacto": false,
+      "adaptacao": "Omissao DML operacional/familiar; diff informativo sem valores."
+    },
+    {
+      "arquivo": "supabase/migrations/0069_ledger_trial_telefone.sql",
+      "originalSha256": "440a76e5ff88cbc3ff1d3d66c09bb816516d797f096b1b770b719cf3167e5d65",
+      "originalBytes": 8209,
+      "efetivoSha256": "440a76e5ff88cbc3ff1d3d66c09bb816516d797f096b1b770b719cf3167e5d65",
+      "efetivoBytes": 8209,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0070_inbound_processada.sql",
+      "originalSha256": "007d1095dce4bbf82a3255302558a3bc8fc5a7e8c35f28819dbed4a509a5e4a6",
+      "originalBytes": 2566,
+      "efetivoSha256": "007d1095dce4bbf82a3255302558a3bc8fc5a7e8c35f28819dbed4a509a5e4a6",
+      "efetivoBytes": 2566,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0071_bia.sql",
+      "originalSha256": "2cab5eddcc74546806f2cdb916d0c92e762625db83f19d513cf52bcca3ff84f2",
+      "originalBytes": 9668,
+      "efetivoSha256": "2cab5eddcc74546806f2cdb916d0c92e762625db83f19d513cf52bcca3ff84f2",
+      "efetivoBytes": 9668,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0075_rotina_resultado.sql",
+      "originalSha256": "7a54ef79c8830f4edffedb97f3f0c554e5e3f1f78e83586e649e9dc99c592fcc",
+      "originalBytes": 2934,
+      "efetivoSha256": "7a54ef79c8830f4edffedb97f3f0c554e5e3f1f78e83586e649e9dc99c592fcc",
+      "efetivoBytes": 2934,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0077_ayla_documentos.sql",
+      "originalSha256": "f84098bf3677e22467d9d4d5d4d3cadd2182e3c882c123ae3151c1d4da3024b3",
+      "originalBytes": 4144,
+      "efetivoSha256": "f84098bf3677e22467d9d4d5d4d3cadd2182e3c882c123ae3151c1d4da3024b3",
+      "efetivoBytes": 4144,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0078_checkins_upsert.sql",
+      "originalSha256": "d49190376669bad09be1c1930261564f7a4bf83fcd0d8cb78f05b2fd68f072a1",
+      "originalBytes": 1957,
+      "efetivoSha256": "d49190376669bad09be1c1930261564f7a4bf83fcd0d8cb78f05b2fd68f072a1",
+      "efetivoBytes": 1957,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0079_planos_espelho_stripe.sql",
+      "originalSha256": "0450e01cfe9da82683088e134afb95876e0b4faddc957a150ffc6e455117aa45",
+      "originalBytes": 3477,
+      "efetivoSha256": "0450e01cfe9da82683088e134afb95876e0b4faddc957a150ffc6e455117aa45",
+      "efetivoBytes": 3477,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0080_verificacoes_whatsapp.sql",
+      "originalSha256": "8c7ec49cb9d1f1a814d5703ef7823c5c926f5756f8620decde771446ad5396f6",
+      "originalBytes": 3999,
+      "efetivoSha256": "8c7ec49cb9d1f1a814d5703ef7823c5c926f5756f8620decde771446ad5396f6",
+      "efetivoBytes": 3999,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0081_iniciar_trial_se_apto.sql",
+      "originalSha256": "7fefe2c6dcede574190c66d80da84441d19bae0c50e4f59611dcf0671767fcb5",
+      "originalBytes": 6214,
+      "efetivoSha256": "7fefe2c6dcede574190c66d80da84441d19bae0c50e4f59611dcf0671767fcb5",
+      "efetivoBytes": 6214,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0082_trial_sai_do_cadastro.sql",
+      "originalSha256": "ade81039e76415886d9bbb198623b0a825a16329a1d314146f824a7e5825ea2a",
+      "originalBytes": 3373,
+      "efetivoSha256": "ade81039e76415886d9bbb198623b0a825a16329a1d314146f824a7e5825ea2a",
+      "efetivoBytes": 3373,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0084_trial_legado_elegivel.sql",
+      "originalSha256": "e76ac73de04da53cae4467965b6d42bddcdf399627afc8bf6755a4d16736fe54",
+      "originalBytes": 16583,
+      "efetivoSha256": "d756ae501c147793e6b5ba1d1b1a5d3d919d7b789bdc87f2da5da70171c7c75c",
+      "efetivoBytes": 10117,
+      "originalIntacto": false,
+      "adaptacao": "Omissao DML operacional/familiar; diff informativo sem valores."
+    },
+    {
+      "arquivo": "supabase/migrations/0086_bia_pressupoe_ausencia.sql",
+      "originalSha256": "57a27c70e255b5aff6165f15264dd9ca515055363fb5cbd17565b3148a3b401e",
+      "originalBytes": 4019,
+      "efetivoSha256": "57a27c70e255b5aff6165f15264dd9ca515055363fb5cbd17565b3148a3b401e",
+      "efetivoBytes": 4019,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0088_fiscal_alertas.sql",
+      "originalSha256": "1ad92905aada48229867d2db8bd7917939b3ca41fd0ec79d15d6a4afe069860a",
+      "originalBytes": 1164,
+      "efetivoSha256": "1ad92905aada48229867d2db8bd7917939b3ca41fd0ec79d15d6a4afe069860a",
+      "efetivoBytes": 1164,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0090_aprofundamento_contextual_whatsapp.sql",
+      "originalSha256": "8e26b56397bb646c9bcb4974c8dd8b2b57b2f06e42c027b340e2120fa58c5774",
+      "originalBytes": 4416,
+      "efetivoSha256": "8e26b56397bb646c9bcb4974c8dd8b2b57b2f06e42c027b340e2120fa58c5774",
+      "efetivoBytes": 4416,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0091_aprofundamento_service_role_grant.sql",
+      "originalSha256": "52e363de3ace7fa0ffd344c38cbc480e27126285926bfefb19c1e515dceb00fa",
+      "originalBytes": 361,
+      "efetivoSha256": "52e363de3ace7fa0ffd344c38cbc480e27126285926bfefb19c1e515dceb00fa",
+      "efetivoBytes": 361,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0092_aprofundamento_ambos_e_turno.sql",
+      "originalSha256": "30e8c656ab9521adc0bb56511dae173b18cb76f97e247848de887dfcfbf934a7",
+      "originalBytes": 2498,
+      "efetivoSha256": "30e8c656ab9521adc0bb56511dae173b18cb76f97e247848de887dfcfbf934a7",
+      "efetivoBytes": 2498,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0093_historia_objetivo_whatsapp.sql",
+      "originalSha256": "945ed7367a560c189822499b547427ee63da61867f1ed389a9f5ff736988ab06",
+      "originalBytes": 4977,
+      "efetivoSha256": "945ed7367a560c189822499b547427ee63da61867f1ed389a9f5ff736988ab06",
+      "efetivoBytes": 4977,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0094_ludico_intencoes_whatsapp.sql",
+      "originalSha256": "941726b4117af0829524d5a01a220fc28ad173dda129ba2a803f389444f77441",
+      "originalBytes": 2393,
+      "efetivoSha256": "941726b4117af0829524d5a01a220fc28ad173dda129ba2a803f389444f77441",
+      "efetivoBytes": 2393,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0096_black_friday_2026.sql",
+      "originalSha256": "40fe4997c658afac6e3f63747b53f24f73787ff7fe8a9eee190ec6c48d63a692",
+      "originalBytes": 13300,
+      "efetivoSha256": "40fe4997c658afac6e3f63747b53f24f73787ff7fe8a9eee190ec6c48d63a692",
+      "efetivoBytes": 13300,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0097_aceites_e_marketing.sql",
+      "originalSha256": "67ade3e52c051216abe4cb43b2bc26f943f68ce195b05dba83dced3ee89298dd",
+      "originalBytes": 7400,
+      "efetivoSha256": "67ade3e52c051216abe4cb43b2bc26f943f68ce195b05dba83dced3ee89298dd",
+      "efetivoBytes": 7400,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0100_bloquear_checkout_duplicado_bf2026.sql",
+      "originalSha256": "239346c340e9a1a95cf64cced2655fe93b2513a13b631ceab6f4e33c574e5443",
+      "originalBytes": 1900,
+      "efetivoSha256": "239346c340e9a1a95cf64cced2655fe93b2513a13b631ceab6f4e33c574e5443",
+      "efetivoBytes": 1900,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    },
+    {
+      "arquivo": "supabase/migrations/0101_demonstracao_ayla.sql",
+      "originalSha256": "cc1900c132a1f4a1214e284df24b1d87dac50e44ab9285a597e096d4f7753cfe",
+      "originalBytes": 4376,
+      "efetivoSha256": "cc1900c132a1f4a1214e284df24b1d87dac50e44ab9285a597e096d4f7753cfe",
+      "efetivoBytes": 4376,
+      "originalIntacto": true,
+      "adaptacao": "NENHUMA"
+    }
+  ],
+  "retidosGlobais6": [
+    {
+      "arquivo": "supabase/migrations/0071_rollback.sql",
+      "sha256": "1c98878a1ade53b71c4f3eb95e051b7af19449e6ac5db01e3fa12b77a9ef1968",
+      "motivo": "Rollback, nao avanco."
+    },
+    {
+      "arquivo": "supabase/migrations/0083_rollback_0082.sql",
+      "sha256": "fa82c856502997faf87a0d369c1a48c9e5865ad0167e9c153d2992667b125137",
+      "motivo": "Rollback restauraria trial no cadastro."
+    },
+    {
+      "arquivo": "supabase/migrations/0089_pos_neurodesenvolvimento_cirurgica.sql",
+      "sha256": "f22be72a9d10e7cd74f5cecaa2611bb6af83426d5e5790dbf8ffa9817ffddb52",
+      "motivo": "DML de conhecimento nao homologado; sem DDL necessaria ao schema."
+    },
+    {
+      "arquivo": "supabase/migrations/0003_seed.sql",
+      "sha256": "485a642c13c91886c60093cdc9834e254b90ce4ddf6de1bf3201deee8e299361",
+      "motivo": "Seed inicial retido, mistura conhecimento/precos."
+    },
+    {
+      "arquivo": "supabase/migrations/0026_storage_grants.sql",
+      "sha256": "d4bd36eae9f028630a1ccd3a423d92d7e45467ee600b00cef9d0116fc7df8b75",
+      "motivo": "Grant especifico self-hosted retido."
+    },
+    {
+      "arquivo": "supabase/migrations/APLICAR_LUDICO_0039_0040_0041.sql",
+      "sha256": "dcbff2e3b11369ca2fd64520f684aa24a9b69271dbf9f30aae0d1cf3b1704262",
+      "motivo": "Agregado duplicaria avancos individuais."
+    }
+  ],
+  "lotes": [
+    {
+      "lote": "04A",
+      "arquivo": "LOTE04A_TESTE.sql",
+      "sha256": "39f27b1b2a8b66396cba17af366fe2f7d399684eec7edebf2b040c0d2a8b84eb",
+      "bytes": 68972,
+      "arquivos": [
+        {
+          "arquivo": "supabase/migrations/0057_crm_fase_c.sql",
+          "originalSha256": "3d9b005293933f8efa007fb2df630965fa8a280aeea655f4dbfe96e1d51f16f3",
+          "originalBytes": 3417,
+          "efetivoSha256": "3d9b005293933f8efa007fb2df630965fa8a280aeea655f4dbfe96e1d51f16f3",
+          "efetivoBytes": 3417,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 1798
+        },
+        {
+          "arquivo": "supabase/migrations/0058_ayla_cadencia.sql",
+          "originalSha256": "5f0f873c3e2be6b4e8ade1200c3976abf56908e1bd32231d235807462b229d52",
+          "originalBytes": 2434,
+          "efetivoSha256": "5f0f873c3e2be6b4e8ade1200c3976abf56908e1bd32231d235807462b229d52",
+          "efetivoBytes": 2434,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 5336
+        },
+        {
+          "arquivo": "supabase/migrations/0059_onboarding_copy.sql",
+          "originalSha256": "154fb081ef193de9d5a1a90862b00273c2adef372d2e5a94b13b1b3f58190ec4",
+          "originalBytes": 647,
+          "efetivoSha256": "154fb081ef193de9d5a1a90862b00273c2adef372d2e5a94b13b1b3f58190ec4",
+          "efetivoBytes": 647,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 7896
+        },
+        {
+          "arquivo": "supabase/migrations/0060_onboarding_modo.sql",
+          "originalSha256": "897ad00baeec5b7f36b656018f8578061ebb32595d0484005903c6b54725f744",
+          "originalBytes": 368,
+          "efetivoSha256": "897ad00baeec5b7f36b656018f8578061ebb32595d0484005903c6b54725f744",
+          "efetivoBytes": 368,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 8671
+        },
+        {
+          "arquivo": "supabase/migrations/0061_pagamento_falhou.sql",
+          "originalSha256": "17f37e78fdd40fa6fe0eaa235822cab37ab734337905166b79b6490a6100dde8",
+          "originalBytes": 349,
+          "efetivoSha256": "17f37e78fdd40fa6fe0eaa235822cab37ab734337905166b79b6490a6100dde8",
+          "efetivoBytes": 349,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 9168
+        },
+        {
+          "arquivo": "supabase/migrations/0062_rotina_semana.sql",
+          "originalSha256": "4930c5bb866457d500e604db79a8f64b085ab919a93f25544012049e7209b77d",
+          "originalBytes": 601,
+          "efetivoSha256": "4930c5bb866457d500e604db79a8f64b085ab919a93f25544012049e7209b77d",
+          "efetivoBytes": 601,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 9644
+        },
+        {
+          "arquivo": "supabase/migrations/0063_eventos_membro.sql",
+          "originalSha256": "a77bfbb336e676c05adde4686ba769c549420aeff231ebe61904573c72746ce7",
+          "originalBytes": 2400,
+          "efetivoSha256": "a77bfbb336e676c05adde4686ba769c549420aeff231ebe61904573c72746ce7",
+          "efetivoBytes": 2400,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 10370
+        },
+        {
+          "arquivo": "supabase/migrations/0064_acessos_app.sql",
+          "originalSha256": "c9ad946e7ba08f2c1dfcb16ba136c143dbd3ce187fbfa8fe8b37d094a3a8dcbc",
+          "originalBytes": 2506,
+          "efetivoSha256": "c9ad946e7ba08f2c1dfcb16ba136c143dbd3ce187fbfa8fe8b37d094a3a8dcbc",
+          "efetivoBytes": 2506,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 12893
+        },
+        {
+          "arquivo": "supabase/migrations/0065_testes_usados.sql",
+          "originalSha256": "2f7fd7f317a1d3c397fdcd02071d64579ba586230eee89de962e76007ad137e0",
+          "originalBytes": 7167,
+          "efetivoSha256": "2f7fd7f317a1d3c397fdcd02071d64579ba586230eee89de962e76007ad137e0",
+          "efetivoBytes": 7167,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 15521
+        },
+        {
+          "arquivo": "supabase/migrations/0066_hash_sem_pgcrypto.sql",
+          "originalSha256": "e16bf03aae461d8e36c2303c18d275e0f7198cfe0bd2101d44fe1ff88382191e",
+          "originalBytes": 4130,
+          "efetivoSha256": "e16bf03aae461d8e36c2303c18d275e0f7198cfe0bd2101d44fe1ff88382191e",
+          "efetivoBytes": 4130,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 22816
+        },
+        {
+          "arquivo": "supabase/migrations/0067_onboarding_rascunho.sql",
+          "originalSha256": "8ff4e0895abe4b9ae434a64206bfbca346f59d3435e0f3d8f60a3a4ddfc84a02",
+          "originalBytes": 1338,
+          "efetivoSha256": "8ff4e0895abe4b9ae434a64206bfbca346f59d3435e0f3d8f60a3a4ddfc84a02",
+          "efetivoBytes": 1338,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 27080
+        },
+        {
+          "arquivo": "supabase/migrations/0068_configuracao_geral.sql",
+          "originalSha256": "e107069cd3f8b08f29418d16df0bb14bdb6805fdf1fa05b7b7ffbce435a8d6b6",
+          "originalBytes": 1752,
+          "efetivoSha256": "00ae6c17b0761d8cdeec09da70cfce5829d483cfce77a4ed101e49ab19eb72bf",
+          "efetivoBytes": 1615,
+          "originalIntacto": false,
+          "adaptacao": "Omissao DML operacional/familiar; diff informativo sem valores.",
+          "offset": 28557
+        },
+        {
+          "arquivo": "supabase/migrations/0069_ledger_trial_telefone.sql",
+          "originalSha256": "440a76e5ff88cbc3ff1d3d66c09bb816516d797f096b1b770b719cf3167e5d65",
+          "originalBytes": 8209,
+          "efetivoSha256": "440a76e5ff88cbc3ff1d3d66c09bb816516d797f096b1b770b719cf3167e5d65",
+          "efetivoBytes": 8209,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 30309
+        },
+        {
+          "arquivo": "supabase/migrations/0070_inbound_processada.sql",
+          "originalSha256": "007d1095dce4bbf82a3255302558a3bc8fc5a7e8c35f28819dbed4a509a5e4a6",
+          "originalBytes": 2566,
+          "efetivoSha256": "007d1095dce4bbf82a3255302558a3bc8fc5a7e8c35f28819dbed4a509a5e4a6",
+          "efetivoBytes": 2566,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 38655
+        },
+        {
+          "arquivo": "supabase/migrations/0071_bia.sql",
+          "originalSha256": "2cab5eddcc74546806f2cdb916d0c92e762625db83f19d513cf52bcca3ff84f2",
+          "originalBytes": 9668,
+          "efetivoSha256": "2cab5eddcc74546806f2cdb916d0c92e762625db83f19d513cf52bcca3ff84f2",
+          "efetivoBytes": 9668,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 41340
+        },
+        {
+          "arquivo": "supabase/migrations/0075_rotina_resultado.sql",
+          "originalSha256": "7a54ef79c8830f4edffedb97f3f0c554e5e3f1f78e83586e649e9dc99c592fcc",
+          "originalBytes": 2934,
+          "efetivoSha256": "7a54ef79c8830f4edffedb97f3f0c554e5e3f1f78e83586e649e9dc99c592fcc",
+          "efetivoBytes": 2934,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 51125
+        },
+        {
+          "arquivo": "supabase/migrations/0077_ayla_documentos.sql",
+          "originalSha256": "f84098bf3677e22467d9d4d5d4d3cadd2182e3c882c123ae3151c1d4da3024b3",
+          "originalBytes": 4144,
+          "efetivoSha256": "f84098bf3677e22467d9d4d5d4d3cadd2182e3c882c123ae3151c1d4da3024b3",
+          "efetivoBytes": 4144,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 54188
+        },
+        {
+          "arquivo": "supabase/migrations/0078_checkins_upsert.sql",
+          "originalSha256": "d49190376669bad09be1c1930261564f7a4bf83fcd0d8cb78f05b2fd68f072a1",
+          "originalBytes": 1957,
+          "efetivoSha256": "d49190376669bad09be1c1930261564f7a4bf83fcd0d8cb78f05b2fd68f072a1",
+          "efetivoBytes": 1957,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 58460
+        },
+        {
+          "arquivo": "supabase/migrations/0079_planos_espelho_stripe.sql",
+          "originalSha256": "0450e01cfe9da82683088e134afb95876e0b4faddc957a150ffc6e455117aa45",
+          "originalBytes": 3477,
+          "efetivoSha256": "0450e01cfe9da82683088e134afb95876e0b4faddc957a150ffc6e455117aa45",
+          "efetivoBytes": 3477,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 60551
+        }
+      ],
+      "esperado": {
+        "public_tables": 87,
+        "rls_tables": 87,
+        "public_policies": 134,
+        "seeds": {
+          "regras_definicoes": 4,
+          "ayla_message_templates": 13,
+          "crm_fase_scripts": 8,
+          "crm_ayla_cadencia": 7,
+          "onboarding_copy": 1
+        },
+        "familias": 0,
+        "membros": 0,
+        "auth_users": 0,
+        "storage_objects": 0,
+        "buckets_publicos": 0
+      },
+      "rlsSemPolicies": [
+        "acessos_app",
+        "family_acessos",
+        "onboarding_copy",
+        "testes_usados"
+      ]
+    },
+    {
+      "lote": "04B",
+      "arquivo": "LOTE04B_TESTE.sql",
+      "sha256": "25da40cd916e6b71789ca855b4cb89dfb1170187dd7362a7ad27ee224707655b",
+      "bytes": 80776,
+      "arquivos": [
+        {
+          "arquivo": "supabase/migrations/0080_verificacoes_whatsapp.sql",
+          "originalSha256": "8c7ec49cb9d1f1a814d5703ef7823c5c926f5756f8620decde771446ad5396f6",
+          "originalBytes": 3999,
+          "efetivoSha256": "8c7ec49cb9d1f1a814d5703ef7823c5c926f5756f8620decde771446ad5396f6",
+          "efetivoBytes": 3999,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 1914
+        },
+        {
+          "arquivo": "supabase/migrations/0081_iniciar_trial_se_apto.sql",
+          "originalSha256": "7fefe2c6dcede574190c66d80da84441d19bae0c50e4f59611dcf0671767fcb5",
+          "originalBytes": 6214,
+          "efetivoSha256": "7fefe2c6dcede574190c66d80da84441d19bae0c50e4f59611dcf0671767fcb5",
+          "efetivoBytes": 6214,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 6053
+        },
+        {
+          "arquivo": "supabase/migrations/0082_trial_sai_do_cadastro.sql",
+          "originalSha256": "ade81039e76415886d9bbb198623b0a825a16329a1d314146f824a7e5825ea2a",
+          "originalBytes": 3373,
+          "efetivoSha256": "ade81039e76415886d9bbb198623b0a825a16329a1d314146f824a7e5825ea2a",
+          "efetivoBytes": 3373,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 12407
+        },
+        {
+          "arquivo": "supabase/migrations/0084_trial_legado_elegivel.sql",
+          "originalSha256": "e76ac73de04da53cae4467965b6d42bddcdf399627afc8bf6755a4d16736fe54",
+          "originalBytes": 16583,
+          "efetivoSha256": "d756ae501c147793e6b5ba1d1b1a5d3d919d7b789bdc87f2da5da70171c7c75c",
+          "efetivoBytes": 10117,
+          "originalIntacto": false,
+          "adaptacao": "Omissao DML operacional/familiar; diff informativo sem valores.",
+          "offset": 15924
+        },
+        {
+          "arquivo": "supabase/migrations/0086_bia_pressupoe_ausencia.sql",
+          "originalSha256": "57a27c70e255b5aff6165f15264dd9ca515055363fb5cbd17565b3148a3b401e",
+          "originalBytes": 4019,
+          "efetivoSha256": "57a27c70e255b5aff6165f15264dd9ca515055363fb5cbd17565b3148a3b401e",
+          "efetivoBytes": 4019,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 26182
+        },
+        {
+          "arquivo": "supabase/migrations/0088_fiscal_alertas.sql",
+          "originalSha256": "1ad92905aada48229867d2db8bd7917939b3ca41fd0ec79d15d6a4afe069860a",
+          "originalBytes": 1164,
+          "efetivoSha256": "1ad92905aada48229867d2db8bd7917939b3ca41fd0ec79d15d6a4afe069860a",
+          "efetivoBytes": 1164,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 30335
+        },
+        {
+          "arquivo": "supabase/migrations/0090_aprofundamento_contextual_whatsapp.sql",
+          "originalSha256": "8e26b56397bb646c9bcb4974c8dd8b2b57b2f06e42c027b340e2120fa58c5774",
+          "originalBytes": 4416,
+          "efetivoSha256": "8e26b56397bb646c9bcb4974c8dd8b2b57b2f06e42c027b340e2120fa58c5774",
+          "efetivoBytes": 4416,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 31645
+        },
+        {
+          "arquivo": "supabase/migrations/0091_aprofundamento_service_role_grant.sql",
+          "originalSha256": "52e363de3ace7fa0ffd344c38cbc480e27126285926bfefb19c1e515dceb00fa",
+          "originalBytes": 361,
+          "efetivoSha256": "52e363de3ace7fa0ffd344c38cbc480e27126285926bfefb19c1e515dceb00fa",
+          "efetivoBytes": 361,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 36226
+        },
+        {
+          "arquivo": "supabase/migrations/0092_aprofundamento_ambos_e_turno.sql",
+          "originalSha256": "30e8c656ab9521adc0bb56511dae173b18cb76f97e247848de887dfcfbf934a7",
+          "originalBytes": 2498,
+          "efetivoSha256": "30e8c656ab9521adc0bb56511dae173b18cb76f97e247848de887dfcfbf934a7",
+          "efetivoBytes": 2498,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 36746
+        },
+        {
+          "arquivo": "supabase/migrations/0093_historia_objetivo_whatsapp.sql",
+          "originalSha256": "945ed7367a560c189822499b547427ee63da61867f1ed389a9f5ff736988ab06",
+          "originalBytes": 4977,
+          "efetivoSha256": "945ed7367a560c189822499b547427ee63da61867f1ed389a9f5ff736988ab06",
+          "efetivoBytes": 4977,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 39396
+        },
+        {
+          "arquivo": "supabase/migrations/0094_ludico_intencoes_whatsapp.sql",
+          "originalSha256": "941726b4117af0829524d5a01a220fc28ad173dda129ba2a803f389444f77441",
+          "originalBytes": 2393,
+          "efetivoSha256": "941726b4117af0829524d5a01a220fc28ad173dda129ba2a803f389444f77441",
+          "efetivoBytes": 2393,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 44522
+        },
+        {
+          "arquivo": "supabase/migrations/0096_black_friday_2026.sql",
+          "originalSha256": "40fe4997c658afac6e3f63747b53f24f73787ff7fe8a9eee190ec6c48d63a692",
+          "originalBytes": 13300,
+          "efetivoSha256": "40fe4997c658afac6e3f63747b53f24f73787ff7fe8a9eee190ec6c48d63a692",
+          "efetivoBytes": 13300,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 47055
+        },
+        {
+          "arquivo": "supabase/migrations/0097_aceites_e_marketing.sql",
+          "originalSha256": "67ade3e52c051216abe4cb43b2bc26f943f68ce195b05dba83dced3ee89298dd",
+          "originalBytes": 7400,
+          "efetivoSha256": "67ade3e52c051216abe4cb43b2bc26f943f68ce195b05dba83dced3ee89298dd",
+          "efetivoBytes": 7400,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 60489
+        },
+        {
+          "arquivo": "supabase/migrations/0100_bloquear_checkout_duplicado_bf2026.sql",
+          "originalSha256": "239346c340e9a1a95cf64cced2655fe93b2513a13b631ceab6f4e33c574e5443",
+          "originalBytes": 1900,
+          "efetivoSha256": "239346c340e9a1a95cf64cced2655fe93b2513a13b631ceab6f4e33c574e5443",
+          "efetivoBytes": 1900,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 68040
+        },
+        {
+          "arquivo": "supabase/migrations/0101_demonstracao_ayla.sql",
+          "originalSha256": "cc1900c132a1f4a1214e284df24b1d87dac50e44ab9285a597e096d4f7753cfe",
+          "originalBytes": 4376,
+          "efetivoSha256": "cc1900c132a1f4a1214e284df24b1d87dac50e44ab9285a597e096d4f7753cfe",
+          "efetivoBytes": 4376,
+          "originalIntacto": true,
+          "adaptacao": "NENHUMA",
+          "offset": 70089
+        }
+      ],
+      "esperado": {
+        "public_tables": 99,
+        "rls_tables": 99,
+        "public_policies": 142,
+        "seeds": {
+          "regras_definicoes": 4,
+          "ayla_message_templates": 13,
+          "crm_fase_scripts": 8,
+          "crm_ayla_cadencia": 7,
+          "onboarding_copy": 1,
+          "configuracao_geral": 2
+        },
+        "familias": 0,
+        "membros": 0,
+        "auth_users": 0,
+        "storage_objects": 0,
+        "buckets_publicos": 0
+      },
+      "rlsSemPolicies": [
+        "acessos_app",
+        "black_friday_2026_auditoria",
+        "black_friday_2026_participacoes",
+        "demonstracao_mensagens",
+        "demonstracoes_ayla",
+        "family_acessos",
+        "fiscal_alertas",
+        "onboarding_copy",
+        "testes_usados",
+        "trial_legado_elegivel",
+        "verificacoes_whatsapp"
+      ]
+    }
+  ],
+  "omissoesDML": [
+    {
+      "arquivo": "supabase/migrations/0068_configuracao_geral.sql",
+      "linhaInicial": 34,
+      "linhaFinal": 36,
+      "finalidade": "Contato operacional de producao, nao usar no teste.",
+      "conteudo": "NAO REPRODUZIDO",
+      "originalSha256": "e107069cd3f8b08f29418d16df0bb14bdb6805fdf1fa05b7b7ffbce435a8d6b6",
+      "copiaSha256": "00ae6c17b0761d8cdeec09da70cfce5829d483cfce77a4ed101e49ab19eb72bf"
+    },
+    {
+      "arquivo": "supabase/migrations/0084_trial_legado_elegivel.sql",
+      "linhaInicial": 62,
+      "linhaFinal": 159,
+      "finalidade": "Fotografia de96 familias de producao; manter schema/RPC sem migrar pessoas.",
+      "conteudo": "NAO REPRODUZIDO",
+      "originalSha256": "e76ac73de04da53cae4467965b6d42bddcdf399627afc8bf6755a4d16736fe54",
+      "copiaSha256": "d756ae501c147793e6b5ba1d1b1a5d3d919d7b789bdc87f2da5da70171c7c75c"
+    }
+  ],
+  "topLevelTransactionControlOriginals": false,
+  "escritasTopLevelEfetivas": [
+    {
+      "arquivo": "supabase/migrations/0057_crm_fase_c.sql",
+      "operacao": "INSERT",
+      "alvo": "public.crm_fase_scripts"
+    },
+    {
+      "arquivo": "supabase/migrations/0058_ayla_cadencia.sql",
+      "operacao": "INSERT",
+      "alvo": "public.crm_ayla_cadencia"
+    },
+    {
+      "arquivo": "supabase/migrations/0059_onboarding_copy.sql",
+      "operacao": "INSERT",
+      "alvo": "public.onboarding_copy"
+    },
+    {
+      "arquivo": "supabase/migrations/0069_ledger_trial_telefone.sql",
+      "operacao": "INSERT",
+      "alvo": "public.testes_usados"
+    },
+    {
+      "arquivo": "supabase/migrations/0070_inbound_processada.sql",
+      "operacao": "UPDATE",
+      "alvo": "public.ayla_messages"
+    },
+    {
+      "arquivo": "supabase/migrations/0079_planos_espelho_stripe.sql",
+      "operacao": "UPDATE",
+      "alvo": "public.configuracao_precos"
+    },
+    {
+      "arquivo": "supabase/migrations/0079_planos_espelho_stripe.sql",
+      "operacao": "UPDATE",
+      "alvo": "public.configuracao_precos"
+    },
+    {
+      "arquivo": "supabase/migrations/0096_black_friday_2026.sql",
+      "operacao": "INSERT",
+      "alvo": "public.configuracao_geral"
+    }
+  ],
+  "dadosSensitivosRetidos": "Contato operacional0068 e fotografia96familias0084 nao existem nosSQL/cópias; ver hashes, nunca valores.",
+  "observacao0066": "Email apenas exemplo de teste em comentario; original preservado, nao classificado como pessoa real.",
+  "0079": "DDL e UPDATEs de descricao preservados: nao foram encontrados IDs literais Stripe e tabela precos permanece vazia.",
+  "0089": "Sem DDL, acervo retido inteiro.",
+  "execucao": "NAO EXECUTADO POR ESTE AGENTE; apenas preparacao SQL local/revisao estatica."
+}

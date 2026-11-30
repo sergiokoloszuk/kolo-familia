@@ -1,0 +1,90 @@
+{
+  "data": "2026-11-29",
+  "branch": "codex/dashboard-demo-20261201",
+  "head": "488d52f5bad3cff6861ce68370f44e6316c2218f",
+  "estado": "Conteúdo local não commitado; não representa runtime publicado",
+  "fontes": [
+    {
+      "arquivo": "apps/web/src/app/api/conversar/stream/route.ts",
+      "sha256": "7ca06317e201d3affab1884c23c07f34595de70bd65e9541ebf38e103bcd2904"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/engine.ts",
+      "sha256": "bbfe80cbd36d5cdc4e74aa6170f73eede61e568c322201573f8d07eb33dcee90"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/context.ts",
+      "sha256": "48e5fa47983f728dab5b72309beba8869bbb821babc687413a093205c5745ec6"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/prompt.ts",
+      "sha256": "13f18390986990c81447c2d134c252f16e6e99aae7cd001e66c11bbba02e754c"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/continuidade.ts",
+      "sha256": "2c7aef6e5eeb56805f569aa49e593e2140997385eccb6664d9d9fd39c4fa1a48"
+    }
+  ],
+  "testeCongelado": "83778c2cd71b9d26dd4d7eb81c59a2679f15ba2befa297881569da758260ce6b",
+  "resultados": [
+    {
+      "arquivo": "BASELINE-ANTES.json",
+      "sha256": "e179534243a75b7f21067b2bcd832ab926511bb86308cfcb56b2f9f3d2b483df",
+      "total": 13,
+      "passaram": 8,
+      "falharam": 5,
+      "pulados": 0
+    },
+    {
+      "arquivo": "DEPOIS-INTEGRADOR.json",
+      "sha256": "cab316fcc71d9100ad43925ae1907a3577c413dc979437eae605f1ce61d54340",
+      "total": 13,
+      "passaram": 13,
+      "falharam": 0,
+      "pulados": 0
+    },
+    {
+      "arquivo": "DEPOIS-AUDITORIA.json",
+      "sha256": "3199c085a35fe903733e7349a1f28771557402ce069430fe33c1ee97da2a7362",
+      "total": 13,
+      "passaram": 13,
+      "falharam": 0,
+      "pulados": 0
+    },
+    {
+      "arquivo": "REGRESSAO-NEGATIVOS.json",
+      "sha256": "7e40169dcb90422c6ace4c48f5a915f9a3f7465c5865eb118f11270ca6d260ad",
+      "total": 13,
+      "passaram": 9,
+      "falharam": 4,
+      "pulados": 0
+    },
+    {
+      "arquivo": "REGRESSAO-RELACIONADA.json",
+      "sha256": "33ef05b757eae3d306901533fa9f58a562405bff2bae6fc584a2ecd5b4b84083",
+      "total": 45,
+      "passaram": 45,
+      "falharam": 0,
+      "pulados": 0
+    },
+    {
+      "arquivo": "COMERCIAL-DEPOIS.json",
+      "sha256": "8d3f37b00e3314521cce0a08c81810e0c8213e7db7a6508d3f5ee4850c95b8b1",
+      "total": 2,
+      "passaram": 2,
+      "falharam": 0,
+      "pulados": 0
+    }
+  ],
+  "checks": {
+    "typecheckExit": 0,
+    "lintExit": 0,
+    "lintErros": 0,
+    "lintAvisos": 9,
+    "buildPrimeiroExit": 1,
+    "buildRepeticaoExit": 0,
+    "pendenciasIndexCheckExit": 0,
+    "diffCheckExit": 0
+  },
+  "limites": "Sem banco/provider real, RLS, voz, segurança clínica, Preview ou produção. Contagens não são latência nem cache hit."
+}

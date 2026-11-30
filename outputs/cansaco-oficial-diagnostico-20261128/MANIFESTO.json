@@ -1,0 +1,82 @@
+{
+  "branch": "codex/dashboard-demo-20261201",
+  "head": "488d52f5bad3cff6861ce68370f44e6316c2218f",
+  "capturado_em": "2026-11-28T22:44:26.7829937-03:00",
+  "arquivos_funcionais_editados": [],
+  "total": 4,
+  "passaram": 3,
+  "falharam": 1,
+  "pulados": 0,
+  "oraculo_preservado": true,
+  "teste_preservado": true,
+  "modelo_real": false,
+  "banco_real": false,
+  "fontes": [
+    {
+      "caminho": "apps/web/src/lib/ayla/experimental.ts",
+      "sha256": "ef0fda5c5bec755c0a7f9e6da755a598ede5dd61d191a3ac42f3930c1ac73c02"
+    },
+    {
+      "caminho": "apps/web/src/lib/ayla/experimental-foco.ts",
+      "sha256": "6e4ac840938a781ff4d45627efa5fce02115b9748861d798bfe1033bfccdee25"
+    },
+    {
+      "caminho": "apps/web/src/lib/ayla/orchestrator.ts",
+      "sha256": "40920160652a0f0f7e191764d75f8abc3e2450da5319072e7d1bfebe1c2fa423"
+    },
+    {
+      "caminho": "apps/web/src/lib/ayla/lote-inbound.ts",
+      "sha256": "de800f972127546c9046c044d655fa1ddb7509ee27be630c98d0a01f96ab9492"
+    },
+    {
+      "caminho": "apps/web/src/lib/ayla/__harness/banco-memoria.ts",
+      "sha256": "2b13a4e94345444513a84bca81e04e988ffdb224a2f6a0760ed3cf2ffc26223c"
+    },
+    {
+      "caminho": "apps/web/src/lib/conducao/continuidade.ts",
+      "sha256": "2c7aef6e5eeb56805f569aa49e593e2140997385eccb6664d9d9fd39c4fa1a48"
+    },
+    {
+      "caminho": "supabase/migrations/0001_init.sql",
+      "sha256": "ff99999673316fcd83606a8e4968827f72ed357199a76b8454e3ff3e9383ea87"
+    },
+    {
+      "caminho": "supabase/migrations/0053_ayla_idempotencia.sql",
+      "sha256": "e1635a3a1dbc0cc7c60a441ede476cde141344d2b7b15b04011958b93544f4b2"
+    },
+    {
+      "caminho": "supabase/migrations/0070_inbound_processada.sql",
+      "sha256": "007d1095dce4bbf82a3255302558a3bc8fc5a7e8c35f28819dbed4a509a5e4a6"
+    }
+  ],
+  "saidas": [
+    {
+      "caminho": "outputs/cansaco-oficial-diagnostico-20261128/ORACULOS.json",
+      "sha256": "e88f44e8ca6f2f19391d351093bf91e581041d2b83717b2edd79bb6627831a68"
+    },
+    {
+      "caminho": "outputs/cansaco-oficial-diagnostico-20261128/expulsao-irma.test.ts",
+      "sha256": "4a42c64a4dbe3ff7ceb6f6e4635d4fe8dfdd85d3649916a7d661713f87b338ce"
+    },
+    {
+      "caminho": "outputs/cansaco-oficial-diagnostico-20261128/vitest.config.mts",
+      "sha256": "cf81fccbaebee657a4c9e5d9b8d2111b43fe1d84d485402b7a47df5cffae7495"
+    },
+    {
+      "caminho": "outputs/cansaco-oficial-diagnostico-20261128/RESULTADO-01.json",
+      "sha256": "b16d0effbb5ae876c11de07920c3838179be7c1aa9c0e007b76de9363ea0b481"
+    },
+    {
+      "caminho": "outputs/cansaco-oficial-diagnostico-20261128/EXECUCAO-01.txt",
+      "sha256": "e5b12897e79b7ddc95850665d1de3936740f914d8422f57ee277ff495829f1a5"
+    },
+    {
+      "caminho": "outputs/cansaco-oficial-diagnostico-20261128/CAPTURAS-SINTETICAS.json",
+      "sha256": "7dbb5f978fcbb075555b41fee3a366842afe7d20ce0eb38415f8a96ab0368428"
+    },
+    {
+      "caminho": "outputs/cansaco-oficial-diagnostico-20261128/RELATORIO.md",
+      "sha256": "c3586496784d042d1e220a426db12201a99bab8cadcb6a3f96f45da68b5c06d6"
+    }
+  ]
+}

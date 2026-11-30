@@ -1,0 +1,82 @@
+{
+  "versao": "02",
+  "veredito": "PASSOU COM RESSALVAS",
+  "falhaRealReportada": "PostgreSQL42601: trailing junk after numeric literal no rodape da V01, localizado depois do COMMIT.",
+  "causa": "Wrapper gerado sem espaco entre numeros e AS; nao e alteracao nos originais.",
+  "estadoBanco": "NAO VERIFICADO POR ESTE AGENTE. Nao presumir rollback/commit; conferir estado real antes de retry.",
+  "escopo": "Somente espacamento do SELECT final dos dois lotes e seus verificadores.",
+  "manifestoV01Sha256": "e4cfc70f30c2c80103b15b7c2a4e2cbbe1fee50c83191149daa0ce58fc56b106",
+  "lotes": [
+    {
+      "lote": "04A",
+      "arquivo": "LOTE04A_TESTE_v02.sql",
+      "sha256": "6db3e9c45ad96e51dff7d6a5e409a291ce2230fd70fdcf04ede51964dc9de018",
+      "bytes": 68974,
+      "origemV01": "LOTE04A_TESTE.sql",
+      "sha256V01": "39f27b1b2a8b66396cba17af366fe2f7d399684eec7edebf2b040c0d2a8b84eb",
+      "alteracoes": 2,
+      "unicaDiferenca": "Espaco entre literal numerico e AS no SELECT posterior ao COMMIT.",
+      "prefixoAteCommitByteIdentico": true,
+      "membrosIncorporadosHashConferido": 19,
+      "wrapperNumericKeywordForaStrings": [],
+      "verificacaoSomenteLeitura": {
+        "arquivo": "VERIFICAR-04A-v02.sql",
+        "sha256": "cad7a3fc4a34ed9580b4777f70fc11f89e9fdb9cecadb68d85698c4c25b2eadb"
+      },
+      "esperado": {
+        "public_tables": 87,
+        "rls_tables": 87,
+        "public_policies": 134,
+        "seeds": {
+          "regras_definicoes": 4,
+          "ayla_message_templates": 13,
+          "crm_fase_scripts": 8,
+          "crm_ayla_cadencia": 7,
+          "onboarding_copy": 1
+        },
+        "familias": 0,
+        "membros": 0,
+        "auth_users": 0,
+        "storage_objects": 0,
+        "buckets_publicos": 0
+      }
+    },
+    {
+      "lote": "04B",
+      "arquivo": "LOTE04B_TESTE_v02.sql",
+      "sha256": "72becfc34e79c7d72166cf60f7202e6629fb73ca3bb14f153f4a5db8d0d2eb84",
+      "bytes": 80778,
+      "origemV01": "LOTE04B_TESTE.sql",
+      "sha256V01": "25da40cd916e6b71789ca855b4cb89dfb1170187dd7362a7ad27ee224707655b",
+      "alteracoes": 2,
+      "unicaDiferenca": "Espaco entre literal numerico e AS no SELECT posterior ao COMMIT.",
+      "prefixoAteCommitByteIdentico": true,
+      "membrosIncorporadosHashConferido": 15,
+      "wrapperNumericKeywordForaStrings": [],
+      "verificacaoSomenteLeitura": {
+        "arquivo": "VERIFICAR-04B-v02.sql",
+        "sha256": "2c9bd08a13b576d7c1811b201289eaf9bd1b9aa20a70c94daa093254099655ff"
+      },
+      "esperado": {
+        "public_tables": 99,
+        "rls_tables": 99,
+        "public_policies": 142,
+        "seeds": {
+          "regras_definicoes": 4,
+          "ayla_message_templates": 13,
+          "crm_fase_scripts": 8,
+          "crm_ayla_cadencia": 7,
+          "onboarding_copy": 1,
+          "configuracao_geral": 2
+        },
+        "familias": 0,
+        "membros": 0,
+        "auth_users": 0,
+        "storage_objects": 0,
+        "buckets_publicos": 0
+      }
+    }
+  ],
+  "execucao": "Nao executado PostgreSQL, banco, rede ou produto. Checagem lexical dirigida local, nao parser SQL completo.",
+  "originaisEV01": "Intactos; arquivos antigos nao sobrescritos."
+}

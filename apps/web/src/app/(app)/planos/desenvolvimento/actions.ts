@@ -1,11 +1,9 @@
 "use server";
 
-import { z } from "zod";
-import { loadFamilyContext } from "@/lib/auth/require-user";
-import { requireAdmin } from "@/lib/auth/require-admin";
+import { conferirAcessoAoPlano } from "@/lib/plano-v51/acesso";
 import { requireActiveWrite } from "@/lib/auth/require-active-write";
 import { createServiceRoleClient } from "@/lib/supabase/server";
-import { gravarEventosPlano, lerPlano } from "@/lib/plano-v51/repositorio";
+import { gravarEventosPlano } from "@/lib/plano-v51/repositorio";
 import { iniciarPlano, membroDoPlano } from "@/lib/plano-v51/servico";
 import { gerarParaPlano } from "@/lib/plano-v51/gerador";
 import { loteSchema } from "@/lib/plano-v51/contrato";
@@ -13,11 +11,9 @@ import { criarPlanoV51 } from "@/lib/plano-v51/dominio";
 
 async function contextoAutorizado() {
   // Conferir também em cada Server Action. O layout/menu não é autorização.
-  await requireAdmin();
-  const { supabase, family } = await loadFamilyContext();
-  if (!family) throw new Error("Família não inicializada.");
+  const { supabase, family, user } = await conferirAcessoAoPlano();
   await requireActiveWrite(family.id);
-  return { db: supabase, familyId: family.id as string };
+  return { db: supabase, familyId: family.id as string, userId: user?.id };
 }
 export async function iniciarPlanoAction(input: unknown) {
   const { db, familyId } = await contextoAutorizado();
@@ -41,10 +37,13 @@ export async function registrarEventosAction(input: unknown) {
   });
 }
 export async function conversarNoPlanoAction(input: unknown) {
-  const p = z.object({ membroId: z.string().uuid(), planoId: z.string().uuid().optional(), mensagens: z.array(z.object({ papel: z.enum(["user", "assistant"]), texto: z.string().max(8000) })).max(20), texto: z.string().trim().min(1).max(8000) }).parse(input);
-  const { db, familyId } = await contextoAutorizado(), membro = await membroDoPlano(db, familyId, p.membroId);
-  const plano = p.planoId ? await lerPlano(db, familyId, p.membroId, p.planoId) : undefined;
-  const r = await gerarParaPlano({ db, auditoria: createServiceRoleClient(), familyId, membro, titulo: plano?.titulo ?? "Conversa livre", relato: plano?.relatoHoje ?? p.texto, plano, conversa: p.mensagens });
-  if (!r.texto) throw new Error("A Ayla não devolveu uma resposta.");
-  return r.texto;
+  const contexto = await contextoAutorizado();
+  const { conversarPlano } = await import("@/lib/plano-v51/servico");
+  const autorId = "userId" in contexto && typeof contexto.userId === "string" ? contexto.userId : undefined;
+  return conversarPlano(contexto.db, createServiceRoleClient(), contexto.familyId, input, autorId);
+}
+export async function carregarConversaNoPlanoAction(input: unknown) {
+  const { db, familyId } = await conferirAcessoAoPlano().then(c => ({ db: c.supabase, familyId: c.family.id as string }));
+  const { carregarConversaPlano } = await import("@/lib/plano-v51/servico");
+  return carregarConversaPlano(db, familyId, input);
 }

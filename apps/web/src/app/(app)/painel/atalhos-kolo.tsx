@@ -21,9 +21,9 @@ const PORTAS_BASE: Porta[] = [
     chip: "bg-cat-social-bg text-cat-social",
   },
   {
-    titulo: "Estratégias",
-    desc: "Conte um desafio e receba um plano prático.",
-    href: "/estrategias",
+    titulo: "Plano",
+    desc: "Retome seu combinado ou converse com a Ayla sobre um novo desafio.",
+    href: "/planos/desenvolvimento",
     Icon: Lightbulb,
     bar: "bg-cat-foco",
     chip: "bg-cat-foco-bg text-cat-foco",

@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { ordenarPorAderencia } from "./aderencia";
+import { ordenarPorAderencia, PISO_ADERENCIA } from "./aderencia";
 
 /**
  * RECUPERAÇÃO DE REPERTÓRIO — a Camada 2, uma fonte só para os dois canais.
@@ -101,6 +101,31 @@ const lista = (v: unknown): string[] => {
   }
   return [];
 };
+
+/**
+ * Contraprova explícita, não ausência de informação. Aplica-se somente a uma
+ * intervenção simples de baixar estímulos: não veta repertório misto, outros
+ * apoios, perguntas, outro sujeito ou sinais que ainda possam sustentar seu uso.
+ * Sem requisitos estruturados no acervo, construções não reconhecidas ficam
+ * incertas. Isto não é um classificador geral de causas nem de recusas.
+ */
+function reducaoSensorialContradita(bp: Linha, relato: string | undefined): boolean {
+  if (!relato?.trim() || lista(bp.passos_praticos).length > 0) return false;
+  const normalizar = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const titulo = normalizar(bp.titulo ?? "");
+  if (!/^(?:baixar|reduzir|diminuir) (?:o |os )?estimulos?(?: antes de (?:tentar )?conversar)?$/.test(titulo)) return false;
+  if (lista(bp.skills_relacionadas).some((s) => /^(?:comunicacao|rotina|transicoes|socializacao)$/.test(s))) return false;
+  const fala = normalizar(relato);
+  if (/[?]|\b(?:nao sei|nao reparei|talvez|sera|acho|antes|ontem|depois|mae|pai|irmao|irma|adulto|mas|porem|nao e que|muito|tanto|sempre|as vezes)\b/.test(fala)) return false;
+  // Outra via de sobrecarga não é anulada pela negação de som e luz.
+  if (/\b(?:crise|sobrecarga|sobrecarregad[oa]|desregulad[oa])\b|(?:cobre|tampa) (?:os )?(?:ouvidos|olhos)|se encolhe/.test(fala)) return false;
+  const texto = normalizar(`${bp.versao_conversa ?? ""} ${bp.versao_curta ?? ""}`);
+  const canais = [
+    { citado: /\b(?:som|barulho|ruido)\b/.test(texto), negado: /\b(?:o )?(?:som|barulho|ruido) (?:tambem )?nao (?:o |a )?incomoda\b/.test(fala) },
+    { citado: /\b(?:luz|iluminacao)\b/.test(texto), negado: /\b(?:a )?(?:luz|iluminacao) (?:tambem )?nao (?:o |a )?incomoda\b/.test(fala) },
+  ].filter((canal) => canal.citado);
+  return canais.length > 0 && canais.every((canal) => canal.negado);
+}
 
 /**
  * A REGRA DE IDADE — tolerante de propósito.
@@ -251,7 +276,8 @@ export async function recuperarBoasPraticas(
     // entra, idade ausente não elimina) e expressá-la em SQL custaria mais do
     // que vale sobre 40 linhas.
     const candidatas = ((data ?? []) as Linha[]).filter((bp) =>
-      idadeElegivel(p.idade, bp.faixa_etaria_min, bp.faixa_etaria_max),
+      idadeElegivel(p.idade, bp.faixa_etaria_min, bp.faixa_etaria_max)
+      && !reducaoSensorialContradita(bp, p.relato),
     );
 
     // A skill PRINCIPAL manda. Sem isto, a complementar competiria de igual pra
@@ -274,8 +300,9 @@ export async function recuperarBoasPraticas(
     // devolve a ordem que recebeu. Então, num relato sem aderência nenhuma, o
     // resultado é idêntico ao de antes — passar `relato` nunca piora a ordem
     // por acidente, só deixa de ajudar.
-    const finais = p.relato?.trim()
-      ? ordenarPorAderencia(
+    let finais = ordenadas;
+    if (p.relato?.trim()) {
+      const ranking = ordenarPorAderencia(
           ordenadas.map((bp) => ({
             id: String(bp.id),
             titulo: String(bp.titulo ?? ""),
@@ -286,8 +313,19 @@ export async function recuperarBoasPraticas(
             _original: bp,
           })),
           p.relato,
-        ).itens.map((x) => x._original)
-      : ordenadas;
+        );
+      const forte = (id: string) => (ranking.aderencias.get(id)?.pontos ?? 0) >= PISO_ADERENCIA;
+      const temForte = ranking.itens.some((x) => forte(x.id));
+      const forteNaPrincipal = ranking.itens.some((x) => forte(x.id) && lista(x._original.skills_relacionadas).includes(principal));
+      // Uma correspondência forte não justifica completar vagas com score zero.
+      // Se a evidência forte só veio da complementar, preservar a lente principal:
+      // fonte pertinente pode ter outro vocabulário e score zero. Sem evidência
+      // forte, o fallback histórico permanece — não é prova de pertinência.
+      finais = ranking.itens.filter((x) => !temForte
+        || (ranking.aderencias.get(x.id)?.pontos ?? 0) > 0
+        || (!forteNaPrincipal && lista(x._original.skills_relacionadas).includes(principal)))
+        .map((x) => x._original);
+    }
 
     const escolhidas = finais.slice(0, p.limite ?? 3);
     if (escolhidas.length === 0) return [];

@@ -1,0 +1,17 @@
+{
+  "origem": "supabase/migrations/0003_seed.sql",
+  "sha256Origem": "485a642c13c91886c60093cdc9834e254b90ce4ddf6de1bf3201deee8e299361",
+  "sha256SQL": "005a9e56fc2b0916b7ea1514a9334f6f7e99e6b5f2c9e7a99958f23508ac415e",
+  "nomes": [
+    "sensorial",
+    "regulacao_emocional",
+    "comunicacao",
+    "transicoes",
+    "sono",
+    "meu_bem_estar",
+    "comportamento_e_limites"
+  ],
+  "quantidade": 7,
+  "estado": "Preparado, não aplicado",
+  "limitacao": "Sete minutas históricas completas; não reconstrói as treze skills nem comprova acervo consultado. Nenhuma BP, Core, preço, output type ou dado familiar incluído."
+}

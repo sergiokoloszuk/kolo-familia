@@ -1,0 +1,55 @@
+{
+  "branch": "codex/dashboard-demo-20261201",
+  "base": "5bafbefe8f2e840caee1110b54f6dc8bb78e5080",
+  "status": "LOCAL_CONGELADO",
+  "tests": {
+    "total": 62,
+    "passed": 62,
+    "failed": 0,
+    "skipped": 0
+  },
+  "productionChanged": false,
+  "frontendApplied": false,
+  "files": [
+    {
+      "path": "apps/web/src/lib/demo/servico.ts",
+      "sha256": "b8f65c61f6a5951279c9350b84a0dee090b463f6e060e1310f5b057fb567469e"
+    },
+    {
+      "path": "apps/web/src/lib/demo/regras.ts",
+      "sha256": "b0cf4b796f49846b881352a541794ea0dd082d708dabd6bd2394f7e0698f48b5"
+    },
+    {
+      "path": "apps/web/src/lib/demo/servico.test.ts",
+      "sha256": "c1e300682695d55c7da0741988a0d7c122ab9b9599367a57afd2b0f6eb3f65f8"
+    },
+    {
+      "path": "apps/web/src/lib/demo/otp-concorrencia.test.ts",
+      "sha256": "5c560e213a7c8b1e6fcb810a85d937f4a0112ee74c68774c05964186297a6370"
+    },
+    {
+      "path": "apps/web/src/lib/demo/conhecimento.test.ts",
+      "sha256": "173105d6b1e5e429ac47c236835e0f94b440b7a6d2458210fa323bcfb95da180"
+    },
+    {
+      "path": "apps/web/src/app/admin/demonstracao/simulador-demo.tsx",
+      "sha256": "c8d9c80c4e30e972851fcc0e9e1b530d1be8ec3da16a61ed8370fc82cbce4838"
+    },
+    {
+      "path": "apps/web/src/lib/conducao/diretrizes.ts",
+      "sha256": "f27b5843b861f667d5bade0268ecf468cd6e7032102a693663df780e04d2ae6a"
+    },
+    {
+      "path": "apps/web/src/lib/conducao/continuidade.ts",
+      "sha256": "2c7aef6e5eeb56805f569aa49e593e2140997385eccb6664d9d9fd39c4fa1a48"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/estado-seguranca.ts",
+      "sha256": "6b89d41b8f02397be72831ba5ce3b3b9a8249d64bd557c0e8a59cd8c5e3683d7"
+    },
+    {
+      "path": "apps/web/src/lib/ia/router.ts",
+      "sha256": "a84fc1ba28af5cbd3d5d208b091ef85d0c955c88092a91a25e3d8759325b8e88"
+    }
+  ]
+}

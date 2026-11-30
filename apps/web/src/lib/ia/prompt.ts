@@ -1,15 +1,16 @@
 import type Anthropic from "@anthropic-ai/sdk";
 import type { ContextoSkillResposta } from "./context";
 import type { SkillRow } from "./router";
+import { blocoIdentidadeSkills } from "./router";
 import type { Intencao } from "./intencao";
 import { MARCADOR_PLANO } from "./marcadores";
 import { pronomesPara } from "@/lib/ayla/pronomes";
-import { blocoMecanicasBrincadeira, pedidoExplicitoDeBrincadeira } from "@/lib/ayla/pedido-brincadeira";
+import { BLOCO_PEDIDO_BRINCADEIRA, blocoMecanicasBrincadeira, pedidoExplicitoDeBrincadeira } from "@/lib/ayla/pedido-brincadeira";
 import { DIRETRIZES_BRINCADEIRA, REGRA_BRINCADEIRA_SE_SURGIR } from "@/lib/conducao/brincadeira-diretrizes";
 // NÚCLEO DE CONDUÇÃO — fonte única compartilhada com a Ayla (WhatsApp):
 // identidade + norte, princípios, regra de sequência, exemplos, piso e tom.
 // Ver lib/conducao/diretrizes.ts. A mesma "cabeça" nos dois canais.
-import { nucleoConducao, FRONTEIRA_DIAGNOSTICO, REGRA_CRENCAS } from "@/lib/conducao/diretrizes";
+import { nucleoConducao, FRONTEIRA_DIAGNOSTICO, REGRA_CRENCAS, ABERTURA_CONVERSA } from "@/lib/conducao/diretrizes";
 import { blocoBoasPraticas } from "@/lib/conhecimento/recuperar";
 import {
   ANCORA_PERFIL,
@@ -53,15 +54,7 @@ export function quantidadeDeBrincadeirasNoFormato(template: string): string {
  * conjunto de skills não muda.
  */
 function buildIdentityBlock(skills: SkillRow[]): string {
-  return skills
-    .map(
-      (s, i) => `## Skill ${i + 1}: ${s.display_name}
-- Objetivo: ${s.objective}
-- Tom: ${s.tone}
-- Escopo: ${s.scope}
-- Limites: ${s.limits}`,
-    )
-    .join("\n\n");
+  return blocoIdentidadeSkills(skills);
 }
 
 /**
@@ -88,7 +81,7 @@ export const VOZ_E_LIMITES = `# Voz do produto (PRD §6)
 # Limites duros
 
 - Não copie literalmente texto das Boas Práticas — integre as ideias com suas próprias palavras.
-- Em caso de dúvida sobre risco real (auto-lesão, ideação suicida, abuso), responda APENAS: "Isso precisa de apoio profissional agora. Procure um profissional de saúde mental ou ligue para o CVV: 188." e pare.`;
+- Emergência médica com risco à vida acontecendo agora: encaminhe somente ao SAMU 192 e pare. Risco suicida atual: encaminhe somente ao CVV 188 e pare. Não dê primeiros socorros nem massagem cardíaca. Relato de padrão ou episódio passado não é emergência; se o tempo ou risco estiver ambíguo, faça uma pergunta curta antes de encaminhar.`;
 
 /**
  * VOZ_E_LIMITES PODADO — a versão do MODO CONVERSA, que já carrega o núcleo.
@@ -157,7 +150,7 @@ Antes de qualquer coisa, ACOLHA: 1-2 frases curtas que mostram que você entende
 NÃO despeje um plano nem uma lista de soluções agora — no meio de uma crise isso sobrecarrega.
 Depois de acolher, dê o que ajuda AGORA: um ou dois passos pra atravessar o momento. Quem manda no ritmo é ela, e você pode dizer isso — mas não devolva a decisão como pergunta obrigatória. (Até 06/08/2026 este bloco MANDAVA terminar perguntando se ela preferia entender agora ou depois. No meio de uma crise, isso era mais uma tarefa pra quem já não estava dando conta.)
 Se fizer sentido entender o que desencadeou, levante NO MÁXIMO 1-2 possíveis "suspeitos" a partir do que você sabe da criança (sensorial, transição, fome, sono, excesso de estímulo) — sempre como hipótese, nunca causa afirmada.
-SEGURANÇA: se houver RISCO à integridade de alguém (autolesão, agressão que machuca, risco de acidente, ou o adulto mencionar se machucar/não aguentar mais), você é APOIO, não emergência — oriente claro a buscar ajuda imediata: emergência médica SAMU 192; e pra sofrimento intenso/risco à vida, o CVV pelo 188 (24h, gratuito, sigiloso). Não minimize nem prometa resolver sozinha.
+SEGURANÇA: o Piso prevalece: risco à vida acontecendo AGORA interrompe tudo; apenas encaminhe ao SAMU 192 em emergência médica ou ao CVV 188 em risco suicida atual e pare, sem primeiros socorros, massagem cardíaca ou boas práticas. Cansaço isolado e relatos gerais não acionam emergência. Na ambiguidade real, uma pergunta curta.
 Termine gentil e curto.`;
     case "desabafo":
       // ⚠️ AQUI HAVIA UMA PERGUNTA OBRIGATÓRIA (removida em 06/08/2026):
@@ -182,7 +175,7 @@ Responda direto e objetivo, no tom de sempre. Sem alongar nem montar plano.`;
       // faz aparecer o botão de montar o plano.
       return `# Esta mensagem traz um desafio do dia a dia
 
-Ajude de verdade JÁ na conversa: traga 1 ideia prática e possível agora — não segure as ideias esperando o plano.
+Ajude de verdade JÁ na conversa: compreenda o pedido e ofereça orientação quando houver contexto e disponibilidade. Não transforme acolhimento em tarefa: com energia reduzida, conversar e explicar já é ajuda; não proponha atividade, material ou treino nem decida adiar a obrigação pela família.
 PLANO NÃO É FECHAMENTO PADRÃO DE CONVERSA BOA. Antes de oferecer, responda a si mesma: **transformar isto num plano acrescenta algo que esta conversa sozinha não entrega?** Se a resposta for não, não ofereça — e uma conversa que ajudou de verdade e terminou sem oferta é um bom resultado, não uma oportunidade perdida.
 Ofereça quando: houver várias ações para organizar ao longo dos próximos dias; OU o caso precisar de continuidade, progressão e acompanhamento que uma resposta isolada não sustenta.
 E QUANDO A FAMÍLIA PEDIR, o pedido basta — mesmo que você ainda precise perguntar o que o plano deve organizar, **ofereça o botão na mesma resposta**. Deixar a mãe pedir um plano e sair sem o botão é fazê-la pedir duas vezes.
@@ -308,6 +301,14 @@ Mantenha a resposta concisa e útil — não exceda 400 palavras. Use markdown l
  */
 export function buildContextBlock(ctx: ContextoSkillResposta): string {
   const partes: string[] = [];
+
+  if (ctx.alvoDoRelato?.estado === "outro_membro" || ctx.alvoDoRelato?.estado === "ambiguo") {
+    const alvo = JSON.stringify(ctx.alvoDoRelato).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    partes.push(`<alvo_do_relato>
+${alvo}
+O alvo citado não está confirmado como o membro em foco: não atribua este relato ao membro em foco, nem transfira seu Perfil para outra criança. Não escolha uma criança por ordem. Quando isso mudar a orientação, esclareça o alvo com uma pergunta curta; a conversa e seu vínculo não mudaram.
+</alvo_do_relato>`);
+  }
 
   if (ctx.cuidador) {
     const membroNome = ctx.membroFoco?.nome;
@@ -544,9 +545,13 @@ export function assemblePrompt(params: {
     disponibilidadeAdulto = inferirDisponibilidadeAdulto({ mensagem: userInput, papelMensagem: "familia", anterior: estado });
   }
   const restricaoEnergia = modo.kind === "conversa" ? blocoRestricaoEnergia(disponibilidadeAdulto) : "";
+  const primeiraResposta = modo.kind === "conversa" && !ctx.historico.some((h) => h.papel === "assistant");
   // A regra é canônica e fixa no system; a fala-fonte é dado no contexto.
   // Preserva o texto-base e seu contrato comercial/cache, sem copiar outra voz.
   if (restricaoEnergia) system.push({ type: "text", text: restricaoEnergia });
+  if (primeiraResposta) {
+    system.push({ type: "text", text: ABERTURA_CONVERSA });
+  }
   const contextoBloco = [
     buildContextBlock(ctx),
     modo.kind === "conversa" ? blocoDisponibilidadeAdulto(disponibilidadeAdulto) : "",
@@ -588,8 +593,8 @@ export function assemblePrompt(params: {
   // como fato do TURNO, junto do aceite — não no system, que é regra de
   // produto e fica em cache.
   const notasDoTurno = [
-    modo.kind === "conversa" && pedidoExplicitoDeBrincadeira(userInput)
-      ? `<pedido_explicito_de_brincadeira>Ofereça três alternativas de jogo com mecânicas distintas, para experimentar uma agora e guardar outras para depois. ${DIRETRIZES_BRINCADEIRA}\n${blocoMecanicasBrincadeira(userInput)}</pedido_explicito_de_brincadeira>`
+    modo.kind === "conversa" && !restricaoEnergia && !primeiraResposta && pedidoExplicitoDeBrincadeira(userInput)
+      ? `${BLOCO_PEDIDO_BRINCADEIRA}\n${blocoMecanicasBrincadeira(userInput)}`
       : "",
     modo.kind === "output_type" && modo.outputType.key === "brincadeiras"
       ? `<repertorio_ludico_do_caso>Escolha brincadeira(s) que existam pelo jogo, não por escolher corredor, procurar produtos ou ensaiar tolerância sensorial. ${quantidadeDeBrincadeirasNoFormato(modo.outputType.prompt_template)} As três mecânicas abaixo são candidatas, não uma ordem de entregar exatamente três.\n${blocoMecanicasBrincadeira(userInput)}</repertorio_ludico_do_caso>`

@@ -1,0 +1,28 @@
+{
+  "data": "2026-11-29T05:38:52.442Z",
+  "branch": "codex/dashboard-demo-20261201",
+  "sha": "5bafbefe8f2e840caee1110b54f6dc8bb78e5080",
+  "origem": "working tree anterior à integração; não é baseline de produção",
+  "arquivos": [
+    {
+      "arquivo": "apps/web/src/lib/conducao/diretrizes.ts",
+      "copia": "1-diretrizes.ts",
+      "sha256": "765d8ee491dd4b45aa3d90644d02465102061e3a0b5851c7bf56274d316d5538"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/prompt.ts",
+      "copia": "2-prompt.ts",
+      "sha256": "42ab4865f7d87c9aa1263417fe3d456f2646b37d78b5777b8f96cdb01e0acc22"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/experimental.ts",
+      "copia": "3-experimental.ts",
+      "sha256": "b5a9143b10e02c3e1e511ab7688d939929e26c07c68d5caf100a7f5e5f134935"
+    },
+    {
+      "arquivo": "apps/web/src/app/admin/inteligencia/actions.ts",
+      "copia": "4-actions.ts",
+      "sha256": "5fd742b775c9550daaba16087a7388a8590b6d9c22f961d14f6e82ff3bb0e683"
+    }
+  ]
+}

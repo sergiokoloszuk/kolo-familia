@@ -159,7 +159,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-110](#pend-110) | Satisfação no D3 — perguntar, guardar e usar | P2 | DEFINIDA — NÃO CONSTRUÍDA |
 | [PEND-111](#pend-111) | Indicação — não existe, e o D3 pressupõe que exista | P2 | DECISÃO DE PRODUTO PENDENTE |
 | [PEND-112](#pend-112) | Recuperação dos Trials expirados | P1 | POPULAÇÃO MEDIDA — CAMPANHA NÃO DISPARADA |
-| [PEND-113](#pend-113) | Métricas completas do funil | P1 | A INVESTIGAR |
+| [PEND-113](#pend-113) | Métricas completas do funil | P1 | PARCIAL · PAINEL DA DEMO EM PREVIEW |
 | [PEND-114](#pend-114) | WhatsApp obrigatório antes de iniciar o Trial | P1 | AGUARDANDO DECISÃO COM A AGÊNCIA |
 | [PEND-115](#pend-115) | A Ayla não sabe o preço — e o caminho novo perdeu o bloco que respondia | P0 | PUBLICADA · AGUARDANDO VALIDAÇÃO EM CONVERSA REAL |
 | [PEND-117](#pend-117) | Stack Supabase: CPU anormal e seis serviços ausentes | P1 ALTA | MEDIDA — CAUSA DESCONHECIDA |
@@ -246,7 +246,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-214](#pend-214) | provider.test.ts depende da mensagem de erro da rede ao remover a chave Anthropic | P3 | ABERTA — achado fora do escopo, NÃO corrigido |
 | [PEND-215](#pend-215) | Latência perceptível da Ayla no WhatsApp, inclusive em cliques estruturados | P1 | SEGUNDA CORREÇÃO PRONTA PARA PROVA REAL — aceite de produção pendente |
 | [PEND-216](#pend-216) | Ayla oferece história, recebe o tema e volta a investigar em vez de entregar | P0 | PARCIAL — código publicado; entrega real e destino não comprovados |
-| [PEND-217](#pend-217) | Reavaliar se Plano deve continuar existindo como artefato da Ayla | P1 | SUSPENSÃO IMPLEMENTADA LOCALMENTE — decisão de produto pendente |
+| [PEND-217](#pend-217) | Reavaliar se Plano deve continuar existindo como artefato da Ayla | P1 | PARCIAL — Plano Web V5.1 no Preview; continuidade WhatsApp pendente |
 | [PEND-218](#pend-218) | Ponte WhatsApp → Lúdico para avatar, histórias e confirmação do Perfil | P1 | EM IMPLEMENTAÇÃO ISOLADA |
 | [PEND-219](#pend-219) | Dar nome e significado aos atalhos por ícone abaixo de Admin no menu mobile | P2 | ABERTA |
 | [PEND-220](#pend-220) | Ayla precisa conhecer e navegar toda a plataforma sem inventar caminhos | P1 | ABERTA — depende da fundação da PEND-218 |
@@ -1770,6 +1770,42 @@ conflito. Esta ficha é o registro de estado; o laudo é a prova.
 **Rotina/Sequência Visual — auditar o fluxo atual antes de redesenhar**
 Categoria: Produto · Prioridade: **P2** · Estado: **AGUARDANDO VALIDAÇÃO**
 Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
+
+- **29/11/2026 — retorno humano do Preview 36a4ba96 e correções locais.**
+  Grok/usuária reportaram onze cartões prontos em aproximadamente três minutos,
+  aparecendo incrementalmente, reabertos após recarga; tema “dia a dia”, edição
+  de título/feito, Lista/Cartões e separação das listas finais Teo/Lia passaram.
+  Rotina fictícia `dc081357-f7fe-4fdc-9c74-f5ac06aecb24`. Isto não reproduz nem
+  diagnostica o incidente de produção com avatar. Reproduzidas duas regressões
+  locais: input remove quebras/trunca antes de onChange; troca de cookie/refresh
+  mantém lista/formulário anteriores visíveis. Candidata trata onPaste original
+  e oculta conteúdo incompatível com o alvo durante a transição, sem nova
+  seleção persistida. Baseline 0/2; depois 19/19; integração permanente de
+  colagem/identidade/título/tema 42/42 e regressão relacionada 94/94.
+  Removido exemplo fixo de princesa como default; tema genérico sem avatar usa
+  mascote não humano, sem inferir gênero pelo nome. Identidade: 2/11 antes,
+  11/11 depois, sem prova visual do modelo. Temas específicos e referências
+  existentes preservados. Nenhuma imagem/título antigo é reparado ou regenerado
+  automaticamente. Falha assíncrona do refresh mantém barreira com Recarregar;
+  rascunho de criação não enviado é desmontado na troca. Reteste humano dessa
+  nova fatia pendente; concorrência já registrada continua aberta.
+  Evidências em `outputs/ludico-colagem-troca-20261129/`,
+  `outputs/ludico-identidade-20261129/` e `outputs/ayla-preview-config-20261129/`.
+  Nenhuma alteração de produção ou baixa de gate.
+
+- **29/11/2026 — nova candidata publicada somente no Preview.** Commit
+  `36a4ba969b06df0954cc657c50e3ea7cbf0a4d76`, deployment Vercel
+  `9vWJw8UCHzJ1uYar4Dx833GKk2L7`, status público do commit confirmou success.
+  Branch `codex/dashboard-demo-20261201`; main remota permanece `37d61eab`.
+  Mesmo acesso QA abriu sessão e painel. Verificação HTTP/RSC confirmou nova
+  entrada do Lúdico; editar uma etapa da rotina fictícia do integrador retirou
+  título antigo, conservou a mesma imagem e os três cartões prontos. Seleção
+  de Lia não exibiu essa rotina. Não é o roteiro humano completo nem caso de
+  onze cartões/avatar/falha forçada. A publicação do Preview foi autorizada;
+  não libera produção. Crons preservados, 186 fontes protegidos idênticos à
+  base; única alteração de deploy foi habilitar exclusivamente esta branch
+  isolada. Evidências: `outputs/etapas-preview-20261129/STATUS-DEPLOYMENT.json`
+  e `VERIFICACAO-NOVO-PREVIEW.json`. Aprovação humana da nova candidata pendente.
 
 - **29/11/2026 — baseline real do Preview passou; candidata nova ainda local.**
   Grok/usuária reportaram três cartões temáticos gerados e reabertos, Lista,
@@ -5506,6 +5542,20 @@ STATUS: **A INVESTIGAR**
 Bloco: **H · Governança** · Prioridade: **P2** · **ORDEM DA FRENTE: 10**
 STATUS: **A INVESTIGAR** · Aberta em: 2026-08-18
 
+- **29/11/2026 — configuração efetiva do Preview, não prova do acervo.**
+  SQL somente no projeto `bufljbmabfknzynvgoti` confirmou zero skills, BPs,
+  output types e Core. O catálogo local de treze só guarda nomes/keywords;
+  metadados de leitura histórica não contêm seu payload completo. Destrave
+  técnico autorizado carregou exclusivamente os sete templates íntegros de
+  `0003_seed.sql`, exigindo catálogo vazio e relendo sete ativos v1. Sem
+  preços, BPs exemplares, Core, output types, novos placeholders ou fallback
+  no código. Sete históricos não equivalem aos treze atuais; nomes emocional/
+  rotina e novas áreas não foram fabricados. Nenhuma unidade retida ativada.
+  Preview respondendo não demonstra consulta aos livros/pós nem permite
+  homologar G01/G04. Conciliação e payload completo seguem dependências.
+  Manifesto, hashes, SQL restrito e prova em
+  `outputs/ayla-preview-config-20261129/`.
+
 - **28/11/2026 — prontidão local do pacote recebido, sem ativação.** Auditoria
   encontrou as 78 unidades e 30 patches: 12 BPs existentes enriquecidas para
   23 K-IDs e 18 novas candidatas para 36 K-IDs. Todos os patches continuam
@@ -5930,8 +5980,9 @@ STATUS: **POPULAÇÃO MEDIDA — CAMPANHA NÃO DISPARADA** · Aberta em: 2026-08
 ### PEND-113
 **Métricas completas do funil**
 Bloco: **G · Comercial** · Prioridade: **P1** · **ORDEM DA FRENTE: —**
-STATUS: **A INVESTIGAR** · Aberta em: 2026-08-19
+STATUS: **PARCIAL · PAINEL DA DEMO EM PREVIEW** · Aberta em: 2026-08-19
 
+- **29/11/2026 · Preview** — commits `d4d3925a` e `b4fea6a3` na branch `codex/dashboard-demo-20261201`. Denominador fixo de demos verificadas e iniciadas, data de corte 01/12 em Brasília. O clique autenticado e a criação de sessão têm significados distintos. Abertura efetiva, pagamento e liberação atribuídos à demo ainda dependem de vínculo verificável. Vercel confirmou o build, 50 testes dirigidos passaram; produção pendente.
 - **O que falta:** uma leitura única e reprodutível de cadastro → onboarding →
   primeira conversa → uso no teste → fechamento D4–D7 → clique no link →
   assinatura, com a população de cada etapa e a data de corte explícita.
@@ -11017,7 +11068,9 @@ aplicada.
 ### PEND-217
 **Reavaliar se Plano deve continuar existindo como artefato da Ayla**
 Bloco: **B · Ayla / Produto** · Prioridade: **P1**
-STATUS: **SUSPENSÃO IMPLEMENTADA LOCALMENTE — decisão de produto pendente** · Aberta em: 2026-09-25
+STATUS: **PARCIAL — Plano Web V5.1 no Preview; continuidade WhatsApp pendente** · Aberta em: 2026-09-25
+
+**29/11/2026 · Decisão para a Web.** Karina aprovou substituir a página Estratégias pelo Plano de Desenvolvimento V5.1 no Preview. O commit `3fb3b227` da branch `codex/dashboard-demo-20261201` passou no build da Vercel. A rota `/estrategias` respondeu com HTTP 200 à conta fictícia e exibiu a entrada do Plano e os dois membros de teste. A mesma tela está em `/planos/desenvolvimento`. Evidência em `outputs/plano-v51-preview-20261129/ESTRATEGIAS-HTTP.json`. A decisão cobre o percurso Web autenticado. A conciliação com Perfil, Evolução, conversa livre e WhatsApp segue em entregas separadas. Produção depende de aprovação explícita.
 
 Por decisão da Karina, a entrega de Plano pelo WhatsApp deve ficar suspensa
 enquanto o produto verifica se o artefato ainda melhora a experiência ou se a
@@ -11299,6 +11352,19 @@ etapas, família ou criança. Esses totais não ligam tema, clique e cartões
 **Qualidade, profundidade e concisão da conversa da Ayla no WhatsApp**
 Bloco: **B · Ayla / A · Condução** · Prioridade: **P1**
 STATUS: **EM PRODUÇÃO — prova conversacional e latência ponta a ponta pendentes** · Aberta em: 2026-10-01
+
+**29/11/2026 — Web do Preview destravada; voz não homologada.** POST real
+reproduziu 500 por catálogo vazio antes do modelo. Após carga restrita das
+sete minutas históricas no banco de testes, nova conversa fictícia retornou
+200 e o texto foi relido no histórico. Primeira saída textual ~9,03 s;
+completa ~9,36 s, n=1; não é P50/P95. A resposta ainda consola por fórmula,
+atribui falha não relatada e acumula sugestões no cansaço: prova técnica não
+aprova viabilidade/voz. BP vazia e Core ausente no banco de Preview; a Web
+monta núcleo de condução do código. Contrato integral/catálogo moderno não
+foram declarados aplicados por esse destrave. Resposta completa e baseline
+em `outputs/ayla-preview-config-20261129/`. Sete conversas e dez casos do Grok
+continuam pendentes; WhatsApp real não foi disparado. Sem publicação em
+produção; G03 permanece baseline reprovada, candidata pendente.
 
 **29/11/2026 — candidata oficial e revisão integrada, sem publicação em produção.**
 Cansaço por fonte inbound/identidade individual passou em 35 testes locais,

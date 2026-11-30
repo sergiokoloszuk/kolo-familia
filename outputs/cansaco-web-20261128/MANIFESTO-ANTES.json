@@ -1,0 +1,26 @@
+[
+  {
+    "Path": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\outputs\\cansaco-web-20261128\\stream-energia.test.ts",
+    "Hash": "83778C2CD71B9D26DD4D7EB81C59A2679F15BA2BEFA297881569DA758260CE6B"
+  },
+  {
+    "Path": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\outputs\\cansaco-web-20261128\\vitest.config.mts",
+    "Hash": "0007704FA89E997EC55A894391E2D7A34D31EA6A472D0C5B9462832F2F642523"
+  },
+  {
+    "Path": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\apps\\web\\src\\app\\api\\conversar\\stream\\route.ts",
+    "Hash": "0ED12678A3C1D58028B0001C088BD0D69A996E8A003520778C70392E1DB2BBDE"
+  },
+  {
+    "Path": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\apps\\web\\src\\lib\\ia\\engine.ts",
+    "Hash": "7E1EE2434D3060BDBDF50A51BE993C3937E533A61D72F317A1D175DA8E3E54AE"
+  },
+  {
+    "Path": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\apps\\web\\src\\lib\\ia\\context.ts",
+    "Hash": "F62848DAF1EE8CFCDBFA2893699FEDCCE2768C4C0A0B664E0CD9F738EA14CC48"
+  },
+  {
+    "Path": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\apps\\web\\src\\lib\\ia\\prompt.ts",
+    "Hash": "CA405213D98FFB57D7CC55377DCBC0C6DBBDD1AE02EC2C993E8275F65CB8C68A"
+  }
+]

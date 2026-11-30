@@ -1,6 +1,12 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { randomUUID } from "node:crypto";
+import { logEvent } from "@/lib/log";
 import { montarContextoDeSecoes } from "@/lib/ia/engine";
 import { assemblePrompt } from "@/lib/ia/prompt";
+import { buildContext } from "@/lib/ia/context";
+import { loadActiveSkills, selecionarSkillsParaConversa } from "@/lib/ia/router";
+import { inferirDisponibilidadeAdulto } from "@/lib/conducao/continuidade";
+import { encaminhamentoRiscoAtual, perguntaSobreEmergenciaAtual } from "@/lib/ayla/estado-seguranca";
 import { gerarConversacional, MODELO_CONVERSA } from "@/lib/ia/provider";
 import { fronteiraAtravessada } from "@/lib/conducao/fronteiras";
 import { validateAntiCopy } from "@/lib/ia/validators";
@@ -36,23 +42,57 @@ imediato e não deve ser transformada em tarefa do plano. Não altere as proteç
 export async function gerarParaPlano(p: {
   db: SupabaseClient; auditoria: SupabaseClient; familyId: string; membro: MembroPlano;
   titulo: string; relato: string; plano?: PlanoV51; conversa?: { papel: "user" | "assistant"; texto: string }[];
+  texto?: string; planoId?: string; conversaId?: string; turnoId?: string; chamadaId?: string;
 }) {
+  if (p.plano && (p.plano.familyId !== p.familyId || p.plano.membroId !== p.membro.id)) throw new Error("Este plano pertence a outra família ou membro.");
+  const chat = p.conversa !== undefined;
+  const texto = chat ? p.texto?.trim() || [...(p.conversa ?? [])].reverse().find(m => m.papel === "user")?.texto || p.relato : p.relato;
+  const historico = chat && !p.texto && p.conversa?.at(-1)?.papel === "user" ? p.conversa.slice(0, -1) : p.conversa ?? [];
+  const riscoAberto = historico.filter(m => m.papel === "assistant").slice(-1).some(m => /Ligue (192|188)/.test(m.texto));
+  const cuidado = encaminhamentoRiscoAtual(texto, riscoAberto, p.membro.nome) ?? perguntaSobreEmergenciaAtual(texto, p.membro.nome);
+  if (cuidado) return { texto: cuidado, conteudo: null };
   const pedido = JSON.stringify({ assunto: p.titulo, relato_hoje: p.relato, cadastro_disponivel: p.membro.cadastro,
     respostas: p.plano?.respostas, sentimento_relatado: p.plano?.sentimento, bateria_relatada: p.plano?.bateria,
     funciona_relato: p.plano?.funciona, combinado: p.plano?.confirmado ? p.plano.combinado : undefined,
-    registros_confirmados: p.plano?.registros, conversa_deste_plano: p.conversa });
-  const contexto = await montarContextoDeSecoes(p.db, { familyId: p.familyId, membroAtipicoId: p.membro.id, pedido });
+    estrategia_escolhida: p.plano?.conteudo.estrategias.find(e=>e.id===p.plano?.estrategiaId),
+    estado_da_estrategia: p.plano?.estrategiaId ? p.plano.estados[p.plano.estrategiaId] : undefined,
+    registros_confirmados: p.plano?.registros });
+  const contexto = chat ? await (async () => {
+    const catalogo = await loadActiveSkills(p.db);
+    if (!catalogo.length) throw new Error("Não há skills ativas disponíveis para esta conversa.");
+    const skills = selecionarSkillsParaConversa(`${p.titulo}\n${texto}`, catalogo);
+    const ctx = await buildContext(p.db, { familyId: p.familyId, membroAtipicoId: p.membro.id, skills, relato: texto });
+    let energia = inferirDisponibilidadeAdulto({ mensagem: "", papelMensagem: "desconhecido" });
+    for (const fala of historico) if (fala.papel === "user") energia = inferirDisponibilidadeAdulto({ mensagem: fala.texto, papelMensagem: "familia", anterior: energia });
+    energia = inferirDisponibilidadeAdulto({ mensagem: texto, papelMensagem: "familia", anterior: energia });
+    return { ctx: { ...ctx, historico: historico.slice(-40).map(m => ({ papel: m.papel, conteudo: m.texto })), disponibilidadeAdulto: energia }, roteadas: skills.map(skill => ({ skill })) };
+  })() : await montarContextoDeSecoes(p.db, { familyId: p.familyId, membroAtipicoId: p.membro.id, pedido });
   if (contexto.ctx.membroFoco?.id !== p.membro.id) throw new Error("Não foi possível confirmar o membro no contexto da Ayla.");
-  const prompt = assemblePrompt({ skills: contexto.roteadas.map(r => r.skill), ctx: contexto.ctx, userInput: pedido, modo: { kind: "conversa" } });
-  const chat = p.conversa !== undefined;
+  const prompt = assemblePrompt({ skills: contexto.roteadas.map(r => r.skill), ctx: contexto.ctx, userInput: chat ? texto : pedido, modo: { kind: "conversa" } });
+  const contextoPlano = chat ? `<contexto_deste_plano>\nDados internos, somente se ajudarem no pedido atual. Não transformam escolha em tentativa ou eficácia. Não são uma pauta obrigatória.\n${pedido.replace(/</g,"\\u003c").replace(/>/g,"\\u003e")}\n</contexto_deste_plano>` : "";
+  const chamadaId = p.chamadaId ?? randomUUID();
   const r = await gerarConversacional({ provider: "openai", model: MODELO_CONVERSA.openai,
-    system: [...prompt.system.map(s => s.text), chat ? "Converse naturalmente sobre o plano informado. Não afirme que salvou, enviou, confirmou uma conquista ou ativou lembretes. Não invente fatos. Responda ao último turno, sem repetir toda a ficha." : FORMATO].join("\n\n"),
-    messages: prompt.messages, maxTokens: chat ? 2048 : 6000, cacheSystem: true, esforcoRaciocinio: "low" });
+    system: [...prompt.system.map(s => s.text), chat ? "Use o contexto do plano apenas se pertinente. Não afirme que salvou, enviou, confirmou uma conquista ou ativou lembretes. Responda à fala atual, sem repetir a ficha." : FORMATO, contextoPlano].filter(Boolean).join("\n\n"),
+    messages: prompt.messages, maxTokens: chat ? 2048 : 6000, cacheSystem: true, esforcoRaciocinio: "low" }).catch(async()=>{
+      await logEvent({kind:"plano_v51_geracao_sem_uso_confirmado",severity:"error",family_account_id:p.familyId,
+        message:"A chamada falhou sem devolver uso; custo desconhecido, não registrado como zero.",
+        payload:{plano_id:p.plano?.id??p.planoId??null,conversa_id:p.conversaId??null,turno_id:p.turnoId??null,chamada_id:chamadaId}});
+      throw new Error("A Ayla não conseguiu concluir esta resposta. Nenhuma resposta foi confirmada.");
+    });
+  const fronteira=fronteiraAtravessada(r.texto,contexto.ctx.membroFoco?.diagnosticoRegistrado??null);
+  const copia=validateAntiCopy(r.texto,contexto.ctx.boasPraticas);
+  let conteudo:ReturnType<typeof lerConteudoGerado>|null=null;
+  let rejeicao:string|null=!r.texto?.trim()?"vazia":fronteira?"fronteira":!copia.ok?"copia":null;
+  if(!chat&&!rejeicao){try{conteudo=lerConteudoGerado(r.texto);}catch{rejeicao="formato";}}
   // Registrar inclusive uma saída rejeitada. Nenhum relato ou telefone na telemetria.
   await logarUsoApi(p.auditoria, { family_account_id: p.familyId, provider: r.provider, model: r.model,
     feature: chat ? "plano_v51_conversa" : "plano_v51_conteudo", input_tokens: r.tokensIn, output_tokens: r.tokensOut,
-    meta: { origem: "web_v51", duracao_ms: r.ms, referencias: contexto.ctx.boasPraticas.map(b => b.id), aceita: !fronteiraAtravessada(r.texto, contexto.ctx.membroFoco?.diagnosticoRegistrado ?? null) } });
-  if (fronteiraAtravessada(r.texto, contexto.ctx.membroFoco?.diagnosticoRegistrado ?? null)) throw new Error("A orientação precisa ser revista antes de ser apresentada.");
-  if (!validateAntiCopy(r.texto, contexto.ctx.boasPraticas).ok) throw new Error("A orientação precisa ser reformulada para preservar a fonte.");
-  return chat ? { texto: r.texto, conteudo: null } : { texto: null, conteudo: lerConteudoGerado(r.texto) };
+    meta: { origem: "web_v51", plano_id: p.plano?.id ?? p.planoId ?? null, conversa_id: p.conversaId ?? null,
+      turno_id: p.turnoId ?? null, chamada_id: chamadaId, membro_atipico_id: p.membro.id,
+      cobertura_custo: chat ? "geracao_sem_classificador_adicional" : "geracao_apenas_roteador_legado_nao_incluido",
+      duracao_ms: r.ms, referencias: contexto.ctx.boasPraticas.map(b => b.id), aceita: !rejeicao, motivo_rejeicao:rejeicao } });
+  if(rejeicao==="fronteira")throw new Error("A orientação precisa ser revista antes de ser apresentada.");
+  if(rejeicao==="copia")throw new Error("A orientação precisa ser reformulada para preservar a fonte.");
+  if(rejeicao)throw new Error("A Ayla não devolveu um conteúdo válido para esta entrega.");
+  return chat ? { texto: r.texto, conteudo: null } : { texto: null, conteudo };
 }

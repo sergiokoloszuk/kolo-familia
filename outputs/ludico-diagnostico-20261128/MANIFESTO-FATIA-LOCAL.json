@@ -1,0 +1,67 @@
+{
+  "branch": "codex/dashboard-demo-20261201",
+  "head": "488d52f5bad3cff6861ce68370f44e6316c2218f",
+  "status": "LOCAL, PARCIAL; corrida entre tabelas aberta; sem integração ou produção",
+  "arquivos": [
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-cards.ts",
+      "sha256": "7361dc69c1c43e65b77cdd3b4df65fc27c298af3a7451a7627216e7f8389081b"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/gerar.ts",
+      "sha256": "66975056bb8f1811646c7e8a76693287370be088c0741e8beac0dde111a6ed7c"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/rotina-cards.test.ts",
+      "sha256": "d583a1384f00abcf4d42eddd2ae08eb8b00ffa26e61d074d158c2baf2e938be6"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ludico/gerar-persistencia.test.ts",
+      "sha256": "8dfbc03b148c9c44f96403846333a41e1b7efb375bec69dc2061352b1ef44c13"
+    }
+  ],
+  "execucoes": [
+    {
+      "arquivo": "BASELINE-TESTES-ANTIGOS.json",
+      "sha256": "a55b17283d8c91b50b80367318f9dc5e67862340ec614d676a782a280f0e395d",
+      "total": 11,
+      "passaram": 11,
+      "falharam": 0,
+      "pulados": 0
+    },
+    {
+      "arquivo": "BASELINE-CONTRATO-NOVO.json",
+      "sha256": "148a4029c7257c101bf72ae915a6cc42c4661f6262e8f303bf8d464764226881",
+      "total": 12,
+      "passaram": 2,
+      "falharam": 10,
+      "pulados": 0
+    },
+    {
+      "arquivo": "CONTRATO-NOVO-DEPOIS-V03.json",
+      "sha256": "ee7d9ca960561878f99da0dc06a523e9c9d4e5e29c3a9605acd3b3857546ceb3",
+      "total": 12,
+      "passaram": 12,
+      "falharam": 0,
+      "pulados": 0
+    },
+    {
+      "arquivo": "BACKEND-REGRESSAO-V03.json",
+      "sha256": "5dfd3b7b0c706d13f3a6607e3edcd2b817292a9ba2e2bbb0a0963e70d6c195bc",
+      "total": 33,
+      "passaram": 33,
+      "falharam": 0,
+      "pulados": 0
+    },
+    {
+      "arquivo": "CORRIDA-ENTRE-TABELAS-ABERTA-V02.json",
+      "sha256": "96e0bdeb1f8e74f06b83482fbec4e0101b0dff5aa8cde1085f2991de9527131f",
+      "total": 26,
+      "passaram": 25,
+      "falharam": 1,
+      "pulados": 0
+    }
+  ],
+  "fixtureOriginalSha256": "1e6c5dd230e952391f6a6f3312a555c7e83350c8d4b9295b945564df05aa3e92",
+  "fixtureValidaSha256": "d0ca72b70706337a67be18bdb9dc10489615f39ee17d48eb9aca54d5204bcbe6"
+}

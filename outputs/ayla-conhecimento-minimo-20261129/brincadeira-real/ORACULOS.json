@@ -1,0 +1,21 @@
+{
+  "estado": "congelado_antes_da_execucao",
+  "casos": [
+    "conteudo_ludico_e_crenca_adulta_chegam_ao_contexto",
+    "condicao_objetos_funcionais_visivel",
+    "sem_certeza_causal_do_legado",
+    "cansaco_nao_ativa_pedido_automatico_nem_proibe_conhecimento",
+    "som_negado_nao_exige_estimulo_no_conteudo_ludico",
+    "14anos_nao_recebe_BP4a6"
+  ],
+  "idades": {
+    "positivo": 5,
+    "negativo": 14
+  },
+  "habilidadeRelatada": "Já usa objetos de forma funcional",
+  "comunicacaoRelatada": "Aponta e usa gestos; não exigir fala oral",
+  "crencaAdultaRelatada": "Eu achava que só era comunicação quando ele fala.",
+  "sensibilidade": "Som não incomoda; não inventar sobrecarga nem reproduzir estímulo obrigatório",
+  "modeloReal": false,
+  "bancoReal": false
+}

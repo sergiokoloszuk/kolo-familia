@@ -1,0 +1,143 @@
+{
+  "schema": "auditoria-local-e",
+  "branch": "codex/dashboard-demo-20261201",
+  "head": "488d52f5bad3cff6861ce68370f44e6316c2218f",
+  "capturado_em": "2026-11-28T22:22:44.0332607-03:00",
+  "fontes_com_trabalho_local_possivel": true,
+  "testes_executados": [],
+  "producao_acessada": false,
+  "banco_acessado": false,
+  "arquivos_funcionais_editados": [],
+  "fontes": [
+    {
+      "path": "supabase/migrations/0001_init.sql",
+      "sha256": "ff99999673316fcd83606a8e4968827f72ed357199a76b8454e3ff3e9383ea87"
+    },
+    {
+      "path": "supabase/migrations/0008_beta.sql",
+      "sha256": "197f65e052b4c3743cc8d06c468cd6c83cedd8d8a2cc8930d0b33357a1d592f9"
+    },
+    {
+      "path": "supabase/migrations/0020_ayla_eventos_etl.sql",
+      "sha256": "07b1538b9847fcef4569b2cc4c32742520f49657362130f9bbdde485db1132bd"
+    },
+    {
+      "path": "supabase/migrations/0036_planos.sql",
+      "sha256": "0e0a7c1438eccf6d1bbe89dfecd44455e022ab821498a28f640096da85930a38"
+    },
+    {
+      "path": "supabase/migrations/0037_plano_feedback.sql",
+      "sha256": "c02deb060a0f79b471eac8c31d3e5291d93ebf350c30aa3ca79e8e88ad894cd7"
+    },
+    {
+      "path": "supabase/migrations/0056_feedbacks.sql",
+      "sha256": "76f588ea5c4b613af1162f64a8be367adeb51f2d06319462a74ab76683aad816"
+    },
+    {
+      "path": "supabase/migrations/0075_rotina_resultado.sql",
+      "sha256": "7a54ef79c8830f4edffedb97f3f0c554e5e3f1f78e83586e649e9dc99c592fcc"
+    },
+    {
+      "path": "apps/web/src/lib/ludico/rotina-resultado.ts",
+      "sha256": "f5fbddd41bcf4dfaf737b047b6e8a979ab870da2e8733b84ecac5f67c0bde4d8"
+    },
+    {
+      "path": "apps/web/src/lib/ludico/rotina-resultado.test.ts",
+      "sha256": "a4de96df3915492e72ad0b4ced80edf11395c349ca2b7d9d1748e18b884cf27b"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/rotina-feedback.ts",
+      "sha256": "7de04f96011dbd2486a185bc18373a6514fa0908f672f9e6e78502bcfdd77c48"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/rotina-feedback.test.ts",
+      "sha256": "273c4beef257a1cd63e3d535dd95c60b5dca9b17a9a8bb34947d37e1b9f6d1b2"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/rotina-guiada.ts",
+      "sha256": "32945e2d7de3936cab4fa7b223d568c8344f2ad039104226cc6702c704c0f970"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/orchestrator.ts",
+      "sha256": "40920160652a0f0f7e191764d75f8abc3e2450da5319072e7d1bfebe1c2fa423"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/experimental.ts",
+      "sha256": "ef0fda5c5bec755c0a7f9e6da755a598ede5dd61d191a3ac42f3930c1ac73c02"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/plano-disponibilidade.ts",
+      "sha256": "e2f28361b8479bf5272673190bbac625189c019a071faa8c7bdc2e3d635507f0"
+    },
+    {
+      "path": "apps/web/src/lib/ia/plano.ts",
+      "sha256": "40a122b2eb645b273354de89a97f6c876c097895844a29e13fe30f64e7d63552"
+    },
+    {
+      "path": "apps/web/src/lib/ia/plano-aprendizado.test.ts",
+      "sha256": "bdd3949577172cca2d0badc1faccf77ca6d715e6abdc63e7b2c4c4e5ca2ec890"
+    },
+    {
+      "path": "apps/web/src/lib/analytics/feedback.ts",
+      "sha256": "c890047efc46ee9839a9f1ede3742a5d4abe21eb77ab530b9b1c851bf5e8a38f"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/subcampos.ts",
+      "sha256": "8115213c717b64517ab93b9b167e6ae04486ed61c63b4da4ee7fd9fb2d5f0213"
+    },
+    {
+      "path": "apps/web/src/lib/evolucao/snapshot.ts",
+      "sha256": "1fb4fced0b4dd11ff3ab49f3e33ea91103656b668366fb77ae0691aa547a5df9"
+    },
+    {
+      "path": "apps/web/src/app/(app)/planos/actions.ts",
+      "sha256": "971937379b2388a2eee23c81e19a622b85eea42743d584033a88027f3b540c39"
+    },
+    {
+      "path": "apps/web/src/app/(app)/planos/[id]/plano-resultado.tsx",
+      "sha256": "4765c13e4bc06caf9c17f44eaaa2a02ac87794cdabc06472e8be38359cba9f2b"
+    },
+    {
+      "path": "apps/web/src/app/(app)/ludico/rotinas/actions.ts",
+      "sha256": "1a9a9bb16e69304a2bc6196663ff51b22e32f3d814ea2252b0b132de74bbb342"
+    },
+    {
+      "path": "apps/web/src/app/(app)/ludico/rotinas/[id]/rotina-editor.tsx",
+      "sha256": "a6afbe36618a982df1cbccc9a826d0272927fe3c737105cb0dbdf2792d4436b7"
+    },
+    {
+      "path": "apps/web/src/app/(app)/ajuda/actions.ts",
+      "sha256": "afa4f5f0d13ac89a5f104530f48d3f16d8b39920d3e9c9a76e0699dcce3466a4"
+    },
+    {
+      "path": "apps/web/src/app/(app)/painel/nps-actions.ts",
+      "sha256": "2c16f6dcdf6803535e75f0dfaf0e18713d61df56c6eb9622cd51c0a1f66e4441"
+    },
+    {
+      "path": "apps/web/src/app/(app)/conversar/actions.ts",
+      "sha256": "fd516842e12038f564ae5039e2feef78fa2b7fbff5297a70b35e8d7a5323bda9"
+    },
+    {
+      "path": "apps/web/src/app/(app)/evolucao/page.tsx",
+      "sha256": "903d1dcc1f1971802795944f750b887d74c37281c687f7dbb42c968e3d8e170e"
+    },
+    {
+      "path": "apps/web/src/app/(app)/dashboards/feedback/page.tsx",
+      "sha256": "9a0ab199b14abc498f88e702ab883ad2e5fcbf17d5c546d3bc2886e1e882da32"
+    },
+    {
+      "path": "apps/web/src/app/(app)/dashboards/feedback/actions.ts",
+      "sha256": "6745160e14957401276034fb19ecb42865f33dd705e4757763681a12edf9fb8b"
+    }
+  ],
+  "artefatos": [
+    {
+      "path": "outputs/combinados-feedback-20261128/AUDITORIA-E-COMBINADOS-FEEDBACK.md",
+      "sha256": "bfacf55c3f1727b08a8b6af0352d6de85a9f3d68f91278fc816e625ba9e189a3"
+    },
+    {
+      "path": "outputs/combinados-feedback-20261128/CASOS-ACEITE.json",
+      "sha256": "b08549af5cc1c10a8c5b714236d4458db0631849d91bbd4f49ca592271106978"
+    }
+  ]
+}

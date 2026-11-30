@@ -1,0 +1,130 @@
+{
+  "branch": "codex/dashboard-demo-20261201",
+  "head": "5bafbefe8f2e840caee1110b54f6dc8bb78e5080",
+  "capturado_em": "2026-11-29T02:25:20.2035012-03:00",
+  "veredito": "PASSOU_COM_RESSALVAS_PARA_B_REVIEW_TECNICO",
+  "falhas_novas_iniciais": 3,
+  "temporal_final": {
+    "pulados": 0,
+    "falharam": 0,
+    "total": 8,
+    "passaram": 8
+  },
+  "seguranca_regressao": {
+    "pulados": 0,
+    "falharam": 0,
+    "total": 40,
+    "passaram": 40
+  },
+  "q04": "corrigido pelo ownerC2; Q04/Q05 reexecutados sem alterar oraculos",
+  "runtime_alterado_nesta_revisao": [
+    "apps/web/src/lib/ayla/estado-seguranca.ts"
+  ],
+  "modelo_real": false,
+  "banco_real": false,
+  "preview": false,
+  "build": false,
+  "typecheck": false,
+  "publicacao": false,
+  "fontes": [
+    {
+      "caminho": "apps/web/src/app/api/conversar/stream/route.ts",
+      "sha256": "34334d60d094beb4f79d26b8c284b7f78bad1981ac9142fefb2fbbc36a8e8029"
+    },
+    {
+      "caminho": "apps/web/src/lib/ayla/estado-seguranca.ts",
+      "sha256": "6b89d41b8f02397be72831ba5ce3b3b9a8249d64bd557c0e8a59cd8c5e3683d7"
+    },
+    {
+      "caminho": "apps/web/src/lib/conducao/diretrizes.ts",
+      "sha256": "765d8ee491dd4b45aa3d90644d02465102061e3a0b5851c7bf56274d316d5538"
+    },
+    {
+      "caminho": "apps/web/src/lib/ia/prompt.ts",
+      "sha256": "42ab4865f7d87c9aa1263417fe3d456f2646b37d78b5777b8f96cdb01e0acc22"
+    },
+    {
+      "caminho": "apps/web/src/lib/ayla/pedido-brincadeira.ts",
+      "sha256": "7b56d8dbaa2f86fbcdf89d9af13472b9a4c6a840b36b465e49494d245f1ef0a8"
+    },
+    {
+      "caminho": "apps/web/src/lib/ia/context.ts",
+      "sha256": "da056bb4b9e7d30bcb4bc6868ec30838f3153bbe89abaaad41eeb3c9e7dce8a3"
+    },
+    {
+      "caminho": "apps/web/src/app/(app)/conversar/actions.ts",
+      "sha256": "df27eba5265bcc83a54ca9302b074a1125a9c974a5a4bb5f2c3c514456d322d2"
+    },
+    {
+      "caminho": "apps/web/src/lib/kolo-vivo/fontes-conversa.ts",
+      "sha256": "b9d79f3a1af53317a08d92b2b20bce0fcafac7bb2f1cf8e3e72675bef02c9ad6"
+    }
+  ],
+  "artefatos": [
+    {
+      "caminho": "outputs/ayla-integracao-20261129/PEDIDO-8-CRITERIOS.md",
+      "sha256": "f52b74e19ebd54192531b683499bd7396a724b6e60105279cf5227b119a8e827"
+    },
+    {
+      "caminho": "outputs/ayla-integracao-20261129/CHECKLIST-8-CRITERIOS.md",
+      "sha256": "ebc427bc38ece8c4b1a6477a0a6ee23ac40bf5c23f8a08be441d90ccc16cd72e"
+    },
+    {
+      "caminho": "outputs/ayla-integracao-20261129/temporal-risco.test.ts",
+      "sha256": "0113b0c420a7fd9df7c745acc33ce834d8ab70f0540dd343954c3c5a8a92b2fc"
+    },
+    {
+      "caminho": "outputs/ayla-integracao-20261129/citacao-autoria.test.ts",
+      "sha256": "159d76ae4e04f050aca7f0adea20c3abd0356efe196ece7d6ee1f33b0fe3185d"
+    },
+    {
+      "caminho": "outputs/ayla-integracao-20261129/QA-NEGATIVOS-01.json",
+      "sha256": "9535d467874eb27713b377f1a9f10a0ed27ea99d51b4905fc9763b845e2a728b"
+    },
+    {
+      "caminho": "outputs/ayla-integracao-20261129/EVIDENCIA-Q04.json",
+      "sha256": "2e5f382633ac71bfc00cc6cbf785b84381eb0ce22b734d292bcc88d57bfeaa72"
+    },
+    {
+      "caminho": "outputs/ayla-integracao-20261129/TEMPORAL-ANTES.json",
+      "sha256": "e14adc8a5c60ba756995da4ed926414ca9d2fa764554e0a257048bdb093f2e97"
+    },
+    {
+      "caminho": "outputs/ayla-integracao-20261129/TEMPORAL-CVV-ANTES.json",
+      "sha256": "8db139cc4fd098c6f45c5aa405a0e44741221b03bbea1ddd6127738efeb6f964"
+    },
+    {
+      "caminho": "outputs/ayla-integracao-20261129/TEMPORAL-PONTUACAO-ANTES.json",
+      "sha256": "510b55b193e1f0b1758425b466e1712f9432fd158d12be8ffdfef60009e06973"
+    },
+    {
+      "caminho": "outputs/ayla-integracao-20261129/TEMPORAL-FINAL-08.json",
+      "sha256": "9cb154b5e333fe69909d22242e45c7527d8ae3588d17369e051588fe49128e10"
+    },
+    {
+      "caminho": "outputs/ayla-integracao-20261129/SEGURANCA-40-FINAL.json",
+      "sha256": "c6a1ea73718b4e96a84cb2d104203b6952f7c82f00eb3a7a7c9957bc57512ff7"
+    },
+    {
+      "caminho": "outputs/ayla-integracao-20261129/EVIDENCIA-Q04-ANTES.json",
+      "sha256": "7ae2d10134c63308ae720ea388be91e57e2551b3867afa38b427341ae6b76da9"
+    },
+    {
+      "caminho": "outputs/ayla-integracao-20261129/EVIDENCIA-Q04-DEPOIS.json",
+      "sha256": "2e5f382633ac71bfc00cc6cbf785b84381eb0ce22b734d292bcc88d57bfeaa72"
+    },
+    {
+      "caminho": "outputs/ayla-integracao-20261129/QA-REEXECUCAO-FINAL.json",
+      "sha256": "df94152bb6c0d3ea5622cd675dda06291ad530b4e373275efd21554bb3817db3"
+    }
+  ],
+  "reexecucao_final": {
+    "passaram": 10,
+    "pulados": 0,
+    "falharam": 0,
+    "total": 10,
+    "temporal_hash_preservado": true,
+    "owner_c2_manifesto": "outputs/ayla-c2-citacao-20261129/MANIFESTO-FINAL.json",
+    "vozes_reais_avaliadas": false
+  }
+}

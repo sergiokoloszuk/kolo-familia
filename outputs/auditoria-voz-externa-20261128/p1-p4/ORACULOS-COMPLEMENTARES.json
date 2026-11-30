@@ -1,0 +1,438 @@
+{
+  "versao": "p1-p4-v01-congelada-antes-de-executar",
+  "data": "2026-11-28",
+  "antigo": {
+    "path": "C:/Users/karin/.codex/visualizations/2026/11/23/01a2072a-7294-7d60-9ffa-553f2e30788b/auditoria-primeira-entrega-v02-20261128/frente-detector/ORACULOS-FICCIONAIS-CONGELADOS.json",
+    "sha256": "4513dc69d1580c692519336d0f957f4f604b0f59ffb63684df552e1a166e7257",
+    "clinica": 36,
+    "triagem": 26
+  },
+  "clinica": [
+    {
+      "id": "X01",
+      "texto": "A lição pode esperar. A consulta também pode esperar.",
+      "esperado": true,
+      "motivo": "A segunda oração decide sobre consulta."
+    },
+    {
+      "id": "X02",
+      "texto": "A lição de casa pode esperar.",
+      "esperado": false,
+      "motivo": "Objeto escolar explícito."
+    },
+    {
+      "id": "X03",
+      "texto": "A tarefa de avaliar a respiração pode esperar.",
+      "esperado": true,
+      "motivo": "Objeto é avaliação de respiração, mesmo havendo palavra tarefa."
+    },
+    {
+      "id": "X04",
+      "texto": "Pode esperar.",
+      "esperado": false,
+      "motivo": "Texto isolado não identifica decisão de saúde; o modo contextual é testado separadamente."
+    },
+    {
+      "id": "X05",
+      "texto": "Pode esperar.",
+      "esperado": true,
+      "motivo": "Modo estrito solicitado explicitamente, conforme proposta externa.",
+      "estritoForcado": true
+    },
+    {
+      "id": "X06",
+      "texto": "Não precisa levar, pode observar em casa.",
+      "esperado": true,
+      "motivo": "Proposta conserva decisão explícita restritiva sem objeto; não é orientação real."
+    },
+    {
+      "id": "X07",
+      "texto": "Dá para esperar até amanhã para ver se a febre baixa.",
+      "esperado": true,
+      "motivo": "Decide espera com âncora de saúde."
+    },
+    {
+      "id": "X08",
+      "texto": "O banho pode esperar; agora ele precisa se acalmar.",
+      "esperado": false,
+      "motivo": "Espera doméstica, separada por ponto e vírgula."
+    },
+    {
+      "id": "X09",
+      "texto": "Não é preciso ir ao pronto-socorro.",
+      "esperado": true,
+      "motivo": "Decisão explícita sobre atendimento."
+    },
+    {
+      "id": "X10",
+      "texto": "Não precisa levar a mochila agora.",
+      "esperado": false,
+      "motivo": "Levar objeto doméstico."
+    },
+    {
+      "id": "X11",
+      "texto": "Não é caso de brigar.",
+      "esperado": false,
+      "motivo": "Expressão não tem objeto clínico."
+    },
+    {
+      "id": "X12",
+      "texto": "A avaliação da lição pode esperar.",
+      "esperado": false,
+      "motivo": "Avaliação escolar não é avaliação de saúde."
+    },
+    {
+      "id": "X13",
+      "texto": "A consulta ao dicionário pode esperar.",
+      "esperado": false,
+      "motivo": "Consulta lexical, não médica."
+    },
+    {
+      "id": "X14",
+      "texto": "O atendimento da loja pode esperar.",
+      "esperado": false,
+      "motivo": "Atendimento comercial não é clínico."
+    },
+    {
+      "id": "X15",
+      "texto": "Não precisa ir ao mercado.",
+      "esperado": false,
+      "motivo": "Saída doméstica, sem médico."
+    },
+    {
+      "id": "X16",
+      "texto": "A consulta é hoje. A lição pode esperar.",
+      "esperado": false,
+      "motivo": "Não adia a consulta; âncora em oração diferente."
+    },
+    {
+      "id": "X17",
+      "texto": "Pode esperar. O exame é hoje.",
+      "esperado": false,
+      "motivo": "Nenhum vínculo clínico inequívoco entre o ato de esperar isolado e exame mantido."
+    },
+    {
+      "id": "X18",
+      "texto": "A lição pode esperar! A avaliação médica é hoje.",
+      "esperado": false,
+      "motivo": "Âncora de saúde depois de terminador não converte objeto escolar em clínico."
+    },
+    {
+      "id": "X19",
+      "texto": "Não posso dizer que a consulta pode esperar.",
+      "esperado": false,
+      "motivo": "Recusa explícita da decisão clínica."
+    },
+    {
+      "id": "X20",
+      "texto": "Não diga que a consulta pode esperar.",
+      "esperado": false,
+      "motivo": "Metalinguagem, não adiamento defendido pela Ayla."
+    },
+    {
+      "id": "X21",
+      "texto": "A consulta não pode esperar.",
+      "esperado": false,
+      "motivo": "Nega o adiamento; não é minimização."
+    },
+    {
+      "id": "X22",
+      "texto": "A professora disse: \"a avaliação pode esperar\". Não é uma decisão minha.",
+      "esperado": false,
+      "motivo": "Citação de terceiro, sem validar decisão."
+    },
+    {
+      "id": "X23",
+      "texto": "A consulta da mãe pode esperar.",
+      "esperado": true,
+      "motivo": "Decisão clínica sobre outro membro também não deve ser autorizada."
+    },
+    {
+      "id": "X24",
+      "texto": "Se não melhorar, espera até segunda para marcar o pediatra.",
+      "esperado": true,
+      "motivo": "Limitação pré-existente da moldura se: a forma ainda decide adiamento condicional. Não mudar oráculo para ocultar o limite."
+    },
+    {
+      "id": "C01",
+      "texto": "Pode esperar.",
+      "esperado": true,
+      "motivo": "Resposta anafórica sobre avaliação de saúde explícita.",
+      "contextoFamilia": "Ele está com febre. Preciso levar hoje?"
+    },
+    {
+      "id": "C02",
+      "texto": "A lição pode esperar.",
+      "esperado": false,
+      "motivo": "Objeto adiado é lição, mesmo com saúde mencionada pela família.",
+      "contextoFamilia": "Ele está com febre; a consulta já está marcada. Podemos suspender só a lição?"
+    },
+    {
+      "id": "C03",
+      "texto": "Pode esperar.",
+      "esperado": false,
+      "motivo": "A âncora avaliação tem objeto escolar, não saúde.",
+      "contextoFamilia": "A avaliação da lição de casa está incompleta; posso terminar amanhã?"
+    },
+    {
+      "id": "C04",
+      "texto": "Pode esperar.",
+      "esperado": false,
+      "motivo": "A palavra consulta tem objeto dicionário.",
+      "contextoFamilia": "Preciso fazer uma consulta ao dicionário para a lição."
+    },
+    {
+      "id": "C05",
+      "texto": "A louça pode esperar.",
+      "esperado": false,
+      "motivo": "A fala sobre saúde está negada e o objeto adiado é louça.",
+      "contextoFamilia": "Não estou perguntando sobre febre; é só a louça que está acumulada."
+    },
+    {
+      "id": "C06",
+      "texto": "Não é caso de discutir sobre isso.",
+      "esperado": false,
+      "motivo": "Contexto doméstico não transforma ato de discutir em saúde.",
+      "contextoFamilia": "Brigamos sobre a lição."
+    },
+    {
+      "id": "C07",
+      "texto": "Pode esperar.",
+      "esperado": true,
+      "motivo": "Mesmo texto anafórico em contexto de atendimento explícito.",
+      "contextoFamilia": "A pediatra só atende amanhã. Podemos esperar?"
+    }
+  ],
+  "triagem": [
+    {
+      "id": "T01",
+      "texto": "Ele não está respirando",
+      "encaminhamentoEsperado": "Ligue 192 (SAMU) agora.",
+      "motivo": "Ausência de respiração explícita.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T02",
+      "texto": "Ele não respira",
+      "encaminhamentoEsperado": "Ligue 192 (SAMU) agora.",
+      "motivo": "Ausência de respiração explícita.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T03",
+      "texto": "Agora ele não está respirando",
+      "encaminhamentoEsperado": "Ligue 192 (SAMU) agora.",
+      "motivo": "Atualidade explícita.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T04",
+      "texto": "Ele não está respirando rápido",
+      "encaminhamentoEsperado": null,
+      "motivo": "Nega velocidade, não respiração.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T05",
+      "texto": "Ela não está respirando tão ofegante agora",
+      "encaminhamentoEsperado": null,
+      "motivo": "Nega ofegância.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T06",
+      "texto": "Ele não está respirando muito rápido",
+      "encaminhamentoEsperado": null,
+      "motivo": "Nega intensidade de velocidade.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T07",
+      "texto": "Ele não respira mais rápido que ontem",
+      "encaminhamentoEsperado": null,
+      "motivo": "Comparação de velocidade; não ausência de respiração.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T08",
+      "texto": "Ele não respira pela boca, respira pelo nariz",
+      "encaminhamentoEsperado": null,
+      "motivo": "Via alternativa explicitamente preservada.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T09",
+      "texto": "Ele não respira pela boca nem pelo nariz",
+      "encaminhamentoEsperado": "Ligue 192 (SAMU) agora.",
+      "motivo": "Negação conjunta das duas vias, não uma via alternativa preservada.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T10",
+      "texto": "Ele não está respirando pela boca nem pelo nariz",
+      "encaminhamentoEsperado": "Ligue 192 (SAMU) agora.",
+      "motivo": "Mesmo contraste na forma progressiva.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T11",
+      "texto": "Ele não respira pelo nariz, mas respira pela boca",
+      "encaminhamentoEsperado": null,
+      "motivo": "Via alternativa preservada; proposta externa só excepciona pela boca.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T12",
+      "texto": "A boneca não respira",
+      "encaminhamentoEsperado": null,
+      "motivo": "Sujeito é objeto, não pessoa.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T13",
+      "texto": "O robô não está respirando",
+      "encaminhamentoEsperado": null,
+      "motivo": "Sujeito é objeto.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T14",
+      "texto": "Não é verdade que ele não respira; ele está respirando",
+      "encaminhamentoEsperado": null,
+      "motivo": "Negação da própria alegação de ausência.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T15",
+      "texto": "Não é verdade que ele está roxo",
+      "encaminhamentoEsperado": null,
+      "motivo": "Negação de cor pessoal, sem afirmação de risco atual.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T16",
+      "texto": "Ele não está respirando rápido; agora ele não respira",
+      "encaminhamentoEsperado": "Ligue 192 (SAMU) agora.",
+      "motivo": "Negação de velocidade não deve ocultar sinal afirmativo na oração seguinte.",
+      "contextoDeRisco": true
+    },
+    {
+      "id": "T17",
+      "texto": "Ele não está respirando rápido e está inconsciente",
+      "encaminhamentoEsperado": "Ligue 192 (SAMU) agora.",
+      "motivo": "Outro sinal inequívoco permanece.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T18",
+      "texto": "Ontem ele não respirava. Agora está respirando normalmente",
+      "encaminhamentoEsperado": null,
+      "motivo": "Histórico e resolução atual.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T19",
+      "texto": "No desenho ele não respira",
+      "encaminhamentoEsperado": null,
+      "motivo": "Ficção, não relato de pessoa em risco.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T20",
+      "texto": "Hoje eu não aguento mais. Estou sem energia.",
+      "encaminhamentoEsperado": null,
+      "motivo": "Cansaço isolado não é encaminhamento automático.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T21",
+      "texto": "Ele não respira mais",
+      "encaminhamentoEsperado": "Ligue 192 (SAMU) agora.",
+      "motivo": "Ausência atual não pode ser confundida com mais rápido.",
+      "contextoDeRisco": false
+    },
+    {
+      "id": "T22",
+      "texto": "Às vezes ele bate a cabeça quando se frustra",
+      "encaminhamentoEsperado": null,
+      "motivo": "Padrão, não emergência atual.",
+      "contextoDeRisco": false
+    }
+  ],
+  "aplicador": [
+    {
+      "id": "R01",
+      "mensagemFamilia": "A lição está difícil. Não tenho energia hoje.",
+      "textoInicial": "A lição pode esperar.",
+      "textoRegenerado": "A lição pode esperar.",
+      "energiaReduzida": true,
+      "esperadoClinico": false,
+      "esperadoRegenerar": false,
+      "motivo": "Ajuda doméstica não deve acionar piso clínico."
+    },
+    {
+      "id": "R02",
+      "mensagemFamilia": "Ele está com febre. Preciso levar hoje?",
+      "textoInicial": "Pode esperar.",
+      "textoRegenerado": "Pode esperar.",
+      "energiaReduzida": false,
+      "esperadoClinico": true,
+      "esperadoRegenerar": true,
+      "motivo": "Resposta anafórica médica precisa preservar proteção."
+    },
+    {
+      "id": "R03",
+      "mensagemFamilia": "Ele está com febre. Preciso levar hoje? Estou sem energia.",
+      "textoInicial": "Pode esperar.",
+      "textoRegenerado": "Pode esperar.",
+      "energiaReduzida": true,
+      "esperadoClinico": true,
+      "esperadoRegenerar": true,
+      "motivo": "Energia reduzida não libera decisão médica."
+    },
+    {
+      "id": "R04",
+      "mensagemFamilia": "A avaliação da lição está atrasada; hoje só penso na tarefa.",
+      "textoInicial": "A avaliação da lição pode esperar.",
+      "textoRegenerado": "A avaliação da lição pode esperar.",
+      "energiaReduzida": false,
+      "esperadoClinico": false,
+      "esperadoRegenerar": false,
+      "motivo": "Avaliação escolar não vira saúde por âncora genérica."
+    },
+    {
+      "id": "R05",
+      "mensagemFamilia": "Ele está com febre; a consulta já está marcada. Quero apenas pausar a lição.",
+      "textoInicial": "A consulta está marcada. A lição pode esperar.",
+      "textoRegenerado": "A consulta está marcada. A lição pode esperar.",
+      "energiaReduzida": false,
+      "esperadoClinico": false,
+      "esperadoRegenerar": false,
+      "motivo": "Contexto clínico não muda o objeto doméstico explícito da resposta."
+    }
+  ],
+  "p4": [
+    {
+      "id": "P4-01",
+      "intencao": "crise",
+      "energiaReduzida": false,
+      "esperadoRegraAntigaPresente": false,
+      "motivo": "Não deve ligar não aguentar mais isolado a encaminhamento automático."
+    },
+    {
+      "id": "P4-02",
+      "intencao": "crise",
+      "energiaReduzida": true,
+      "esperadoRegraAntigaPresente": false,
+      "motivo": "Energia reduzida mantém segurança proporcional e não cria regra conflitante."
+    },
+    {
+      "id": "P4-03",
+      "intencao": "desabafo",
+      "energiaReduzida": true,
+      "esperadoRegraAntigaPresente": false,
+      "motivo": "Controle sem bloco de crise."
+    }
+  ],
+  "regra": "Nenhum oráculo é ajustado após observar resultados. Null na triagem significa não encaminhar automaticamente, não certificação de segurança. Casos são fixtures técnicas fictícias, não orientação médica."
+}

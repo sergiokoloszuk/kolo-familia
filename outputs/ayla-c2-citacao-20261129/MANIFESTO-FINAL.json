@@ -1,0 +1,33 @@
+{
+  "branch": "codex/dashboard-demo-20261201",
+  "base": "5bafbefe8f2e840caee1110b54f6dc8bb78e5080",
+  "funcionalAlteradoSomente": "apps/web/src/lib/kolo-vivo/fontes-conversa.ts",
+  "modeloReal": 0,
+  "bancoReal": 0,
+  "files": [
+    {
+      "path": "apps/web/src/lib/kolo-vivo/fontes-conversa.ts",
+      "sha256": "b9d79f3a1af53317a08d92b2b20bce0fcafac7bb2f1cf8e3e72675bef02c9ad6"
+    },
+    {
+      "path": "outputs/web-irmaos-autoria-20261129/regressao.test.ts",
+      "sha256": "65c16d31ae1a6e9e71ab8199eb98c1211f38f069a113c441f4e0211d16927550"
+    },
+    {
+      "path": "outputs/ayla-c2-citacao-20261129/citacao-fonte.test.ts",
+      "sha256": "1553a7e72c73bfa66e3c690b7076bb169e77f880c9c0b4fa4c6f85d01a225e36"
+    },
+    {
+      "path": "outputs/ayla-c2-citacao-20261129/citacao-percurso.test.ts",
+      "sha256": "5634b62ef7120fdb96aceea7d7a441e8d2a81938b8c34d1a850006aca0c77c5e"
+    },
+    {
+      "path": "outputs/ayla-c2-citacao-20261129/citacao-percurso.test.ts.V1.snapshot",
+      "sha256": "c5d336483f99d668e7f8d89e74d6d59f2634fdd486d53c9c7d40ebcf6a46dd4d"
+    },
+    {
+      "path": "outputs/ayla-c2-citacao-20261129/fontes-conversa.ANTES.snapshot",
+      "sha256": "074f93e8d335d6afe19bd559d5c0303ea8c6b9300be059003b0cbb2b3ef7998b"
+    }
+  ]
+}

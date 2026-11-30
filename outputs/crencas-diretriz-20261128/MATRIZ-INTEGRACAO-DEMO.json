@@ -1,0 +1,49 @@
+{
+  "base": "31ef2a2b15f5a23aab97839988639c6891f428bd",
+  "frente": "Preview dashboard/demo ja isolado",
+  "semAlteracoesEmOutrosWIPs": true,
+  "arquivos": [
+    {
+      "rel": "apps/web/src/lib/conhecimento/recuperar.ts",
+      "origem": "base identica; seis arquivos da voz nao copiados cegamente",
+      "shaAntes": "6ff661b2783a952471e28742124d212eef73d87291c9a9ed091813d1a7d21c81",
+      "shaDepois": "15a9c33d1ee46593fb883741f5382594302aea63a922368f449756269c97e027"
+    },
+    {
+      "rel": "apps/web/src/lib/conhecimento/fato.ts",
+      "origem": "base identica; seis arquivos da voz nao copiados cegamente",
+      "shaAntes": "068a5bc5f53ee01131a666a39e9d5bb8dcc1d2abf7da0e0ff2b54951f5a62696",
+      "shaDepois": "3f7dbc4e35b46d7b69d5f6027e551f61831afdd112451f77fd2839169e44f006"
+    },
+    {
+      "rel": "apps/web/src/lib/conhecimento/extrair.ts",
+      "origem": "base identica; seis arquivos da voz nao copiados cegamente",
+      "shaAntes": "687291cdd4ba0fdececb162487a98fc3fe2020ebd81982f5472b7d1407e447bb",
+      "shaDepois": "d6422426a62cb549950df0b4cff522f31ed7cf84aedd2807d4bb5f5575445828"
+    },
+    {
+      "rel": "apps/web/src/lib/conducao/diretrizes.ts",
+      "origem": "conciliado por ancoras; versao comercial da branch preservada",
+      "shaAntes": "291f465166858515114a95fa5c155535fee254fadc78a7598505fbebdc833d38",
+      "shaDepois": "5c448a9dcb1b6da483972a202823924b0f6a0a6cc935c382f92cf4368ad7b076"
+    },
+    {
+      "rel": "apps/web/src/lib/ayla/experimental.ts",
+      "origem": "conciliado por ancoras; versao comercial da branch preservada",
+      "shaAntes": "2b3c6c3edc86d0cafab0501ac7f37c91c510e522a905d4a4f9bf365fa61b1ad9",
+      "shaDepois": "ef0fda5c5bec755c0a7f9e6da755a598ede5dd61d191a3ac42f3930c1ac73c02"
+    },
+    {
+      "rel": "apps/web/src/lib/ia/prompt.ts",
+      "origem": "conciliado por ancoras; versao comercial da branch preservada",
+      "shaAntes": "a4b9fe2c556b27900ec71b8af1e411670f43bb6bf4c3fb837c43c74cfff0257e",
+      "shaDepois": "ca405213d98ffb57d7cc55377dcbc0c6dbbdd1ae02ec2c993e8275f65cb8c68a"
+    },
+    {
+      "rel": "apps/web/src/lib/conhecimento/recuperar.test.ts",
+      "origem": "oraculo atualizado por decisao de produto, regressao anterior preservada",
+      "shaAntes": "d1545b63c02b8d7ae80954ac0a132cdc0cd3746a21e388b98f13da1f9803a56a",
+      "shaDepois": "d8ea7998f8b91d8ed185b9f02dff080179a69545915e558f1cc992bd4a76733e"
+    }
+  ]
+}

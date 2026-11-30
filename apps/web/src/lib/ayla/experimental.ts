@@ -37,10 +37,10 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { idadeAnos } from "@/lib/idade";
-import { comRegraCrencas } from "@/lib/conducao/diretrizes";
+import { comRegraCrencas, nucleoConducao, ABERTURA_CONVERSA } from "@/lib/conducao/diretrizes";
 import { lerDisponibilidadeInbound, atualizarDisponibilidadeDoTurno, politicaDisponibilidadeInbound, dadosDisponibilidadeInbound, type DisponibilidadeInbound } from "./disponibilidade-inbound";
 import { gerarConversacional, MODELO_CONVERSA } from "@/lib/ia/provider";
-import { BLOCO_DNA } from "@/lib/conducao/dna-especialistas";
+import { loadActiveSkills, blocoIdentidadeSkills, selecionarSkillsParaConversa } from "@/lib/ia/router";
 import { apurarEstadoDoTurno, blocoDeEstado } from "@/lib/conducao/estado-do-turno";
 import { fronteiraAtravessada } from "@/lib/conducao/fronteiras";
 import {
@@ -312,8 +312,8 @@ export type TurnoExperimental = {
      * curta; não serve, sozinha, como guarda de desabafo.
      */
     natureza: NaturezaDoTurno;
-    /** `admin` = documento publicado; `fallback` = Core do código. */
-    coreOrigem: "admin" | "fallback";
+    /** `integrada` = mesma candidata da Web/demo; seleção explícita permite auditar a base. */
+    coreOrigem: "admin" | "fallback" | "integrada";
     coreVersao: number | null;
     /**
      * ⚠️ AS TRÊS CAMADAS DO ACERVO, SEPARADAS DE PROPÓSITO.
@@ -332,6 +332,13 @@ export type TurnoExperimental = {
      */
     bpRecuperadas: number;
     bpInjetadas: number;
+    bpRecuperadasIds?: string[];
+    bpInjetadasIds?: string[];
+    bpConsultaEstado?: "suprimida_pos_trial" | "sem_skills" | "encontradas" | "vazio" | "erro";
+    catalogoSkillsEstado?: "suprimido_pos_trial" | "disponivel" | "vazio" | "erro";
+    skillsSelecionadas?: string[];
+    consultasCatalogoSkills?: number;
+    msCatalogoSkills?: number;
     bpChars: number;
     msBp: number;
     /** O dia do teste que a Ayla enxergava neste turno — null fora da jornada. */
@@ -479,6 +486,8 @@ type ContextoDoTurno = {
    * está lido para montar `<conversa_recente>`.
    */
   jaHouveOrientacao: boolean;
+  /** Abertura depende de qualquer resposta anterior, não do seu tamanho. */
+  haRespostaAnterior: boolean;
   /**
    * ONDE O TEMPO DE `montarContexto` FOI GASTO — 26/08/2026.
    *
@@ -875,6 +884,9 @@ async function montarContexto(
         ? idadeAnos(lista.find((x) => x.id === emFoco[0]?.id)?.data_nascimento ?? null)
         : null,
     jaHouveOrientacao,
+    haRespostaAnterior: ((falas ?? []) as Fala[]).some(
+      (fala) => fala.direcao === "outbound" && Boolean(fala.texto?.trim()),
+    ) || simulados.some((fala) => fala.quem === "ayla" && Boolean(fala.texto?.trim())),
     msOndas: { onda1: msOnda1, foco: msFoco, onda3: msOnda3 },
   };
 }
@@ -1041,6 +1053,17 @@ export async function responderExperimental(
       );
     };
     const tBp = Date.now();
+    // A mesma identidade da Web/demo, lida uma vez em paralelo ao contexto.
+    // Falha de catálogo não troca o núcleo integrado nem fabrica um catálogo.
+    const catalogoP = posTrial
+      ? Promise.resolve({ skills: [], estado: "suprimido_pos_trial" as const })
+      : cron("catalogo_skills", loadActiveSkills(supabase))
+        .then((skills) => ({ skills, estado: skills.length ? "disponivel" as const : "vazio" as const }))
+        .catch(() => ({ skills: [], estado: "erro" as const }));
+    const skillsSelecionadasP = catalogoP.then(({ skills }) =>
+      selecionarSkillsParaConversa(params.mensagem, skills, skillsDoTurno));
+    let bpConsultaEstado: NonNullable<TurnoExperimental["metrica"]["bpConsultaEstado"]> =
+      posTrial ? "suprimida_pos_trial" : "sem_skills";
     // ⚠️ A JORNADA ENTRA AQUI, NO MESMO `Promise.all` — 15/08/2026. Duas
     // consultas (estado + evidências) que não dependem de nada acima e não
     // acrescentam espera ao turno, porque correm ao lado do contexto e do Core.
@@ -1091,21 +1114,30 @@ export async function responderExperimental(
       if (params.identidadeInboundNaoConfirmada) ctx.disponibilidade.indisponivel = true;
       if (ctx.disponibilidade.indisponivel) params.onDisponibilidadeIndisponivel?.();
     });
-    const [ctxTurno, core, bps, estadoTrial, evidencias, docTrial, fatosComerciais] = await Promise.all([
+    const [ctxTurno, core, bps, estadoTrial, evidencias, docTrial, fatosComerciais, catalogo, skillsSelecionadas] = await Promise.all([
       ctxP,
-      cron("core", resolverDocumento(supabase, "core", params.rascunhoCore ?? null)),
-      skillsDoTurno.length
-        ? cron("bp", ctxP.then((ctx) => recuperarBoasPraticas({
+      cron("core", params.rascunhoCore
+        ? resolverDocumento(supabase, "core", params.rascunhoCore)
+        : Promise.resolve({ conteudo: nucleoConducao(), origem: "integrada" as const, versao: null })),
+      posTrial ? Promise.resolve([]) : cron("bp", Promise.all([ctxP, skillsSelecionadasP]).then(async ([ctx, skills]) => {
+          if (!skills.length) return [];
+          bpConsultaEstado = "vazio";
+          const consulta = { falhou: false };
+          const recuperadas = await recuperarBoasPraticas({
             supabase,
-            skills: skillsDoTurno,
+            skills: skills.map((s) => s.name),
+            tags: skills.flatMap((s) => s.knowledge_tags),
             // O relato liga o ranking por aderência — sem ele, o corte é
             // sempre o mesmo trio para qualquer mensagem da mesma skill.
             relato: params.mensagem,
             // A IDADE DA CRIANÇA EM FOCO. Ver o bloco acima (PEND-163).
             idade: ctx.idadeFoco,
             limite: 2,
-          }))).catch(() => [])
-        : Promise.resolve([]),
+            aoFalhar: () => { consulta.falhou = true; },
+          });
+          bpConsultaEstado = consulta.falhou ? "erro" : recuperadas.length ? "encontradas" : "vazio";
+          return recuperadas;
+        })).catch(() => { bpConsultaEstado = "erro"; return []; }),
       semJornada
         ? Promise.resolve(null)
         : cron("trial_estado", lerEstadoTrial(supabase, params.familyId)),
@@ -1120,6 +1152,8 @@ export async function responderExperimental(
       // faz isso é `lerEstadoTrial` e o código das proativas.
       semJornada ? Promise.resolve(null) : cron("trial_doc", resolverDocumento(supabase, "trial")),
       fatosComerciaisParaFamilia(supabase, params.familyId),
+      catalogoP,
+      skillsSelecionadasP,
     ]);
     // ⚠️ `msParalelo` CARREGA O SIGNIFICADO ANTIGO de `msBp` — o bloco inteiro —
     // para que a série histórica continue comparável. `msBp` passa a ser o que
@@ -1150,6 +1184,7 @@ export async function responderExperimental(
         ),
     );
     const repertorio = blocoBoasPraticas(bps);
+    const identidadeSkills = blocoIdentidadeSkills(skillsSelecionadas);
 
     // ── DISCIPLINA DE CANAL (PEND-145, 24/08/2026) ────────────────────────
     //
@@ -1291,6 +1326,7 @@ export async function responderExperimental(
             A_CRIANCA_ANTES_DO_ROTULO,
           ]
         : []),
+      ctxTurno.haRespostaAnterior ? "" : ABERTURA_CONVERSA,
       // ⚠️ POR ÚLTIMO DENTRO DO ÚLTIMO BLOCO, e precisa ser verdade: esta é a
       // única instrução que PREVALECE sobre o resto do prompt — que é inteiro
       // escrito em português. Se vier antes, compete com o exemplo, e o exemplo
@@ -1368,38 +1404,9 @@ export async function responderExperimental(
         bloco,
         jornada,
         conducaoTrial,
-        /**
-         * ⚠️ O DNA DOS ESPECIALISTAS — PEND-207, 14/09/2026.
-         *
-         * Entre o contexto e o repertório, e é a posição exata em que a arena
-         * de valor o mediu. O Core diz COMO pensar; o contexto diz SOBRE QUEM;
-         * este bloco diz como transformar as duas coisas numa resposta que
-         * serve — e por isso não pode ficar depois do material de consulta.
-         *
-         * ⚠️ DE ONDE ELE VEIO. `specialist_prompt_templates` tem 14
-         * especialistas, e `lib/ia/prompt.ts` injeta o Objetivo/Tom/Escopo/
-         * Limites deles no prompt da WEB há muito tempo. Este caminho, que
-         * atende TODAS as famílias no WhatsApp desde 17/08, nunca recebeu nada
-         * disso: `catalogo-skills.ts` lê da mesma tabela só `name` e
-         * `routing_keywords`, para classificar. A inteligência existia e
-         * alcançava o canal menor.
-         *
-         * ⚠️ MEDIDO, NÃO SUPOSTO. Arena de 6 braços, 270 gerações, 270
-         * julgamentos cegos por modelo diferente do gerador. Taxa de resposta
-         * de ALTO VALOR: 4% sem o bloco, 24% com ele. Obviedade 62% → 29%; uso
-         * do Perfil 36% → 62%; perseveração de segurança no multiturno 11% →
-         * 0%. Venceu em 3 de 3 rodadas e em 10 de 10 tipos de caso.
-         *
-         * ⚠️ E A PÓS E AS BOAS PRÁTICAS FICARAM DE FORA PORQUE NÃO GANHARAM:
-         * +Pós isolada fez 2%, +BP isolada 2%, e as três juntas 11% — 13 pontos
-         * ABAIXO do DNA sozinho. O ganho inteiro está nesta string.
-         *
-         * ⚠️ FORA DO PÓS-TRIAL, e isso é limite do que foi medido: naquele modo
-         * o objetivo da conversa é outro (condução comercial, sem repertório) e
-         * a arena não o testou. Injetar aqui uma instrução de entrega mudaria
-         * uma conversa que ninguém mediu.
-         */
-        posTrial ? "" : BLOCO_DNA,
+        // Identidade real, no mesmo lugar do bloco antigo, sem duplicar DNA.
+        // A comparação editorial histórica (PEND-207) não homologa esta troca.
+        posTrial ? "" : identidadeSkills,
         posTrial ? "" : REGRA_BRINCADEIRA_SE_SURGIR,
         repertorio,
         !posTrial && !params.entregarHistoriaNoWhatsapp && !params.prepararObjetivosHistoria &&
@@ -1678,7 +1685,7 @@ export async function responderExperimental(
        */
       campoInvestigado,
       metrica: {
-        consultasBanco: consultas,
+        consultasBanco: consultas + (posTrial ? 0 : 1),
         chamadasLLM: 1,
         tokensEntrada: r.tokensIn,
         tokensSaida: r.tokensOut,
@@ -1698,6 +1705,13 @@ export async function responderExperimental(
         // Injetadas ≠ recuperadas: se o bloco vier vazio, nada chegou ao
         // modelo por mais que a consulta tenha devolvido linhas.
         bpInjetadas: repertorio ? bps.length : 0,
+        bpRecuperadasIds: bps.map((bp) => bp.id),
+        bpInjetadasIds: repertorio ? bps.map((bp) => bp.id) : [],
+        bpConsultaEstado,
+        catalogoSkillsEstado: catalogo.estado,
+        skillsSelecionadas: skillsSelecionadas.map((s) => s.name),
+        consultasCatalogoSkills: posTrial ? 0 : 1,
+        msCatalogoSkills: marcas.catalogo_skills ?? 0,
         bpChars: repertorio.length,
         msBp,
         // ⚠️ O RASTRO DA JORNADA. Sem isto não dá para saber, depois, que dia a

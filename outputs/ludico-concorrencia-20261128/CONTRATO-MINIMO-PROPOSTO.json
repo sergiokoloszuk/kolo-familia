@@ -1,0 +1,52 @@
+{
+  "status": "PROPOSTA; não implementada, não aplicada e não existente nas migrações auditadas",
+  "nome_sugerido": "persistir_cartao_rotina_v1",
+  "escopo": "uma operação transacional para conferir a geração e gravar a tarefa na mesma transação; sem nova tabela, fila ou recuperador",
+  "entrada": {
+    "rotina_id": "uuid",
+    "family_account_id": "uuid, resolvido pelo servidor autenticado",
+    "membro_atipico_id": "uuid ou null; deve coincidir com a rotina, com vínculo de família conferido",
+    "versao_geracao": "timestamptz esperado, atualmente obtido de rotinas.updated_at",
+    "tarefa_id": "uuid",
+    "snapshot_esperado": {
+      "texto": "string",
+      "cena": "string ou null",
+      "nome_tematico": "string ou null",
+      "imagem_url": "string ou null"
+    },
+    "patch": "somente cena, nome_tematico e imagem_url; rejeitar outras chaves; não apagar nem substituir imagem pronta"
+  },
+  "retorno": {
+    "estado": ["salvo", "ja_salvo", "geracao_obsoleta", "tarefa_divergente", "alvo_invalido"],
+    "gravou": "boolean",
+    "versao_confirmada": "timestamptz ou null; não adotar versão nova para aceitar callback antigo"
+  },
+  "passos_atomicos_propostos": [
+    "Bloquear a linha da rotina e conferir ID, família, membro, cards_status=gerando e versão esperada.",
+    "Conferir o vínculo do membro não nulo com a mesma família, mantendo o vínculo estável durante a operação.",
+    "Bloquear a tarefa por ID e rotina; conferir snapshot com comparação que distingue null de string.",
+    "Se a mesma imagem já foi salva pela mesma geração e os outros dados conferem, retornar ja_salvo sem outra escrita.",
+    "Validar a lista fechada do patch e o path de imagem da própria família; não trocar a rotina ou a criança da tarefa.",
+    "Aplicar o patch e confirmar a linha resultante antes de concluir a transação.",
+    "Em divergência ou erro, não modificar tarefa nem estado de uma geração nova."
+  ],
+  "seguranca_proposta": {
+    "execucao": "server-side, privilégio mínimo, sem conceder acesso padrão a PUBLIC/anon",
+    "service_role": "se for o único chamador existente, restringir a execução a esse papel e manter verificações explícitas, pois ele contorna RLS",
+    "assinatura_de_imagem": "fora da transação; não fazer rede ou gerar imagem dentro do banco",
+    "dados_em_erro": "estado e motivo limitado; sem prompt, imagem, nome, telefone ou credencial"
+  },
+  "nao_faz": [
+    "Não gera imagens nem textos.",
+    "Não lê chaves ou env.",
+    "Não reabre geração nova nem muda sua versão para fazer um callback antigo caber.",
+    "Não substitui a prova de objeto no Storage e URL assinada.",
+    "Não torna automaticamente atômicas a finalização global e todas as portas de edição; essas fronteiras precisam de testes próprios."
+  ],
+  "pendencias_de_aceite": [
+    "Executar com duas conexões Postgres controladas, após autorização específica; não executado nesta missão.",
+    "Provar que toda nova reserva produz revisão distinta; updated_at é um timestamp, não um UUID de geração.",
+    "Se houver colisão/ABA de revisão, não homologar o token temporal: propor identidade de geração própria em etapa separada.",
+    "Revisar ordem única dos locks e tratamento de deadlock/rollback, sem fallback para a escrita antiga vulnerável."
+  ]
+}

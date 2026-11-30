@@ -1,4 +1,4 @@
-import { ALERTA_ORCAMENTO, agruparCustos, diaBrasilia, lerChamadas, primeiroDiaMesBR } from "@/lib/analytics/uso-custos-admin";
+import { ALERTA_ORCAMENTO, agruparCustos, completarAtividadesMes, deltaValidacao, diaBrasilia, lerChamadas, primeiroDiaMesBR } from "@/lib/analytics/uso-custos-admin";
 import { revalidatePath } from "next/cache";
 import { Eyebrow } from "@/components/brand/eyebrow";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -49,11 +49,11 @@ export default async function UsoApiPage() {
 
   // Carrega tudo em paralelo
   const [
-    { data: snapshotsMes },
-    { data: snapshots7d },
-    { data: budgets },
+    { data: snapshotsMes, error: erroSnapshotsMes },
+    { data: snapshots7d, error: erroSnapshots7d },
+    { data: budgets, error: erroBudgets },
     chamadas,
-    { count: familiasTotal },
+    { count: familiasTotal, error: erroFamilias },
   ] = await Promise.all([
     admin
       .from("api_provider_snapshots")
@@ -77,7 +77,8 @@ export default async function UsoApiPage() {
 
   const callsTrintaDias = chamadas.filter(c => Date.parse(c.created_at) >= trintaDiasAtras.getTime());
   const mes = diaBrasilia(agora).slice(0, 7);
-  const grupos = agruparCustos(chamadas, mes, process.env.VERCEL_ENV === "preview");
+  const preview = process.env.VERCEL_ENV === "preview";
+  const grupos = completarAtividadesMes(agruparCustos(chamadas, mes, preview), mes);
 
   // Resumo por provider — gasto MTD + nosso (api_calls MTD) + budget
   const resumoProvider = new Map<
@@ -162,7 +163,7 @@ export default async function UsoApiPage() {
     const k = `${s.provider}:${s.date}`;
     const nosso = nossoPorDiaProvider.get(k) ?? 0;
     const provider = Number(s.gasto_usd ?? 0);
-    const delta = provider === 0 ? 0 : ((nosso - provider) / provider) * 100;
+    const delta = deltaValidacao(nosso, provider);
     return {
       provider: s.provider as ProviderKey,
       date: s.date as string,
@@ -184,13 +185,18 @@ export default async function UsoApiPage() {
           entre o snapshot do provider e nossa instrumentação.
         </p>
       </header>
+      {(erroSnapshotsMes || erroSnapshots7d || erroBudgets || erroFamilias) && <p role="alert" className="rounded-xl border p-3 text-sm">Não foi possível consultar {[
+        erroSnapshotsMes || erroSnapshots7d ? "leituras dos provedores" : null,
+        erroBudgets ? "orçamentos" : null, erroFamilias ? "total de famílias" : null,
+      ].filter(Boolean).join(", ")}. Valores indisponíveis não representam zero.</p>}
 
       {/* Cards de saldo por provider */}
       <section className="grid gap-4 md:grid-cols-2">
         {PROVIDERS.map((p) => {
           const r = resumoProvider.get(p.key)!;
-          const restante = Math.max(0, r.budgetMes - r.gastoProviderMtd);
-          const pct = r.budgetMes > 0 ? Math.min(100, (r.gastoProviderMtd / r.budgetMes) * 100) : 0;
+          const gastoReferencia = Math.max(r.gastoProviderMtd, r.gastoNossoMtd);
+          const restante = Math.max(0, r.budgetMes - gastoReferencia);
+          const pct = r.budgetMes > 0 ? Math.min(100, (gastoReferencia / r.budgetMes) * 100) : 0;
           const sinalBudget = r.budgetMes === 0;
           return (
             <Card key={p.key} className="rounded-3xl">
@@ -212,7 +218,7 @@ export default async function UsoApiPage() {
                 )}
                 {sinalBudget ? (
                   <p className="text-xs text-muted-foreground">
-                    Sem orçamento mensal cadastrado — use o formulário abaixo.
+                    {erroBudgets ? "Orçamento indisponível por erro de consulta." : "Sem orçamento cadastrado — use o formulário abaixo."}
                   </p>
                 ) : (
                   <div className="space-y-1.5">
@@ -224,7 +230,7 @@ export default async function UsoApiPage() {
                       />
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      Orçamento {fmtUSD(r.budgetMes)} · restam {fmtUSD(restante)} ({(100 - pct).toFixed(0)}%)
+                      Orçamento {fmtUSD(r.budgetMes)} · restam até {fmtUSD(restante)} ({(100 - pct).toFixed(0)}%). Referência: maior gasto entre leitura do provedor e chamadas registradas; não é saldo de créditos do provedor.
                     </p>
                   </div>
                 )}
@@ -235,7 +241,7 @@ export default async function UsoApiPage() {
       </section>
 
       <Card><CardHeader><CardTitle>Tokens e custo por atividade e canal</CardTitle>
-        <CardDescription>Mês corrente e detalhe diário em Brasília. Valores estimados a partir das chamadas registradas. Chamadas sem marca de ambiente ficam separadas. Sem registro de demo, o custo dela ainda não está medido.</CardDescription>
+        <CardDescription>Mês corrente e detalhe diário em Brasília. Valores estimados pelas chamadas registradas, não pela conclusão de recursos. Zero significa sem chamadas registradas, não uso gratuito comprovado. Origem vem do registro, não do ambiente desta tela. Metadados ausentes ficam como Origem sem confirmação.</CardDescription>
       </CardHeader><CardContent>
         {["Mês", "Dias"].map(nivel => <details key={nivel} open={nivel === "Mês"}><summary className="cursor-pointer py-2 font-semibold">{nivel}</summary>
           {grupos.length === 0 ? <p>Sem chamadas registradas neste mês.</p> : <div className="overflow-auto"><table className="w-full text-left text-sm">
@@ -250,13 +256,13 @@ export default async function UsoApiPage() {
         <CardHeader>
           <CardTitle className="text-base">Custo médio por família — últimos 30 dias</CardTitle>
           <CardDescription>
-            {nFamiliasAtivas} famílias ativas no período · {familiasTotal ?? 0} totais cadastradas
+            {nFamiliasAtivas} famílias com chamadas de API no período · {erroFamilias ? "total indisponível" : `${familiasTotal ?? 0} totais cadastradas`}
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="font-heading text-3xl text-foreground">{fmtUSDCompact(mediaPorFamilia)}</div>
+          <div className="font-heading text-3xl text-foreground">{nFamiliasAtivas ? fmtUSDCompact(mediaPorFamilia) : "Sem chamadas atribuídas a famílias"}</div>
           <p className="mt-1 text-xs text-muted-foreground">
-            Total gasto 30d: {fmtUSD(totalGasto30d)} ÷ {nFamiliasAtivas || 1} famílias ativas
+            Total atribuído 30d: {fmtUSD(totalGasto30d)}{nFamiliasAtivas ? ` ÷ ${nFamiliasAtivas} famílias com chamadas` : ". Média não calculada sem denominador."}
           </p>
         </CardContent>
       </Card>
@@ -328,13 +334,13 @@ export default async function UsoApiPage() {
             Validação cruzada — snapshot do provider vs nossa soma (7d)
           </CardTitle>
           <CardDescription>
-            Δ próximo de zero significa instrumentação cobrindo bem. Divergência grande sinaliza call site não-logado ou preço desatualizado.
+            Compara totais diários em UTC do provedor com api_calls. Não valida a qualidade das respostas nem prova cobertura completa: escopo da conta, preço e período podem diferir. As demais tabelas usam Brasília.
           </CardDescription>
         </CardHeader>
         <CardContent>
           {linhasValidacao.length === 0 ? (
             <p className="text-sm text-muted-foreground">
-              Sem snapshots disponíveis. Configure ANTHROPIC_ADMIN_API_KEY / OPENAI_ADMIN_API_KEY no Vercel pra ativar o cron diário.
+              {erroSnapshots7d ? "Leituras do provedor indisponíveis por erro de consulta." : preview ? "Sem leituras dos provedores neste banco de prévia; a validação cruzada ainda não pode ser feita. api_calls continua mostrando o custo registrado neste ambiente." : "Sem leituras dos provedores no período; validação cruzada ainda não disponível. As chamadas registradas aparecem nas demais tabelas."}
             </p>
           ) : (
             <table className="w-full text-sm">
@@ -349,7 +355,7 @@ export default async function UsoApiPage() {
               </thead>
               <tbody>
                 {linhasValidacao.map((l) => {
-                  const ok = Math.abs(l.delta_pct) < 5;
+                  const ok = l.delta_pct !== null && Math.abs(l.delta_pct) < 5;
                   return (
                     <tr key={`${l.provider}-${l.date}`} className="border-b border-kolo-linha/40">
                       <td className="py-2 capitalize">{l.provider}</td>
@@ -358,8 +364,7 @@ export default async function UsoApiPage() {
                       <td className="py-2 text-right tabular-nums">{fmtUSDCompact(l.nosso_usd)}</td>
                       <td className="py-2 text-right tabular-nums">
                         <Badge variant={ok ? "secondary" : "destructive"}>
-                          {l.delta_pct > 0 ? "+" : ""}
-                          {l.delta_pct.toFixed(1)}%
+                          {l.delta_pct === null ? "Sem base para %" : `${l.delta_pct > 0 ? "+" : ""}${l.delta_pct.toFixed(1)}%`}
                         </Badge>
                       </td>
                     </tr>
@@ -376,7 +381,7 @@ export default async function UsoApiPage() {
         <CardHeader>
           <CardTitle className="text-base">Orçamento mensal</CardTitle>
           <CardDescription>
-            Define o teto pra cálculo de "saldo restante". Aplica no mês corrente ({inicioMes.toLocaleDateString("pt-BR", { month: "long", year: "numeric" })}).
+            Define o teto para a estimativa de orçamento restante. Aplica no mês corrente ({inicioMes.toLocaleDateString("pt-BR", { month: "long", year: "numeric" })}).
           </CardDescription>
         </CardHeader>
         <CardContent>

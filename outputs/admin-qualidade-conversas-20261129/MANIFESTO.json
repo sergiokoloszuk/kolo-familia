@@ -1,0 +1,40 @@
+{
+  "branch": "codex/dashboard-demo-20261201",
+  "headObservado": "240ac2ecc33bc313b6e22fb4d2c241e600a82f29",
+  "escopo": "SOMENTE OUTPUTS",
+  "testes": "13/13",
+  "fixtures": 9,
+  "canais": [
+    "Web",
+    "WhatsApp oficial",
+    "Demo"
+  ],
+  "provasReais": 0,
+  "arquivos": [
+    {
+      "path": "prova-local.mjs",
+      "sha256": "62f1d09798fd43ecd64aac60d3874443ad1b9855cfe0bc7a2d0bb9672b8af898",
+      "bytes": 12751
+    },
+    {
+      "path": "RESULTADO-SINTETICO.json",
+      "sha256": "3fcb21a50ac91384d4b01617ffe4b78b02a88c4dce245fb5c7027a7a794af378",
+      "bytes": 38494
+    },
+    {
+      "path": "MAPA-SINTETICO.md",
+      "sha256": "b00e81987a8a7c58647592cfaa2b82dc9c3f12f55ffed1ab4d4ce52eff185782",
+      "bytes": 2416
+    },
+    {
+      "path": "RELATORIO.md",
+      "sha256": "46c7c4918ba9bdc1cc43d3e688ce1d6c308c095c14b935d00b24fa280cc5305f",
+      "bytes": 9838
+    },
+    {
+      "path": "EXECUCAO-FINAL.log",
+      "sha256": "c42f5c14254cdc5f67e7363c9d276f1e03a8458b61dd7eab2625558bd67e5bb8",
+      "bytes": 130
+    }
+  ]
+}

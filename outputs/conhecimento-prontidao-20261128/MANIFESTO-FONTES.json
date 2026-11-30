@@ -1,0 +1,137 @@
+[
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\data\\import\\pacote-ayla-v01\\PACOTE-RECEBIDO.json",
+    "bytes": 159825,
+    "sha256": "5ba282bf45c242026618ac3a355d15f0db9c4c55de941e849984d1658486f410"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\data\\import\\pacote-ayla-v01\\BASELINE-BPS.json",
+    "bytes": 800892,
+    "sha256": "2527f1306110180492c5e47f1e68e0f35e614d8d0eefdf90ea3a608c2dcb4f85"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\data\\import\\pacote-ayla-v01\\CANDIDATA-BPS.json",
+    "bytes": 118566,
+    "sha256": "dda7592a6a5f66df7a3ea6ffe036c57c9a529e4f05a8379a582092b09126eecd"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\data\\import\\pacote-ayla-v01\\MAPEAMENTO-78.json",
+    "bytes": 26548,
+    "sha256": "1eeee0823ab3671fc8f759ef75a28f6702406e973d17aa33ce4bd7f952daedb4"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\data\\import\\pacote-ayla-v01\\PROVENIENCIA-INTERNA.json",
+    "bytes": 131104,
+    "sha256": "d6ee8a59e1cb3bd7697006befc4b175e26d34a9679cbf3fe352c58978dcfa541"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\data\\import\\pacote-ayla-v01\\CATALOGO-SNAPSHOT.json",
+    "bytes": 5407,
+    "sha256": "450800f6151bfce6b63f822a5f7e78ebb76309bd76be348e9dad19235394b179"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\e3-conciliacao\\MATRIZ-CONCILIACAO.json",
+    "bytes": 84938,
+    "sha256": "8f2d00298108a26f2a79a8a4f1011417c221c673639f4d6bb22ed7e49a071f23"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\missao-e0-20261126\\e3-conciliacao\\MINUTAS-NATIVAS-NAO-APLICADAS.json",
+    "bytes": 12783,
+    "sha256": "5f2a11d26dd92f95998792d7fcea0c0112b7c2372170b55a237028d6e270ea32"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\scripts\\bancada\\pacote-ayla-v01\\rodar.mjs",
+    "bytes": 11210,
+    "sha256": "351bb5d9e42090dda67439b172c3e396046d583c8ec481b54c14284997fbdd4c"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\scripts\\bancada\\pacote-ayla-v01\\curar.mjs",
+    "bytes": 11357,
+    "sha256": "1f3289d37279c247a8cfdcdeeff573f561f5590d96ef165f01f96403aebd5d88"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-conhecimentos-v01-20261126\\Kolo Família\\outputs\\pacote-ayla-v01\\INVENTARIO.json",
+    "bytes": 899,
+    "sha256": "4ce42b7eba2eb022351517988c32bc5818ac2205dcd8bc416bfb9760fbee107a"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\Downloads\\pacote-comunicacao-v04\\CONFRONTO_COMUNICACAO_v04_SHA256.txt",
+    "bytes": 308,
+    "sha256": "9f305e9d485f7302989095ebfa4ed07eca7460f2c659bbcb9d5afe03c81fc0d8"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\Downloads\\pacote-comunicacao-v04\\SIMULACAO_COMUNICACAO_v04.md",
+    "bytes": 13736,
+    "sha256": "eb12784712a05df92a361ffb0ebe30f1225d6dd74c42d3377ba02286c536b329"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\Downloads\\pacote-comunicacao-v04\\RASCUNHO_CONDUCAO_COMUNICACAO_v04.md",
+    "bytes": 20512,
+    "sha256": "764ff89b2d55d99bc2c12e534c566edf492156cdf52ac1a42ea200bf8d4aeb2b"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\Downloads\\pacote-comunicacao-v04\\PACOTE_CODEX_COMUNICACAO_v01_SHA256.txt",
+    "bytes": 315,
+    "sha256": "fccd4291a58f77b35c4feeef8cb100dacd6f526896d44284d5d36fb8ac1725f8"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\Downloads\\pacote-comunicacao-v04\\MATERIAL_CONHECIMENTO_COMUNICACAO_v04.md",
+    "bytes": 119988,
+    "sha256": "e14274b4b76c53c6f471ee9f0dc0b2a5a7478ee8e600f67be3f0c76a45448e65"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\Downloads\\pacote-comunicacao-v04\\CONFRONTO_MATERIAL_A_BPS_COMUNICACAO_v02.md",
+    "bytes": 14297,
+    "sha256": "00c0584907c32725e2a4d13d9dfe84d556372d75944124e3f3c85a5fb0de3d64"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\Downloads\\pacote-comunicacao-v04\\PACOTE_CODEX_COMUNICACAO_v01.md",
+    "bytes": 7270,
+    "sha256": "64e52caacb61ac49600a06af463f7fb4f94421ef9f0c4483f4e8ac3b80205236"
+  },
+  {
+    "arquivo": "C:/Users/karin/.codex/attachments/aa1ebbf1-1ac8-41e0-bca4-18cd814a0788/Texto colado.txt",
+    "bytes": 163725,
+    "sha256": "f277f974643e1761a247cee63b5310d6b263c7c51407573e386fa90a97609dea"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\apps\\web\\src\\lib\\conhecimento\\recuperar.ts",
+    "bytes": 19341,
+    "sha256": "15a9c33d1ee46593fb883741f5382594302aea63a922368f449756269c97e027"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\apps\\web\\src\\lib\\ia\\context.ts",
+    "bytes": 19268,
+    "sha256": "f62848daf1ee8cfcdbfa2893699fedcce2768c4c0a0b664e0cd9f738ea14cc48"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\apps\\web\\src\\lib\\ia\\prompt.ts",
+    "bytes": 34833,
+    "sha256": "ca405213d98ffb57d7cc55377dcbc0c6dbbdd1ae02ec2c993e8275f65cb8c68a"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\apps\\web\\src\\lib\\ayla\\experimental.ts",
+    "bytes": 81892,
+    "sha256": "ef0fda5c5bec755c0a7f9e6da755a598ede5dd61d191a3ac42f3930c1ac73c02"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\apps\\web\\src\\lib\\ayla\\orchestrator.ts",
+    "bytes": 332112,
+    "sha256": "40920160652a0f0f7e191764d75f8abc3e2450da5319072e7d1bfebe1c2fa423"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\apps\\web\\src\\lib\\demo\\servico.ts",
+    "bytes": 25096,
+    "sha256": "a91c8f9b35481e7f4d09c0ea41f3675c6d763690291af3c4d8dbc9bc8eff4e28"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\supabase\\migrations\\0001_init.sql",
+    "bytes": 33609,
+    "sha256": "ff99999673316fcd83606a8e4968827f72ed357199a76b8454e3ff3e9383ea87"
+  },
+  {
+    "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\dashboard-demo-20261201\\Kolo Família\\data\\bia\\corpus-pos-v1.json",
+    "bytes": 87619,
+    "sha256": "1b2d8609badbf42e5cd987bf979a11a4341e600af8067d9d51c193587db01f6b"
+  }
+]
