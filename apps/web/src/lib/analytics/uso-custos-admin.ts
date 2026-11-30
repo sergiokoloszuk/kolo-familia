@@ -28,13 +28,15 @@ export function classificarUso(c: Pick<Chamada,"feature" | "ambiente" | "origem"
     : real ? (canal ? `Uso real identificado · ${canal}` : "Uso real identificado")
     : (canal ?? "Origem sem confirmação");
   let recurso = "Outros recursos";
-  if (/^(historias?|rotina|meditacao|desenho|avatar)_/.test(f) || f === "ludico_rotina_ia") {
+  // O produtor legado grava canal demo para o simulador. A feature exata
+  // identifica este recurso sem alterar o canal/origem persistidos.
+  if (f === "ayla_simulador") recurso = "Ayla · simulador";
+  else if (/^(historias?|rotina|meditacao|desenho|avatar)_/.test(f) || f === "ludico_rotina_ia") {
     const atividade = f === "ludico_rotina_ia" ? "rotina" : f.split("_")[0];
     recurso = "Lúdico · " + ({historias:"Histórias",historia:"Histórias",rotina:"Rotina",meditacao:"Meditação",desenho:"Desenhos",avatar:"Avatar"}[atividade] ?? atividade);
   } else if (f.startsWith("plano_v51_")) recurso = "Plano V5.1";
   else if (f.startsWith("demo_") || c.canal === "demo") recurso = "Ayla · demo";
   else if (f === "conversa_web" || c.canal === "web") recurso = "Ayla · Web";
-  else if (f === "ayla_simulador") recurso = "Ayla · simulador";
   else if (["ayla_experimental","ayla_responder","ayla_audio","ayla_espontanea","ayla_parser_pos","ayla_parser"].includes(f) || c.canal === "whatsapp") recurso = "Ayla · WhatsApp";
   else if (f.startsWith("ayla_")) recurso = "Ayla · canal sem confirmação";
   return { fonte, recurso };
