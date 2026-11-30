@@ -5499,6 +5499,23 @@ STATUS: **EM IMPLEMENTAÇÃO PARCIAL — PR #148 rascunho; envio não liberado**
 
 > **Fatia adicional local em 20/10, ainda não publicada:** formulário sem público pré-marcado; seleção vazia é recusada, leituras de assinatura/preferências são paginadas/conferidas, e há sugestão de redação pela IA com pedido de ajuste e cópia explícita para o texto final. Três arquivos de testes locais somaram 30 verificações aprovadas. O briefing não persiste, a IA não foi exercida ao vivo, o typecheck/build deste checkout não foi comprovado e o envio continua sem fila segura. Nada disso libera “Disparar”; PEND-109 permanece aberta.
 
+> **Decisão de produto em 21/10 — evolução para Central de Promoções no Admin:**
+> Karina quer configurar, em linguagem simples, o período da campanha, o valor
+> mensal, a visibilidade do plano anual, os dias de trial, os públicos
+> incluídos/excluídos e a mensagem. O fluxo-alvo é **Preparar → Conferir →
+> Ativar oferta e acessos → Testar → Aprovar → Enviar**. A conferência deve
+> mostrar quantas pessoas serão afetadas e separar pagantes, cortesias, trial em
+> curso, trial encerrado e ex-assinantes. “Ativar” e “Enviar” são ações
+> separadas: nenhum botão isolado cria preço, muda acesso e dispara mensagens ao
+> mesmo tempo. A sugestão da IA nunca executa nenhuma delas. Toda aplicação
+> precisa ser idempotente, auditável, reversível e guardar o estado anterior;
+> preço novo do Stripe não substitui silenciosamente o antigo. **Ordem
+> decidida:** para 01/11, concluir primeiro o caminho mínimo e seguro da
+> promoção de novembro; generalizar a central para futuras campanhas somente
+> depois da prova real. Este registro não autoriza criar preço, alterar trial,
+> cobrar ou enviar mensagem. Relaciona PEND-001, PEND-002, PEND-021, PEND-079,
+> PEND-092, PEND-112, PEND-155 e PEND-212.
+
 > Nasce da campanha de recuperação de 18/08, que ficou **não disparada** por
 > falta exatamente disto: não existe jeito seguro de mandar uma mensagem para
 > um grupo de famílias.
