@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { aplicarPlano, criarPlanoV51, dataLocal, diaPlano, etapaConcluida, ETAPAS, PASSOS, perguntasPendentes, type AcaoPlano, type ConteudoPlano, type MembroPlano, type PlanoV51, type Resultado, } from "@/lib/plano-v51/dominio";
+import { aberturaDaAyla, assuntoSugerido, complementoDoEntender, trilhaEntender } from "@/lib/plano-v51/entender";
 import "./plano-v51.css";
 import type { FalaPlano, RespostaConversaPlano } from "@/lib/plano-v51/conversa";
 type Escopo = {
@@ -56,8 +57,11 @@ type Rascunho = {
     assunto: string;
     enviado: boolean;
     somenteConversar: boolean;
+    respostas: Record<string, string>;
+    abertura: string;
 };
-const vazio = (): Rascunho => ({ relato: "", assunto: "", enviado: false, somenteConversar: false });
+const vazio = (): Rascunho => ({ relato: "", assunto: "", enviado: false, somenteConversar: false, respostas: {}, abertura: "" });
+const respostaCurta = (texto: string) => texto.trim().length <= 1;
 const hoje = () => new Date().toISOString();
 const RESULTADOS: {
     id: Resultado;
@@ -103,6 +107,7 @@ export function PlanoV51({ familyId, nome, membros, servicos, planosIniciais = [
     const [confirmaMelhoria, setConfirmaMelhoria] = useState<Record<string, boolean>>({});
     const [nota, setNota] = useState(0);
     const [comentario, setComentario] = useState("");
+    const [textoLivre, setTextoLivre] = useState("");
     const trava = useRef(false);
     const pendentes = useRef<Record<string, {
         id: string;
@@ -113,6 +118,7 @@ export function PlanoV51({ familyId, nome, membros, servicos, planosIniciais = [
     const tituloRef = useRef<HTMLHeadingElement>(null);
     const membro = membros.find(m => m.id === membroId);
     const rascunho = rascunhos[membroId] ?? vazio();
+    const entender = trilhaEntender({ membro, relato: rascunho.relato, respostas: rascunho.respostas ?? {} });
     const p = planos.find(p => p.id === aberto && p.familyId === familyId && p.membroId === membroId);
     const doMembro = planos.filter(p => p.familyId === familyId && p.membroId === membroId);
     const passo = p ? PASSOS[p.passo] : null;
@@ -239,8 +245,34 @@ export function PlanoV51({ familyId, nome, membros, servicos, planosIniciais = [
             setOcupado(false);
         }
     }
+    async function enviarRelato() {
+        if (!membro || !rascunho.relato.trim() || trava.current) return;
+        atualizarRascunho({ enviado: true, abertura: aberturaDaAyla(nome, membro.nome) });
+        if (!servicos.conversar) return;
+        setOcupado(true);
+        setErro("");
+        try {
+            const r = await servicos.conversar({ familyId, membroId, texto: rascunho.relato, mensagens: [] });
+            const texto = typeof r === "string" ? r : r.texto;
+            if (texto.trim()) atualizarRascunho({ abertura: texto });
+        } catch (e) {
+            setErro(e instanceof Error ? e.message : "A Ayla não conseguiu abrir a conversa. A pergunta segue aqui.");
+        } finally {
+            setOcupado(false);
+        }
+    }
+    function responderEntender(id: string, valor: string) {
+        const respostas = { ...(rascunho.respostas ?? {}), [id]: valor.trim() };
+        if (!respostas[id]) return;
+        const seguinte = trilhaEntender({ membro, relato: rascunho.relato, respostas });
+        atualizarRascunho({
+            respostas,
+            assunto: rascunho.assunto || (seguinte.podeCriar ? assuntoSugerido(rascunho.relato) : ""),
+        });
+        setTextoLivre("");
+    }
     async function criar() {
-        if (!membro || !rascunho.relato.trim() || !rascunho.assunto.trim() || trava.current)
+        if (!membro || !rascunho.relato.trim() || !rascunho.assunto.trim() || !entender.podeCriar || trava.current)
             return;
         trava.current = true;
         setOcupado(true);
@@ -248,9 +280,10 @@ export function PlanoV51({ familyId, nome, membros, servicos, planosIniciais = [
         const versao = ++geracao.current, alvo = membroId;
         try {
             requisicao.current ??= crypto.randomUUID();
+            const relatoCompleto = `${rascunho.relato}\n\n${complementoDoEntender(entender)}`;
             const novo = servicos.iniciar
-                ? await servicos.iniciar({ familyId, membroId: alvo, relato: rascunho.relato, titulo: rascunho.assunto, requisicaoId: requisicao.current })
-                : criarPlanoV51({ id: crypto.randomUUID(), familyId, membro, titulo: rascunho.assunto, relato: rascunho.relato, conteudo: await servicos.preparar({ familyId, membroId: alvo, relato: rascunho.relato, titulo: rascunho.assunto }), agora: agora() });
+                ? await servicos.iniciar({ familyId, membroId: alvo, relato: relatoCompleto, titulo: rascunho.assunto, requisicaoId: requisicao.current })
+                : criarPlanoV51({ id: crypto.randomUUID(), familyId, membro, titulo: rascunho.assunto, relato: relatoCompleto, conteudo: await servicos.preparar({ familyId, membroId: alvo, relato: relatoCompleto, titulo: rascunho.assunto }), agora: agora() });
             if (versao !== geracao.current)
                 return;
             setPlanos(v => [...v.filter(x => x.id !== novo.id), novo]);
@@ -325,8 +358,19 @@ export function PlanoV51({ familyId, nome, membros, servicos, planosIniciais = [
         switch (passo.id) {
             case "saber": return <><p className="pv-lead">O relato de hoje e o cadastro ficam separados. O histórico ajuda internamente, sem virar um novo episódio neste plano.</p>{ficha()}</>;
             case "perguntas": {
-                const q = perguntasPendentes(p)[0];
-                return q ? <>{<Escolhas label={q.texto} opcoes={[...q.opcoes, "Não sei / não reparei"]} valor={""} escolher={valor => void agir({ tipo: "responder", perguntaId: q.id, resposta: valor })} bloqueado={ocupado}/>}<p className="pv-muted">Uma pergunta de cada vez. Não saber também é uma resposta.</p></> : <div className="pv-box"><p>Já temos as respostas disponíveis para seguir.</p></div>;
+                const fila = p.conteudo.perguntas.filter(q => !q.respondidaNoContexto);
+                const feitas = fila.filter(q => p.respostas[q.id]).length;
+                const q = fila.find(item => !p.respostas[item.id]);
+                const livreCurto = textoLivre.trim().length <= 1;
+                if (!q) return <div className="pv-box"><p>Já temos as respostas disponíveis para seguir.</p></div>;
+                return <>
+                  <p className="pv-eyebrow">ENTENDER · PERGUNTA {feitas + 1} DE {fila.length}</p>
+                  <Escolhas label={q.texto} opcoes={[...q.opcoes.slice(0, 3), "Não sei / não reparei"]} valor={""} escolher={valor => void agir({ tipo: "responder", perguntaId: q.id, resposta: valor })} bloqueado={ocupado}/>
+                  <label>Ou escreva do seu jeito<input value={textoLivre} onChange={e => setTextoLivre(e.target.value)} placeholder="Texto livre. Áudio ainda não está ligado nesta versão."/></label>
+                  <Botao texto={"Enviar esta resposta"} onClick={() => { const valor = textoLivre.trim(); if (livreCurto) return; void agir({ tipo: "responder", perguntaId: q.id, resposta: valor }); setTextoLivre(""); }} bloqueado={ocupado} {...{ disabled: livreCurto }}/>
+                  <button type="button" className="pv-btn ghost" disabled>Áudio ainda não ligado</button>
+                  <p className="pv-muted">Uma pergunta de cada vez. Não saber também é uma resposta.</p>
+                </>;
             }
             case "voce": return <>{<Escolhas label={"Como você está nessa hora?"} opcoes={["Cansada", "Preocupada", "Irritada", "Tranquila", "Prefiro não responder"]} valor={p.sentimento} escolher={valor => void agir({ tipo: "contexto", campo: "sentimento", valor })} bloqueado={ocupado}/>}{<Escolhas label={"Sua bateria para esta semana"} opcoes={["Quase vazia", "Pela metade", "Carregada", "Não sei dizer"]} valor={p.bateria} escolher={valor => void agir({ tipo: "contexto", campo: "bateria", valor })} bloqueado={ocupado}/>}</>;
             case "olharCrianca":
@@ -338,10 +382,11 @@ export function PlanoV51({ familyId, nome, membros, servicos, planosIniciais = [
             case "confere": return <>{ficha()}<p className="pv-muted">Se algo estiver diferente, volte à etapa correspondente para corrigir.</p></>;
             case "objetivo": return <><p className="pv-lead">Um passo possível de observar, ligado a este assunto.</p><label>Nosso objetivo<textarea value={p.objetivo} onChange={e => void agir({ tipo: "contexto", campo: "objetivo", valor: e.target.value })}/></label></>;
             case "caminhos": {
+                const interesse = membro?.cadastro.find(c => /interesse/i.test(c.origem))?.texto;
                 const principal = estrategia ?? p.conteudo.estrategias[0];
                 const outras = p.conteudo.estrategias.filter(e => e.id !== principal.id);
                 const cartao = (e: typeof principal) => <section key={e.id} className={`pv-box pv-strategy ${p.estrategiaId === e.id ? "chosen" : ""}`}>{selo(p.estrategiaId === e.id ? "Escolhido" : e.id === principal.id ? "Caminho recomendado" : "Outra opção", "hyp")}<h2>{e.titulo}</h2><p>{e.porque}</p><ol>{e.como.map((x, i) => <li key={i}>{x}</li>)}</ol><div className="pv-actions">{<Botao texto={p.estrategiaId === e.id ? "Escolhido para começar" : "Começar por este"} onClick={() => void agir({ tipo: "escolher", estrategiaId: e.id })} bloqueado={ocupado} {...{ disabled: p.estrategiaId === e.id }}/>}{<Botao texto={p.depois.includes(e.id) ? "✓ Depois" : "Depois"} onClick={() => void agir({ tipo: "depois", estrategiaId: e.id })} bloqueado={ocupado} {...{ secundario: true }}/>}</div></section>;
-                return <>{cartao(principal)}{outras.length > 0 && <details className="pv-outros-caminhos"><summary>Ver outras opções</summary>{outras.map(cartao)}</details>}</>;
+                return <>{interesse && <p className="pv-lead">O primeiro passo parte de {interesse}.</p>}{cartao(principal)}{outras.length > 0 && <details className="pv-outros-caminhos"><summary>Ver outras opções</summary>{outras.map(cartao)}</details>}</>;
             }
             case "conversar": return <div className="pv-grid2"><section><h2>O que dizer</h2>{p.conteudo.dizer.map((d, i) => <button className="pv-talk" aria-pressed={p.frases.includes(i)} key={i} onClick={() => void agir({ tipo: "frase", indice: i })}><small>{d.momento}</small><b>“{d.frase}”</b><span>{d.detalhe}</span><em>{p.frases.includes(i) ? "✓ Vou usar" : "Quero usar"}</em></button>)}</section><section><h2>O que evitar, e por quê</h2>{p.conteudo.evitar.map((d, i) => <div className="pv-box" key={i}><b>× {d.frase}</b><p>{d.porque}</p></div>)}</section></div>;
             case "combinado": return <div className="pv-grid2"><section><h2>Possibilidades</h2>{p.conteudo.estrategias.map(e => <div className="pv-box" key={e.id}>{selo(p.estrategiaId === e.id ? "Escolhida" : p.depois.includes(e.id) ? "Depois" : "Sugestão")}<h3>{e.titulo}</h3></div>)}</section><section className="pv-box pv-deal"><h2>{estrategia?.titulo}</h2><div className="pv-return"><small>QUANDO VOLTAR PARA CONTAR</small><label><span className="pv-sr">Data para voltar</span><input type="date" min={dataLocal(agora())} value={p.combinado.voltarEm} onChange={e => void agir({ tipo: "combinado", campo: "voltarEm", valor: e.target.value })}/></label><span>Ou antes, quando experimentar.</span></div>{p.bateria === "Quase vazia" && <p><b>Versão mínima:</b> {estrategia?.minima}</p>}<h3>Como experimentar</h3><ol>{estrategia?.como.map((s, i) => <li key={i}>{s}</li>)}</ol>{([["quando", "Quando"], ["frequencia", "Com que frequência"], ["quem", "Quem participa"]] as const).map(([campo, texto]) => <label key={campo}>{texto}<input value={p.combinado[campo]} onChange={e => void agir({ tipo: "combinado", campo, valor: e.target.value })} placeholder="Escolha o que cabe na sua rotina"/></label>)}<h3>O que observar</h3><ul>{p.conteudo.observar.map((s, i) => <li key={i}>{s}</li>)}</ul>{p.frases.length > 0 && <><h3>Frases escolhidas</h3>{p.frases.map(i => <p key={i}>“{p.conteudo.dizer[i].frase}”</p>)}</>}</section></div>;
@@ -361,12 +406,39 @@ export function PlanoV51({ familyId, nome, membros, servicos, planosIniciais = [
     function registros() {
         return p?.registros.map(r => <article className="pv-box" key={r.id}><h3>{r.tipo === "tentativa" ? "Como foi a tentativa" : "Ainda não foi possível experimentar"}</h3><small>{data(r.em)} · {r.origem === "web" ? "Registrado na Web" : "Registrado pelo WhatsApp"}</small><p>{r.relato || "Ainda não houve oportunidade de experimentar."}</p>{selo(r.tipo === "sem_tentativa" ? "Sem tentativa" : "Resultado observado")}{r.resultado && <p>{RESULTADOS.find(x => x.id === r.resultado)?.texto}</p>}{r.aprendizado && <p><b>Aprendizado:</b> {r.aprendizado}</p>}{r.conquista ? <p className="pv-confirmed">Conquista confirmada: {r.conquista.melhoria}</p> : (r.resultado === "ajudou" || r.resultado === "parcial") && <div className="pv-conquest"><p>O resultado ajudou. Para reconhecer uma conquista, precisamos saber o que melhorou.</p><label>O que melhorou?<textarea value={melhoria[r.id] ?? ""} onChange={e => setMelhoria(v => ({ ...v, [r.id]: e.target.value }))}/></label><label className="pv-check"><input type="checkbox" checked={confirmaMelhoria[r.id] ?? false} onChange={e => setConfirmaMelhoria(v => ({ ...v, [r.id]: e.target.checked }))}/>Confirmo que essa melhoria aconteceu.</label>{<Botao texto={"Confirmar conquista"} onClick={() => void agir({ tipo: "conquista", registroId: r.id, melhoria: melhoria[r.id] ?? "", confirma: confirmaMelhoria[r.id] ?? false })} bloqueado={ocupado} {...{ disabled: !(melhoria[r.id]?.trim() && confirmaMelhoria[r.id]) }}/>}</div>}</article>);
     }
+    function painelDepoisDoRelato() {
+        if (!membro) return null;
+        if (!rascunho.enviado) {
+            return <Botao texto={"Enviar para a Ayla"} onClick={() => void enviarRelato()} bloqueado={ocupado} {...{ disabled: !rascunho.relato.trim() }}/>;
+        }
+        const pergunta = entender.proxima;
+        return <>
+            <div className="pv-box"><span className="pv-avatar">A</span><p>{rascunho.abertura || aberturaDaAyla(nome, membro.nome)}</p></div>
+            {pergunta ? <section>
+                <p className="pv-eyebrow">ENTENDER · {pergunta.rotulo}</p>
+                <h2>{pergunta.texto}</h2>
+                {pergunta.sugestoes.map(opcao => <Botao key={opcao} texto={opcao} onClick={() => responderEntender(pergunta.id, opcao)} bloqueado={ocupado}/>)}
+                <label>Ou escreva do seu jeito<input value={textoLivre} onChange={e => setTextoLivre(e.target.value)} placeholder="Texto livre. Áudio ainda não está ligado nesta versão."/></label>
+                <Botao texto={"Enviar esta resposta"} onClick={() => responderEntender(pergunta.id, textoLivre)} bloqueado={ocupado} {...{ disabled: respostaCurta(textoLivre) }}/>
+                <button type="button" className="pv-btn ghost" disabled>Áudio ainda não ligado</button>
+            </section> : <p>Com o que você contou, não preciso perguntar mais nada agora.</p>}
+            {entender.primeiroPasso && <p className="pv-lead">{entender.primeiroPasso}</p>}
+            <aside className="pv-ficha"><h2>Ficha do caso</h2>{entender.ficha.map(item => <p key={item.id}><small>{item.natureza} · {item.origem}</small><br/>{item.texto}</p>)}</aside>
+            {entender.podeCriar && <>
+                <label>Qual assunto vamos cuidar neste plano?<input value={rascunho.assunto} onChange={e => atualizarRascunho({ assunto: e.target.value })} placeholder="Dê um nome curto para este assunto"/></label>
+                <div className="pv-invite"><h2>Quer transformar isso num plano?</h2><p>A ficha já tem o que você confirmou. O plano segue a partir daí.</p>
+                    <Botao texto={interno ? "Criar plano de teste" : "Criar o plano"} onClick={() => void criar()} bloqueado={ocupado} {...{ disabled: !rascunho.assunto.trim() }}/>
+                </div>
+            </>}
+            <Botao texto={"Quero corrigir meu relato"} onClick={() => atualizarRascunho({ enviado: false, respostas: {}, abertura: "" })} bloqueado={ocupado} {...{ secundario: true }}/>
+        </>;
+    }
     return <div className="pv51" data-testid="plano-v51">
     {interno && <div className="pv-internal"><b>Painel interno · Demonstração</b><span>Personagens fictícios. Sem gravação na conta, IA real ou envios.</span></div>}
     {!servicos.persistir && <p className="pv-session">Sessão local: ao sair ou recarregar, este trabalho não fica salvo.</p>}
     <header className="pv-bar"><div className="pv-logo">Kolo<span>.</span><small>FAMÍLIA</small></div><div className="pv-kids" role="group" aria-label="Escolha a criança">{membros.map(m => <button key={m.id} aria-pressed={m.id === membroId} disabled={ocupado} onClick={() => trocarMembro(m.id)}><span>{m.nome.slice(0, 1)}</span>{m.nome}</button>)}</div><button className="pv-link" onClick={() => abrirPlano(null)}>Meus planos</button></header>
     <div role="status" className="pv-status">{ocupado ? "Aguarde…" : aviso}</div>{erro && <p role="alert" className="pv-error">{erro}</p>}
-    {!p ? <main className="pv-entry"><div className="pv-eyebrow">AYLA</div><h1>Oi, {nome}. <em>O que está pesando hoje?</em></h1>{!membro ? <p>Escolha a criança para começar. Cada plano fica com o membro certo.</p> : <><p className="pv-lead">Conversando sobre {membro.nome}. Um assunto de cada vez.</p>{doMembro.length > 0 && <section className="pv-plan-list"><h2>Planos de {membro.nome}</h2>{doMembro.map(plano => <div key={plano.id} className="pv-box"><button className="pv-link" onClick={() => abrirPlano(plano.id)}>{plano.titulo} · {PASSOS[plano.passo].nome}</button><button className="pv-link" aria-pressed={prioridades[membroId] === plano.id} onClick={() => setPrioridades(v => ({ ...v, [membroId]: plano.id }))}>{prioridades[membroId] === plano.id ? "Prioritário nesta sessão" : "Tornar prioritário nesta sessão"}</button></div>)}</section>}{doMembro.length === 0 && <p className="pv-muted">Ainda não há plano para {membro.nome} nesta sessão.</p>}<section className="pv-compose"><label htmlFor="pv-relato">Conte do seu jeito</label><textarea id="pv-relato" value={rascunho.relato} disabled={rascunho.enviado} onChange={e => atualizarRascunho({ relato: e.target.value })} placeholder="O que aconteceu? O que você gostaria de entender ou mudar?"/>{!rascunho.enviado ? <Botao texto={"Enviar relato"} onClick={() => atualizarRascunho({ enviado: true })} bloqueado={ocupado} {...{ disabled: !rascunho.relato.trim() }}/> : <><p>Podemos continuar conversando ou organizar um plano sobre um único assunto.</p><label>Qual assunto vamos cuidar neste plano?<input value={rascunho.assunto} onChange={e => atualizarRascunho({ assunto: e.target.value })} placeholder="Dê um nome curto para este assunto"/></label><div className="pv-invite"><h2>Quer transformar isso num plano?</h2><p>Entender melhor, escolher uma mudança possível e acompanhar o que acontecer.</p>{<Botao texto={interno ? "Criar plano de teste" : "Criar o plano"} onClick={() => void criar()} bloqueado={ocupado} {...{ disabled: !rascunho.assunto.trim() }}/>}{<Botao texto={"Agora quero só conversar"} onClick={() => atualizarRascunho({ somenteConversar: true })} bloqueado={ocupado} {...{ secundario: true }}/>}</div>{rascunho.somenteConversar && <section className="pv-freechat">{ayla()}</section>}{<Botao texto={"Quero corrigir meu relato"} onClick={() => atualizarRascunho({ enviado: false })} bloqueado={ocupado} {...{ secundario: true }}/>}</>}</section></>}</main> : <>
+    {!p ? <main className="pv-entry"><div className="pv-eyebrow">AYLA</div><h1>Oi, {nome}. <em>O que está pesando hoje?</em></h1>{!membro ? <p>Escolha a criança para começar. Cada plano fica com o membro certo.</p> : <><p className="pv-lead">Conversando sobre {membro.nome}. Um assunto de cada vez.</p>{doMembro.length > 0 && <section className="pv-plan-list"><h2>Planos de {membro.nome}</h2>{doMembro.map(plano => <div key={plano.id} className="pv-box"><button className="pv-link" onClick={() => abrirPlano(plano.id)}>{plano.titulo} · {PASSOS[plano.passo].nome}</button><button className="pv-link" aria-pressed={prioridades[membroId] === plano.id} onClick={() => setPrioridades(v => ({ ...v, [membroId]: plano.id }))}>{prioridades[membroId] === plano.id ? "Prioritário nesta sessão" : "Tornar prioritário nesta sessão"}</button></div>)}</section>}{doMembro.length === 0 && <p className="pv-muted">Ainda não há plano para {membro.nome} nesta sessão.</p>}<section className="pv-compose"><label htmlFor="pv-relato">Conte do seu jeito</label><textarea id="pv-relato" value={rascunho.relato} disabled={rascunho.enviado} onChange={e => atualizarRascunho({ relato: e.target.value })} placeholder="O que aconteceu? O que você gostaria de entender ou mudar?"/>{painelDepoisDoRelato()}</section></>}</main> : <>
       <div className="pv-mobile-stage"><button aria-label="Abrir trilha" onClick={() => setGaveta("trilha")}>☰</button><div><b>{p.titulo} · {passo!.etapa + 1}. {ETAPAS[passo!.etapa]}</b><small>{passo!.nome}</small></div><button onClick={() => setGaveta("ficha")}>Ficha</button><button onClick={() => setGaveta("ayla")}>Ayla</button></div>
       {p.cuidado?.emAberto && <div className="pv-care"><b>Cuidado em aberto</b><span>{p.cuidado.risco === "agora" ? "Está acontecendo agora. O cuidado vem antes do plano." : "A situação de cuidado continua em acompanhamento."}</span><q>“{p.cuidado.frase}”</q><small>Orientação de cuidado pendente de revisão. Nenhum texto clínico do protótipo foi publicado.</small></div>}
       <div className="pv-layout"><nav className="pv-rail" aria-label="Trilha do plano">{trilha()}</nav><main className="pv-main"><div className="pv-eyebrow">{ETAPAS[passo!.etapa]}</div><h1 ref={tituloRef} tabIndex={-1}>{formulario ? "Como foi?" : passo!.id === "olharCrianca" ? `Olhares sobre ${membro?.nome}` : passo!.nome}</h1>{corpo()}{p.passo < 11 && <footer className="pv-actions">{p.passo > 0 && <Botao texto={"Voltar"} onClick={() => void agir({ tipo: "navegar", passo: p.passo - 1 })} bloqueado={ocupado} {...{ secundario: true }}/>}{<Botao texto={passo!.id === "confere" ? "Conferi, podemos seguir" : "Continuar"} onClick={avancar} bloqueado={ocupado} {...{ disabled: (passo!.id === "perguntas" && perguntasPendentes(p).length > 0) || (passo!.id === "caminhos" && !p.estrategiaId) }}/>}</footer>}</main><aside className="pv-ayla" aria-label="Conversa com a Ayla">{ayla()}</aside></div>

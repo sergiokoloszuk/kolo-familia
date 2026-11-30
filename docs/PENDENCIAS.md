@@ -72,7 +72,7 @@ PEND-092 → 017 → 098 → 093 → 094 → 095 → 039 → 042 → 097 → 099
 substitui a prioridade atual de segurança nem a análise de produção.
 
 <!-- PENDENCIAS-INDEX:START -->
-Índice completo gerado de 198 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
+Índice completo gerado de 200 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
 
 | ID | Pendência | Prioridade | Estado da ficha |
 |---|---|---|---|
@@ -274,6 +274,8 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-259](#pend-259) | Demonstração única da Ayla na landing (20 min, código no WhatsApp, resumo, 1 por número) | P1 | PARCIAL — código em produção (3b9f53a4), desligado; falta aplicar a 0101, ligar DEMO_AYLA_HABILITADA, ativar o documento e integrar a landing |
 | [PEND-261](#pend-261) | Duas migrações de branches diferentes disputam o número 0098 | P1 | BLOQUEADO |
 | [PEND-262](#pend-262) | A branch de Admin importa Atribuição em arquivos que não estão no destino certo | P1 | BLOQUEADO |
+| [PEND-263](#pend-263) | As 13 skills canônicas não têm conteúdo curado no banco | P1 | PENDENTE |
+| [PEND-264](#pend-264) | Fidelidade visual do Plano V5.1 ao protótipo continua parcial | P1 | PARCIAL |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -11681,7 +11683,28 @@ STATUS: **BLOQUEADO** · Aberta em: 2026-11-30
 
 ---
 
-**Proximo ID livre: PEND-263. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+### PEND-263
+**As 13 skills canônicas não têm conteúdo curado no banco**
+Bloco: **B · Ayla** · Prioridade: **P1**
+STATUS: **PENDENTE** · Aberta em: 2026-11-30
+
+- **Problema:** o prompt já recebe skill, crenças, brincadeiras e livros quando o documento em `ayla_documentos` tem texto. FACT: a migração `0003` cria 7 linhas em `specialist_prompt_templates` (`sensorial`, `regulacao_emocional`, `comunicacao`, `transicoes`, `sono`, `meu_bem_estar`, `comportamento_e_limites`). As 13 do catálogo do decisor são outras: `emocional`, `rotina`, `sensorial`, `comunicacao`, `sono`, `meu_bem_estar`, `aprendizado`, `foco`, `nutricional`, `socializacao`, `autonomia`, `motor`, `imitacao`. Sem documento com texto, a chave não entra no prompt. Registrar a chave não é usar a fonte.
+- **O que esta frente fez:** o bloco montado em `lib/ayla/fontes.ts` entra no system do caminho experimental, da web e do Plano. O teste `documentos-nao-injetados` prova a marca no prompt real quando há texto, e prova que trial, plano, cartões, fontes confiáveis e demonstração continuam de fora.
+- **O que falta:** conteúdo aprovado pela Karina para as skills vazias, crenças e brincadeiras. Não inventar texto clínico para preencher.
+- **Critério de conclusão:** cada skill que for publicada tem documento ativo com texto, e um turno de prova mostra esse texto no system. Skill sem texto continua declarada vazia.
+
+### PEND-264
+**Fidelidade visual do Plano V5.1 ao protótipo continua parcial**
+Bloco: **B · Ayla** · Prioridade: **P1**
+STATUS: **PARCIAL** · Aberta em: 2026-11-30
+
+- **O que passou a funcionar:** a entrada chama a Ayla antes de criar o plano. Entender pergunta uma por vez, com rótulo `PERGUNTA X DE N`, 2 ou 3 sugestões e texto livre. Sem interesse no perfil, a primeira pergunta é sobre o que a criança gosta; com interesse, confirma. O primeiro passo é hipótese ancorada nesse interesse. A ficha separa relato, fala da mãe, interpretação e hipótese. A Evolução lê `planos.secoes` do V5.1.
+- **O que falta:** o laudo `outputs/plano-v51-fidelidade-20261130` (branch de repasse) marca V01–V25 e vários comportamentos (áudio real, lembretes, WhatsApp, ciclo continuar/adaptar/mudar, layout dos 14 passos). Áudio segue desligado de propósito: o botão do protótipo só simulava. Não há prova visual no browser nesta frente.
+- **Critério de conclusão:** comparação renderizada com `prototipo-v51-ORIGINAL.html` (SHA256 `a7899a119ea91c2bdf1fe2ab0f07c3877aa759ee76f692a9ca0b85ec942c7a2d`) nos passos que a família percorre, sem copiar a família fictícia do HTML.
+
+---
+
+**Proximo ID livre: PEND-265. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.

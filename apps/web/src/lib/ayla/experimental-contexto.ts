@@ -1,6 +1,6 @@
 import { pronomesPara, type Genero } from "./pronomes";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { idadeAnos } from "@/lib/idade";
+import { fraseDeIdade, resolverIdade } from "./idade-fonte";
 
 /**
  * O QUE A AYLA EXPERIMENTAL SABE DA CRIANÇA — 15/08/2026, Fase 1.
@@ -573,9 +573,15 @@ export function montarContextoBase(params: {
 
   if (!membro) return { bloco: "", lacunas };
 
-  const idade = idadeAnos(membro.data_nascimento);
-  linhas.push(`${rotuloDoSujeito(idade)}: ${membro.nome ?? "(sem nome)"}${idade != null ? `, ${idade} anos` : ""}`);
-  if (idade == null) lacunas.push("data de nascimento");
+  const aproximada = (pv?.como_e as { idade_aproximada?: unknown } | null | undefined)?.idade_aproximada;
+  const idadeResolvida = resolverIdade([
+    { tipo: "nascimento_confirmado", data: membro.data_nascimento, origem: "data_nascimento" },
+    ...(typeof aproximada === "number" ? [{ tipo: "aproximada" as const, anos: aproximada, origem: "perfil" }] : []),
+  ]);
+  const idade = idadeResolvida.anos;
+  const fraseIdade = fraseDeIdade(idadeResolvida);
+  linhas.push(`${rotuloDoSujeito(idade)}: ${membro.nome ?? "(sem nome)"}${fraseIdade ? `, ${fraseIdade}` : ""}`);
+  if (idadeResolvida.precisa === "ausente") lacunas.push("data de nascimento");
 
   // ── O GÊNERO REGISTRADO CHEGA AO MODELO (17/08/2026) ─────────────────────
   //

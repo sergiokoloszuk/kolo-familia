@@ -57,8 +57,8 @@ beforeEach(() => {
       chave,
       versao: 1,
       status: "ativo",
-      conteudo: `${MARCA[chave]} — corpo do documento ${chave}`,
-      publicado_em: `2026-08-1${i}T00:00:00Z`,
+      conteudo: `${MARCA[chave] ?? `CONHECIMENTO-${chave}`} — corpo do documento ${chave}`,
+      publicado_em: `2026-08-1${String(i).padStart(2, "0")}T00:00:00Z`,
     })),
   );
 });
@@ -80,6 +80,11 @@ describe("os cinco estão ativos no banco", () => {
         `o documento "${chave}" VAZOU para a conversa só por estar ativo`,
       ).not.toContain(MARCA[chave]);
     }
+    expect(s, "skill com texto não chegou ao prompt montado").toContain("CONHECIMENTO-skill:emocional");
+    expect(s, "crenças com texto não chegaram").toContain("CONHECIMENTO-crencas");
+    expect(s, "brincadeiras com texto não chegaram").toContain("CONHECIMENTO-brincadeiras");
+    expect(s, "livros da skill não chegaram").toContain("CONHECIMENTO-livros_pos:emocional");
+    expect(s, "Respiro não pode entrar fora de Preview").not.toContain("CONHECIMENTO-respiro_da_mae");
   });
 
   it("MORDE: nem mesmo o nome das chaves aparece no prompt", async () => {

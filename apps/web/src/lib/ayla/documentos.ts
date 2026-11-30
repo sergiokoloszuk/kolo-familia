@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { AYLA_EXPERIMENTAL_PROMPT } from "./experimental-prompt";
+import { chavesDeConhecimento } from "./skills-canonicas";
 
 /**
  * DE ONDE VEM A INTELIGÊNCIA DA AYLA — 15/08/2026, Passo 1 do Admin.
@@ -23,11 +24,11 @@ import { AYLA_EXPERIMENTAL_PROMPT } from "./experimental-prompt";
 /**
  * OS DOCUMENTOS DA AYLA.
  *
- * ⚠️ CADASTRAR ≠ INJETAR. Estar aqui, e até estar ATIVO, não faz um documento
- * entrar no prompt. Hoje **só o `core`** é resolvido e injetado — os outros
- * quatro existem para serem administrados e revisados, e a decisão de quando
- * cada um entra na conversa é a orquestração seletiva, que é outra frente.
- * Um teste prende isso.
+ * ⚠️ CADASTRAR ≠ INJETAR. Trial, Plano, Cartões, Fontes Confiáveis e
+ * Demonstração continuam fora da conversa da família só por estarem ativos.
+ * Skills, crenças, brincadeiras e livros entram quando o documento tem texto.
+ * Respiro da Mãe entra só em Preview, marcado como rascunho pendente.
+ * Um teste prende as duas metades.
  */
 export const CHAVES_DOCUMENTO = [
   "core",
@@ -41,6 +42,7 @@ export const CHAVES_DOCUMENTO = [
    * família. Sem versão ativa, a demonstração não abre.
    */
   "demonstracao",
+  ...chavesDeConhecimento(),
 ] as const;
 
 export type ChaveDocumento = (typeof CHAVES_DOCUMENTO)[number];
@@ -53,7 +55,17 @@ export const ROTULO_DOCUMENTO: Record<ChaveDocumento, string> = {
   cartoes_visuais: "Cartões Visuais",
   fontes_confiaveis: "Fontes Confiáveis",
   demonstracao: "Demonstração (landing)",
+  ...Object.fromEntries(chavesDeConhecimento().map((chave) => [chave, rotuloDaChave(chave)])),
 };
+
+function rotuloDaChave(chave: string): string {
+  if (chave.startsWith("skill:")) return `Skill · ${chave.slice(6)}`;
+  if (chave.startsWith("livros_pos:")) return `Livros e pós · ${chave.slice(11)}`;
+  if (chave === "crencas") return "Crenças";
+  if (chave === "brincadeiras") return "Brincadeiras";
+  if (chave === "respiro_da_mae") return "Respiro da Mãe (rascunho)";
+  return chave;
+}
 
 export type DocumentoResolvido = {
   conteudo: string;
@@ -124,6 +136,14 @@ async function carregarAtivos(supabase: SupabaseClient): Promise<Map<string, Lin
   }
   cache = { em: agora, linhas: mapa };
   return mapa;
+}
+
+/** Os ativos desta instância, inclusive o cache de 60 s do Core. */
+export async function listarDocumentosAtivos(
+  supabase: SupabaseClient,
+): Promise<{ chave: string; versao: number; conteudo: string; status: string }[]> {
+  const mapa = await carregarAtivos(supabase);
+  return [...mapa.values()];
 }
 
 /**

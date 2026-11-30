@@ -10,6 +10,7 @@ import type { ContextoSkillResposta } from "./context";
 import { fronteiraAtravessada } from "@/lib/conducao/fronteiras";
 import { logEvent } from "@/lib/log";
 import { assemblePrompt, type Modo, type OutputTypeData } from "./prompt";
+import { blocoFontesAtivas } from "@/lib/ayla/fontes";
 import { FATOS_COMERCIAIS, FATOS_COMERCIAIS_SEM_TRIAL } from "@/lib/billing/fatos-comerciais";
 import { jornadaSemTrial } from "@/lib/billing/virada-comercial";
 import { classificarIntencao, type Intencao } from "./intencao";
@@ -111,10 +112,11 @@ export async function prepararRespostaStream(params: {
   // A VIRADA COMERCIAL vale para a web também (PEND-257): sem ela, a Ayla do
   // app seguia dizendo "o teste grátis é de 7 dias" depois que o teste acabou
   // para quem chega. Mesma decisão do WhatsApp; erro de leitura = o fato de hoje.
-  const [roteadas, anterior, semTrial] = await Promise.all([
+  const [roteadas, anterior, semTrial, fontes] = await Promise.all([
     routeSkillsAI(userInput, skills),
     carregarTurnosAnteriores(supabase, conversaId, userInput),
     jornadaSemTrial(supabase),
+    blocoFontesAtivas(supabase),
   ]);
 
   const [ctx, turno] = await Promise.all([
@@ -156,6 +158,7 @@ export async function prepararRespostaStream(params: {
     tema: turno.tema,
     aceite: turno.aceite,
     fatosComerciais: semTrial ? FATOS_COMERCIAIS_SEM_TRIAL : FATOS_COMERCIAIS,
+    fontes,
   });
 
   return { system, messages, roteadas, intencao: turno.intencao, tema: turno.tema, ctx };

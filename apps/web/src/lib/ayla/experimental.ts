@@ -86,6 +86,9 @@ import {
 import { linkComercialAutenticado } from "@/lib/billing/link-comercial";
 import { logarUsoApi } from "@/lib/billing/logar";
 import { resolverDocumento } from "./documentos";
+import { blocoFontesAtivas } from "./fontes";
+import { CONTRATO_RELACAO_KARINA, notaDeRitmo } from "@/lib/conducao/contrato-karina";
+import { anexarMemoriaSeparada, interpretarUtilidade, itemDeUtilidade } from "@/lib/conhecimento/memoria-separada";
 import {
   montarContextoBase,
   lerPerfilVivo,
@@ -1130,6 +1133,8 @@ export async function responderExperimental(
         ),
     );
     const repertorio = blocoBoasPraticas(bps);
+    const fontesBloco = await blocoFontesAtivas(supabase);
+    const ritmoDesteTurno = notaDeRitmo(params.mensagem);
 
     // ── DISCIPLINA DE CANAL (PEND-145, 24/08/2026) ────────────────────────
     //
@@ -1295,6 +1300,18 @@ export async function responderExperimental(
     // NÃO se escolhe uma — carimbar seria transformar palpite em dado.
     const membroDoTurno =
       foco.tipo === "individual" || foco.tipo === "unica" ? (foco.membros[0]?.id ?? null) : null;
+    const utilidade = params.origem === "simulador" ? null : interpretarUtilidade(params.mensagem);
+    if (utilidade && membroDoTurno) {
+      try {
+        await anexarMemoriaSeparada(supabase, {
+          familyId: params.familyId,
+          membroId: membroDoTurno,
+          item: itemDeUtilidade(utilidade, new Date().toISOString()),
+        });
+      } catch {
+        /* a resposta não espera a memória; falha de escrita não vira silêncio */
+      }
+    }
     const msContexto = Date.now() - t0;
 
     // ⚠️ MESMO MODELO DA PRODUÇÃO. Trocar prompt E modelo ao mesmo tempo
@@ -1343,6 +1360,7 @@ export async function responderExperimental(
       // sempre; acrescentar depois dele não custa cache nenhum a mais.
       system: [
         core.conteudo,
+        fontesBloco,
         bloco,
         jornada,
         conducaoTrial,
@@ -1396,6 +1414,8 @@ export async function responderExperimental(
         planosWhatsappLigados() ? "" : BLOCO_PLANO_WHATSAPP_SUSPENSO,
         conducaoPosTrial,
         comercial,
+        CONTRATO_RELACAO_KARINA,
+        ritmoDesteTurno,
         // ⚠️ ANTES DO FORMATO, E O MOTIVO É UMA REGRA QUE JÁ EXISTIA — PEND-187B.
         //
         // `formato` precisa continuar sendo o ÚLTIMO bloco nomeado, porque a
