@@ -6,6 +6,7 @@ import { inferGeneroDePalavra } from "@/lib/ayla/pronomes";
 import { perfilPrimario, buildDiagnosticosFormais } from "@/lib/onboarding/diagnostico";
 import { CHAVES_TEMA } from "@/lib/conducao/temas";
 import { checarLimiteDeCriancas } from "@/lib/familia/limite-criancas";
+import { gravarPerfilDoOnboarding } from "@/lib/onboarding/mesclar-perfil";
 
 /**
  * Persistência do onboarding CONVERSACIONAL (Fatia 3) — em ETAPAS (checkpoints),
@@ -153,23 +154,17 @@ export async function cpMembro(
       membroId = novo.id as string;
     }
 
-    const extras: Record<string, unknown> = { desafios_onboarding: desafios };
-    for (const d of desafios) extras[d] = { texto: "" };
-    if (m.interesses.length) extras.preferencias = { temas: m.interesses };
-    // Completude: conta os domínios marcados (igual ao tela4 antigo), pra não
-    // derrubar a "completude média" do dashboard com um 0.
-    const preenchidos = desafios.filter((d) => DOMINIO_KEYS.includes(d)).length;
-    await admin.from("perfil_vivo_membro").upsert(
-      {
-        membro_atipico_id: membroId,
-        family_account_id: familyId,
-        como_e: m.interesses.length ? { interesses: m.interesses } : {},
-        essencial: {},
-        categorias_extras: extras,
-        completude_pct: Math.round((preenchidos / DOMINIO_KEYS.length) * 100),
-      },
-      { onConflict: "membro_atipico_id" },
-    );
+    // Merge, não substituição. Reenviar a etapa (correção de resposta ou
+    // retomada) não pode apagar transições, marcos, conflitos nem domínio
+    // que a família ou a Ayla já preencheram. PEND-174.
+    const perfil = await gravarPerfilDoOnboarding(admin, {
+      membroId,
+      familyId,
+      chavesDominio: DOMINIO_KEYS,
+      desafiosChaves: desafios,
+      interesses: m.interesses,
+    });
+    if (perfil.error) return { ok: false, motivo: "erro", mensagem: perfil.error };
 
     await bumpStep(admin, familyId, 2);
     return { ok: true };

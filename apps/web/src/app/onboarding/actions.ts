@@ -8,6 +8,7 @@ import { idadeAnos, dataBrParaIso } from "@/lib/idade";
 import { capitalizarNome } from "@/lib/nome";
 import { numeroDeOutraConta, MSG_DUPLICADO } from "@/lib/whatsapp/porta";
 import { checarLimiteDeCriancas } from "@/lib/familia/limite-criancas";
+import { gravarComposicaoOnboarding, gravarPerfilDoOnboarding } from "@/lib/onboarding/mesclar-perfil";
 import {
   perfilPrimario,
   buildDiagnosticosFormais,
@@ -432,25 +433,21 @@ export async function saveTela3(raw: Tela3Input) {
         }))
       : [];
 
-  // Guarda irmãos (estruturado, com data de nascimento p/ idade dinâmica) +
-  // nota livre opcional dentro de composicao. rotina/recursos/dinamica ficam
-  // pra detalhamento futuro — omitidos no upsert pra preservar o que já houver.
-  const composicao: Record<string, unknown> = { irmaos };
-  if (data.quem_mora.length > 0) composicao.quem_mora = data.quem_mora;
-  if (data.quem_mora_outro) composicao.quem_mora_outro = data.quem_mora_outro;
-  if (data.observacao) composicao.texto = data.observacao;
-
+  // Irmãos são desta tela. Texto já escrito no Kolo Vivo, e as colunas
+  // rotina/recursos/dinamica, não entram neste upsert.
   const temAlgo =
     irmaos.length > 0 ||
     data.quem_mora.length > 0 ||
     Boolean(data.quem_mora_outro) ||
     Boolean(data.observacao);
-  const { error } = await supabase.from("perfil_vivo_familia").upsert({
-    family_account_id: family.id,
-    composicao,
+  const contexto = await gravarComposicaoOnboarding(supabase, family.id, {
+    irmaos,
+    quem_mora: data.quem_mora,
+    quem_mora_outro: data.quem_mora_outro,
+    observacao: data.observacao,
     completude_pct: temAlgo ? 50 : 0,
   });
-  if (error) throw new Error(`Erro ao salvar contexto: ${error.message}`);
+  if (contexto.error) throw new Error(`Erro ao salvar contexto: ${contexto.error}`);
 
   await bumpStep(supabase, family.id, Math.max(family.onboarding_step, 4));
 }
@@ -500,8 +497,8 @@ export async function saveTela4(raw: Tela4Input) {
   for (const item of data.porMembro) {
     const interesses = item.interesses.filter(Boolean);
 
-    // Distribui cada desafio "Tema: o que acontece" no domínio correspondente.
-    const extras: Record<string, unknown> = {};
+    // "Tema: o que acontece" cai no domínio correspondente. O resto do perfil
+    // (transições, marcos, conflitos, evitar, experimentos) é lido e mantido.
     const porDominio: Record<string, string[]> = {};
     for (const d of item.desafios.filter(Boolean)) {
       const i = d.indexOf(": ");
@@ -510,26 +507,19 @@ export async function saveTela4(raw: Tela4Input) {
       const dominio = TEMA_PARA_DOMINIO[tema];
       if (dominio && texto) (porDominio[dominio] ??= []).push(texto);
     }
-    for (const [k, arr] of Object.entries(porDominio)) extras[k] = { texto: arr.join(". ") };
-    // Interesses viram os hiperfocos do hero (lidos de preferencias.temas).
-    if (interesses.length) extras.preferencias = { temas: interesses };
-    if (item.rotina) extras.rotina = { texto: item.rotina };
+    const dominiosTexto: Record<string, string> = {};
+    for (const [k, arr] of Object.entries(porDominio)) dominiosTexto[k] = arr.join(". ");
 
-    const preenchidos = Object.keys(extras).filter((k) => DOMINIO_KEYS.includes(k)).length;
-
-    const { error } = await supabase.from("perfil_vivo_membro").upsert(
-      {
-        membro_atipico_id: item.membro_id,
-        family_account_id: family.id,
-        // como_e mantém os interesses pra Ayla (campo legado que ela já lê).
-        como_e: interesses.length ? { interesses } : {},
-        essencial: item.conquista ? { conquista_inicial: item.conquista } : {},
-        categorias_extras: extras,
-        completude_pct: Math.round((preenchidos / DOMINIO_KEYS.length) * 100),
-      },
-      { onConflict: "membro_atipico_id" },
-    );
-    if (error) throw new Error(`Erro ao salvar primeiros sinais: ${error.message}`);
+    const perfil = await gravarPerfilDoOnboarding(supabase, {
+      membroId: item.membro_id,
+      familyId: family.id,
+      chavesDominio: DOMINIO_KEYS,
+      dominiosTexto,
+      interesses,
+      conquista: item.conquista,
+      rotina: item.rotina,
+    });
+    if (perfil.error) throw new Error(`Erro ao salvar primeiros sinais: ${perfil.error}`);
   }
 
   await bumpStep(supabase, family.id, Math.max(family.onboarding_step, 5));

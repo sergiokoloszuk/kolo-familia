@@ -10,17 +10,60 @@ export type ActionResult = { ok: true } | { ok: false; error: string };
 
 type Admin = ReturnType<typeof createServiceRoleClient>;
 
+const CONTAS_QA = new Set([
+  "qa-admin-dashboard@example.invalid",
+  "qa-owner-a-dashboard@example.invalid",
+  "qa-owner-b-dashboard@example.invalid",
+]);
 
+/** Executada antes da autenticação: ela também cria um cliente Supabase. */
+function conferirAmbienteQA() {
+  if (process.env.VERCEL_ENV !== "preview" ||
+      process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "") !== "https://bufljbmabfknzynvgoti.supabase.co") {
+    throw new Error("Escritas de teste bloqueadas: exigem o Preview com o banco QA autorizado. Nenhuma ação foi executada.");
+  }
+}
+
+function conferirContaQA(email: string | null | undefined) {
+  if (!email || !CONTAS_QA.has(email.trim().toLowerCase())) {
+    throw new Error("Esta conta não está na lista de QA autorizada. Nenhuma ação foi executada.");
+  }
+}
+
+async function conferirEscritaQA() {
+  conferirAmbienteQA();
+  const contexto = await requireAdmin();
+  conferirContaQA(contexto.user.email);
+  // Guarda local das ferramentas destrutivas. Não resolve a PEND-244 no restante do Admin.
+  if (contexto.role !== "admin_geral") {
+    throw new Error("Somente Admin Geral pode alterar dados nas contas QA autorizadas. Suporte e Conteúdo não podem executar estas ações.");
+  }
+  return contexto;
+}
+
+export type PermissaoTestesQA =
+  | { permitido: true; usuarioId: string; email: string }
+  | { permitido: false; motivo: string };
+
+/** A tela usa o mesmo portão das actions; chamada direta é conferida novamente. */
+export async function permissaoTestesQA(): Promise<PermissaoTestesQA> {
+  try {
+    const { user } = await conferirEscritaQA();
+    return { permitido: true, usuarioId: user.id, email: user.email! };
+  } catch (e) {
+    return { permitido: false, motivo: e instanceof Error ? e.message : "Ferramentas de escrita indisponíveis." };
+  }
+}
 
 /**
  * Recria a família do usuário do zero: apaga a linha de family_accounts
  * (o ON DELETE CASCADE leva TODOS os descendentes — membros, perfil vivo,
  * diários, conversas, mensagens da Ayla, relatórios, etc.) e recria o stub
  * espelhando o trigger handle_new_user (0004): family_accounts +
- * subscription_accesses (trial 30d) + ayla_preferences (desativada).
+ * subscription_accesses (trial interno) + ayla_preferences (desativada).
  *
  * O usuário de auth e o controle_acessos NÃO são tocados — só os dados da
- * família. Por isso é seguro pra resetar a própria conta de admin.
+ * família. Só é chamado após conferir ambiente, projeto, ator e alvo QA.
  */
 async function recriarFamiliaStub(admin: Admin, userId: string): Promise<ActionResult> {
   const { data: fam, error: errFind } = await admin
@@ -74,7 +117,7 @@ async function findUserIdByEmail(admin: Admin, email: string): Promise<string | 
  */
 export async function resetMinhaConta(): Promise<ActionResult> {
   try {
-    const { user } = await requireAdmin();
+    const { user } = await conferirEscritaQA();
     const admin = createServiceRoleClient();
     const res = await recriarFamiliaStub(admin, user.id);
     if (res.ok) {
@@ -95,8 +138,10 @@ const emailSchema = z.string().trim().toLowerCase().email("Email inválido");
  */
 export async function resetContaPorEmail(emailRaw: string): Promise<ActionResult> {
   try {
-    await requireAdmin();
+    conferirAmbienteQA();
     const email = emailSchema.parse(emailRaw);
+    conferirContaQA(email);
+    await conferirEscritaQA();
     const admin = createServiceRoleClient();
 
     const userId = await findUserIdByEmail(admin, email);
@@ -119,7 +164,7 @@ export async function resetContaPorEmail(emailRaw: string): Promise<ActionResult
  */
 export async function seedExemplo(): Promise<ActionResult> {
   try {
-    const { user } = await requireAdmin();
+    const { user } = await conferirEscritaQA();
     const admin = createServiceRoleClient();
 
     const { data: fam, error: errFam } = await admin
@@ -132,6 +177,17 @@ export async function seedExemplo(): Promise<ActionResult> {
 
     const familyId = fam.id as string;
 
+    // Antes de substituir dados, suspende a Ayla inclusive em caso de falha parcial.
+    // Exemplo de QA não concede consentimento nem habilita envio real.
+    const { data: preferencias, error: errAyla } = await admin
+      .from("ayla_preferences")
+      .upsert({ family_account_id: familyId, desativada: true, consentimento_em: null }, { onConflict: "family_account_id" })
+      .select("family_account_id,desativada,consentimento_em")
+      .single();
+    if (errAyla || !preferencias || preferencias.desativada !== true || preferencias.consentimento_em !== null) {
+      return { ok: false, error: `Falha ao confirmar a Ayla desativada: ${errAyla?.message ?? "sem confirmação"}` };
+    }
+
     // Slate limpo de membros (cascade limpa perfil_vivo_membro, diários, etc.).
     const { error: errDelMembros } = await admin
       .from("membros_atipicos")
@@ -143,7 +199,7 @@ export async function seedExemplo(): Promise<ActionResult> {
       .from("family_accounts")
       .update({
         nome_familia: "Família Exemplo",
-        whatsapp_e164: "+5511999990000",
+        whatsapp_e164: null,
         onboarding_step: 7,
         onboarding_completed: true,
       })
@@ -209,12 +265,6 @@ export async function seedExemplo(): Promise<ActionResult> {
       );
       if (errVivo) return { ok: false, error: `Falha ao salvar perfil vivo: ${errVivo.message}` };
     }
-
-    const { error: errAyla } = await admin
-      .from("ayla_preferences")
-      .update({ desativada: false, consentimento_em: new Date().toISOString() })
-      .eq("family_account_id", familyId);
-    if (errAyla) return { ok: false, error: `Falha ao ativar Ayla: ${errAyla.message}` };
 
     revalidatePath("/admin/teste");
     revalidatePath("/painel");
