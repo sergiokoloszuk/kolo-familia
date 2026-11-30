@@ -37,6 +37,7 @@ const items = [
   { href: "/dashboards", label: "Dashboards" },
   { href: "/admin/admins", label: "Admins" },
   { href: "/admin/teste", label: "Testes" },
+  { href: "/admin/qualidade/prova-voz", label: "Prova de voz" },
 ];
 
 export function AdminNav() {
