@@ -35,7 +35,7 @@ function entre(fonte: string, de: string, ate: string) {
 describe("uma lista de cada vez", () => {
   it("a lista geral só renderiza quando NÃO há recorte aberto", () => {
     // Nada entre a guarda e o bloco: a lista inteira está dentro dela.
-    expect(entre(PAGE, "{!segDef && (", '<Bloco titulo="Leads em trial"').trim()).toBe(
+    expect(entre(PAGE, "{!segDef && (", '<Bloco titulo="Trials históricos"').trim()).toBe(
       "{!segDef && (",
     );
   });
