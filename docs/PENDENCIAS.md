@@ -10380,6 +10380,32 @@ ligados. Ambos os crons continuam bloqueados. `/estrategias` redirecionou a
 login; teste autenticado e aceite humano ainda pendentes. PEND-208 aberta,
 PEND-104 inalterada. Sem merge/publicação em produção.
 
+**SMOKE AUTENTICADO DE FOCO — EVIDÊNCIA DE 28/10/2026.** Conta fictícia
+autorizada: seleção da pessoa, abertura de Foco, orientação sobre distração
+na escola e pedido natural de brincadeira executados pela interface. Três
+respostas entregues e persistidas; introdução usou idade e fatos disponíveis,
+orientação começou pelo apoio em casa e pedido entregou três jogos distintos
+com passos, continuidade e explicação da capacidade convidada. Materiais citados
+na introdução foram conferidos no texto livre já cadastrado, sem inventar
+preferências a partir da simulação. Metadados das mensagens confirmam Foco,
+OpenAI e V2; três eventos de conhecimento confirmam dois trechos recuperados e
+dois enviados por turno. Isso não comprova uso correto ou pós integral ativa.
+Formatação conferida no viewport disponível; largura desktop, áudio, memória
+automática, estrelas e aceite humano permanecem pendentes. Nenhum botão de
+atualização de perfil acionado. A conversa QA fica para revisão humana; remover
+somente essa conversa após o aceite, preservando o cadastro. Não fechar a
+PEND-208 nem publicar por este smoke. Produto pediu consolidar o contrato de
+Foco em prompt para revisão, incluindo fluidez e encaminhamentos contextuais
+às telas existentes (Lúdico, história, avatar), preservando pessoa e continuidade.
+Essa navegação é requisito para discutir, não capacidade nova já comprovada.
+Produto acrescentou à proposta: trial de 15 dias; acompanhamento com tema,
+objetivo e frequência aceitos pela família (inclusive não diário), avanço com
+base em tentativa/resultado e pausas; opções clicáveis para continuar, abrir
+ferramenta, combinar contatos e avaliar. O código de mensagem espontânea ainda
+limita `diaTrial` a sete; mecanismos de cadência não comprovam a jornada nova.
+Contrato consolidado na SPEC para revisão; sem alteração de acesso, cobrança,
+scheduler ou envio externo. PEND-208 aberta, PEND-104 inalterada.
+
 **PUBLICAÇÃO AUTORIZADA COM RESSALVAS (28/09).** A diretriz compartilhada de
 brincadeira cobre pedido direto, conversa web, apoio, aprofundamento e proposta
 espontânea, respeitando idade, comunicação, Perfil, segurança e quantidade do

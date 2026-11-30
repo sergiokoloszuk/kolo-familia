@@ -471,3 +471,43 @@ provedor OpenAI e isolamento Preview ligado. Os dois crons continuaram exibindo
 `preview_somente_conversa`. O bloqueio de reautenticação desta etapa foi resolvido;
 as provas anteriores permanecem como histórico. A conversa exige login da titular.
 Esse deploy ainda não contém os ajustes locais de Foco e não prova aceite humano.
+
+### Descoberta dos recursos na conversa — direção para revisão
+
+Produto pediu incluir no contrato de Foco os encaminhamentos contextuais às
+telas existentes da Web: Lúdico, avatar, histórias e demais ferramentas quando
+pertinentes. Explicar a ligação com a dificuldade e oferecer acesso à tela certa,
+sem interromper a ajuda nem tornar a ferramenta obrigatória. Preservar membro,
+objetivo e contexto ao sair e retornar; não fazer a família contar tudo de novo.
+Separar recomendar, preparar conteúdo, abrir tela e criar/salvar com sucesso.
+Não dizer que criou história, avatar, rotina ou registro sem ação confirmada.
+Sem convite comercial ou catálogo de recursos em todo turno. Essa direção vai
+ao prompt de revisão humana; não é nova navegação já implementada/validada.
+
+### Trial de 15 dias e acompanhamento aceito — proposta para revisão
+
+Produto definiu 15 dias como referência da nova proposta. Escolher com a família
+pessoa, tema, objetivo observável e frequência/canal/horário de acompanhamento;
+registrar aceite e permitir reduzir, pausar ou encerrar. Não pressupor contato
+diário. Cada retorno retoma tentativa e resultado e escolhe manter, facilitar,
+variar ou avançar; silêncio não autoriza novas mensagens ou tema diferente.
+Não confundir dia do acompanhamento com prazo oficial do trial, nem reiniciar
+o prazo ao aceitar plano. Os 15 dias não significam 15 mensagens obrigatórias.
+
+Investigação restrita: há cadência e mensagens de trial; o cálculo de `diaTrial`
+em `mensagemEspontanea.ts` ainda usa `Math.min(7, ...)`, e o Manual v2 distingue
+contratos/fundação de comportamento ativo. Isso não valida uma jornada completa
+de 15 dias com frequência aceita e conteúdo progressivo. Não alterar duração
+de acesso, cobrança, crons ou mensagens nesta consolidação documental.
+
+### Opções clicáveis para continuar — proposta para revisão
+
+Os cartões temáticos já são links; as ofertas de continuidade observadas na
+conversa ainda eram texto. Produto quer opções clicáveis: continuar conversa,
+abrir ferramenta, combinar acompanhamento e avaliar a resposta. Rótulo deve
+explicar a ação; contexto, alvo e histórico precisam ser preservados. Escrever
+e responder por áudio continuam disponíveis, sem obrigar uso de botões.
+Abrir tela não equivale a gerar/salvar artefato. Não executar ação onerosa ou
+escrita de negócio apenas por renderizar sugestão. Feedback não é escolha de
+menu; clique repetido não pode duplicar mensagem, combinado ou artefato.
+São elementos do prompt de revisão humana, não uma nova implementação pronta.
