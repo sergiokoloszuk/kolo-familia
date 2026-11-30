@@ -1,0 +1,31 @@
+{
+  "geradoEm": "2026-11-27T22:57:02.184Z",
+  "escopo": "Somente auditoria editorial das45entradas; nenhum código funcional/modelo/rede/banco/teste de produto",
+  "arquivos": [
+    {
+      "arquivo": "PARECER-FRENTE-C.md",
+      "bytes": 8267,
+      "sha256": "db4a2e09f11c55a3b5660b5d49e2a10cafcc8a0b758d6c9e94d7736e528571aa"
+    },
+    {
+      "arquivo": "MATRIZ-FRENTE-C.json",
+      "bytes": 244080,
+      "sha256": "a1ce234e6da4b1b834c646f70f62fa1ae0a92563f8b49cf554fb980fb342f7ff"
+    },
+    {
+      "arquivo": "MATRIZ-FRENTE-C.md",
+      "bytes": 21857,
+      "sha256": "259fd300cbfa3af1d32ae1654e4bab872f12a49306160fdb5ce42e98ff25d112"
+    },
+    {
+      "arquivo": "LEITURA-E-CORPUS.json",
+      "bytes": 7819,
+      "sha256": "d5c7b14c7f4b88872deffc49853097d40ba2b75e6c5afd71e0f61cd11a14a3e0"
+    },
+    {
+      "arquivo": "montar-auditoria.mjs",
+      "bytes": 27617,
+      "sha256": "a7fb1b96f247eccef12f326c43aa880f01666f01c60093c8efe634db1fe5afae"
+    }
+  ]
+}

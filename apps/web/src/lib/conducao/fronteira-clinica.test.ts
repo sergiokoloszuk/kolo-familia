@@ -367,7 +367,9 @@ describe("piso clínico — resposta de verdade, não recusa nem acolhimento vaz
 
   it("aponta o caminho sem graduar gravidade nem decidir atendimento", () => {
     expect(piso).toMatch(/pediatra|profissional/);
-    expect(piso).toMatch(/SAMU, 192/);
+    // E1: o piso clínico geral não implica emergência atual.
+    // A expectativa antiga foi preservada na evidência B02 antes desta revisão.
+    expect(piso).not.toMatch(/\b(?:192|188)\b|SAMU|CVV/);
     expect(piso).not.toMatch(/grave|urgente|leve|não precisa/i);
   });
 

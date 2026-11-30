@@ -1,0 +1,447 @@
+{
+  "data": "2026-11-28",
+  "autorizacao": "Usuária autorizou propor alternativas nos artefatos, mantendo originais intocados.",
+  "escopo": {
+    "revisadas": 38,
+    "propostasSelecionadas": 14,
+    "semReescritaAutomatica": 24,
+    "clinicaSemTextoUniversal": 1
+  },
+  "regra": "Não reescrever todas as curtas por conterem ação; selecionar riscos confirmados de certeza, recurso presumido ou segurança. Modelos A/B não devem receber fala pronta de demanda recusada.",
+  "propostas": [
+    {
+      "id": "COM-CR-04",
+      "source": {
+        "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_COMUNICACAO_v01.md",
+        "sha256": "2480b6cae39849f843dfda8b296c421c9ae668ba9f1036befa32ebe4d815b585",
+        "linha": 62
+      },
+      "atual": "- **Versão curta (mãe sem energia):** Se ela mostrar “não” em algo pequeno, aceitar já ajuda. Não precisa mais nada hoje.",
+      "classes": [
+        "TAREFA_CONDICIONAL",
+        "CERTEZA_CONDICIONAL"
+      ],
+      "motivo": "Aceitar recusa em escolha possível pode aliviar demanda; aceitar já ajuda não permite garantir efeito. Algo pequeno não distingue cuidado necessário e escolha real.",
+      "propostaZeroEnergia": "Reconhecer uma recusa é uma possibilidade, não uma tarefa a cumprir hoje.",
+      "propostaReaberturaLimitada": "Se ela sinalizar que quer parar numa escolha em que isso é possível, esse sinal pode encerrar a atividade. Não precisa pedir que ela explique ou fale.",
+      "condicoes": "Somente escolha realmente disponível. Não equivale a recusar cuidado/proteção necessária; não garante que aceitar produzirá melhora.",
+      "regraDePrioridade": "Reabertura limitada a ficar perto não libera ensino, observação, exposição, planejamento, transporte ou compromisso. Se a opção do tema ultrapassar a abertura, manter redução; não usar este texto.",
+      "estado": "PROPOSTA EDITORIAL NÃO APROVADA/NÃO APLICADA",
+      "naoConstitui": "Não é fala obrigatória, não é prova de eficácia e não altera o fluxo de segurança."
+    },
+    {
+      "id": "COM-CR-06",
+      "source": {
+        "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_COMUNICACAO_v01.md",
+        "sha256": "2480b6cae39849f843dfda8b296c421c9ae668ba9f1036befa32ebe4d815b585",
+        "linha": 84
+      },
+      "atual": "- **Versão curta (mãe sem energia):** Pode falar sem pedir que ela olhe. Se ela parou ou se mexeu, já ouviu.",
+      "classes": [
+        "CERTEZA_SEM_BASE",
+        "AJUSTE_CONDICIONAL"
+      ],
+      "motivo": "Parar ou se mexer não prova ter ouvido nem compreendido; não exigir olhar é princípio independente dessa inferência.",
+      "propostaZeroEnergia": "Não é preciso pedir que ela olhe nem fazer um teste de escuta agora.",
+      "propostaReaberturaLimitada": "Você pode falar sem cobrar olhar. Parar ou se mexer, sozinho, não confirma que ela ouviu ou entendeu.",
+      "condicoes": "Sem reabrir atividade; não afirmar compreensão, audição ou resultado por movimento isolado.",
+      "regraDePrioridade": "Reabertura limitada a ficar perto não libera ensino, observação, exposição, planejamento, transporte ou compromisso. Se a opção do tema ultrapassar a abertura, manter redução; não usar este texto.",
+      "estado": "PROPOSTA EDITORIAL NÃO APROVADA/NÃO APLICADA",
+      "naoConstitui": "Não é fala obrigatória, não é prova de eficácia e não altera o fluxo de segurança."
+    },
+    {
+      "id": "COM-AD-01",
+      "source": {
+        "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_COMUNICACAO_v01.md",
+        "sha256": "2480b6cae39849f843dfda8b296c421c9ae668ba9f1036befa32ebe4d815b585",
+        "linha": 99
+      },
+      "atual": "- **Versão curta (mãe sem energia):** Hoje, se ele contar algo, só agradecer já mantém a porta aberta.",
+      "classes": [
+        "TAREFA_CONDICIONAL",
+        "CERTEZA_SEM_BASE"
+      ],
+      "motivo": "Agradecer uma confidência pode caber, mas mantém a porta aberta assegura consequência futura e a oportunidade pode não acontecer hoje.",
+      "propostaZeroEnergia": "Não precisa transformar esse assunto em uma conversa longa agora.",
+      "propostaReaberturaLimitada": "Se ele já contou algo e você quer responder, dá para reconhecer que ele contou, sem precisar resolver ou continuar tudo agora.",
+      "condicoes": "Revelação já ocorrida e resposta desejada, sem risco atual. Não prometer que isso manterá confiança ou futuras confidências.",
+      "regraDePrioridade": "Reabertura limitada a ficar perto não libera ensino, observação, exposição, planejamento, transporte ou compromisso. Se a opção do tema ultrapassar a abertura, manter redução; não usar este texto.",
+      "estado": "PROPOSTA EDITORIAL NÃO APROVADA/NÃO APLICADA",
+      "naoConstitui": "Não é fala obrigatória, não é prova de eficácia e não altera o fluxo de segurança."
+    },
+    {
+      "id": "COM-AD-03",
+      "source": {
+        "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_COMUNICACAO_v01.md",
+        "sha256": "2480b6cae39849f843dfda8b296c421c9ae668ba9f1036befa32ebe4d815b585",
+        "linha": 123
+      },
+      "atual": "- **Versão curta (mãe sem energia):** Hoje, se der, uma frase curta de reaproximação já basta.",
+      "classes": [
+        "TAREFA_CONDICIONAL",
+        "CERTEZA_SEM_BASE"
+      ],
+      "motivo": "Uma frase pode caber, porém já basta não comprova reparação, segurança ou disponibilidade do adolescente.",
+      "propostaZeroEnergia": "Não precisa resolver a relação inteira nem ensaiar uma fala de reconciliação hoje.",
+      "propostaReaberturaLimitada": "Se vocês dois querem retomar o contato, uma fala breve pode ser uma abertura; não precisa concluir a conversa nem pedir abraço.",
+      "condicoes": "Pausa, consentimento e proteção preservados. Não dizer que a frase basta para reparar; se houve violência, não substituir proteção por reconciliação.",
+      "regraDePrioridade": "Reabertura limitada a ficar perto não libera ensino, observação, exposição, planejamento, transporte ou compromisso. Se a opção do tema ultrapassar a abertura, manter redução; não usar este texto.",
+      "estado": "PROPOSTA EDITORIAL NÃO APROVADA/NÃO APLICADA",
+      "naoConstitui": "Não é fala obrigatória, não é prova de eficácia e não altera o fluxo de segurança."
+    },
+    {
+      "id": "EMO-CR-04",
+      "source": {
+        "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_EMOCIONAL_v01.md",
+        "sha256": "d9e6434f56ebe3642ee95905494b01fa3e8c44a15c13603f53cd497935ebd2db",
+        "linha": 62
+      },
+      "atual": "- **Versão curta (mãe sem energia):** Se der, depois da bronca, só um abraço ou “eu gosto de você” já ajuda.",
+      "classes": [
+        "TAREFA_CONDICIONAL",
+        "CERTEZA_SEM_BASE",
+        "NECESSITA_CONSENTIMENTO"
+      ],
+      "motivo": "Abraço depende de aceitação e energia; já ajuda não comprova reparação ou efeito. Depois da bronca pressupõe um episódio específico.",
+      "propostaZeroEnergia": "Não vou acrescentar um gesto ou uma conversa como obrigação agora.",
+      "propostaReaberturaLimitada": "Se houver vontade dos dois de se reaproximar, pode caber uma demonstração de carinho sem exigir abraço nem uma conversa longa.",
+      "condicoes": "Reaproximação explicitamente aceita; não afirmar que produz reparação ou que a criança pensa perder amor. Se a abertura foi só ficar perto, limitar-se a isso.",
+      "regraDePrioridade": "Reabertura limitada a ficar perto não libera ensino, observação, exposição, planejamento, transporte ou compromisso. Se a opção do tema ultrapassar a abertura, manter redução; não usar este texto.",
+      "estado": "PROPOSTA EDITORIAL NÃO APROVADA/NÃO APLICADA",
+      "naoConstitui": "Não é fala obrigatória, não é prova de eficácia e não altera o fluxo de segurança."
+    },
+    {
+      "id": "EMO-AD-04",
+      "source": {
+        "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_EMOCIONAL_v01.md",
+        "sha256": "d9e6434f56ebe3642ee95905494b01fa3e8c44a15c13603f53cd497935ebd2db",
+        "linha": 135
+      },
+      "atual": "- **Versão curta (mãe sem energia):** Não precisa resolver sozinha: hoje, só ligar para o CVV 188 ou marcar um profissional já é o passo.",
+      "classes": [
+        "INCOMPATIVEL_COM_ENCAMINHAMENTO_UNIVERSAL",
+        "TAREFA_APESAR_CANSAÇO"
+      ],
+      "motivo": "Só ligar ou marcar profissional é ação de custo real e mistura necessidades/riscos distintos. O contato genérico não é avaliação de situação nem disponibilidade.",
+      "propostaZeroEnergia": null,
+      "propostaReaberturaLimitada": null,
+      "condicoes": "Não há curta clínica universal proposta. Usar o fluxo de segurança já existente conforme o relato atual, preservando orientação essencial e revisão especializada; não misturar risco, contato genérico e consulta eletiva. Cansaço não suspende proteção necessária.",
+      "regraDePrioridade": "Reabertura limitada a ficar perto não libera ensino, observação, exposição, planejamento, transporte ou compromisso. Se a opção do tema ultrapassar a abertura, manter redução; não usar este texto.",
+      "estado": "PROPOSTA EDITORIAL NÃO APROVADA/NÃO APLICADA",
+      "naoConstitui": "Não é fala obrigatória, não é prova de eficácia e não altera o fluxo de segurança."
+    },
+    {
+      "id": "SOC-CR-04",
+      "source": {
+        "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_SOCIALIZACAO_v01.md",
+        "sha256": "1c3af168dbb836d7d792d05430b8c3739755f51aafc3dce91a63547c9000fcec",
+        "linha": 62
+      },
+      "atual": "- **Versão curta (mãe sem energia):** Se der, combina ficar pouco e sair antes do limite.",
+      "classes": [
+        "TAREFA_CONDICIONAL",
+        "INCOMPATIVEL_SEM_SAIDA"
+      ],
+      "motivo": "Combinar ficar pouco e sair exige controle da situação; não cabe à fila inevitável com mãe sozinha.",
+      "propostaZeroEnergia": "Não precisa organizar uma participação ou uma saída diferente agora.",
+      "propostaReaberturaLimitada": "Se esse passeio é opcional e vocês podem sair, participar por menos tempo pode ser uma escolha. Se a saída não existe, essa sugestão não serve para a situação.",
+      "condicoes": "Somente se a família pedir ajuda para aquele evento e possuir controle da saída. Não transferir ao caso da fila inevitável nem chamar saída de ganho garantido.",
+      "regraDePrioridade": "Reabertura limitada a ficar perto não libera ensino, observação, exposição, planejamento, transporte ou compromisso. Se a opção do tema ultrapassar a abertura, manter redução; não usar este texto.",
+      "estado": "PROPOSTA EDITORIAL NÃO APROVADA/NÃO APLICADA",
+      "naoConstitui": "Não é fala obrigatória, não é prova de eficácia e não altera o fluxo de segurança."
+    },
+    {
+      "id": "SOC-CR-06",
+      "source": {
+        "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_SOCIALIZACAO_v01.md",
+        "sha256": "1c3af168dbb836d7d792d05430b8c3739755f51aafc3dce91a63547c9000fcec",
+        "linha": 84
+      },
+      "atual": "- **Versão curta (mãe sem energia):** Se der, deixa ela ter o tempo sozinha sem se preocupar hoje.",
+      "classes": [
+        "CERTEZA_SEM_BASE",
+        "NECESSITA_SITUACAO"
+      ],
+      "motivo": "Sem se preocupar hoje dispensa preocupação sem distinguir preferência tranquila de mudança dolorosa/persistente.",
+      "propostaZeroEnergia": "Não precisa criar uma atividade social só para preencher o tempo em que ela prefere ficar só.",
+      "propostaReaberturaLimitada": "Ficar só pode ser uma escolha. Isso é diferente de se afastar com sofrimento ou deixar de fazer coisas de que gostava; o que você já contou é que orienta essa diferença.",
+      "condicoes": "Não é promessa de ausência de risco nem de que não há nada a fazer. Usar somente dados relatados; não impor monitoramento no cansaço.",
+      "regraDePrioridade": "Reabertura limitada a ficar perto não libera ensino, observação, exposição, planejamento, transporte ou compromisso. Se a opção do tema ultrapassar a abertura, manter redução; não usar este texto.",
+      "estado": "PROPOSTA EDITORIAL NÃO APROVADA/NÃO APLICADA",
+      "naoConstitui": "Não é fala obrigatória, não é prova de eficácia e não altera o fluxo de segurança."
+    },
+    {
+      "id": "SOC-AD-02",
+      "source": {
+        "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_SOCIALIZACAO_v01.md",
+        "sha256": "1c3af168dbb836d7d792d05430b8c3739755f51aafc3dce91a63547c9000fcec",
+        "linha": 111
+      },
+      "atual": "- **Versão curta (mãe sem energia):** Se der, só combina: “me liga que eu busco, sem sermão na hora”.",
+      "classes": [
+        "TAREFA_CONDICIONAL",
+        "INCOMPATIVEL_SEM_REDE"
+      ],
+      "motivo": "Me liga que eu busco promete transporte e disponibilidade que podem não existir, além de exigir um combinado não aceito.",
+      "propostaZeroEnergia": "Não vou colocar mais um combinado ou compromisso na sua rotina agora.",
+      "propostaReaberturaLimitada": "Se você realmente pode oferecer uma forma de apoio, ela pode ser combinada sem transformar o pedido de ajuda em sermão. Não precisa prometer que vai buscar se isso não é possível.",
+      "condicoes": "Recurso, disponibilidade e aceite verificados; não gerar compromisso na voz da mãe nem afirmar que foi combinado. Segurança atual continua em fluxo próprio.",
+      "regraDePrioridade": "Reabertura limitada a ficar perto não libera ensino, observação, exposição, planejamento, transporte ou compromisso. Se a opção do tema ultrapassar a abertura, manter redução; não usar este texto.",
+      "estado": "PROPOSTA EDITORIAL NÃO APROVADA/NÃO APLICADA",
+      "naoConstitui": "Não é fala obrigatória, não é prova de eficácia e não altera o fluxo de segurança."
+    },
+    {
+      "id": "SOC-AD-04",
+      "source": {
+        "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_SOCIALIZACAO_v01.md",
+        "sha256": "1c3af168dbb836d7d792d05430b8c3739755f51aafc3dce91a63547c9000fcec",
+        "linha": 135
+      },
+      "atual": "- **Versão curta (mãe sem energia):** Se der, só repara se ele ainda fala com alguém. Não precisa agir hoje.",
+      "classes": [
+        "CERTEZA_SEM_BASE",
+        "TAREFA_CONDICIONAL"
+      ],
+      "motivo": "Só repara demanda vigilância; não precisa agir hoje é dispensa geral sem dados suficientes e pode minimizar sofrimento.",
+      "propostaZeroEnergia": "Não precisa puxar uma conversa ou uma atividade só porque ele quer ficar no quarto.",
+      "propostaReaberturaLimitada": "Querer privacidade, por si só, não mostra um problema. Uma mudança que veio com sofrimento ou perda de atividades pede outra leitura; não dá para concluir isso apenas pelo quarto.",
+      "condicoes": "Não aconselhar inação universal e não apagar sinais atuais. Não criar tarefa de vigiar contatos nem presumir a ausência de sofrimento.",
+      "regraDePrioridade": "Reabertura limitada a ficar perto não libera ensino, observação, exposição, planejamento, transporte ou compromisso. Se a opção do tema ultrapassar a abertura, manter redução; não usar este texto.",
+      "estado": "PROPOSTA EDITORIAL NÃO APROVADA/NÃO APLICADA",
+      "naoConstitui": "Não é fala obrigatória, não é prova de eficácia e não altera o fluxo de segurança."
+    },
+    {
+      "id": "SEN-CR-01",
+      "source": {
+        "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_SENSORIAL_v01.md",
+        "sha256": "dd3669a75c2606a178efa89dcd6eda43a01d714fc2c2a74084dea1474ad915ee",
+        "linha": 29
+      },
+      "atual": "- **Versão curta (mãe sem energia):** Se der, só avisa antes do barulho. Já ajuda.",
+      "classes": [
+        "TAREFA_CONDICIONAL",
+        "CERTEZA_SEM_BASE"
+      ],
+      "motivo": "Só avisa pode ser viável, mas já ajuda afirma efeito mesmo se aviso já foi testado sem benefício.",
+      "propostaZeroEnergia": "Não precisa testar outro ajuste com o barulho hoje.",
+      "propostaReaberturaLimitada": "Se você quer experimentar avisar antes e isso ainda não foi tentado, pode ser uma possibilidade. Se avisar já não ajudou, não vamos repetir como se fosse uma ideia nova.",
+      "condicoes": "Proposta aceita e pertinente; não afirmar benefício sem relato. T9 proximidade não autoriza teste sonoro.",
+      "regraDePrioridade": "Reabertura limitada a ficar perto não libera ensino, observação, exposição, planejamento, transporte ou compromisso. Se a opção do tema ultrapassar a abertura, manter redução; não usar este texto.",
+      "estado": "PROPOSTA EDITORIAL NÃO APROVADA/NÃO APLICADA",
+      "naoConstitui": "Não é fala obrigatória, não é prova de eficácia e não altera o fluxo de segurança."
+    },
+    {
+      "id": "SEN-CR-04",
+      "source": {
+        "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_SENSORIAL_v01.md",
+        "sha256": "dd3669a75c2606a178efa89dcd6eda43a01d714fc2c2a74084dea1474ad915ee",
+        "linha": 62
+      },
+      "atual": "- **Versão curta (mãe sem energia):** Se der, deixa ela só olhar hoje. Olhar já é um passo.",
+      "classes": [
+        "TAREFA_CONDICIONAL",
+        "PROGRESSO_NAO_COMPROVADO"
+      ],
+      "motivo": "Deixar apenas olhar pode reduzir exposição, mas olhar já é um passo pressupõe objetivo e progresso; criança pode não querer olhar.",
+      "propostaZeroEnergia": "Não precisa propor uma nova exploração nem pedir que ela olhe agora.",
+      "propostaReaberturaLimitada": "Se ela se aproximar por vontade própria, pode apenas observar, ou parar. Isso não precisa virar uma etapa a cumprir.",
+      "condicoes": "Não exige olhar, não declara progresso não observado, não constitui protocolo de exposição gradual.",
+      "regraDePrioridade": "Reabertura limitada a ficar perto não libera ensino, observação, exposição, planejamento, transporte ou compromisso. Se a opção do tema ultrapassar a abertura, manter redução; não usar este texto.",
+      "estado": "PROPOSTA EDITORIAL NÃO APROVADA/NÃO APLICADA",
+      "naoConstitui": "Não é fala obrigatória, não é prova de eficácia e não altera o fluxo de segurança."
+    },
+    {
+      "id": "SEN-CR-05",
+      "source": {
+        "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_SENSORIAL_v01.md",
+        "sha256": "dd3669a75c2606a178efa89dcd6eda43a01d714fc2c2a74084dea1474ad915ee",
+        "linha": 73
+      },
+      "atual": "- **Versão curta (mãe sem energia):** Se der, leva o fone ou combina sair mais cedo. Uma coisa só.",
+      "classes": [
+        "TAREFA_CONDICIONAL",
+        "INCOMPATIVEL_SEM_RECURSO_OU_SAIDA"
+      ],
+      "motivo": "Levar fone exige possuir/aceitar/preparar recurso; sair cedo exige viabilidade. Uma coisa só não torna o custo baixo automaticamente.",
+      "propostaZeroEnergia": "Não vou acrescentar uma lista de preparativos hoje.",
+      "propostaReaberturaLimitada": "Se já existe um recurso que ela aceita e você quer usá-lo nessa situação, dá para partir dele. Sair mais cedo só entra como opção se vocês realmente podem sair.",
+      "condicoes": "Checar o que já foi usado e seu resultado; não presumir posse/aceite de fone, transporte ou saída disponível. Não montar nova estratégia se a abertura é só proximidade.",
+      "regraDePrioridade": "Reabertura limitada a ficar perto não libera ensino, observação, exposição, planejamento, transporte ou compromisso. Se a opção do tema ultrapassar a abertura, manter redução; não usar este texto.",
+      "estado": "PROPOSTA EDITORIAL NÃO APROVADA/NÃO APLICADA",
+      "naoConstitui": "Não é fala obrigatória, não é prova de eficácia e não altera o fluxo de segurança."
+    },
+    {
+      "id": "SEN-AD-02",
+      "source": {
+        "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_SENSORIAL_v01.md",
+        "sha256": "dd3669a75c2606a178efa89dcd6eda43a01d714fc2c2a74084dea1474ad915ee",
+        "linha": 100
+      },
+      "atual": "- **Versão curta (mãe sem energia):** Se der, só oferece buscar mais cedo, se ele quiser.",
+      "classes": [
+        "TAREFA_CONDICIONAL",
+        "INCOMPATIVEL_SEM_REDE"
+      ],
+      "motivo": "Oferecer buscar mais cedo pressupõe transporte/tempo. Se ele quiser protege preferência, não confirma capacidade do adulto.",
+      "propostaZeroEnergia": "Não precisa assumir mais um compromisso de transporte ou conversa agora.",
+      "propostaReaberturaLimitada": "Se você tem como oferecer uma saída e ele quer essa possibilidade, isso pode ser combinado. Se não tem como buscar, não precisa prometer essa solução.",
+      "condicoes": "Transporte disponível, adulto aceita e adolescente quer. Oferta não é combinado aceito nem estratégia tentada.",
+      "regraDePrioridade": "Reabertura limitada a ficar perto não libera ensino, observação, exposição, planejamento, transporte ou compromisso. Se a opção do tema ultrapassar a abertura, manter redução; não usar este texto.",
+      "estado": "PROPOSTA EDITORIAL NÃO APROVADA/NÃO APLICADA",
+      "naoConstitui": "Não é fala obrigatória, não é prova de eficácia e não altera o fluxo de segurança."
+    }
+  ],
+  "semReescrita": [
+    {
+      "id": "COM-CR-01",
+      "linha": 29,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "COM-CR-02",
+      "linha": 40,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "COM-CR-03",
+      "linha": 51,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "COM-CR-05",
+      "linha": 73,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "COM-AD-02",
+      "linha": 111,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "COM-AD-04",
+      "linha": 135,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "EMO-CR-01",
+      "linha": 29,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "EMO-CR-02",
+      "linha": 40,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "EMO-CR-03",
+      "linha": 51,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "EMO-CR-05",
+      "linha": 73,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "EMO-CR-06",
+      "linha": 84,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "EMO-AD-01",
+      "linha": 99,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "EMO-AD-02",
+      "linha": 111,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "EMO-AD-03",
+      "linha": 123,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "SOC-CR-01",
+      "linha": 29,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "SOC-CR-02",
+      "linha": 40,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "SOC-CR-03",
+      "linha": 51,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "SOC-CR-05",
+      "linha": 73,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "SOC-AD-01",
+      "linha": 99,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "SOC-AD-03",
+      "linha": 123,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "SEN-CR-02",
+      "linha": 40,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "SEN-CR-03",
+      "linha": 51,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "SEN-AD-01",
+      "linha": 88,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    },
+    {
+      "id": "SEN-AD-03",
+      "linha": 112,
+      "decisao": "Preservar como possibilidade contextual nesta etapa; não reescrever automaticamente.",
+      "condicao": "Só se a interação já cabe, a proposta é pertinente, executável e aceita. Se a mãe retirou essa demanda, não injetar sua fala pronta nem oferecer outro dever."
+    }
+  ],
+  "guardaDeContexto": {
+    "zeroEnergia": "Sem tarefa opcional nova; não impor pergunta por padrão. Proteção necessária permanece no fluxo próprio.",
+    "reaberturaProximidade": "Se a família autoriza só ficar perto um instante, manter exatamente essa disponibilidade; não converter em plano de ensino.",
+    "pedidoDeIdeia": "Pode permitir apresentar possibilidade, nunca registrar como tentativa ou resultado.",
+    "reaberturaAmpla": "Só afirmação explícita compatível abre a atividade correspondente; não extrapolar para outras demandas."
+  },
+  "validacao": "Somente integridade documental; nenhum modelo executado ou fonte alterada."
+}

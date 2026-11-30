@@ -13,6 +13,7 @@ import {
 import { simular, type ResultadoSimulacao, type VersaoParaTeste } from "./actions";
 
 type Aba = "cru" | "web" | "whatsapp";
+const formatarTokens = (valor: number | null) => valor === null ? "não informado" : valor.toLocaleString("pt-BR");
 
 export function Simulador({
   familias,
@@ -48,12 +49,12 @@ export function Simulador({
     setErro(null);
   }
 
-  const acumulado = turnos.reduce(
+  const acumulado = turnos.reduce<{ llms: number; consultas: number; entrada: number | null; saida: number | null; ms: number }>(
     (a, t) => ({
       llms: a.llms + t.resposta.llms,
       consultas: a.consultas + t.resposta.consultas,
-      entrada: a.entrada + t.resposta.tokensEntrada,
-      saida: a.saida + t.resposta.tokensSaida,
+      entrada: a.entrada === null || t.resposta.tokensEntrada === null ? null : a.entrada + t.resposta.tokensEntrada,
+      saida: a.saida === null || t.resposta.tokensSaida === null ? null : a.saida + t.resposta.tokensSaida,
       ms: a.ms + t.resposta.msTotal,
     }),
     { llms: 0, consultas: 0, entrada: 0, saida: 0, ms: 0 },
@@ -139,8 +140,8 @@ export function Simulador({
                 <Metrica k="foco" v={t.resposta.foco} />
                 <Metrica k="LLMs" v={String(t.resposta.llms)} />
                 <Metrica k="consultas" v={String(t.resposta.consultas)} />
-                <Metrica k="tokens ent." v={t.resposta.tokensEntrada.toLocaleString("pt-BR")} />
-                <Metrica k="tokens saí." v={t.resposta.tokensSaida.toLocaleString("pt-BR")} />
+                <Metrica k="tokens ent." v={formatarTokens(t.resposta.tokensEntrada)} />
+                <Metrica k="tokens saí." v={formatarTokens(t.resposta.tokensSaida)} />
                 <Metrica k="contexto" v={`${t.resposta.msContexto} ms`} />
                 <Metrica k="modelo" v={`${(t.resposta.msModelo / 1000).toFixed(1)} s`} />
                 <Metrica k="ponta a ponta" v={`${(t.resposta.msTotal / 1000).toFixed(1)} s`} />
@@ -151,8 +152,8 @@ export function Simulador({
           <p className="rounded-md bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
             <strong>Sessão:</strong> {turnos.length} {turnos.length === 1 ? "turno" : "turnos"} ·{" "}
             {acumulado.llms} LLMs · {acumulado.consultas} consultas ·{" "}
-            {acumulado.entrada.toLocaleString("pt-BR")} tokens de entrada ·{" "}
-            {acumulado.saida.toLocaleString("pt-BR")} de saída ·{" "}
+            {formatarTokens(acumulado.entrada)} tokens de entrada ·{" "}
+            {formatarTokens(acumulado.saida)} de saída ·{" "}
             {(acumulado.ms / 1000).toFixed(1)}s no total
           </p>
         </div>

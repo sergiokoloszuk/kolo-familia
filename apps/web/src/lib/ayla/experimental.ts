@@ -1,5 +1,5 @@
 import { encaminhamentoRiscoAtual, segurancaAberta } from "./estado-seguranca";
-import { inferirDisponibilidadeAdulto, blocoDisponibilidadeAdulto, type DisponibilidadeAdulto } from "@/lib/conducao/continuidade";
+import { inferirDisponibilidadeAdulto, blocoDisponibilidadeAdulto, blocoRestricaoEnergia, type DisponibilidadeAdulto } from "@/lib/conducao/continuidade";
 /**
  * ╔══════════════════════════════════════════════════════════════════════════╗
  * ║  AYLA OFICIAL DE PRODUÇÃO — É ESTE ARQUIVO QUE ATENDE AS FAMÍLIAS.       ║
@@ -39,10 +39,11 @@ import { inferirDisponibilidadeAdulto, blocoDisponibilidadeAdulto, type Disponib
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { idadeAnos } from "@/lib/idade";
-import { gerarConversacional, MODELO_CONVERSA } from "@/lib/ia/provider";
+import { comRegraCrencas } from "@/lib/conducao/diretrizes";
+import { gerarConversacional, MODELO_CONVERSA, type SaidaConversacional } from "@/lib/ia/provider";
 import { BLOCO_DNA } from "@/lib/conducao/dna-especialistas";
 import { apurarEstadoDoTurno, blocoDeEstado } from "@/lib/conducao/estado-do-turno";
-import { fronteiraAtravessada } from "@/lib/conducao/fronteiras";
+import { revisarOrientacaoComUmaRegeneracao } from "@/lib/conducao/fronteiras";
 import {
   formaAtravessada,
   ehMenuDeAlternativas,
@@ -288,8 +289,11 @@ export type TurnoExperimental = {
   metrica: {
     consultasBanco: number;
     chamadasLLM: number;
-    tokensEntrada: number;
-    tokensSaida: number;
+    tokensEntrada: number | null;
+    tokensSaida: number | null;
+    chamadasSemUsage?: number;
+    tokensEntradaConhecidos?: number;
+    tokensSaidaConhecidos?: number;
     msContexto: number;
     msModelo: number;
     msInspecao: number;
@@ -315,6 +319,7 @@ export type TurnoExperimental = {
     natureza: NaturezaDoTurno;
     /** `admin` = documento publicado; `fallback` = Core do código. */
     coreOrigem: "admin" | "fallback" | "nao_consultado";
+    revisaoOrientacao?: {versao:string;regenerou:boolean;usouMinima:boolean;motivos:string[];motivosDepois:string[];versaoMinima:string|null};
     coreVersao: number | null;
     /**
      * ⚠️ AS TRÊS CAMADAS DO ACERVO, SEPARADAS DE PROPÓSITO.
@@ -444,6 +449,7 @@ export type ModoTurno = "normal" | "pos_trial";
  */
 type ContextoDoTurno = {
   disponibilidadeAdulto: DisponibilidadeAdulto;
+  historicoFamiliar: string[];
   bloco: string;
   /** A decisão de lacuna do turno — sobe ao orquestrador, nunca ao prompt. */
   decisaoLacuna: DecisaoDeLacuna | null;
@@ -822,15 +828,19 @@ async function montarContexto(
       .map((f) => ({ direcao: f.direcao, texto: f.texto })),
   });
 
+  const alvoHistoricoFamiliar = emFoco.length === 1 ? emFoco[0].id : null;
   let disponibilidadeAdulto = inferirDisponibilidadeAdulto({mensagem:"", papelMensagem:"desconhecido"});
   // Mesma consulta existente; carry em metadata, restrito ao alvo em foco.
   for (const fala of [...((falas ?? []) as Fala[])].reverse()) {
-    if (fala.membro_atipico_id !== (emFoco[0]?.id ?? null)) continue;
+    if (fala.membro_atipico_id !== alvoHistoricoFamiliar) continue;
     const meta = fala.metadata as {disponibilidade_adulto?: DisponibilidadeAdulto} | null;
     if (fala.direcao === "outbound" && meta?.disponibilidade_adulto?.origem === "familia") disponibilidadeAdulto = meta.disponibilidade_adulto;
     if (fala.direcao === "inbound") disponibilidadeAdulto = inferirDisponibilidadeAdulto({mensagem:fala.texto ?? "", papelMensagem:"familia", anterior:disponibilidadeAdulto});
   }
   disponibilidadeAdulto = inferirDisponibilidadeAdulto({mensagem, papelMensagem:"familia", anterior:disponibilidadeAdulto});
+  const historicoFamiliar = [...((falas ?? []) as Fala[])].reverse()
+    .filter(f => f.direcao === "inbound" && f.membro_atipico_id === alvoHistoricoFamiliar)
+    .map(f => f.texto ?? "").filter(Boolean);
   const bloco = [...partes, continuidade, blocoDeEstado(estado), blocoDisponibilidadeAdulto(disponibilidadeAdulto)].filter(Boolean).join(SEP);
   // A decisão do turno viaja junto — o orquestrador precisa dela para gravar o
   // `metadata.lacuna` e para o rastro. Ela NÃO volta ao prompt.
@@ -872,6 +882,7 @@ async function montarContexto(
     nomeCrianca: emFoco.length === 1 ? (emFoco[0]?.nome ?? null) : null,
     // ⚠️ SÓ COM UMA CRIANÇA EM FOCO. Ver o comentário do campo no tipo.
     disponibilidadeAdulto,
+    historicoFamiliar,
     idadeFoco:
       emFoco.length === 1
         ? idadeAnos(lista.find((x) => x.id === emFoco[0]?.id)?.data_nascimento ?? null)
@@ -1311,7 +1322,6 @@ export async function responderExperimental(
     const provider = "openai" as const;
     const model = MODELO_CONVERSA[provider];
 
-    const tModelo = Date.now();
     // ⚠️ A GERAÇÃO VIRA FUNÇÃO PORQUE PRECISA SER REPETÍVEL (PEND-151).
     //
     // Até 24/08 este caminho chamava o modelo UMA vez: se estourasse, devolvia
@@ -1322,7 +1332,7 @@ export async function responderExperimental(
     // `instrucaoExtra` é o que a rede de fronteiras injeta na segunda passada.
     // Vazia no caminho normal: o turno saudável monta o mesmo `system` de antes,
     // byte a byte.
-    const gerar = (instrucaoExtra?: string, semEnvelope = false) =>
+    const pedirGeracao = (instrucaoExtra?: string, semEnvelope = false) =>
       gerarConversacional({
       provider,
       model,
@@ -1351,7 +1361,8 @@ export async function responderExperimental(
       // `core.conteudo`, que não muda. `bloco` já varia a cada turno desde
       // sempre; acrescentar depois dele não custa cache nenhum a mais.
       system: [
-        core.conteudo,
+        comRegraCrencas(core.conteudo),
+        blocoRestricaoEnergia(ctxTurno.disponibilidadeAdulto),
         bloco,
         jornada,
         conducaoTrial,
@@ -1437,132 +1448,76 @@ export async function responderExperimental(
       ...(semEnvelope ? {} : { formatoJson: esquemaDaResposta() }),
     });
 
-    // ⚠️ O LIMITE, POR EXTENSO. `comRetentativaCurta` repete UMA vez se a
-    // chamada ESTOURAR. Vazio não estoura — devolve texto em branco —, então
-    // ganha UMA segunda chance própria, sem retentativa aninhada. Pior caso
-    // absoluto: 3 chamadas. Caminho saudável: 1, exatamente como antes.
-    /**
-     * ⚠️ O ENVELOPE E SUA RECUPERAÇÃO — PEND-187B.
-     *
-     * `lerEnvelope` devolve a fala e o campo. Envelope inválido NÃO pode
-     * emudecer a família: cai UMA vez para texto livre, e nesse caminho
-     * `campoInvestigado` fica `null` — porque não veio de estrutura válida, e
-     * declarar sem prova é o defeito que a PEND-187 inteira existe para matar.
-     *
-     * ⚠️ SEM LAÇO POSSÍVEL: `semEnvelope = true` não reentra — a recuperação
-     * roda no máximo uma vez.
-     *
-     * ⚠️ E O PIOR CASO SUBIU DE 3 PARA 4 CHAMADAS. Eu tinha escrito "igual ao
-     * que já era" e estava errado: a sequência é retentativa da rede (2) +
-     * segunda chance por texto vazio (3) + recuperação do envelope (4). O
-     * caminho saudável continua sendo 1, e na bancada de 50 execuções o
-     * envelope foi válido em 50 — mas o teto absoluto é 4, e vale dizer o
-     * número certo.
-     */
-    let r = await comRetentativaCurta(() => gerar());
-    let env = lerEnvelope(r.texto);
+
+    const geracoes: SaidaConversacional[] = [];
+    let tentativasProvider = 0;
+    let msGeracoes = 0;
+    let indiceEntregue: number | null = null;
+    let usoRegistrado = false;
+    let revisaoMeta = { versao: "b03-1", regenerou: false, usouMinima: false, motivos: [] as string[], motivosDepois: [] as string[], versaoMinima: null as string | null };
+    const gerar = async (instrucaoExtra?: string, semEnvelope = false) => {
+      if (tentativasProvider >= 2) throw new Error("ORCAMENTO_GERACAO_ESGOTADO");
+      tentativasProvider++;
+      const inicio = Date.now();
+      try {
+        const resposta = await pedirGeracao(instrucaoExtra, semEnvelope);
+        geracoes.push(resposta);
+        return resposta;
+      } catch (erro) {
+        await logEvent({kind:"geracao_b03_falhou",severity:"error",family_account_id:params.familyId,persistir:true,payload:{canal:"whatsapp",tentativa:tentativasProvider,tokens_desconhecidos:true}}).catch(()=>{});
+        throw erro;
+      } finally { msGeracoes += Date.now() - inicio; }
+    };
+    const registrarGeracoes = async () => {
+      if (usoRegistrado) return;
+      usoRegistrado = true;
+      await Promise.all(geracoes.map((g, i) => logarUsoApi(supabase, {
+        family_account_id: params.familyId, provider:g.provider, model:g.model,
+        feature:params.origem === "simulador" ? "ayla_simulador" : "ayla_experimental",
+        input_tokens:g.tokensIn, output_tokens:g.tokensOut,
+        meta:{origem:params.origem ?? "conversa",canal:"whatsapp",geracao:i+1,descartada:i!==indiceEntregue,chamadas_provider:tentativasProvider,usage_incompleto:tentativasProvider>geracoes.length,cache_read:g.cacheRead,cache_write:g.cacheWrite,revisao_orientacao:revisaoMeta},
+      }).catch(()=>{})));
+    };
+    try {
+    let r: SaidaConversacional | null = null;
+    try { r = await comRetentativaCurta(() => gerar()); }
+    catch { /* Duas falhas técnicas consumiram o orçamento; a rede retorna mínimo, nunca null/Legacy. */ }
+    let env = lerEnvelope(r?.texto ?? "");
     let texto = env.fala;
     let campoInvestigado = env.campo;
     let camposInvestigados = env.campos;
     let aprofundamentos = env.aprofundamentos;
-    let envelopeFalhou = !env.valido;
+    if (!texto && tentativasProvider < 2) {
+      try { r = await gerar("Responda em texto simples, sem JSON, com uma orientação legível para a mensagem atual; não invente fatos.", true); }
+      catch { /* A recuperação técnica falhou; o orçamento permanece consumido. */ }
+      env = lerEnvelope(r?.texto ?? ""); texto = env.fala;
+      campoInvestigado = null; camposInvestigados = []; aprofundamentos = [];
+    }
     if (!texto) {
-      console.warn("[ayla:oficial] resposta vazia — uma segunda tentativa");
-      r = await gerar();
-      env = lerEnvelope(r.texto);
-      texto = env.fala;
-      campoInvestigado = env.campo;
-      camposInvestigados = env.campos;
-      aprofundamentos = env.aprofundamentos;
-      envelopeFalhou = !env.valido;
+      params.onFalha?.("LLM_RESPOSTA_VAZIA", "Provider não retornou texto dentro do orçamento local de duas tentativas");
+      // Não devolver null: isso abriria o Legacy e uma terceira geração.
     }
-    if (envelopeFalhou) {
-      console.warn("[ayla:oficial] envelope inválido — uma passada em texto livre");
-      r = await gerar(undefined, true);
-      texto = (r.texto ?? "").trim();
-      campoInvestigado = null;
-      camposInvestigados = [];
-      aprofundamentos = [];
-    }
-    const msModelo = Date.now() - tModelo;
-
-    if (!texto) {
-      params.onFalha?.(
-        "LLM_RESPOSTA_VAZIA",
-        `${provider}/${model} respondeu sem texto duas vezes · tokens in ${r.tokensIn}, out ${r.tokensOut}`,
-      );
-      return null;
-    }
-
-    // ⚠️ A REDE DE FRONTEIRAS CONTINUA. Ela é a razão de o streaming ter saído:
-    // sem o instante em que a resposta inteira está em memória, não há onde
-    // inspecionar o que vai sair. Foi por aí que uma mãe recebeu um diagnóstico
-    // informal em produção — e o experimento não reabre esse buraco.
-    const tInspecao = Date.now();
-    const vazamento = fronteiraAtravessada(texto, diagnosticoRegistrado || null);
-    const msInspecao = Date.now() - tInspecao;
-    // ⚠️ A FRONTEIRA DEIXA DE SER UMA QUEDA (PEND-151, 24/08/2026).
-    //
-    // Até aqui, resposta barrada = `return null` = o turno ia para o Legacy.
-    // Só que o Legacy NÃO ignora a fronteira: ele regenera com a instrução da
-    // própria fronteira e, se ainda vazar, entrega o PISO — uma resposta segura
-    // que a fronteira define. O caminho oficial pulava as duas etapas e
-    // terceirizava a rede para o cérebro que queremos aposentar.
-    //
-    // Nada aqui é invenção: `instrucao()` e `piso()` são da própria fronteira,
-    // em `lib/conducao/fronteiras.ts`, que já era neutro e já estava importado.
-    // O que muda é QUEM executa a rede.
-    //
-    // ⚠️ UMA regeneração, nunca duas. Se a segunda também vazar, sai o piso —
-    // `aindaVaza` não realimenta nada, então não há laço possível.
-    if (vazamento) {
-      console.warn(
-        `[ayla:oficial] fronteira barrou (${vazamento.fronteira.nome}) — regenerando`,
-      );
-      void logEvent({
-        kind: "ayla_fronteira_regenerou",
-        severity: "warn",
-        family_account_id: params.familyId,
-        payload: {
-          fronteira: vazamento.fronteira.nome,
-          codigos: vazamento.achados.map((a) => a.codigo),
-          caminho: "oficial",
-        },
-      });
-
-      let segunda = "";
-      try {
-        const r2 = await gerar(vazamento.fronteira.instrucao(vazamento.achados));
-        // A regeneração usa o mesmo schema JSON da primeira passada. A fala,
-        // não o envelope inteiro, é o que pode chegar à família.
-        segunda = lerEnvelope(r2.texto).fala;
-      } catch {
-        segunda = "";
-      }
-      const aindaVaza = segunda
-        ? fronteiraAtravessada(segunda, diagnosticoRegistrado || null)
-        : null;
-
-      if (segunda && !aindaVaza) {
-        texto = segunda;
-      } else {
-        void logEvent({
-          kind: "ayla_fronteira_piso",
-          severity: "error",
-          family_account_id: params.familyId,
-          payload: {
-            fronteira: (aindaVaza ?? vazamento).fronteira.nome,
-            codigos_1a: vazamento.achados.map((a) => a.codigo),
-            caminho: "oficial",
-          },
-        });
-        // O PISO é RESPOSTA, não desistência: a família recebe algo seguro,
-        // escrito para este caso, em vez de o turno cair para outro cérebro.
-        texto = (aindaVaza ?? vazamento).fronteira.piso({
-          nomeMembro: nomeCrianca ?? null,
-        });
-      }
-    }
+    // Envelope inválido com texto legível não cria campo nem outra geração técnica.
+    if (!env.valido) { campoInvestigado = null; camposInvestigados = []; aprofundamentos = []; }
+    const tInspecao = Date.now(), modeloAntesDaRevisao = msGeracoes;
+    const revisao = await revisarOrientacaoComUmaRegeneracao({
+      textoInicial: texto,
+      contexto:{mensagemFamilia:params.mensagem,historicoFamilia:ctxTurno.historicoFamiliar,energiaReduzida:ctxTurno.disponibilidadeAdulto.status === "reduzida"},
+      regenerar:async instrucao => {
+        const g = await gerar(instrucao);
+        const fala = lerEnvelope(g.texto).fala;
+        if (!fala.trim()) throw new Error("RESPOSTA_REVISADA_VAZIA");
+        return fala;
+      },
+      dadosDoPiso:{nomeMembro:nomeCrianca ?? null},diagnosticoRegistrado:diagnosticoRegistrado || null,
+    });
+    texto = revisao.texto;
+    revisaoMeta = {versao:"b03-1",regenerou:revisao.regenerou,usouMinima:revisao.usouMinima,motivos:revisao.violacoesAntes.map(v=>v.codigo),motivosDepois:revisao.violacoesDepois.map(v=>v.codigo),versaoMinima:revisao.usouMinima?"b03-minima-1":null};
+    if (revisao.regenerou || revisao.usouMinima) { campoInvestigado = null; camposInvestigados = []; aprofundamentos = []; }
+    for (let i=geracoes.length-1;i>=0;i--) if (lerEnvelope(geracoes[i].texto).fala === texto) {indiceEntregue=i;break;}
+    if (revisao.violacoesAntes.length) await logEvent({kind:"orientacao_revisada_b03",severity:"warn",family_account_id:params.familyId,persistir:true,payload:{canal:"whatsapp",...revisaoMeta,chamadas_provider:tentativasProvider}}).catch(()=>{});
+    const msModelo = msGeracoes;
+    const msInspecao = Math.max(0,Date.now()-tInspecao-(msGeracoes-modeloAntesDaRevisao));
 
     // Observação editorial apenas. Não aciona segunda chamada nem substitui a
     // resposta: o detector estrutural ainda precisa de A/B antes de virar gate.
@@ -1635,14 +1590,7 @@ export async function responderExperimental(
       // e o log acima diz em que modo o disparo aconteceu.
     }
 
-    await logarUsoApi(supabase, {
-      family_account_id: params.familyId,
-      provider,
-      model,
-      feature: params.origem === "simulador" ? "ayla_simulador" : "ayla_experimental",
-      input_tokens: r.tokensIn,
-      output_tokens: r.tokensOut,
-    }).catch(() => {});
+    await registrarGeracoes();
 
     return {
       texto,
@@ -1667,16 +1615,20 @@ export async function responderExperimental(
       campoInvestigado,
       metrica: {
         consultasBanco: consultas,
-        chamadasLLM: 1,
-        tokensEntrada: r.tokensIn,
-        tokensSaida: r.tokensOut,
+        chamadasLLM: tentativasProvider,
+        tokensEntrada: tentativasProvider > geracoes.length ? null : geracoes.reduce((s,g)=>s+g.tokensIn,0),
+        tokensSaida: tentativasProvider > geracoes.length ? null : geracoes.reduce((s,g)=>s+g.tokensOut,0),
+        chamadasSemUsage: tentativasProvider - geracoes.length,
+        tokensEntradaConhecidos: geracoes.reduce((s,g)=>s+g.tokensIn,0),
+        tokensSaidaConhecidos: geracoes.reduce((s,g)=>s+g.tokensOut,0),
+        revisaoOrientacao: revisaoMeta,
         msContexto,
         msModelo,
         msInspecao,
         msTotal: Date.now() - t0,
         modelo: model,
         provider,
-        fronteiraBarrou: false,
+        fronteiraBarrou: revisao.violacoesAntes.length > 0,
         foco: foco.tipo,
         // ⚠️ A MESMA const içada acima — nunca uma segunda chamada.
         natureza,
@@ -1717,6 +1669,7 @@ export async function responderExperimental(
         msOnda3: ctxTurno.msOndas.onda3,
       },
     };
+    } finally { await registrarGeracoes(); }
   } catch (e) {
     // Qualquer erro no experimento devolve a conversa para a Ayla atual.
     console.warn(

@@ -1,0 +1,34 @@
+{
+  "data": "2026-11-27",
+  "staging": "C:/Users/karin/.codex/visualizations/2026/11/23/01a2072a-7294-7d60-9ffa-553f2e30788b/auditoria-crencas-v01-20261127/frente-b",
+  "destino": "outputs/auditoria-crencas-v01-20261127/frente-b",
+  "arquivos": [
+    {
+      "arquivo": "auditar-frente-b.mjs",
+      "sha256": "e9aea7cbec71d8fd5cc54af602355b28bc2a911b8b23894ee766e46a8319f015",
+      "bytes": 40761
+    },
+    {
+      "arquivo": "completar-provas.mjs",
+      "sha256": "dbc01fed233e17b8c4ef9ee7d20d1fcd3497a3817c18d029253a1e9df2d8c4eb",
+      "bytes": 3895
+    },
+    {
+      "arquivo": "MAPA-52-ENTRADAS.json",
+      "sha256": "2f5dfef8f0ad19a53b962da71f6cbbf2acaaa75a829c3f11f959ed7da937b0a7",
+      "bytes": 318530
+    },
+    {
+      "arquivo": "RELATORIO-EDITORIAL-B.md",
+      "sha256": "5c602eea6a0495e315161a9bd6e46e7eb2f07c1b2180538e6b94af5c6b3f93e0",
+      "bytes": 18362
+    },
+    {
+      "arquivo": "VALIDACAO-OFFLINE.json",
+      "sha256": "dd8a86988333f7b7e9400c65dc2b0e8b8c91fac60e3b70d8a0ef45f6d13ce440",
+      "bytes": 628
+    }
+  ],
+  "aplicacaoFuncional": "nenhuma",
+  "avaliacao": "PASSOU COM RESSALVAS"
+}

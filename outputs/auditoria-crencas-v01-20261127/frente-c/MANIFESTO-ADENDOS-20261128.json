@@ -1,0 +1,73 @@
+{
+  "data": "2026-11-28T12:09:06.488Z",
+  "escopo": "Adendos somente editoriais; original preservado; nenhum modelo/rede/banco/teste de produto",
+  "originalPreservado": [
+    {
+      "arquivo": "PARECER-FRENTE-C.md",
+      "sha256Antes": "db4a2e09f11c55a3b5660b5d49e2a10cafcc8a0b758d6c9e94d7736e528571aa",
+      "sha256Agora": "db4a2e09f11c55a3b5660b5d49e2a10cafcc8a0b758d6c9e94d7736e528571aa"
+    },
+    {
+      "arquivo": "MATRIZ-FRENTE-C.json",
+      "sha256Antes": "a1ce234e6da4b1b834c646f70f62fa1ae0a92563f8b49cf554fb980fb342f7ff",
+      "sha256Agora": "a1ce234e6da4b1b834c646f70f62fa1ae0a92563f8b49cf554fb980fb342f7ff"
+    },
+    {
+      "arquivo": "MATRIZ-FRENTE-C.md",
+      "sha256Antes": "259fd300cbfa3af1d32ae1654e4bab872f12a49306160fdb5ce42e98ff25d112",
+      "sha256Agora": "259fd300cbfa3af1d32ae1654e4bab872f12a49306160fdb5ce42e98ff25d112"
+    },
+    {
+      "arquivo": "LEITURA-E-CORPUS.json",
+      "sha256Antes": "d5c7b14c7f4b88872deffc49853097d40ba2b75e6c5afd71e0f61cd11a14a3e0",
+      "sha256Agora": "d5c7b14c7f4b88872deffc49853097d40ba2b75e6c5afd71e0f61cd11a14a3e0"
+    },
+    {
+      "arquivo": "montar-auditoria.mjs",
+      "sha256Antes": "a7fb1b96f247eccef12f326c43aa880f01666f01c60093c8efe634db1fe5afae",
+      "sha256Agora": "a7fb1b96f247eccef12f326c43aa880f01666f01c60093c8efe634db1fe5afae"
+    }
+  ],
+  "arquivos": [
+    {
+      "arquivo": "CONCILIACAO-CAD-V03.md",
+      "bytes": 18508,
+      "sha256": "7d6c8db9f94da4f45bdcf1af33a37aea2f7c0d2e3ce1c0418f6cad81c50fde78"
+    },
+    {
+      "arquivo": "CONCILIACAO-CAD-V03.json",
+      "bytes": 213323,
+      "sha256": "95bd7f06b72cd13f014fc6a82767d99149227aa07bfb5438bd364b1bd77057ac"
+    },
+    {
+      "arquivo": "LISTA-CURTAS-PARA-REESCRITA.md",
+      "bytes": 16956,
+      "sha256": "f8dab0fc66449d24227ec9083ff99e740ec60b981409360c6ed190b143a78df9"
+    },
+    {
+      "arquivo": "LISTA-CURTAS-PARA-REESCRITA.json",
+      "bytes": 48757,
+      "sha256": "6ce8dc0aab15ad5ea41086c94e72ddba92ae8379505ca05de7400043f754a6c1"
+    },
+    {
+      "arquivo": "CAD-LEVANTAMENTO-INTERNO.json",
+      "bytes": 241629,
+      "sha256": "3b4f54ce94e46b279bb8d25554aecaa7f1e807e3c5f988f076dce7c65c1caa48"
+    },
+    {
+      "arquivo": "levantar-cad-v03.mjs",
+      "bytes": 4638,
+      "sha256": "9732230e943633cebf1a831ed6403bdf8db9b181e3ffd85b392fcf0b20aebc2f"
+    },
+    {
+      "arquivo": "conciliar-cad-v03.mjs",
+      "bytes": 19660,
+      "sha256": "cfcf855bcce720428939176452e584f6db38eeb281a2b3f3e388a2f009679a07"
+    },
+    {
+      "arquivo": "listar-curtas.mjs",
+      "bytes": 13967,
+      "sha256": "20122291faba430b496b378a3be488ac3a90740789cf37111990374f6fd430be"
+    }
+  ]
+}

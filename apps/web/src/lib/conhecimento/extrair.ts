@@ -6,6 +6,7 @@ import { MEMBRO_CAMPOS_TOPLEVEL, MEMBRO_CAMPOS_EXTRAS } from "@/lib/kolo-vivo/ca
 import { SUBCAMPOS_DOMINIO } from "@/lib/kolo-vivo/subcampos";
 import {
   avaliarFatos,
+  NATUREZAS_INFORMACAO,
   CAMPOS_CAMADA2,
   type FatoAceito,
   type FatoCandidato,
@@ -98,6 +99,7 @@ const PropostaSchema = z.object({
         // uma segunda migração.
         citacao: z.string().trim().nullable().optional(),
         inferido: z.boolean().optional(),
+        natureza: z.enum(NATUREZAS_INFORMACAO).optional(),
       }),
     )
     .default([]),
@@ -108,6 +110,8 @@ const PropostaSchema = z.object({
 const SYSTEM = `Você é o assistente de registro do Kolo Família. Lê uma conversa entre um adulto responsável e a Kolo (assistente) e CAPTURA o que vale guardar sobre a criança/família. Devolve APENAS JSON, nada antes ou depois.
 
 Sua missão é ajudar a plataforma a ir aprendendo sobre a criança a cada conversa. Seja GENEROSO com o que é NOVO: é melhor propor um fato novo e o adulto desmarcar do que deixar passar. Mas capture só FATOS ditos pelo adulto — NUNCA o conselho/sugestão que a Kolo deu.
+
+NATUREZA E SUJEITO: em cada item, inclua "natureza": "relato_sobre_si" (o adulto afirma algo sobre si; só camada2), "observacao_familia" (o adulto relata o que observou), "interpretacao_familia" (o adulto interpreta o que ocorre com a criança; não é fato confirmado) ou "hipotese_ayla" (possibilidade levantada pela Ayla; não guardar como fato). Inclua "citacao" literal da fala do adulto e "inferido". Não use uma fala da Ayla como fonte familiar. A concordância do adulto com uma hipótese sobre a criança não a transforma em observação ou certeza. Interpretação não apaga informação anterior; não proponha reescrever fato confirmado com interpretação.
 
 REGRA DE NOVIDADE (dura): antes de propor QUALQUER item, confira o "Perfil atual". Se a informação JÁ está registrada — mesmo dita com outras palavras — NÃO proponha (não duplique). Só proponha o que ACRESCENTA algo realmente novo, ou use "reescrever" para REFINAR/CORRIGIR o que já existe. Na dúvida entre repetir e omitir, OMITA.
 
@@ -399,6 +403,7 @@ Decida o que vale guardar e devolva o JSON.`;
     operacao: item.operacao,
     citacao: item.citacao ?? null,
     inferido: item.inferido ?? false,
+    ...(item.natureza ? { natureza: item.natureza } : {}),
   }));
 
   const { aceitos, rejeitados, hipoteses } = avaliarFatos({

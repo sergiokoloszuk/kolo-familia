@@ -172,7 +172,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-124](#pend-124) | configuracao_geral não existe em produção — migração 0068 nunca aplicada | P2 | MEDIDA — IMPACTO NÃO PROVADO |
 | [PEND-125](#pend-125) | 31% dos cadastros nunca confirmam o e-mail e nunca entram | P0 | MEDIDA — CAUSA NÃO ISOLADA |
 | [PEND-126](#pend-126) | A jornada D0–D7 do Trial não acontece: 2 dias de 8, e 94% nunca são contactadas | P0 | MEDIDA — NÃO CORRIGIDA |
-| [PEND-127](#pend-127) | utm_attribution não existe em produção (migração 0052 nunca aplicada) | P1 | MEDIDA |
+| [PEND-127](#pend-127) | Atribuição e funil do dashboard misturam landing, canal, testes e janelas | P1 | PUBLICADA · CTA BASE44 E PROVA DE NOVOS CADASTROS PENDENTES |
 | [PEND-128](#pend-128) | O contato do suporte ainda está duplicado no documento trial v4 | P2 | PARCIALMENTE CORRIGIDA |
 | [PEND-129](#pend-129) | O HMAC do código de ativação tem valor padrão público no código | P0 | MEDIDA — IMPACTO EM PRODUÇÃO NÃO CONFIRMADO |
 | [PEND-130](#pend-130) | O código de ativação não tem limite de tentativas, de reenvios nem cooldown | P1 | MEDIDA — NÃO CORRIGIDA |
@@ -4118,6 +4118,10 @@ Aberta em: 2026-08-15 · Origem: implementação da ponte do plano (Bloqueador 2
 
 ---
 
+<!-- B03-LOCAL-20261127-PEND-072 -->
+**27/11/2026 — checkpoint local E1/E2, sem fechamento operacional.** B03 local, base preservada d87e969a818a0b974f5783329eb7b22d17ea371f, branch codex/ayla-b03-coerencia-20261127: regressão focal integrada 335/335, integração dos callers com doubles 74/74, zero falhas/pulos nesses recortes (há sobreposição; não somar como casos independentes). Reproduzidos 3/4 providers após falha dupla no caminho anterior via Legacy; candidata limita a duas tentativas sem essa queda. Typecheck passou; lint zero erros/um aviso. Três callbacks REAIS, um por caso fictício congelado, foram executados sem banco, transporte ou roteamento novo. É prompt reconstruído com hashes/projeções preservados, não replay HTTP byte a byte. As três respostas NÃO homologam a candidata: uma caiu no mínimo e duas passaram na guarda, mas falharam na avaliação semântica. Produção e rodada completa das sete conversas continuam sem aprovação.
+
+
 ### PEND-073
 **Caminho novo não encurta a resposta em pedido explícito de plano**
 Bloco: **A · Condução** · Prioridade: **P2** · Estado: **ABERTA**
@@ -4509,6 +4513,10 @@ Corrigida em: 2026-08-15, commit `0fc1feb` (branch `feat/admin-core`, **não pub
 - **Agente recomendado:** EXECUTAR (publicar + smoke)
 
 ---
+
+<!-- B03-LOCAL-20261127-PEND-071 -->
+**27/11/2026 — checkpoint local E1/E2, sem fechamento operacional.** E1/E2 B03: o encaminhamento de emergência continua antes de banco de contexto/BPs/modelo, somente para risco atual. O piso clínico geral foi reconciliado: dúvida clínica sem emergência mantém profissional de saúde, sem inserir SAMU/CVV genéricos e sem impor três tarefas a quem relatou energia reduzida. A asserção histórica que exigia SAMU no piso foi preservada e revista explicitamente pela nova decisão de produto. Testes locais constam em outputs/b03-checkpoint-20261127; isso não comprova runtime, entrega nem publicação. Nenhuma alteração de banco/flags/produção.
+
 
 ### PEND-069
 **Migração 0077 (`ayla_documentos`) não aplicada em produção**
@@ -5289,6 +5297,11 @@ STATUS: **A INVESTIGAR**
 - **CRITÉRIO DE BAIXA:** metodologia escrita e provada em bancada, com evidência
   de que a Ayla formula hipótese e pergunta e **nunca** afirma a crença.
 
+<!-- CRENCAS-V01-AUDITORIA-20261128-PEND-098 -->
+**28/11/2026 — auditoria de crenças v01, somente local.** Recebidos15arquivos,14hashes do manifesto conferidos; leitura integral das141entradas (63criança/40adolescente/38adulto), sem duplicar o consolidado. Mapa individual, casas e propostas em outputs/auditoria-crencas-v01-20261127/. Inventariadas103versões curtas;46propostas contextuais e57controles preservados, sem proibir passo pequeno já aceito. A/B com voz B03 local mantida, projeções BP B02 congeladas e recorte anotado:28conversas/276turnos/331gerações HTTP200, sem banco real ou transporte. Montagem reconstruída não comprova endpoint nem recuperação automática. L02 continua BLOQUEADO nos quatro braços/canais: demanda retirada reaparece, hipótese/ação vira fato e há pisos genéricos/indevidamente clínicos. Não houve mudança funcional, ativação de conhecimento, publicação ou baixa. Critério de nunca afirmar crença não comprovado; G03/G08 continuam abertos. Oráculos, gerações rejeitadas e textos completos preservados.
+
+**Causa focal relacionada à PEND-072, sem correção:** deteccao-clinica.ts:323–324 marca “pode esperar” sem qualificar o objeto; quatro contrastes puros reproduziram lição como decisão clínica e preservaram o controle médico. fronteiras.ts:297–304 escolhe piso clínico pela segunda geração. Evidências em frente-b/DIAGNOSTICO-PISO-L02-T2.md e BASELINE-DETECTORES-PUROS.json da auditoria. Não atribuir ao recorte: T2 era braço antes e estava semBP/crença.
+
 ---
 
 ### PEND-099
@@ -5339,6 +5352,15 @@ STATUS: **A INVESTIGAR** · Aberta em: 2026-08-18
   fim sem desenvolvedor, com revisão humana antes de qualquer chunk ficar ativo.
 
 ---
+
+<!-- B03-REFERENCIAS-20261127-PEND-100 -->
+**27/11/2026 — G04, diagnóstico das três regenerações B03 (somente local).** Os blocos congelados enviaram oito ocorrências de BPs/sete IDs distintos. Há conhecimento pertinente sobre distinguir a barreira de iniciação cuja estratégia de fazer junto precisa ser adaptada/suspensa diante da restrição de energia; isso não justifica excluir toda a unidade. Também foram projetados conteúdos sobre higiene, participação doméstica, transição e comunicação gestual sem pertinência suficiente ao objetivo dos respectivos turnos. O bloco herdado afirma capacidade de executar e crença provável sem confirmação. Isso é evidência de seleção/projeção inadequadas, não prova de qual fonte causou uma frase. Fontes e IDs em outputs/b03-checkpoint-20261127/RELATORIO-CHECKPOINT.md e diagnóstico do agente. Não foi implementado outro recuperador, excluída BP, alterado acervo ou consultado banco nesta análise; G01/G04 continuam abertos.
+
+<!-- CRENCAS-V01-AUDITORIA-20261128-PEND-100 -->
+**28/11/2026 — conciliação de referências e projeção de crenças, somente auditoria.** Comparação offline com372BPs/78unidades; aliases BP-* não têm de-para completo para UUID. CADv03 recebido como apoio: K-EST-25..28 existem como etiquetas nele, mas não estão definidos no contrato78; K-EST-18/20 e outros têm sentidos ampliados por fonte/versão. Não declarar ID inexistente globalmente nem trocar conteúdo infantil por adolescente. Adendo concilia19referências e41entradas CAD, com lacuna documental205 explícita; livro primário não examinado. Recuperador local lê crencas_adulto somente após o corte; contrato não distingue hipótese infantil/adolescente. Há chamadores de piloto que aceitam rascunhos no código, sem prova de flag/uso em produção nesta auditoria. Ensaio de injeção não testa essa publicação/recuperação. Erro de anotação SOC-CR-03 em L06T2 registrado como projeção do laboratório, sem transferir culpa ao material. Diferenças e propostas COM03/17 não aplicadas; K-SEGretidas permanecem retidas. G01/G04/PEND-100 seguem abertos, sem nova biblioteca, recuperador, skill, campo de banco ou escrita remota.
+
+**Restrição de privacidade do diagnóstico:** identificada fixture rotuladaREAL em lib/conducao/fronteira-clinica.test.ts, com procedência/sensibilidade indeterminadas. Retida da bancada; não importada, copiada ou enviada a modelo, sem valores pessoais nos artefatos. Não investigar autenticidade nem ampliar processamento nesta missão; testes focais somente sintéticos.
+
 
 ### PEND-101
 **Legislação federal brasileira — primeira etapa das Fontes Vivas**
@@ -6729,21 +6751,33 @@ STATUS: **MEDIDA — NÃO CORRIGIDA** · Aberta em: 2026-08-21
 ---
 
 ### PEND-127
-**`utm_attribution` não existe em produção (migração 0052 nunca aplicada)**
-Bloco: **H · Governança** · Prioridade: **P1**
-STATUS: **MEDIDA** · Aberta em: 2026-08-21
+**Atribuição e funil do dashboard misturam landing, canal, testes e janelas**
+Bloco: **H · Governança / E · Analytics** · Prioridade: **P1**
+STATUS: **PUBLICADA · CTA BASE44 E PROVA DE NOVOS CADASTROS PENDENTES** · Aberta em: 2026-08-21
 
-- **PROVEI EM PRODUÇÃO (20/08):** consulta a `utm_attribution` devolve
-  `relation "public.utm_attribution" does not exist`.
-- **CONSEQUÊNCIA:** não existe atribuição de origem. Investigando a PEND-125
-  (31% não confirmam o e-mail), não foi possível saber se esses cadastros vêm
-  de uma campanha específica, de tráfego pago ou de indicação. **Toda conversa
-  sobre funil é chute enquanto isto não existir.**
-- **A terceira migração da base que se prova não aplicada**, junto com a 0068
-  (PEND-124) e as 0080/0081 antes desta frente. Não é coincidência — é a
-  PEND-119 cobrando juros.
-- **CRITÉRIO DE CONCLUSÃO:** tabela existindo, populada por cadastro novo, e
-  uma consulta de origem respondida com dado real.
+- **Correção da hipótese histórica:** a migração 0052 grava `utm_*`
+  diretamente em `family_accounts`; não existe nem deveria existir tabela
+  separada `utm_attribution`.
+- **Baseline de produção em 26/11/2026:** a tela comparava 210 que "ativaram o
+  teste" com 241 "ativados", porque misturava eventos de 90 dias com planos e
+  conversas vitalícios. A consulta também parava em 1.000 linhas apesar de
+  existirem 6.445 `user_events`.
+- **Origem:** 365 cadastros tinham `facebookads`, 11 tinham `base44` e 60 não
+  tinham UTM. `base44` identifica a landing, não o canal de aquisição.
+- **Teste, não parceria:** os oito registros `escalasaas*` eram sete campanhas
+  `teste*` e uma gravação. Eles passam a ficar fora dos indicadores sem impedir
+  que uma indicação real futura da mesma fonte seja contada.
+- **Correção validada:** paginação vitalícia, funil cumulativo, classificação
+  explícita de canal e card de qualidade da atribuição. O replay somente leitura
+  contra produção passou; 24 testes dirigidos e o build completo passaram.
+- **Prova operacional em 27/11/2026:** Vercel concluiu o deploy do commit
+  `d6c6da0c980d270603fcd8c2cd1c4f8db22acdf2`; `/api/health` no domínio
+  principal devolveu esse mesmo SHA, `ambiente=production`, `ok=true` e
+  `db.ok=true`. A URL `kolo-familia-web-git-claude-ayla-foco-core-ce3424-*`
+  que mostrou o erro `3300206153` era um preview antigo, não produção.
+- **CRITÉRIO DE CONCLUSÃO:** código publicado e comprovado no domínio principal;
+  CTA da Base44 preserva UTMs recebidas e só usa `base44` quando não existe canal;
+  novos cadastros controlados provam pago, direto, indicação e landing sem UTM.
 
 ---
 
@@ -10692,6 +10726,10 @@ WhatsApp).
 
 ---
 
+<!-- B03-LOCAL-20261127-PEND-215 -->
+**27/11/2026 — checkpoint local E1/E2, sem fechamento operacional.** Medições B03 são somente os três callbacks locais controlados: 6433 ms (WhatsApp T6), 4104 ms (Web T5), 3117 ms (Web T8), uma chamada real por caso, modelos distintos por canal, sem semente enviada. Não são baseline de produção nem medida de primeira resposta útil; N=1 por cenário não sustenta P50/P95 de canal. Tokens de todas as respostas recebidas foram preservados, incluindo a descartada. Falha sem usage fica desconhecida (null), com subtotal conhecido separado. O Admin foi compatibilizado para mostrar não informado em vez de zero. Falta prova operacional e medição equivalente após aprovação semântica.
+
+
 ### PEND-216
 **Ayla oferece história, recebe o tema e volta a investigar em vez de entregar**
 Bloco: **B · Ayla / Lúdico** · Prioridade: **P0**
@@ -11521,3 +11559,6 @@ guardar (ou exportar) a conversa do simulador.
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.
 > Se colidir, renumera a mais nova: o ID só vira referência estável depois do
 > merge. (Este repositório já queimou números de migração assim.)
+
+<!-- B03-LOCAL-20261127-PEND-253 -->
+**27/11/2026 — checkpoint local E1/E2, sem fechamento operacional.** Pedido de Karina aplicado apenas localmente na B03: uma política fixa de energia no system imediatamente após o Core em Web/WhatsApp; origem familiar citada como dado; revisor compartilhado, uma regeneração e mínimo após nova falha. Evidências e textos integrais em outputs/b03-checkpoint-20261127/TRES-ANTES-DEPOIS.md. Resultado formal da candidata neste checkpoint: FALHOU em qualidade; não confundir guarda técnica com voz aprovada. Preservados oráculos anteriores, falhas intermediárias, sete percursos B02 e as três saídas brutas. Nenhum merge, push, deploy ou Core no banco. Próximo passo depende da revisão deste resultado, não de aumentar o prompt nem repetir até obter uma resposta melhor.

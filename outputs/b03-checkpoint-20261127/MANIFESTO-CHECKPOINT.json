@@ -1,0 +1,72 @@
+{
+  "branch": "codex/ayla-b03-coerencia-20261127",
+  "head": "d87e969a818a0b974f5783329eb7b22d17ea371f",
+  "estado": "Alterações locais, sem commit B03/push/merge/deploy; candidata FALHOU",
+  "arquivos": [
+    {
+      "arquivo": "apps/web/src/app/admin/inteligencia/actions.ts",
+      "sha256": "224489ba4bc165fad1d6cf765e82428dea72524d4022480c2038588d4e8632cf"
+    },
+    {
+      "arquivo": "apps/web/src/app/admin/inteligencia/simulador.tsx",
+      "sha256": "2d3a0faffe48e4f6773294c1742478325d81048233c93f5615e3379d12cc6bfe"
+    },
+    {
+      "arquivo": "apps/web/src/app/api/conversar/stream/route.ts",
+      "sha256": "43c968f129275fb6e211e27ef0b5650075740c2b7af8da24bba50369bc77071d"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/documentos.test.ts",
+      "sha256": "c8a61f87daf30a810ce58959693464ace126ecfc023ce026bebf5f5946cea23e"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/experimental.ts",
+      "sha256": "dcdeeb8662f5b7e5df5fc86a0b2c161a4436e97b7ab1d80080604833698f45c2"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/continuidade.ts",
+      "sha256": "2cb8f0fc72275ec8fe6dceb04ca3326cafff38baeb9ef334186fb54df61500cb"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/diretrizes.ts",
+      "sha256": "c1a8d9b5a487bc3e6e883abf2c8ece3b359a371fdaafb10dbed213d92c5b47fb"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/fronteira-clinica.test.ts",
+      "sha256": "e41ab0a52b2592a53498c5a5b87c33fa5a0cb9179093d2090def8cbe6f64d86e"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/fronteiras.ts",
+      "sha256": "33069fd8d527db465b308b7c929d937e6cf16db1232787a5a056db3b4fe3dec8"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/recuperacao-clinica.ts",
+      "sha256": "d07b70ec22678cda1b955c71045b7391d093ac01aef936c804bee1dbdb976169"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ia/prompt.ts",
+      "sha256": "a63f87ffd6b2348e29bc823f4a21f8a6d2f29e633dfce7632234cf6c767a3a2c"
+    },
+    {
+      "arquivo": "docs/PENDENCIAS.md",
+      "sha256": "ed59bfb408243535993b67abc2496bc47955624e86c38a9b959a71ce921aa596"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/fronteiras-coerencia.test.ts",
+      "sha256": "2213b5b9e075c5a3b79cce6a1c0d8bc0f1f8dd882820653124031c0726125013"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/fronteiras-coerencia-v02.test.ts",
+      "sha256": "5ad1326c76080f6b327b681b8c9b91c1330910adf50b4eb425e72d389221a580"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/recuperacao-clinica-v2.test.ts",
+      "sha256": "4cb631cb0672c5c366502b3273effc10bfbb59ab1c03cea14f8b19accccf4880"
+    }
+  ],
+  "resultadosSha": "1d2ce516e53cf3685eede21924eb5e51233c14d01dae5e8bcb42ac3924bd6759",
+  "relatorioSha": "fa2be61413333be772756d12d74c302dcbfde9440fc7b3535cf9d56b0926bf75",
+  "oraculosSha": "1c3561bdf747ebce3fcb2f6f2be231cf9c252ca9414eb895b8d7c0caa790ef9d",
+  "avaliacaoSemanticaSha": "7e238c85d03c477fe5e16583133ee65e84f964debba8bfd87951ab172c90fbf1",
+  "avaliacaoSemanticaDadosSha": "29219d47573ccb7fcd025e856cd2a1b3b5549c51cc938cd7a033497300249302"
+}

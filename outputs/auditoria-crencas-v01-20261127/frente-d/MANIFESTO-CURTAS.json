@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-28T12:05:47.397Z",
+  "inputs": [
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_MOTOR_v01.md",
+      "sha256": "23fc66afa95379e2036fcf703d43b61ebbb667b41885a844020f86fd32b8ab4b"
+    },
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_IMITACAO_v01.md",
+      "sha256": "4cd3bb6ca1b4e1f9d27964bf59007f68a24b4a5e50bde00ef124aafa2f73ae17"
+    },
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_NUTRICAO_v01.md",
+      "sha256": "e31a27cf6b5d8175f1c71d15c902d433978274f79df05be29f870dae44189443"
+    },
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_SONO_v01.md",
+      "sha256": "3eea4d09fee9253c5c7eef7e6674044dd964f2e00fdb12a26936de4057d58e26"
+    }
+  ],
+  "oraclesUnchanged": [
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\outputs\\auditoria-crencas-v01-20261127\\frente-d\\ORACULOS-AUDITORIA.json",
+      "sha256": "3f744112bff5a1d3d91c15b84a3e90041bc3f10d8bdeea0aab2ad6fd0182d700"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\outputs\\auditoria-crencas-v01-20261127\\frente-d\\ORACULOS-AUDITORIA.md",
+      "sha256": "6a7548e928284ebd7452216ea0142d048d0ab4d2d5d9bbd2b0c5c1825a2b67e5"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\outputs\\auditoria-crencas-v01-20261127\\frente-d\\LISTA-CURTAS-PARA-REESCRITA.json",
+      "sha256": "2f3bfe7c0c8572b62720aafe7d7ed88de474ab98643054eda6c23b8349c671c1"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\outputs\\auditoria-crencas-v01-20261127\\frente-d\\LISTA-CURTAS-PARA-REESCRITA.md",
+      "sha256": "e02ea9db98c12f09715de1d7a6122cd88adf0cd524918c7e39ee18900cee330e"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\outputs\\auditoria-crencas-v01-20261127\\frente-d\\listar-curtas.mjs",
+      "sha256": "08a4235670b5a5805ced3cf4f4ac0256b55c5dcb582d3fe3574bae274a8485a5"
+    }
+  ]
+}

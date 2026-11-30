@@ -1,0 +1,20 @@
+{
+  "remote": "37d61eabceb63b1abddf834792aa7c7818f3e88f",
+  "origin": "d4f4f2621e7ea09c2607604ca49329a2f15f6655",
+  "fichas": [
+    {
+      "id": "PEND-098",
+      "originSha": "5c43fd6a96e6beb0f2b2fd8c48c04c3e37f272184cfd204729c5d2846e8556b3",
+      "remoteSha": "5c43fd6a96e6beb0f2b2fd8c48c04c3e37f272184cfd204729c5d2846e8556b3",
+      "localSha": "5c43fd6a96e6beb0f2b2fd8c48c04c3e37f272184cfd204729c5d2846e8556b3",
+      "remoteMudou": false
+    },
+    {
+      "id": "PEND-100",
+      "originSha": "1cec46c82761fff76e3a1b427d64cadc18c7c14f390f070b421faa3978d3cb92",
+      "remoteSha": "1cec46c82761fff76e3a1b427d64cadc18c7c14f390f070b421faa3978d3cb92",
+      "localSha": "6ece4800c764b770aa187f1c1c2bf738c02d9d45f3f2f05fc8228602fa63f114",
+      "remoteMudou": false
+    }
+  ]
+}

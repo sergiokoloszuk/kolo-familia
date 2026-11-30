@@ -8,6 +8,7 @@ import {
   esquecerCacheDeDocumentos,
 } from "./documentos";
 import { AYLA_EXPERIMENTAL_PROMPT } from "./experimental-prompt";
+import { nucleoConducao, VOZ } from "@/lib/conducao/diretrizes";
 
 /**
  * O CORE NUNCA PODE SUMIR — Passo 1 do Admin, 15/08/2026.
@@ -127,8 +128,12 @@ describe("FALLBACK — os quatro jeitos de falhar", () => {
     expect(d.conteudo).toBe(CORE_ADMIN);
   });
 
-  it("o fallback é o Core aprovado, não um texto genérico", () => {
-    expect(AYLA_EXPERIMENTAL_PROMPT).toContain("Você é **AYLA**");
+  it("o fallback preserva a identidade e o contrato aprovados no núcleo compartilhado", () => {
+    // E2: o título do Core antigo deixou de ser o contrato de identidade.
+    // A reserva tem de usar a mesma condução da Web e manter a voz aprovada.
+    expect(AYLA_EXPERIMENTAL_PROMPT).toBe(nucleoConducao());
+    expect(AYLA_EXPERIMENTAL_PROMPT).toContain("Você é a Ayla");
+    expect(AYLA_EXPERIMENTAL_PROMPT).toContain(VOZ);
     expect(AYLA_EXPERIMENTAL_PROMPT.length).toBeGreaterThan(10_000);
   });
 });

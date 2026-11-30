@@ -1,0 +1,89 @@
+# Adendo — conciliação CAD v03 e referências de crenças
+
+**O K-EST-28 está presente no CAD v03.** Minha conclusão anterior precisa ser limitada ao pacote78, onde ele não está definido. O novo arquivo também dá lastro documental a K-EST-18/K-REG-05/K-EST-02 em sentidos mais amplos. A matriz original foi preservada; este adendo corrige seu alcance, sem fingir que a fonte nova já estava disponível antes.
+
+## O que foi conferido
+
+141 entradas;41 citam CAD, referindo128 páginas do JSON. Há registro para todas, mas205 é explicitamente SEM EXTRAÇÃO, dentro dos intervalos de COM-AD-01 e EMO-AD-03. Conferidos os campos de conteúdo/público e todas as19 referências K-ID usadas nos blocos, incluindo expansão documental de K-SEG-01/02. Livro primário não examinado. Fonte estruturada: O Cérebro do Adolescente — Daniel J. Siegel (nVersos), v03, 2026-11-27, SHA256 5cd8fbf3b43d07e421f4db3c5a6f6c4d8852c0a9224fef555b732425d2ca34af.
+
+O v03 tem280 registros (279 extraídos/1lacuna) e declara não criar K-ID, apenas enriquecer existentes; não traz, porém, o cadastro canônico dessas unidades. 178 registros são adulto,101 ambos; ambos se refere ao público do livro, não a todas as idades. Nem o campo requerAdaptacao=false autoriza transformar reflexão adulta em treino infantil.
+
+## Lista explícita por fonte/versão
+
+| ID | Uso nos RAW | Sentido no pacote78 v01 | Contribuição/tag no CADv03 | Classe e providência |
+|---|---|---|---|---|
+| K-CONV-01 | COM-AD-01, EMO-AD-03 | Comentar mais, perguntar menos | Conectar/compreender antes de resolver conflito; abertura à realidade do filho (p206/245). — p206,245 | mesmo_ID_enriquecimento_CAD_amplia_conversa — O pacote78 foca comentar/perguntar com criança; CAD amplia para relação com jovem/adulto. Não trocar automaticamente a unidade publicada. |
+| K-CONV-06 | COM-AD-02, SOC-AD-03 | Palavras que usamos e que evitamos | Rótulos/expectativas e aceitação do jovem, inclusive identidade/orientação. — p9,10,79,93,197,234,237,238,242 | mesmo_eixo_referencial_compativel — Eixo linguagem respeitosa consistente; não define nova unidade nem autoriza perguntas invasivas. |
+| K-CONV-07 | EMO-AD-01, EMO-AD-03 | Sem promessas, sem mitos e sem curas | Desfazer mitos da adolescência só problema/imaturo/hormônios. — p7,8,21,30,70,74,79 | mesmo_eixo_referencial_compativel — Amplia exemplos do eixo sem mitos, mantendo a procedência e sem promessas. |
+| K-EST-02 | AUT-AD-03 | Usar o interesse da criança como ponto de partida | Direcionar novidade para desafios com menos dano (p22/27/78/96). — p22,27,78,96 | mesmo_ID_enriquecimento_CAD_com_sentido_ampliado — A referência de AUT-AD-03 é localizável no CAD. Não a chamar erro global porque o pacote78 restringe interesse infantil. Público e risco precisam curadoria. |
+| K-EST-14 | ROT-AD-02 | Previsibilidade e transições: mostrar o que vem e avisar antes de mudar | Transição de sair de casa: prever mudança e apoio (p210). — p210 | mesmo_ID_enriquecimento_CAD_amplia_publico — Conceito de transição compatível; CAD não converte automaticamente fotos/cartões infantis em estratégia adolescente. |
+| K-EST-17 | AUT-AD-04, COM-AD-03, EMO-AD-02 | Durante e depois da crise: falar pouco, acolher, retomar sem cobrança | Sintonia, ruptura e reparo em relações de jovem/adulto (p40/55/60/190/200/202/203/206/232/263). — p40,55,60,190,200,202,203,206,232,263 | mesmo_ID_enriquecimento_CAD_com_sentido_ampliado — O pacote78 trata crise infantil. O CAD fornece contribuição de reparo relacional: fonte válida no v03, mas vínculo canônico a conciliar. |
+| K-EST-18 | AUT-AD-02, ROT-AD-01, SON-AD-03 | Escolhas reais com imagens ou objetos | Calor, limites claros, autonomia e apoio à decisão; porto seguro (p38/149). — p38,149 | mesmo_ID_enriquecimento_CAD_com_sentido_ampliado — AUT-AD-02/ROT-AD-01/SON-AD-03 têm referência rastreável no CAD. Não usar só o título de escolhas infantis do78 para declarar a citação errada. |
+| K-EST-20 | SOC-AD-01 | Oportunidades na rotina e com outras pessoas (generalizar) | Interdependência, relação com pares/adultos, apoio à exploração/saída (p9/13/19/31/39/91/94/101/139/154/211). — p9,13,19,31,39,91,94,101,139,154,211 | mesmo_ID_enriquecimento_CAD_com_sentido_ampliado — Sentido mais amplo do que generalizar habilidade infantil na rotina. Precisa catálogo de destino/versão, não cópia da estratégia antiga. |
+| K-EST-25 | SON-AD-02 | NÃO DEFINIDO neste pacote | Percepção interior, atenção a sensações/pensamentos/respiração (p42/50/63/71/116/118/129/164). — p42,50,63,71,116,118,129,164 | referencia_faltante_no_contrato78_presente_no_CAD — Etiqueta real do CAD, mas unidade canônica não veio. P266 trata tempo interior sem tag25; associação para SON-AD-02 é editorial. Não prescrever prática adulta à criança. |
+| K-EST-26 | SOC-AD-03 | NÃO DEFINIDO neste pacote | Conexão, mapas de mim/você/nós, diferença e identidade integrada (p32/45/56/278/284). — p32,45,56,278,284 | referencia_faltante_no_contrato78_presente_no_CAD — Etiqueta real de enriquecimento, não ID inventado nesta auditoria. Falta definição canônica da unidade e versão de catálogo. |
+| K-EST-27 | EMO-AD-01 | NÃO DEFINIDO neste pacote | Dar espaço e refletir sobre emoções/pensamentos (p215/229). — p215,229 | referencia_faltante_no_contrato78_presente_no_CAD — EMO-AD-01 cita p215 com a própria tag27. Localizador confirmado no JSON; catálogo de destino não fornecido. |
+| K-EST-28 | ROT-AD-03, SON-AD-01 | NÃO DEFINIDO neste pacote | Conjunto de atividades de um dia equilibrado: sono, corpo/atenção e movimento (p102/265/267/268/269/276). — p102,265,267,268,269,276 | referencia_faltante_no_contrato78_presente_no_CAD — Corrige o alcance da conclusão anterior: presente no CADv03, ausente no contrato78. Não é erro global. SON-AD-01/ROT-AD-03 continuam dependentes de conciliação e revisão etária/segurança. |
+| K-REG-03 | COM-CR-02, V2-COM-A07 | CAA não atrapalha a fala e não tem pré-requisito | Não usado como tag neste CAD; a referência dos RAW é CAA, com outra fonte.  | nao_e_citacao_CAD_presente_no78 — A ausência no CAD não invalida a regra de CAA do pacote78, nem deve ser preenchida com página inventada. |
+| K-REG-05 | AUT-AD-02 | Sem linguagem de obediência, manipulação ou 'não reforçar birra' | Parentalidade com calor/limites/autonomia e consequência negociável (p38/95/157). — p38,95,157 | mesmo_ID_enriquecimento_CAD_com_sentido_ampliado — Fonte dos conceitos é localizável no CAD; o título78 contra obediência/manipulação não esgota as contribuições novas. |
+| K-REG-06 | COM-AD-02, EMO-AD-04, NUT-AD-03, SOC-AD-03 | A Ayla não diagnostica, não classifica nível e não interpreta laudo | Não diagnosticar/patologizar enquanto se fala de vulnerabilidade, sofrimento ou identidade. — p33,97,146,148,214,235,240,243 | mesmo_eixo_referencial_compativel — A associação documental não valida critérios clínicos nem rotula adolescente. |
+| K-REG-07 | EMO-AD-01 | Só o que tem base: sem marcas, produtos, curas ou explicações neurológicas simplificadas | Contexto científico/neurológico para adulto, com cuidado de não simplificar para a família. — p23,46,48,52,58,68,82,83,86,87,88,89,100,104,106,162,163,164,166,226,248,271 | mesmo_eixo_referencial_compativel — V03 declara cuidado explícito. Texto científico de fundo não vira explicação individual da família. |
+| K-REG-11 | SEN-AD-03 | Conteúdo escolar ou adulto não vai automaticamente para casa ou para criança | Material de autorreflexão do adulto não se transfere automaticamente à criança/jovem. — p16,18,37,218,219,221,222,224 | mesmo_eixo_referencial_compativel — Preserva adaptação e público; metadado requerAdaptacao=false não supera esse limite. |
+| K-SEG-01 | COM-AD-01, SOC-AD-02 | Risco agora: passos curtos de segurança e SAMU 192 antes de qualquer plano | Redução de danos: pedir carona para não dirigir sob efeito (p253). — p253 | mesmo_ID_enriquecimento_CAD_com_escopo_de_risco_distinto — No78 é risco atual e protocolo de emergência. A tag CAD não aprova números/primeiros socorros nem permite trocar risco atual por prevenção genérica. K-SEG retidas permanecem retidas. |
+| K-SEG-02 | COM-AD-01, EMO-AD-04, NUT-AD-03, SOC-AD-02 | Risco recorrente: proteger agora e buscar avaliação breve | Sofrimento que pede ajuda cedo e risco ligado a grupo/substâncias (p24/26/33/66/80/98/251/253/255). — p24,26,33,66,80,98,251,253,255 | mesmo_ID_enriquecimento_CAD_com_escopo_ampliado — Contexto de prevenção/avaliação não prova emergência agora. Não ativar unidade retida por existir uma nova fonte. |
+
+Não foi comprovada referência globalmente trocada apenas pela divergência desses IDs. Quatro referências (25–28) estão ausentes no contrato78, mas presentes como tags no CAD. Os sentidos de02/14/17/18/20/REG05 e os escopos deSEG01/02 precisam conciliação explícita. Não foram criados IDs, novas unidades, skills ou recuperador.
+
+## Todas as entradas com referência CAD
+
+| Entrada | Páginas citadas | Resultado da conferência no v03 | Limite |
+|---|---|---|---|
+| APR-AD-01 | 92 | PARCIAL | P92 sustenta metacognição como tema, não a conclusão específica sobre nota/inteligência nem forma de estudo de cada jovem. |
+| APR-AD-02 | 10 | PARCIAL | P10 trata rótulos/expectativas; vergonha de apoio e estratégias discretas são adaptação V2/editorial, não ensino específico extraído dessa página. |
+| APR-AD-03 | 12, 274, 275 | PARCIAL | P12 e274–275 dão exploração/criatividade/brincar; vínculo com tarefa escolar/interesse depende da outra fonte e adaptação. |
+| AUT-AD-01 | 19, 149, 154 | COMPATIVEL_CONCEITUAL_NO_V03 | P19/149/154 sustentam apoio disponível, decisão e exploração com vínculo; não provam a função da recusa deste adolescente. |
+| AUT-AD-02 | 36, 37, 38, 39, 40, 41, 95 | COMPATIVEL_CONCEITUAL_NO_V03 | P38 e95 sustentam explicitamente limites/autonomia e negociação. Referências K-EST18/K-REG05 são localizáveis como enriquecimentos CAD. |
+| AUT-AD-03 | 22, 27, 75, 78, 80 | PARCIAL | P22/27/78 sustentam canalizar novidade; p80 trata valores positivos. Não sustentam como fato individual que proibir produz comportamento escondido. |
+| AUT-AD-04 | 95, 149 | PARCIAL | P95/149 sustentam negociar consequência e apoiar decisão; não provam causalidade esconder próximo erro nem duração de consequência. |
+| COM-AD-01 | 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206 | PARCIAL_COM_LACUNA | Conteúdo de canal aberto/risco/conexão encontrado; intervalo197–206 inclui205 SEM EXTRAÇÃO. Citar páginas específicas verificadas; canais de risco não validados aqui. |
+| COM-AD-02 | 10, 31 | COMPATIVEL_CONCEITUAL_NO_V03 | P10 sustenta peso dos rótulos; p31 manter comunicação. Não permite afirmar intenção de mãe/jovem. |
+| COM-AD-03 | 203, 206, 263 | COMPATIVEL_CONCEITUAL_NO_V03 | P203/206/263 têm reparo e reconexão explícitos. Não transformam uma reconciliação sugerida em resultado ocorrido. |
+| COM-AD-04 | 55, 165, 190 | PARCIAL | P55/165/190 sustentam sintonia e comunicação não verbal; CAA é fonte distinta, não conclusão deste CAD. |
+| EMO-CR-04 | 263 | ADAPTACAO_DE_PUBLICO_PENDENTE | P263 trata vínculo/reparo no contexto do livro adolescente/adulto; não confere automaticamente a faixa todas de criança. |
+| EMO-CR-06 | 107 | ADAPTACAO_DE_PUBLICO_PENDENTE | P107 trata nomear emoção; não estabelece que seja pré-requisito do pedido nem justifica aplicar a todos os públicos infantis. |
+| EMO-AD-01 | 7, 8, 9, 10, 11, 12, 13, 14, 215 | COMPATIVEL_CONCEITUAL_NO_V03 | P7–14 e215 sustentam intensidade/reflexão; K-EST27 existe como tag em215/229. Isso não prova estado emocional individual. |
+| EMO-AD-02 | 57, 58, 59, 60, 61, 62, 63, 64, 102, 103, 104, 105, 106, 107 | PARCIAL | P60/102/107 sustentam erro/reparo, corpo e nomeação. Exercícios63/64 são propostas de prática, não obrigação; não validar encaminhamento do RAW. |
+| EMO-AD-03 | 79, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206 | PARCIAL_COM_LACUNA | P79 e206 sustentam respeito e compreender sem aceitar tudo; intervalo197–206 cruza lacuna205. |
+| EMO-AD-04 | 97, 98, 99, 100 | PARCIAL_REQUER_REVISAO_SEGURANCA | P98 dá avaliação cedo;97–100 não definem protocolo de risco nem permitem diagnóstico. Isolamento tem contexto adicional31–33. |
+| FOC-AD-01 | 101, 270, 271, 272, 277 | PARCIAL | P270–272 sustentam evitar multitarefa; p101 pares. Não sustentam duração obrigatória20min nem retirada de celular que funcione como CAA/apoio. |
+| FOC-AD-02 | 10, 31, 102 | PARCIAL | P10/31/102 dão rótulos/vínculo/sono-fome-estresse e calma; não diagnosticam a atenção do jovem nem estabelecem causa individual. |
+| FOC-AD-03 | 92 | PARCIAL | P92 sustenta metacognição em panorama da fase; não comprova capacidade individual nem semana de teste como receita universal. |
+| IMI-AD-01 | 21, 93, 284 | COMPATIVEL_CONCEITUAL_NO_V03 | P21/93/284 sustentam rever pais, questionar e diferenciação com vínculo. Estratégias concretas continuam editoriais. |
+| IMI-AD-02 | 19 | INFERENCIA_JA_DECLARADA | P19 trata compartilhar experiências; preferir tutorial/mentor escolhido é inferência declarada, não ensino motor comprovado pelo CAD. |
+| IMI-AD-03 | 10 | INFERENCIA_JA_DECLARADA | P10 trata rótulos; autorregulação por movimento vem de REGv03. CAD não comprova especificidade sensorial/motora. |
+| MOT-AD-01 | 276 | INFERENCIA_JA_DECLARADA | P276 trata exercício/movimento; exposição pública/humilhação e inclusão em educação física são adaptação inferida. |
+| MOT-AD-03 | 101, 277 | INFERENCIA_JA_DECLARADA | P101/277 sustentam pares/relações; funções alternativas no grupo esportivo são inferência declarada. |
+| NUT-AD-01 | 10, 90, 91 | INFERENCIA_JA_DECLARADA | P10/90–91 dão expectativas/autoconsciência; comentários sobre alimentação/corpo não são diretamente ensinados nessas páginas. |
+| NUT-AD-02 | 277, 278 | PARCIAL_ADAPTACAO_EDITORIAL | P277–278 tratam conexão. Planejar refeição familiar/seletividade vem de V2/editorial, não do CAD; separar o lastro. |
+| NUT-AD-03 | 97, 98, 99, 100 | PARCIAL_REQUER_REVISAO_SEGURANCA | P98 sustenta ajuda cedo em sofrimento geral, não protocolo de transtorno alimentar. RAW já exclui dieta/tratamento; manter revisão especializada. |
+| ROT-AD-01 | 36, 37, 38, 39, 40, 41, 95 | COMPATIVEL_CONCEITUAL_NO_V03 | P38/95 dão calor/limite/autonomia/negociação. K-EST18 tem contribuição CAD rastreável; não é fonte fictícia. |
+| ROT-AD-02 | 208, 209, 210, 211 | PARCIAL | P210–211 referem sair de casa; estender a escola/cidade/separação é adaptação editorial. K-EST14 é tag real210. |
+| ROT-AD-03 | 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278 | COMPATIVEL_CONCEITUAL_NO_V03 | P266–278 dão reflexão, sono, foco, tempo livre, brincar, movimento e conexão. K-EST28 é tag real; p273 é o localizador mais direto de nada agendado. Não autoriza tarde inteira universal. |
+| SEN-AD-01 | 10, 31, 101 | INFERENCIA_JA_DECLARADA | P10/31/101 dão rótulos/pares, não avaliação sensorial; manter explicitamente fonte V2 e inferência. |
+| SEN-AD-02 | 101, 277, 278 | INFERENCIA_JA_DECLARADA | P101/277–278 dão pertencimento/conexão; pausa/plano de saída em sobrecarga são inferência de aplicação. |
+| SEN-AD-03 | 90, 91 | INFERENCIA_JA_DECLARADA | P90–91 dão consciência de si; privacidade sensorial é adaptação. K-REG11 permanece limite de público. |
+| SOC-AD-01 | 9, 30, 31, 32, 33, 34 | COMPATIVEL_CONCEITUAL_NO_V03 | P9/31–33 sustentam interdependência e manter vínculo, sem tratar pedido de espaço como rejeição provada. |
+| SOC-AD-02 | 72, 80, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257 | PARCIAL_REQUER_REVISAO_SEGURANCA | P72/80/247–257 dão pares/substâncias/redução de danos. Não validam protocolos ou canais de urgência nem risco atual por mera associação com pares. |
+| SOC-AD-03 | 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 279, 280, 281, 282, 283, 284, 285 | COMPATIVEL_CONCEITUAL_NO_V03 | P233–246 e279–285 contêm identidade/aceitação/conexão. Reflete proposição do v03; não comprova fidelidade à obra primária ou permite inferir orientação. |
+| SOC-AD-04 | 31, 32, 33, 277, 278 | COMPATIVEL_CONCEITUAL_NO_V03 | P31–33 e277–278 sustentam vínculo versus desconexão; duração/gravidade e encaminhamento dependem do caso. |
+| SON-AD-01 | 101, 267, 268, 269, 277, 278 | PARCIAL | P267–269 sustentam relação sono/telas e ressalvas. Medidas/horas/conduta clínica não verificadas; K-EST28 é tag real do CAD. |
+| SON-AD-02 | 266 | PARCIAL | P266 trata tempo interior; K-EST25 agrupa auto-observação em outras páginas. Não sustenta cura de insônia nem dever de meditar. |
+| SON-AD-03 | 36, 37, 38, 39, 40, 41, 95 | COMPATIVEL_CONCEITUAL_NO_V03 | P38/95 dão parentalidade/negociação. K-EST18 é referência de enriquecimento CAD real, embora78 tenha outra extensão. |
+
+## Próximo ajuste documental mínimo
+
+Preservar, por referência: arquivo/versão da fonte, página impressa e ponteiro do registro; K-ID sugerido como destino e versão/título do catálogo que o define. Para25–28 solicitar o catálogo canônico ao curador, sem renumerar arbitrariamente. Separar contribuição CAD do texto/idade anterior do78 e marcar adaptação editorial onde ela extrapola o ensino da página. COM-AD-01/EMO-AD-03 devem apontar páginas específicas existentes, sem usar205 como evidência.
+
+As referências sensorial/motor/nutrição são frequentemente inferências declaradas e não podem ser promovidas a ensinamento específico do CAD. NUT-AD-02 usa conexão como contexto, não como evidência de conduta alimentar. A fonte de comunicação/CAA é distinta. Protocolos clínicos e K-SEG retidas não foram liberados. As restrições de voz, causas como hipótese, evidência de resultado e capacidade da família continuam valendo mesmo quando a referência documental confere.
+
+Nenhum teste de produto, modelo, rede, banco, código funcional, pendência ou produção alterados. Não examinada fidelidade ao livro primário. A auditoria original mantém seu SHA256 a1ce234e6da4b1b834c646f70f62fa1ae0a92563f8b49cf554fb980fb342f7ff.

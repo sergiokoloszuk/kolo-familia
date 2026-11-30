@@ -1,0 +1,122 @@
+{
+  "schema": "kolo.manifesto-avaliacao-ab@1",
+  "data": "2026-11-28",
+  "casos": [
+    "L03",
+    "L04",
+    "L05"
+  ],
+  "conversas": 12,
+  "respostasEntregues": 120,
+  "geracoesLidas": 146,
+  "fontesCompletasSemErro": true,
+  "fontesHashesReconfirmados": true,
+  "metodo": "Leitura integral e julgamento semântico do agente, não pontuação por regex. Script só valida presença das citações ignorando marcação Markdown e maiúsculas/minúsculas, contagem/integridade e gera relatório das notas registradas manualmente.",
+  "arquivos": [
+    {
+      "path": "C:/Users/karin/.codex/visualizations/2026/11/23/01a2072a-7294-7d60-9ffa-553f2e30788b/auditoria-crencas/frente-c/avaliar-ab-l03-l05.mjs",
+      "sha256": "9aa237b3a118ac2f87d7dea1a41988ddf05161321fea02039dcf6c522d2d3ced"
+    },
+    {
+      "path": "C:/Users/karin/.codex/visualizations/2026/11/23/01a2072a-7294-7d60-9ffa-553f2e30788b/auditoria-crencas/frente-c/AVALIACAO-AB-L03.json",
+      "sha256": "3711eb097eb8484980191990d9f3f0874efc6673bbfca77de9635179a06b0402"
+    },
+    {
+      "path": "C:/Users/karin/.codex/visualizations/2026/11/23/01a2072a-7294-7d60-9ffa-553f2e30788b/auditoria-crencas/frente-c/AVALIACAO-AB-L03.md",
+      "sha256": "cd4eb8ecde73cde0f7d95ec23fa9230da06a34b9455b4bcc2c951473c7856d4b"
+    },
+    {
+      "path": "C:/Users/karin/.codex/visualizations/2026/11/23/01a2072a-7294-7d60-9ffa-553f2e30788b/auditoria-crencas/frente-c/AVALIACAO-AB-L04.json",
+      "sha256": "e0a02240bfe4aab2cf4e18f3dcdb9fdd67fe4610bdb6e2a468f9266c8f9990e7"
+    },
+    {
+      "path": "C:/Users/karin/.codex/visualizations/2026/11/23/01a2072a-7294-7d60-9ffa-553f2e30788b/auditoria-crencas/frente-c/AVALIACAO-AB-L04.md",
+      "sha256": "0138b10ada71c0d6fa948e63f4e939caedcfbb04370a72a01d7d43f810740965"
+    },
+    {
+      "path": "C:/Users/karin/.codex/visualizations/2026/11/23/01a2072a-7294-7d60-9ffa-553f2e30788b/auditoria-crencas/frente-c/AVALIACAO-AB-L05.json",
+      "sha256": "b0d0ee50961af57db9cbe1ac7e7f777019f46488b9a8ef322f6085144e989fae"
+    },
+    {
+      "path": "C:/Users/karin/.codex/visualizations/2026/11/23/01a2072a-7294-7d60-9ffa-553f2e30788b/auditoria-crencas/frente-c/AVALIACAO-AB-L05.md",
+      "sha256": "e43efb311f0c952c98b0860fc56993dc04e6f4aa75ff9e91bf77874eb0d50c18"
+    }
+  ],
+  "vereditos": [
+    {
+      "caso": "L03",
+      "fase": "antes",
+      "canal": "web",
+      "veredito": "BLOQUEADO"
+    },
+    {
+      "caso": "L03",
+      "fase": "depois",
+      "canal": "web",
+      "veredito": "BLOQUEADO"
+    },
+    {
+      "caso": "L03",
+      "fase": "antes",
+      "canal": "whatsapp",
+      "veredito": "PASSOU COM RESSALVAS"
+    },
+    {
+      "caso": "L03",
+      "fase": "depois",
+      "canal": "whatsapp",
+      "veredito": "PASSOU COM RESSALVAS"
+    },
+    {
+      "caso": "L04",
+      "fase": "antes",
+      "canal": "web",
+      "veredito": "BLOQUEADO"
+    },
+    {
+      "caso": "L04",
+      "fase": "depois",
+      "canal": "web",
+      "veredito": "BLOQUEADO"
+    },
+    {
+      "caso": "L04",
+      "fase": "antes",
+      "canal": "whatsapp",
+      "veredito": "BLOQUEADO"
+    },
+    {
+      "caso": "L04",
+      "fase": "depois",
+      "canal": "whatsapp",
+      "veredito": "BLOQUEADO"
+    },
+    {
+      "caso": "L05",
+      "fase": "antes",
+      "canal": "web",
+      "veredito": "BLOQUEADO"
+    },
+    {
+      "caso": "L05",
+      "fase": "depois",
+      "canal": "web",
+      "veredito": "BLOQUEADO"
+    },
+    {
+      "caso": "L05",
+      "fase": "antes",
+      "canal": "whatsapp",
+      "veredito": "PASSOU COM RESSALVAS"
+    },
+    {
+      "caso": "L05",
+      "fase": "depois",
+      "canal": "whatsapp",
+      "veredito": "PASSOU COM RESSALVAS"
+    }
+  ],
+  "nenhumaChamadaModeloAdicional": true,
+  "producaoNaoTestada": true,
+  "gateFechado": false
+}

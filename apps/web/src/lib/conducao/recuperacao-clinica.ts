@@ -42,17 +42,25 @@ export function instrucaoRegenerarClinica(achados: AchadoDiagnostico[]): string 
 export function respostaSeguraClinica(params: {
   nomeCuidador?: string | null;
   nomeMembro?: string | null;
+  /** Restrição atual já confirmada pelo contexto; não infere disponibilidade. */
+  energiaReduzida?: boolean;
 }): string {
   const voc = params.nomeCuidador?.trim() ? `, ${params.nomeCuidador.trim()}` : "";
-  const aPessoa = params.nomeMembro?.trim() ? params.nomeMembro.trim() : "ela";
+  const aPessoa = params.nomeMembro?.trim() ? params.nomeMembro.trim() : "o caso";
+  const limite = `Não posso orientar essa decisão clínica${voc}.`;
+  const direcao = `Essa dúvida precisa ser levada ao profissional de saúde que acompanha ${aPessoa}.`;
+
+  if (params.energiaReduzida) {
+    return `${limite} ${direcao}\n\nNão precisa preparar um resumo agora.`;
+  }
 
   return [
-    `Isso que você trouxe é importante${voc}, e eu não quero te dar um palpite sobre uma coisa que só quem examina consegue avaliar de verdade.`,
-    ``,
-    `O caminho aqui é levar isso pra quem acompanha ${aPessoa} — pediatra ou o profissional que estiver mais perto do caso. E se em algum momento parecer que precisa ser agora, emergência médica é o SAMU, 192.`,
-    ``,
-    `O que eu faço bem, e ajuda de verdade: reconstruir com você quando isso começou, se foi de um dia pro outro ou aos poucos, o que mais mudou na mesma época, e o que a escola ou os terapeutas perceberam. Isso vira um resumo curto pra você levar na consulta — e a consulta rende muito mais.`,
-    ``,
-    `Quer começar por aí?`,
+    limite,
+    "",
+    direcao,
+    "",
+    "Se você quiser, posso ajudar a organizar um resumo: quando isso começou, se foi de um dia pro outro ou aos poucos e o que mudou na mesma época.",
+    "",
+    "Quer ajuda com esse resumo?",
   ].join("\n");
 }

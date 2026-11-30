@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-27T22:57:27.175Z",
+  "inputs": [
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-conhecimentos-v01-20261126/Kolo Família/data/import/pacote-ayla-v01/BASELINE-BPS.json",
+      "sha256": "2527f1306110180492c5e47f1e68e0f35e614d8d0eefdf90ea3a608c2dcb4f85"
+    },
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-conhecimentos-v01-20261126/Kolo Família/data/import/pacote-ayla-v01/CANDIDATA-BPS.json",
+      "sha256": "dda7592a6a5f66df7a3ea6ffe036c57c9a529e4f05a8379a582092b09126eecd"
+    },
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-conhecimentos-v01-20261126/Kolo Família/data/import/pacote-ayla-v01/PACOTE-RECEBIDO.json",
+      "sha256": "5ba282bf45c242026618ac3a355d15f0db9c4c55de941e849984d1658486f410"
+    },
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-conhecimentos-v01-20261126/Kolo Família/data/import/pacote-ayla-v01/MAPEAMENTO-78.json",
+      "sha256": "1eeee0823ab3671fc8f759ef75a28f6702406e973d17aa33ce4bd7f952daedb4"
+    },
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-conhecimentos-v01-20261126/Kolo Família/data/import/pacote-ayla-v01/PROVENIENCIA-INTERNA.json",
+      "sha256": "d6ee8a59e1cb3bd7697006befc4b175e26d34a9679cbf3fe352c58978dcfa541"
+    },
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-conhecimentos-v01-20261126/Kolo Família/data/import/pacote-ayla-v01/CATALOGO-SNAPSHOT.json",
+      "sha256": "450800f6151bfce6b63f822a5f7e78ebb76309bd76be348e9dad19235394b179"
+    },
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_KOLO_FAMILIA_v01.md",
+      "sha256": "001f60d90c436394643db9c8f87ff65332a7115de9c52b92b22cab9eb02ab1fd"
+    },
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_MOTOR_v01.md",
+      "sha256": "23fc66afa95379e2036fcf703d43b61ebbb667b41885a844020f86fd32b8ab4b"
+    },
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_IMITACAO_v01.md",
+      "sha256": "4cd3bb6ca1b4e1f9d27964bf59007f68a24b4a5e50bde00ef124aafa2f73ae17"
+    },
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_NUTRICAO_v01.md",
+      "sha256": "e31a27cf6b5d8175f1c71d15c902d433978274f79df05be29f870dae44189443"
+    },
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/fontes-originais/CRENCAS_SONO_v01.md",
+      "sha256": "3eea4d09fee9253c5c7eef7e6674044dd964f2e00fdb12a26936de4057d58e26"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\outputs\\auditoria-crencas-v01-20261127\\frente-d\\MAPEAMENTO-FRENTE-D.json",
+      "sha256": "d5ebd8e3ed5cce075b83a821f81a3f7acac52bdacbf114f75368077bf78a36e6"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\outputs\\auditoria-crencas-v01-20261127\\frente-d\\TENSOES-FONTES.json",
+      "sha256": "5ae59cf50a8d648fcdb3ed60845c1ddd93e20ce33dd2e6602bdb67f0aeeab1fc"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\outputs\\auditoria-crencas-v01-20261127\\frente-d\\RELATORIO-FRENTE-D.md",
+      "sha256": "53a39fcc4fda0b280c938cc8f5ddfcc46fd97a9bb6b3ef5924332073bc58010d"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\outputs\\auditoria-crencas-v01-20261127\\frente-d\\montar-auditoria.mjs",
+      "sha256": "48af1787714892c5271c8a53c6aae6068680dad0613427b22a25c84891c3603d"
+    }
+  ],
+  "counts": {
+    "EQUIVALENTE": 6,
+    "PARCIAL": 28,
+    "NOVA": 4,
+    "CONFLITO": 6
+  },
+  "entries": 44,
+  "network": false,
+  "model": false,
+  "db": false,
+  "functionalEdits": false,
+  "pendenciasEdited": false
+}

@@ -1,0 +1,436 @@
+{
+  "data": "2026-11-28",
+  "branch": "codex/ayla-b03-coerencia-20261127",
+  "shaBase": "d87e969a818a0b974f5783329eb7b22d17ea371f",
+  "modificacoesLocais": "Há WIP anterior; hashes identificam o conteúdo de leitura.",
+  "arquivos": [
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família",
+      "existe": true,
+      "tipo": "diretorio"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/conducao/diretrizes.ts",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 40699,
+      "sha256": "c1a8d9b5a487bc3e6e883abf2c8ece3b359a371fdaafb10dbed213d92c5b47fb"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/ia/prompt.ts",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 34836,
+      "sha256": "a63f87ffd6b2348e29bc823f4a21f8a6d2f29e633dfce7632234cf6c767a3a2c"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/ayla/experimental.ts",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 83731,
+      "sha256": "dcdeeb8662f5b7e5df5fc86a0b2c161a4436e97b7ab1d80080604833698f45c2"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/ayla/documentos.ts",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 6408,
+      "sha256": "f25ef242c231bf3ddc716a5caed856bae004a8cc05ed7e99c4c1c54d33690ec0"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/ayla/experimental-prompt.ts",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 190,
+      "sha256": "4eac2d54de5cf3dc7de3a09b6502a2588b08a843f19ca83777105543ca503de5"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/conducao/continuidade.ts",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 11602,
+      "sha256": "2cb8f0fc72275ec8fe6dceb04ca3326cafff38baeb9ef334186fb54df61500cb"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/conducao/fronteiras.ts",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 16299,
+      "sha256": "33069fd8d527db465b308b7c929d937e6cf16db1232787a5a056db3b4fe3dec8"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/app/api/conversar/stream/route.ts",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 11953,
+      "sha256": "43c968f129275fb6e211e27ef0b5650075740c2b7af8da24bba50369bc77071d"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/ia/context.ts",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 19223,
+      "sha256": "1cc9b6c76aa6effdc517fd966cab46928c07d42e3d3537243ca9bcef8310a6cf"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/ia/engine.ts",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 16425,
+      "sha256": "788eec280e35c26060d00c04540707e39980b6315fa182599319d4034040d8d4"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/ayla/memoria-temporal.ts",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 7340,
+      "sha256": "069f306d4cf380893821b5f7e234617d84bd8367119c853dc1e246c685934d67"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/conducao/deteccao-clinica.ts",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 20023,
+      "sha256": "0709164f766d5f3f6d5ec1af124cf28adfd57f09fe44a7c71f281ab6aaf81197"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/conducao/recuperacao-clinica.ts",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 3628,
+      "sha256": "d07b70ec22678cda1b955c71045b7391d093ac01aef936c804bee1dbdb976169"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/ayla/estado-seguranca.ts",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 16799,
+      "sha256": "ab845c7e2703d6881586ce3bf76fce8cc7e11a7a981c22107c60c9b9faca7819"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/conducao/escopo.ts",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 13512,
+      "sha256": "e6b75a41c72cdc1a7c1daab8737997c866f4a040e6f7127cd9121d7c761e79d5"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/conducao/dna-especialistas.ts",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 9527,
+      "sha256": "5253070e079947532cfff41d87a7f998113124dda4bcfa68a7ac99344291ae5f"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/apps/web/src/lib/conhecimento/recuperar.ts",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 18208,
+      "sha256": "6ff661b2783a952471e28742124d212eef73d87291c9a9ed091813d1a7d21c81"
+    },
+    {
+      "arquivo": "C:/Users/karin/Downloads/pacote-comunicacao-v04/LEIA-ME.md",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 1153,
+      "sha256": "f744edf9ea55a638e06f8556b7bf60f1f23037087ccff54c0e6a0130d7d2ddfe"
+    },
+    {
+      "arquivo": "C:/Users/karin/Downloads/pacote-comunicacao-v04/PACOTE_CODEX_COMUNICACAO_v01.md",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 7270,
+      "sha256": "64e52caacb61ac49600a06af463f7fb4f94421ef9f0c4483f4e8ac3b80205236"
+    },
+    {
+      "arquivo": "C:/Users/karin/Downloads/pacote-comunicacao-v04/SIMULACAO_COMUNICACAO_v04.md",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 13736,
+      "sha256": "eb12784712a05df92a361ffb0ebe30f1225d6dd74c42d3377ba02286c536b329"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/apoio/REGUA_QUALIDADE_RELACIONAL_AYLA_v01.md",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 48318,
+      "sha256": "11dee3df59bfc3f521e5673203d12617b0dd020e9723ffa5d0199b094c475524"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-conhecimentos-v01-20261126/Kolo Família/outputs/missao-e0-20261126/casos-longos.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 7926,
+      "sha256": "e4e7f57e8e78557cded9c8649e4fce2e98ed1df43f8c994604b0d6d1d469891e"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-conhecimentos-v01-20261126/Kolo Família/outputs/fechamento-ab-20261127/TRES-RESPOSTAS-CANSACO.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 5768,
+      "sha256": "b5d1d68d5a86226f04828f5160d966bca35d84b990a49760c632953f682d9bfd"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/CONGELAMENTO-ENSAIO.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 10212,
+      "sha256": "16e06da9b864debc85a35a76eed0403c248764a46def145f8dcf2619efa196a6"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/CONVERSAS-COMPLETAS-WEB.md",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 106219,
+      "sha256": "a3925ca649689f0c928ea3a5a1f4c6de264c48a761a83edd2fe444e753d863c4"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/CONVERSAS-COMPLETAS-WHATSAPP.md",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 150486,
+      "sha256": "98e0f229524d6452a671522004b328119c8fc3a76c5c4caad2527da38b0a1ddc"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/AVALIACAO-INTEGRADA.md",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 53358,
+      "sha256": "a75cd59694663a7b9c6f4a771c0309aead7a2549025073796b9f4c8afa1ab8cb"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/METRICAS-ENSAIO.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 30623,
+      "sha256": "008e0c657e0d7c3805f03643358ad63a2dd995f35cd4e1c4545b7a1998822df7"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/",
+      "existe": true,
+      "tipo": "diretorio"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/visualizations/2026/11/23/01a2072a-7294-7d60-9ffa-553f2e30788b/auditoria-primeira-entrega-v02-20261128/frente-rastreio/RASTREIO-ENERGIA-B03.md",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 19418,
+      "sha256": "befc1f6ec1ee87d556b04e426ea96f64baeea4d22cc41b1120a0744c981fac5e"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/visualizations/2026/11/23/01a2072a-7294-7d60-9ffa-553f2e30788b/auditoria-primeira-entrega-v02-20261128/frente-detector/RELATORIO-DETECTOR-ATUAL.md",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 12765,
+      "sha256": "31932130713ec33bba052024ab41ee0337260a4ca30692112dd141cef9bcbb7e"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/visualizations/2026/11/23/01a2072a-7294-7d60-9ffa-553f2e30788b/auditoria-primeira-entrega-v02-20261128/frente-recortes/AUDITORIA-138-RECORTES.md",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 86814,
+      "sha256": "c9911dc830585e5a9b29429a0221e78462182ed8a5a7625efb97ec79b3b07bcb"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/antes/web/L01.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 424116,
+      "sha256": "6a0fae1b2114bfd2c20f4e586dc1d882e2275604a2f30241f3a34d18883a8703"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/antes/web/L02.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 508488,
+      "sha256": "8faff301019393f932345d02c144149f51c7a25a1e99e414a222e96ddc5342d8"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/antes/web/L03.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 526041,
+      "sha256": "4743e14ef05803a77bdea45be3ce7b420c24b1800a4e12ff52671bc30f517b2e"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/antes/web/L04.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 552086,
+      "sha256": "b5b8e9046f33bf4d2921608a2bd84608e10caf04421f469eefd3916d1d3bfab1"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/antes/web/L05.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 547038,
+      "sha256": "2d6907fc80b4d780aea81fe5806e3b7fa228465f03a7bd1613fa8dd353686d10"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/antes/web/L06.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 536728,
+      "sha256": "3017a73870daa7b8a58786b1224bc4b6350bd4df164409d42ca50799ed022614"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/antes/web/L07.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 541302,
+      "sha256": "a106ae4e30c7268211c848d6563b46aba9a67c6805aa859d8ce5b476698fd885"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/antes/whatsapp/L01.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 394933,
+      "sha256": "82eede55a1b27895e4a36d560bd24420944faada967c72b9785452793f8d6a5a"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/antes/whatsapp/L02.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 488614,
+      "sha256": "f1ac91b372afa260312b998e0b52111b967bfd86366aaa4565a1e9f4a7437cfa"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/antes/whatsapp/L03.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 537766,
+      "sha256": "f6e610a81d61eb40fa1e1ffb9b87df1cc4da3469d7772ae91d9b028a44642ec2"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/antes/whatsapp/L04.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 559992,
+      "sha256": "b5c71063c3cee1623ba48f3f3634db1270ac4c2a58f2422a12546546c1ec2479"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/antes/whatsapp/L05.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 536749,
+      "sha256": "8d5899e566be5e23b3b3ddebf12ae65194f1e07844061869247f9212d5f59162"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/antes/whatsapp/L06.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 570714,
+      "sha256": "68ed155e9d1d468cbd1c291000b47c4625643cb6fc8b19f4b5375053dc5048f6"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/antes/whatsapp/L07.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 548312,
+      "sha256": "c0c23aa5265a0b4f6f5c85b582528134431a4dcdfe465b1bcfb4cb919f63cf68"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/depois/web/L01.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 405332,
+      "sha256": "530e56d5c2658d00acd8882f5f6d06ce8183c4694548960b025ed5ab432fc43c"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/depois/web/L02.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 536117,
+      "sha256": "401ce2fcd8750b63e3329c9345216c86c94ba7b8c074d46ce12002dc20b1a8eb"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/depois/web/L03.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 534944,
+      "sha256": "59e036d8412afcae8d4e4cd3fdbc051ba4123a73328efae492c85bfbb2ed7a9f"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/depois/web/L04.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 594040,
+      "sha256": "7dd31bed9fb3702a82211fe58914c0a99c7dc15ec2684af63b6de0ac656339e3"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/depois/web/L05.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 555298,
+      "sha256": "67c066c1d80c132eaeaf85c5cbaac82d1787454a2218eadeb4d1c5bab673651f"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/depois/web/L06.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 578178,
+      "sha256": "691844dfccf493470748f9f681cb6f4ec105b34472412a389e01d83512dcc7e0"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/depois/web/L07.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 564460,
+      "sha256": "2dbb6446ba343ed8d82fc02f3e71ba8a56544c0bf9638645580b75647023647c"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/depois/whatsapp/L01.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 389782,
+      "sha256": "a02240cefa11e8996813368d591e2fd58371fa263c84a22d17685c54bb1b6d1e"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/depois/whatsapp/L02.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 513325,
+      "sha256": "5997ed238c6ca0978526e578fca0299864f109a680b8961a13637e58c96c6e8e"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/depois/whatsapp/L03.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 559303,
+      "sha256": "ebf86c745fd7c9cd01fbad91782cf89bdbe6a03acf3b78cf1f9c407a87ceb164"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/depois/whatsapp/L04.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 581279,
+      "sha256": "5b4e526fdb19002ef17d8ba8d65bb47e4330ece07e49d5fac881c3669faecb04"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/depois/whatsapp/L05.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 550837,
+      "sha256": "46dbfadd96576f7092fa23abb85cb254d41818246b087bfa836e4fa9f638739f"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/depois/whatsapp/L06.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 594623,
+      "sha256": "ef4f86ad4395ccadf9f30277355a39edc284964441e5da6d0c06065b35b14df8"
+    },
+    {
+      "arquivo": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/depois/whatsapp/L07.json",
+      "existe": true,
+      "tipo": "arquivo",
+      "bytes": 568626,
+      "sha256": "de70f7f29fb2b75df771dd70e72f1cc2a14eb2bc75dc992a60d3c538dc9b6d2e"
+    }
+  ],
+  "arquivosAusentes": [],
+  "capturasEnumeradas": 28,
+  "novasGeracoes": 0,
+  "consultasBanco": 0,
+  "fontesAuditadasAlteradas": false
+}

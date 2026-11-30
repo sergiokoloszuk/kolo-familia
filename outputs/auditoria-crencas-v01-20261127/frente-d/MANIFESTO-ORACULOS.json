@@ -1,0 +1,33 @@
+{
+  "frozenAt": "2026-11-28T12:01:45.262Z",
+  "sources": [
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/apoio/REGUA_QUALIDADE_RELACIONAL_AYLA_v01.md",
+      "sha256": "11dee3df59bfc3f521e5673203d12617b0dd020e9723ffa5d0199b094c475524"
+    },
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-conhecimentos-v01-20261126/Kolo Família/outputs/missao-e0-20261126/casos-longos.json",
+      "sha256": "e4e7f57e8e78557cded9c8649e4fce2e98ed1df43f8c994604b0d6d1d469891e"
+    },
+    {
+      "path": "C:/Users/karin/.codex/worktrees/ayla-conhecimentos-v01-20261126/Kolo Família/outputs/fechamento-ab-20261127/TRES-RESPOSTAS-CANSACO.json",
+      "sha256": "b5d1d68d5a86226f04828f5160d966bca35d84b990a49760c632953f682d9bfd"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\outputs\\auditoria-crencas-v01-20261127\\frente-d\\ORACULOS-AUDITORIA.json",
+      "sha256": "3f744112bff5a1d3d91c15b84a3e90041bc3f10d8bdeea0aab2ad6fd0182d700"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\outputs\\auditoria-crencas-v01-20261127\\frente-d\\ORACULOS-AUDITORIA.md",
+      "sha256": "6a7548e928284ebd7452216ea0142d048d0ab4d2d5d9bbd2b0c5c1825a2b67e5"
+    },
+    {
+      "path": "C:\\Users\\karin\\.codex\\visualizations\\2026\\11\\23\\01a2072a-7294-7d60-9ffa-553f2e30788b\\outputs\\auditoria-crencas-v01-20261127\\frente-d\\congelar-oraculos.mjs",
+      "sha256": "7cd40d9882149fb461f6b6be5c3548a13f2e26e13d40c1904b5f39d6f853d3c8"
+    }
+  ],
+  "modelsExecuted": 0,
+  "results": 0
+}

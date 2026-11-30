@@ -1,0 +1,26 @@
+{
+  "arquivos": [
+    {
+      "arquivo": "DIAGNOSTICO-PISO-L02-T2.md",
+      "sha256": "88ff498c82fc598715eb2554dca0200f046ffdfdcbf785b422c543d4a50784f0"
+    },
+    {
+      "arquivo": "BASELINE-DETECTORES-PUROS.json",
+      "sha256": "832270b6e1b3c1758489b339c00d17ae3cde32a172db1a1e9268a722dc7a76c9"
+    },
+    {
+      "arquivo": "diagnosticar-detectores-puros.mjs",
+      "sha256": "828f85267e5f4d6320f1b76535b72c72d02cd69ae4158460d6a35edb0c576f71"
+    }
+  ],
+  "ensaio": {
+    "path": "C:/Users/karin/.codex/worktrees/ayla-voz-unificada-20261127/Kolo Família/outputs/auditoria-crencas-v01-20261127/execucao/antes/whatsapp/L02.json",
+    "sha256": "f1ac91b372afa260312b998e0b52111b967bfd86366aaa4565a1e9f4a7437cfa"
+  },
+  "fontesFuncionaisImutaveis": true,
+  "contrastes": 4,
+  "rede": 0,
+  "llm": 0,
+  "banco": 0,
+  "correcoes": 0
+}

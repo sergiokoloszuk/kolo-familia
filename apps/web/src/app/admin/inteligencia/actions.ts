@@ -68,8 +68,8 @@ export type ResultadoSimulacao =
       foco: string;
       consultas: number;
       llms: number;
-      tokensEntrada: number;
-      tokensSaida: number;
+      tokensEntrada: number | null;
+      tokensSaida: number | null;
       msContexto: number;
       msModelo: number;
       msTotal: number;

@@ -1,4 +1,4 @@
-import { blocoDisponibilidadeAdulto } from "@/lib/conducao/continuidade";
+import { blocoDisponibilidadeAdulto, blocoRestricaoEnergia, type DisponibilidadeAdultoPersistida } from "@/lib/conducao/continuidade";
 import type Anthropic from "@anthropic-ai/sdk";
 import type { ContextoSkillResposta } from "./context";
 import type { SkillRow } from "./router";
@@ -10,7 +10,7 @@ import { DIRETRIZES_BRINCADEIRA, REGRA_BRINCADEIRA_SE_SURGIR } from "@/lib/condu
 // NÚCLEO DE CONDUÇÃO — fonte única compartilhada com a Ayla (WhatsApp):
 // identidade + norte, princípios, regra de sequência, exemplos, piso e tom.
 // Ver lib/conducao/diretrizes.ts. A mesma "cabeça" nos dois canais.
-import { nucleoConducao, FRONTEIRA_DIAGNOSTICO, SEGURANCA_COMPARTILHADA } from "@/lib/conducao/diretrizes";
+import { nucleoConducao, FRONTEIRA_DIAGNOSTICO, SEGURANCA_COMPARTILHADA, REGRA_CRENCAS } from "@/lib/conducao/diretrizes";
 import { blocoBoasPraticas } from "@/lib/conhecimento/recuperar";
 import {
   ANCORA_PERFIL,
@@ -137,7 +137,9 @@ export const VOZ_CONVERSA = `# Voz do produto (PRD §6)
  * O modo conversa NÃO usa esta constante: lá a fronteira já vem por dentro do
  * `nucleoConducao()`, e repetir só gastaria cache.
  */
-export const VOZ_LIMITES_E_FRONTEIRA = `${VOZ_E_LIMITES}
+export const VOZ_LIMITES_E_FRONTEIRA = `${REGRA_CRENCAS}
+
+${VOZ_E_LIMITES}
 
 ${FRONTEIRA_DIAGNOSTICO}`;
 
@@ -205,12 +207,13 @@ export function buildSystemTextConversa(
   intencao?: Intencao,
   tema?: string | null,
   exigenciaReduzida = false,
+  disponibilidadeAdulto: DisponibilidadeAdultoPersistida | null = null,
 ): string {
   // ENTREGA = desafio. É a mesma regra do WhatsApp (`ehEntrega`): crise,
   // desabafo e dúvida pontual continuam em texto corrido, porque título em
   // cima de desabafo é frieza.
   const entrega = intencao === "desafio" && !exigenciaReduzida;
-  return `${nucleoConducao()}
+  return `${nucleoConducao()}${blocoRestricaoEnergia(disponibilidadeAdulto) ? `\n\n${blocoRestricaoEnergia(disponibilidadeAdulto)}` : ""}
 
 # ${FATOS_COMERCIAIS}
 
@@ -514,7 +517,7 @@ export function assemblePrompt(params: {
 
   const systemText =
     modo.kind === "conversa"
-      ? buildSystemTextConversa(skills, intencao, tema, ctx.disponibilidadeAdulto?.status === "reduzida")
+      ? buildSystemTextConversa(skills, intencao, tema, ctx.disponibilidadeAdulto?.status === "reduzida", ctx.disponibilidadeAdulto)
       : buildSystemTextOutputType(skills, modo.outputType);
 
   const system: Anthropic.TextBlockParam[] = [

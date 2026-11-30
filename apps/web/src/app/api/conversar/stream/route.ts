@@ -6,9 +6,10 @@ import {
   gerarConversacional,
   providerConversacionalParaFamilia,
   MODELO_CONVERSA,
+  type SaidaConversacional,
 } from "@/lib/ia/provider";
 import { prepararRespostaStream } from "@/lib/ia/engine";
-import { fronteiraAtravessada } from "@/lib/conducao/fronteiras";
+import { revisarOrientacaoComUmaRegeneracao, fronteiraAtravessada } from "@/lib/conducao/fronteiras";
 import { logarUsoApi } from "@/lib/billing/logar";
 import { logEvent } from "@/lib/log";
 import { requireActiveWrite } from "@/lib/auth/require-active-write";
@@ -119,52 +120,36 @@ export async function POST(req: NextRequest) {
         // enchia um buffer que ninguém lia deltas de — então trocar por uma
         // chamada única (`gerarConversacional`) não muda nada do que a mãe vê,
         // e é o que torna esta rota portável entre providers.
-        try {
-          const r = await gerarConversacional({
-            provider,
-            model,
-            // `assemblePrompt` devolve o system em blocos da Anthropic (hoje um
-            // só, já marcado pra cache). O provider recebe TEXTO e decide como
-            // cada API quer receber isso — então o achatamento é aqui, e
-            // `cacheSystem` preserva o desconto que esta rota já tinha.
-            system: system.map((b) => b.text).join("\n\n"),
-            messages,
-            maxTokens: 2048,
-            cacheSystem: true,
-          });
-          const bruto = r.texto.trim();
-
-          // SÓ A REDE DE FRONTEIRAS. Os outros validadores de `engine.ts`
-          // ficaram DE FORA de propósito — a classificação está em
-          // `validators.ts`. Regra de estilo não pode jogar fora uma resposta
-          // boa, e `validateAntiDiagnostico` (a palavra "diagnóstico" derruba
-          // o texto) é o exemplo documentado de filtro que selecionava CONTRA
-          // a segurança: ele punia a ressalva honesta e deixava passar a
-          // conclusão.
-          // Mesmo bloco de diagnóstico que `buildContext` já montou e que foi
-          // pro system — detector e prompt precisam ler a mesma fonte, senão
-          // o código volta a proibir o que o prompt manda fazer.
-          const vazamento = fronteiraAtravessada(
-            bruto,
-            ctx.membroFoco?.diagnosticoRegistrado,
-          );
-          let texto = bruto;
-          if (vazamento) {
-            await logEvent({
-              kind: "fronteira_piso_web_stream",
-              severity: "error",
-              family_account_id: family.id,
-              payload: {
-                fronteira: vazamento.fronteira.nome,
-                codigos: vazamento.achados.map((v) => v.codigo),
-                conversa_id: conversaId,
-              },
-            }).catch(() => {});
-            texto = vazamento.fronteira.piso({
-              nomeCuidador: ctx.cuidador?.nome ?? null,
-              nomeMembro: ctx.membroFoco?.nome ?? null,
-            });
+        const geracoes: SaidaConversacional[] = [];
+        let tentativasProvider = 0, indiceEntregue: number | null = null, usoRegistrado = false;
+        let revisaoMeta = {versao:"b03-1",regenerou:false,usouMinima:false,motivos:[] as string[],motivosDepois:[] as string[],versaoMinima:null as string|null};
+        const gerar = async (instrucao?:string) => {
+          if (tentativasProvider >= 2) throw new Error("ORCAMENTO_GERACAO_ESGOTADO");
+          tentativasProvider++;
+          try {
+            const g = await gerarConversacional({provider,model,system:[system.map(b=>b.text).join("\n\n"),instrucao??""].filter(Boolean).join("\n\n"),messages,maxTokens:2048,cacheSystem:true});
+            geracoes.push(g);return g;
+          } catch (erro) {
+            await logEvent({kind:"geracao_b03_falhou",severity:"error",family_account_id:family.id,persistir:true,payload:{canal:"web",tentativa:tentativasProvider,tokens_desconhecidos:true}}).catch(()=>{});
+            throw erro;
           }
+        };
+        const registrarGeracoes = async () => {
+          if(usoRegistrado)return;usoRegistrado=true;
+          await Promise.all(geracoes.map((g,i)=>logarUsoApi(createServiceRoleClient(),{family_account_id:family.id,provider:g.provider,model:g.model,feature:"conversa_web",input_tokens:g.tokensIn,output_tokens:g.tokensOut,meta:{conversa_id:conversaId,membro_atipico_id:conversa.membro_atipico_id??null,origem:"conversa",canal:"web",geracao:i+1,descartada:i!==indiceEntregue,chamadas_provider:tentativasProvider,usage_incompleto:tentativasProvider>geracoes.length,ms:g.ms,cache_read:g.cacheRead,cache_write:g.cacheWrite,revisao_orientacao:revisaoMeta}}).catch(()=>{})));
+        };
+        try {
+          let r: SaidaConversacional | null = null;
+          try { r = await gerar(); }
+          catch { /* Sem texto inicial: uma única recuperação entra na rede compartilhada. */ }
+          const bruto = r?.texto.trim() ?? "";
+
+          const vazamento = fronteiraAtravessada(bruto,ctx.membroFoco?.diagnosticoRegistrado);
+          const revisao = await revisarOrientacaoComUmaRegeneracao({textoInicial:bruto,contexto:{mensagemFamilia:userInput,historicoFamilia:all.filter(f=>f.papel === "user").map(f=>String(f.conteudo??"")),energiaReduzida:disponibilidadeAdulto.status === "reduzida"},regenerar:async instrucao=>{const g=await gerar(instrucao);if(!g.texto.trim())throw new Error("RESPOSTA_REVISADA_VAZIA");return g.texto.trim();},dadosDoPiso:{nomeCuidador:ctx.cuidador?.nome??null,nomeMembro:ctx.membroFoco?.nome??null},diagnosticoRegistrado:ctx.membroFoco?.diagnosticoRegistrado});
+          const texto = revisao.texto;
+          revisaoMeta={versao:"b03-1",regenerou:revisao.regenerou,usouMinima:revisao.usouMinima,motivos:revisao.violacoesAntes.map(v=>v.codigo),motivosDepois:revisao.violacoesDepois.map(v=>v.codigo),versaoMinima:revisao.usouMinima?"b03-minima-1":null};
+          for(let i=geracoes.length-1;i>=0;i--)if(geracoes[i].texto.trim()===texto){indiceEntregue=i;break;}
+          if(revisao.violacoesAntes.length)await logEvent({kind:"orientacao_revisada_b03",severity:"warn",family_account_id:family.id,persistir:true,payload:{canal:"web",...revisaoMeta,chamadas_provider:tentativasProvider}}).catch(()=>{});
 
           try {
             controller.enqueue(encoder.encode(texto));
@@ -192,45 +177,19 @@ export async function POST(req: NextRequest) {
               // Quem respondeu ESTE turno. Sem isto, uma migração com rollback
               // no meio deixa um histórico em que não dá pra saber qual modelo
               // escreveu o quê — e a avaliação da troca fica sem chão.
-              provider: r.provider,
-              model: r.model,
+              provider: r?.provider ?? provider,
+              model: r?.model ?? model,
+              chamadas_sem_usage: tentativasProvider - geracoes.length,
+              tokens_input_conhecidos: geracoes.reduce((s,g)=>s+g.tokensIn,0),
+              tokens_output_conhecidos: geracoes.reduce((s,g)=>s+g.tokensOut,0),
+              revisao_orientacao: revisaoMeta,
+              chamadas_provider: tentativasProvider,
             },
-            tokens_input: r.tokensIn,
-            tokens_output: r.tokensOut,
+            tokens_input: tentativasProvider > geracoes.length ? null : geracoes.reduce((s,g)=>s+g.tokensIn,0),
+            tokens_output: tentativasProvider > geracoes.length ? null : geracoes.reduce((s,g)=>s+g.tokensOut,0),
           });
 
-          // BILLING — esta rota é a conversa da web. Provider e modelo saem do
-          // RETORNO da chamada, nunca de uma constante local: é o único jeito
-          // de o número continuar certo quando o env muda.
-          //
-          // ⚠️ SERVICE ROLE, E SÓ AQUI (11/08/2026). O `supabase` desta rota é o
-          // da SESSÃO DA FAMÍLIA, e `api_calls` é tabela de auditoria: a RLS não
-          // deixa um usuário comum inserir. Resultado medido: **zero registros
-          // de `conversa_web` em todo o histórico**, enquanto o WhatsApp — que
-          // roda em service role — tinha milhares. A chamada existia, os dados
-          // estavam certos, e o INSERT era recusado em silêncio.
-          //
-          // O privilégio fica NESTA linha, não na rota: tudo o mais que esta
-          // requisição faz continua passando pela RLS da família, que é onde o
-          // isolamento entre famílias mora.
-          await logarUsoApi(createServiceRoleClient(), {
-            family_account_id: family.id,
-            provider: r.provider,
-            model: r.model,
-            feature: "conversa_web",
-            input_tokens: r.tokensIn,
-            output_tokens: r.tokensOut,
-            meta: {
-              conversa_id: conversaId,
-              membro_atipico_id: (conversa.membro_atipico_id as string | null) ?? null,
-              // PEND-041: canal e ORIGEM são coisas diferentes. "web" diz por
-              // onde entrou; "conversa" diz o que era. Sem o segundo, uma
-              // geração de Plano e um turno de conversa ficam indistinguíveis.
-              origem: "conversa",
-              ms: r.ms,
-              cache_read: r.cacheRead,
-            },
-          });
+          await registrarGeracoes();
 
           controller.close();
         } catch (e) {
@@ -242,7 +201,7 @@ export async function POST(req: NextRequest) {
             // ignora
           }
           controller.error(e);
-        }
+        } finally { await registrarGeracoes(); }
       },
     });
 

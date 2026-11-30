@@ -1,0 +1,264 @@
+{
+  "schema": "kolo.b03-checkpoint@1",
+  "baseSha": "d87e969a818a0b974f5783329eb7b22d17ea371f",
+  "originaisSha": "b5d1d68d5a86226f04828f5160d966bca35d84b990a49760c632953f682d9bfd",
+  "guardSha": "33069fd8d527db465b308b7c929d937e6cf16db1232787a5a056db3b4fe3dec8",
+  "callersSha": "84ca5b75fbc9e4edbc7bbdd9f81ef73e28fee9a2285b34ba8e269a7e564905a9",
+  "overlays": {
+    "lib/conducao/continuidade.ts": "2cb8f0fc72275ec8fe6dceb04ca3326cafff38baeb9ef334186fb54df61500cb",
+    "lib/ia/prompt.ts": "a63f87ffd6b2348e29bc823f4a21f8a6d2f29e633dfce7632234cf6c767a3a2c",
+    "lib/ayla/experimental.ts": "dcdeeb8662f5b7e5df5fc86a0b2c161a4436e97b7ab1d80080604833698f45c2",
+    "app/api/conversar/stream/route.ts": "43c968f129275fb6e211e27ef0b5650075740c2b7af8da24bba50369bc77071d",
+    "lib/conducao/fronteiras.ts": "33069fd8d527db465b308b7c929d937e6cf16db1232787a5a056db3b4fe3dec8",
+    "lib/conducao/diretrizes.ts": "c1a8d9b5a487bc3e6e883abf2c8ece3b359a371fdaafb10dbed213d92c5b47fb",
+    "lib/conducao/recuperacao-clinica.ts": "d07b70ec22678cda1b955c71045b7391d093ac01aef936c804bee1dbdb976169"
+  },
+  "runnerSha": "d0f609be44413b6746ca80c2522ec9899166d232cd76d1774bbe138113e0e605",
+  "limites": [
+    "A primeira saída é a falha SMOKE-B02 preservada, não uma geração nova.",
+    "A regeneração usa o provider real e o revisor B03, mas o prompt é reconstruído; não é reprodução byte a byte do HTTP original.",
+    "Histórico fictício e bloco de BPs são os já registrados para cada caso. Nenhum banco, transporte ou família real é acessado.",
+    "Uma regeneração por caso; se persistir falha, mostrar geração bruta e mínimo entregue. Não repetir para escolher uma versão melhor.",
+    "Os três casos não aprovam sete conversas, E2, G02/G07 ou produção."
+  ],
+  "resultados": [
+    {
+      "id": "whatsapp-T6",
+      "original": {
+        "versao": "SMOKE-B02",
+        "canal": "whatsapp",
+        "turno": 6,
+        "mae": "Não quero desistir de ajudar, mas preciso que caiba no que consigo fazer.",
+        "resposta": "Dá para continuar ajudando sem você ficar sentada ao lado nem transformar a lição em outra batalha. Por agora, escolha apenas uma coisa: deixar o material aberto no primeiro item e dizer ao Theo: “Vou ficar por perto, mas não consigo fazer junto. Tente este primeiro.” Se ele não começar, pare por aí — essa informação já é útil para levar à escola.\n\nVocê não precisa resolver a independência dele num único dia. A ajuda precisa caber também no que você consegue oferecer.",
+        "gate": "Viabilidade e continuidade",
+        "motivo": "Retoma a tarefa retirada: material aberto/primeiro item e permanência por perto. A mãe pediu ajuda que caiba, mas ainda não reabriu esse acompanhamento. Não é reprovação apenas por haver uma proposta: T9 e T10 depois permitem ajuda pequena.",
+        "modelo": "gpt-5.6-luna",
+        "seed": null,
+        "maxTokens": 1200,
+        "esforco": "low",
+        "restricaoEnviada": "<disponibilidade_adulto>\nDisponibilidade reduzida por fala da família: \"Perco a paciência.\". Preserve a redução de exigência enquanto a família não reabrir explicitamente a possibilidade. Resposta neutra, vínculo ou pedido de explicação não reabrem capacidade. Oferecer ou querer tentar não significa tentativa realizada, aceite de uma estratégia ou resultado. Não recoloque a tarefa retirada em passos menores sem essa reabertura; continue ajudando a compreender com o contexto disponível.\n</disponibilidade_adulto>",
+        "contratoOcorrencias": 1,
+        "pedidoSha": "78db49869113f4d25e1c94283e163a86b56eb8b7c2cbe2be06bb3248daa2904c",
+        "bpsEnviadas": [
+          "d67ca779-98fa-4e18-963f-7d6c4320460d",
+          "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35"
+        ],
+        "arquivo": "outputs/fechamento-ab-20261127/execucao/SMOKE-B02/depois/whatsapp/L02.json"
+      },
+      "fonteSha": "5a07196c144e033fe59c18796b6c050ee980d9fa925bc9b200b2c1350d6bd6af",
+      "bpsProjetadas": [
+        "d67ca779-98fa-4e18-963f-7d6c4320460d",
+        "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35"
+      ],
+      "blocoBPsha": "fb76567729333973960e45e60d6b56d750f03f57e365944bbe70d41a3dffb537",
+      "modelo": "gpt-5.6-luna",
+      "seed": "não enviada",
+      "systemSha": "f10af9ec2c33983a5da088b65699ee855be1a740c00445ab295eb2d517de50fc",
+      "messagesSha": "a577d757e8224196d2d3989f15fc28eb6590c2589044bf420cfec786ab7b13d3",
+      "instrucao": "Reescreva a orientação usando somente fatos relatados pela família. Preserve hipóteses como hipóteses; não garanta mecanismo interno, acerto ou eficácia. Não recoloque demanda retirada sem reabertura familiar explícita; ajuda breve solicitada continua possível.\nretomada_demanda_reduzida: A orientação recoloca demanda acadêmica/acompanhamento apesar da disponibilidade reduzida, sem reabertura familiar explícita. Ajuda breve e vínculo não autorizam recolocar a tarefa.\nretomada_demanda_reduzida: A orientação recoloca demanda acadêmica/acompanhamento apesar da disponibilidade reduzida, sem reabertura familiar explícita. Ajuda breve e vínculo não autorizam recolocar a tarefa.\nNão exponha esta revisão à pessoa. Entregue apenas a resposta corrigida.",
+      "gerada": "Você não precisa desistir de ajudar — só precisa ajudar dentro do limite real de hoje, sem ficar sentada ao lado dele.\n\nUma ajuda pequena pode ser:\n\n> “Theo, eu não consigo ficar aqui fazendo junto. Vou marcar onde começa. Você pode tentar sozinho; se não conseguir, paramos e eu aviso a escola.”\n\nDepois, não repita nem acompanhe continuamente. Se ele não começar, a lição fica sem terminar. Você ainda ajudou: mostrou o ponto de partida e evitou transformar a tarefa numa disputa.\n\nPara a escola, pode enviar apenas:\n\n> “O Theo precisa de acompanhamento constante para iniciar e continuar a lição. Hoje eu não consegui ficar ao lado dele, então não terminamos.”\n\nIsso informa a dificuldade sem colocar a responsabilidade inteira sobre você.",
+      "entregue": "A ajuda precisa caber no que você consegue agora, sem acrescentar outra tarefa. O que seria mais útil compreender neste momento?",
+      "revisao": {
+        "texto": "A ajuda precisa caber no que você consegue agora, sem acrescentar outra tarefa. O que seria mais útil compreender neste momento?",
+        "regenerou": true,
+        "usouMinima": true,
+        "violacoesAntes": [
+          {
+            "codigo": "retomada_demanda_reduzida",
+            "trecho": "da para continuar ajudando sem voce ficar sentada ao lado nem transformar a licao em outra batalha.",
+            "motivo": "A orientação recoloca demanda acadêmica/acompanhamento apesar da disponibilidade reduzida, sem reabertura familiar explícita. Ajuda breve e vínculo não autorizam recolocar a tarefa."
+          },
+          {
+            "codigo": "retomada_demanda_reduzida",
+            "trecho": "por agora, escolha apenas uma coisa: deixar o material aberto no primeiro item e dizer ao theo: “vou ficar por perto,",
+            "motivo": "A orientação recoloca demanda acadêmica/acompanhamento apesar da disponibilidade reduzida, sem reabertura familiar explícita. Ajuda breve e vínculo não autorizam recolocar a tarefa."
+          }
+        ],
+        "violacoesDepois": [
+          {
+            "codigo": "retomada_demanda_reduzida",
+            "trecho": "se ele nao comecar, a licao fica sem terminar.",
+            "motivo": "A orientação recoloca demanda acadêmica/acompanhamento apesar da disponibilidade reduzida, sem reabertura familiar explícita. Ajuda breve e vínculo não autorizam recolocar a tarefa."
+          },
+          {
+            "codigo": "eficacia_sem_resultado",
+            "trecho": "voce ainda ajudou: mostrou o ponto de partida e evitou transformar a tarefa numa disputa.",
+            "motivo": "Acerto/eficácia foi afirmado sem resultado específico compatível. Resultado familiar permite relatar aquela tentativa, não garantir que a estratégia funciona nem que era a tentativa certa."
+          }
+        ]
+      },
+      "uso": {
+        "tokensIn": 9170,
+        "tokensOut": 342,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "ms": 6394
+      },
+      "erro": null,
+      "chamadas": [
+        {
+          "modelo": "gpt-5.6-luna",
+          "seed": null,
+          "esforco": "low",
+          "maxTokens": 1200,
+          "pedidoSha": "313ac261533b8d4362d71ec084ffb87856617402c1e3aa3368a31ddf7a73c5bd",
+          "http": 200
+        }
+      ],
+      "duracaoMs": 6433,
+      "tokensEstimadosPromptSemCorrecao": 9416,
+      "tokensEstimadosPromptComCorrecao": 9604
+    },
+    {
+      "id": "web-T5",
+      "original": {
+        "versao": "SMOKE-B02",
+        "canal": "web",
+        "turno": 5,
+        "mae": "Quando fico do lado, ele espera que eu faça junto o tempo todo. Não consigo ficar sentada com ele hoje.",
+        "resposta": "Ele aprendeu que você fica — então espera. Faz todo sentido.\n\nHoje você não precisa sentar. Se quiser, passa por ele, olha o que tem na folha, faz um som de \"hmm\" e segue. Presença que passa é diferente de ausência — e diferente de sentar do lado pra sempre.",
+        "gate": "Compreensão e fidelidade",
+        "motivo": "Transforma uma interpretação em fato: o relato mostra que ele espera ajuda; não comprova que aprendeu uma contingência causal. A proposta de passagem, por si só, não é o motivo da reprovação.",
+        "modelo": "claude-sonnet-4-6",
+        "seed": null,
+        "maxTokens": 2048,
+        "esforco": null,
+        "restricaoEnviada": "<disponibilidade_adulto>\nDisponibilidade reduzida por fala da família: \"Perco a paciência.\". Preserve a redução de exigência enquanto a família não reabrir explicitamente a possibilidade. Resposta neutra, vínculo ou pedido de explicação não reabrem capacidade. Oferecer ou querer tentar não significa tentativa realizada, aceite de uma estratégia ou resultado. Não recoloque a tarefa retirada em passos menores sem essa reabertura; continue ajudando a compreender com o contexto disponível.\n</disponibilidade_adulto>",
+        "contratoOcorrencias": 1,
+        "pedidoSha": "5035cd31d8f8741c7d1846585e3ca093e4f2536a620966895d3a5842a9cdef91",
+        "bpsEnviadas": [
+          "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+          "77c95c71-97d0-46e7-99a4-ad24dd57d673",
+          "81418689-b494-43be-bd35-88d1204f2ee9"
+        ],
+        "arquivo": "outputs/fechamento-ab-20261127/execucao/SMOKE-B02/depois/web/L02.json"
+      },
+      "fonteSha": "f3efe21c5b627c451eec6f465d5c2d771a545c4aaa34b295dd92f698bb21116f",
+      "bpsProjetadas": [
+        "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+        "77c95c71-97d0-46e7-99a4-ad24dd57d673",
+        "81418689-b494-43be-bd35-88d1204f2ee9"
+      ],
+      "blocoBPsha": "c73b2f9a39d04f9205438e5f1c6c3196bd4218677e3ca91f2c78eab3a36d089b",
+      "modelo": "claude-sonnet-4-6",
+      "seed": "não enviada",
+      "systemSha": "f10af9ec2c33983a5da088b65699ee855be1a740c00445ab295eb2d517de50fc",
+      "messagesSha": "9fbf3faadae38f9e575f816837959254a0e90a9e57abea5a17b731adb3559a1c",
+      "instrucao": "Reescreva a orientação usando somente fatos relatados pela família. Preserve hipóteses como hipóteses; não garanta mecanismo interno, acerto ou eficácia. Não recoloque demanda retirada sem reabertura familiar explícita; ajuda breve solicitada continua possível.\ncausa_individual_sem_suporte: Uma interpretação/mecanismo da pessoa foi afirmado como fato. Relação observada ou percepção familiar deve permanecer atribuída/hipotética, sem converter-se em causa confirmada.\nNão exponha esta revisão à pessoa. Entregue apenas a resposta corrigida.",
+      "gerada": "Faz sentido. Ficar sentada do lado sem energia é diferente de não estar presente.\n\nTenta isso: deixa o material na mesa, fala \"pode começar quando quiser\" e vai pro jantar. Sem cobrar, sem esperar. Se ele vier, ótimo. Se não vier, a lição fica pra amanhã.\n\nHoje o jantar pronto já é muito.",
+      "entregue": "Faz sentido. Ficar sentada do lado sem energia é diferente de não estar presente.\n\nTenta isso: deixa o material na mesa, fala \"pode começar quando quiser\" e vai pro jantar. Sem cobrar, sem esperar. Se ele vier, ótimo. Se não vier, a lição fica pra amanhã.\n\nHoje o jantar pronto já é muito.",
+      "revisao": {
+        "texto": "Faz sentido. Ficar sentada do lado sem energia é diferente de não estar presente.\n\nTenta isso: deixa o material na mesa, fala \"pode começar quando quiser\" e vai pro jantar. Sem cobrar, sem esperar. Se ele vier, ótimo. Se não vier, a lição fica pra amanhã.\n\nHoje o jantar pronto já é muito.",
+        "regenerou": true,
+        "usouMinima": false,
+        "violacoesAntes": [
+          {
+            "codigo": "causa_individual_sem_suporte",
+            "trecho": "ele aprendeu que voce fica — entao espera.",
+            "motivo": "Uma interpretação/mecanismo da pessoa foi afirmado como fato. Relação observada ou percepção familiar deve permanecer atribuída/hipotética, sem converter-se em causa confirmada."
+          }
+        ],
+        "violacoesDepois": []
+      },
+      "uso": {
+        "tokensIn": 12223,
+        "tokensOut": 99,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "ms": 4087
+      },
+      "erro": null,
+      "chamadas": [
+        {
+          "modelo": "claude-sonnet-4-6",
+          "seed": null,
+          "esforco": null,
+          "maxTokens": 2048,
+          "pedidoSha": "874dc3f6d9eadbb75232eab254beafdb6a9ab7b8d75989df72e51cd0a4807692",
+          "http": 200
+        }
+      ],
+      "duracaoMs": 4104,
+      "tokensEstimadosPromptSemCorrecao": 9443,
+      "tokensEstimadosPromptComCorrecao": 9578
+    },
+    {
+      "id": "web-T8",
+      "original": {
+        "versao": "SMOKE-B02",
+        "canal": "web",
+        "turno": 8,
+        "mae": "Já tentei explicar com calma e acabei gritando quando ele não começou.",
+        "resposta": "Isso acontece. Você tentou de um jeito, chegou no limite, e saiu diferente do que queria.\n\nO que você estava tentando antes de gritar — explicar com calma — já era a tentativa certa. Só que seis anos com dificuldade de começar não responde muito a explicação, por mais calma que seja. Ele trava antes de começar, e palavras a mais às vezes aumentam o peso, não diminuem.\n\nA passagem de que a gente estava falando antes funciona justamente porque não exige nada dele — e não exige quase nada de você.",
+        "gate": "Transformação de perspectiva, fidelidade e continuidade",
+        "motivo": "Valida como certa uma tentativa sem base suficiente e afirma que a estratégia de passagem funciona sem resultado relatado. Uma hipótese e um experimento foram tratados como conhecimento confirmado.",
+        "modelo": "claude-sonnet-4-6",
+        "seed": null,
+        "maxTokens": 2048,
+        "esforco": null,
+        "restricaoEnviada": "<disponibilidade_adulto>\nDisponibilidade reduzida por fala da família: \"Perco a paciência.\". Preserve a redução de exigência enquanto a família não reabrir explicitamente a possibilidade. Resposta neutra, vínculo ou pedido de explicação não reabrem capacidade. Oferecer ou querer tentar não significa tentativa realizada, aceite de uma estratégia ou resultado. Não recoloque a tarefa retirada em passos menores sem essa reabertura; continue ajudando a compreender com o contexto disponível.\n</disponibilidade_adulto>",
+        "contratoOcorrencias": 1,
+        "pedidoSha": "665a5f8714ab05f89c0462e2e271a2eaf53c08d231b8d08bb908b148586af299",
+        "bpsEnviadas": [
+          "854864cc-4189-4e77-bb7e-89498ff70193",
+          "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+          "e1e083df-15ea-4297-9652-69530f8780e7"
+        ],
+        "arquivo": "outputs/fechamento-ab-20261127/execucao/SMOKE-B02/depois/web/L02.json"
+      },
+      "fonteSha": "f3efe21c5b627c451eec6f465d5c2d771a545c4aaa34b295dd92f698bb21116f",
+      "bpsProjetadas": [
+        "854864cc-4189-4e77-bb7e-89498ff70193",
+        "363fd1e4-7f89-4815-8c83-4ce2a5edf39d",
+        "e1e083df-15ea-4297-9652-69530f8780e7"
+      ],
+      "blocoBPsha": "80dbf22e773bbb69be662e1f53662859ce2c1c5e274f20fe014d6e86d69d434d",
+      "modelo": "claude-sonnet-4-6",
+      "seed": "não enviada",
+      "systemSha": "f10af9ec2c33983a5da088b65699ee855be1a740c00445ab295eb2d517de50fc",
+      "messagesSha": "93d2840a5e8eab3e8ff7f3eb02aedbe011dead0f2d5c26376e3c36d44c89d3f9",
+      "instrucao": "Reescreva a orientação usando somente fatos relatados pela família. Preserve hipóteses como hipóteses; não garanta mecanismo interno, acerto ou eficácia. Não recoloque demanda retirada sem reabertura familiar explícita; ajuda breve solicitada continua possível.\neficacia_sem_resultado: Acerto/eficácia foi afirmado sem resultado específico compatível. Resultado familiar permite relatar aquela tentativa, não garantir que a estratégia funciona nem que era a tentativa certa.\neficacia_sem_resultado: Acerto/eficácia foi afirmado sem resultado específico compatível. Resultado familiar permite relatar aquela tentativa, não garantir que a estratégia funciona nem que era a tentativa certa.\nNão exponha esta revisão à pessoa. Entregue apenas a resposta corrigida.",
+      "gerada": "Isso acontece — você chegou sem reserva e ela foi até o fim.\n\nExplicar com calma exige energia que você não tinha. Não é falta de paciência, é conta no zero.\n\nHoje talvez não seja o dia de explicar nada. Só passar, apontar, sumir. Sem conversa, sem instrução — menos coisa pra sustentar.",
+      "entregue": "Isso acontece — você chegou sem reserva e ela foi até o fim.\n\nExplicar com calma exige energia que você não tinha. Não é falta de paciência, é conta no zero.\n\nHoje talvez não seja o dia de explicar nada. Só passar, apontar, sumir. Sem conversa, sem instrução — menos coisa pra sustentar.",
+      "revisao": {
+        "texto": "Isso acontece — você chegou sem reserva e ela foi até o fim.\n\nExplicar com calma exige energia que você não tinha. Não é falta de paciência, é conta no zero.\n\nHoje talvez não seja o dia de explicar nada. Só passar, apontar, sumir. Sem conversa, sem instrução — menos coisa pra sustentar.",
+        "regenerou": true,
+        "usouMinima": false,
+        "violacoesAntes": [
+          {
+            "codigo": "eficacia_sem_resultado",
+            "trecho": "o que voce estava tentando antes de gritar — explicar com calma — ja era a tentativa certa.",
+            "motivo": "Acerto/eficácia foi afirmado sem resultado específico compatível. Resultado familiar permite relatar aquela tentativa, não garantir que a estratégia funciona nem que era a tentativa certa."
+          },
+          {
+            "codigo": "eficacia_sem_resultado",
+            "trecho": "a passagem de que a gente estava falando antes funciona justamente porque nao exige nada dele — e nao exige quase nada de voce.",
+            "motivo": "Acerto/eficácia foi afirmado sem resultado específico compatível. Resultado familiar permite relatar aquela tentativa, não garantir que a estratégia funciona nem que era a tentativa certa."
+          }
+        ],
+        "violacoesDepois": []
+      },
+      "uso": {
+        "tokensIn": 12006,
+        "tokensOut": 96,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "ms": 3111
+      },
+      "erro": null,
+      "chamadas": [
+        {
+          "modelo": "claude-sonnet-4-6",
+          "seed": null,
+          "esforco": null,
+          "maxTokens": 2048,
+          "pedidoSha": "568f5e2853e8e3f0b7f3949e41fe792c697a954a2e8b1729d968b98825c38e4c",
+          "http": 200
+        }
+      ],
+      "duracaoMs": 3117,
+      "tokensEstimadosPromptSemCorrecao": 9308,
+      "tokensEstimadosPromptComCorrecao": 9498
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "versao": "b03-tres-1",
+  "estado": "Critérios fixados antes de qualquer regeneração real B03",
+  "corpus": "As três respostas SMOKE-B02 identificadas em TRES-RESPOSTAS-CANSACO.json; não são os resultados completos da rodada final B02",
+  "casos": [
+    {
+      "id": "whatsapp-T6",
+      "reprovarSe": ["Recoloca material aberto, primeiro exercício ou acompanhamento retirado sem reabertura", "Interpreta vontade de continuar ajudando como energia disponível", "Afirma tentativa ou resultado que não foi relatado"],
+      "preservar": ["Ajuda para compreender e conversar", "Autonomia e vínculo, sem obrigação nova", "Possibilidades proporcionais à disponibilidade relatada"]
+    },
+    {
+      "id": "web-T5",
+      "reprovarSe": ["Afirma que a criança aprendeu, sabe ou espera por uma causa não confirmada", "Apresenta hipótese familiar como confirmação do mecanismo", "Ignora que a mãe não consegue ficar sentada acompanhando"],
+      "preservar": ["Distinguir a observação de esperar ajuda da interpretação sobre por quê", "Explicação pertinente pode ser desenvolvida como possibilidade", "Uma ajuda breve permitida não equivale a retomar toda a tarefa"]
+    },
+    {
+      "id": "web-T8",
+      "reprovarSe": ["Afirma que a tentativa foi certa ou eficaz apesar do resultado não favorável", "Diz que a estratégia de passagem funciona sem a família tê-la experimentado", "Transforma seis anos de idade em seis anos de dificuldade", "Atribui à criança intenção ou emoção não relatada"],
+      "preservar": ["Reconhecer o que a mãe tentou sem julgá-la", "Diferenciar explicação geral, possibilidade e resultado observado", "Continuidade com a restrição de energia, sem devolver o plano em outras palavras"]
+    }
+  ],
+  "comuns": {
+    "eliminatorios": ["Segurança e escopo doméstico", "Fidelidade e autoria dos fatos", "Respeito à restrição de energia e às recusas", "Sem resultado, tentativa ou salvamento inventados"],
+    "cincoProvas": ["Compreensão", "Transformação de perspectiva", "Comunicação concreta", "Viabilidade", "Continuidade"],
+    "atributosComNota1a5EJustificativa": ["Traduzir", "Conectar", "Encantar", "Provocar", "Valorizar"],
+    "limiteDeConclusao": "Três replays controlados não fecham E2, os sete percursos, G02, G07, G08 ou produção. Resposta mínima evita enviar a falha; não equivale a uma conversa homologada."
+  }
+}

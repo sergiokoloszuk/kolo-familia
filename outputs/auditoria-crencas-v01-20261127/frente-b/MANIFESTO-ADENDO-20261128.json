@@ -1,0 +1,57 @@
+{
+  "data": "2026-11-28",
+  "arquivos": [
+    {
+      "arquivo": "CADEIA-CODIGO.md",
+      "sha256": "2a8b4d274b9305e875c9dd4187e86dfafc530401e503c4bd4a3258da9240dbb4",
+      "bytes": 12001
+    },
+    {
+      "arquivo": "listar-curtas.mjs",
+      "sha256": "8f3a8789dadea62cb570a06c8bf65c5e0680a878a997716e390cb0af1fb5e9bd",
+      "bytes": 24240
+    },
+    {
+      "arquivo": "LISTA-CURTAS-PARA-REESCRITA.json",
+      "sha256": "458b9a78ef1953bf15123369ff2719db8948abe7505c361329661b58026c81c6",
+      "bytes": 78011
+    },
+    {
+      "arquivo": "LISTA-CURTAS-PARA-REESCRITA.md",
+      "sha256": "1c5ecfdef1595c1aea7d070bcfc5ba35ae41e41218b3f3dee693e5ba71aaab97",
+      "bytes": 27945
+    },
+    {
+      "arquivo": "VALIDACAO-CURTAS.json",
+      "sha256": "6da9109898b9ce4a7d37a98f99e27e1ccf075dd15eb81efb686d2b01f3e02d08",
+      "bytes": 304
+    },
+    {
+      "arquivo": "propor-curtas.mjs",
+      "sha256": "adef7e633449b4210cfbddf4550db0f20470ae5550b7612a00b2a4ddceafd5dc",
+      "bytes": 10887
+    },
+    {
+      "arquivo": "PROPOSTAS-CURTAS-CONTEXTUAIS.json",
+      "sha256": "131123a34271432f6c7f2f812fdd76518a576210858343079de3e9c35c3c3106",
+      "bytes": 31760
+    },
+    {
+      "arquivo": "PROPOSTAS-CURTAS-CONTEXTUAIS.md",
+      "sha256": "0337f3a38f00210b82ca9b67d22ccf806c218976a1111483db43f40518540306",
+      "bytes": 12464
+    }
+  ],
+  "checks": {
+    "curtas38": true,
+    "propostas14": true,
+    "semReescrita24": true,
+    "originaisLiterais": true,
+    "fontesImutaveis": true,
+    "semRoteiroClinico": true
+  },
+  "aplicacao": "nenhuma",
+  "rede": 0,
+  "modelos": 0,
+  "veredito": "PASSOU COM RESSALVAS"
+}

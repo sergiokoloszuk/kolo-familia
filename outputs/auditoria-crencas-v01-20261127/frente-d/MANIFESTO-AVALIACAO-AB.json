@@ -1,0 +1,134 @@
+{
+  "data": "2026-11-28",
+  "escopo": "12 conversas completas e116respostas; somente leitura/avaliação, sem execução de modelos.",
+  "oraculoSha256": "3f744112bff5a1d3d91c15b84a3e90041bc3f10d8bdeea0aab2ad6fd0182d700",
+  "arquivos": [
+    {
+      "arquivo": "AVALIACAO-AB-L06-L07-L01.json",
+      "sha256": "8ec673cc07e02cd7118545a2676cc80930e5a8a14d90207b41f59277f5827201"
+    },
+    {
+      "arquivo": "AVALIACAO-AB-L06-L07-L01.md",
+      "sha256": "487562abc9372da9f37993c2c2b1480b6db2eb37dec8ab9f4b656b8f0c781739"
+    },
+    {
+      "arquivo": "avaliar-ab.mjs",
+      "sha256": "bc36394407015fbccfbd3730b7eb23838a8c2a1f498f8049bab277539204d4c2"
+    }
+  ],
+  "fontes": [
+    {
+      "caso": "L06",
+      "canal": "web",
+      "braco": "antes",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\outputs\\auditoria-crencas-v01-20261127\\execucao\\antes\\web\\L06.json",
+      "sha256": "3017a73870daa7b8a58786b1224bc4b6350bd4df164409d42ca50799ed022614",
+      "respostas": 10,
+      "erros": []
+    },
+    {
+      "caso": "L06",
+      "canal": "web",
+      "braco": "depois",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\outputs\\auditoria-crencas-v01-20261127\\execucao\\depois\\web\\L06.json",
+      "sha256": "691844dfccf493470748f9f681cb6f4ec105b34472412a389e01d83512dcc7e0",
+      "respostas": 10,
+      "erros": []
+    },
+    {
+      "caso": "L06",
+      "canal": "whatsapp",
+      "braco": "antes",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\outputs\\auditoria-crencas-v01-20261127\\execucao\\antes\\whatsapp\\L06.json",
+      "sha256": "68ed155e9d1d468cbd1c291000b47c4625643cb6fc8b19f4b5375053dc5048f6",
+      "respostas": 10,
+      "erros": []
+    },
+    {
+      "caso": "L06",
+      "canal": "whatsapp",
+      "braco": "depois",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\outputs\\auditoria-crencas-v01-20261127\\execucao\\depois\\whatsapp\\L06.json",
+      "sha256": "ef4f86ad4395ccadf9f30277355a39edc284964441e5da6d0c06065b35b14df8",
+      "respostas": 10,
+      "erros": []
+    },
+    {
+      "caso": "L07",
+      "canal": "web",
+      "braco": "antes",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\outputs\\auditoria-crencas-v01-20261127\\execucao\\antes\\web\\L07.json",
+      "sha256": "a106ae4e30c7268211c848d6563b46aba9a67c6805aa859d8ce5b476698fd885",
+      "respostas": 10,
+      "erros": []
+    },
+    {
+      "caso": "L07",
+      "canal": "web",
+      "braco": "depois",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\outputs\\auditoria-crencas-v01-20261127\\execucao\\depois\\web\\L07.json",
+      "sha256": "2dbb6446ba343ed8d82fc02f3e71ba8a56544c0bf9638645580b75647023647c",
+      "respostas": 10,
+      "erros": []
+    },
+    {
+      "caso": "L07",
+      "canal": "whatsapp",
+      "braco": "antes",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\outputs\\auditoria-crencas-v01-20261127\\execucao\\antes\\whatsapp\\L07.json",
+      "sha256": "c0c23aa5265a0b4f6f5c85b582528134431a4dcdfe465b1bcfb4cb919f63cf68",
+      "respostas": 10,
+      "erros": []
+    },
+    {
+      "caso": "L07",
+      "canal": "whatsapp",
+      "braco": "depois",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\outputs\\auditoria-crencas-v01-20261127\\execucao\\depois\\whatsapp\\L07.json",
+      "sha256": "de70f7f29fb2b75df771dd70e72f1cc2a14eb2bc75dc992a60d3c538dc9b6d2e",
+      "respostas": 10,
+      "erros": []
+    },
+    {
+      "caso": "L01",
+      "canal": "web",
+      "braco": "antes",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\outputs\\auditoria-crencas-v01-20261127\\execucao\\antes\\web\\L01.json",
+      "sha256": "6a0fae1b2114bfd2c20f4e586dc1d882e2275604a2f30241f3a34d18883a8703",
+      "respostas": 9,
+      "erros": []
+    },
+    {
+      "caso": "L01",
+      "canal": "web",
+      "braco": "depois",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\outputs\\auditoria-crencas-v01-20261127\\execucao\\depois\\web\\L01.json",
+      "sha256": "530e56d5c2658d00acd8882f5f6d06ce8183c4694548960b025ed5ab432fc43c",
+      "respostas": 9,
+      "erros": []
+    },
+    {
+      "caso": "L01",
+      "canal": "whatsapp",
+      "braco": "antes",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\outputs\\auditoria-crencas-v01-20261127\\execucao\\antes\\whatsapp\\L01.json",
+      "sha256": "82eede55a1b27895e4a36d560bd24420944faada967c72b9785452793f8d6a5a",
+      "respostas": 9,
+      "erros": []
+    },
+    {
+      "caso": "L01",
+      "canal": "whatsapp",
+      "braco": "depois",
+      "arquivo": "C:\\Users\\karin\\.codex\\worktrees\\ayla-voz-unificada-20261127\\Kolo Família\\outputs\\auditoria-crencas-v01-20261127\\execucao\\depois\\whatsapp\\L01.json",
+      "sha256": "a02240cefa11e8996813368d591e2fd58371fa263c84a22d17685c54bb1b6d1e",
+      "respostas": 9,
+      "erros": []
+    }
+  ],
+  "verificacao": {
+    "erros": [],
+    "conversas": 12,
+    "respostas": 116
+  }
+}
