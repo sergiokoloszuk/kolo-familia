@@ -275,7 +275,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-261](#pend-261) | Duas migrações de branches diferentes disputam o número 0098 | P1 | BLOQUEADO |
 | [PEND-262](#pend-262) | A branch de Admin importa Atribuição em arquivos que não estão no destino certo | P1 | BLOQUEADO |
 | [PEND-263](#pend-263) | As 13 skills canônicas não têm conteúdo curado no banco | P1 | PENDENTE |
-| [PEND-264](#pend-264) | Fidelidade visual do Plano V5.1 ao protótipo continua parcial | P1 | PARCIAL |
+| [PEND-264](#pend-264) | Fidelidade visual do Plano V5.1 ao protótipo | P1 | PARCIAL |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -11694,13 +11694,15 @@ STATUS: **PENDENTE** · Aberta em: 2026-11-30
 - **Critério de conclusão:** cada skill que for publicada tem documento ativo com texto, e um turno de prova mostra esse texto no system. Skill sem texto continua declarada vazia.
 
 ### PEND-264
-**Fidelidade visual do Plano V5.1 ao protótipo continua parcial**
+**Fidelidade visual do Plano V5.1 ao protótipo**
 Bloco: **B · Ayla** · Prioridade: **P1**
 STATUS: **PARCIAL** · Aberta em: 2026-11-30
 
-- **O que passou a funcionar:** a entrada chama a Ayla antes de criar o plano. Entender pergunta uma por vez, com rótulo `PERGUNTA X DE N`, 2 ou 3 sugestões e texto livre. Sem interesse no perfil, a primeira pergunta é sobre o que a criança gosta; com interesse, confirma. O primeiro passo é hipótese ancorada nesse interesse. A ficha separa relato, fala da mãe, interpretação e hipótese. A Evolução lê `planos.secoes` do V5.1.
-- **O que falta:** o laudo `outputs/plano-v51-fidelidade-20261130` (branch de repasse) marca V01–V25 e vários comportamentos (áudio real, lembretes, WhatsApp, ciclo continuar/adaptar/mudar, layout dos 14 passos). Áudio segue desligado de propósito: o botão do protótipo só simulava. Não há prova visual no browser nesta frente.
-- **Critério de conclusão:** comparação renderizada com `prototipo-v51-ORIGINAL.html` (SHA256 `a7899a119ea91c2bdf1fe2ab0f07c3877aa759ee76f692a9ca0b85ec942c7a2d`) nos passos que a família percorre, sem copiar a família fictícia do HTML.
+- **Comparação local (30/11/2026):** laboratório `/previa-plano-v51?lab=QA-GROK-20261130` contra `prototipo-v51-ORIGINAL.html` (SHA256 `a7899a119ea91c2bdf1fe2ab0f07c3877aa759ee76f692a9ca0b85ec942c7a2d`). Capturas de cada etapa, desktop 1440 e mobile 390, app e protótipo. Dado fictício QA-GROK-20261130. Áudio visível como "Áudio em breve", sem gravar.
+- **O que coincide:** três áreas (jornada, conteúdo, Ayla); no celular, trilha some, cinco pontos e Ayla numa gaveta; um assunto por plano; ficha separa relato, cadastro, hipótese e resposta; os cinco estados proposto, escolhido, tentado, resultado observado e conquista confirmada, com escolher separado de tentar.
+- **O que ainda difere:** a etapa "O que já sabemos" mostra a ficha no miolo, e o protótipo mostra duas colunas com Certo/Mudou; a barra tem "Meus planos" em vez das abas Ayla/Plano; não há ciclo continuar/adaptar/mudar, lembrete real nem WhatsApp. Certo/Mudou não foi ligado para não reescrever o perfil.
+- **Por que não está concluída:** a regra de prova operacional pede SHA no ar. Esta comparação é de laboratório local.
+
 
 ---
 
