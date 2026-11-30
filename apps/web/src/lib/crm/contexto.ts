@@ -1,8 +1,9 @@
+import { descricaoTrialAdmin, resumoTrialAdmin } from "@/lib/admin/resumo-trial";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { carregarFichaFamilia } from "@/lib/analytics/ficha";
 import { idadeAnos } from "@/lib/idade";
 
-const MS_DIA = 86_400_000;
+
 
 const ORIGEM_LABEL: Record<string, string> = {
   facebookads: "Meta Ads",
@@ -55,10 +56,7 @@ export async function carregarContextoLead(
       .limit(150),
   ]);
 
-  const criado = conta?.created_at ? new Date(conta.created_at as string).getTime() : null;
-  const diaTrial = criado
-    ? Math.min(7, Math.max(1, Math.floor((Date.now() - criado) / MS_DIA) + 1))
-    : null;
+  const trial = resumoTrialAdmin({ inicioPadrao: String(conta?.created_at ?? ""), fim: sub?.trial_ends_at as string | null, hoje: new Date() });
   const status = (sub?.status as string | null) ?? "desconhecido";
   const origem = conta?.utm_source
     ? ORIGEM_LABEL[(conta.utm_source as string).toLowerCase()] ?? (conta.utm_source as string)
@@ -113,7 +111,7 @@ export async function carregarContextoLead(
   const resumo = [
     `Lead: ${ficha.nome}`,
     membros ? `Filho(s): ${membros}` : "Filho: (não cadastrou ainda)",
-    `Dia do teste: ${diaTrial ?? "?"}/7 · Status: ${status}`,
+    `${descricaoTrialAdmin(trial)} · Status registrado: ${status}`,
     `Origem: ${origem}${conta?.utm_campaign ? ` · Campanha: ${conta.utm_campaign}` : ""}`,
     dores.length ? `Dores registradas: ${dores.join(", ")}` : "Dor principal: (nenhuma registrada ainda)",
     `O que já USOU: ${usos.join("; ")}.`,

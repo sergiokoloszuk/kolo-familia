@@ -105,12 +105,20 @@ async function lerWeb(db: ReturnType<typeof createServiceRoleClient>): Promise<A
   for (const linha of [...(data ?? [])].reverse()) {
     if (linha.papel !== "user" && linha.papel !== "assistant") continue;
     const id = String(linha.conversa_id);
-    const skills = Array.isArray(linha.skills_acionadas) ? linha.skills_acionadas.map(String) : [];
+    const raw = linha.skills_acionadas;
+    const identificador = (valor: unknown): string | null => {
+      const texto = typeof valor === "string" ? valor : valor && typeof valor === "object"
+        ? ((valor as { id?: unknown }).id ?? (valor as { name?: unknown }).name) : null;
+      return typeof texto === "string" && texto.trim() && !["[object Object]", "null", "undefined"].includes(texto.trim()) ? texto.trim() : null;
+    };
+    const skills = Array.isArray(raw) ? raw.map(identificador).filter((id): id is string => id != null) : undefined;
+    const skillsSemRastro = raw != null && (!Array.isArray(raw) || raw.some(item => identificador(item) == null));
     const turnos = grupos.get(id) ?? [];
     turnos.push({
       papel: linha.papel === "assistant" ? "ayla" : "mae",
       texto: String(linha.conteudo ?? ""),
       skills,
+      skillsSemRastro,
     });
     grupos.set(id, turnos);
   }

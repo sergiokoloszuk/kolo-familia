@@ -23,6 +23,17 @@ beforeEach(() => {
 });
 
 describe("Qualidade v1 · amostras QA", () => {
+  it("mostra identificadores reais, sem serializar objetos", async () => {
+    m.tables.mensagens_skill = [{ conversa_id: "QA-GROK-20261130-ids", papel: "assistant", conteudo: "Uma proposta curta.", skills_acionadas: [{ name: "comunicacao", display_name: "Comunicação", score: 0.9 }, { id: "qa-skill-id", name: "emocional" }, "rotina", { display_name: "RÓTULO SEM ID" }, null] }];
+    const html = renderToStaticMarkup(await Qualidade());
+    expect(html).toContain("comunicacao"); expect(html).toContain("qa-skill-id"); expect(html).toContain("rotina");
+    expect(html).not.toContain("[object Object]"); expect(html).not.toContain("RÓTULO SEM ID");
+  });
+
+  it("metadado ilegível não vira consulta vazia", async () => {
+    m.tables.mensagens_skill = [{ conversa_id: "qa-sem-id", papel: "assistant", conteudo: "Uma pergunta.", skills_acionadas: [{ display_name: "SEM-ID" }, null, 42, "[object Object]"] }];
+    const html = renderToStaticMarkup(await Qualidade()); expect(html).toContain("SEM RASTRO para metadados de skill não reconhecidos"); expect(html).not.toContain("skills_acionadas veio vazio"); expect(html).not.toContain("[object Object]");
+  });
   it("nega o acesso antes de consultar conversas", async () => {
     m.admin.mockRejectedValue(new Error("sem permissão"));
     await expect(Qualidade()).rejects.toThrow("sem permissão");

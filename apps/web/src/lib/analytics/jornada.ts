@@ -1,3 +1,4 @@
+import { resumoTrialAdmin, type ResumoTrialAdmin } from "@/lib/admin/resumo-trial";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { familiasInternas } from "./internos";
 import { emailsPorFamilia } from "./emails";
@@ -27,13 +28,13 @@ export type FaseTrial =
 /** Rótulo + explicação de cada fase — mostrados no próprio painel. */
 export const FASE_INFO: Record<FaseTrial, { label: string; desc: string }> = {
   cadastrou: { label: "Cadastrou", desc: "Criou a conta — ainda sem uso." },
-  ativou_teste: { label: "Ativou o teste", desc: "Entrou no app, mas não gerou nada ainda." },
+  ativou_teste: { label: "Começou a usar", desc: "Entrou no app, mas não gerou nada ainda." },
   ativado: { label: "Ativado", desc: "Teve o 1º valor: recebeu um plano ou conversou com a Ayla." },
   engajado: { label: "Engajado", desc: "Usou 2 vezes ou mais — pegou o hábito." },
   em_risco: { label: "Em risco", desc: "Parou — sem atividade há mais de 24h." },
-  oportunidade: { label: "Oportunidade", desc: "Reta final (dia 6-7), já usou, ainda não assinou." },
+  oportunidade: { label: "Oportunidade", desc: "Reta final dos 15 dias históricos, já usou, ainda não assinou." },
   convertido: { label: "Converteu", desc: "Assinou. 🎉" },
-  expirado: { label: "Expirou sem assinar", desc: "O teste acabou sem virar assinatura." },
+  expirado: { label: "Acesso encerrado", desc: "Trial histórico encerrado ou assinatura cancelada/pausada." },
 };
 
 const CANAL_LABEL: Record<string, string> = {
@@ -238,6 +239,7 @@ export type JornadaLead = {
   /** E-mail de login — fallback quando ainda não há nome (cadastrou sem onboarding). */
   email: string | null;
   diaTrial: number;
+  trial?: ResumoTrialAdmin;
   criadoEm: string;
   canal: string;
   canalLabel: string;
@@ -262,6 +264,7 @@ export type FamiliaSegmento = {
   nomeMae: string;
   email: string | null;
   diaTrial: number;
+  trial?: ResumoTrialAdmin;
   criadoEm: string;
   origemCanal: string;
   campanha: string | null;
@@ -491,7 +494,8 @@ export async function carregarJornadaTrial(admin: SupabaseClient): Promise<Jorna
     const status = sub?.status ?? null;
     const at = atividade.get(f.id) ?? { total: 0, usos: 0, ultima: 0 };
     const criado = new Date(f.created_at).getTime();
-    const diaTrial = Math.min(7, Math.max(1, Math.floor((agora - criado) / MS_DIA) + 1));
+    const trial = resumoTrialAdmin({ inicioPadrao: f.created_at, fim: sub?.trialEnds, hoje: new Date(agora) });
+    const diaTrial = trial.diasUsados ?? 0;
     const usos = at.usos;
     const temAtividade = at.total > 0;
     const step = Math.min(7, Math.max(1, f.onboarding_step ?? 1));
@@ -505,8 +509,8 @@ export async function carregarJornadaTrial(admin: SupabaseClient): Promise<Jorna
     const ativadoBool = marcos.recebeuPrimeiroValor;
     const engajadoBool = marcos.engajou;
     const inativo = temAtividade && at.ultima > 0 && agora - at.ultima > MS_DIA;
-    const trialEnds = sub?.trialEnds ? new Date(sub.trialEnds).getTime() : null;
-    const trialVencido = status === "trialing" && trialEnds != null && trialEnds <= agora;
+    const trialEnds = trial.fimCalculado ? new Date(trial.fimCalculado).getTime() : null;
+    const trialVencido = trial.regime === "historico" && status === "trialing" && trialEnds != null && trialEnds <= agora;
 
     const concluiuOnb = marcos.concluiuOnboarding;
 
@@ -539,8 +543,8 @@ export async function carregarJornadaTrial(admin: SupabaseClient): Promise<Jorna
     let fase: FaseTrial;
     if (status === "active") fase = "convertido";
     else if (trialVencido || status === "canceled" || status === "paused") fase = "expirado";
-    else if (status === "trialing") {
-      if (diaTrial >= 6 && usos >= 1) fase = "oportunidade";
+    else if (status === "trialing" || trial.regime === "sem_trial") {
+      if (trial.regime === "historico" && diaTrial >= 14 && usos >= 1) fase = "oportunidade";
       else if (inativo && usos >= 1) fase = "em_risco";
       else if (engajadoBool) fase = "engajado";
       else if (ativadoBool) fase = "ativado";
@@ -578,6 +582,7 @@ export async function carregarJornadaTrial(admin: SupabaseClient): Promise<Jorna
         nomeMae: nomeLead,
         email: emailPorFam.get(f.id) ?? null,
         diaTrial,
+        trial,
         criadoEm: f.created_at,
         origemCanal: det.canal,
         campanha: det.campanha,
@@ -604,12 +609,13 @@ export async function carregarJornadaTrial(admin: SupabaseClient): Promise<Jorna
     }
 
     // Lista TODOS (inclusive interno, marcado) — pra validar/testar sem esconder.
-    if (status === "trialing" && !trialVencido) {
+    if (trial.regime === "historico" && status === "trialing" && !trialVencido) {
       leads.push({
         id: f.id,
         nomeMae: nomeLead,
         email: emailPorFam.get(f.id) ?? null,
         diaTrial,
+        trial,
         criadoEm: f.created_at,
         canal,
         canalLabel: CANAL_LABEL[canal] ?? canal,
@@ -749,6 +755,7 @@ export type JornadaAdminFamilia = {
   nomeCrianca: string | null;
   whatsapp: string | null;
   diaTrial: number;
+  trial?: ResumoTrialAdmin;
   criadoEm: string;
   origem: string;
   origemCanal: string;
@@ -887,21 +894,21 @@ export async function carregarJornadaAdmin(
     const sub = subByFam.get(f.id);
     const status = sub?.status ?? null;
     const at = atividade.get(f.id) ?? { total: 0, usos: 0, ultima: 0 };
-    const criado = new Date(f.created_at).getTime();
-    const diaTrial = Math.min(7, Math.max(1, Math.floor((agora - criado) / MS_DIA) + 1));
+    const trial = resumoTrialAdmin({ inicioPadrao: f.created_at, fim: sub?.trialEnds, hoje: new Date(agora) });
+    const diaTrial = trial.diasUsados ?? 0;
     const usos = at.usos;
     const temAtividade = at.total > 0;
     const ativadoBool = Boolean(f.onboarding_completed) && usos >= 1;
     const engajadoBool = usos >= 2;
     const inativo = temAtividade && at.ultima > 0 && agora - at.ultima > MS_DIA;
-    const trialEnds = sub?.trialEnds ? new Date(sub.trialEnds).getTime() : null;
-    const trialVencido = status === "trialing" && trialEnds != null && trialEnds <= agora;
+    const trialEnds = trial.fimCalculado ? new Date(trial.fimCalculado).getTime() : null;
+    const trialVencido = trial.regime === "historico" && status === "trialing" && trialEnds != null && trialEnds <= agora;
 
     let fase: FaseTrial;
     if (status === "active") fase = "convertido";
     else if (trialVencido || status === "canceled" || status === "paused") fase = "expirado";
-    else if (status === "trialing") {
-      if (diaTrial >= 6 && usos >= 1) fase = "oportunidade";
+    else if (status === "trialing" || trial.regime === "sem_trial") {
+      if (trial.regime === "historico" && diaTrial >= 14 && usos >= 1) fase = "oportunidade";
       else if (inativo && usos >= 1) fase = "em_risco";
       else if (engajadoBool) fase = "engajado";
       else if (ativadoBool) fase = "ativado";
@@ -920,6 +927,7 @@ export async function carregarJornadaAdmin(
       nomeCrianca: criancaByFam.get(f.id) ?? null,
       whatsapp: f.whatsapp_e164 ?? null,
       diaTrial,
+      trial,
       criadoEm: f.created_at,
       origem: origemDe(f),
       origemCanal: det.canal,

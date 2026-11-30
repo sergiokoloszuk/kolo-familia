@@ -1,3 +1,4 @@
+import { descricaoTrialAdmin } from "@/lib/admin/resumo-trial";
 import Link from "next/link";
 import { createServiceRoleClient } from "@/lib/supabase/server";
 import { ehAdmin } from "@/lib/auth/require-admin";
@@ -79,7 +80,7 @@ export default async function CrmAylaPage() {
                     {leads.map((l) => (
                       <tr key={l.familyId} className="border-t border-foreground/[0.06]">
                         <td className="py-2 pr-3 text-foreground">{l.nome}</td>
-                        <td className="px-3 py-2 text-muted-foreground">{l.diaTrial}/7</td>
+                        <td className="px-3 py-2 text-muted-foreground">{l.trial ? descricaoTrialAdmin(l.trial) : "Data de entrada não confirmada"}</td>
                         <td className="px-3 py-2"><Plano tem={l.temPlano} /></td>
                         <td className="px-3 py-2 text-muted-foreground">
                           {l.aylaMsgs > 0 ? `${l.aylaMsgs} msg · ${dataHora(l.aylaUltima)}` : "ainda não falou"}

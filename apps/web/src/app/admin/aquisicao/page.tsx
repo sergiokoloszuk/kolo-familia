@@ -1,3 +1,4 @@
+import { descricaoTrialAdmin, resumoTrialAdmin } from "@/lib/admin/resumo-trial";
 import { AtribuicaoAgregada } from "@/components/dashboard/atribuicao";
 import Link from "next/link";
 import { createServiceRoleClient } from "@/lib/supabase/server";
@@ -88,7 +89,7 @@ export default async function AquisicaoJornadaPage({
   return (
     <div className="flex flex-col gap-8">
       <p className="-mt-2 text-sm text-muted-foreground">
-        Os números de aquisição e a jornada de cada família no teste de 7 dias.
+        Aquisição e jornada por conta. Entradas até 30/11/2026: 15 dias históricos desde a entrada; a partir de 01/12/2026: assinatura direta.
       </p>
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -106,7 +107,7 @@ export default async function AquisicaoJornadaPage({
           ativo={segAtivo === SEG_CHECKOUT}
         />
         <Stat
-          label="Conversão trial→pago"
+          label="Conversão cadastro→pago"
           value={`${conversao}%`}
           sub={`${assinantes} assinantes`}
           href={segAtivo === SEG_PAGOU ? "/admin/aquisicao" : `/admin/aquisicao?seg=${SEG_PAGOU}`}
@@ -296,7 +297,7 @@ export default async function AquisicaoJornadaPage({
                           {f.nomeMae || f.email || `#${f.id.slice(0, 6)}`}
                         </Link>
                       </td>
-                      <td className="px-3 py-2 text-muted-foreground">{f.diaTrial}/7</td>
+                      <td className="px-3 py-2 text-muted-foreground">{descricaoTrialAdmin(f.trial ?? resumoTrialAdmin({ inicioPadrao: f.criadoEm, hoje: new Date() }))}</td>
                       {segAtivo === "cadastrou" && (
                         <td className="px-3 py-2 text-foreground">{f.onboardingLabel}</td>
                       )}
@@ -524,9 +525,9 @@ export default async function AquisicaoJornadaPage({
           com propósitos diferentes, e quem abriu um recorte quer ver o recorte.
           Nada aqui muda dado, contagem ou query: só o que fica na tela. */}
       {!segDef && (
-      <Bloco titulo="Leads em trial" desc="Cada lead, sua origem e a fase atual. Anônimo.">
+      <Bloco titulo="Trials históricos" desc="Cada lead, sua origem e a fase atual. Anônimo.">
         {j.leads.length === 0 ? (
-          <Vazio texto="Nenhum lead em trial agora." />
+          <Vazio texto="Nenhum trial histórico vigente neste recorte." />
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -562,7 +563,7 @@ export default async function AquisicaoJornadaPage({
                       )}
                     </td>
                     <td className="px-3 py-2 text-muted-foreground">{dataBR(l.criadoEm)}</td>
-                    <td className="px-3 py-2 text-muted-foreground">{l.diaTrial}/7</td>
+                    <td className="px-3 py-2 text-muted-foreground">{descricaoTrialAdmin(l.trial ?? resumoTrialAdmin({ inicioPadrao: l.criadoEm, hoje: new Date() }))}</td>
                     <td className="px-3 py-2 text-foreground">{l.origemCanal}</td>
                     <td className="px-3 py-2 text-muted-foreground">{l.campanha ?? "—"}</td>
                     <td className="px-3 py-2 text-muted-foreground">{l.criativo ?? "—"}</td>
