@@ -15,8 +15,6 @@ import {
   type ItemProva,
 } from "@/lib/qualidade/prova-voz";
 
-export const maxDuration = 300;
-
 export type ResultadoProva =
   | { ok: true; itens: ItemProva[]; interrompido: string | null; gravados: number; custoUsd: number }
   | { ok: false; error: string; itens: ItemProva[] };
