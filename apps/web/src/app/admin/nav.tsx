@@ -2,69 +2,41 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { cn } from "@/lib/utils";
 
-const items = [
-  { href: "/admin", label: "Início", exact: true },
-  { href: "/admin/black-friday", label: "Black Friday" },
-  { href: "/admin/virada", label: "Virada comercial" },
-  { href: "/admin/demonstracao", label: "Demonstração" },
-  { href: "/admin/familias", label: "Famílias" },
-  { href: "/admin/aulas", label: "Aulas" },
-  { href: "/admin/mensagens", label: "Mensagens" },
-  { href: "/admin/boas-praticas", label: "Boas Práticas" },
-  { href: "/admin/skills", label: "Skills" },
-  { href: "/admin/prompts", label: "Prompts" },
-  { href: "/admin/inteligencia", label: "Inteligência da Ayla" },
-  { href: "/admin/documentos", label: "Documentos da Ayla" },
-  { href: "/admin/vetos", label: "Vetos" },
-  { href: "/admin/campanhas", label: "Campanhas" },
-  { href: "/admin/regras", label: "Regras" },
-  { href: "/admin/ayla", label: "Ayla" },
-  { href: "/admin/padroes", label: "Padrões" },
-  { href: "/admin/backfill-areas", label: "Etiquetar histórico" },
-  { href: "/admin/snapshots", label: "Fotos mensais" },
-  { href: "/admin/planos-incompletos", label: "Planos sem práticas" },
-  { href: "/admin/convites", label: "Convites" },
-  { href: "/admin/afiliados", label: "Afiliados" },
-  { href: "/admin/cortesias", label: "Cortesias" },
-  { href: "/admin/co-acessos", label: "Co-acesso" },
-  { href: "/admin/beta", label: "Beta" },
-  { href: "/admin/observabilidade", label: "Observabilidade" },
-  { href: "/admin/uso-api", label: "Uso de API" },
-  { href: "/admin/comportamento", label: "Comportamento" },
-  { href: "/admin/jornada", label: "Jornada" },
-  { href: "/dashboards", label: "Dashboards" },
-  { href: "/admin/admins", label: "Admins" },
-  { href: "/admin/teste", label: "Testes" },
+const grupos = [
+  { nome: "Comercial", itens: [
+    ["/dashboards", "Painel de tráfego"], ["/admin/aquisicao", "Aquisição"], ["/admin/jornada", "Jornada"],
+    ["/admin/crm", "CRM"], ["/admin/virada", "Virada comercial"], ["/admin/familias", "Famílias"],
+    ["/admin/campanhas", "Campanhas"], ["/admin/convites", "Convites e Beta"],
+    ["/admin/afiliados", "Afiliados"], ["/admin/cortesias", "Cortesias"],
+  ] },
+  { nome: "Ayla · conteúdo e teste", itens: [
+    ["/admin/ayla", "Ayla e mensagens"], ["/admin/boas-praticas", "Boas práticas"], ["/admin/skills", "Skills"],
+    ["/admin/prompts", "Prompts"], ["/admin/documentos", "Documentos"], ["/admin/regras", "Regras"],
+    ["/admin/vetos", "Vetos"], ["/admin/padroes", "Padrões"], ["/admin/demonstracao", "Simular a demonstração da landing"],
+    ["/admin/inteligencia", "Testar versões do Core"],
+  ] },
+  { nome: "Uso e saúde", itens: [
+    ["/admin/comportamento", "Comportamento"], ["/admin/uso-api", "Uso e custo de API"], ["/admin/feedback", "Feedback"],
+    ["/admin/snapshots", "Evolução mensal"], ["/admin/observabilidade", "Observabilidade"], ["/admin/teste", "Teste de conta"],
+    ["/admin/co-acessos", "Co-acessos"], ["/admin/admins", "Administradores"],
+  ] },
 ];
 
 export function AdminNav() {
   const pathname = usePathname();
-  return (
-    <nav
-      aria-label="Navegação admin"
-      className="flex flex-wrap items-center gap-1"
-    >
-      {items.map((item) => {
-        const active = item.exact
-          ? pathname === item.href
-          : pathname === item.href || pathname.startsWith(item.href + "/");
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={cn(
-              "rounded-full px-3 py-1.5 text-xs font-semibold transition-colors",
-              active
-                ? "bg-brand-yellow text-brand-purple-dark"
-                : "text-white/75 hover:bg-white/15 hover:text-white",
-            )}
-          >
-            {item.label}
-          </Link>
-        );
-      })}
-    </nav>
-  );
+  return <nav aria-label="Navegação admin" className="grid gap-2 md:grid-cols-3">
+    {grupos.map(({ nome, itens }) => {
+      const atual = itens.find(([href]) => pathname === href || pathname.startsWith(href + "/") ||
+        (href === "/admin/ayla" && pathname === "/admin/mensagens") ||
+        (href === "/admin/convites" && pathname === "/admin/beta"));
+      return <details key={nome + pathname} className="rounded-lg bg-white/10 px-3 py-2" open={!!atual}>
+        <summary className="cursor-pointer text-sm font-semibold">{nome}</summary>
+        <div className="mt-2 flex flex-wrap gap-1">
+          {itens.map(([href, label]) => <Link key={href} href={href} aria-current={atual?.[0] === href ? "page" : undefined}
+            className={atual?.[0] === href ? "rounded-lg bg-brand-yellow px-3 py-2 text-xs font-semibold text-brand-purple-dark" : "rounded-lg px-3 py-2 text-xs hover:bg-white/15"}>{label}</Link>)}
+        </div>
+      </details>;
+    })}
+  </nav>;
 }

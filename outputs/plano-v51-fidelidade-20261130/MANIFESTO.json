@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "mode": "AUDITAR / PROPOR",
+  "head": "23a9fe347347a259db39f05ae008a3973f47993d",
+  "workspace": "C:\\Users\\karin\\.codex\\worktrees\\release-ludico-plano-familia\\Kolo Família",
+  "verdict_fidelity": "FALHOU",
+  "method": "Comparação estática de HTML/CSS/JS completos e módulos React/TypeScript reais; sem render ou produção.",
+  "authorized_outputs_only": "outputs/plano-v51-fidelidade-20261130",
+  "references": [
+    {
+      "original_path": "C:/Users/karin/Downloads/prototipo-v51.html",
+      "copy": "prototipo-v51-ORIGINAL.html",
+      "sha256": "a7899a119ea91c2bdf1fe2ab0f07c3877aa759ee76f692a9ca0b85ec942c7a2d",
+      "bytes": 109026,
+      "url": "https://claude.ai/artifact/GN6sb9xkqtnX8bwPchgrz4"
+    },
+    {
+      "original_path": "C:/Users/karin/Downloads/plano-da-manu-v5.html",
+      "copy": "plano-da-manu-v5-ORIGINAL.html",
+      "sha256": "3e2af978765b109870ea3c1008ff5bb9b382dcdec6de9c04033ae3e24c5da2db",
+      "bytes": 104512,
+      "url": "https://claude.ai/artifact/7pyBx1uBZKuaV7ar9KnXdG"
+    }
+  ],
+  "remote_artifacts": "Ambas URLs retornaram inacessíveis pela ferramenta web; conteúdo remoto não validado.",
+  "visual_reference_choice": "V5 e V5.1 têm composições distintas; nenhum recebimento foi tratado como substituição visual autorizada.",
+  "related_pendencias": [
+    "PEND-004",
+    "PEND-027",
+    "PEND-029",
+    "PEND-036",
+    "PEND-037",
+    "PEND-099",
+    "PEND-108"
+  ],
+  "pendencias_changed": [],
+  "tests_executed": 0,
+  "model_calls": 0,
+  "database_calls": 0,
+  "app_changes": 0,
+  "git_mutations": 0,
+  "env_changes": 0,
+  "deploys": 0,
+  "production_validation": false,
+  "browser_render": false,
+  "artifacts": [
+    {
+      "path": "AUDITORIA-TELAS.md",
+      "bytes": 57881,
+      "sha256": "59a7b24b48082d6096835059e8057c8367eda093505f4669e29d4ccac6f5c11b"
+    },
+    {
+      "path": "prototipo-v51-ORIGINAL.html",
+      "bytes": 109026,
+      "sha256": "a7899a119ea91c2bdf1fe2ab0f07c3877aa759ee76f692a9ca0b85ec942c7a2d"
+    },
+    {
+      "path": "plano-da-manu-v5-ORIGINAL.html",
+      "bytes": 104512,
+      "sha256": "3e2af978765b109870ea3c1008ff5bb9b382dcdec6de9c04033ae3e24c5da2db"
+    }
+  ],
+  "source_snapshots": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 4527,
+      "sha256": "72fc85f8a7dd9333ad842f9e9143692868d766717e068bcbc5bf2df4da37d947"
+    },
+    {
+      "path": "apps/web/AGENTS.md",
+      "bytes": 1328,
+      "sha256": "2a8c7807d548a3a2befd8cb706f3c48be265dbec5822eb20ad6224edd4c84399"
+    },
+    {
+      "path": "docs/AI-ENGINEERING-PROTOCOL.md",
+      "bytes": 21455,
+      "sha256": "77a588382dbc845e04d7a5e202d0a96f90f0dc4ab8ef12e9d9fc10c8554354fa"
+    },
+    {
+      "path": "docs/FEATURE-DELIVERY-PROTOCOL.md",
+      "bytes": 10902,
+      "sha256": "007bf995dccdaa6f1bddb3f783b1af1e689a7cae1a730206f8d5b13008c5b1b6"
+    },
+    {
+      "path": "docs/PENDENCIAS.md",
+      "bytes": 723263,
+      "sha256": "bf253a3840d20a2f18682f54a422cce4a3dcd817afbd703685d39348aa32c820"
+    },
+    {
+      "path": "apps/web/src/components/plano-v51/plano-v51.tsx",
+      "bytes": 38555,
+      "sha256": "d8cd22f2c4ea9c1eb360067544952c5bda5d11aeecfeeefb5fba5caffe86a1a4"
+    },
+    {
+      "path": "apps/web/src/components/plano-v51/plano-v51.css",
+      "bytes": 11839,
+      "sha256": "1a5dde3d48996e88c41aaa998207163d7015bff5da6c41a9c3b6acef90a527db"
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/acesso.ts",
+      "bytes": 685,
+      "sha256": "93ac713bc30c6b0550f6fbb6f1533647aa47f12cbd1a5e665dcf88aaaddb3cef"
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/contrato.ts",
+      "bytes": 4205,
+      "sha256": "dbe51654080812b278e5b66e48e29b6c4d9da2b247d2fcf95b10ddeb126af38a"
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/conversa.ts",
+      "bytes": 12224,
+      "sha256": "cfc73dc5618d7a3a278490806687676d6d026095ad7d424e56cbaf628608ffe4"
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/demonstracao.ts",
+      "bytes": 3294,
+      "sha256": "0cb79eabf430902e4d0393a9bbf73ca8dcd8ac51148d0df545d5803fddcffd54"
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/dominio.ts",
+      "bytes": 14252,
+      "sha256": "6614e77f610f6004010717f56b2b7262614dabb4fff97b5c987778e0ac09c2a9"
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/entrada.ts",
+      "bytes": 828,
+      "sha256": "a8593f87f56c65c5b7a38efd1385a0e7ac978f6d882b592795167ec9661c380f"
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/gerador.ts",
+      "bytes": 10297,
+      "sha256": "77369016fdd6cdda3b9f276fc792a96f097b341d2748ac34438a294278f92e1b"
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/repositorio.ts",
+      "bytes": 4770,
+      "sha256": "91032d7712180372b91a5aafec60f74993f7c6e16e9c9014602c30d270013602"
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/servico.ts",
+      "bytes": 3222,
+      "sha256": "c620c37a0988d2cbc04a6d6b19f40ef0af52eeab9c5aada10f13b71125e334d9"
+    },
+    {
+      "path": "apps/web/src/lib/plano-v51/transporte-conversa.ts",
+      "bytes": 2188,
+      "sha256": "549258d9434f1b3545b42da5e12ff6faa493de0312ee4c7d641ff5c4cfad7432"
+    },
+    {
+      "path": "apps/web/src/app/(app)/planos/desenvolvimento/actions.ts",
+      "bytes": 3188,
+      "sha256": "0eb5d16f0590fb1cdb75441e762292d937b2792169cd8991e828f94dcea63ebc"
+    },
+    {
+      "path": "apps/web/src/app/(app)/planos/desenvolvimento/page.tsx",
+      "bytes": 1717,
+      "sha256": "097549eb5b7390afc3d84e47c5efa829b56c6a31b518608b5ce37de296ad8587"
+    },
+    {
+      "path": "apps/web/src/app/(app)/planos/desenvolvimento/plano-conectado.tsx",
+      "bytes": 3380,
+      "sha256": "0984eec5697bd798d6e9f4bb926d4d6491ba431b6a66a9bcb45fb0f98f9fcc01"
+    },
+    {
+      "path": "apps/web/src/lib/analytics/uso-custos-admin.ts",
+      "bytes": 4521,
+      "sha256": "252c288b62d05c5ef5527e15b6eb0ab6ffc4b5b7028aa2796b7a0ee932f157ba"
+    },
+    {
+      "path": "apps/web/src/lib/analytics/rotulos-trafego.ts",
+      "bytes": 1302,
+      "sha256": "36775352610bc0b068a685a95a74d70cae9bb09e1600553561fb97d23f1b387f"
+    }
+  ],
+  "caveat": "Hashes das fontes são do instante de fechamento; PENDENCIAS tinha trabalho local de outra frente, preservado. Manifesto não inclui seu próprio hash.",
+  "concurrent_source_drift": "gerador.ts:93 alterado por outra frente durante auditoria: metadados canal=web e experiencia=plano_v51; inspecionado e preservado; não altera achados de UX."
+}

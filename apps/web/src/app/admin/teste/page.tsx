@@ -1,21 +1,22 @@
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { requireAdmin } from "@/lib/auth/require-admin";
 import { createServiceRoleClient } from "@/lib/supabase/server";
 import { TesteClient } from "./teste-client";
+import { permissaoTestesQA } from "./actions";
 
 export default async function AdminTestePage() {
-  const { user } = await requireAdmin();
-  const admin = createServiceRoleClient();
+  const permissao = await permissaoTestesQA();
+  // Fora do escopo não cria nem consulta o cliente privilegiado.
+  const admin = permissao.permitido ? createServiceRoleClient() : null;
 
-  const { data: fam } = await admin
+  const { data: fam } = admin && permissao.permitido ? await admin
     .from("family_accounts")
     .select("id, nome_familia, whatsapp_e164, onboarding_step, onboarding_completed")
-    .eq("user_id", user.id)
-    .maybeSingle();
+    .eq("user_id", permissao.usuarioId)
+    .maybeSingle() : { data: null };
 
-  const membrosCount = fam
+  const membrosCount = fam && admin
     ? (
         await admin
           .from("membros_atipicos")
@@ -31,15 +32,16 @@ export default async function AdminTestePage() {
         <p className="text-sm text-muted-foreground">
           Ferramentas pra testar o fluxo da família: zerar a conta e refazer o
           onboarding, ou preencher com dados de exemplo pra ver como o app fica
-          cheio. As ações escrevem direto no banco de <strong>produção</strong> —
-          são escopadas por conta, não existe &ldquo;apagar todo mundo&rdquo;.
+          cheio. {permissao.permitido
+            ? "Escritas habilitadas somente no banco QA deste Preview, nas três contas de teste autorizadas. O exemplo mantém a Ayla desativada, sem WhatsApp e sem consentimento."
+            : "As ferramentas de escrita estão bloqueadas neste ambiente ou para esta conta. Nenhum reset ou preenchimento está habilitado."}
         </p>
       </header>
 
       <Card>
         <CardHeader>
           <CardTitle className="text-base">Sua conta agora</CardTitle>
-          <CardDescription>{user.email}</CardDescription>
+          <CardDescription>{permissao.permitido ? permissao.email : "Consulta da conta de teste não realizada."}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap items-center gap-2 text-sm">
           {fam ? (
@@ -55,7 +57,7 @@ export default async function AdminTestePage() {
               </Badge>
             </>
           ) : (
-            <span className="text-muted-foreground">Família ainda não inicializada.</span>
+            <span className="text-muted-foreground">{permissao.permitido ? "Família ainda não inicializada." : permissao.motivo}</span>
           )}
         </CardContent>
       </Card>
@@ -90,7 +92,7 @@ export default async function AdminTestePage() {
         </CardContent>
       </Card>
 
-      <TesteClient />
+      <TesteClient permitido={permissao.permitido} />
     </div>
   );
 }

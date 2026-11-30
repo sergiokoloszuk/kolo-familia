@@ -767,7 +767,10 @@ export type JornadaAdminData = {
 
 type FamAdminRow = FamRow & { whatsapp_e164: string | null };
 
-export async function carregarJornadaAdmin(admin: SupabaseClient): Promise<JornadaAdminData> {
+export async function carregarJornadaAdmin(
+  admin: SupabaseClient,
+  opcoes: { incluirTestes?: boolean } = {},
+): Promise<JornadaAdminData> {
   const agora = Date.now();
   const desde90 = new Date(agora - 90 * MS_DIA).toISOString();
 
@@ -878,7 +881,6 @@ export async function carregarJornadaAdmin(admin: SupabaseClient): Promise<Jorna
     em_risco: [], oportunidade: [], convertido: [], expirado: [],
   });
   const porFase = vazio();
-  const cont: Record<string, number> = {};
 
   for (const f of fams) {
     const interno = internas.has(f.id);
@@ -907,7 +909,9 @@ export async function carregarJornadaAdmin(admin: SupabaseClient): Promise<Jorna
       else fase = "cadastrou";
     } else fase = "cadastrou";
 
-    if (!interno) cont[fase] = (cont[fase] ?? 0) + 1; // contagem só de real
+    // Cards e tabelas operacionais usam o mesmo recorte de famílias reais.
+    // Antes o card excluía a conta interna, mas a tabela ainda a mostrava.
+    if (interno && !opcoes.incluirTestes) continue;
 
     const det = origemDetalhe(f, afiliadoNome);
     porFase[fase].push({
@@ -930,7 +934,7 @@ export async function carregarJornadaAdmin(admin: SupabaseClient): Promise<Jorna
 
   const funil: { key: FaseTrial; label: string; desc: string; n: number }[] = (
     ["cadastrou", "ativou_teste", "ativado", "engajado", "em_risco", "oportunidade", "convertido", "expirado"] as FaseTrial[]
-  ).map((k) => ({ key: k, label: FASE_INFO[k].label, desc: FASE_INFO[k].desc, n: cont[k] ?? 0 }));
+  ).map((k) => ({ key: k, label: FASE_INFO[k].label, desc: FASE_INFO[k].desc, n: porFase[k].length }));
 
   return { funil, porFase };
 }

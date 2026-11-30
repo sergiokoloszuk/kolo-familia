@@ -10,13 +10,14 @@ import { resetMinhaConta, resetContaPorEmail, seedExemplo, type ActionResult } f
 
 type Feedback = { kind: "ok" | "erro"; msg: string } | null;
 
-export function TesteClient() {
+export function TesteClient({ permitido = false }: { permitido?: boolean }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [feedback, setFeedback] = useState<Feedback>(null);
   const [email, setEmail] = useState("");
 
   function run(label: string, fn: () => Promise<ActionResult>) {
+    if (!permitido) return;
     setFeedback(null);
     startTransition(async () => {
       const res = await fn();
@@ -58,7 +59,7 @@ export function TesteClient() {
           <Button
             type="button"
             variant="outline"
-            disabled={pending}
+            disabled={pending || !permitido}
             onClick={() => {
               if (!confirm("Apagar TODOS os dados da sua família e voltar ao onboarding?")) return;
               run("Conta resetada", resetMinhaConta);
@@ -78,14 +79,18 @@ export function TesteClient() {
             Popula a sua família com um caso realista (2 membros, contexto,
             interesses, desafios e conquistas) e marca o onboarding como
             concluído. Útil pra ver como o painel aparece &ldquo;cheio&rdquo;.
-            Refaz os membros do zero a cada clique.
+            Refaz os membros do zero a cada clique, somente no QA autorizado.
+            Mantém a Ayla desativada, sem WhatsApp e sem consentimento.
           </CardDescription>
         </CardHeader>
         <CardContent>
           <Button
             type="button"
-            disabled={pending}
-            onClick={() => run("Dados de exemplo aplicados", seedExemplo)}
+            disabled={pending || !permitido}
+            onClick={() => {
+              if (!confirm("Substituir os membros e os dados desta conta QA pelos exemplos? A Ayla continuará desativada.")) return;
+              run("Dados de exemplo aplicados", seedExemplo);
+            }}
           >
             Preencher com dados de exemplo
           </Button>
@@ -98,8 +103,8 @@ export function TesteClient() {
             <UserCog className="size-4" aria-hidden /> Resetar conta de outra pessoa
           </CardTitle>
           <CardDescription>
-            Mesmo reset, mirando uma conta de teste específica pelo email (útil
-            quando você testa em outro device ou login).
+            Mesmo reset, somente para qa-admin-dashboard, qa-owner-a-dashboard
+            ou qa-owner-b-dashboard, com o domínio @example.invalid.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-2 sm:flex-row">
@@ -108,13 +113,13 @@ export function TesteClient() {
             placeholder="email@exemplo.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            disabled={pending}
+            disabled={pending || !permitido}
             className="sm:max-w-xs"
           />
           <Button
             type="button"
             variant="outline"
-            disabled={pending || !email.trim()}
+            disabled={pending || !permitido || !email.trim()}
             onClick={() => {
               if (!confirm(`Apagar TODOS os dados da família de ${email}?`)) return;
               run(`Conta de ${email} resetada`, () => resetContaPorEmail(email));

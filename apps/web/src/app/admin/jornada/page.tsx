@@ -59,9 +59,15 @@ function waLink(whatsapp: string | null, msg: string | null): string | null {
   return `https://wa.me/${digits}${q}`;
 }
 
-export default async function AdminJornadaPage() {
+export default async function AdminJornadaPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ testes?: string }>;
+}) {
   await requireAdmin();
-  const d = await carregarJornadaAdmin(createServiceRoleClient());
+  const preview = process.env.VERCEL_ENV === "preview";
+  const incluirTestes = preview && (await searchParams)?.testes === "1";
+  const d = await carregarJornadaAdmin(createServiceRoleClient(), { incluirTestes });
 
   return (
     <div className="flex flex-col gap-8">
@@ -69,8 +75,12 @@ export default async function AdminJornadaPage() {
         <h1 className="font-heading text-2xl text-foreground">Jornada do Trial</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           Em que fase cada família está — com nome e contato, pra você mandar uma mensagem
-          personalizada. (A agência vê a versão anônima disto.)
+          personalizada.
         </p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          {incluirTestes ? "Inclui contas internas e de teste deste banco de prévia." : "Contas internas e de teste excluídas."}
+        </p>
+        {preview && <a className="mt-2 inline-block min-h-11 text-sm underline" href={incluirTestes ? "/admin/jornada" : "?testes=1"}>{incluirTestes ? "Excluir contas de teste" : "Incluir contas de teste"}</a>}
       </header>
 
       {/* Funil resumido */}
