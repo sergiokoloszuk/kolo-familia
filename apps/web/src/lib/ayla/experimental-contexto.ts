@@ -1,6 +1,8 @@
 import { pronomesPara, type Genero } from "./pronomes";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { idadeAnos } from "@/lib/idade";
+import { contextoConhecimento, qualificarPerfilParaModelo } from "@/lib/kolo-vivo/contexto-conhecimento";
+import { lerInteressesPerfil } from "@/lib/kolo-vivo/interesses";
+import { lerIdadeIdentidade, formatarIdentidadeParaContexto } from "@/lib/identidade/proveniencia";
 
 /**
  * O QUE A AYLA EXPERIMENTAL SABE DA CRIANÇA — 15/08/2026, Fase 1.
@@ -27,13 +29,15 @@ import { idadeAnos } from "@/lib/idade";
 export const TETO_CONTEXTO_BASE = 1200;
 
 export type LinhaPerfilVivo = {
+  family_account_id?: string;
+  membro_atipico_id?: string;
   essencial?: unknown;
   como_e?: unknown;
   corpo_rotina?: unknown;
   desafios_regulacao?: unknown;
   sensorial?: unknown;
   categorias_extras?: Record<string, unknown> | null;
-  /** Quando o perfil nasceu — evidência de interesse recente (ver `memoria-temporal.ts`). */
+  /** Data da linha, nunca prova de atualidade por interesse. */
   created_at?: string | null;
 };
 
@@ -89,24 +93,9 @@ function primeiraFrase(t: string, max = 180): string {
  */
 export function interessesAtuais(pv: LinhaPerfilVivo | null): string[] {
   if (!pv) return [];
-  const extras = (pv.categorias_extras ?? {}) as Record<string, unknown>;
-  const pref = (extras.preferencias ?? {}) as { temas?: unknown; evitar?: unknown };
-  const lista = (v: unknown): string[] =>
-    Array.isArray(v) ? v.map((x) => String(x).trim()).filter(Boolean) : [];
-
-  const comoE = (pv.como_e ?? {}) as { interesses?: unknown };
-  const uniao = [...lista(comoE.interesses), ...lista(pref.temas)];
-  const evitar = new Set(lista(pref.evitar).map((s) => s.toLowerCase()));
-
-  const vistos = new Set<string>();
-  const atuais: string[] = [];
-  for (const i of uniao) {
-    const k = i.toLowerCase();
-    if (evitar.has(k) || vistos.has(k)) continue;
-    vistos.add(k);
-    atuais.push(i);
-  }
-  return atuais;
+  // Compatibilidade: esta função fornece candidatos, não certifica atualidade.
+  const r = lerInteressesPerfil(pv, { alvo: pv.family_account_id && pv.membro_atipico_id ? { familyId: pv.family_account_id, membroId: pv.membro_atipico_id } : undefined });
+  return [...new Set([...r.atuaisConfirmados.map(i => i.valor), ...r.candidatosLegados])];
 }
 
 /**
@@ -444,9 +433,21 @@ export function desafiosSemDetalhe(pv: LinhaPerfilVivo | null): string[] {
 }
 
 export function comunicacaoAtual(pv: LinhaPerfilVivo | null): string {
+  return textoDoCampo(campoDaComunicacao(pv)) || "";
+}
+
+/** Conserva a mesma fonte do texto para que o carimbo não venha de outro campo. */
+function campoDaComunicacao(pv: LinhaPerfilVivo | null): unknown {
   if (!pv) return "";
   const extras = (pv.categorias_extras ?? {}) as Record<string, unknown>;
-  return textoDoCampo(extras.comunicacao) || textoDoCampo(pv.desafios_regulacao) || "";
+  return textoDoCampo(extras.comunicacao) ? extras.comunicacao : pv.desafios_regulacao;
+}
+
+function marcaDoCampo(campo: unknown): string {
+  const quando = campo && typeof campo === "object"
+    ? (campo as { atualizado_em?: unknown }).atualizado_em
+    : null;
+  return marcaTemporal(typeof quando === "string" ? quando : "");
 }
 
 /**
@@ -544,10 +545,13 @@ export function rotuloDoSujeito(idade: number | null): string {
 }
 
 export function montarContextoBase(params: {
+  familyId?: string;
   nomeResponsavel: string | null;
   membro: {
+    id?: string;
     nome: string | null;
     data_nascimento: string | null;
+    identidade_proveniencia?: unknown;
     diagnosticos_formais: unknown;
     /** Opcional de propósito: quem não tem o dado continua chamando igual. */
     genero?: string | null;
@@ -564,7 +568,11 @@ export function montarContextoBase(params: {
    */
   skills?: readonly string[];
 }): ContextoBase {
-  const { nomeResponsavel, membro, perfilVivo: pv } = params;
+  const { nomeResponsavel, membro, perfilVivo } = params;
+  const pv = qualificarPerfilParaModelo(perfilVivo, {
+    family_account_id: params.familyId ?? perfilVivo?.family_account_id ?? "",
+    membro_atipico_id: membro?.id ?? perfilVivo?.membro_atipico_id ?? null,
+  }, { legado: false });
   const linhas: string[] = [];
   const lacunas: string[] = [];
 
@@ -573,8 +581,11 @@ export function montarContextoBase(params: {
 
   if (!membro) return { bloco: "", lacunas };
 
-  const idade = idadeAnos(membro.data_nascimento);
+  const idade = lerIdadeIdentidade(membro).anosExatos;
   linhas.push(`${rotuloDoSujeito(idade)}: ${membro.nome ?? "(sem nome)"}${idade != null ? `, ${idade} anos` : ""}`);
+  const identidadeQualificada = formatarIdentidadeParaContexto(membro, { compacto: true });
+  if (identidadeQualificada) linhas.push(identidadeQualificada);
+  linhas.push("Sem fonte: origem desconhecida.");
   if (idade == null) lacunas.push("data de nascimento");
 
   // ── O GÊNERO REGISTRADO CHEGA AO MODELO (17/08/2026) ─────────────────────
@@ -645,13 +656,13 @@ export function montarContextoBase(params: {
   const desafiosTodos = desafiosAtuais(pv ?? null, 20, params.skills ?? []);
 
   const comunicacao = comunicacaoAtual(pv ?? null);
-  if (comunicacao) linhas.push(`Comunicação hoje: ${recorteDoDominio(comunicacao, TETO_DOMINIO_PERTINENTE)}`);
+  if (comunicacao) linhas.push(`Comunicação informada: ${recorteDoDominio(comunicacao, TETO_DOMINIO_PERTINENTE)}${marcaDoCampo(campoDaComunicacao(pv ?? null))}`);
   else lacunas.push("como a criança se comunica");
 
   // ⚠️ `pv.sensorial` é COLUNA PRÓPRIA, não `categorias_extras.sensorial` — não
   // há duplicata para remover aqui, só o corte a corrigir.
   const sensorial = textoDoCampo(pv?.sensorial);
-  if (sensorial) linhas.push(`Sensibilidades: ${recorteDoDominio(sensorial, TETO_DOMINIO_PERTINENTE)}`);
+  if (sensorial) linhas.push(`Sensibilidades: ${recorteDoDominio(sensorial, TETO_DOMINIO_PERTINENTE)}${marcaDoCampo(pv?.sensorial)}`);
 
   // ⚠️ COMO ELA É — o campo que a família escreveu sobre QUEM é esta criança.
   //
@@ -670,15 +681,19 @@ export function montarContextoBase(params: {
   // Vem ANTES dos interesses porque identidade sobrevive à poda; gosto é o que
   // se corta primeiro quando o bloco estoura.
   const comoE = textoDoCampo(pv?.como_e);
-  if (comoE) linhas.push(`Como ela é: ${comoE.replace(/\s*\n\s*/g, " ").slice(0, 400)}`);
+  if (comoE) linhas.push(`Como ela é: ${comoE.replace(/\s*\n\s*/g, " ").slice(0, 400)}${marcaDoCampo(pv?.como_e)}`);
 
   // ⚠️ SÓ O INTERESSE COM EVIDÊNCIA RECENTE — 19/11/2026. Quem passa a
   // classificação (o caminho oficial) entrega só os confirmados nos últimos
   // 90 dias; o sem confirmação NÃO entra, nem com aviso (ver
-  // `memoria-temporal.ts`). Quem não passa mantém o comportamento antigo.
-  const interesses = params.interessesRecentes ?? interessesAtuais(pv ?? null);
+  // `memoria-temporal.ts`). Sem classificação externa, exigir fonte por item.
+  const interesses = params.interessesRecentes ?? lerInteressesPerfil(pv, { alvo: params.familyId && params.membro?.id ? { familyId: params.familyId, membroId: params.membro.id } : undefined }).atuaisConfirmados.map(i => i.valor);
   if (interesses.length) linhas.push(`Interesses atuais: ${interesses.join(", ")}`);
-  else lacunas.push("interesses da criança");
+  else {
+    const candidatos = interessesAtuais(pv ?? null);
+    if (candidatos.length && params.interessesRecentes === undefined) linhas.push(`Interesses registrados antes; origem e atualidade desconhecidas: ${candidatos.join(", ")}`);
+    if (!candidatos.length) lacunas.push("interesses da criança");
+  }
 
   // ⚠️ DUAS FONTES, DOIS SIGNIFICADOS. O que ela CONTOU (com data) e o que ela
   // MARCOU no cadastro. Os detalhados vêm primeiro; os marcados que ainda não
@@ -711,15 +726,12 @@ export function montarContextoBase(params: {
   if (desafios.length) {
     idxDesafios = linhas.length;
     linhas.push(renderDesafios(desafios));
-    // ⚠️ A LEGENDA SÓ APARECE QUANDO HÁ O QUE LEGENDAR. Numa base em que 87% dos
-    // domínios são recentes, esta linha quase nunca entra — e quando entra, é
-    // porque existe pelo menos um item que o modelo não deve tratar como de
-    // hoje. Marca sem explicação seria ruído; explicação sem marca, desperdício.
-    if (desafios.some((d) => d.includes(MARCA_ANTIGO) || d.includes(MARCA_SEM_DATA))) {
-      linhas.push(
-        `O que está entre colchetes é sobre o REGISTRO, não sobre a criança — não repita isso para a família. O que vier marcado com "${MARCA_ANTIGO}" ou "${MARCA_SEM_DATA}" pode ter mudado: use como hipótese, confirme antes de tratar como certo, e nunca afirme que é assim hoje. O que não tem marca é recente.`,
-      );
-    }
+  }
+  // Também há marcas nas linhas próprias de comunicação, sensorial e como é.
+  if (linhas.some((l) => l.includes(MARCA_ANTIGO) || l.includes(MARCA_SEM_DATA))) {
+    linhas.push(
+      `Colchetes datam o REGISTRO, não a criança. "${MARCA_ANTIGO}" ou "${MARCA_SEM_DATA}" pode ter mudado; não afirme que vale hoje. Confira só o detalhe cuja atualização mudaria a ajuda, sem refazer o cadastro ou repetir pergunta sem resposta.`,
+    );
   }
 
   // ⚠️ DEPOIS DOS DESAFIOS, ANTES DAS LACUNAS. A mudança é sobre um desafio que
@@ -797,6 +809,7 @@ export function montarContextoBase(params: {
  * importa naquele turno.
  */
 export type LinhaPerfilFamilia = {
+  family_account_id?: string;
   composicao?: unknown;
   rotina?: unknown;
   recursos?: unknown;
@@ -811,7 +824,7 @@ export async function lerPerfilFamilia(
   try {
     const { data } = await supabase
       .from("perfil_vivo_familia")
-      .select("composicao, rotina, recursos, dinamica, categorias_extras")
+      .select("family_account_id, composicao, rotina, recursos, dinamica, categorias_extras")
       .eq("family_account_id", familyId)
       .maybeSingle();
     return (data as LinhaPerfilFamilia | null) ?? null;
@@ -822,7 +835,7 @@ export async function lerPerfilFamilia(
 }
 
 /** Uma linha por seção que tenha conteúdo de verdade. */
-export function blocoDaFamilia(pf: LinhaPerfilFamilia | null): string {
+export function blocoDaFamilia(pf: LinhaPerfilFamilia | null, familyId?: string): string {
   if (!pf) return "";
   const ROTULOS: Array<[keyof LinhaPerfilFamilia, string]> = [
     ["composicao", "quem mora na casa"],
@@ -832,7 +845,13 @@ export function blocoDaFamilia(pf: LinhaPerfilFamilia | null): string {
   ];
   const linhas: string[] = [];
   for (const [chave, rotulo] of ROTULOS) {
-    const texto = achatar(pf[chave]);
+    const valor = pf[chave];
+    // Filtrar o legado antes de acrescentar rótulos: um prefixo legível não
+    // pode fazer "aaaa" passar por informação da casa.
+    const canonico = valor && typeof valor === "object" && Object.hasOwn(valor, "conhecimento")
+      ? contextoConhecimento(valor, { family_account_id: familyId ?? pf.family_account_id ?? "", membro_atipico_id: null }, chave) : null;
+    const legado = canonico ? "" : achatar(valor);
+    const texto = canonico?.texto ?? (legado ? `[Origem desconhecida] ${legado}` : "");
     if (texto) linhas.push(`${rotulo}: ${texto.slice(0, 300)}`);
   }
   return linhas.length ? `<a_familia>\n${linhas.join("\n")}\n</a_familia>` : "";
@@ -850,6 +869,7 @@ function achatar(v: unknown): string {
   if (Array.isArray(v)) return v.map(achatar).filter(Boolean).join("; ");
   if (v && typeof v === "object") {
     return Object.entries(v as Record<string, unknown>)
+      .filter(([k]) => k !== "conhecimento")
       .map(([k, val]) => {
         const t = achatar(val);
         return t ? `${k.replace(/_/g, " ")} ${t}` : "";
@@ -868,7 +888,7 @@ export async function lerPerfilVivo(
   try {
     const { data } = await supabase
       .from("perfil_vivo_membro")
-      .select("essencial, como_e, corpo_rotina, desafios_regulacao, sensorial, categorias_extras, created_at")
+      .select("family_account_id, membro_atipico_id, essencial, como_e, corpo_rotina, desafios_regulacao, sensorial, categorias_extras, created_at")
       .eq("membro_atipico_id", membroId)
       .maybeSingle();
     return (data as LinhaPerfilVivo | null) ?? null;

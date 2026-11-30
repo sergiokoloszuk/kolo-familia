@@ -1,0 +1,23 @@
+import { readFileSync,writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import ts from "typescript";
+const original="C:/Códigos SAAS/KOLO Família/Kolo Família";
+const hash=p=>createHash("sha256").update(readFileSync(p)).digest("hex");
+const arquivos=["apps/web/src/app/onboarding/actions.ts","apps/web/src/app/onboarding/actions-conversacional.ts","apps/web/src/lib/onboarding/salvar-conversacional.ts","apps/web/src/app/(app)/configuracoes/membros/actions.ts","apps/web/src/app/(app)/painel/genero-actions.ts","apps/web/src/app/(app)/configuracoes/conta/actions.ts"];
+function exportsDe(path){
+ const texto=readFileSync(path,"utf8"),sf=ts.createSourceFile(path,texto,ts.ScriptTarget.Latest,true,ts.ScriptKind.TS),norm=s=>s.replace(/\s+/g," ").trim();
+ return sf.statements.filter(n=>n.modifiers?.some(m=>m.kind===ts.SyntaxKind.ExportKeyword)).flatMap(n=>{
+  if(ts.isFunctionDeclaration(n)&&n.name)return[{nome:n.name.text,tipo:"funcao",parametros:n.parameters.map(p=>norm(p.getText(sf))),retorno:n.type?norm(n.type.getText(sf)):"inferido (nao demonstra igualdade de retorno)",async:n.modifiers?.some(m=>m.kind===ts.SyntaxKind.AsyncKeyword)??false}];
+  if(ts.isTypeAliasDeclaration(n)||ts.isInterfaceDeclaration(n))return[{nome:n.name.text,tipo:"tipo",declaracao:norm(n.getText(sf))}];
+  return[];
+ });
+}
+const contratos=arquivos.map(path=>{const antes=exportsDe(`${original}/${path}`),depois=exportsDe(path),nomes=new Set([...antes.map(x=>x.nome),...depois.map(x=>x.nome)]);return{path,shaOriginal:hash(`${original}/${path}`),shaLocal:hash(path),exportsOriginais:antes,exportsLocais:depois,diferencas:[...nomes].filter(n=>JSON.stringify(antes.find(x=>x.nome===n))!==JSON.stringify(depois.find(x=>x.nome===n))).map(nome=>({nome,antes:antes.find(x=>x.nome===nome)??null,depois:depois.find(x=>x.nome===nome)??null}))};});
+const migrations=["0087_boas_praticas_guia_de_teste.sql","0088_fiscal_alertas.sql","0098_demonstracao_publica_identidade.sql"].map(nome=>{const path=`${original}/supabase/migrations/${nome}`,s=readFileSync(path,"utf8");return{path,sha256:hash(path),tables:[...s.matchAll(/(?:create table if not exists|alter table)\s+(public\.\w+)/gi)].map(m=>m[1]),indexes:[...s.matchAll(/create (?:unique )?index if not exists\s+(\w+)/gi)].map(m=>m[1]),funcoes:[...s.matchAll(/create or replace function\s+(public\.\w+)/gi)].map(m=>m[1]),referenciasCore:[...s.matchAll(/public\.(membros_atipicos|family_profiles|perfil_vivo_membro|perfil_vivo_familia|set_updated_at|family_accounts)\b/g)].map(m=>m[0])};});
+const fiscalOriginal = readFileSync(`${original}/supabase/migrations/0088_fiscal_alertas.sql`, "utf8");
+const fiscalLocal = readFileSync("supabase/migrations/0088_fiscal_alertas.sql", "utf8");
+const fiscalComparacao = { shaOriginal: hash(`${original}/supabase/migrations/0088_fiscal_alertas.sql`), shaLocal: hash("supabase/migrations/0088_fiscal_alertas.sql"), textoIgual: fiscalOriginal === fiscalLocal, semComentariosIgual: fiscalOriginal.replace(/--[^\n]*/g, "").trim() === fiscalLocal.replace(/--[^\n]*/g, "").trim(), diferenca: "Somente comentarios iniciais; nao e igualdade de arquivo nem prova de migration instalada." };
+const resultado={estado:"LEITURA ESTATICA; checkout original, nao origin/main/producao",original,headInformadoPeloIntegrador:"76dbad99286be6d20a9628c82ba0be2c8f909932",headObservadoPor:"git worktree list no checkout local; git-C original negado e escalada interrompida sem resultado",statusPorArquivoGit:"nao comprovado nesta entrega; arquivos sao working-copy lidos por hash, nao presumir commit",localHead:"5003f3cd12ae59bbd1ce8ecfc2259f7c8e830d5b (mais WIP local)",migrations,localMigration:{path:"supabase/migrations/20261123170000_identidade_proveniencia.sql",sha256:hash("supabase/migrations/20261123170000_identidade_proveniencia.sql")},snapshot0098:{path:"outputs/ayla-g07-sql-20261123/comercial-0098-snapshot.sql",sha256:hash("outputs/ayla-g07-sql-20261123/comercial-0098-snapshot.sql")},contratos,limites:["AST compara apenas exports/anotacoes; nao executa nem importa codigo do original.","Igualdade textual de z.infer nao prova schemas/retornos inferidos iguais.","Nao e merge, build entre checkouts, teste de RLS ou prova de schema instalado.","Nenhuma escrita no original, SQL executado ou producao acessada."]};
+resultado.fiscalComparacao = fiscalComparacao;
+writeFileSync("outputs/ayla-g07-sql-20261123/compat-original-estatica.json",JSON.stringify(resultado,null,2)+"\n");
+console.log(JSON.stringify({migrations,contratos:contratos.map(x=>({path:x.path,exportsOriginais:x.exportsOriginais.length,exportsLocais:x.exportsLocais.length,diferencas:x.diferencas})),snapshot0098:resultado.snapshot0098},null,2));

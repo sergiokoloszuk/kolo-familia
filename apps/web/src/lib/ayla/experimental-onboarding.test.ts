@@ -156,7 +156,7 @@ describe("PERFIL RICO — o teto não pode virar fonte de verdade", () => {
 
   it("MORDE: comunicação não pode chegar COM detalhe e ser declarada SEM detalhe", () => {
     const r = bloco(OITO);
-    expect(r.bloco).toContain("Comunicação hoje: Fala frases de 3 a 4 palavras");
+    expect(r.bloco).toContain("Comunicação informada: Fala frases de 3 a 4 palavras");
     expect(r.lacunas).not.toContain("como a criança se comunica");
     expect(r.bloco.split("\n").find((l) => l.startsWith("Desafios que a família marcou")) ?? "")
       .not.toMatch(/comunicaç/);
@@ -198,7 +198,7 @@ describe("REGRESSÃO 2 — comunicação", () => {
       essencial: {},
       categorias_extras: { comunicacao: { texto: "Fala frases de 3 palavras" } },
     });
-    expect(r.bloco).toContain("Comunicação hoje: Fala frases de 3 palavras");
+    expect(r.bloco).toContain("Comunicação informada: Fala frases de 3 palavras");
   });
 
   it("MORDE: NUNCA conhecida e ausente ao mesmo tempo", () => {
@@ -208,7 +208,7 @@ describe("REGRESSÃO 2 — comunicação", () => {
       essencial: {},
       categorias_extras: { comunicacao: { texto: "Fala frases de 3 palavras" } },
     });
-    expect(r.bloco).toContain("Comunicação hoje");
+    expect(r.bloco).toContain("Comunicação informada");
     expect(r.lacunas, "prompt autocontraditório").not.toContain("como a criança se comunica");
   });
 
@@ -241,8 +241,12 @@ describe("REGRESSÃO 2 — comunicação", () => {
 describe("NÃO REGREDIU — o que já funcionava continua", () => {
   const r = () => bloco(perfilRecemCadastrado());
 
-  it("idade continua calculada da data de nascimento", () => {
-    expect(r().bloco).toMatch(/Criança: Daniel, \d+ anos/);
+  it("nascimento legado continua disponível sem ganhar precisão/autoria retroativas", () => {
+    const texto = r().bloco, identidade = texto.split("\n").find(linha => linha.includes("2018-05-10"));
+    expect(texto).toContain("Pessoa acompanhada: Daniel");
+    expect(identidade).toContain("2018-05-10");
+    expect(identidade).toMatch(/origem\/precisão (?:desconhecidas|não comprovadas)/);
+    expect(texto).not.toMatch(/Daniel, \d+ anos|Idade com precisão exata/);
   });
 
   it("diagnóstico e hipótese continuam chegando", () => {
@@ -250,7 +254,7 @@ describe("NÃO REGREDIU — o que já funcionava continua", () => {
   });
 
   it("interesses continuam chegando, sem duplicar as duas fontes", () => {
-    expect(r().bloco).toContain("Interesses atuais: dinossauros, água");
+    expect(r().bloco).toContain("Interesses registrados antes; origem e atualidade desconhecidas: dinossauros, água");
     expect(interessesAtuais(perfilRecemCadastrado())).toEqual(["dinossauros", "água"]);
   });
 

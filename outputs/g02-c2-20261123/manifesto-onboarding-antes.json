@@ -1,0 +1,44 @@
+{
+  "criadoEm": "2026-11-23T16:06:41.657Z",
+  "tipo": "investigação/proposta sem alteração funcional, rede/env/produção",
+  "baselineSha256": "6b44ada0cd58f0492e870a3ecf81d2cbebdb79ba2d3965a9eec52b2663aaac84",
+  "arquivos": [
+    {
+      "path": "apps/web/src/app/onboarding/actions.ts",
+      "sha256": "f9f1ed81ae05db5cd9c7fd47b02b75b6fa78462d2989bcdfd4ea774e1355b97f",
+      "sha256Atual": "f9f1ed81ae05db5cd9c7fd47b02b75b6fa78462d2989bcdfd4ea774e1355b97f"
+    },
+    {
+      "path": "apps/web/src/app/onboarding/actions-conversacional.ts",
+      "sha256": "41029da76cc4d6ddf4305454f532aa437f34e85fb75c570b67b2b72870543050",
+      "sha256Atual": "41029da76cc4d6ddf4305454f532aa437f34e85fb75c570b67b2b72870543050"
+    },
+    {
+      "path": "apps/web/src/lib/onboarding/salvar-conversacional.ts",
+      "sha256": "bf84fca8d55eea29afa02ca0f95e40dec9953bea21ee85760a67167b24e93bcf",
+      "sha256Atual": "bf84fca8d55eea29afa02ca0f95e40dec9953bea21ee85760a67167b24e93bcf"
+    },
+    {
+      "path": "apps/web/src/app/(app)/configuracoes/membros/actions.ts",
+      "sha256": "71427ddb0d19f0b914c5b8a4c1c30448432dd5300f57b89555b5c61ea46bd07b",
+      "sha256Atual": "71427ddb0d19f0b914c5b8a4c1c30448432dd5300f57b89555b5c61ea46bd07b"
+    },
+    {
+      "path": "apps/web/src/app/(app)/painel/genero-actions.ts",
+      "sha256": "57b57af8b525a24d1cd3763d7d873b9b6d4076df0a0a1f61453c3ced4f9019c2",
+      "sha256Atual": "57b57af8b525a24d1cd3763d7d873b9b6d4076df0a0a1f61453c3ced4f9019c2"
+    },
+    {
+      "path": "apps/web/src/app/(app)/configuracoes/conta/actions.ts",
+      "sha256": "70c4dbbe988000149d8637882becc0249c635fad5484a3a36367d071b0dfd360",
+      "sha256Atual": "70c4dbbe988000149d8637882becc0249c635fad5484a3a36367d071b0dfd360"
+    }
+  ],
+  "diffFuncionalBytes": 0,
+  "testes": {
+    "total": 10,
+    "passaram": 10,
+    "falharam": 0
+  },
+  "limite": "Fixtures em memória não demonstram Postgres/RLS/atomicidade/produção; os testes verdes confirmam defeitos anteriores."
+}

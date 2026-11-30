@@ -1,0 +1,7 @@
+{
+  "lockBaseSha256": "33311cd51da94d2f2e17b80a0ae28dcd99f205def9fef1b67dde098630079c2c",
+  "lockAtualSha256": "33311cd51da94d2f2e17b80a0ae28dcd99f205def9fef1b67dde098630079c2c",
+  "identico": true,
+  "postgrestInstalado": "2.105.3",
+  "postgrestNoLock": "2.105.3"
+}

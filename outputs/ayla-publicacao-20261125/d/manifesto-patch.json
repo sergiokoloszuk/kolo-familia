@@ -1,0 +1,92 @@
+{
+  "escopo": "Proposta TESTONLY; não aplicada na release. Somente mocks/controle de fronteiras e asserções adicionais de isolamento em setup/teardown. Nenhum corpo de caso alterado.",
+  "patchSha256": "d9246624acabf578ed436f8db22d92d97b2fa07ad02ce3507ad67beaf958c2c3",
+  "arquivos": [
+    {
+      "arquivo": "apps/web/src/lib/ayla/aprendizado-aguardado.test.ts",
+      "antesSha256": "3bcafc590fecc99b348569e40755208ac22085922785c7166e31288a1e7423e5",
+      "depoisSha256": "8d506109f7842d55a0b17afb6086805c138021a6736274846956635089acf84e",
+      "corpoDescribeSha256": "a51ab8510964ba641d5c5c24e055d6c240395808d35894d17934802d9c1f7dba",
+      "corpoDescribeInteiroIdentico": true,
+      "casosAntes": 8,
+      "casosDepois": 8,
+      "idsAntes": [
+        {
+          "indice": 1,
+          "idHash": "378773e65280821b6f2b786a3246b1bfd8e9e61ff3ac0b18bcb8d7b72567c9db"
+        },
+        {
+          "indice": 2,
+          "idHash": "8d5cfd87cceb0276f50c1b265cb5c688f643247e297c84250906168b8ab8b659"
+        },
+        {
+          "indice": 3,
+          "idHash": "0e87f12e1a0b7e0c13e5bd4bbc8bd599cf0388e023a7db64d35504a5b1238b8d"
+        },
+        {
+          "indice": 4,
+          "idHash": "55573a7e5834e7a6274d020f6708733719d56738b29752f1210ffa46534934f2"
+        },
+        {
+          "indice": 5,
+          "idHash": "47583e3facacfdd3747087324ca0535a887736863a6e1b324b93ad337b8dabe8"
+        },
+        {
+          "indice": 6,
+          "idHash": "aa237bfe88344b572f37df384583017a2d01e700af20d6f62c1811c04109c2b2"
+        },
+        {
+          "indice": 7,
+          "idHash": "2f16f697aa58533cfeffd0da0d3a9d04e3d08946c02e13ff59b7a9c2f70ecb9f"
+        },
+        {
+          "indice": 8,
+          "idHash": "22a0c005648c63c804b6341f0e5a4d6e3befc2f220f6851dfb16e688d2742fd2"
+        }
+      ],
+      "idsDepois": "A conferir após aplicação e execução no mesmo path release; nomes/hierarquia/ordem dos casos preservados literalmente"
+    },
+    {
+      "arquivo": "apps/web/src/lib/ayla/checkin-caminho-real.test.ts",
+      "antesSha256": "9ee2b05811bd511e4c32185e91ec6e15a6ffdc5bd4b513d4be8f89b606dbd9e8",
+      "depoisSha256": "71a47121562461091ce6d0dbd0c39d539e536c2ae34717d9ddbf7041a276cb8a",
+      "corpoDescribeSha256": "00dc0d58d4158c7bdc620feb0d6027b2feb1f4e270c95a5477db40f37998fc5b",
+      "corpoDescribeInteiroIdentico": true,
+      "casosAntes": 7,
+      "casosDepois": 7,
+      "idsAntes": [
+        {
+          "indice": 1,
+          "idHash": "7ea94794be70746926e2ded73b4b68bcd821bf89616bb74f68917e1361f23ca0"
+        },
+        {
+          "indice": 2,
+          "idHash": "f154742f813bd70d6626b5c0e103931b27d93aa3ecbe83afeeb7329844074885"
+        },
+        {
+          "indice": 3,
+          "idHash": "7875bc5bf6a30ef29336178a4cc99f5bf6dc27ad49be9b648c4b7cba4bd0fe2b"
+        },
+        {
+          "indice": 4,
+          "idHash": "69ba0e2037fb46a7c05360db8f0b7b2469ddbaf917f18875da4ca3eefcf68bbb"
+        },
+        {
+          "indice": 5,
+          "idHash": "1544185b70a0ef8de6192935f0ad258dbc8f85959e190cabda66b329c1614e49"
+        },
+        {
+          "indice": 6,
+          "idHash": "f3a298414082fb7e99daf6fbf4aa80c83d93cee4e40d34285bdadee035d013bc"
+        },
+        {
+          "indice": 7,
+          "idHash": "20518e2faf441f2a9840e80d89ff62abab26aed2467168d56db717ae514b5f2d"
+        }
+      ],
+      "idsDepois": "A conferir após aplicação e execução no mesmo path release; nomes/hierarquia/ordem dos casos preservados literalmente"
+    }
+  ],
+  "aplicacao": "Root revisa e aplica ao checkout release; não é autorização para novas alterações funcionais.",
+  "verificacaoPendente": "Repetir os mesmos15casos, comparar IDs e asserções, zero fetch; depois regressão ampla em novo freeze."
+}

@@ -1,0 +1,293 @@
+{
+  "geradoEm": "2026-11-23T21:57:27.712Z",
+  "veredito": "PASSOU COM RESSALVAS — detectores locais; integração e produção não validadas",
+  "baseline": {
+    "total": 35,
+    "passaram": 23,
+    "falharam": 12
+  },
+  "final": {
+    "total": 334,
+    "passaram": 334,
+    "falharam": 0
+  },
+  "diferencasBaseline": [
+    {
+      "id": "7693dcf07f7bf826954d490d79373f44adb8fe4eb4ee8f0da0d6e1fd4385de1c",
+      "antes": "failed",
+      "depois": "passed"
+    },
+    {
+      "id": "b18f1b5ae5d4aae9f309f185290ce1fbf5663f61915ddb43d5e996cb81f5aaa9",
+      "antes": "failed",
+      "depois": "passed"
+    },
+    {
+      "id": "5c4fa760a70298b11862c581adccc888dbf2b30623ea706c56fdd4e093280e73",
+      "antes": "failed",
+      "depois": "passed"
+    },
+    {
+      "id": "f8c634acc69b0c6aef0055d49d5737d19655fbcda5efa3112eba9e44728d4d73",
+      "antes": "failed",
+      "depois": "passed"
+    },
+    {
+      "id": "f67cad02ab5c281d12a2692bf8a8ecd70017f4d6e5a68038a5234c630736d47f",
+      "antes": "failed",
+      "depois": "passed"
+    },
+    {
+      "id": "c448425e7962121fc03b465c939b682d059630b943b154c36a6d9b8ad5d87a01",
+      "antes": "failed",
+      "depois": "passed"
+    },
+    {
+      "id": "1ce6ad844a3608daa69d1b1f04ff9fe3d6965a0974b15bd502967cfcf655565d",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "4f536482d9204581f9437a26c0dff40956d34ccdb18772e15232ea548d46f8e4",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "f0f30e5b13c2cc83399def4bed6583b164dac1f3319e7b30a4b2b148cd0f56a4",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "76bf3cc3f08ea133542102b98307c01068440ca3df129e65e40b359b070d38a0",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "c6f7f4a9067c6e822c8f5cf33875814d19fc284f785747232996fd84c48dd066",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "6b4062eba41a6b50659829a5fb06d080bb4c59b825e0d1e3033e25b1b8e0ba4a",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "ab168cf65b82ded9999b4a72eb3968a57f558d11978d10c88b1e069eb5de7567",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "00d5485dbae9c28a08a965c9126f69b5e23504a49c77a7a40698d2b4dd8f2198",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "ff4d5c4384d8f50b0341d54bd008e908faf7da5be0950ec0c4cebe061a3e3c60",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "32050d99ff7af56287c41396c7acc78b10489e99919ed665be19e66e5de5344b",
+      "antes": "failed",
+      "depois": "passed"
+    },
+    {
+      "id": "e1c06a5093ad7993f46248b7cf3c6dfd2ec17ccfecce3a6890eec1c8c685e06c",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "1e06545d5665abc73ee4cb4e5a097edb35e4a1814eafcb674896b10b6329bb5c",
+      "antes": "failed",
+      "depois": "passed"
+    },
+    {
+      "id": "355c7c2aa336d24d903fb8ad01b13ec82847bd6dc3e1b846d1a71f14e3a99b1a",
+      "antes": "failed",
+      "depois": "passed"
+    },
+    {
+      "id": "be4640299874b537735be665204a8b492f51e4977e6370e51e4b98d4a919aa31",
+      "antes": "failed",
+      "depois": "passed"
+    },
+    {
+      "id": "7dc5475a7f7952f4941ebaf2518c054222aff572df5912256a38e28f085c33d6",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "ca3af956bb445829e688c61f13a034b31b5672d4713a795671c379323f48d2c9",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "f77e52d51796c6aee8c3d49d4f3e33aa6dfad9045828d07212cd5f50edd2c6ba",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "a147be8bfd8ec654240c737881f861df04fc310ebcba84ee7a77c6c2a0ac141f",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "3c2b590d0e8003f8f8ea5b0de8784513bd1a3dea6e893a72e0ee6aff78d2927b",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "2741511a995ca8e2f593d047ef3fa4cfc75c0ad2ea94835eba9f4e781d4982b8",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "cecfbc0519d481cdc31cd0e9e21267a3416d0dd28983f0adeadc9dd62fbd82e8",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "c961b05626494697f01d5db7121722b1fa9cdabcd24144c75de3cc78b4448db4",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "7a3dfaf86f2d8e2d5dfb88d9cf276ebf0377a6176efdb129203ccd0dc2ada936",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "437a08e5cd19ce4dc83553050c131d51e8a900c6b6a667d1f6f87ded0c65a890",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "ebed7007f8e38f7210e606074052cb68f83dacd64e530e350a7bb1ccb8774231",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "6c37976df215b2b8e045d5cdd0f16c4aa8217aded578aeea632c2c4ae9f2114f",
+      "antes": "failed",
+      "depois": "passed"
+    },
+    {
+      "id": "ceb51374ec609279b3a8468ae390197ab4a20f7e5a342448e114f1c0dc7742ef",
+      "antes": "failed",
+      "depois": "passed"
+    },
+    {
+      "id": "7a866569ad9880886167f3322eb7016a48f8b5483eab950a069608f8df4f6a70",
+      "antes": "passed",
+      "depois": "passed"
+    },
+    {
+      "id": "4b010bc413844c5680733dbf19dba86a84d97bb8f400d36b9d95dcc1c5837b03",
+      "antes": "passed",
+      "depois": "passed"
+    }
+  ],
+  "arquivos": [
+    {
+      "arquivo": "apps/web/src/lib/conducao/deteccao-diagnostico.ts",
+      "sha256": "7f3ae519aef6b48cbb44b7e05d12b46c642ae8ec82a27ff129492a699246ad91"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/deteccao-clinica.ts",
+      "sha256": "2cba085f5612d6ba0a7aad0c2e106d052d7b4039e20e3a9f38350328fd05b1bd"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/guardas-contexto-v4.test.ts",
+      "sha256": "4004074707eef0236e82239fa72ecc7fdd96246a14c704da2a269a4b6fc844dc"
+    },
+    {
+      "arquivo": "apps/web/src/lib/conducao/guardas-contexto-v4.fixtures.ts",
+      "sha256": "4e9abbe29a1dceecbcb7cd8dd85a4a789a0ec66788507883f10500a01cdab65f"
+    },
+    {
+      "arquivo": "docs/analises/AYLA-G03-GUARDAS-CORRECAO-V4-2026-11-23.md",
+      "sha256": "348a759d88c91cd9269f5dd0bd0472aeebaa2ed16c588b6507b33381fd066eec"
+    }
+  ],
+  "evidencias": [
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/baseline-fontes.json",
+      "sha256": "563f52f89fc624bb17151b3e2b3fa5a07565d18625afab0e260e963bdb240236"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/contraprovas-depois-inicial.json",
+      "sha256": "91b9d77b68ad9632b271f9950a9a3ac4f86ca8ed63f72ed3f3bd9bd0949af289"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/deteccao-clinica.ts.antes.txt",
+      "sha256": "0709164f766d5f3f6d5ec1af124cf28adfd57f09fe44a7c71f281ab6aaf81197"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/deteccao-diagnostico.ts.antes.txt",
+      "sha256": "584535af0d3567a40cbdfae3ea75f54af2eb389e30da5dae4bb50a4d79aa2cc2"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/lint-final.json",
+      "sha256": "862fdf5034598ed9a1bcd0bdc9da932d9e023f01ec73bf7c4f011fa63267deaa"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/preparar-baseline.mjs",
+      "sha256": "453d1bb48d2ddc6596c5417e3b8f37fe2700135411c8d6313d6e9583ad5c8b77"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/redacao-relatorios.json",
+      "sha256": "7ac221852c573aea714a28fb271f0bd97f6b263d6d23bbf70d744c2e22c7a46f"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/redigir-relatorios.mjs",
+      "sha256": "28643030829be928575a50d012700c0f9d3196873dbb90781ad7842e03e97016"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/reproducao-antes.json",
+      "sha256": "2b08182d0f646792e8f5b015e83a0b9a8a0d7afab8c5edbacf6860f5b772e734"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/reproducao-depois.json",
+      "sha256": "77553830590896b7c0db2de3b185419f2465a56aecf29e0209348f87c47416a7"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/reproduzir-guardas.mjs",
+      "sha256": "8a071e6413b3c4c6b6099eeb79d82572924d2e62c7a5648c54eb80454faaac1f"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/testes-antes.json",
+      "sha256": "8d3f5df7262346556b778254b5396500c1fcb5f7b5a8225bc7c9b4a164d6da2a"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/testes-depois-final-2.json",
+      "sha256": "9d4ab7ccdca9520541a05bd9e341b71d67e7ffd3bc31ba34de0965acedd78e37"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/testes-depois-final-3.json",
+      "sha256": "c5cdb89120ce8f276ca3c3ca716d4a81ab330653b88045ed02a727edec9c3c46"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/testes-depois-final.json",
+      "sha256": "68b526f27ab1336b66d47803c53f0f38526cbb2f30d1f879077e10944e74df01"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/testes-depois-inicial.json",
+      "sha256": "c4e3bc152b16cb61690835d52c9358411c867744b630cd1744fabe0cc4bec718"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/testes-depois-relacionados.json",
+      "sha256": "2cb74f8a642f1eccf903eb9bc38352aae7c4f127f990af980b5be41c3c6523c4"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/validar-lint-tipos.mjs",
+      "sha256": "c00b61ba9c6ce15654a255c01c50a7d0ed31fc423a48d66509f558d07f5119b5"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/d/verificacoes-locais.json",
+      "sha256": "ad874f51353e0a65cd6a17d55620fbed01e8c51be751ea911d53651e91876e64"
+    }
+  ],
+  "novasChamadasModelo": 0,
+  "producaoAlterada": false
+}

@@ -100,7 +100,8 @@ describe("nada do contexto se perde", () => {
    */
   const ESSENCIAIS = [
     "Responsável: Karina",
-    "Criança: Manuela, 6 anos",
+    "Pessoa acompanhada: Manuela",
+    "2020-01-10",
     "dinossauros",
     "sono:",
     "Fala por palavras soltas",
@@ -111,6 +112,9 @@ describe("nada do contexto se perde", () => {
     for (const t of ESSENCIAIS) {
       expect(bloco, `sumiu do contexto: ${t}`).toContain(t);
     }
+    const identidade = bloco.split("\n").find(linha => linha.includes(MEMBRO.data_nascimento));
+    expect(identidade, "DOB legado perdeu a origem/precisão desconhecidas").toMatch(/origem\/precisão (?:desconhecidas|não comprovadas)/);
+    expect(bloco).not.toMatch(/Manuela, \d+ anos|Idade com precisão exata/);
   });
 
   it("7. sem gênero, idem — a linha some, o resto fica", () => {
@@ -118,6 +122,9 @@ describe("nada do contexto se perde", () => {
     for (const t of ESSENCIAIS) {
       expect(bloco, `sumiu do contexto: ${t}`).toContain(t);
     }
+    const identidade = bloco.split("\n").find(linha => linha.includes(MEMBRO.data_nascimento));
+    expect(identidade, "DOB legado perdeu a origem/precisão desconhecidas").toMatch(/origem\/precisão (?:desconhecidas|não comprovadas)/);
+    expect(bloco).not.toMatch(/Manuela, \d+ anos|Idade com precisão exata/);
   });
 
   /**
@@ -133,10 +140,10 @@ describe("nada do contexto se perde", () => {
     const { bloco } = montar("feminino");
     const ocorrencias = bloco.split("Fala por palavras soltas").length - 1;
     expect(ocorrencias, "comunicação duplicada no bloco").toBe(1);
-    expect(bloco).toContain("Comunicação hoje: Fala por palavras soltas");
+    expect(bloco).toContain("Comunicação informada: Fala por palavras soltas");
     expect(bloco).not.toContain("- comunicação:");
     // A linha de topo vem ANTES da seção de desafios, que é de onde o teto poda.
-    expect(bloco.indexOf("Comunicação hoje:")).toBeLessThan(bloco.indexOf("Desafios atuais:"));
+    expect(bloco.indexOf("Comunicação informada:")).toBeLessThan(bloco.indexOf("Desafios atuais:"));
   });
 
   /**
@@ -192,7 +199,7 @@ describe("nada do contexto se perde", () => {
     //
     // O que se afirma aqui não é onde o corte cai — isso depende do texto —, e
     // sim que ele deixou de cair na PRIMEIRA FRASE. Antes: 117 caracteres.
-    const linha = bloco.split("\n").find((l) => l.startsWith("Comunicação hoje:")) ?? "";
+    const linha = bloco.split("\n").find((l) => l.startsWith("Comunicação informada:")) ?? "";
     expect(linha.length, "voltou a cortar na primeira frase").toBeGreaterThan(300);
     expect(linha).toContain("crença li");
   });
@@ -211,7 +218,7 @@ describe("nada do contexto se perde", () => {
       membro: { ...MEMBRO, genero: "masculino" },
       perfilVivo: null,
     });
-    expect(bloco).toContain("Criança: Manuela");
+    expect(bloco).toContain("Pessoa acompanhada: Manuela");
     expect(bloco).toContain("ele/dele");
   });
 });

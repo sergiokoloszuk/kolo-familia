@@ -36,7 +36,8 @@
  * este cabeçalho some junto. Até lá, ele é a placa na porta.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { idadeAnos } from "@/lib/idade";
+import { lerIdadeIdentidade, formatarIdentidadeParaContexto } from "@/lib/identidade/proveniencia";
+import { primeiroNomeConfiavel } from "./crianca-nome";
 import { gerarConversacional, MODELO_CONVERSA } from "@/lib/ia/provider";
 import { BLOCO_DNA } from "@/lib/conducao/dna-especialistas";
 import { apurarEstadoDoTurno, blocoDeEstado } from "@/lib/conducao/estado-do-turno";
@@ -89,19 +90,17 @@ import { resolverDocumento } from "./documentos";
 import {
   montarContextoBase,
   lerPerfilVivo,
-  pareceInformacao,
   lerPerfilFamilia,
   blocoDaFamilia,
   rotulosConhecidos,
   fatosDisponiveis,
-  interessesAtuais,
   type LinhaPerfilVivo,
 } from "./experimental-contexto";
 import { pronomesPara, type Genero } from "./pronomes";
 import { resolverFoco, blocoDeFoco, type Foco } from "./experimental-foco";
 import { lerEventos, eventosRelevantes, blocoDeEventos } from "./experimental-memoria";
 import {
-  classificarInteresses,
+  interessesParaOrientacao,
   etiquetaDaFala,
   lerMencoesRecentes,
   LEGENDA_FALAS_DATADAS,
@@ -109,6 +108,7 @@ import {
 import { BLOCO_PEDIDO_BRINCADEIRA, auditarBrincadeiras, blocoMecanicasBrincadeira, pedidoExplicitoDeBrincadeira } from "./pedido-brincadeira";
 import { DIRETRIZES_BRINCADEIRA, REGRA_BRINCADEIRA_SE_SURGIR } from "@/lib/conducao/brincadeira-diretrizes";
 import { recuperarBoasPraticas, blocoBoasPraticas } from "@/lib/conhecimento/recuperar";
+import { revisoesDasPraticas, type RevisaoConhecimento, type MotivoVazio } from "@/lib/conhecimento/rastro";
 import { lerEstadoTrial } from "@/lib/trial/estado";
 import { blocoDeContinuidade } from "@/lib/conducao/continuidade";
 import {
@@ -249,6 +249,7 @@ type Membro = {
   id: string;
   nome: string | null;
   data_nascimento: string | null;
+  identidade_proveniencia?: unknown;
   perfil: string | null;
   diagnosticos_formais: string | null;
   /** Usado por `resolverFoco` para entender "minha filha" / "meu filho". */
@@ -293,7 +294,24 @@ export type TurnoExperimental = {
     msTotal: number;
     modelo: string;
     provider: string;
+    /** Uma geração rejeitada pela guarda, mesmo que a regeneração seja aceita. */
     fronteiraBarrou: boolean;
+    /** Resposta final fixa após falha/rejeição da regeneração. */
+    fronteiraPiso?: boolean;
+    fronteiraNome?: string | null;
+    /** Tentativas que lançaram erro e não devolveram uso; tokens não são estimados. */
+    tentativasSemUso?: number;
+    /** Telemetria por geração, sem prompt, resposta ou trecho da família. */
+    geracoes?: readonly {
+      ordem: number;
+      etapa: "principal" | "recuperacao_envelope" | "regeneracao_fronteira";
+      resultado: "retornou" | "falhou";
+      tokensEntrada: number | null;
+      tokensSaida: number | null;
+      ms: number;
+    }[];
+    motivoRegeneracao?: { fronteira: string; codigos: string[] } | null;
+    motivoPiso?: { fronteira: string; codigos: string[] } | null;
     foco: string;
     /**
      * A NATUREZA DO TURNO — PEND-203 Gate 2A.
@@ -330,6 +348,9 @@ export type TurnoExperimental = {
      */
     bpRecuperadas: number;
     bpInjetadas: number;
+    /** Referências do pedido persistidas junto do envio existente, sem nova consulta de log. */
+    bpRevisoes?: readonly RevisaoConhecimento[];
+    bpMotivoVazio?: MotivoVazio;
     bpChars: number;
     msBp: number;
     /** O dia do teste que a Ayla enxergava neste turno — null fora da jornada. */
@@ -531,7 +552,7 @@ async function montarContexto(
       .maybeSingle(),
     supabase
       .from("membros_atipicos")
-      .select("id, nome, data_nascimento, perfil, diagnosticos_formais, genero")
+      .select("id, nome, data_nascimento, perfil, diagnosticos_formais, genero, identidade_proveniencia")
       .eq("family_account_id", familyId)
       .eq("ativo", true)
       .order("created_at", { ascending: true }),
@@ -577,11 +598,9 @@ async function montarContexto(
   ]);
   const msOnda3 = Date.now() - tOnda3;
 
-  const nomeResponsavelBruto =
-    (perfilFamilia as { como_chamar?: string; nome_mae?: string } | null)?.como_chamar ||
-    (perfilFamilia as { nome_mae?: string } | null)?.nome_mae ||
-    null;
-  const nomeResponsavel = pareceInformacao(nomeResponsavelBruto) ? nomeResponsavelBruto : null;
+  const responsavel = perfilFamilia as { como_chamar?: string; nome_mae?: string } | null;
+  const nomeResponsavel = primeiroNomeConfiavel(responsavel?.como_chamar) ||
+    primeiroNomeConfiavel(responsavel?.nome_mae) || null;
 
   // ⚠️ UM RETRATO POR CRIANÇA EM FOCO. No foco compartilhado são dois blocos
   // separados, cada um com o nome na frente — é isso que permite "uma
@@ -600,26 +619,19 @@ async function montarContexto(
   let fatosDoTurno = 0;
   // Interesse sem evidência dos últimos 90 dias não chega ao modelo.
   const interessesRecentesDe = (pv: LinhaPerfilVivo | null, membroId: string) =>
-    classificarInteresses({
-      interesses: interessesAtuais(pv),
-      mencoes,
-      membroId,
-      perfilCriadoEm: pv?.created_at ?? null,
-      preferenciasAtualizadasEm: String(
-        ((pv?.categorias_extras?.preferencias ?? {}) as { atualizado_em?: unknown }).atualizado_em ?? "",
-      ) || null,
-    }).recentes;
+    interessesParaOrientacao({ perfil: pv, familyId, membroId, mencoes });
   emFoco.forEach((m, i) => {
     const membroCompleto = lista.find((x) => x.id === m.id) ?? null;
     if (modo === "pos_trial") {
       const pv = perfis[i] ?? null;
       rotulosPorMembro.push(...rotulosConhecidos(pv));
       fatosDoTurno = Math.max(fatosDoTurno, fatosDisponiveis(pv));
-      const idade = idadeAnos(membroCompleto?.data_nascimento ?? null);
+      const idade = membroCompleto ? lerIdadeIdentidade(membroCompleto).anosExatos : null;
       const p = pronomesPara(membroCompleto?.genero as Genero);
       const ident = [
         i === 0 && nomeResponsavel ? `Responsável: ${nomeResponsavel}` : "",
         `Criança: ${membroCompleto?.nome ?? "(sem nome)"}${idade != null ? `, ${idade} anos` : ""}`,
+        membroCompleto ? formatarIdentidadeParaContexto(membroCompleto) : "",
         p.generoDefinido ? `Como falar dela: ${p.sujeito}/${p.possessivo}` : "",
         interessesRecentesDe(pv, m.id).length ? `Interesses: ${interessesRecentesDe(pv, m.id).join(", ")}` : "",
       ]
@@ -629,6 +641,7 @@ async function montarContexto(
       return;
     }
     const base = montarContextoBase({
+      familyId,
       nomeResponsavel: i === 0 ? nomeResponsavel : null,
       membro: membroCompleto,
       perfilVivo: perfis[i] ?? null,
@@ -773,7 +786,7 @@ async function montarContexto(
           blocoDeFoco(foco),
           // Depois do retrato da criança e antes da trajetória: a casa é contexto de
           // quem ela é, não um assunto próprio.
-          blocoDaFamilia(perfilDaFamilia),
+          blocoDaFamilia(perfilDaFamilia, familyId),
           blocoDeEventos(eventosRelevantes(eventos, mensagem)),
           historico.length
             ? `<conversa_recente>${NL}${haFalaDatada ? LEGENDA_FALAS_DATADAS + NL : ""}${historico.slice(-10).join(NL)}${NL}</conversa_recente>`
@@ -860,7 +873,7 @@ async function montarContexto(
     // ⚠️ SÓ COM UMA CRIANÇA EM FOCO. Ver o comentário do campo no tipo.
     idadeFoco:
       emFoco.length === 1
-        ? idadeAnos(lista.find((x) => x.id === emFoco[0]?.id)?.data_nascimento ?? null)
+        ? lerIdadeIdentidade(lista.find((x) => x.id === emFoco[0]?.id) ?? {}).anosExatos
         : null,
     jaHouveOrientacao,
     msOndas: { onda1: msOnda1, foco: msFoco, onda3: msOnda3 },
@@ -938,6 +951,8 @@ export async function responderExperimental(
        * não sabe distinguir — e o default preserva o comportamento anterior.
        */
       skillsAvaliadas?: boolean;
+      origem?: string;
+      necessidadeConhecimento?: string;
     } | null;
     /**
      * A família pediu a história ou respondeu ao tema que a Ayla havia
@@ -997,6 +1012,13 @@ export async function responderExperimental(
      * sinal vem do decisor do turno.
      */
     const catalogoDisponivel = posTrial ? true : params.turnoClassificado?.skillsAvaliadas !== false;
+    // Só uma decisão explícita do modelo, com catálogo disponível, dispensa a busca.
+    // Ausência de campo ou fallback não se fazem passar por avaliação concluída.
+    const conhecimentoDispensado = !posTrial && catalogoDisponivel &&
+      params.turnoClassificado?.origem === "gpt" &&
+      params.turnoClassificado.necessidadeConhecimento === "nenhum";
+    let motivoBp: MotivoVazio | undefined = conhecimentoDispensado ? "conhecimento_nao_necessario" : undefined;
+    let erroBp = false;
     // ⚠️ UM CRONÔMETRO POR OPERAÇÃO — 26/08/2026.
     //
     // Medir em volta do `Promise.all` responde "quanto demorou a mais lenta",
@@ -1068,7 +1090,7 @@ export async function responderExperimental(
     const [ctxTurno, core, bps, estadoTrial, evidencias, docTrial, fatosComerciais] = await Promise.all([
       ctxP,
       cron("core", resolverDocumento(supabase, "core", params.rascunhoCore ?? null)),
-      skillsDoTurno.length
+      skillsDoTurno.length && !conhecimentoDispensado
         ? cron("bp", ctxP.then((ctx) => recuperarBoasPraticas({
             supabase,
             skills: skillsDoTurno,
@@ -1078,7 +1100,9 @@ export async function responderExperimental(
             // A IDADE DA CRIANÇA EM FOCO. Ver o bloco acima (PEND-163).
             idade: ctx.idadeFoco,
             limite: 2,
-          }))).catch(() => [])
+            aoFalhar: () => { erroBp = true; },
+            aoAbster: (motivo) => { motivoBp = motivo; },
+          }))).catch(() => { erroBp = true; return []; })
         : Promise.resolve([]),
       semJornada
         ? Promise.resolve(null)
@@ -1295,7 +1319,39 @@ export async function responderExperimental(
     const provider = "openai" as const;
     const model = MODELO_CONVERSA[provider];
 
-    const tModelo = Date.now();
+    let chamadasModelo = 0;
+    let tokensEntradaModelo = 0;
+    let tokensSaidaModelo = 0;
+    let tentativasSemUso = 0;
+    let msModelo = 0;
+    const geracoes: NonNullable<TurnoExperimental["metrica"]["geracoes"]>[number][] = [];
+    // Mede cada tentativa, incluindo a regeneração; erro sem uso não ganha tokens estimados.
+    const medirGeracao = async (
+      geracao: () => ReturnType<typeof gerarConversacional>,
+      etapa: NonNullable<TurnoExperimental["metrica"]["geracoes"]>[number]["etapa"],
+    ) => {
+      const inicio = Date.now();
+      chamadasModelo += 1;
+      const tentativa: NonNullable<TurnoExperimental["metrica"]["geracoes"]>[number] = {
+        ordem: chamadasModelo, etapa, resultado: "falhou", tokensEntrada: null, tokensSaida: null, ms: 0,
+      };
+      geracoes.push(tentativa);
+      try {
+        const resultado = await geracao();
+        tokensEntradaModelo += resultado.tokensIn;
+        tokensSaidaModelo += resultado.tokensOut;
+        tentativa.resultado = "retornou";
+        tentativa.tokensEntrada = resultado.tokensIn;
+        tentativa.tokensSaida = resultado.tokensOut;
+        return resultado;
+      } catch (erro) {
+        tentativasSemUso += 1;
+        throw erro;
+      } finally {
+        tentativa.ms = Date.now() - inicio;
+        msModelo += tentativa.ms;
+      }
+    };
     // ⚠️ A GERAÇÃO VIRA FUNÇÃO PORQUE PRECISA SER REPETÍVEL (PEND-151).
     //
     // Até 24/08 este caminho chamava o modelo UMA vez: se estourasse, devolvia
@@ -1306,7 +1362,7 @@ export async function responderExperimental(
     // `instrucaoExtra` é o que a rede de fronteiras injeta na segunda passada.
     // Vazia no caminho normal: o turno saudável monta o mesmo `system` de antes,
     // byte a byte.
-    const gerar = (instrucaoExtra?: string, semEnvelope = false) =>
+    const gerar = (instrucaoExtra?: string, semEnvelope = false) => medirGeracao(() =>
       gerarConversacional({
       provider,
       model,
@@ -1419,7 +1475,7 @@ export async function responderExperimental(
       // ⚠️ ENVELOPE — PEND-187B. Ver `esquemaDaResposta`. `semEnvelope` é a
       // recuperação: uma única passada em texto livre quando a estrutura falha.
       ...(semEnvelope ? {} : { formatoJson: esquemaDaResposta() }),
-    });
+    }), instrucaoExtra ? "regeneracao_fronteira" : semEnvelope ? "recuperacao_envelope" : "principal");
 
     // ⚠️ O LIMITE, POR EXTENSO. `comRetentativaCurta` repete UMA vez se a
     // chamada ESTOURAR. Vazio não estoura — devolve texto em branco —, então
@@ -1440,8 +1496,9 @@ export async function responderExperimental(
      * que já era" e estava errado: a sequência é retentativa da rede (2) +
      * segunda chance por texto vazio (3) + recuperação do envelope (4). O
      * caminho saudável continua sendo 1, e na bancada de 50 execuções o
-     * envelope foi válido em 50 — mas o teto absoluto é 4, e vale dizer o
-     * número certo.
+     * envelope foi válido em 50. Esse teto de 4 é da recuperação do envelope;
+     * a rede de fronteiras abaixo pode acrescentar uma quinta geração.
+     * Retentativas internas do SDK não são contadas por esse limite.
      */
     let r = await comRetentativaCurta(() => gerar());
     let env = lerEnvelope(r.texto);
@@ -1468,7 +1525,6 @@ export async function responderExperimental(
       camposInvestigados = [];
       aprofundamentos = [];
     }
-    const msModelo = Date.now() - tModelo;
 
     if (!texto) {
       params.onFalha?.(
@@ -1484,7 +1540,13 @@ export async function responderExperimental(
     // informal em produção — e o experimento não reabre esse buraco.
     const tInspecao = Date.now();
     const vazamento = fronteiraAtravessada(texto, diagnosticoRegistrado || null);
-    const msInspecao = Date.now() - tInspecao;
+    let msInspecao = Date.now() - tInspecao;
+    let fronteiraPiso = false;
+    let fronteiraNome: string | null = vazamento?.fronteira.nome ?? null;
+    const motivoRegeneracao = vazamento ? {
+      fronteira: vazamento.fronteira.nome, codigos: vazamento.achados.map(a => a.codigo),
+    } : null;
+    let motivoPiso: TurnoExperimental["metrica"]["motivoPiso"] = null;
     // ⚠️ A FRONTEIRA DEIXA DE SER UMA QUEDA (PEND-151, 24/08/2026).
     //
     // Até aqui, resposta barrada = `return null` = o turno ia para o Legacy.
@@ -1515,21 +1577,33 @@ export async function responderExperimental(
       });
 
       let segunda = "";
+      let envelopeSegunda: ReturnType<typeof lerEnvelope> | null = null;
       try {
         const r2 = await gerar(vazamento.fronteira.instrucao(vazamento.achados));
         // A regeneração usa o mesmo schema JSON da primeira passada. A fala,
         // não o envelope inteiro, é o que pode chegar à família.
-        segunda = lerEnvelope(r2.texto).fala;
+        envelopeSegunda = lerEnvelope(r2.texto);
+        segunda = envelopeSegunda.fala;
       } catch {
         segunda = "";
       }
+      const inicioReinspecao = Date.now();
       const aindaVaza = segunda
         ? fronteiraAtravessada(segunda, diagnosticoRegistrado || null)
         : null;
+      msInspecao += Date.now() - inicioReinspecao;
 
       if (segunda && !aindaVaza) {
         texto = segunda;
+        campoInvestigado = envelopeSegunda?.campo ?? null;
+        camposInvestigados = envelopeSegunda?.campos ?? [];
+        aprofundamentos = envelopeSegunda?.aprofundamentos ?? [];
       } else {
+        fronteiraPiso = true;
+        fronteiraNome = (aindaVaza ?? vazamento).fronteira.nome;
+        motivoPiso = {
+          fronteira: fronteiraNome, codigos: (aindaVaza ?? vazamento).achados.map(a => a.codigo),
+        };
         void logEvent({
           kind: "ayla_fronteira_piso",
           severity: "error",
@@ -1545,6 +1619,9 @@ export async function responderExperimental(
         texto = (aindaVaza ?? vazamento).fronteira.piso({
           nomeMembro: nomeCrianca ?? null,
         });
+        campoInvestigado = null;
+        camposInvestigados = [];
+        aprofundamentos = [];
       }
     }
 
@@ -1624,8 +1701,21 @@ export async function responderExperimental(
       provider,
       model,
       feature: params.origem === "simulador" ? "ayla_simulador" : "ayla_experimental",
-      input_tokens: r.tokensIn,
-      output_tokens: r.tokensOut,
+      input_tokens: tokensEntradaModelo,
+      output_tokens: tokensSaidaModelo,
+      // O custo usa somente tokens conhecidos. Preservar também as gerações
+      // no registro existente, inclusive quando o envio toma outro ramo.
+      meta: {
+        escopo: "geracoes_produtor",
+        chamadasLLM: chamadasModelo,
+        usoCompleto: tentativasSemUso === 0,
+        tentativasSemUso,
+        geracoes,
+        fronteiraBarrou: Boolean(vazamento),
+        fronteiraPiso,
+        motivoRegeneracao,
+        motivoPiso,
+      },
     }).catch(() => {});
 
     return {
@@ -1650,16 +1740,22 @@ export async function responderExperimental(
       campoInvestigado,
       metrica: {
         consultasBanco: consultas,
-        chamadasLLM: 1,
-        tokensEntrada: r.tokensIn,
-        tokensSaida: r.tokensOut,
+        chamadasLLM: chamadasModelo,
+        tokensEntrada: tokensEntradaModelo,
+        tokensSaida: tokensSaidaModelo,
         msContexto,
         msModelo,
         msInspecao,
         msTotal: Date.now() - t0,
         modelo: model,
         provider,
-        fronteiraBarrou: false,
+        fronteiraBarrou: Boolean(vazamento),
+        fronteiraPiso,
+        fronteiraNome,
+        tentativasSemUso,
+        geracoes,
+        motivoRegeneracao,
+        motivoPiso,
         foco: foco.tipo,
         // ⚠️ A MESMA const içada acima — nunca uma segunda chamada.
         natureza,
@@ -1669,6 +1765,12 @@ export async function responderExperimental(
         // Injetadas ≠ recuperadas: se o bloco vier vazio, nada chegou ao
         // modelo por mais que a consulta tenha devolvido linhas.
         bpInjetadas: repertorio ? bps.length : 0,
+        bpRevisoes: revisoesDasPraticas(repertorio ? bps : []),
+        bpMotivoVazio: !bps.length
+          ? !catalogoDisponivel ? "catalogo_indisponivel"
+            : erroBp ? "erro_na_consulta"
+              : motivoBp ?? (skillsDoTurno.length ? "acervo_vazio" : "sem_skill")
+          : undefined,
         bpChars: repertorio.length,
         msBp,
         // ⚠️ O RASTRO DA JORNADA. Sem isto não dá para saber, depois, que dia a

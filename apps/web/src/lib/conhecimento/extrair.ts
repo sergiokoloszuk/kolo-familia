@@ -6,10 +6,13 @@ import { MEMBRO_CAMPOS_TOPLEVEL, MEMBRO_CAMPOS_EXTRAS } from "@/lib/kolo-vivo/ca
 import { SUBCAMPOS_DOMINIO } from "@/lib/kolo-vivo/subcampos";
 import {
   avaliarFatos,
+  resolverRegistroAncorado,
   CAMPOS_CAMADA2,
   type FatoAceito,
   type FatoCandidato,
   type FatoRejeitado,
+  type FonteFato,
+  type RegistroAncorado,
   type ModoGuarda,
   type Via,
 } from "./fato";
@@ -66,12 +69,16 @@ export type ItemKoloVivo = {
   subcampo?: string | null;
   texto: string;
   operacao: "adicionar" | "reescrever";
+  /** Transporte canônico. Não confiar nesta propriedade recebida do navegador. */
+  fato?: FatoAceito;
 };
 
 export type PropostaAtualizacao = {
   koloVivo: ItemKoloVivo[];
   conquista: string | null;
   desafio: string | null;
+  /** Notas ancoradas da mesma chamada; campos legados sozinhos não provam fonte. */
+  registros?: { conquista?: RegistroAncorado; desafio?: RegistroAncorado };
   /**
    * O MESMO conhecimento no contrato canônico, com `habilidade_id` e
    * procedência. Convive com `koloVivo` de propósito: a web continua lendo o
@@ -103,6 +110,8 @@ const PropostaSchema = z.object({
     .default([]),
   conquista: z.string().trim().min(1).nullable().default(null),
   desafio: z.string().trim().min(1).nullable().default(null),
+  conquista_citacao: z.string().trim().max(2000).nullable().optional(),
+  desafio_citacao: z.string().trim().max(2000).nullable().optional(),
 });
 
 const SYSTEM = `Você é o assistente de registro do Kolo Família. Lê uma conversa entre um adulto responsável e a Kolo (assistente) e CAPTURA o que vale guardar sobre a criança/família. Devolve APENAS JSON, nada antes ou depois.
@@ -217,6 +226,7 @@ export type ParamsExtracao = {
   /** Estado atual por domínio, pra guarda condicional (`mostrarSe`). */
   estadoAtual?: Record<string, string>;
   modo?: ModoGuarda;
+  fontes?: readonly FonteFato[];
   meta?: Record<string, unknown>;
 };
 
@@ -294,7 +304,7 @@ Decida o que vale guardar e devolva o JSON.`;
     rejeitados: [],
   };
 
-  const system = modo === "estrito" ? `${SYSTEM}${SYSTEM_ESTRITO}` : SYSTEM;
+  const system = (modo === "estrito" ? `${SYSTEM}${SYSTEM_ESTRITO}` : SYSTEM) + (params.fontes ? `\nSe devolver conquista ou desafio, inclua conquista_citacao/desafio_citacao com trecho literal EXATO da fala familiar que sustenta cada nota. Não cite fala da Kolo, não invente citação, não transforme hipótese, sugestão ou tentativa em resultado comprovado. Ausência de trecho: citação null.` : "");
 
   let raw = "";
   let inTok = 0;
@@ -408,6 +418,7 @@ Decida o que vale guardar e devolva o JSON.`;
     procedenciaBase: { via, em },
     modo,
     estadoAtual,
+    fontes: params.fontes,
   });
 
   // Motivos AGREGADOS — contagem por motivo, nunca o conteúdo recusado. O que
@@ -427,6 +438,8 @@ Decida o que vale guardar e devolva o JSON.`;
     motivos,
   });
 
+  const conquistaAncorada = resolverRegistroAncorado(parsed.conquista, parsed.conquista_citacao, params.fontes ?? []);
+  const desafioAncorado = resolverRegistroAncorado(parsed.desafio, parsed.desafio_citacao, params.fontes ?? []);
   return {
     // Formato legado, derivado dos MESMOS fatos aceitos — não de um segundo
     // caminho. Duas fontes para a mesma decisão sempre divergem.
@@ -436,9 +449,11 @@ Decida o que vale guardar e devolva o JSON.`;
       subcampo: f.subcampo,
       texto: f.valor,
       operacao: f.operacao,
+      fato: f,
     })),
     conquista: membro ? parsed.conquista : null,
     desafio: membro ? parsed.desafio : null,
+    ...(params.fontes ? { registros: { ...(membro && conquistaAncorada ? { conquista: conquistaAncorada } : {}), ...(membro && desafioAncorado ? { desafio: desafioAncorado } : {}) } } : {}),
     fatos: aceitos,
     rejeitados,
   };

@@ -5,6 +5,7 @@ import { resolverCriancaAtivaId } from "@/lib/crianca-ativa";
 import { idadeAnos } from "@/lib/idade";
 import { resumirComposicao } from "@/lib/familia/composicao";
 import { resumoDiagnostico } from "@/lib/onboarding/diagnostico";
+import { propostaDestinadaAoDiario } from "@/lib/kolo-vivo/propostas-web";
 import { DOMINIOS, type DominioKey } from "./dominios";
 import type { DominioSugestao } from "./dominio-card";
 import {
@@ -40,7 +41,7 @@ export default async function KoloVivoPage() {
         .eq("family_account_id", familyId),
       supabase
         .from("sugestao_perfil_vivos")
-        .select("id, membro_atipico_id, camada, campo, texto_sugerido, origem, created_at")
+        .select("id, membro_atipico_id, camada, campo, texto_sugerido, origem, created_at, origem_detalhe")
         .eq("family_account_id", familyId)
         .eq("status", "pendente")
         .order("created_at", { ascending: false }),
@@ -56,7 +57,7 @@ export default async function KoloVivoPage() {
     dinamica: extractSecao(familia?.dinamica),
   };
 
-  const todasSugestoes = (sugestoes as SugestaoRow[] | null) ?? [];
+  const todasSugestoes = ((sugestoes ?? []).filter(s => !propostaDestinadaAoDiario(s.origem_detalhe))) as SugestaoRow[];
   const consumidas = new Set<string>();
   const noventaDias = new Date().getTime() - 90 * 24 * 60 * 60 * 1000;
 

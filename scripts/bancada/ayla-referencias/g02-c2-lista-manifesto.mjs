@@ -1,0 +1,12 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+const raiz = fileURLToPath(new URL('../../../', import.meta.url)), out = raiz + 'outputs/g02-c2-20261123/';
+const hash = b => createHash('sha256').update(b).digest('hex');
+if (hash(readFileSync(out + 'baseline-retirada-parcial.json')) !== '46fac737e3b0c93864fc0fa256815184fdb310e7abac27314ca00f7b4165f79e') throw new Error('Antes de retirada parcial alterado');
+const paths = ['apps/web/src/lib/kolo-vivo/conhecimento.ts', 'apps/web/src/lib/kolo-vivo/incorporar.ts', 'apps/web/src/lib/kolo-vivo/retirada-item.test.ts'];
+const t = JSON.parse(readFileSync(out + 'vitest-retirada-parcial-depois.json', 'utf8'));
+const diff = execFileSync('git', ['diff', '--', ...paths], { cwd: raiz }); writeFileSync(out + 'diff-retirada-parcial.patch', diff);
+writeFileSync(out + 'manifesto-retirada-parcial.json', JSON.stringify({ criadoEm: new Date().toISOString(), antesPreservado: true, arquivos: paths.map(path => ({ path, sha256: hash(readFileSync(raiz + path)) })), diffTrackedSha256: hash(diff), testesEspecificos: { total: t.numTotalTests, passaram: t.numPassedTests, falharam: t.numFailedTests }, limite: '10 controles core em memória. Ampla concorrente542/543 eTS2erros externosem integração root; não comprovamprodução/SQL/latência.' }, null, 2));
+process.stdout.write(JSON.stringify({ arquivos: paths.length, especificos: t.numTotalTests, falhas: t.numFailedTests, antesPreservado: true }) + '\n');

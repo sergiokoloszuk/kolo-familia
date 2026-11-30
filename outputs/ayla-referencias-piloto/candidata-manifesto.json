@@ -1,0 +1,28 @@
+{
+  "estado": "rascunho para bancada, não publicado",
+  "baseVersao": 12,
+  "baseSha": "d11c8134f04e8b7a02c9b55bf725deda29776d03565ba28ceee1095b5d25c7a7",
+  "candidataSha": "25d61804f93c6a812eb9f7107fd09b6def03d8a86f4c898a92e0eb487acc6fea",
+  "baseChars": 24261,
+  "candidataChars": 23569,
+  "secoesAlteradas": [
+    3,
+    4,
+    5,
+    8,
+    9,
+    10,
+    11,
+    19,
+    20
+  ],
+  "secoesPreservadas": [
+    7,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ]
+}

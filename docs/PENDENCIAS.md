@@ -72,7 +72,7 @@ PEND-092 → 017 → 098 → 093 → 094 → 095 → 039 → 042 → 097 → 099
 substitui a prioridade atual de segurança nem a análise de produção.
 
 <!-- PENDENCIAS-INDEX:START -->
-Índice completo gerado de 192 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
+Índice completo gerado de 196 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
 
 | ID | Pendência | Prioridade | Estado da ficha |
 |---|---|---|---|
@@ -146,13 +146,13 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-097](#pend-097) | Boas Práticas × BIA: o que cada uma acrescenta, e onde se sobrepõem | P2 | A INVESTIGAR |
 | [PEND-098](#pend-098) | Crenças, evidências e mudança de perspectiva | P1 | A INVESTIGAR |
 | [PEND-099](#pend-099) | Plano Kolo — transformar compreensão em evolução | P2 | A INVESTIGAR |
-| [PEND-100](#pend-100) | Entrada contínua de material no Admin — a BIA sem depender do VS Code | P2 | A INVESTIGAR |
+| [PEND-100](#pend-100) | Entrada contínua de material no Admin — a BIA sem depender do VS Code | P2 | PARCIAL — ARQUITETURA AUDITADA; ENTRADA AUTÔNOMA NÃO ENTREGUE |
 | [PEND-101](#pend-101) | Legislação federal brasileira — primeira etapa das Fontes Vivas | P2 | INVESTIGADA · DECISÃO PENDENTE |
 | [PEND-102](#pend-102) | Whitelist de sites de referência em neurodivergência | P3 | A INVESTIGAR |
 | [PEND-103](#pend-103) | Higiene da fila de pendências | P1 | PARCIAL — índice e guarda de CI testados; reconciliação legada pendente |
 | [PEND-104](#pend-104) | Material da pós — LOCALIZADO, em auditoria, NÃO ATIVO | P1 | MATERIAL LOCALIZADO — EM AUDITORIA / NÃO ATIVO |
 | [PEND-105](#pend-105) | Conhecimento Especializado — uma camada só, e a BIA como mecanismo | P1 | PROPOSTA — AGUARDANDO DECISÃO |
-| [PEND-106](#pend-106) | O rastro do conhecimento não cobre o WhatsApp desde o rollout de 17/08 | P1 | MEDIDA — CORREÇÃO NÃO IMPLEMENTADA |
+| [PEND-106](#pend-106) | O rastro do conhecimento não cobre o WhatsApp desde o rollout de 17/08 | P1 | PARCIAL — CORREÇÃO LOCAL; RUNTIME NÃO COMPROVADO |
 | [PEND-107](#pend-107) | Auditoria da Rotina contra o documento aprovado | P1 | A INVESTIGAR |
 | [PEND-108](#pend-108) | Auditoria do Plano contra o documento aprovado | P1 | A INVESTIGAR |
 | [PEND-109](#pend-109) | Central de Avisos no Admin — Trial · Pós-Trial · Todos | P1 | A INVESTIGAR |
@@ -218,7 +218,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-182](#pend-182) | metadata de ayla_messages apagado por sobrescrita de chave — 3 mecanismos mortos | P1 | EM PRODUCAO — aguardando prova de leitura |
 | [PEND-183](#pend-183) | Plano Estrategico automatico com UMA mensagem — o gate de suficiencia nao exige que a conversa seja SOBRE o problema | P1 | ABERTA — nao corrigir sem decisao de produto |
 | [PEND-184](#pend-184) | O decisor de lacuna do Gate B ficou mudo porque o decisor de turno nao devolveu tema | P1 | CORRIGIDA — aguardando prova em producao |
-| [PEND-185](#pend-185) | O caminho vivo nao emite rastro de conhecimento | P2 | ABERTA |
+| [PEND-185](#pend-185) | O caminho vivo nao emite rastro de conhecimento | P2 | PARCIAL — METADADOS LOCAIS; SEM PROVA EM PRODUÇÃO |
 | [PEND-186](#pend-186) | 21,5% das decisoes de turno sao truncadas no teto de 300 tokens e viram o neutro — em silencio | P0 | CONCLUIDA — PRODUCAO PROVADA, SEM REGRESSAO |
 | [PEND-187](#pend-187) | metadata.lacuna marca a lacuna ESCOLHIDA, nao a pergunta FEITA | P1 | 187A e 187B CONCLUIDAS — PRODUCAO PROVADA |
 | [PEND-188](#pend-188) | Conducao condicional em vez de afirmar opcao universal — Gate F | P2 | ABERTA (desenho, para o Gate F) |
@@ -268,6 +268,10 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-251](#pend-251) | A Ayla presume dado que não tem e orienta antes de perguntar o que decide | P2 | PARCIAL — Core v13.3 candidato; sem prova em produção |
 | [PEND-252](#pend-252) | Oferta de cartões visuais: responder "sim" não abre a montagem | P1 | PARCIAL — mitigado no Core v13.4 (ensina a frase); correção estrutural pendente |
 | [PEND-253](#pend-253) | Canal seguro para a responsável pedir ajustes de comportamento da Ayla | P2 | PARCIAL — guia e formulário publicados; rito sem uso ainda |
+| [PEND-254](#pend-254) | Conversa da Ayla com pós livros Perfil e provas de entrega | P1 | PARCIAL — ENTRADA WEB PUBLICADA; V3/V4 REPROVADAS NA HOMOLOGAÇÃO |
+| [PEND-255](#pend-255) | Revisar alertas de dependências do baseline de novembro | P2 | PENDENTE — ALERTA SEM TRIAGEM DE EXPOSIÇÃO |
+| [PEND-256](#pend-256) | Dashboard de demandas pode enviar texto livre a IA ao carregar | P1 | PENDENTE — CAMINHO CONFIRMADO EM CÓDIGO; RUNTIME NÃO COMPROVADO |
+| [PEND-257](#pend-257) | Verificar procedência e minimização de fixtures legadas declaradas como Perfis de QA | P1 | PENDENTE — DECLARAÇÃO EM TESTE; CONDIÇÕES DE USO NÃO COMPROVADAS |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -3668,6 +3672,61 @@ Bloco: **C · Memória** · Prioridade: **P1** · Estado: **ABERTA**
 Aberta em: 2026-08-08 · Origem: consolidação da PEND-010 +
 `docs/perfil-vivo-fatos-versionados.md`
 
+- **CORREÇÃO C1 LOCAL — 23/11/2026, SEM BAIXA:** hipótese, pergunta e gosto
+  antigo deixam de confirmar interesse apenas por menção recente; retirada
+  explícita é avaliada por interesse/cláusula e membro. Estratégia mencionada
+  sem resultado não aparece como sucesso. “Ainda não tentei” não dispara edição
+  nem celebração; escrita de resultado confere erro e linha retornada com
+  escopo de família/membro e proteção concorrente. Replay 15/15, regressão
+  pertinente 580/580 (102 específicos são subconjunto). Procedência na conversão
+  e persistência, datas por item e fallback de data geral permanecem abertos.
+  [Correção e limites](analises/AYLA-G02-CORRECOES-2026-11-23.md).
+
+- **C2 REPRODUZIDA — 23/11/2026:** seis diagnósticos com actions reais Web,
+  banco em memória e saída de extrator controlada. A transcrição compatível
+  aceita citação só da Ayla; o controle estrito rejeita. A confirmação perde
+  metadados e pode sobrescrever Perfil após erro de leitura retornando sucesso;
+  a janela inicial de 8000 caracteres pode excluir a novidade final. A nova
+  instrução de Karina exige inventário de TODAS as portas Web/WhatsApp e
+  correção estrutural antes de fechar G02, com alvo, origem/natureza/datas,
+  escrita conferida e releitura. Baseline não mede incidência em produção.
+  [Proposta C2](analises/AYLA-G02-C2-PROPOSTA-2026-11-23.md).
+
+- **C2 ESTRUTURAL EM IMPLEMENTAÇÃO LOCAL — 23/11:** envelope no Perfil
+  existente preserva fonte/alvo/natureza/datas, versão, retirada e histórico;
+  o mesmo mutador aplica plano sobre um snapshot/CAS e confere linha retornada.
+  Conversa Web tem nove regressões, incluindo os seis casos e pedido posterior
+  ao provider controlado. Editor tem 14 casos; diário/preferências/cadastro
+  seguem entregas próprias e ainda não compõem um pacote final validado.
+  Novos baselines: nove preferências/leitores, dez onboarding/identidade e
+  seis de citação parcial. Citação curta pode perder “talvez/Ayla disse/ainda
+  não tentei”; a correção precisa conferir a cláusula autorizada. Não fechar
+  G02 pelos nove testes Web. [Ciclo, donos e limites](analises/AYLA-CICLO-C2-HIPOTESES-2026-11-23.md).
+
+- **DIAGNÓSTICO DE ESTADOS EM 23/11/2026, SEM CORREÇÃO:** frente C entregue
+  e revisada pelo integrador; 11 reproduções/controles reexecutados com saída
+  zero. O contrato canônico distingue relato/leitura/hipótese, mas a conversão
+  para `koloVivo` legado elimina procedência, inferência e citação. O encadeamento
+  com aplicador/contexto candidatos locais mostra informação sem esses rótulos.
+  Cinco módulos executados são iguais ao SHA `5003f3c`; dois são candidatas
+  locais anteriores, explicitamente identificadas. Não há prova de incidência
+  operacional. R25 exige separar origem/certeza, atualidade, decisão, execução
+  e resultado até a leitura seguinte, sem transformar sugestão em tentativa
+  ou recomendação recusada em combinado. [Diagnóstico e limites](analises/AYLA-G02-ESTADOS-E-PERDAS-2026-11-23.md).
+
+- **AVANÇO LOCAL EM 23/11/2026 — SEM BAIXA:** a PEND-254 reproduziu perda da
+  marca temporal na comunicação e substituição de lista apesar de operação
+  adicionar. Corrigidos localmente nome curto/fallback do responsável, marcas
+  temporais e adição de listas. Prova no orquestrador real, modelo/extrator
+  controlados e banco em memória: novidade soma ao interesse anterior, aparece
+  no pedido do turno seguinte e não atravessa para a irmã. A falha de leitura
+  antes da incorporação podia substituir o Perfil; guardas locais cancelam
+  planejamento e escrita nesse caso, inclusive no incorporador compartilhado
+  da Web. Não há prova de frequência desse defeito ou correção em produção.
+  Recência por interesse, distinção de ausência versus erro no contexto da
+  resposta, concorrência e correções de identidade ainda precisam de prova.
+  [Investigação e limites](analises/AYLA-M02-MEMORIA-2026-11-23.md).
+
 - **Impacto:** é o que faz a orientação ser *daquela* criança. Sem separar fato,
   relato de terceiro e inferência da IA, tudo vira "a Kolo disse" — e um
   relatório para escola ou médico não pode nascer assim.
@@ -4043,6 +4102,16 @@ Aberta em: 2026-08-08 · Origem: consolidação da PEND-010
 Bloco: **E · Feedback** · Prioridade: **P2** · Estado: **ABERTA**
 Aberta em: 2026-08-08 · Origem: consolidação da PEND-010
 
+- **PREPARAÇÃO G05/G06 — 23/11/2026:** seis provas de componentes executadas e
+  repetidas pelo integrador, sem ativação. Resultado/comentário de Plano,
+  satisfação, utilidade, viabilidade e NPS são contratos distintos. Encontrados
+  sucesso aparente de update sem linha e tipo/rótulo numérico sobre campo TEXT;
+  não corrigidos silenciosamente nesta preparação. Contrato comum da demo e
+  conta assinada preserva aceite, recusa, tentativa e resultado separados.
+  Não criar outra estrutura comercial nem usar Plano vazio como combinado.
+  [Componentes](analises/AYLA-G05-G06-COMBINADOS-FEEDBACK-2026-11-23.md) e
+  [contrato compartilhado](analises/AYLA-CONTRATOS-COMERCIAL-COMBINADOS-FEEDBACK-2026-11-23.md).
+
 - **Impacto:** sem isto, a Ayla recomenda amanhã a mesma coisa que não funcionou
   ontem — e a família percebe antes da gente.
 - **DESEJADO — A DEFINIR COM PRODUTO:** onde a mãe diz "ajudou / não ajudou /
@@ -4056,6 +4125,14 @@ Aberta em: 2026-08-08 · Origem: consolidação da PEND-010
 - **Critério de conclusão:** DESEJADO aprovado, incluindo o caminho de volta
   para a memória da criança.
 - **Agente recomendado:** PROPOR (depois de D)
+
+- **DEFINIÇÃO ADICIONAL EM 23/11/2026, SEM IMPLEMENTAÇÃO:** Karina pediu
+  verificar utilidade e viabilidade, guardar feedback e aprender com falhas.
+  Avaliação opcional de 1 a 5 estrelas é candidata; ocasião e frequência ainda
+  serão fechadas. Nota não é NPS nem prova de resultado. O retorno deve mudar a
+  continuação do caso e alimentar revisão da equipe. Contrato e gate G06 em
+  [referência da conversa](AYLA-REFERENCIA-E-MISSOES-2026-11-23.md).
+  Nenhuma coleta ou escrita de avaliação foi ligada nesta missão.
 
 ---
 
@@ -4819,6 +4896,34 @@ Aberta em: 2026-08-17 · Origem: investigação de onboarding/perfil (Parte E)
 Bloco: **C · Memória** · Prioridade: **P2** · Estado: **ABERTA**
 Aberta em: 2026-08-17 · Origem: investigação de onboarding/perfil (Partes D2/D4)
 
+- **CORREÇÃO LOCAL C1 — 23/11:** menção hipotética/antiga/pergunta não confirma
+  gosto por si; cláusulas e evidência mais recente são avaliadas por interesse.
+  Data geral de Perfil/preferências ainda é fallback legado e não comprova
+  confirmação por item. Essa lacuna e C2 permanecem abertas; sem publicação.
+
+- **LEITOR WEB CORRIGIDO LOCALMENTE — 23/11:** a prova do próximo turno
+  encontrou `gostos` ausente da lista duplicada de campos permitidos na Web.
+  A montagem passou a reutilizar a lista canônica e incluir dados de
+  personalização; o teste agora captura a informação salva no pedido real da
+  rota ao provider controlado. Não prova runtime publicado. Leitores de
+  interesse por item, legado/retirada e material visual seguem integração C2.
+
+- **RECÊNCIA NÃO É CONFIRMAÇÃO — 23/11/2026:** reprodução determinística em
+  módulo igual ao SHA `5003f3c` mostrou menção recente hipotética (“talvez goste
+  de dinossauros; ainda não sei”) promovendo interesse antigo a recente.
+  Controle sem menção mantém o interesse sem confirmação. Somado à data geral
+  que pode renovar a lista inteira, exige preservar natureza e data por item.
+  [G02](analises/AYLA-G02-ESTADOS-E-PERDAS-2026-11-23.md); nenhuma correção ou
+  baixa operacional nesta etapa.
+
+- **RECONCILIAÇÃO EM 23/11/2026:** não foi demonstrada perda de nome/idade de
+  criança com leitura bem-sucedida e alvo inequívoco no motor oficial. Teste
+  novo confere o pedido recebido pelo produtor, incluindo dois filhos. Foram
+  demonstradas outras perdas: filtro genérico descartava nome curto do
+  responsável e marcas de antiguidade sumiam no retrato. Correções locais em
+  PEND-254 não resolvem recência por item, atualização de nome/nascimento por
+  conversa ou limites de idade impossível. Não há baixa operacional.
+
 Ficha única porque as três são pequenas, do mesmo bloco de contexto, e
 provavelmente se resolvem juntas.
 
@@ -5324,7 +5429,115 @@ STATUS: **A INVESTIGAR**
 ### PEND-100
 **Entrada contínua de material no Admin — a BIA sem depender do VS Code**
 Bloco: **H · Governança** · Prioridade: **P2** · **ORDEM DA FRENTE: 10**
-STATUS: **A INVESTIGAR** · Aberta em: 2026-08-18
+STATUS: **PARCIAL — ARQUITETURA AUDITADA; ENTRADA AUTÔNOMA NÃO ENTREGUE** · Aberta em: 2026-08-18
+
+**BIBLIOTECA DE EXPERIÊNCIAS — PREPARAÇÃO CONCEITUAL, 23/11:** a direção
+R27 mantém a Biblioteca como dona do repertório fundamentado e a Ayla como
+condutora com Perfil/memória. Contratos KBC foram lidos somente em seu
+checkout separado; tipos puros/propostas não são consumidores da Ayla nem
+disponibilidade de gerador/canal. Mapa responde nove perguntas e identifica
+costuras de revisão/capacidade/seleção/retomada, sem novo schema, memória,
+recuperador, skill ou experiência implementada. O catálogo atualizado em
+elaboração é dependência explícita; não copiar conhecimento por experiência
+ou usar referência como prova de aprovação/execução. **Não implementar
+Caminhos Vivos nesta etapa.** [Mapa Ayla ↔ Biblioteca](analises/AYLA-BIBLIOTECA-EXPERIENCIAS-MAPA-2026-11-23.md).
+
+**NOVA CONTRAPROVA EDITORIAL/CONTEXTUAL — C2 V3, 23/11:** os 32 pedidos
+reais da bancada foram preservados. No braço v2-r2, mercado-3 recuperou
+BP-SEN-06 (`baf9508c-c5d8-4863-b776-1661f5352909`) e BP-TRA-05
+(`6b4675ac-8221-4d5a-aa15-749b8c83e527`). A primeira declara 4–6 anos e
+sobrecarga, mas sua versão de conversa trata de bebês/exploração oral; a
+segunda é de pós-crise/trauma/processamento de mudanças, diversa da recusa de
+cartões e avaliação de viabilidade relatadas pela mãe. Consistência de
+versão/status entre duas leituras não prova coerência semântica ou aprovação
+humana. As duas chegaram ao pedido; a resposta não reproduziu bebês ou
+hemisférios, portanto falha de seleção/contexto não equivale automaticamente
+a contaminação literal da resposta. Não aplicar blacklist, retirada ou
+quarentena sem a revisão editorial/originais requerida; nenhuma foi aplicada.
+G04 continua reprovado nesse caso e a candidata não pode ser disponibilizada.
+Fontes/pedidos em `outputs/ayla-g03-c2-20261123/v2-r2/simulacoes.json`.
+Revisar transformação da unidade e pertinência por objetivo no mecanismo
+existente, sem segunda biblioteca nem LLM adicional em todo turno.
+
+**CORREÇÃO LOCAL G04 — 23/11, SEM BAIXA:** os três turnos foram reproduzidos
+com candidatas/pontuação preservadas. Ruído lexical, equivalência ambígua e
+preenchimento obrigatório do top-k foram corrigidos no recuperador existente;
+contrastes legítimos continuam passando. C2 seleciona L02+L03, C3 L03, C4
+nenhuma BP forçada. Web/fallback passam relato e pedem somente ativo, inclusive
+no piloto; nenhuma unidade nova foi inserida no banco. As duas consultas
+existentes conferem revisão/status, descartam divergência ou retirada conhecida
+e identificam fallback não conferido. Isso NÃO é recibo de aprovação humana:
+edição/ativação por revisão e ingestão Admin E2E continuam pendentes.
+182 testes de conhecimento, 23 de canais e 49 de consumidores passaram
+localmente; conjuntos têm sobreposição e não devem ser somados.
+[Causa e sete pontos por falha](analises/AYLA-G04-CORRECAO-2026-11-23.md) e
+[integração](analises/AYLA-INTEGRACAO-CORRECOES-2026-11-23.md).
+O bloco seguinte preserva a descoberta anterior à correção, não o estado atual
+da candidata; exposição e comportamento em produção continuam não comprovados.
+
+**AMPLIAÇÃO G04 MERCADO — 23/11:** quatro replays exatos reproduziram compra
+casando compreender, cheio expandindo para cheiro/som, começo de choro como
+início de tarefa e negação reforçando a condição negada. Correção local no
+ranking, sem novo mecanismo/LLM, faz esses casos se absterem e preserva
+contrastes. Revisão central repetiu 77 diretos e 23 testes de canal. Duas
+unidades têm incerteza editorial de público/tempos, distinta do erro contextual.
+[Avaliação anterior à quarentena](analises/AYLA-G01-G04-QUARENTENA-DECISAO-2026-11-23.md)
+expõe seis pontos, quatro skills e onze casos contrafactuais: indisponibilidade
+funciona, mas alternativas dos temas afetados não estão homologadas. Nenhum
+status foi alterado em banco/snapshot ou na nova candidata de simulação.
+
+**PROVENIÊNCIA DA PÓS — 23/11:** etiqueta de fixture por ID “pós — BP derivada”
+não comprova autoria/leitura do original. A bibliografia de BP-TRA-11 registra
+Siegel/Bryson; associação à cobertura da pós e origem bibliográfica foram
+separadas em adendo, preservando pedidos/JSONs anteriores. Não anunciar
+consulta garantida aos originais com base nessa etiqueta; ver PEND-104.
+
+**CONTROLE EDITORIAL G04 — FALHOU EM BANCADA, P1 BLOQUEANTE (23/11):**
+o piloto Web aceita rascunhos e a bancada da rota real confirma o conteúdo no
+pedido ao provider. O padrão Web/produtor experimental WhatsApp os excluem,
+mas revisão independente localizou também aceitação no caminho antigo/fallback
+WhatsApp; este ramo ainda não foi reproduzido comportamentalmente. O desenho
+anterior permitia prévia por rollout; o requisito atual exige aprovação da
+revisão antes de disponibilidade. `ativo` sozinho tampouco demonstra autoria
+da aprovação da versão editada in place. Manter o novo lote fora do banco
+compartilhado, inventariar consumidores e preparar correção mínima/testes
+sem desligar ranking/Perfil do piloto. Estado real do rollout e exposição em
+produção NÃO comprovados; sem incidente P0 presumido e sem alteração funcional.
+[Causa, impacto, gravidade, limites e correção necessária](analises/AYLA-G04-CONSULTA-CANAIS-2026-11-23.md).
+
+**CURADORIA REVISADA G01 — 23/11:** cinco fontes, sete unidades existentes
+referenciadas por ID sem cópia do texto recuperável, matriz de 16 temas e
+oito comparações nas quatro classes. Catálogo de metadados é artefato interno,
+não segunda biblioteca, ingestão automática ou aprovação humana. Quatro novas
+páginas de Cérebro Singular conferidas; candidato de encerramento segue em
+revisão, fora do pacote. [Contribuições por tema/skill](analises/AYLA-G01-CONTRIBUICOES-2026-11-23.md).
+
+**AUDITORIA G01/G04 EM 23/11/2026:** os dez requisitos de expansão pedidos
+pela Karina estão mapeados no
+[relatório de arquitetura](analises/AYLA-BIBLIOTECA-EXPANSAO-2026-11-23.md).
+Uma BP já admite várias skills no modelo/recuperador existente. Admin edita
+BPs e status; Documentos versiona instruções; Curadoria de Skills analisa uma
+demanda curta. Nenhum desses fluxos demonstrou ingestão de livro, comparação
+automática com pós/livros, matriz dinâmica e aprovação de lote com histórico
+completo de revisões. A skill instalada é ferramenta interna de curadoria,
+não integração automática de Admin ou runtime. G00 não encontrou chamada do
+módulo BIA nos caminhos de conversa examinados; rastro ativo e elegibilidade
+de rascunhos no piloto Web precisam de prova. Não criar biblioteca/recuperador
+paralelo sem demonstrar insuficiência do existente.
+
+O caminho histórico `scripts/bia/importar-bia.mjs`, citado abaixo, não foi
+localizado neste checkout nem no original consultado; sua existência atual
+não está comprovada. Não tratar a referência antiga como ferramenta pronta.
+
+**ACEITE AMPLIADO / R24:** fonte original/hash e versões; metadados propostos
+de tema/subtema/público/idade/contexto/skills; comparação com acervo existente;
+classes complementar/redundante/contraditória/revisão especializada; vínculo
+multi-skill sem duplicar; tipo de alegação/evidência; cobertura por tema;
+revisão e aprovação de Karina antes de disponibilidade; recuperação pertinente
+Web/WhatsApp e atualização/substituição/retirada rastreáveis. O E2E obrigatório
+do relatório percorre material novo no Admin, revisão, consulta nos dois
+canais, versão e retirada, com permissões, caches, falhas e latência. Sem esse
+teste e prova operacional, não dar baixa nem declarar entrada autônoma pronta.
 
 - **Problema:** hoje importar conhecimento exige `.docx` local, script e
   desenvolvedor. A Karina não consegue acrescentar material sozinha.
@@ -5337,6 +5550,15 @@ STATUS: **A INVESTIGAR** · Aberta em: 2026-08-18
 - **Dependências:** 093, 095.
 - **CRITÉRIO DE BAIXA:** a Karina importa e publica um material do começo ao
   fim sem desenvolvedor, com revisão humana antes de qualquer chunk ficar ativo.
+
+- **AVANÇO PARCIAL EM 23/11/2026:** criada, validada por `quick_validate.py`
+  e instalada a skill pessoal `ayla-curar-referencias`, com cópia versionável em
+  `docs/skills/ayla-curar-referencias/SKILL.md`. Aplicada como triagem e curadoria
+  parcial de Me Ajuda a Falar e Cérebro Singular; o parecer declara as páginas
+  lidas e os limites do OCR. Isto organiza a entrada por agente, mas não entrega
+  importação autônoma no Admin, ingestão ou publicação do acervo. Critério de
+  baixa permanece aberto. Ver PEND-254 e
+  [parecer](analises/AYLA-CURADORIA-LIVROS-2026-11-23.md).
 
 ---
 
@@ -5432,6 +5654,54 @@ Esta prova de PR não basta para baixar a ficha: conferir a integração em
 **Material da pós — LOCALIZADO, em auditoria, NÃO ATIVO**
 Bloco: **B · Conhecimento** · Prioridade: **P1** · **ORDEM DA FRENTE: 2b**
 STATUS: **MATERIAL LOCALIZADO — EM AUDITORIA / NÃO ATIVO** · Aberta em: 2026-08-19
+
+**LIMITE DE PROVENIÊNCIA RECONCILIADO — 23/11:** a etiqueta de bancada por ID
+“pós — BP derivada” é associação editorial, não prova de que o original foi
+recuperado. BP-TRA-11 tem bibliografia Siegel/Bryson cadastrada; essa informação
+foi mantida, com adendo aos relatórios e JSONs/pedidos preservados. Consulta
+garantida aos materiais originais da pós continua sem comprovação operacional.
+Quarentena proposta de duas outras unidades vem de incoerência na transformação
+editorial/condições, sem atribuir defeito científico a todos os originais.
+Ver PEND-100 e avaliação G01/G04 anterior à retirada; nenhum status aplicado.
+
+**CURADORIA PARALELA REVISADA — 23/11/2026:** matriz de 16 temas e sete
+ponteiros aos recortes existentes organiza pós + três livros sem duplicar
+os originais. A auditoria `docs/auditorias/pos-conhecimento-ab-2026-09-24.md`
+já registrava as adaptações dos quatro recortes, sem retenção/olhar obrigatório
+ou causa única para crise. Preservar esse trabalho; os trechos problemáticos
+dos resumos não foram atribuídos às BPs curadas. Futura importação bruta fica
+impedida até revisão por unidade, localizadores e fontes primárias. Catálogo
+e leitura parcial não comprovam consumo integral ou publicação.
+[G01, cobertura e limites](analises/AYLA-G01-CONTRIBUICOES-2026-11-23.md).
+
+**DIAGNÓSTICO G00 EM 23/11/2026, 09h43 BRT:** o inventário editorial e as BPs
+parciais continuam disponíveis no banco consultado, sem prova do vínculo
+server-side por canal. No SHA declarado pelo health, `carregarBlocoBia` foi
+localizado como implementação e chamadas de teste, sem chamada nos caminhos
+ativos examinados Web/experimental WhatsApp. Não deduzir consumo da pós
+integral pela existência de `bia_chunks` ou pelo nome da flag `pos_trial`
+(comercial). [Matriz G00](analises/AYLA-G00-RASTREABILIDADE-E-LATENCIA-2026-11-23.md).
+Mantidos G01/G04 abertos, incluindo expansão governada em PEND-100.
+
+**PROVA DE BANCADA EM 23/11/2026:** as quatro versões de texto curadas em
+setembro continuam iguais às linhas ativas do snapshot editorial. Duas foram
+incluídas no pedido real ao modelo nos casos de mercado da candidata; as
+outras duas não foram selecionadas nesse corpus. A prova, por ID e conteúdo,
+fica em `outputs/ayla-referencias-piloto/pos-consulta.json`. Isso demonstra
+aproveitamento parcial junto dos recortes dos livros, não consulta integral,
+presença de todas as fontes em toda resposta ou funcionamento atual na Vercel.
+
+**RECONCILIAÇÃO DE 23/11/2026:** a expressão NÃO ATIVO acima se refere ao
+corpus integral, não a todo aproveitamento da pós. A investigação desta
+conversa localizou quatro BPs derivadas ativas no banco editorial consultado
+(comunicação funcional, início/sustentação, mercado e recreio) e critérios
+adaptados no código. Não comprovou consumo integral nem uso efetivo em
+tráfego atual; falta confirmar o vínculo desse banco com o runtime publicado.
+O mapa de 16 temas entregue pelo NotebookLM indica cobertura adicional à dos
+dois resumos locais e deve ser conferido por recorte nas fontes. A skill e a
+referência de 23/11 não ativam material. G01 e G04 da
+[referência](AYLA-REFERENCIA-E-MISSOES-2026-11-23.md) definem a próxima prova;
+nenhuma baixa operacional nesta missão.
 
 > **LOCALIZADO EM 19/08.** Karina entregou `kolo-familia-ia-library(2).md`.
 > Guardado sem uma palavra alterada, com o encoding corrigido, em
@@ -5578,7 +5848,44 @@ STATUS: **PROPOSTA — AGUARDANDO DECISÃO** · Aberta em: 2026-08-19
 ### PEND-106
 **O rastro do conhecimento não cobre o WhatsApp desde o rollout de 17/08**
 Bloco: **H · Governança** · Prioridade: **P1** · **ORDEM DA FRENTE: —**
-STATUS: **MEDIDA — CORREÇÃO NÃO IMPLEMENTADA** · Aberta em: 2026-08-19
+STATUS: **PARCIAL — CORREÇÃO LOCAL; RUNTIME NÃO COMPROVADO** · Aberta em: 2026-08-19
+
+**V4 LOCAL — 23/11:** produtor contabiliza cada geração, tokens conhecidos,
+tempo, uso desconhecido e motivos de regeneração/piso; limpa metadados de
+falas rejeitadas. Sete casos fictícios passam. Mesmo `api_calls.meta` recebe
+o detalhe e `usoCompleto`, sem segundo armazenamento. A revisão identificou
+que `turno_externo` continua agregado, há porta de oferta sem o mesmo meta,
+escritas de auditoria sem recibo e falha total com possível perda do lote.
+Não declarar telemetria operacional integral corrigida nem persistência em
+produção. A ampla02 reprovou com 54 falhas; após correções de mocks/contratos
+estáticos, a ampla03 passou: 4.715 pass/zero fail/sete skip. Isso não resolve
+os limites de durabilidade/propagação identificados nesta ficha.
+[Consolidação e limites](analises/AYLA-INTEGRADA-V4-ENGENHARIA-2026-11-23.md).
+
+**RODADA AGRUPADA — 23/11, SOMENTE BANCADA:** 42 HTTP200 preservados,
+vinte textos finais; inclui regenerações e suplemento de um produtor que o
+teto original da bancada interrompeu. Rastro de fontes no pedido não prova
+uso correto: crise, relato suficiente e mercado-4 v3 selecionaram unidades
+de objetivo diverso. No relato suficiente v3, a fala retornada é piso após
+duas gerações, mas a métrica informa uma chamada/`fronteiraBarrou:false`.
+Não usar essa métrica isolada como linhagem/custo ou prova de produção.
+Capturas reais e limites em [ciclo integrado](analises/AYLA-G03-AGRUPADA-CICLO-INTEGRADO-2026-11-23.md).
+
+**LIMITES RECONFIRMADOS NO A/B C2 V3 — 23/11:** 32 pedidos HTTP200 e
+respostas completas têm rastro local, com código/recuperador/modelo
+identificados. `revisao_conferida=true` significa coerência das leituras,
+não revisão humana do conteúdo: duas unidades selecionadas no mercado-3
+ainda falharam editorial/contextualmente. Inclusão não prova uso adequado,
+origem da pós ou persistência desse rastro no serviço publicado. PEND-100/185
+registram a contraprova e os motivos individuais ainda não observados.
+
+**AVANÇO LOCAL — 23/11/2026, SEM BAIXA OPERACIONAL:** Web/fallback carregam
+motivo de abstenção e revisões/hashes no rastro existente. O experimental
+acrescenta revisão/hash/motivo à métrica da escrita de envio já existente,
+sem outro emissor/consulta de log. Distingue dispensa explícita de conhecimento,
+falta de pertinência, revisão indisponível e falha de consulta. Testes locais
+não demonstram persistência/consumo dessas métricas no runtime publicado nem
+uso semântico da fonte; reconciliar também PEND-185 antes de baixar.
 
 > Achado **fora do escopo** da investigação de 19/08, registrado em vez de
 > corrigido. Ele invalida parcialmente o baseline de PEND-042.
@@ -5679,6 +5986,13 @@ STATUS: **A INVESTIGAR** · Aberta em: 2026-08-19
 **Satisfação no D3 — perguntar, guardar e usar**
 Bloco: **G · Comercial** · Prioridade: **P2** · **ORDEM DA FRENTE: —**
 STATUS: **DEFINIDA — NÃO CONSTRUÍDA** · Aberta em: 2026-08-19
+
+- **CONTRATO CONCILIADO EM PREPARAÇÃO — 23/11/2026:** G06 não liga pesquisa D3
+  ou gatilho comercial. Escala, pergunta, versão, alvo e ocasião precisam ficar
+  explícitos; proposta 1–5, menção 0–5 da demo a confirmar e NPS 0–10 não se
+  convertem automaticamente. Seis testes de componentes não comprovam coleta
+  integrada nem aprendizado com avaliação ruim. Ver PEND-023 e contrato comum
+  da demo/conta assinada; nenhuma tabela, cron ou contato foi criado.
 
 - **Hoje o D3 só demonstra continuidade** (`INTENCAO_DO_DIA[3]`). Não há
   pergunta de satisfação, não há onde guardar a resposta, e nada a lê depois.
@@ -6475,6 +6789,17 @@ STATUS: **AGUARDANDO BRANCH** · Aberta em: 2026-08-20
 **Termos e Privacidade não descrevem a política real de cancelamento e retenção**
 Bloco: **F · Limites** · Prioridade: **P1**
 STATUS: **REDAÇÃO E FLUXOS PREPARADOS LOCALMENTE · VALIDAÇÃO JURÍDICA/PRODUÇÃO PENDENTE** · Aberta em: 2026-08-20
+
+**PROVA PÚBLICA PARCIAL — 23/11, 18:23 BRT:** GETs sem credenciais em
+`/privacidade` e `/termos` retornaram HTTP200 e versão 23/10/2026; Privacidade
+declara melhoria agregada/anonimizada e exclusão de treinamento. A antiga
+anotação “nada publicado” não descreve mais a publicação dessas duas páginas.
+Não foi provado texto/aceite por família, aplicação da 0097, execução dos fluxos,
+retenção real, Storage/backups ou configuração/DPA dos fornecedores. Não dar
+baixa. Auditoria retrospectiva permanece BLOQUEADA antes dos casos reais até
+finalidade/acesso/desidentificação/retenção aplicáveis comprovados.
+[Inventário/proposta](analises/AYLA-AUDITORIA-RETROSPECTIVA-PLANO-2026-11-23.md)
+e [metadados públicos](../outputs/ayla-retrospectiva-20261123/politicas-publicas.json).
 
 - **O QUE OS DOCUMENTOS DIZEM HOJE — VI NO CÓDIGO.** Termos §7
   (`app/(public)/termos/page.tsx`) diz apenas que o usuário poderá solicitar o
@@ -7979,6 +8304,13 @@ sem prova.
 Bloco: **B · Ayla** · Prioridade: **P1**
 STATUS: **ABERTA** · Aberta em: 2026-09-05
 
+**RECONCILIAÇÃO LOCAL EM 23/11/2026:** o código atual aguarda o contexto e
+passa `ctx.idadeFoco` ao recuperador. A investigação da PEND-254 também
+comprovou nome/idade/Perfil do alvo no pedido ao produtor, com dois filhos,
+por execução em banco de memória. O relato abaixo é o baseline histórico;
+não descreve sozinho o código atual. Falta a prova operacional de idade e
+faixa no serviço publicado e nos demais caminhos para baixar esta ficha.
+
 **PROVEI POR EXECUÇÃO (05/09).** Três chamadores de `recuperarBoasPraticas`:
 
 | chamador | passa `idade`? |
@@ -8621,7 +8953,42 @@ sairia do escopo desta missao; fica como PEND-185.
 ### PEND-185
 **O caminho vivo nao emite rastro de conhecimento**
 Bloco: **B · Ayla** · Prioridade: **P2**
-STATUS: **ABERTA** · Aberta em: 2026-09-10
+STATUS: **PARCIAL — METADADOS LOCAIS; SEM PROVA EM PRODUÇÃO** · Aberta em: 2026-09-10
+
+**G04 V4 — CORREÇÃO LOCAL, 23/11:** 105/105 dirigidos, incluindo 27 novos.
+Cinco replays de três cenários inadequados agora abstêm (`sem_pertinencia`),
+sem completar com outra fonte fraca; quatro positivos preservados. Ranking
+existente corrige raízes vazias, indicação versus corpo, sujeito e etapa,
+com motivos por campo capturados na bancada. Não houve edição/quarentena de
+fonte, novo RAG ou query. Scores são reproduções locais, não telemetria
+histórica. Originais/aprovação editorial, trilha persistente e aplicação na
+fala continuam pendentes; não baixar por testes ou por vazio.
+[Fontes, causas e contraprovas](analises/AYLA-G04-CORRECAO-INTEGRADA-V4-2026-11-23.md).
+
+**CONTRAPROVA AGRUPADA — 23/11:** a nova rodada preserva candidatas,
+selecionadas, versões/textos enviados e retorno final; não captura score ou
+justificativa individual suficiente para atribuir os falsos positivos a uma
+palavra/peso. Fontes de recreio/quietude/empatia com pares foram selecionadas
+em casos de fila sem indicação correspondente. Ausência desses trechos na
+fala não aprova a seleção. Não houve nova instrumentação do runtime, edição
+das fontes, quarentena ou publicação. A divergência entre gerações HTTP e
+métrica/piso também está registrada em PEND-106/254. [Revisão das fontes](analises/AYLA-G04-AGRUPADA-REVISAO-B-2026-11-23.md).
+
+**AVANÇO LOCAL EM 23/11/2026:** metadados de revisão/hash e motivo do vazio
+acompanham a métrica do experimental e a escrita existente de envio. Não foi
+criada segunda biblioteca ou coleta de texto familiar. PEND-106 registra o
+contrato e os limites; produção e consumidores analíticos ainda precisam ser
+comprovados, portanto a ficha permanece aberta.
+
+**LIMITE OBSERVADO NA BANCADA C2 V3 — 23/11:** o primeiro braço estável
+preserva IDs candidatos devolvidos pelas consultas, unidades selecionadas,
+conteúdo no pedido, revisão/hash e motivo agregado de vazio. Não registra
+score, elegibilidade e justificativa individual de cada descarte. Esses
+motivos por unidade não podem ser inventados retrospectivamente. Três turnos
+de mercado abstiveram por pertinência e um dispensou conhecimento; ausência
+de BP no pedido não prova que todos consultaram. Sem nova instrumentação do
+caminho quente nesta consolidação; rastreabilidade completa G04 e prova de
+produção continuam pendentes. Evidência em `outputs/ayla-g03-c2-20261123/v1/simulacoes.json`.
 
 Achado durante a PEND-184. `montarRastro`/`registrarRastroConhecimento` sao
 chamados em `orchestrator.ts` (Legacy) e `ia/context.ts` (web). O caminho
@@ -9402,6 +9769,37 @@ recuperacao, e o `null` do rastro passando a ser legivel sem consultar
 **O canal de 99% do aprendizado usa o extrator fraco — migracao para o extrator unificado**
 Bloco: **B · Ayla** · Prioridade: **P1**
 STATUS: **PARCIAL — flags de sombra e escrita global ligadas; efeito e qualidade não auditados** · Aberta em: 2026-09-10
+
+**CORREÇÃO C1 NÃO ENCERRA C2 — 23/11:** o leitor de interesses/resultados e a
+escrita do feedback de rotina receberam correções locais (PEND-018). Isso não
+preserva automaticamente procedência, inferido e citação que a conversão para
+legado elimina. Escritores/leitores Web e WhatsApp devem ser reconciliados na
+proposta C2; não se cria outro store nem se presume confirmação por data geral.
+
+**TRANSPORTE C2 LOCAL — 23/11:** `extrairAtualizacoes` agora transporta o
+mesmo fato canônico em `koloVivo.fato`; Web e diário passam por confirmação
+referenciada e mutador único. Isso não migra automaticamente o orquestrador
+WhatsApp, que ainda precisa ser rastreado/corrigido onde reconstitui cinco
+campos legados e grava por outro aplicador. Guardas de citação também precisam
+preservar qualificadores fora do fragmento citado. Sem baixa desta ficha ou
+prova de runtime por flags globais.
+
+**QUALIDADE DOS ESTADOS — INVESTIGADA EM 23/11, SEM CORREÇÃO:** flags ligadas
+não provam preservação da natureza do fato. A resposta controlada do extrator
+passou por guardas reais e conversão para legado: procedência/inferido/citação
+se perdem antes dos aplicadores. A guarda de âncora literal também não mede
+certeza semântica (“talvez” não é confirmação). Onze provas locais da frente C
+revisadas/reexecutadas pelo integrador; modelo controlado, sem rede, sem prova
+de incidência em produção. [G02](analises/AYLA-G02-ESTADOS-E-PERDAS-2026-11-23.md).
+
+**AVANÇO LOCAL EM 23/11/2026:** prova com escritor unificado ligado em família
+fictícia reproduziu adição de interesse e releitura na resposta seguinte, com
+irmã preservada. Corrigida a perda de itens de lista em operação adicionar.
+Também reproduzida a substituição de Perfil quando uma leitura retorna erro:
+guardas cancelam a escrita na fotografia inicial e na releitura do aplicador.
+Os cinco testes de fluxo e de falha das guardas passaram em banco em memória;
+extração e geração são controladas. Não prova acerto semântico do extrator
+real, Postgres, concorrência ou publicação. Ver PEND-018/PEND-254.
 
 **RECONCILIAÇÃO 04/10/2026.** O health público sem cache serviu
 `9bf4975dd621db6fd01607eb318425a0d670023a` em `main/production` e
@@ -10583,6 +10981,29 @@ contrato do provider sem depender da mensagem variável de um erro externo.
 Bloco: **B · Ayla** · Prioridade: **P1**
 STATUS: **SEGUNDA CORREÇÃO PRONTA PARA PROVA REAL — aceite de produção pendente** · Aberta em: 2026-09-25
 
+**ROTEAMENTO CONFIRMADO PARCIALMENTE — 23/11, 10h57 BRT:** GET de metadados
+da instância Z-API consultada confirmou conexão e callbacks para o webhook
+Vercel, cujo health declarou SHA `5003f3c`. Fonte/parser/after/processInbound/
+rastro estão mapeados por hash; não é captura de invocação nem comprovação
+das variáveis server-side. ACK do webhook e trabalho pós-primeira bolha não
+substituem primeira útil/última entrega; a métrica completa continua ausente.
+Nenhum envio de teste ou modificação de produção foi realizado. Ver adendo do
+[G00](analises/AYLA-G00-RASTREABILIDADE-E-LATENCIA-2026-11-23.md).
+
+**COLETA SOMENTE LEITURA G00 EM 23/11/2026, 09h43 BRT:** em sete dias,
+WhatsApp tem 51 registros, 48 com tempo até primeira aceitação pelo provedor:
+P50 13.638 ms, P95 18.265 ms, três sem medida, sete SHAs. Só SHA `5003f3c`:
+18 registros, 17 medidos, P50 13.062 ms, P95 17.537 ms. Em 30 dias: 229
+registros, 207 medidos, P50 14.064 ms, P95 21.717 ms, 22 sem medida. Não é
+prova de primeira resposta útil/no aparelho nem da última bolha entregue;
+tempo pós-primeira resposta não foi somado como entrega completa. O vínculo
+do banco consultado com as funções de cada canal continua sem comprovação.
+O agregado mistura tipos de turno/SHAs e não fecha aceite de clique, regressão
+ou SLO estável. Web tem apenas geração do provider (7 dias n=22, P50 6.816 ms,
+P95 13.338 ms); não usar como TTFT/ponta a ponta. Metodologia, falhas e
+limitações na [matriz G00](analises/AYLA-G00-RASTREABILIDADE-E-LATENCIA-2026-11-23.md).
+Produção não foi alterada; esta coleta não encerra a PEND-215.
+
 **INTERVENÇÃO ESPECÍFICA DA ROTINA (30/09/2026, produção `b24eb93`).** O turno real da Manu
 mediu 19,794 s, dos quais 2,868 s foram na prontidão e 4,659 s no condutor. Nos
 desfechos em que o porteiro já decidiu uma única pergunta (`falta_escopo` ou
@@ -11515,7 +11936,619 @@ guardar (ou exportar) a conversa do simulador.
 
 ---
 
-**Proximo ID livre: PEND-254. *(PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+### PEND-254
+**Conversa da Ayla com pós livros Perfil e provas de entrega**
+Bloco: **B · Ayla / Conhecimento** · Prioridade: **P1**
+STATUS: **PARCIAL — ENTRADA WEB PUBLICADA; V3/V4 REPROVADAS NA HOMOLOGAÇÃO** · Aberta em: 2026-11-23
+
+**COMPARAÇÃO INTEGRADA DO PACOTE05 — 26/11, SEM NOVA PUBLICAÇÃO:** Core v3
+e v4 executados com os mesmos perfis fictícios, corpus, código funcional e
+modelo. São30 textos finais,62HTTP200 (15decisores+16produtores por braço),
+incluindo duas gerações descartadas: v3/crise-fila-1 e v4/mercado4-2.
+Contabilizados471.630tokens e150notas internas das cinco capacidades;
+essas notas não são satisfação de famílias. As duas candidatas receberam o
+veredito **FALHOU na homologação integrada**: inferências além dos relatos, condução inicial com
+obrigações antes de compreender a cena e seleção de três unidades inadequadas
+em quatro turnos. Fontes presentes não provam aplicação fiel; nenhuma unidade
+foi promovida ou retirada editorialmente nesta rodada.
+
+Sofia chega ao modelo com cinco anos declarados, precisão aproximada e DOB
+nulo; o recuperador recebe só `anosExatos=null` e exclui candidatas com faixa
+antes do ranking. `acervo_vazio` não comprova ausência temática; v3/Lili3
+também tem `skills:[]`/`sem_skill`. Não fabricar nascimento nem retirar a
+proteção etária como atalho. Dois falsos positivos clínicos sobre espera
+cotidiana geraram as regenerações; preservar os controles clínicos positivos.
+Os32 pedidos produtores mantêm contexto e as18 continuações recebem a
+resposta anterior correta. Isso **não prova persistência**: Lili aparece pelo
+relato/histórico, não por gravação no Perfil; três tabelas inalteradas e envio0
+são controles delimitados, sem prova de retomada entre sessões.
+
+Checks05 permanecem4762pass/0fail/7skip, tipos/lint/build0,15avisoslint;
+veredito técnico local PASSOU COM RESSALVAS, sem compensar a falha semântica.
+O único recorte publicado continua PR166/merge`8a18707`, reconfirmado nos dois
+domínios às07h41 BRT26/11; sem Core novo, migração, biblioteca ou WhatsApp
+publicados. Cliente público compilado aponta para a origem Supabase documentada;
+isso não fecha o banco server-side de cada invocação. G00 BLOQUEADO;
+G01/G02/G07/G09/G10 PARCIAIS; G03/G04 FALHOU na candidata; G05/G06 PREPARAÇÃO;
+G08 PRÉVIA DISPONÍVEL, sem aprovação automática. **0/11gates encerrados.**
+PEND-254 permanece PARCIAL, sem novos IDs ou baixa.
+
+[Integração, evidências e quadro completo](analises/AYLA-COMPARACAO-INTEGRADA-PACOTE05-2026-11-26.md) ·
+[B: fontes](../outputs/ayla-integrada-v4-20261123/b/avaliacao-fontes-comparacao05.md) ·
+[C: contexto](../outputs/ayla-integrada-v4-20261123/c/validacao-contexto-comparacao05.md) ·
+[D:30diálogos](../outputs/ayla-integrada-v4-20261123/d/dialogos-completos-comparacao05.md) ·
+[D:150notas e pareceres](../outputs/ayla-integrada-v4-20261123/d/avaliacao-semantica-comparacao05.md).
+
+**ATUALIZAÇÃO OPERACIONAL — 25/11,23h28 BRT:** PR166 isolado, head111a534,
+revisado por agente independente e integração central; CI/build/Vercel
+aprovados, oito arquivos conferidos e merge normal sem bypass. MergeSHA
+`8a18707de242ca877842bf102b7dba08e47d1eaa` confirmado nos DOIS domínios por
+health200/main/production/db.ok às23h27. Publicado só alvo e confirmação da
+entrada Web, sem Core/WA/migração/ingestão/landing/checkout/Stripe. Prova
+autenticada de ação e retomada ainda pendente; duas escritas não atômicas e
+chave de retry restrita à instância são limitações. Não equivale a G02 fechado.
+Recorte:61/61afetados,tipo/lint/build0; CI remoto posterior aprovado.
+Pacote integrado05, SEPARADO:4769total/4762pass/0fail/7skip,0errosnão tratados;
+tipo/lint/build0,15avisoslint,hashes imutáveis.125casosRAG incluídos no total.
+Provider externo e fixture declaradaQA fora da ampla05; quarentena segue257.
+Console oficial Hostinger autenticado na VPS Família; PostgreSQL15.8/banco
+postgres e tabelas identificados por metadados. Colunas de procedência/índice
+ausentes nesse banco; NENHUM DDL ou registro familiar alterado. DDL/helperC2
+não estão no PR166. Ainda falta vincular proxy/banco a cada invocação dos canais.
+ProvaIA:2HTTP200 com fonte pós integral, em fixture sintética; N1porcanal,
+Core12 no motorWA, não candidata4. Ambas as respostas FALHOU na homologação
+semântica integral; nenhum livro testado. Textos/notas completos preservados.
+0/11gates encerrados. Próximas provas:smoke autenticado fictício, C2/migração,
+comparação integrada, pertinência/uso e latência por canal. Autorização de
+publicação não foi convertida em aprovação editorial ou de gates.
+[Ciclo, evidências, matriz Web×WA e quadro completo](analises/AYLA-CICLO-PUBLICACAO-ENTRADA-2026-11-25.md).
+
+**RECONFIRMAÇÃO — 26/11, 07h41 BRT:** os dois domínios novamente retornaram
+HTTP200, `main`/`production`, `db.ok=true` e merge
+`8a18707de242ca877842bf102b7dba08e47d1eaa`. Coleta preservada em
+`outputs/ayla-integrada-v4-20261123/root/health-publico-20261126-pos-pr166-03.json`.
+Somente reconfirmação do deploy do recorte; smoke autenticado continua
+pendente, candidata integrada não homologada e nenhum gate encerrado.
+
+Os registros abaixo são anteriores a essa atualização; não descrevem a nova
+publicação como se ainda não tivesse ocorrido.
+
+**PUBLICAÇÃO INCREMENTAL AUTORIZADA — 25/11:** Karina permite publicar e
+validar em produção, relatando ausência de uso atual. Não foi auditada a
+atividade de famílias para comprovar essa premissa. Não usar autorização
+como aprovação de gates ou conteúdo editorial. Recorte preparado em
+checkout isolado da `main`: correção de alvo/primeira mensagem/retry da Web,
+sem migração, Core novo ou ingestão. Baselines 11 falhas iniciais + falhas
+posteriores do formulário/chamador preservados; revisão independente e
+27/27 sintéticos centrais. Typecheck04 passou; checks próprios do recorte
+isolado em andamento. Nenhuma publicação confirmada neste registro.
+
+**LEITURAS ATUAIS — 25/11:** health dos dois domínios respondeu200/SHA
+`5003f3c`/main/production às20h50 BRT; esse GET também executa consultas
+server-side no Stripe/DB, sem cobrança. VercelUI confirmou projeto, deploy
+ativo e publicação por pushmain. URL do banco efetivo por invocação ainda
+não vinculada. GETlimit0 no banco configurado da investigação rejeitou
+`identidade_proveniencia` nas2tabelas com400/42703; não publicar o pacote
+C2 integral sem resolver/verificar DDL. GET editorial dos7IDs:4unidades
+da pós ativas e hashes de conversa iguais ao catálogo;3IDs de recortes dos
+livros ausentes nessa leitura. Isso não comprova ausência total dos livros
+ou uso das unidades na fala. Nenhum status editorial foi promovido, nenhum
+DDL aplicado e nenhum registro de família retornado pelas sondas de schema.
+Evidências: `outputs/ayla-publicacao-20261125/` e
+`outputs/ayla-web-entrada-20261125/c/manifesto.json`. G00–G10 abertos.
+
+**AVALIAÇÃO V5 — 25/11, SEM ALTERAÇÃO FUNCIONAL:** três pareceres isolados
+(conhecimento, memória e experiência), revisão central e navegação desktop
+parcial do HTML. Direção **PASSOU COM RESSALVAS**; implementação literal dos
+anexos **FALHOU**. Decisões incorporadas: Web primeiro, vários ativos/um
+prioritário por criança, Olhares completos/guia opcional, Perfil sem
+conferência item a item, quantidade variável e Evolução livre. Inspeção de
+código identifica primeira mensagem sem conferência do insert, entrada com
+primeiro membro por padrão, updates assíncronos/resultado sem recibo completo
+e retomada por último plano incompatível com escolha plural. São riscos
+por leitura nesta rodada, não novas reproduções ou falhas produtivas
+comprovadas. Próximo recorte: reproduzir/corrigir alvo/recibo na entrada Web,
+depois percurso fundamentado com gravação/retomada; não criar memória/RAG
+paralelos nem executar os 12 prompts. Conferência atual: 670 fontes e 278
+arquivos de verificação idênticos ao freeze03; suíte funcional não repetida.
+HEAD/origin/main/SHA remoto conferidos em `5003f3c`; isso não renova prova de
+runtime. Nenhuma migração, fonte, envio, configuração ou publicação aplicada;
+landing/comercial intactos; 0/11 gates integrais encerrados.
+[Avaliação, bloqueios, fases e quadro G00–G10](analises/AYLA-V5-AVALIACAO-INTEGRADA-2026-11-25.md).
+
+**ENCAMINHAMENTO CONHECIMENTO × SKILLS — 25/11, DOCUMENTAL:** conferidos
+catálogo local (duas sínteses da pós, três livros, sete ponteiros) e plano
+KBC disponível, que ainda registra livros não localizados/mapa de gates a
+receber. Reconciliar fonte/unidade/revisão/localizador/estado antes de
+afirmar consumo conjunto; não é afirmação sobre todo trabalho da outra
+conversa. Piloto proposto: transição/início de tarefa, comunicação e
+sobrecarga de quem cuida. Curadoria/revisão editorial, coerência das skills
+e consulta→pedido→fala final nos dois canais são provas separadas. Não
+copiar livros para cada skill nem criar outro recuperador; preparo fora do
+turno e seleção limitada, com P50/P95 a medir. Nenhum teste/modelo ou nova
+validação de produção nesta conferência; os onze gates continuam abertos.
+[Sequência, candidatos e critérios](analises/AYLA-REVISAO-COORDENADA-INTEGRACAO-2026-11-23.md#8-encaminhamento-de-25112026--conhecimento-skills-e-piloto-de-integração).
+
+**RODADA TÉCNICA V4 E REVISÃO COORDENADA V10 — 23/11:** H02 local corrige
+atribuição antes do retorno Oficial/por ID interno no Legacy e mutação de
+histórico memoizado; prova de dois turnos da orquestração com banco/modelo
+controlados, irmã intacta, recibo/releitura e negativos: 28/28. Custo adicional
+três leituras + N updates, sem prova de latência real. Guardas: 334/334 com
+42 novos; cotidianos antes reprovados passam, contrastes clínicos mantidos.
+Ranking: 105/105, cinco seleções inadequadas abstêm. Métricas: sete casos
+contam gerações/tokens conhecidos/regeneração/piso; durabilidade operacional
+integral continua pendente, conforme PEND-106.
+
+**CONSOLIDAÇÃO03 — PASSOU COM RESSALVAS NO ESCOPO LOCAL, 22:33 BRT:**
+4.722 testes em 264 arquivos: **4.715 passaram, zero falhas, sete pulados**,
+zero pendentes/erros não tratados. Build/typecheck/lint exit0; lint zero erros
+e 15 avisos (dois em arquivo agora incluído no escopo). Fontes/testes
+imutáveis nas quatro etapas. SHA fontes `654137…35403`; verificação
+`670133…cf4da`. Sete skips e duas exclusões de arquivo são explícitos, não
+prova de execução dos testes live ou da fixture QA excluída.
+
+As 54 falhas02 foram classificadas e preservadas: 51 por mocks de debounce
+sem controle/export da guarda; três contratos estáticos obsoletos. Partial
+mock usa guarda real e ID persistido do SUT: 135/135 afetados e mesmas
+51 identidades agora verdes. Três contratos estáticos + sete métricas:
+61/61; nova ampla03 confirma o conjunto. Não mudou código funcional para
+mascarar mocks. Linhagem02→03: só comentário nas fontes e treze testes;
+escopo contra candidata anterior e isolamento comercial conferidos.
+
+Dois healths públicos HTTP200 às 22:26:58 BRT reconfirmam SHA `5003f3c` e
+flags expostas. Não comprovam execução por canal, banco/instruções por
+invocação ou latência útil/completa; G00 continua BLOQUEADO. Nenhuma mudança
+funcional nova comprovada em produção. Evidências finais e limites no
+[relatório V4](analises/AYLA-INTEGRADA-V4-ENGENHARIA-2026-11-23.md).
+
+**CONSOLIDAÇÃO02 FALHOU:** 4.722 testes, 4.661 passaram, 54 falharam, sete
+pulados; zero erros não tratados. Excluídos explicitamente provider externo
+e fixture declarada QA real (PEND-257). Build e tipos passaram com hashes
+imutáveis; lint passou com 13 avisos. Pacote funcional SHA `8109eb…84a20`.
+Pacote01/REDs/interrupções preservados; TS2339 corrigido só no tipo do teste.
+As três falhas estáticas correspondem a contratos antigos de extração de
+envelope, update por ID externo e contagem fixa de uma geração; os novos
+contratos e métricas passaram em 61/61 dirigidos. Corrigida também uma
+âncora frágil de tempo que não era a falha original. Em dois casos runtime,
+reproduziu-se mock sem controle/export da guarda; partial mock com guarda
+real passou. Os demais casos ainda exigem execução, sem presumir sucesso.
+Não executar nova comparação como se G07 tivesse passado.
+[Relatório técnico e versões](analises/AYLA-INTEGRADA-V4-ENGENHARIA-2026-11-23.md).
+
+**REVISÃO COORDENADA — DOCUMENTAL, SEM NOVO MOTOR:** R33/R34 ampliam a régua
+com mecanismos comunicativos e Inteligência de Descoberta. A informação nova
+deve mudar a ajuda quando pertinente. Encontrados conflitos por porta entre
+coleta flexível, uma pergunta, cotas e receitas; não atribuir tudo ao Core.
+Candidate/Run são propostas na fotografia KBC e Presentation não foi
+verificado no recorte, sem declarar inexistência global. Contratos exigem
+reconciliação antes de código compartilhado. Dez diálogos A–J são autorais,
+fictícios, com notas e segunda revisão central mais crítica, não respostas
+da candidata nem fontes originais consultadas. Não editar Biblioteca/Web ou
+implementar Caminhos Vivos. [Diagnóstico, matriz, gates e dependências](analises/AYLA-REVISAO-COORDENADA-INTEGRACAO-2026-11-23.md).
+
+**ESTADO ATUAL:** 0/11 gates encerrados; G00 bloqueado, G07 com checks locais03
+aprovados e latência/provas operacionais pendentes, G08 da próxima candidata
+pendente, G09 bloqueado. Nenhuma mudança
+funcional nova comprovada em produção. Auditoria histórica segue apenas
+proposta; a inspeção de código encontrou declaração/trecho de fixtures QA,
+registrada na PEND-257, sem abrir banco de conversas ou reutilizar esse
+material nos novos testes sintéticos. A afirmação antiga de nenhuma leitura
+de Perfil refere-se à coleta de casos no banco; não certifica a origem de
+todo fixture presente no repositório.
+
+**MISSÃO V9 — R28–R32, 23/11:** regra-mor de qualidade passa a ser Traduzir,
+Conectar, Encantar, Provocar e Valorizar; toda nova simulação traz notas
+internas 1–5 justificadas e critérios críticos, sem média que compense erro.
+Referência fictícia Lili avaliada editorialmente em 5/4/5/4/5; não são notas
+da candidata nem de famílias reais. Memória deve permitir lembrar conquistas
+pertinentes com fonte/data/membro/contexto/apoios, sem fabricar domínio,
+rebater sofrimento ou exigir elogio. Repertório continua com a Biblioteca;
+condução/personalização com Ayla. Sem nova skill/RAG/memória/Caminhos Vivos.
+[Direção, régua e ajuste dos gates](analises/AYLA-DIRECAO-DE-QUALIDADE-E-GATES-2026-11-23.md).
+
+**AUDITORIA HISTÓRICA — PROPOSTA, NÃO EXECUTADA:** inventário de schema,
+governança e Admin pronto; universo de mais de 400 famílias informado pela
+Karina, contagem/cobertura real não aferidas. Proposta inicial 40 episódios
+(30 demanda + 10 dirigidos) com dez dimensões e separação as-of/futuro;
+condições de uso/privacidade ainda impedem seleção/leitura de casos. Nenhuma
+conversa/Perfil/áudio real foi acessado, exportado, enviado a modelo ou alterado.
+Termos/Privacidade públicos confirmados; não equivalem a autorização por caso.
+O carregador do dashboard pode enviar temas livres a IA na renderização:
+PEND-256 registra achado, sem invocação/correção. Simulações fictícias seguem
+independentes dessa barreira. [Inventário e controles](analises/AYLA-AUDITORIA-RETROSPECTIVA-PLANO-2026-11-23.md).
+Nenhum G00–G10 encerrado; candidata continua FALHOU, publicação bloqueada.
+
+**RESULTADO AGRUPADO CONSOLIDADO — 23/11:** vinte textos finais/42 HTTP200
+de r2/v3, sem reexecutar as nove respostas preservadas quando a bancada
+interrompeu o último produtor. Suplemento reutilizou decisão/histórico e
+conferiu o pedido antes da API; processo separado não mede latência contínua.
+**Candidata FALHOU na aprovação integral:** mercado-2 agrupa investigação, mas
+mercado-4 ainda orienta antes das lacunas; após resposta há atribuição de
+local do choro não relatado; no relato suficiente as guardas regeneram e
+entregam piso clínico inadequado em lugar do apoio à fila. G04 mantém fontes
+contextualmente inadequadas. Nenhuma correção silenciosa dos detectores ou
+quarentena aplicada. 668 fontes/273 arquivos de verificação íntegros; checks
+amplos anteriores não foram reexecutados nem confundidos com produção.
+Mapa R27/documentação PASSOU COM RESSALVAS como proposta, não integração.
+Nenhum gate encerrado; G08 pode revisar prévia sem autorizar publicação.
+[Ciclo integrado e evidências](analises/AYLA-G03-AGRUPADA-CICLO-INTEGRADO-2026-11-23.md).
+
+**INTEGRAÇÃO DE EXPERIÊNCIAS — R27, SEM IMPLEMENTAÇÃO:** mapa conceitual
+preparado para contexto suficiente, possibilidades fundamentadas, capacidades
+reais, consulta pertinente, seleção múltipla, procedência, não repetição e
+retomada. Reflexão/coconstrução transversais, sem etapa/clique obrigatório.
+Os contratos KBC e de memória foram auditados somente leitura; aguarda-se
+catálogo atualizado da Biblioteca. Seleção não vira fato do Perfil, aceite
+ou tentativa por inferência. Nenhum Caminho Vivo/contrato compartilhado ou
+integração funcional criado. G02/G03/G04/G07/G08 continuam em paralelo.
+
+**PACOTE AGRUPADO EM SIMULAÇÃO:** a candidata é Core v3 **mais** formato
+WhatsApp candidato **mais** bloco de lacuna candidato. A revisão comprovou
+proibições de pergunta única posteriores ao Core; somente removê-las do Core
+seria contraditório. Hooks exatos só na bancada, fontes do app intactas.
+Validação offline passou nos dez contextos, sem rede; scripts/corpus/versões
+foram congelados antes das 40 chamadas máximas autorizadas para comparação.
+Envelope/mini/seleção determinística e escritores não foram alterados; não
+alegar persistência completa de lacunas agrupadas. Resultado real ainda em
+execução. [Preparação e limites](analises/AYLA-G03-AGRUPADA-PREPARACAO-2026-11-23.md).
+
+**NOVA DIREÇÃO G03/G08 — INVESTIGAÇÃO AGRUPADA, 23/11:** Karina corrigiu a
+experiência: acolhimento/coleta breves, contexto conhecido antes da pergunta,
+lacunas relevantes agrupadas, resposta conjunta no formato suportado e
+objetivo explicado uma vez. Após a resposta, compreensão desenvolvida e
+estratégia prioritária, sem reiniciar automaticamente coleta ou impor várias
+obrigações. Crise atual recebe apoio imediato; contexto suficiente não exige
+questionário. R26 incorporado à referência/SPEC. Core v3 é arquivo candidato
+separado: somente §§4/8/17, baseline r2 preservada; regra “uma pergunta por
+vez” retirada da candidata. Novas simulações focadas/controles em preparação,
+sem alteração do app/condução ativa/publicação. Fonte app fefa…420bd7 e 273
+arquivos de verificação anteriores foram reconferidos íntegros; checks
+anteriores não são apresentados como nova execução. Áudio/canal e rubrica
+têm revisão independente. [Candidata local](documentos-ayla/core-conversa-referencias-CANDIDATO-v3-2026-11-23.md).
+
+**ESTADO ATUAL DO CICLO C2:** nenhum dos onze gates encerrado. G00 segue
+BLOQUEADO. C2 V3 congelada passou nos checks locais: 4.648 testes, zero
+falhas, sete pulados; TSC/lint/build e retestes Web/WA aprovados. A/B v1/v2-r2
+concluído com 32 HTTP200 e 16 respostas integrais, mesma fonte/corpus/fixtures.
+**Candidata FALHOU na aprovação integral:** mercado-2/4 ainda sobrecarregam
+a execução; mercado-3 recuperou duas unidades editorial/contextualmente
+inadequadas. G02 conserva portas legadas não cobertas e migração não aplicada.
+Quarentena continua apenas proposta. Revisão de Karina G08 pendente; produção
+não alterada. [Conversas completas e pareceres](../outputs/ayla-g03-c2-20261123/SIMULACOES.md)
+e [quadro técnico atualizado](analises/AYLA-G07-C2-CONSOLIDACAO-2026-11-23.md).
+
+**VALIDAÇÃO CONSOLIDADA C2 — 23/11, EM ANDAMENTO:** V1 congelada em 667
+fontes (`0103e064…60ab7`) reprovou: 4.648 casos, 4.630 passaram, 11 falhas,
+sete pulados; build revelou `node:crypto` no grafo cliente. V2 congelada em
+668 fontes (`0cc9ab89…85a08`), mais manifesto de testes/configuração/migração.
+Retestes específicos 102/102, C 45/45 e D 20/20 são rodadas sobrepostas,
+não substituem a ampla V2. TSC V2 passou; lint V2 reproduziu erro preexistente
+do componente agora incluído. Ampla/build em andamento; A/B ainda retido.
+Inventário final distingue portas corrigidas de experimentos/transições/ETL
+e demais legados que continuam abertos. Ensaios SQL isolados: 8/8 identidade
+e 2/2 ordens com 0098, sem migração/OTP/produção. Não há baixa ou aprovação
+de G02/G07. [Relatório consolidado e evidências](analises/AYLA-G07-C2-CONSOLIDACAO-2026-11-23.md).
+
+**ATUALIZAÇÃO V3 — 19:05 UTC, SOMENTE LOCAL:** V2 terminou reprovada em seis
+casos/um erro de lint; TSC/build passaram. Baseline preservado. V3 congelada
+em 668 fontes (`fefa1a98…420bd7`) e 273 arquivos de verificação: 4.655 casos,
+4.648 passaram, zero falhas e os mesmos sete pulados. TSC/build/lint de
+modificados passaram, este com 13 avisos. Retestes 17/17 Web, 8/8 confirmação
+e 2/2 adaptador WA passaram. Hashes antes/depois iguais. Liberação formal
+apenas para prévia sintética v1/v2-r2; escritores legados não exercitados
+continuam no inventário e impedem fechar G02/G07. Dois GETs públicos às
+19:07 UTC confirmaram SHA `5003f3c`, sem candidata publicada ou migração
+aplicada. G08/revisão de Karina e publicação permanecem separados.
+
+**COMPARAÇÃO INTEGRADA CONCLUÍDA — 23/11:** modelo `gpt-5.6-luna`
+identificado nos 32 pedidos/retornos; oito respostas por braço e seis
+transições reais em cada um. Pareceres independentes de conversa/fontes e
+coordenador preservados. R2 melhora a comunicação sem cobrança e o respeito
+à recusa, mas mantém bloqueios de carga e seleção; não declarar ganho global
+nem aprovar por média. Entraram recortes de `Me Ajuda a Falar` e `Cérebro
+Singular`; o `Manual neurodivergência` não foi observado nesse corpus, e a
+consulta integral/primária à pós não foi comprovada. Nenhum writer,
+combinado, estrela ou lembrete real foi executado. Diferenças de tempo em n8
+não garantem latência de produção. [Comparativo](../outputs/ayla-g03-c2-20261123/COMPARATIVO.md).
+
+**INTEGRIDADE — RODADA ATUAL, SOMENTE LOCAL:** oito invariantes de identidade,
+precisão, autoria, confiança, recibo, datas, correção/exclusão e isolamento
+adotadas como critérios de aceitação; ainda não comprovadas em todos os
+escritores. Diário novo com RAW/atestado de captura: 48 testes específicos;
+preferências/história/lúdico: 47 específicos, com retirada parcial conservando
+origem/data. Contraprova no pedido real revelou interesse retirado no resumo
+de grupo; projetor central corrigido pelo helper canônico. Conversa Web não
+recria Perfil removido por repetir fila aprovada; proposta/confirmador rejeitam
+citação explicitamente de outro membro. Datas gerais deixaram de confirmar
+interesses legados; atualização textual não muda data da fonte. Baselines e
+retestes preservados separadamente. Não somar subconjuntos nem chamar isso de
+regressão final. Onboarding/migração aditiva continuam locais em andamento;
+escritores Web remanescentes e identidade WhatsApp em diagnóstico. Legado sem
+prova permanece desconhecido. Originais FOC-04/SEN-05 não localizados nas
+leituras autorizadas: nenhuma quarentena aplicada ou fidelidade primária
+declarada. [Adendo editorial](analises/AYLA-G01-G04-ORIGINAIS-ADENDO-2026-11-23.md).
+Nenhuma publicação, aplicação de migração ou baixa operacional.
+
+**CICLO DE CORREÇÕES REPRODUZIDAS — 23/11:** B entregou pertinência/abstenção e
+consistência de revisão; C entregou estados de interesse, resultado desconhecido
+e escrita conferida; principal revisou diffs e integrou chamadores/rastro/DNA.
+23/23 controles de canal, 49/49 consumidores e typecheck central passaram.
+Regressão ampla/build e comparação Core v1/v2 seguem com evidências separadas.
+Original da landing/demo foi apenas lido: sobreposição em bibliotecas comuns
+identificada e sinalizada, sem merge entre checkouts ou UI editada. Contratos
+G05/G06 conciliados em documento, sem nova estrutura comercial. Nenhum gate
+foi encerrado ou mudança publicada; G00 permanece BLOQUEADO. Próxima fase
+liberada apenas para bancada sintética, não publicação.
+[Integração e distribuição](analises/AYLA-INTEGRACAO-CORRECOES-2026-11-23.md).
+
+**REGRESSÃO DO PACOTE CONGELADO C1/G04:** 4413 casos, 4406 passaram, zero
+falhas, sete ignorados; provider externo excluído por PEND-214 e não alterado.
+Typecheck sem incremental, lint dos 26 TS modificados (zero erros/11 avisos)
+e build webpack final (108 páginas) passaram. Hash do diff antes/depois do
+build igual: `2f1354bf8bf26e14608e098ff6a21ec947e0f39e76a025c37c68f1e0f3228b9c`.
+Manifesto em `outputs/ayla-g04-canais-corrigidos-20261123/integracao-verificada.json`.
+Três falhas da rodada ampla anterior foram preservadas e corrigidas; não
+foram ignoradas para obter verde. A/B v1/v2 usa esse pacote; correções C2
+posteriores exigem outro ciclo e repetição dos casos integrados afetados.
+Nada disso encerra G07 ou demonstra primeira resposta útil/completa real.
+
+**PRIORIDADE ESTRUTURAL C2:** nova instrução de Karina mantém isolamento de
+landing/demo/checkout/Stripe e exige reproduzir antes de corrigir TODAS as
+portas de memória. Origem não pode ser aceita do navegador nem confundida com
+interpretação da Ayla; hipótese, sugestão, tentativa e resultado permanecem
+distintos. Inventário independente B e baseline/proposta C em andamento,
+sem editar o pacote durante o A/B e sem nova biblioteca de fatos paralela.
+
+**A/B CONCLUÍDO E NÃO APROVADO:** v1 e v2 tiveram oito respostas por braço,
+32 chamadas HTTP200 e históricos próprios encadeados; integridade foi repetida
+contra as 651 fontes arquivadas, não contra C2 posterior. Revisão independente
+reprovou v2 em fila/atribuição de intenção e fontes de mercado. Nova v2-r2 está
+preparada com os mesmos casos, sem nova execução antes da integração C2/G04.
+Diálogos completos em `outputs/ayla-g03-carga-20261123/SIMULACOES.md`; não
+confundir prévia com aprovação G08 ou prova do caminho Web de instruções.
+
+**WEB ALÉM DA CONVERSA — EM ANDAMENTO:** editor, diário, preferências,
+onboarding/identidade e leitores receberam escopos exclusivos. Dez casos
+de cadastro reproduziram perda de JSON, erro engolido, filho errado e data
+de nascimento fabricada a partir de faixa. Metadata de identidade na mesma
+linha canônica foi escolhida para proposta/migração local aditiva; nenhum SQL
+aplicado. Não afirmar atomicidade de duas tabelas nem precisão do legado.
+Origem RAW de diário antigo continua desconhecida; recibo de novas gravações
+precisa distingui-la antes de permitir extração como fala familiar.
+[Estado consolidado, produção e próximos passos](analises/AYLA-CICLO-C2-HIPOTESES-2026-11-23.md).
+
+Karina consolidou o pedido de conversa desenvolvida e natural, um tema por vez,
+personalização e atualização do Perfil, referências pertinentes, continuidade
+nos materiais e feedback registrado. Pediu documento de referência, missões com
+gates até prova em produção sem piora de latência e simulação nesta conversa
+para revisar o estilo antes de ativar a mudança.
+
+**ENTREGUE NESTA MISSÃO:** [referência com R01–R25 e M00–M10](AYLA-REFERENCIA-E-MISSOES-2026-11-23.md),
+[SPEC](specs/ayla-conversa-referencias-SPEC.md), skill pessoal de curadoria
+validada e instalada e [parecer parcial dos livros](analises/AYLA-CURADORIA-LIVROS-2026-11-23.md).
+Incluída a revisão contextual dos interesses e a distinção entre desafio novo,
+continuação recente e retomada antiga. A checagem considera a última novidade
+daquele tema, não a última conversa, e só pergunta se a atualização melhorar a
+ajuda. Pergunta sem resposta não renova dado nem provoca insistência.
+Critérios por tipo de informação, limites de repetição e persistência
+serão provadas no G02. Os novos PDFs são fotografias de trechos com cortes e OCR defeituoso; não há
+certificação de leitura integral ou publicação dos três livros.
+
+**PROVA ATUAL:** health público em 23/11 às 07:35 UTC confirmou produção
+`main` SHA `5003f3cd12ae59bbd1ce8ecfc2259f7c8e830d5b`.
+Este é o baseline, não deploy desta frente. Há alterações funcionais locais e
+um rascunho do Core baseado na versão ativa, com seções protegidas preservadas.
+Nenhuma ativação de Core, escrita no acervo, envio ou publicação foi realizada.
+G00–G10 continuam abertos no conjunto; há evidências locais parciais.
+
+**CICLO PARALELO APROVADO — 23/11:** quatro vagas reais: principal A/integração,
+subagentes B(curadoria), C(memória) e D(simulações), com arquivos exclusivos.
+Antes disso havia alternância na sessão, não agentes. Entregas B e C tiveram
+caminhos/hashes/diffs/dependências revisados; integrador reexecutou catálogo
+e 11 provas C com saída zero. Não houve conflito ou mudança do diff funcional.
+Vaga C liberada para E(Combinados/feedback). B fez revisão independente de G04;
+D prepara duas conversas encadeadas. [Propriedade de arquivos e revisão](analises/AYLA-EXECUCAO-PARALELA-2026-11-23.md).
+
+**FALHAS QUE IMPEDEM ACEITE:** G02 reproduz hipótese renovando interesse,
+procedência achatada e resultado desconhecido/atribuído à Ayla rotulado como
+êxito. G04 reproduz rascunho elegível no piloto Web; código do ramo antigo
+WhatsApp também aceita, ainda sem prova comportamental. Controle editorial P1
+bloqueia disponibilizar o lote. Testes diagnósticos verdes não aprovam esses
+controles. Nenhum gate foi encerrado por arquivos ou testes locais.
+
+**ADENDO DE PRODUÇÃO — 23/11, 10h57 BRT:** instância Z-API consultada conectada,
+callbacks configurados para `kolo-familia-web.vercel.app/api/ayla/webhook` e
+health do destino confirma SHA `5003f3c`. Isso amplia G00, mas não comprova
+banco/env/instruções efetivos por chamada, associação do número empresarial
+ou latência completa. Produção não alterada; G00 continua BLOQUEADO.
+
+**G00 — INVESTIGAÇÃO SOMENTE LEITURA, 23/11/2026 ÀS 09h43 BRT:** veredito
+formal **BLOQUEADO**, sem conclusão do gate. Dois healths confirmam SHA
+`5003f3c`/main/production e flags; bundle público aponta host do banco do
+cliente. Inventário editorial, registros técnicos e fontes Git com 32 hashes
+foram preservados. Faltam vínculo server-side banco/configuração/instruções
+por canal, destino configurado do webhook e primeira útil/completa atual.
+O painel não pôde ser usado por interrupção de Computer Use ao não verificar
+URL com confiança; não houve mudança e as demais fontes usadas foram GETs
+autorizados. Não substituir prova de runtime por configuração local.
+[Matriz Web × WhatsApp, medições e evidências](analises/AYLA-G00-RASTREABILIDADE-E-LATENCIA-2026-11-23.md).
+
+Quatro reproduções com funções do SHA declarado e dados fictícios confirmam
+filtro que recusa nome curto, perda da marca de antiguidade na comunicação,
+adição de interesse que substitui o anterior e recência global para a lista.
+São diagnósticos, não incidência medida nem correção publicada; implementação
+permanece na M02. O diff funcional local foi preservado nesta investigação.
+
+**R24 — EXPANSÃO CONTÍNUA / PEND-100:** incluída em G01/G04 a auditoria dos
+dez requisitos do acervo, com fluxo preferencial Admin, revisão de Karina,
+unidade multi-skill e atualização/retirada versionadas. Reutilizar a recuperação
+existente. Skill é ferramenta interna em uso; entrada autônoma só conclui com
+E2E do novo material até consulta nos dois canais e retirada, sem perda de rastro.
+[O que existe e o que falta](analises/AYLA-BIBLIOTECA-EXPANSAO-2026-11-23.md).
+G01/G04 seguem no planejamento/curadoria independente, sem dar G00 por fechado.
+Instrução vigente: **não alterar produção neste G00 nem publicar a nova conversa
+antes da revisão das simulações pela Karina e dos gates necessários**.
+
+**AVANÇO DE BANCADA E MEMÓRIA:** sete casos com modelo real e Perfis fictícios,
+incluindo crise, prevenção, retorno frustrado, comunicação, brincadeira e
+autocrítica. Rastro do pedido prova recortes pertinentes dos três livros e
+aproveitamento de duas unidades da pós. Seis casos de seleção/rejeição do
+pacote editorial passaram sem rede; rascunhos não entram no produto por padrão.
+M02a corrige perdas comprovadas de nome do responsável, temporalidade e listas;
+M02c impede escrita sobre uma leitura indisponível nas portas examinadas.
+Ainda faltam recência por item e provas completas de escrita, canais, artefatos,
+feedback, latência e operação em produção. Prévia preserva o texto do modelo
+em `outputs/ayla-referencias-piloto/SIMULACOES.md`; não fecha G08 sem Karina.
+
+**VALIDAÇÃO LOCAL:** regressão final com 4.343 testes passados, sete pulados e
+zero falhas; o arquivo de provider (dependente de rede) foi separado e seus
+19 testes passaram no reteste autorizado. `tsc --noEmit`, build webpack de
+produção com configuração fictícia e índice de pendências passaram. A bancada
+pareada tem seis casos e duas chamadas de modelo por turno em ambos os ramos;
+não estima P95 nem fecha equivalência de latência. O auditor heurístico de
+brincadeiras conta tópicos de orientação como opções e sinalizou três numa
+resposta com uma brincadeira desenvolvida; manter esse limite explícito na
+revisão, sem tratar o alerta isolado como veredito semântico. Evidências e
+gates abertos em `outputs/ayla-referencias-piloto/VALIDACAO.md`.
+
+**ADENDO DA KARINA — COMBINADOS:** acrescentado R23 para área reencontrável no
+app, com acordo aceito por filho, observação, resultado, ajuste e pausa. Lidas
+e conferidas as oito páginas do Caderno de Pistas. A proposta aproveita partes
+de planos e acompanhamento sem religar a entrega suspensa de Plano no WhatsApp
+(PEND-217). Está desenhada, não implementada; integra M02/M05/M06 e os gates
+correspondentes. Ver [parecer e percurso](analises/AYLA-CADERNO-DE-PISTAS-E-COMBINADOS-2026-11-23.md).
+
+**ESCOPO E ACOMPANHAMENTO CONFIRMADOS EM 23/11/2026:** Karina aprovou incluir
+Combinados com a Ayla na missão e pediu execução passo a passo, com status de
+todos os gates em cada atualização de andamento. O quadro G00–G10 está na
+seção 11 da referência v4. G00 é o próximo a fechar: faltam comprovar vínculo
+do banco com o runtime publicado e completar a régua por canal. Avanços locais
+em outros gates não dispensam essa prova nem autorizam chamar produção de pronta.
+
+**REGRA DE FECHAMENTO SOLICITADA EM 23/11/2026:** ao final de cada gate,
+informar veredito, o que está confirmado em produção com prova e limites,
+o que existe só localmente, o que falta e o próximo gate, junto do quadro
+G00–G10. Gate preparatório não exige publicar para ser relatado: explicitar
+quando nenhuma mudança nova foi publicada. Não passar uma dependência como
+fechada sem cumprir seus critérios. Avançar os passos já autorizados sem
+pedir aprovação repetida, preservando a revisão humana G08 antes da ativação.
+
+**CRITÉRIO DE CONCLUSÃO:** gates G00–G10 da referência comprovados por escopo,
+revisão da Karina registrada, oito portões do repositório atendidos e versão
+ativa conferida, com leitura de fonte, memória, materiais e espera percebida
+provadas nos canais reais por identidade interna autorizada. Documentação e
+skill sozinhas não dão baixa.
+
+**RELAÇÕES:** PEND-004, PEND-018, PEND-023, PEND-098, PEND-100, PEND-104,
+PEND-106, PEND-110, PEND-145, PEND-185, PEND-215, PEND-218, PEND-225,
+PEND-250, PEND-251 e PEND-252. Reconciliar trabalho das frentes existentes
+antes de editar os mesmos mecanismos.
+
+Relatórios locais e limites: [baseline](analises/AYLA-M00-BASELINE-2026-11-23.md),
+[memória](analises/AYLA-M02-MEMORIA-2026-11-23.md) e
+[curadoria](analises/AYLA-CURADORIA-LIVROS-2026-11-23.md). Nenhuma pendência foi
+encerrada apenas por teste local.
+
+---
+
+### PEND-255
+**Revisar alertas de dependências do baseline de novembro**
+Bloco: **H · Governança / Segurança** · Prioridade: **P2**
+STATUS: **PENDENTE — ALERTA SEM TRIAGEM DE EXPOSIÇÃO** · Aberta em: 2026-11-23
+
+Durante preparação do ambiente da PEND-254, `npm@10 ci --ignore-scripts`
+instalou 810 pacotes e reportou 49 alertas (1 baixo, 27 moderados, 19 altos,
+2 críticos) no lockfile do SHA `5003f3c`. Não houve `audit fix`, mudança de
+dependências ou confirmação de vulnerabilidade explorável em produção. O
+resumo do instalador não identifica sozinho pacote, dependência transitiva,
+uso em build/runtime ou caminho exposto.
+
+**CRITÉRIO DE CONCLUSÃO:** relatório de auditoria reproduzível e triagem de
+exposição por alerta relevante, correção ou justificativa registrada, testes
+e prova de publicação quando uma alteração funcional for necessária. Achado
+fora do escopo da conversa; tratar em missão própria.
+
+---
+
+### PEND-256
+**Dashboard de demandas pode enviar texto livre a IA ao carregar**
+Bloco: **H · Governança / Privacidade** · Prioridade: **P1**
+STATUS: **PENDENTE — CAMINHO CONFIRMADO EM CÓDIGO; RUNTIME NÃO COMPROVADO** · Aberta em: 2026-11-23
+
+Inventário prévio da auditoria retrospectiva, checkout `5003f3c` com candidata
+local preservada: `(app)/dashboards/comportamento/page.tsx:60–68` renderiza
+`AnalisePlanos`; `analise-planos.tsx:12` chama `analisarPlanos` antes de
+apresentar agregados. `lib/analytics/plano-analise.ts:39,61–89` lê últimos 300
+planos, filtra internas e envia os primeiros 200 caracteres de cada `tema`
+a Anthropic. Não há desidentificação prévia nesse corpo. Tema pode conter
+informação pessoal; truncamento e instrução de não citar nomes no resumo não
+anonimizam a entrada. `isAdmin` limita a lista individual, não a chamada.
+
+Nenhuma tela/loader foi aberto ou executado nesta missão; não se afirma envio
+ocorrido, exposição ativa, ausência global de contratos ou ilicitude do uso
+atual. O caminho não pode ser usado como simples leitura agregada para esta
+auditoria enquanto suas condições não forem verificadas. A investigação não
+autoriza alterar a frente comercial ou desligar o recurso.
+
+**PRÓXIMA AÇÃO:** conferir implantação/consumidores, finalidade e contratos,
+isolar obtenção de agregados de nova inferência externa, propor minimização
+e controles de acesso/erro sem mudar produção. Reconciliar com dono do Admin.
+
+**CRITÉRIO DE CONCLUSÃO:** decisão documentada sobre finalidade/acesso/operador;
+teste negativo com texto identificável, teste de navegação sem envio indevido
+e positivo do recurso permitido; confirmação de publicação e prova operacional
+se houver correção funcional. Não baixar apenas por sanitizador ou teste local.
+
+**RELAÇÕES:** PEND-122, PEND-244 e PEND-254.
+[Inventário/proposta](analises/AYLA-AUDITORIA-RETROSPECTIVA-PLANO-2026-11-23.md).
+
+---
+
+### PEND-257
+**Verificar procedência e minimização de fixtures legadas declaradas como Perfis de QA**
+Bloco: **H · Governança / Privacidade** · Prioridade: **P1**
+STATUS: **PENDENTE — DECLARAÇÃO EM TESTE; CONDIÇÕES DE USO NÃO COMPROVADAS** · Aberta em: 2026-11-23
+
+Durante investigação de testes do produtor, a leitura inicial de
+`apps/web/src/lib/ayla/experimental-contexto.test.ts` revelou cabeçalho que
+declara cópia de Perfis de QA e fixtures associadas. A inspeção foi interrompida
+para fins de reutilização; não se conferiram as famílias de origem, a
+autorização, a desidentificação ou a correspondência com registros reais.
+Não reproduzir nomes, atributos ou relatos nesta ficha/novo corpus.
+
+Inspeções técnicas posteriores localizaram comentários apresentados como
+casos históricos reais em `lib/ayla/lote-inbound.ts` e
+`lib/ayla/membro-vazamento.test.ts` (sob `apps/web/src`). Também não devem
+ser reutilizados como corpus autorizado ou prova de incidência. A leitura
+de código encontrou esses trechos; não equivale à abertura de conversas no
+banco. Conferir necessidade/procedência na mesma revisão, sem transcrever
+o conteúdo pessoal ou apagar silenciosamente o histórico técnico. As
+asserções estáticas sobre código não são reconstrução daqueles episódios.
+
+O arquivo não foi alterado, apagado ou usado como entrada de novas chamadas
+de bancada a provedores de geração nesta rodada. Ficou excluído da nova
+regressão ampla até verificação; testes novos
+de H02, guardas e telemetria usam dados explicitamente fictícios. Relatórios
+novos da regressão omitem títulos, diffs, console e conteúdo de erros, mantendo
+somente contagens/localizações técnicas. Relatórios dirigidos novos com
+rótulos herdados foram redigidos com hashes antes/depois e declaração explícita,
+sem sobrescrever a bancada sintética congelada anterior.
+
+**PRÓXIMA AÇÃO:** responsável por privacidade/QA verifica origem, necessidade,
+permissões, destinos e retenção de fixtures/relatórios. Propor substituição
+sintética que preserve os mecanismos dos defeitos e teste equivalência, sem
+usar a investigação para consultar famílias ou apagar evidências silenciosamente.
+Não é conclusão sobre todos os testes ou sobre incidente em produção.
+
+**CRITÉRIO DE CONCLUSÃO:** procedência/uso documentados ou substituição
+minimizada aprovada, revisão de derivados/relatórios, contraprovas de regressão
+e registro de restrições; dados reais não se tornam anônimos por trocar nome.
+
+**RELAÇÕES:** PEND-122 e PEND-254. Nenhum dado de família foi alterado.
+
+---
+
+**Proximo ID livre: PEND-258. *(PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.

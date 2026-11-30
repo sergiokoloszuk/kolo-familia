@@ -1,0 +1,127 @@
+[
+  {
+    "id": "ecdd1438-6c81-4b0f-84c6-e87f8ac00101",
+    "titulo": "Poucas palavras: responder à comunicação e oferecer modelos sem exigir fala",
+    "status": "rascunho",
+    "versao_conversa": "Quando a criança fala poucas palavras, o objetivo é ampliar possibilidades de se expressar sem desvalorizar o que já comunica. Responda ao pedido ou recusa que entendeu, mesmo que venha por gesto, objeto ou outra modalidade. Ofereça um modelo curto relacionado à ação que ela escolheu, sem exigir repetição nem tornar fala ou olhar condição de acesso. Acompanhe as palavras e formas que já estão no Perfil. Se o pedido é ajudar a falar mais, explique como o modelo de linguagem entra numa brincadeira ou situação concreta. CAA não é recurso reservado ao fracasso de tentativas de fala; necessidades e recursos são avaliados com profissional habilitado.",
+    "quando_usar": "Quando a família pede ajuda com poucas palavras ou para ampliar a fala, ou precisa tornar a comunicação mais acessível. Não confundir poucas palavras com falta de compreensão, de pensamento ou de intenção.",
+    "erros_comuns": [
+      "reter água, comida, brinquedo ou continuação de atividade até conseguir som ou contato visual",
+      "conduzir a mão da criança para selecionar uma resposta em seu lugar",
+      "tratar apontar, imitar ou olhar como pré-requisitos universais de acesso à comunicação",
+      "pedir confirmação de palavras ou meios de comunicação que o Perfil já descreve",
+      "prometer quantidade de palavras ou prazo de evolução"
+    ],
+    "passos_praticos": [
+      "Localize no Perfil como a criança pede, recusa e participa e use esse ponto de partida.",
+      "Acompanhe uma ação escolhida pela criança e dê um modelo curto e natural, sem pedir que repita para obter resposta. Se ela disser água, o adulto pode responder quer água e atender; numa bola rolando, bola vai liga a fala à ação.",
+      "Em uma brincadeira, mostre uma rodada completa, a fala do adulto e uma reação divertida à participação da criança.",
+      "Se a família quer preparar atendimento, organize exemplos de comunicação e o contexto em que ocorreram, sem formular diagnóstico."
+    ],
+    "atividades_praticas": [],
+    "crencas_adulto": "Se a família explicitamente disser que um gesto não vale ou que a comunicação só conta com palavras, explorar com respeito essa ideia; não atribuí-la a quem apenas deseja ouvir mais palavras.",
+    "skills_relacionadas": ["comunicacao", "imitacao"],
+    "tags": ["comunicacao", "palavras", "fala", "caa", "ref_l02"],
+    "peso_relevancia": 1,
+    "faixa_etaria_min": 0,
+    "faixa_etaria_max": 12,
+    "texto_original": "Paráfrase editorial do capítulo de CAA de Me Ajuda a Falar, PDF 73, página impressa 105, com limites de escopo e conferência complementar da ASHA. Não é transcrição nem homologação do livro inteiro.",
+    "curadoria": {
+      "unidade": "L02 C01",
+      "estado": "aprovado_para_teste",
+      "fonte": "REF L02",
+      "sha256": "937ff113f00b1628b57329529f9b38944c3f79c34c348347323d50e27442664b",
+      "paginas_pdf": [73],
+      "paginas_impressas": [105],
+      "conferencia_visual": "2026-11-23",
+      "fonte_complementar": "https://www.asha.org/practice-portal/professional-issues/augmentative-and-alternative-communication/",
+      "adaptacao": "Exemplos e organização para orientação parental são da Kolo; não representam prescrição de sistema de CAA.",
+      "positivo": "Família pede ajuda para ampliar palavras; Perfil já informa palavras e gestos.",
+      "negativo": "Pedido sobre um ferimento urgente não deve ser desviado para treino de comunicação.",
+      "destinos": ["conversa", "preparacao_para_atendimento"],
+      "nao_publicado": true
+    }
+  },
+  {
+    "id": "ecdd1438-6c81-4b0f-84c6-e87f8ac00301",
+    "titulo": "Ao brincar para ajudar a comunicação, observar a escolha antes de narrar ou acrescentar",
+    "status": "rascunho",
+    "versao_conversa": "Antes de acrescentar fala ou pedido numa brincadeira, observe a ação e o interesse que a criança escolheu. Faça um comentário curto ligado ao que ela está fazendo, sem deslocar o foco para o objeto do adulto. Ajuste a aproximação e a quantidade de fala à resposta observável; se ela se afasta, pare e reveja a proposta. Sair da brincadeira não prova falha da mãe, desinteresse social ou falta de uma habilidade. Quando a mãe diz que tentou narrar e não ajudou, explore a cena e uma mudança possível, sem transformar a conversa em avaliação de sua capacidade. A fala breve é um apoio adaptável, não uma regra numérica para todas as crianças.",
+    "quando_usar": "Quando a família quer brincar para apoiar comunicação, relata que a criança saiu da brincadeira ou que narrar e propor atividades não funcionou. Consultar os interesses recentes, a comunicação e o que já foi tentado antes de perguntar.",
+    "erros_comuns": [
+      "tocar no rosto para direcionar olhar ou tirar o brinquedo da criança para obter atenção",
+      "narrar um objeto diferente daquele em que a criança está envolvida",
+      "atribuir intenção ou nível de desenvolvimento só porque ela saiu da atividade",
+      "aplicar duração fixa ou encerrar antes de uma recusa apenas para manter controle",
+      "tratar um percentual do livro como evidência de eficácia não conferida"
+    ],
+    "passos_praticos": [
+      "Use um interesse atual disponível no contexto sem abrir uma coleta nova se já foi informado.",
+      "Observe o que ela faz com o objeto e entre com uma ação simples compatível, sem pegar seu objeto ou direcionar seu corpo.",
+      "Ligue uma fala curta à ação e responda à participação possível; não provoque frustração para obter resposta.",
+      "Se a proposta não engajar, descreva uma variável a rever ou pergunte o detalhe da cena que ainda falta, sem afirmar a causa."
+    ],
+    "atividades_praticas": [],
+    "crencas_adulto": null,
+    "skills_relacionadas": ["comunicacao", "imitacao", "socializacao"],
+    "tags": ["brincar", "comunicacao", "interesses", "ref_l03"],
+    "peso_relevancia": 1,
+    "faixa_etaria_min": 0,
+    "faixa_etaria_max": 12,
+    "texto_original": "Paráfrase editorial de Cérebro Singular, PDF 9 (impresso 41) e PDF 27–29 (impressos 61–63). A lista iniciada na página fotografada 28 é de O QUE NÃO FAZER, contexto indispensável para não inverter o sentido da página 29. Percentual da página 41 e escada numérica de palavras da página 61 não foram incorporados.",
+    "curadoria": {
+      "unidade": "L03 C01 e C02",
+      "estado": "aprovado_para_teste",
+      "fonte": "REF L03",
+      "sha256": "ee8b220b5f142a3a57cc403b6370815f7965b7ffbec34da7818e1997a2cbf367",
+      "paginas_pdf": [9,27,28,29],
+      "paginas_impressas": [41,61,62,63],
+      "conferencia_visual": "2026-11-23",
+      "fonte_complementar": "https://www.nice.org.uk/guidance/cg170/chapter/Recommendations",
+      "adaptacao": "Orientação parental da Kolo; não aplica a sequência terapêutica de dez passos da fonte.",
+      "positivo": "Pedido de brincadeira ou relato de que a criança saiu durante a narração do adulto.",
+      "negativo": "Pessoa adulta pede apoio de organização no trabalho, sem contexto de brincadeira infantil.",
+      "destinos": ["conversa", "brincadeira"],
+      "nao_publicado": true
+    }
+  },
+  {
+    "id": "ecdd1438-6c81-4b0f-84c6-e87f8ac00102",
+    "titulo": "Cuidador exausto ou autocrítico: reconhecer a necessidade e escolher uma ação possível",
+    "status": "rascunho",
+    "versao_conversa": "Quando quem cuida relata exaustão ou diz que não sabe fazer direito, acolha a experiência que foi dita e ajude a localizar uma necessidade ou um ajuste possível. Autocompaixão pode ser apresentada como cuidado ativo, sem transformar dificuldade em defeito pessoal. Não presuma diagnóstico da pessoa, trauma ou crença que ela não relatou. Uma proposta pequena cabe melhor que uma lista de mudanças quando a pessoa está sobrecarregada.",
+    "quando_usar": "Quando o adulto relata exaustão, frustração ou autocrítica, ou afirma que precisa acertar tudo antes de descansar. Usar a fala efetiva, sem presumir uma crença ou diagnóstico pela situação da criança.",
+    "erros_comuns": [
+      "presumir que o cuidador é neurodivergente ou que precisa de psicoterapia a partir de uma frase",
+      "prometer que autocompaixão vai resolver o comportamento da criança",
+      "transformar o descanso em tarefa de desempenho ou sugerir uma lista grande a quem está exausto",
+      "garantir que a pessoa fez tudo certo sem conhecer a situação"
+    ],
+    "passos_praticos": [
+      "Acolha a frustração ou cobrança que foi relatada, sem elogio automático.",
+      "Quando a crença está explícita, explore como essa regra pesa na rotina e ofereça um olhar que inclua as necessidades do adulto.",
+      "Escolha com a pessoa uma ação pequena de cuidado ou pedido de apoio compatível com os recursos disponíveis, sem condicionar o descanso a acertar uma atividade."
+    ],
+    "atividades_praticas": [],
+    "crencas_adulto": "Somente se a pessoa disser algo equivalente a precisar acertar tudo ou terminar todas as tarefas para merecer descanso, explorar essa regra com cuidado. Não atribuir essa crença a todo cuidador cansado.",
+    "skills_relacionadas": ["meu_bem_estar"],
+    "tags": ["ref_l01"],
+    "peso_relevancia": 1,
+    "faixa_etaria_min": 0,
+    "faixa_etaria_max": 120,
+    "curadoria": {
+      "unidade": "L01 C01",
+      "estado": "aprovado_para_teste",
+      "fonte": "REF L01",
+      "sha256": "4961e6f13ce5522843ad0102f3fd4cf6383810162e14c71b93c2c826b140e79e",
+      "paginas_pdf": [6,8],
+      "paginas_impressas": [17,19],
+      "conferencia_visual": "2026-11-23; PDF 6–8, recortes pertinentes legíveis; há corte nas bordas de partes da página 6 que não foram incorporadas",
+      "adaptacao": "Adaptação editorial ao cuidador; não pressupõe que a mãe seja neurodivergente e não transfere exercícios clínicos do adulto para a criança.",
+      "positivo": "Adulto relata frustração e a regra explícita de só poder descansar depois de acertar tudo.",
+      "negativo": "Não usar a autocompaixão do adulto como explicação da causa do atraso de fala da criança.",
+      "destinos": ["conversa_com_cuidador"],
+      "nao_publicado": true
+    }
+  }
+]

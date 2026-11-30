@@ -1,0 +1,772 @@
+{
+  "versao": 1,
+  "data": "2026-11-23",
+  "escopo": "Metadados editoriais e ponteiros para revisão G01/G04; não é biblioteca de runtime, importador ou recuperador.",
+  "classificacao": "definida editorialmente; o script apenas consolida/valida, não demonstra classificação autônoma do Admin",
+  "semCopiaDeTextoDasUnidades": true,
+  "pacoteExistente": {
+    "arquivo": "docs/documentos-ayla/referencias-piloto-2026-11-23.json",
+    "sha256": "3be34f1ce0a6c9b2db11771d0e5ebfa597f14eb8d25af8b734f2afc178d22cc8"
+  },
+  "corpusCanonico": "docs/documentos-ayla/material-pos-neurodesenvolvimento-CANONICO-v1.md",
+  "rastroCuradoriaAnterior": {
+    "arquivo": "docs/auditorias/pos-conhecimento-ab-2026-09-24.md",
+    "sha256": "93fd751360a9f6b8ebf8a0b6cbebba0ecaf750982fc4b946016172453c8248b9"
+  },
+  "fontes": [
+    {
+      "id": "REF P01-A",
+      "titulo": "Manual de Diretrizes Clínicas e Base de Conhecimento para a IA Ayla",
+      "arquivo": "docs/documentos-ayla/material-pos-v1-ORIGINAL.md",
+      "formato": "markdown",
+      "cobertura": "Texto dos resumos; não equivale aos originais das aulas/artigos da pós.",
+      "integralidadeObra": "não comprovada",
+      "tipo": "síntese formativa recebida; alegações e referências precisam de conferência por unidade",
+      "sha256": "cf2b30488974486a8ac45e502c04610f6a7be4581ae8dba71974d2f06db4592d",
+      "hashRecalculadoNestaRodada": true
+    },
+    {
+      "id": "REF P01-B",
+      "titulo": "Compêndio de Neurodesenvolvimento: Guia Mestre de Pós-Graduação em TEA",
+      "arquivo": "docs/documentos-ayla/material-pos-compendio-v1-ORIGINAL.md",
+      "formato": "markdown",
+      "cobertura": "Texto dos resumos; números entre colchetes do NotebookLM não identificam sozinhos a publicação original.",
+      "integralidadeObra": "não comprovada",
+      "tipo": "síntese formativa recebida; referências primárias ainda não resolvidas integralmente",
+      "sha256": "adf77da60c2f04835013911900a2bc575dd79c6fb04cb16c3d24d19960fea2ee",
+      "hashRecalculadoNestaRodada": true
+    },
+    {
+      "id": "REF L01",
+      "titulo": "Manual das Habilidades de Neurodivergência para Autismo e TDAH",
+      "arquivoOriginalInformado": "H:/Meu Drive/A GPT DOT/Livros Neurodivergencia/Manual neurodivergencia.pdf",
+      "sha256": "4961e6f13ce5522843ad0102f3fd4cf6383810162e14c71b93c2c826b140e79e",
+      "paginasPdf": 185,
+      "hashRecalculadoNestaRodada": false,
+      "cobertura": "Curadoria parcial anterior; piloto PDF6 e8, impressos17 e19. Não foi relido integralmente nesta rodada.",
+      "integralidadeObra": "não certificada",
+      "tipo": "livro de habilidades e propostas de autores; adaptação ao cuidador é editorial Kolo"
+    },
+    {
+      "id": "REF L02",
+      "titulo": "Me Ajuda a Falar",
+      "arquivo": "tmp/fontes-ayla/me-ajuda-a-falar.pdf",
+      "paginasPdf": 73,
+      "cobertura": "Recortes anteriores; piloto PDF73, impresso105. Fonte fotografada inicia conteúdo no impresso34; obra integral não comprovada.",
+      "integralidadeObra": "não comprovada",
+      "tipo": "proposta de prática profissional/autor; não é prova independente de eficácia",
+      "sha256": "937ff113f00b1628b57329529f9b38944c3f79c34c348347323d50e27442664b",
+      "hashRecalculadoNestaRodada": true
+    },
+    {
+      "id": "REF L03",
+      "titulo": "Cérebro Singular",
+      "arquivo": "tmp/fontes-ayla/cerebro-singular.pdf",
+      "paginasPdf": 124,
+      "cobertura": "Recortes anteriores; piloto PDF9 e27–29. Nesta rodada foram conferidas visualmente PDF81–84; impressos125,126,127 visíveis, número da84 não visível.",
+      "paginasVisuaisDestaRodada": [
+        {
+          "pdf": 81,
+          "impressa": 125
+        },
+        {
+          "pdf": 82,
+          "impressa": 126
+        },
+        {
+          "pdf": 83,
+          "impressa": 127
+        },
+        {
+          "pdf": 84,
+          "impressa": null
+        }
+      ],
+      "integralidadeObra": "não comprovada",
+      "tipo": "proposta de autora/contexto profissional; não é evidência científica independente",
+      "sha256": "ee8b220b5f142a3a57cc403b6370815f7965b7ffbec34da7818e1997a2cbf367",
+      "hashRecalculadoNestaRodada": true
+    }
+  ],
+  "unidades": [
+    {
+      "id": "ecdd1438-6c81-4b0f-84c6-e87f8ac00101",
+      "ponteiro": {
+        "arquivo": "docs/documentos-ayla/referencias-piloto-2026-11-23.json",
+        "chave": "id",
+        "valor": "ecdd1438-6c81-4b0f-84c6-e87f8ac00101"
+      },
+      "fonte": "REF L02",
+      "localizadores": {
+        "paginasPdf": [
+          73
+        ],
+        "paginasImpressas": [
+          105
+        ]
+      },
+      "skills": [
+        "comunicacao",
+        "imitacao"
+      ],
+      "faixaEtariaUsoEditorial": {
+        "minAnos": 0,
+        "maxAnos": 12,
+        "limite": "Faixa do recorte piloto, não regra universal da obra."
+      },
+      "temas": [
+        "comunicacao",
+        "brincadeiras"
+      ],
+      "publico": "criança e parceiro de comunicação; faixa0–12 do piloto é recorte editorial, não regra da obra",
+      "contribuicao": "Acrescenta parceria multimodal/CAA e exemplos situados sem exigir nova emissão.",
+      "tipoAlegacao": "recomendação de autor com conferência profissional pontual registrada no piloto",
+      "condicoes": [
+        "Consultar comunicação atual",
+        "Não prescrever sistema individual",
+        "Não exigir repetição, fala ou olhar para atender"
+      ],
+      "compararCom": [
+        "e1e083df-15ea-4297-9652-69530f8780e7"
+      ],
+      "versaoConteudoSha256": "3d402b225d86620fb1675adc7754537df294c19eb90194f7e8140f633155c083",
+      "estado": "aprovado_para_teste_local_conforme_pacote",
+      "aprovacaoHumana": "pendente",
+      "publicadoPorEstaMissao": false,
+      "evidencia": "Recorte conferido e testado na bancada anterior; não representa certificação da obra, eficácia clínica ou runtime de produção.",
+      "positivo": "Família pede ajuda para ampliar palavras; Perfil já informa palavras e gestos.",
+      "negativo": "Pedido sobre um ferimento urgente não deve ser desviado para treino de comunicação.",
+      "destinos": [
+        "conversa",
+        "preparacao_para_atendimento"
+      ]
+    },
+    {
+      "id": "ecdd1438-6c81-4b0f-84c6-e87f8ac00301",
+      "ponteiro": {
+        "arquivo": "docs/documentos-ayla/referencias-piloto-2026-11-23.json",
+        "chave": "id",
+        "valor": "ecdd1438-6c81-4b0f-84c6-e87f8ac00301"
+      },
+      "fonte": "REF L03",
+      "localizadores": {
+        "paginasPdf": [
+          9,
+          27,
+          28,
+          29
+        ],
+        "paginasImpressas": [
+          41,
+          61,
+          62,
+          63
+        ]
+      },
+      "skills": [
+        "comunicacao",
+        "imitacao",
+        "socializacao"
+      ],
+      "faixaEtariaUsoEditorial": {
+        "minAnos": 0,
+        "maxAnos": 12,
+        "limite": "Faixa do recorte piloto, não regra universal da obra."
+      },
+      "temas": [
+        "brincadeiras",
+        "comunicacao",
+        "socializacao_escola"
+      ],
+      "publico": "criança e adulto em brincadeira; faixa0–12 do piloto é recorte editorial",
+      "contribuicao": "Torna observável a escolha/interesse e a aproximação antes de ampliar demanda.",
+      "tipoAlegacao": "adaptação editorial de proposta de autora, sem importar sequência terapêutica",
+      "condicoes": [
+        "Preservar lista negativa das PDF28–29 como o que evitar",
+        "Respeitar saída/recusa",
+        "Não inferir intenção por microexpressão"
+      ],
+      "compararCom": [
+        "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+        "60263003-e70e-4246-a2dc-cc7e49caa37e"
+      ],
+      "versaoConteudoSha256": "98de5275724b04b5438fe856835afa4cab28ecf084b13b3a35275d32c3f5cdf3",
+      "estado": "aprovado_para_teste_local_conforme_pacote",
+      "aprovacaoHumana": "pendente",
+      "publicadoPorEstaMissao": false,
+      "evidencia": "Recorte conferido e testado na bancada anterior; não representa certificação da obra, eficácia clínica ou runtime de produção.",
+      "positivo": "Pedido de brincadeira ou relato de que a criança saiu durante a narração do adulto.",
+      "negativo": "Pessoa adulta pede apoio de organização no trabalho, sem contexto de brincadeira infantil.",
+      "destinos": [
+        "conversa",
+        "brincadeira"
+      ]
+    },
+    {
+      "id": "ecdd1438-6c81-4b0f-84c6-e87f8ac00102",
+      "ponteiro": {
+        "arquivo": "docs/documentos-ayla/referencias-piloto-2026-11-23.json",
+        "chave": "id",
+        "valor": "ecdd1438-6c81-4b0f-84c6-e87f8ac00102"
+      },
+      "fonte": "REF L01",
+      "localizadores": {
+        "paginasPdf": [
+          6,
+          8
+        ],
+        "paginasImpressas": [
+          17,
+          19
+        ]
+      },
+      "skills": [
+        "meu_bem_estar"
+      ],
+      "faixaEtariaUsoEditorial": {
+        "minAnos": 0,
+        "maxAnos": 120,
+        "limite": "Faixa do recorte piloto, não regra universal da obra."
+      },
+      "temas": [
+        "bem_estar_cuidador"
+      ],
+      "publico": "cuidador adulto, quando relata exaustão/autocrítica",
+      "contribuicao": "Amplia a escuta da necessidade do adulto e um ajuste viável.",
+      "tipoAlegacao": "adaptação editorial de proposta de autores",
+      "condicoes": [
+        "Autocrítica baseada no relato",
+        "Não converter exercício adulto em tarefa infantil"
+      ],
+      "compararCom": [
+        "REF P01-A §1/§8",
+        "REF P01-B segurança transversal"
+      ],
+      "versaoConteudoSha256": "42c367b81b6787bb78cd80c3c58017eefc13049e58b266c5f10cd9006c91f28a",
+      "estado": "aprovado_para_teste_local_conforme_pacote",
+      "aprovacaoHumana": "pendente",
+      "publicadoPorEstaMissao": false,
+      "evidencia": "Recorte conferido e testado na bancada anterior; não representa certificação da obra, eficácia clínica ou runtime de produção.",
+      "positivo": "Adulto relata frustração e a regra explícita de só poder descansar depois de acertar tudo.",
+      "negativo": "Não usar a autocompaixão do adulto como explicação da causa do atraso de fala da criança.",
+      "destinos": [
+        "conversa_com_cuidador"
+      ]
+    },
+    {
+      "id": "e1e083df-15ea-4297-9652-69530f8780e7",
+      "temas": [
+        "comunicacao"
+      ],
+      "localizadores": [
+        "REF P01-A §1/§3",
+        "REF P01-B Parte1/Tema2"
+      ],
+      "precisaoLocalizador": "origem declarada no texto_original da BP",
+      "fonte": "REF P01-A/B",
+      "ponteiro": {
+        "arquivo": "outputs/ayla-referencias-piloto/pos-consulta.json",
+        "chave": "registros.id",
+        "valor": "e1e083df-15ea-4297-9652-69530f8780e7"
+      },
+      "donoConteudo": {
+        "tabela": "boas_praticas",
+        "id": "e1e083df-15ea-4297-9652-69530f8780e7"
+      },
+      "skills": [
+        "comunicacao"
+      ],
+      "rastroCuradoria": "docs/auditorias/pos-conhecimento-ab-2026-09-24.md",
+      "faixaEtariaUsoEditorial": {
+        "minAnos": 1,
+        "maxAnos": 18
+      },
+      "titulo": "Puxar pela mão, apontar ou entregar objeto já é comunicação funcional",
+      "versao": 1,
+      "versaoConteudoSha256": "ba4cd41739425260f585b975ff56887bdb6b1cec369a33884eab1f94816a8e60",
+      "estado": "ativa_no_snapshot_editorial_anterior",
+      "aprovacaoHumana": "não revalidada por esta frente",
+      "publicadoPorEstaMissao": false,
+      "tipoAlegacao": "adaptação editorial de sínteses formativas",
+      "evidencia": "Não é revisão de eficácia; snapshot editorial e bancada anteriores não provam consumo atual nos canais."
+    },
+    {
+      "id": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+      "temas": [
+        "foco_executivas",
+        "aprendizagem",
+        "autonomia",
+        "emocao",
+        "comunicacao"
+      ],
+      "localizadores": [
+        "REF P01-A §5/§6/§7"
+      ],
+      "precisaoLocalizador": "rastro de curadoria de24/09/2026, seção Rastro da riqueza preservada; não são páginas dos estudos originais",
+      "fonte": "REF P01-A/B",
+      "ponteiro": {
+        "arquivo": "outputs/ayla-referencias-piloto/pos-consulta.json",
+        "chave": "registros.id",
+        "valor": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35"
+      },
+      "donoConteudo": {
+        "tabela": "boas_praticas",
+        "id": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35"
+      },
+      "skills": [
+        "foco",
+        "aprendizado",
+        "comunicacao",
+        "emocional",
+        "autonomia"
+      ],
+      "rastroCuradoria": "docs/auditorias/pos-conhecimento-ab-2026-09-24.md",
+      "faixaEtariaUsoEditorial": {
+        "minAnos": 1,
+        "maxAnos": 18
+      },
+      "titulo": "Não quer fazer: distinguir compreender, começar, sustentar e pré-requisito",
+      "versao": 2,
+      "versaoConteudoSha256": "841a5464dc58c05b61127df3cde82e6dd6f64ed934ddf6e54c94510decc2ea07",
+      "estado": "ativa_no_snapshot_editorial_anterior",
+      "aprovacaoHumana": "não revalidada por esta frente",
+      "publicadoPorEstaMissao": false,
+      "tipoAlegacao": "adaptação editorial de sínteses formativas",
+      "evidencia": "Não é revisão de eficácia; snapshot editorial e bancada anteriores não provam consumo atual nos canais."
+    },
+    {
+      "id": "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d",
+      "temas": [
+        "sensorial",
+        "emocao",
+        "rotina_transicoes",
+        "foco_executivas",
+        "comunicacao"
+      ],
+      "localizadores": [
+        "REF P01-A §4/§7",
+        "REF P01-B Parte1/Tema4"
+      ],
+      "precisaoLocalizador": "rastro de curadoria de24/09/2026, seção Rastro da riqueza preservada; não são páginas dos estudos originais",
+      "fonte": "REF P01-A/B",
+      "ponteiro": {
+        "arquivo": "outputs/ayla-referencias-piloto/pos-consulta.json",
+        "chave": "registros.id",
+        "valor": "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d"
+      },
+      "donoConteudo": {
+        "tabela": "boas_praticas",
+        "id": "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d"
+      },
+      "skills": [
+        "sensorial",
+        "foco",
+        "emocional",
+        "rotina",
+        "comunicacao"
+      ],
+      "rastroCuradoria": "docs/auditorias/pos-conhecimento-ab-2026-09-24.md",
+      "faixaEtariaUsoEditorial": {
+        "minAnos": 1,
+        "maxAnos": 18
+      },
+      "titulo": "No primeiro teste no mercado, mude só o ambiente antes de concluir desatenção",
+      "versao": 2,
+      "versaoConteudoSha256": "8356dd9d20a04a610ab8c9e983544481f02f116a932740d1988e3fa0527d05e8",
+      "estado": "ativa_no_snapshot_editorial_anterior",
+      "aprovacaoHumana": "não revalidada por esta frente",
+      "publicadoPorEstaMissao": false,
+      "tipoAlegacao": "adaptação editorial de sínteses formativas",
+      "evidencia": "Não é revisão de eficácia; snapshot editorial e bancada anteriores não provam consumo atual nos canais."
+    },
+    {
+      "id": "60263003-e70e-4246-a2dc-cc7e49caa37e",
+      "temas": [
+        "socializacao_escola",
+        "comunicacao",
+        "emocao"
+      ],
+      "localizadores": [
+        "REF P01-B Parte1/Tema6"
+      ],
+      "precisaoLocalizador": "origem declarada no texto_original da BP",
+      "fonte": "REF P01-A/B",
+      "ponteiro": {
+        "arquivo": "outputs/ayla-referencias-piloto/pos-consulta.json",
+        "chave": "registros.id",
+        "valor": "60263003-e70e-4246-a2dc-cc7e49caa37e"
+      },
+      "donoConteudo": {
+        "tabela": "boas_praticas",
+        "id": "60263003-e70e-4246-a2dc-cc7e49caa37e"
+      },
+      "skills": [
+        "socializacao",
+        "comunicacao",
+        "emocional"
+      ],
+      "rastroCuradoria": "docs/auditorias/pos-conhecimento-ab-2026-09-24.md",
+      "faixaEtariaUsoEditorial": {
+        "minAnos": 4,
+        "maxAnos": 18
+      },
+      "titulo": "Fica sozinho no recreio: observar a entrada e construir uma ponte concreta",
+      "versao": 1,
+      "versaoConteudoSha256": "2544a1f44d82a7848d67d8d3dfbfd92c6ec5291a55678088dca2a667180bb919",
+      "estado": "ativa_no_snapshot_editorial_anterior",
+      "aprovacaoHumana": "não revalidada por esta frente",
+      "publicadoPorEstaMissao": false,
+      "tipoAlegacao": "adaptação editorial de sínteses formativas",
+      "evidencia": "Não é revisão de eficácia; snapshot editorial e bancada anteriores não provam consumo atual nos canais."
+    }
+  ],
+  "comparacoes": [
+    {
+      "id": "CMP01",
+      "classe": "complementar",
+      "origem": [
+        "ecdd1438-6c81-4b0f-84c6-e87f8ac00101"
+      ],
+      "alvo": [
+        "e1e083df-15ea-4297-9652-69530f8780e7"
+      ],
+      "aspecto": "CAA e papel do parceiro ampliam a prática existente de reconhecer comunicação funcional.",
+      "decisao": "Preservar um vínculo por unidade; selecionar conforme contexto, sem obrigar as duas em toda resposta."
+    },
+    {
+      "id": "CMP02",
+      "classe": "redundante",
+      "origem": [
+        "ecdd1438-6c81-4b0f-84c6-e87f8ac00101"
+      ],
+      "alvo": [
+        "e1e083df-15ea-4297-9652-69530f8780e7"
+      ],
+      "aspecto": "Responder ao gesto/palavra existente e não condicionar atendimento ao olhar/fala já aparece na BP.",
+      "decisao": "Não criar terceira cópia da mesma orientação; manter múltiplas fontes e a parte adicional de cada recorte."
+    },
+    {
+      "id": "CMP03",
+      "classe": "complementar",
+      "origem": [
+        "ecdd1438-6c81-4b0f-84c6-e87f8ac00301"
+      ],
+      "alvo": [
+        "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+        "60263003-e70e-4246-a2dc-cc7e49caa37e"
+      ],
+      "aspecto": "Observação da ação/interesse antes de ampliar uma brincadeira concretiza o princípio de localizar a barreira de participação.",
+      "decisao": "Não confundir saída da brincadeira com causa ou habilidade ausente."
+    },
+    {
+      "id": "CMP04",
+      "classe": "complementar",
+      "origem": [
+        "ecdd1438-6c81-4b0f-84c6-e87f8ac00102"
+      ],
+      "alvo": [
+        "REF P01-A §1/§8"
+      ],
+      "aspecto": "Necessidade do adulto e autocrítica recebem desenvolvimento próprio.",
+      "decisao": "Manter a unidade na skill meu_bem_estar para não deslocar a orientação específica do episódio infantil."
+    },
+    {
+      "id": "CMP05",
+      "classe": "contraditoria",
+      "origem": [
+        "REF L02 PDF24"
+      ],
+      "alvo": [
+        "REF L02 PDF73",
+        "e1e083df-15ea-4297-9652-69530f8780e7"
+      ],
+      "aspecto": "Há prática de condicionar recompensa à palavra em um trecho e aceitação multimodal no outro; contextos não podem ser fundidos em regra parental única.",
+      "decisao": "Não elegível para importação bruta; manter fora a contingência de fala/olhar do pacote parental, com revisão por unidade."
+    },
+    {
+      "id": "CMP06",
+      "classe": "dependente_revisao_especializada",
+      "origem": [
+        "REF P01-A §3"
+      ],
+      "alvo": [
+        "REF L02 PDF73",
+        "ASHA/AAC/Eligibility for Services"
+      ],
+      "aspecto": "Escada de habilidades da síntese pode ser indevidamente generalizada para impedir acesso à comunicação alternativa. A síntese não afirma explicitamente proibição de CAA.",
+      "decisao": "Não converter degraus em pré-requisitos de acesso; conservar original e decisão editorial separada."
+    },
+    {
+      "id": "CMP07",
+      "classe": "dependente_revisao_especializada",
+      "origem": [
+        "REF L03 PDF81–84"
+      ],
+      "alvo": [
+        "REF P01-A §5/§7"
+      ],
+      "aspecto": "Cinco minutos como média universal, desengajamento induzido e hierarquia de dicas não equivalem a mera sinalização acessível de transição.",
+      "decisao": "Candidato L03 C03 continua em revisão, fora do piloto e de novas unidades de runtime."
+    },
+    {
+      "id": "CMP08",
+      "classe": "dependente_revisao_especializada",
+      "origem": [
+        "REF P01-A §7"
+      ],
+      "alvo": [
+        "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d"
+      ],
+      "aspecto": "Regra original atribui choro nas transições à previsibilidade; BP curada permite hipótese e observação do ambiente sem causa única.",
+      "decisao": "Não transportar diagnóstico causal automático para a conversa; preservar incerteza e comparar possibilidades pertinentes."
+    }
+  ],
+  "matriz": [
+    {
+      "id": "comunicacao",
+      "titulo": "Comunicação",
+      "skills": [
+        "comunicacao",
+        "imitacao"
+      ],
+      "contribuicao": "A§3/§10; B Parte1/Tema2–3; L02/L03 acrescentam parceiros e exemplos situados.",
+      "limite": "Conferir fontes de diferenciais; não usar escada como condição de acesso à comunicação.",
+      "unidadesReferenciadas": [
+        "ecdd1438-6c81-4b0f-84c6-e87f8ac00101",
+        "ecdd1438-6c81-4b0f-84c6-e87f8ac00301",
+        "e1e083df-15ea-4297-9652-69530f8780e7",
+        "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+        "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d",
+        "60263003-e70e-4246-a2dc-cc7e49caa37e"
+      ],
+      "estadoPacote": "há recorte/BP no pacote ou snapshot; ver estado de cada unidade"
+    },
+    {
+      "id": "sensorial",
+      "titulo": "Sensorial",
+      "skills": [
+        "sensorial"
+      ],
+      "contribuicao": "A§4/§7 e B Parte1/Tema4; L01 oferece perspectiva adulta, ainda sem unidade sensorial aprovada neste pacote.",
+      "limite": "Não deduzir causa pela descrição geral; técnicas terapêuticas exigem escopo e revisão.",
+      "unidadesReferenciadas": [
+        "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d"
+      ],
+      "estadoPacote": "há recorte/BP no pacote ou snapshot; ver estado de cada unidade"
+    },
+    {
+      "id": "emocao",
+      "titulo": "Emoções e crises",
+      "skills": [
+        "emocional"
+      ],
+      "contribuicao": "A§6/§7; B segurança transversal; L01 acrescenta autocrítica do adulto, não causa da crise infantil.",
+      "limite": "Evitar explicações únicas, promessas de regulação e culpabilização.",
+      "unidadesReferenciadas": [
+        "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+        "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d",
+        "60263003-e70e-4246-a2dc-cc7e49caa37e"
+      ],
+      "estadoPacote": "há recorte/BP no pacote ou snapshot; ver estado de cada unidade"
+    },
+    {
+      "id": "autonomia",
+      "titulo": "Autonomia",
+      "skills": [
+        "autonomia"
+      ],
+      "contribuicao": "A§5 e B Parte1/Tema5 + Parte2; análise de barreiras e apoio ao primeiro passo.",
+      "limite": "Faixas etárias orientam contexto, não obrigação universal de desempenho.",
+      "unidadesReferenciadas": [
+        "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35"
+      ],
+      "estadoPacote": "há recorte/BP no pacote ou snapshot; ver estado de cada unidade"
+    },
+    {
+      "id": "rotina_transicoes",
+      "titulo": "Rotina e transições",
+      "skills": [
+        "rotina"
+      ],
+      "contribuicao": "A§5/§7; candidato L03 PDF81–84 revisado visualmente nesta rodada.",
+      "limite": "Candidato L03 permanece em revisão; não importar regra de5min ou desengajamento induzido.",
+      "unidadesReferenciadas": [
+        "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d"
+      ],
+      "estadoPacote": "há recorte/BP no pacote ou snapshot; ver estado de cada unidade"
+    },
+    {
+      "id": "foco_executivas",
+      "titulo": "Foco e funções executivas",
+      "skills": [
+        "foco"
+      ],
+      "contribuicao": "A§5–6; B Parte2/idade escolar; L01 tem potencial adulto além do recorte atual.",
+      "limite": "Distinguir compreender, começar, manter e executar; hipóteses não viram diagnóstico.",
+      "unidadesReferenciadas": [
+        "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+        "d5c505c5-03cf-4d5b-9dc9-562bfb6c327d"
+      ],
+      "estadoPacote": "há recorte/BP no pacote ou snapshot; ver estado de cada unidade"
+    },
+    {
+      "id": "brincadeiras",
+      "titulo": "Brincadeiras",
+      "skills": [
+        "imitacao",
+        "comunicacao",
+        "socializacao"
+      ],
+      "contribuicao": "A§3; B Parte2; L03 piloto observa interesse antes de acrescentar fala/demanda.",
+      "limite": "Uma brincadeira completa e adaptável; não condicionar acesso à resposta desejada.",
+      "unidadesReferenciadas": [
+        "ecdd1438-6c81-4b0f-84c6-e87f8ac00101",
+        "ecdd1438-6c81-4b0f-84c6-e87f8ac00301"
+      ],
+      "estadoPacote": "há recorte/BP no pacote ou snapshot; ver estado de cada unidade"
+    },
+    {
+      "id": "socializacao_escola",
+      "titulo": "Socialização e escola",
+      "skills": [
+        "socializacao",
+        "comunicacao"
+      ],
+      "contribuicao": "B Parte1/Tema6; L03 acrescenta recorte de participação compartilhada.",
+      "limite": "Ficar sozinho não prova preferência, incapacidade ou rejeição; falta contexto real.",
+      "unidadesReferenciadas": [
+        "ecdd1438-6c81-4b0f-84c6-e87f8ac00301",
+        "60263003-e70e-4246-a2dc-cc7e49caa37e"
+      ],
+      "estadoPacote": "há recorte/BP no pacote ou snapshot; ver estado de cada unidade"
+    },
+    {
+      "id": "aprendizagem",
+      "titulo": "Aprendizagem",
+      "skills": [
+        "aprendizado",
+        "foco"
+      ],
+      "contribuicao": "A§5; B Parte2/idade escolar; BP do primeiro passo.",
+      "limite": "Não homologar método pedagógico específico com essa BP.",
+      "unidadesReferenciadas": [
+        "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35"
+      ],
+      "estadoPacote": "há recorte/BP no pacote ou snapshot; ver estado de cada unidade"
+    },
+    {
+      "id": "motor",
+      "titulo": "Motor",
+      "skills": [
+        "motor"
+      ],
+      "contribuicao": "A§4/§7; B Parte1/Tema3–4 e Parte2; sem unidade desse tema no pacote prioritário.",
+      "limite": "Descrição diferencial não se converte em diagnóstico/exercício doméstico.",
+      "unidadesReferenciadas": [],
+      "estadoPacote": "sem unidade prioritária curada neste catálogo; não significa ausência no acervo inteiro"
+    },
+    {
+      "id": "alimentacao",
+      "titulo": "Alimentação",
+      "skills": [
+        "nutricional"
+      ],
+      "contribuicao": "B Parte1/Tema5; sem unidade desse tema no pacote prioritário.",
+      "limite": "Trechos de extinção de fuga e alegações clínicas ficam em revisão especializada, fora de orientação automática.",
+      "unidadesReferenciadas": [],
+      "estadoPacote": "sem unidade prioritária curada neste catálogo; não significa ausência no acervo inteiro"
+    },
+    {
+      "id": "desfralde_higiene",
+      "titulo": "Desfralde e higiene",
+      "skills": [
+        "autonomia"
+      ],
+      "contribuicao": "B Parte1/Tema5 aborda banheiro e constipação; higiene ampla não está comprovada por esse recorte.",
+      "limite": "Necessário localizar fontes de banho/dentes/cabelo; não inferir cobertura por proximidade temática.",
+      "unidadesReferenciadas": [],
+      "estadoPacote": "sem unidade prioritária curada neste catálogo; não significa ausência no acervo inteiro"
+    },
+    {
+      "id": "sono",
+      "titulo": "Sono",
+      "skills": [
+        "sono"
+      ],
+      "contribuicao": "B Parte2/pré-escolar menciona sono; o mapa de16 temas indica outras fontes não conferidas nesta frente.",
+      "limite": "Não tratar menção como protocolo de sono ou insuficiência da pós inteira.",
+      "unidadesReferenciadas": [],
+      "estadoPacote": "sem unidade prioritária curada neste catálogo; não significa ausência no acervo inteiro"
+    },
+    {
+      "id": "adolescencia",
+      "titulo": "Adolescência",
+      "skills": [
+        "autonomia",
+        "socializacao",
+        "comunicacao"
+      ],
+      "contribuicao": "A§5 e B Parte2/adolescência; sem unidade própria no pacote prioritário.",
+      "limite": "Agência, consentimento e contexto; não universalizar marcos do resumo.",
+      "unidadesReferenciadas": [],
+      "estadoPacote": "sem unidade prioritária curada neste catálogo; não significa ausência no acervo inteiro"
+    },
+    {
+      "id": "vida_adulta",
+      "titulo": "Vida adulta",
+      "skills": [
+        "autonomia",
+        "comunicacao",
+        "meu_bem_estar"
+      ],
+      "contribuicao": "B Parte1/Tema7 + Parte2/vida adulta; L01 potencialmente complementar; recorte adulto clínico ainda não curado integralmente.",
+      "limite": "Não extrapolar orientação infantil nem classificar cuidador pelo diagnóstico da criança.",
+      "unidadesReferenciadas": [],
+      "estadoPacote": "sem unidade prioritária curada neste catálogo; não significa ausência no acervo inteiro"
+    },
+    {
+      "id": "bem_estar_cuidador",
+      "titulo": "Bem-estar de quem cuida",
+      "skills": [
+        "meu_bem_estar"
+      ],
+      "contribuicao": "L01 PDF6/8 acrescenta acolhimento e autocompaixão; não substitui suporte social/profissional.",
+      "limite": "Adulto relata a cobrança; não presumir crença, diagnóstico ou efeito sobre a criança.",
+      "unidadesReferenciadas": [
+        "ecdd1438-6c81-4b0f-84c6-e87f8ac00102"
+      ],
+      "estadoPacote": "há recorte/BP no pacote ou snapshot; ver estado de cada unidade"
+    }
+  ],
+  "leituraNova": {
+    "fonte": "REF L03",
+    "paginasPdf": [
+      81,
+      82,
+      83,
+      84
+    ],
+    "resultado": "candidato permanece em revisão; zero nova unidade ativada",
+    "imagens": [
+      {
+        "arquivo": "tmp/curadoria-transicao-081.png",
+        "sha256": "7640aac25df0ad7a4ce4a5de3e024548a139e879a236b0be8f64d42c7757060c"
+      },
+      {
+        "arquivo": "tmp/curadoria-transicao-082.png",
+        "sha256": "fa73ea627ac4890f2ec53a874189e364dd5fd3f8af5e3fd798f65173ae19f745"
+      },
+      {
+        "arquivo": "tmp/curadoria-transicao-083.png",
+        "sha256": "ffe7ce361f93912b272a294c7cd63d15d829e4d3f9b84b161ce4f98610a262da"
+      },
+      {
+        "arquivo": "tmp/curadoria-transicao-084.png",
+        "sha256": "2d2821f3aadaf71d54418337e0c89ee7c78072fe2415fc3dcbe358d07c87d9fe"
+      }
+    ]
+  },
+  "aprovacaoHumanaGlobal": "pendente",
+  "producao": "nenhuma escrita ou publicação feita nesta frente",
+  "g01": "PARCIAL; fechamento BLOQUEADO por curadoria/revisão e provas faltantes"
+}

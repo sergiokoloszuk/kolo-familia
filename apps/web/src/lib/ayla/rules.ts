@@ -145,7 +145,7 @@ export async function podeEnviarProativa(
     if (pendente) {
       return {
         permitido: false,
-        motivo: `Sem criança específica definida (nome="${pendente.nomeCru}") — a Ayla precisa resolver isso primeiro.`,
+        motivo: pendente.estado === "falhou" ? "Não foi possível conferir a identidade para o engajamento." : pendente.estado === "ambigua" ? "Mais de um cadastro pendente; não selecionar automaticamente." : "Sem criança específica definida — a Ayla precisa resolver isso primeiro.",
       };
     }
   }

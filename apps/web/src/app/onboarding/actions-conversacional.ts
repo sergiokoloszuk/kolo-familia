@@ -14,7 +14,7 @@ import {
 } from "@/lib/onboarding/salvar-conversacional";
 
 /** Resolve a família da SESSÃO (nunca confia no cliente). */
-async function resolverFamilia(): Promise<{ admin: ReturnType<typeof createServiceRoleClient>; familyId: string } | null> {
+async function resolverFamilia(): Promise<{ admin: ReturnType<typeof createServiceRoleClient>; familyId: string; usuarioId: string } | null> {
   const supabase = await createClient();
   const {
     data: { user },
@@ -26,7 +26,7 @@ async function resolverFamilia(): Promise<{ admin: ReturnType<typeof createServi
     .eq("user_id", user.id)
     .single();
   if (!family) return null;
-  return { admin: createServiceRoleClient(), familyId: family.id as string };
+  return { admin: createServiceRoleClient(), familyId: family.id as string, usuarioId: user.id };
 }
 
 /**
@@ -43,7 +43,7 @@ export async function salvarRascunhoAction(r: RascunhoOnboarding): Promise<void>
 export async function salvarMembroAction(m: MembroInput, desafios: string[]): Promise<SalvarResultado> {
   const ctx = await resolverFamilia();
   if (!ctx) return { ok: false, motivo: "erro", mensagem: "Sessão expirada" };
-  return cpMembro(ctx.admin, ctx.familyId, m, desafios);
+  return cpMembro(ctx.admin, ctx.familyId, m, desafios, ctx.usuarioId);
 }
 
 export async function salvarWhatsappAction(whatsapp: string): Promise<SalvarResultado> {
@@ -65,5 +65,5 @@ export async function concluirAction(
 ): Promise<SalvarResultado> {
   const ctx = await resolverFamilia();
   if (!ctx) return { ok: false, motivo: "erro", mensagem: "Sessão expirada" };
-  return cpConcluir(ctx.admin, ctx.familyId, r, horario);
+  return cpConcluir(ctx.admin, ctx.familyId, r, horario, ctx.usuarioId);
 }

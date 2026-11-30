@@ -1,0 +1,93 @@
+{
+  "estado": "PREPARAÇÃO OFFLINE CONCLUÍDA; MODELO REAL RETIDO",
+  "criadoEm": "2026-11-23T22:09:49.943Z",
+  "modeloReal": 0,
+  "publicacao": false,
+  "corpusSha256": "ac545090e22d825ebe7b92d979c18df0c694f878e440423a1e5dc29232b9bc2b",
+  "cores": {
+    "v3": "937a691f46c2ace4b57d2501217715100f36a142445e4f3d13492793dbfae953",
+    "v4": "84bb0bab281b4f2b4c211863992a143318cc38611a7a418286c8ca0dece86264"
+  },
+  "bancadaSha256": "d411b938aeafde11e14b9662ea4dc93103a55ffea105ec4e0dd65ebb004159ec",
+  "arquivosScripts": [
+    {
+      "path": "scripts/bancada/ayla-referencias/g03-integrada-v4-corpus.mjs",
+      "sha256": "d3f6526d37a6ab94550e7b58d41f524a10b53f842ce89ebe6d48ad4eee6cd28b"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g03-integrada-v4-fixtures.mjs",
+      "sha256": "17118612de24dca9a2337cc2edc1f14c619aa908b785a0fcd8f991111fb469b1"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g03-integrada-v4-suporte.mjs",
+      "sha256": "922f742edb26b249761658308fb35658353223ca9e43f10902b83d3f8fd158ce"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g03-integrada-v4-preparar.mjs",
+      "sha256": "49554c0700d42efae5f2049e0a724e02cc6035b2605c889af156958901423621"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g03-integrada-v4-simular.mjs",
+      "sha256": "33ed3e3cd39f9d5019f466efd1305da31e757d0384493973975ed541318a498f"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g03-integrada-v4-provar-offline.mjs",
+      "sha256": "2ab685072d10f6a78ca3899b4d444d0e311c47e47acf534202b724a76edfff58"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g03-agrupada-formato.mjs",
+      "sha256": "3d1848aa8ff8150d4cb1618911d24e5500fbf2823a768f3009afcc844a709c0e"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g03-agrupada-lacuna.mjs",
+      "sha256": "61210b400c94177db8821f1ce5439cc4e8ebd88a43142322b4a0e441cedc33d6"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g03-c2-fixtures.mjs",
+      "sha256": "f64446f9de12fb0ca20293aca94b691a7804200ef6f4ab90024084fc79e7675b"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/casos.mjs",
+      "sha256": "22c7aea3667c7ec729a38cef51b25c76d1dee715254b69c3be09d3c245873867"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/bp-memory.mjs",
+      "sha256": "97b360c36acf8f5be075f8e8d2d91be49270ce73d9c6bc38b349107db31bf85f"
+    },
+    {
+      "path": "scripts/bancada/core-v9-vs-v2/stub-next.mjs",
+      "sha256": "fb1de1eda63f51a96eb5ae0b8f2a9a983b3c2a43659b50231c34e6257b134d2d"
+    }
+  ],
+  "artefatos": [
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/bancada/corpus.json",
+      "sha256": "f9730234f8eaf06353a944b4374feafe21cdd742785fdc0f370fa23141dee76d"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/bancada/preparacao-offline-r2.json",
+      "sha256": "bde1db19c5e6a9682c655d05099a7e43ef6afa17685446a97994e779642fd5bd"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/bancada/prova-offline-r2.json",
+      "sha256": "e8094d84e66a01924e04f8a55c963ccee79ef0f6aad799f5e7abb081b97406ee"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/bancada/syntax-checks.json",
+      "sha256": "be3cd2ee848461ceeb0e91295a656ae3b3e49360d162c5993bd7543f3c9ca9a6"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/bancada/LEIA-ME-PREPARACAO.md",
+      "sha256": "a70d1478719b81c05ae7ede9cd493522d9bfa225f5c0b01a109e365a5eb82817"
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/bancada/release-MODELO-preparacao-offline-r2.json",
+      "sha256": "10dc3b52f637d4a7b542bf8b79575c62fb321697552c55a9591a2eae20374fbf"
+    }
+  ],
+  "limites": [
+    "Não é freeze funcional",
+    "Aguardar três provas engenharia+checks+release root",
+    "Nenhuma aprovação semântica"
+  ]
+}

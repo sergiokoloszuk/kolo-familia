@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { ordenarPorAderencia } from "./aderencia";
+import { createHash } from "node:crypto";
+import { aderenciaSuficiente, ordenarPorAderencia } from "./aderencia";
 
 /**
  * RECUPERAÇÃO DE REPERTÓRIO — a Camada 2, uma fonte só para os dois canais.
@@ -50,10 +51,19 @@ export type BoaPraticaRecuperada = {
    * Não é para ser dita à família: é para a Ayla saber contra o que fala.
    */
   crenca_adulto: string | null;
+  /** Metadados editoriais, não recibo de aprovação humana nem hash do original. */
+  versao?: number | null;
+  status?: string | null;
+  /** SHA256 canônico do ID/revisão/status e dos campos efetivamente devolvidos. */
+  hash_conteudo?: string;
+  /** Só true quando as duas consultas confirmaram versão/status conhecidos. */
+  revisao_conferida?: boolean;
 };
 
 type Linha = {
   id: string;
+  versao?: number | null;
+  status?: string | null;
   titulo: string | null;
   versao_curta: string | null;
   versao_conversa: string | null;
@@ -100,12 +110,11 @@ const lista = (v: unknown): string[] => {
 };
 
 /**
- * A REGRA DE IDADE — tolerante de propósito.
+ * A REGRA DE IDADE — ausência de precisão não amplia a faixa.
  *
  * Elegível quando a BP não tem restrição OU quando a idade cabe na faixa. Idade
- * ausente NÃO elimina ninguém: um recuperador que exige idade devolveria zero
- * pra toda família que ainda não preencheu a data de nascimento, e um bloco
- * vazio é pior que um bloco levemente fora de faixa.
+ * não comprovada permite somente material sem restrição etária. Abster-se é
+ * válido; não preencher o bloco com referência cuja faixa não foi conferida.
  *
  * Faixa aberta de um lado só (só min, ou só max) é respeitada como aberta.
  */
@@ -115,7 +124,7 @@ export function idadeElegivel(
   max: number | null,
 ): boolean {
   if (min == null && max == null) return true;
-  if (idade == null) return true;
+  if (idade == null || !Number.isFinite(idade)) return false;
   if (min != null && idade < min) return false;
   if (max != null && idade > max) return false;
   return true;
@@ -161,7 +170,21 @@ export type ParamsRecuperar = {
    * descobrir uma recuperação quebrada em produção.
    */
   aoFalhar?: (motivo: string) => void;
+  /** Vazio deliberado, separado de erro de consulta. Não dispara em descarte parcial. */
+  aoAbster?: (motivo: MotivoAbstencaoConhecimento) => void;
 };
+
+export type MotivoAbstencaoConhecimento = "sem_pertinencia" | "revisao_indisponivel";
+
+function versaoConhecida(valor: unknown): number | null {
+  if (typeof valor !== "number" && typeof valor !== "string") return null;
+  if (valor === "") return null;
+  const n = Number(valor);
+  return Number.isInteger(n) && n > 0 ? n : null;
+}
+
+const statusConhecido = (valor: unknown): string | null =>
+  typeof valor === "string" && valor.trim() ? valor.trim() : null;
 
 /**
  * As BPs relevantes, já ordenadas. Falha silenciosa: sem repertório a conversa
@@ -173,6 +196,9 @@ export async function recuperarBoasPraticas(
   const skills = p.skills.filter(Boolean);
   const tags = new Set((p.tags ?? []).filter(Boolean));
   if (skills.length === 0 && tags.size === 0) return [];
+  const abster = (motivo: MotivoAbstencaoConhecimento) => {
+    try { p.aoAbster?.(motivo); } catch { /* telemetria não muda a seleção */ }
+  };
 
   try {
     // ⚠️ O FILTRO DE SKILL VAI NO BANCO, e isso não é otimização — é correção.
@@ -219,7 +245,7 @@ export async function recuperarBoasPraticas(
     // mesma ordem, com os mesmos campos no bloco final. O que muda é quando cada
     // coluna viaja pela rede.
     const COLUNAS_RANKING =
-      "id, titulo, versao_curta, versao_conversa, quando_usar, passos_praticos, skills_relacionadas, tags, peso_relevancia, faixa_etaria_min, faixa_etaria_max";
+      "id, versao, status, titulo, versao_curta, versao_conversa, quando_usar, passos_praticos, skills_relacionadas, tags, peso_relevancia, faixa_etaria_min, faixa_etaria_max";
     const { data, error } = await p.supabase
       .from("boas_praticas")
       .select(COLUNAS_RANKING)
@@ -267,7 +293,7 @@ export async function recuperarBoasPraticas(
     // devolve a ordem que recebeu. Então, num relato sem aderência nenhuma, o
     // resultado é idêntico ao de antes — passar `relato` nunca piora a ordem
     // por acidente, só deixa de ajudar.
-    const finais = p.relato?.trim()
+    const ranking = p.relato?.trim()
       ? ordenarPorAderencia(
           ordenadas.map((bp) => ({
             id: String(bp.id),
@@ -279,11 +305,28 @@ export async function recuperarBoasPraticas(
             _original: bp,
           })),
           p.relato,
-        ).itens.map((x) => x._original)
+        )
+      : null;
+    const melhorPontuacao = ranking
+      ? Math.max(0, ...[...ranking.aderencias.values()].filter(aderenciaSuficiente).map((a) => a.pontos))
+      : 0;
+    // Abster de REORDENAR (o contrato do ranking) não basta: sem pertinência
+    // não oferecemos conteúdo para preencher o teto. O top-k é um máximo.
+    const finais = p.relato?.trim()
+      ? ranking!.itens.filter((x) => {
+          const a = ranking!.aderencias.get(x.id);
+          // Não completar o bloco com uma coincidência muito mais fraca que
+          // a cena predominante. O piso absoluto sozinho aceitava, por ex.,
+          // primeiras palavras em uma queixa explícita de hostilidade verbal.
+          return a != null && aderenciaSuficiente(a) && a.pontos >= melhorPontuacao / 2;
+        }).map((x) => x._original)
       : ordenadas;
 
     const escolhidas = finais.slice(0, p.limite ?? 3);
-    if (escolhidas.length === 0) return [];
+    if (escolhidas.length === 0) {
+      if (finais.length === 0 && ordenadas.length > 0 && p.relato?.trim()) abster("sem_pertinencia");
+      return [];
+    }
 
     // ── FASE 2: o detalhe, só das escolhidas ────────────────────────────────
     //
@@ -293,33 +336,73 @@ export async function recuperarBoasPraticas(
     // que são o miolo da orientação. Perder `erros_comuns` e `atividades` é pior
     // que antes; perder a boa prática inteira seria MUITO pior.
     const detalhePorId = new Map<string, Record<string, unknown>>();
-    const { data: detalhe } = await p.supabase
-      .from("boas_praticas")
-      .select("id, erros_comuns, atividades_praticas, crencas_adulto")
-      .in(
-        "id",
-        escolhidas.map((bp) => String(bp.id)),
-      );
-    for (const d of (detalhe ?? []) as Array<Record<string, unknown>>) {
+    let detalhe: unknown = null;
+    let erroDetalhe: unknown = null;
+    let consultaDetalheConcluida = false;
+    try {
+      const r = await p.supabase
+        .from("boas_praticas")
+        .select("id, erros_comuns, atividades_praticas, crencas_adulto, versao, status")
+        .in(
+          "id",
+          escolhidas.map((bp) => String(bp.id)),
+        );
+      detalhe = r.data;
+      erroDetalhe = r.error;
+      consultaDetalheConcluida = r.error == null;
+    } catch (e) {
+      erroDetalhe = e;
+    }
+    for (const d of (!consultaDetalheConcluida || erroDetalhe || !Array.isArray(detalhe) ? [] : detalhe) as Array<Record<string, unknown>>) {
       detalhePorId.set(String(d.id), d);
     }
 
-    return escolhidas.map((bp) => {
+    const resultados = escolhidas.flatMap((bp): BoaPraticaRecuperada[] => {
       const d = detalhePorId.get(String(bp.id)) ?? {};
-      return {
+      const versao = versaoConhecida(bp.versao);
+      const versaoDetalhe = versaoConhecida(d.versao);
+      const status = statusConhecido(bp.status);
+      const statusDetalhe = statusConhecido(d.status);
+      // Sucesso sem a linha não é timeout: uma unidade versionada pode ter
+      // sido excluída/retirada entre as fases. Não tratar essa ausência como
+      // autorização para usar o snapshot antigo. Legados ficam não conferidos.
+      const linhaVersionadaAusente = consultaDetalheConcluida && versao != null && status != null
+        && !detalhePorId.has(String(bp.id));
+      // A edição pode ocorrer entre as duas leituras. Nunca misturar corpo de
+      // uma revisão com exemplos/crenças de outra, nem aceitar retirada explícita.
+      const mudouVersao = versao != null && versaoDetalhe != null && versao !== versaoDetalhe;
+      const mudouStatus = status != null && statusDetalhe != null && status !== statusDetalhe;
+      const statusRetirado = statusDetalhe != null && !(p.statusAceitos ?? ["ativo"]).includes(statusDetalhe);
+      if (linhaVersionadaAusente || mudouVersao || mudouStatus || statusRetirado) return [];
+      // Legados sem versão permanecem compatíveis, sem alegar conferência.
+      // Quando só uma fase conhece a versão, use o núcleo da fase1, não uma
+      // combinação cuja revisão não pode ser comparada. Falha/ausência de
+      // detalhe mantém o fallback existente, marcado como não conferido.
+      const versoesComparaveis = (versao == null) === (versaoDetalhe == null);
+      const detalhesSeguros = versoesComparaveis ? d : {};
+      const conteudo = {
         id: String(bp.id),
         titulo: String(bp.titulo ?? "").trim(),
         // `versao_curta` só entra quando não há `versao_conversa` — mandar as duas
         // seria repetir a mesma orientação com outras palavras dentro do prompt.
         versao_conversa: (bp.versao_conversa ?? bp.versao_curta ?? null)?.trim() || null,
         quando_usar: (bp.quando_usar ?? "").trim() || null,
-        erros_comuns: lista(d.erros_comuns),
+        erros_comuns: lista(detalhesSeguros.erros_comuns),
         passos_praticos: lista(bp.passos_praticos),
-        atividades_praticas: lista(d.atividades_praticas),
+        atividades_praticas: lista(detalhesSeguros.atividades_praticas),
         crenca_adulto:
-          (typeof d.crencas_adulto === "string" ? d.crencas_adulto : "").trim() || null,
+          (typeof detalhesSeguros.crencas_adulto === "string" ? detalhesSeguros.crencas_adulto : "").trim() || null,
       };
+      return [{
+        ...conteudo,
+        versao,
+        status,
+        hash_conteudo: createHash("sha256").update(JSON.stringify({ versao, status, ...conteudo }), "utf8").digest("hex"),
+        revisao_conferida: versao != null && versaoDetalhe != null && status != null && statusDetalhe != null,
+      }];
     });
+    if (resultados.length === 0) abster("revisao_indisponivel");
+    return resultados;
   } catch (e) {
     const motivo = e instanceof Error ? e.message : String(e);
     console.warn("[conhecimento] recuperação falhou:", motivo);
@@ -360,8 +443,8 @@ export function blocoBoasPraticas(bps: readonly BoaPraticaRecuperada[]): string 
       // da oferta ("quer que eu monte…"), não o raciocínio que a antecede.
       if (b.atividades_praticas.length)
         linhas.push(`   ATIVIDADES: ${b.atividades_praticas.join(" · ")}`);
-      // A crença do adulto NÃO é para ser dita à família — é contra o que a
-      // Ayla está falando. Por isso o rótulo diz "desfazer", não "explicar".
+      // Hipótese editorial para confronto com o relato, nunca fato sobre a
+      // pessoa. O rótulo é legado; as condições de uso estão no cabeçalho.
       if (b.crenca_adulto) linhas.push(`   CRENÇA A DESFAZER: ${b.crenca_adulto}`);
       return linhas.join("\n");
     })
@@ -373,9 +456,9 @@ Isto é REPERTÓRIO da Kolo pra você raciocinar — não é roteiro e não se c
 - Use "QUANDO SERVE" pra decidir se aquilo cabe MESMO nesta situação. Se não couber, ignore aquela entrada; trazer conteúdo que não serve é pior do que não trazer.
 - "EVITE" é o que NÃO recomendar. Não vire isso em aula sobre erros.
 - "DÁ PRA FAZER" é o que a família consegue executar hoje — adapte à idade e aos interesses da criança que você já conhece, em vez de repetir o passo literal.
-- "ATIVIDADES" são brincadeiras e atividades concretas já validadas. Prefira ADAPTAR uma delas ao interesse da criança a inventar uma do zero — mas nunca cite a lista, e nunca proponha uma que não caiba na idade ou no momento.
-- "CRENÇA A DESFAZER" é o que o adulto provavelmente pensa e que atrapalha. NÃO diga isso a ela, não a corrija e não a acuse de pensar assim: use só para escolher como falar, e para não reforçar a crença sem querer.
-- NUNCA escreva "quando usar", "erros comuns", "passos", "atividades" ou "crença" como seções da resposta, e nunca despeje as ${bps.length} entradas. Escolha o que ajuda AGORA e transforme em conversa.
+- "ATIVIDADES" são exemplos do acervo. Avalie condições e limites antes de adaptar ao interesse da criança; nunca proponha uma que não caiba na idade ou no momento.
+- "CRENÇA A DESFAZER" é uma possibilidade editorial, não prova do que esta pessoa pensa. NÃO diga isso a ela como se fosse um fato e não a acuse de pensar assim. Só explore uma crença com base em fala ou observação disponível; sem essa base, não atribua pensamento à família. Quando ajudar, ofereça outro olhar com respeito.
+- Não copie os rótulos do acervo nem despeje as ${bps.length} entradas. Escolha o que ajuda AGORA e transforme em conversa, com títulos próprios quando facilitarem a leitura. Um cuidado sobre o que evitar pode ser explicado junto de uma alternativa concreta.
 
 ${itens}
 </repertorio_kolo>`;

@@ -113,7 +113,10 @@ export function ConversaAcoes({
       return;
     }
     startConfirmar(async () => {
-      const r = await confirmarAtualizacao({ conversaId, koloVivo, conquista, desafio });
+      const ids = proposta.referencias.perfil.filter((_, i) => selKolo[i]);
+      if (selConquista && proposta.referencias.conquista) ids.push(proposta.referencias.conquista);
+      if (selDesafio && proposta.referencias.desafio) ids.push(proposta.referencias.desafio);
+      const r = await confirmarAtualizacao({ conversaId, grupoId: proposta.referencias.grupoId, ids });
       if (!r.ok) {
         setErro(r.error);
         return;

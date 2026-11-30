@@ -1,0 +1,173 @@
+{
+  "data": "2026-11-23T17:58:11.698Z",
+  "escopo": "Correção local; sem rede/env/produção",
+  "arquivos": [
+    {
+      "path": "apps/web/src/lib/kolo-vivo/conhecimento.ts",
+      "sha256": "828b6a576fd3a40fe158d9522a4c9f01727f916d719ff4324f86e2e77d2d889b"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/incorporar.ts",
+      "sha256": "c1d647fdb2379797a8f730f74c7629448aff89e150ca51e4c454bff00f02a6a2"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/validacao-pre-replay.test.ts",
+      "sha256": "b9638f6f0863b7b88e5fcad8e9eafb378d82d1bbec0089d4993d3c320b02bb75"
+    },
+    {
+      "path": "docs/analises/AYLA-G02-VALIDACAO-PRE-REPLAY-2026-11-23.md",
+      "sha256": "74c5021264ccf61a5611f1ceaa02668e751f6b22d3cc9066833fe53df80ca1d2"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g02-c2-validacao-pre-replay-manifesto.mjs",
+      "sha256": "9a2a0843dd4aa6c3244a228667fc34c7e72900b7cb7ac938be32b251186a0482"
+    }
+  ],
+  "consumidores": [
+    {
+      "path": "apps/web/src/lib/regras/adaptacoes.ts",
+      "sha256": "f2d589cbda41fb231758e260156a9c0058992480d62cd8541196888293b20c59",
+      "dono": "B; somente leitura pela frente C"
+    },
+    {
+      "path": "apps/web/src/lib/regras/adaptacoes-conhecimento.test.ts",
+      "sha256": "661d456c89b08f2ab21f8753e00daaeb2b788301a32d209c3bd5e7e86e441ebc",
+      "dono": "B; somente leitura pela frente C"
+    }
+  ],
+  "suites": [
+    {
+      "nome": "vitest-validacao-pre-replay-antes.json",
+      "sha256": "829786b97ee36000e58ce7a9f498e0ce7cad8e4d4551692afcda71425b45c4bf",
+      "executados": 3,
+      "passaram": 2,
+      "falharam": 1,
+      "ignorados": 36
+    },
+    {
+      "nome": "vitest-validacao-pre-replay-core-final.json",
+      "sha256": "f63cc83263dd3ceb71d84e0950f6ff2fd8e329779c1c4eacef29c3b357c70cca",
+      "executados": 26,
+      "passaram": 26,
+      "falharam": 0,
+      "ignorados": 0
+    },
+    {
+      "nome": "vitest-validacao-pre-replay-integrado.json",
+      "sha256": "ca0a58ed7b6c29dabf42327fe0cabd750866b22b9a608b1ecf986e9594a02210",
+      "executados": 3,
+      "passaram": 3,
+      "falharam": 0,
+      "ignorados": 36
+    }
+  ],
+  "baseline": {
+    "path": "baseline-validacao-pre-replay.json",
+    "sha256": "01571c6819a98594ce2768ec5df41b6691ff277d99272623955605515ddccff4"
+  },
+  "onboardingCongelado": {
+    "preservados": 15,
+    "arquivos": [
+      {
+        "path": "apps/web/src/app/onboarding/actions.ts",
+        "sha256": "d4049665786d8bb1db9e2fd030919f2c3d681780e4e9f4829eb71a4f9ccdbe76",
+        "antesSha256": "f9f1ed81ae05db5cd9c7fd47b02b75b6fa78462d2989bcdfd4ea774e1355b97f",
+        "preservado": true
+      },
+      {
+        "path": "apps/web/src/app/onboarding/actions-conversacional.ts",
+        "sha256": "a8f117230ce4977eadbc6c471a06c025e5fba0d19796ec4e4ee3d858cb2efea8",
+        "antesSha256": "41029da76cc4d6ddf4305454f532aa437f34e85fb75c570b67b2b72870543050",
+        "preservado": true
+      },
+      {
+        "path": "apps/web/src/lib/onboarding/salvar-conversacional.ts",
+        "sha256": "0b2a71292a7c5bdab55cc665fc025ae3012d2643015fbee140987815a5694a56",
+        "antesSha256": "bf84fca8d55eea29afa02ca0f95e40dec9953bea21ee85760a67167b24e93bcf",
+        "preservado": true
+      },
+      {
+        "path": "apps/web/src/app/(app)/configuracoes/membros/actions.ts",
+        "sha256": "60271ffe8d3f2b3e4841327e2203ebf2e995f76770c51fbcb86848109f3b1d75",
+        "antesSha256": "71427ddb0d19f0b914c5b8a4c1c30448432dd5300f57b89555b5c61ea46bd07b",
+        "preservado": true
+      },
+      {
+        "path": "apps/web/src/app/(app)/painel/genero-actions.ts",
+        "sha256": "9f5a8fb136bc67c3670e2cdd0af299d02b1f4e57a95687613d02c3b957bdba95",
+        "antesSha256": "57b57af8b525a24d1cd3763d7d873b9b6d4076df0a0a1f61453c3ced4f9019c2",
+        "preservado": true
+      },
+      {
+        "path": "apps/web/src/app/(app)/configuracoes/conta/actions.ts",
+        "sha256": "c70ba3a8c9862186f61c210f64c74e49f52767ab798c19cc3be635af970fa0c7",
+        "antesSha256": "70c4dbbe988000149d8637882becc0249c635fad5484a3a36367d071b0dfd360",
+        "preservado": true
+      },
+      {
+        "path": "apps/web/src/lib/conhecimento/fato.ts",
+        "sha256": "6b255ae9925028819bd6f71e9068e49366247013804f87aef8e7d7440250fcf9",
+        "antesSha256": null,
+        "preservado": true
+      },
+      {
+        "path": "apps/web/src/lib/identidade/proveniencia.ts",
+        "sha256": "f602a37597a58dc143a5a1dcf315757b3978010cbf1a610893ea29b31696bd41",
+        "antesSha256": null,
+        "preservado": true
+      },
+      {
+        "path": "apps/web/src/lib/identidade/proveniencia.test.ts",
+        "sha256": "7ce2328190b6c66a9c3d0e530deeae26ac2cea674c696fa4024524038a418200",
+        "antesSha256": null,
+        "preservado": true
+      },
+      {
+        "path": "apps/web/src/lib/kolo-vivo/conhecimento-ordem-controles.test.ts",
+        "sha256": "c5fcefd827f240e680ee0edfc80ddd9ebb4559b20bfc79e9418085a4e0627bdf",
+        "antesSha256": null,
+        "preservado": true
+      },
+      {
+        "path": "supabase/migrations/20261123170000_identidade_proveniencia.sql",
+        "sha256": "2cb7425cd1307bf2b2e47a707be9c4529ca4299ee38655ffea7548d021a98527",
+        "antesSha256": null,
+        "preservado": true
+      },
+      {
+        "path": "scripts/bancada/ayla-referencias/g02-c2-onboarding-depois.config.mts",
+        "sha256": "5d58de0c243657ed4a44b1a8ae2758405e795adc9615247827c3d49c1bd642e3",
+        "antesSha256": null,
+        "preservado": true
+      },
+      {
+        "path": "scripts/bancada/ayla-referencias/g02-c2-onboarding-depois.test.mts",
+        "sha256": "f4002165521448719dfe906a76914fbbd0373a26e888c9f275a7323a40531064",
+        "antesSha256": null,
+        "preservado": true
+      },
+      {
+        "path": "scripts/bancada/ayla-referencias/g02-c2-onboarding-depois-manifesto.mjs",
+        "sha256": "6401471f5671c32e6ed8803238503f558f92d9cc9a242b678e410a966855aaf0",
+        "antesSha256": null,
+        "preservado": true
+      },
+      {
+        "path": "docs/analises/AYLA-G02-ONBOARDING-IDENTIDADE-CORRECOES-2026-11-23.md",
+        "sha256": "ee6a79e07bee6c369516d2bcb2fb486a192286f47d00e9ac3c7f0fbf0029beed",
+        "antesSha256": null,
+        "preservado": true
+      }
+    ]
+  },
+  "typecheck": {
+    "saida": 2,
+    "limite": "Sete erros WIP em orchestrator.ts/rules.ts sobre ConsultaCriancaPendente, preservados no output; não corrigidos aqui."
+  },
+  "lintEspecificoSaida": 0,
+  "limites": [
+    "Diff cumulativo dos dois módulos inclui fundação anterior.",
+    "Teste em memória não prova produção/CAS PostgREST.",
+    "Nenhum PEND editado, nenhum gate operacional encerrado."
+  ]
+}

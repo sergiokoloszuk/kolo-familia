@@ -18,6 +18,28 @@ const bp = (id: string): BoaPraticaRecuperada => ({
 const FAM = "fam-1";
 const OUTRA = "fam-2";
 
+describe("G04: abstenção e revisão efetivamente enviada", () => {
+  it("distingue ausência de pertinência, revisão indisponível e decisão explícita", () => {
+    for (const motivoAbstencao of ["sem_pertinencia", "revisao_indisponivel", "conhecimento_nao_necessario"] as const) {
+      expect(motivoDoVazio({ skills: ["comunicacao"], tags: 0, motivoAbstencao })).toBe(motivoAbstencao);
+      expect(motivoDoVazio({ skills: ["comunicacao"], tags: 0, motivoAbstencao, erroNaConsulta: true })).toBe("erro_na_consulta");
+    }
+  });
+  it("registra revisão/hash sem conteúdo ou aprovação humana presumida", () => {
+    const unidade = { ...bp("u1"), versao: 2, hash_conteudo: "a".repeat(64), revisao_conferida: true,
+      titulo: "Texto editorial que não deve virar log", versao_conversa: "Conteúdo que não deve virar log" };
+    const r = montarRastro({ canal: "web", familyId: FAM, membroId: "m1", skills: ["comunicacao"],
+      recuperadas: [unidade], enviadas: [unidade] });
+    expect(r.revisoesEnviadas).toEqual([{ id: "u1", versao: 2, hash_conteudo: "a".repeat(64), revisao_conferida: true }]);
+    expect(JSON.stringify(r)).not.toContain("deve virar log");
+    expect(JSON.stringify(r)).not.toContain("aprovacao_humana");
+  });
+  it("fixture legada sem revisão não ganha conferência inventada", () => {
+    const r = montarRastro({ canal: "whatsapp", familyId: FAM, membroId: "m1", skills: ["sono"], recuperadas: [bp("a")], enviadas: [bp("a")] });
+    expect(r.revisoesEnviadas?.[0]).toEqual({ id: "a", versao: null, hash_conteudo: null, revisao_conferida: false });
+  });
+});
+
 describe("A · recuperação encontrou conteúdo", () => {
   it("1. os ids ficam rastreados, recuperados e enviados", () => {
     const r = montarRastro({

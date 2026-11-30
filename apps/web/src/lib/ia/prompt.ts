@@ -319,13 +319,13 @@ Você está falando com ${ctx.cuidador.nome}${
     const linhas = ctx.membros.map((m) => {
       const pron = pronomesPara(m.genero);
       const gen = pron.generoDefinido ? ` (${pron.sujeito})` : "";
-      const idadeTxt = m.idade != null ? `${m.idade} anos` : "idade não informada";
+      const idadeTxt = m.idade != null ? `${m.idade} anos` : "idade exata não comprovada";
       const perfil = m.perfil?.trim() ? ` — ${m.perfil.trim()}` : "";
-      return `- ${m.nome}, ${idadeTxt}${gen}${perfil}`;
+      return `- ${m.nome}, ${idadeTxt}${gen}${perfil}${m.identidadeContexto ? `\n  ${m.identidadeContexto}` : ""}`;
     });
     partes.push(
       `<familia_membros>
-Pessoas atípicas cadastradas nesta família — você JÁ sabe quem são, a idade e o básico de cada uma. NÃO pergunte quem são nem a idade; quando o cuidador citar um destes nomes, é esta pessoa. Use a idade EXATA (nunca chute):
+Pessoas cadastradas nesta família. Preserve a origem e a precisão indicadas. Idade declarada/estimada não é nascimento exato; dado legado não é ausência. Confira só o detalhe cuja precisão mude a orientação, sem repetir cadastro. Quando citar um destes nomes, considere esta pessoa e não transfira fatos entre irmãos:
 ${linhas.join("\n")}
 </familia_membros>`,
     );
@@ -347,7 +347,7 @@ ${linhas.join("\n")}
     const nome = ctx.membroFoco.nome;
     const tratamentoLinha =
       idade == null
-        ? `tratamento: a idade de ${nome} NÃO foi informada — NUNCA invente nem chute idade (não diga "X anos" nem "menino/menina de X anos"); refira-se pelo nome.`
+        ? `tratamento: idade exata de ${nome} não comprovada; preserve eventual declaração/estimativa abaixo, sem fabricar idade ou nascimento. Refira-se pelo nome.`
         : idade >= 18
           ? `tratamento: ${nome} tem EXATAMENTE ${idade} anos — é ADULTO(a). Refira-se pelo nome ou "seu filho(a)"; NUNCA "criança/criancinha" nem diminutivos. NUNCA cite uma idade diferente de ${idade}.`
           : idade >= 13
@@ -356,7 +356,8 @@ ${linhas.join("\n")}
     partes.push(
       `<membro_atipico>
 nome: ${nome}
-idade: ${ctx.membroFoco.idade} anos
+idade: ${ctx.membroFoco.idade === null ? "exata não comprovada" : `${ctx.membroFoco.idade} anos`}
+${ctx.membroFoco.identidadeContexto ?? ""}
 perfil: ${ctx.membroFoco.perfil}
 ${generoLinha}
 ${tratamentoLinha}

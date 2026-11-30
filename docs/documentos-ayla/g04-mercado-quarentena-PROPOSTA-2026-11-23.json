@@ -1,0 +1,59 @@
+{
+  "estado": "PROPOSTA_LOCAL_NAO_APLICADA",
+  "data": "2026-11-23",
+  "aprovacao_humana": "pendente",
+  "aplicacao_automatica": false,
+  "destino_existente": "boas_praticas.status",
+  "condicoes": [
+    "Revisar a fonte original e localizadores antes de editar conteúdo ou reativar.",
+    "Conferir ID, versão, status e hashes atuais; divergência exige nova revisão e não overwrite.",
+    "Preservar a revisão anterior e sua fonte; arquivar não apaga o material.",
+    "Qualquer bancada com esta proposta aplicada em memória deve declarar os dois overrides; nenhum foi aplicado nos artefatos depois-codigo desta missão.",
+    "Registro editorial de snapshot não é prova de PDF relido nem de configuração atual em produção."
+  ],
+  "fonte_de_evidencia": "outputs/g04-mercado-20261123/baseline.json",
+  "fonte_de_evidencia_sha256": "4f2a852d19b9b84926d95c7cec0d4bd41f91cc7bae5093ee2cbc9433d7817ba8",
+  "alteracoes_propostas": [
+    {
+      "unidade_id": "382b2389-199b-4042-adbb-4128cdc34a2c",
+      "codigo_externo": "BP-FOC-04",
+      "precondicao": {
+        "versao": 1,
+        "status": "ativo",
+        "hash_conteudo_recuperado": "6301b9c355b2ef6a73d548501050eb77a5870ed895b153d40194859bcdc23c56",
+        "hash_registro_snapshot": "e96632ed5c41485bd78352e1771ff1c1d0c8cd77343cc6c30e5e87399e59a6b1"
+      },
+      "patch_proposto": { "status": "arquivado" },
+      "motivo": "Tempos e condições de descanso precisam de conferência editorial; texto e passos trazem organizações diferentes, sem localizador comprovado nesta investigação.",
+      "referencia_bibliografica_capturada": "KoloFoco Material de referência.pdf",
+      "hash_pdf_original": null,
+      "reativacao": "Somente após revisão humana do original, público, objetivos e alegações, com revisão rastreável pelo mecanismo editorial existente."
+    },
+    {
+      "unidade_id": "01bf68ff-3071-400b-9fd7-9b3b6aff4538",
+      "codigo_externo": "BP-SEN-05",
+      "precondicao": {
+        "versao": 1,
+        "status": "ativo",
+        "hash_conteudo_recuperado": "9603deb5a0123963b20ebd41cbdbed876f97489af7faa19eb41fdf06685b40c8",
+        "hash_registro_snapshot": "00bb0b43015d449b5491ec68056f273496c7ecf89915bc564206b4c0670d0707"
+      },
+      "patch_proposto": { "status": "arquivado" },
+      "motivo": "Público e finalidade do texto-conversa divergem dos metadados e do registro original; requer nova curadoria da transformação editorial.",
+      "referencia_bibliografica_capturada": "Kolo Sensorial Material de referencia.pdf",
+      "hash_pdf_original": null,
+      "reativacao": "Somente após revisão humana da correspondência entre fonte, texto-conversa, público e condições, mantendo ID e rastreabilidade."
+    }
+  ],
+  "conciliacao_de_origem_sem_alteracao_proposta": [
+    {
+      "unidade_id": "4f7f16aa-f67a-44d1-bf4b-ce23c54f7e35",
+      "codigo_externo": "BP-TRA-11",
+      "versao_capturada": 2,
+      "status_capturado": "ativo",
+      "referencia_bibliografica_capturada": "Cérebro da Criança - Daniel Siegel & Tina Payne Bryson, fotografia da edição da Karina",
+      "etiqueta_da_fixture_D": "pós — BP derivada",
+      "decisao": "Preservar uso legítimo em tarefa/participação; conciliar origem bibliográfica e contribuição editorial da pós. Não declarar leitura direta do original da pós pela etiqueta da fixture."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "sha": "5003f3cd12ae59bbd1ce8ecfc2259f7c8e830d5b",
+  "criterio": "Fontes obtidas do Git nesse SHA. A correspondência com runtime depende das provas de implantação; não é captura do pedido real de uma família.",
+  "arquivos": [
+    {
+      "path": "apps/web/src/app/api/health/route.ts",
+      "sha256": "b5b4e81c029d7b5b34a16c76f222539ec487a97c25cbc43c92fd27af4dae7b06"
+    },
+    {
+      "path": "apps/web/src/app/api/ayla/webhook/route.ts",
+      "sha256": "c6420c56a505c3080723102af0a62580ab0abea0187b0b91f11d76bdf257a5fb"
+    },
+    {
+      "path": "apps/web/src/app/api/conversar/stream/route.ts",
+      "sha256": "0ed12678a3c1d58028b0001c088bd0d69a996e8a003520778c70392e1db2bbde"
+    },
+    {
+      "path": "apps/web/src/lib/supabase/server.ts",
+      "sha256": "bd755c6a16e18f5583a36443c39edd54b92863e5cbc283d78a4957df941f148e"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/orchestrator.ts",
+      "sha256": "af15f5256c2fc03f872436542f805e30035a7b6633bea59ea920a8a418050c7a"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/experimental.ts",
+      "sha256": "13962f88b9c16e0d6fb6959d230dea008d9af64b417394cefcc83ce2b51904dd"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/documentos.ts",
+      "sha256": "f25ef242c231bf3ddc716a5caed856bae004a8cc05ed7e99c4c1c54d33690ec0"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/experimental-prompt.ts",
+      "sha256": "9aff07cdf59a9cd14789f26cfaa394c3831023c4361dca5608b9e547daf2573a"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/experimental-foco.ts",
+      "sha256": "6e4ac840938a781ff4d45627efa5fce02115b9748861d798bfe1033bfccdee25"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/experimental-memoria.ts",
+      "sha256": "638859d064292c88e4602f8afcd902cfa32fffec877c9d65fa3d8b5c8f4efb9f"
+    },
+    {
+      "path": "apps/web/src/lib/ia/engine.ts",
+      "sha256": "cda8f0a24c2859aa40a8b95d96ef417e2bed016150ac0fc41ec69f6e4f0da5a2"
+    },
+    {
+      "path": "apps/web/src/lib/ia/context.ts",
+      "sha256": "c60dc2b8c1c9d9beaac681da173ef620db98f65f7f6d83b125e624732b268d65"
+    },
+    {
+      "path": "apps/web/src/lib/ia/prompt.ts",
+      "sha256": "4af540a357b26266e110e3c583d169bdf7403753bbae33503aeb206d092c2c2c"
+    },
+    {
+      "path": "apps/web/src/lib/ia/router.ts",
+      "sha256": "d09294a22f9bc3cc9002be655b85679ae684b3376e68b6dfb1da5d0ccff3d8ae"
+    },
+    {
+      "path": "apps/web/src/lib/ia/provider.ts",
+      "sha256": "2b63a7bd4f7f6035158319962bb249e6f632cf8182fda9235e636d8023e9c37f"
+    },
+    {
+      "path": "apps/web/src/lib/conducao/diretrizes.ts",
+      "sha256": "291f465166858515114a95fa5c155535fee254fadc78a7598505fbebdc833d38"
+    },
+    {
+      "path": "apps/web/src/lib/conducao/dna-especialistas.ts",
+      "sha256": "5253070e079947532cfff41d87a7f998113124dda4bcfa68a7ac99344291ae5f"
+    },
+    {
+      "path": "apps/web/src/lib/conducao/piloto.ts",
+      "sha256": "6e36f7fe3d91d940c36e7d1974ddeb5ce0c5e25ec34adb5bfb163ea1f5b9f5c7"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/recuperar.ts",
+      "sha256": "6ff661b2783a952471e28742124d212eef73d87291c9a9ed091813d1a7d21c81"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/aderencia.ts",
+      "sha256": "136f00ae94e31b74e1676bf98fc0d20075124ab4095e8d2613d2c1a749caa854"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/rastro.ts",
+      "sha256": "473a03b1041ac7ced1d08f7122d5fa9f19650d3188752aade1765db151981ff7"
+    },
+    {
+      "path": "apps/web/src/lib/bia/contexto-ayla.ts",
+      "sha256": "48666b70e46be4991b657a0d315a23761432745c39863e0ab156fa45cdbc570b"
+    },
+    {
+      "path": "apps/web/src/lib/bia/flag.ts",
+      "sha256": "906d0de81793708dff3580f9155649cd5d03bf902943e60a9b2ff7e0fb517383"
+    },
+    {
+      "path": "apps/web/src/lib/bia/retriever.ts",
+      "sha256": "61bd5cf2eca798b7ad47f78a22b00941c6f6a33298a9803b83ce0c771e0f1bcd"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/experimental-contexto.ts",
+      "sha256": "806bbbaa4eeacde196181d7e568ff1ad77bafdc1fad5811c801804bb44ed2254"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/pronomes.ts",
+      "sha256": "48a993f0e9196db8b04c598cfa8572a3d880a48b21e7c36a78f0e1e0415d7fe4"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/crianca-nome.ts",
+      "sha256": "eddf088169857d158fdd66cbd26e7574e9094779be656f4470c985569eec6eff"
+    },
+    {
+      "path": "apps/web/src/lib/idade.ts",
+      "sha256": "eb9f6b41624f12c3ca84b598d01fe1bbd7b6111b976e2212c373c43982703c65"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/extrator-escrita.ts",
+      "sha256": "f1e2c3dca411e7cbb287af2973e982df15d8c66d86511e561b53c34744a698b4"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/memoria-temporal.ts",
+      "sha256": "069f306d4cf380893821b5f7e234617d84bd8367119c853dc1e246c685934d67"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/campos.ts",
+      "sha256": "a3274dcecb2331f7c2160a907f0e79f6dcff1fe4ba1a80deb80f1867a595e595"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/subcampos.ts",
+      "sha256": "8115213c717b64517ab93b9b167e6ae04486ed61c63b4da4ee7fd9fb2d5f0213"
+    }
+  ],
+  "diffFuncionalLocalSha256": "c4c25bc85642d366d0aeb4b9bcf6851cf9e461488f8e8c5f7c635e74ffa62c47"
+}

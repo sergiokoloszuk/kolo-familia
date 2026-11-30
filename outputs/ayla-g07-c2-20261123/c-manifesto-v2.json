@@ -1,0 +1,86 @@
+{
+  "criadoEm": "2026-11-23T18:49:01.675Z",
+  "escopo": "Somente3testes autorizados+compacto do helper/teste; nenhum outro funcional por C",
+  "arquivos": [
+    {
+      "path": "apps/web/src/lib/identidade/proveniencia.ts",
+      "sha256": "8135c149a3282b43e957a5fb6d9d655378ed5b975af16647f32126d6556c3cc4"
+    },
+    {
+      "path": "apps/web/src/lib/identidade/proveniencia.test.ts",
+      "sha256": "edb8806e75df5f964d28c85859957963db9132f40af003ed9cabeca9b8f8f3ef"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/memoria-continuidade-caminho-real.test.ts",
+      "sha256": "9c8b3a8d1c63acd06397a47e76cbcc6368af0b6c3211b7ae04b8b884926c0daa"
+    },
+    {
+      "path": "apps/web/src/lib/familia/limite-criancas.test.ts",
+      "sha256": "0491fc130e8ad727452f22e39c7111c0d4a3b1582ddc6bad44b113d612d95185"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/sujeito-samara.test.ts",
+      "sha256": "3cd11efc4383e84a0c107c6a1025c35e75bb443de3a051fc48022c89894c9783"
+    }
+  ],
+  "baseline": {
+    "path": "c-fixtures-baseline.json",
+    "sha256": "07162ce4c7cf94349c05d3ef5b22d21b971f6655effaf87977206e584dfc5007"
+  },
+  "helperV1Sha256": "271221438d59d04b8e412139d5726d8ab436d97f279bd8996a9e8091497326f1",
+  "diffs": [
+    {
+      "path": "c-diff-memoria-continuidade-caminho-real.test.ts.patch",
+      "sha256": "a5a2330a3b7b1d53e306ace5f53efc1fd76ca4c0856c2eed9c0ebcad059dcf55"
+    },
+    {
+      "path": "c-diff-limite-criancas.test.ts.patch",
+      "sha256": "4446883e6d7b38231fc91edcf96e0fa771410768c65e88f030981ee47d5691bb"
+    },
+    {
+      "path": "c-diff-sujeito-samara.test.ts.patch",
+      "sha256": "203f4a0c6813f0b5feea9d56dc09d6c27aaa9ce388c8fd80a8f0080ffe6fb7fb"
+    },
+    {
+      "path": "c-diff-compacto.patch",
+      "sha256": "d746f77e0b5b435e93517da72791e89592d2b7353ba20d4c2d408338236bbdce"
+    }
+  ],
+  "testes": [
+    {
+      "nome": "c-fixtures-antes.json",
+      "sha256": "9284752afe9ed367f456422b4f89c7e04c4f2e4686100ae9c049541e9271e6de",
+      "total": 22,
+      "passaram": 16,
+      "falharam": 6
+    },
+    {
+      "nome": "c-fixtures-compacto-final-v2.json",
+      "sha256": "699b60ea9e5416016e1a2bb9c0dcabd79650994d8fba517d11ecb653cac53a80",
+      "total": 45,
+      "passaram": 45,
+      "falharam": 0
+    }
+  ],
+  "verificacoes": {
+    "typescriptFinalSaida": 0,
+    "lint5FinalSaida": 0,
+    "diffCheckSaida": 0
+  },
+  "extras": [
+    {
+      "path": "docs/analises/AYLA-G02-C2-REGRESSAO-C-V2-2026-11-23.md",
+      "sha256": "0699c0a7789a4fa36a336a715e3905161ab255b692ed263f99f2b7ea739784ea"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g02-c2-c-regressao-v2-manifesto.mjs",
+      "sha256": "2650e1bcb5c00753396ea89c023f872d15ab39af7d92f1d48c2cdd7720702bcf"
+    }
+  ],
+  "veredito": "PASSOU COM RESSALVAS nos específicos. Não substitui ampla central V2 nem libera A/B/produção.",
+  "limites": [
+    "Modelo/extrator controlados, rede bloqueada; nenhum ambiente real.",
+    "Baseline amplaV1 preservado pelo root; suas outras falhas não são reclassificadas aqui.",
+    "Sem alteração de PEND por C."
+  ]
+}

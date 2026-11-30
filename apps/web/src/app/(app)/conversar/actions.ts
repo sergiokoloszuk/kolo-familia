@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { after } from "next/server";
+import { createHash, randomUUID } from "node:crypto";
 import { z } from "zod";
 import { createClient, createServiceRoleClient } from "@/lib/supabase/server";
 import { respondAsOutputType } from "@/lib/ia/engine";
@@ -11,14 +12,11 @@ import { trackFeature } from "@/lib/analytics/track";
 import { extrairAtualizacoes, type PropostaAtualizacao } from "@/lib/ia/atualizar";
 import { objetivoDaConversa, enquadrarObjetivo } from "@/lib/conducao/objetivo";
 import { ofereceuPlano } from "@/lib/ia/marcadores";
-import { extrairESalvarEventos } from "@/lib/ayla/eventos";
-import {
-  MEMBRO_CAMPOS_TOPLEVEL,
-  MEMBRO_CAMPOS_EXTRAS,
-  membroCampoStorage,
-} from "@/lib/kolo-vivo/campos";
-import { appendFato, aplicarTextoCampo } from "@/lib/kolo-vivo/incorporar";
-import { idadeAnos, hojeLocalISO } from "@/lib/idade";
+import { montarKoloVivoResumo } from "@/lib/kolo-vivo/incorporar";
+import { janelaFontesConversa, citacaoCompativelComMembro } from "@/lib/kolo-vivo/fontes-conversa";
+import { registrarPropostasWeb, type ConteudoPropostaWeb } from "@/lib/kolo-vivo/propostas-web";
+import { confirmarPropostasConversa } from "@/lib/kolo-vivo/confirmar-web";
+import { idadeAnos } from "@/lib/idade";
 import { requireActiveWrite, SubscriptionBlockedError } from "@/lib/auth/require-active-write";
 import { resolveFamily } from "@/lib/auth/current-family";
 
@@ -64,13 +62,15 @@ async function requireFamily() {
 const criarConversaSchema = z.object({
   membroAtipicoId: z.string().uuid().nullable(),
   texto: z.string().trim().min(1, "Mensagem vazia").max(2000),
+  // Opcional para clientes anteriores. O formulário atual preserva o ID no retry.
+  requisicaoId: z.string().uuid().optional(),
 });
 
 export async function criarConversa(
   input: z.infer<typeof criarConversaSchema>,
 ): Promise<{ conversaId: string } | { erro: string; assinatura?: boolean }> {
-  const { membroAtipicoId, texto } = criarConversaSchema.parse(input);
-  const { supabase, family } = await requireFamily();
+  const { membroAtipicoId, texto, requisicaoId } = criarConversaSchema.parse(input);
+  const { supabase, family, user } = await requireFamily();
   // Assinatura: em vez de dar throw (o Next MASCARA a mensagem de server action
   // que sobe sem tratamento → vira "Server Components render error" genérico),
   // devolvemos um sinal pra UI mostrar "quer assinar?" + botão pra /assinatura.
@@ -81,30 +81,67 @@ export async function criarConversa(
     throw e;
   }
 
-  const { data: nova, error } = await supabase
-    .from("conversas")
-    .insert({
-      family_account_id: family.id,
-      membro_atipico_id: membroAtipicoId,
-      titulo: texto.slice(0, 80),
-    })
-    .select("id")
-    .single();
-  if (error || !nova) throw new Error(`Falha ao criar conversa: ${error?.message}`);
-
-  await supabase.from("mensagens_skill").insert({
-    conversa_id: nova.id,
-    family_account_id: family.id,
-    papel: "user",
-    conteudo: texto,
-  });
-
-  agendarTituloConversa(family.id, nova.id as string, texto);
-  after(() =>
-    trackFeature({ familyId: family.id, evento: "conversa_mensagem", detalhe: { nova: true } }),
-  );
-
-  return { conversaId: nova.id as string };
+  try {
+    if (membroAtipicoId) {
+      const { data: membro, error } = await supabase.from("membros_atipicos").select("id")
+        .eq("id", membroAtipicoId).eq("family_account_id", family.id).eq("ativo", true).maybeSingle();
+      if (error) return { erro: "Não consegui conferir sobre quem é a conversa. Tente novamente." };
+      if (!membro) return { erro: "Escolha uma pessoa ativa da sua família ou converse sobre a família em geral." };
+    }
+    const id = requisicaoId ?? randomUUID();
+    // Marca de criação parcial, não um recibo de mensagem nem outra memória.
+    // O servidor vincula a operação ao ator/alvo/conteúdo; o hash não vem da UI.
+    const assinatura = createHash("sha256").update(JSON.stringify([family.id, user.id, membroAtipicoId, texto])).digest("hex");
+    const marca = { versao: 1, assinatura, autor_user_id: user.id };
+    const colunasConversa = "id, family_account_id, membro_atipico_id, contexto_inicial";
+    const criada = await supabase.from("conversas").insert({
+      id, family_account_id: family.id, membro_atipico_id: membroAtipicoId,
+      titulo: texto.slice(0, 80), contexto_inicial: { entrada_web_v1: marca },
+    }).select(colunasConversa).maybeSingle();
+    let conversa = criada.data;
+    if (criada.error?.code === "23505") {
+      const existente = await supabase.from("conversas").select(colunasConversa)
+        .eq("id", id).eq("family_account_id", family.id).maybeSingle();
+      if (existente.error) return { erro: "Não consegui conferir o envio anterior. Tente novamente sem alterar o relato." };
+      conversa = existente.data;
+    } else if (criada.error || !conversa) {
+      return { erro: "Não consegui iniciar a conversa. Seu relato ainda não foi confirmado; tente novamente." };
+    }
+    const anterior = (conversa?.contexto_inicial as { entrada_web_v1?: typeof marca } | null)?.entrada_web_v1;
+    if (!conversa || conversa.id !== id || conversa.family_account_id !== family.id
+      || conversa.membro_atipico_id !== membroAtipicoId || anterior?.versao !== 1
+      || anterior.assinatura !== assinatura || anterior.autor_user_id !== user.id) {
+      return { erro: "Este envio não corresponde à conversa anterior. Envie novamente a partir do formulário." };
+    }
+    const colunasMensagem = "id, conversa_id, family_account_id, papel, conteudo, metadata";
+    const inserida = await supabase.from("mensagens_skill").insert({
+      id, conversa_id: id, family_account_id: family.id, papel: "user", conteudo: texto,
+      metadata: { entrada_web_v1: marca },
+    }).select(colunasMensagem).maybeSingle();
+    let mensagem = inserida.data;
+    const novaMensagem = !inserida.error && Boolean(mensagem);
+    if (inserida.error?.code === "23505") {
+      const existente = await supabase.from("mensagens_skill").select(colunasMensagem)
+        .eq("id", id).eq("conversa_id", id).eq("family_account_id", family.id).maybeSingle();
+      if (existente.error) return { erro: "Não consegui conferir sua mensagem anterior. Tente novamente sem alterar o relato." };
+      mensagem = existente.data;
+    } else if (inserida.error || !mensagem) {
+      return { erro: "A conversa foi iniciada, mas não confirmei sua mensagem. Tente novamente sem alterar o relato." };
+    }
+    const origem = (mensagem?.metadata as { entrada_web_v1?: typeof marca } | null)?.entrada_web_v1;
+    if (!mensagem || mensagem.id !== id || mensagem.conversa_id !== id || mensagem.family_account_id !== family.id
+      || mensagem.papel !== "user" || mensagem.conteudo !== texto || origem?.assinatura !== assinatura
+      || origem.versao !== 1 || origem.autor_user_id !== user.id) {
+      return { erro: "Não consegui confirmar o conteúdo da mensagem. O envio não será tratado como concluído." };
+    }
+    if (novaMensagem) {
+      agendarTituloConversa(family.id, id, texto);
+      after(() => trackFeature({ familyId: family.id, evento: "conversa_mensagem", detalhe: { nova: true } }));
+    }
+    return { conversaId: id };
+  } catch {
+    return { erro: "Não consegui confirmar o envio. Tente novamente sem alterar o relato." };
+  }
 }
 
 const adicionarMsgSchema = z.object({
@@ -367,12 +404,12 @@ export async function criarPlanoDaConversa(
 
 // ============================================================
 // Atualizar — a IA propõe o que registrar (Kolo Vivo / conquista /
-// desafio). proporAtualizacao só LÊ; confirmarAtualizacao grava o que
-// o usuário deixou marcado no preview.
+// desafio). A proposta fica versionada na fila existente; a confirmação
+// relê seus IDs e fontes no servidor antes de aplicar a seleção.
 // ============================================================
 
 export type PropostaResult =
-  | { ok: true; proposta: PropostaAtualizacao; temMembro: boolean }
+  | { ok: true; proposta: PropostaAtualizacao; temMembro: boolean; referencias: { grupoId: string; perfil: string[]; conquista?: string; desafio?: string } }
   | { ok: false; error: string };
 
 const conversaIdSchema = z.object({ conversaId: z.string().uuid() });
@@ -393,15 +430,19 @@ export async function proporAtualizacao(
       .maybeSingle();
     if (!conversa) return { ok: false, error: "Conversa não encontrada." };
 
-    const { data: msgs } = await supabase
+    const { data: msgs, error: erroMensagens } = await supabase
       .from("mensagens_skill")
-      .select("papel, conteudo")
+      .select("id, papel, conteudo, created_at")
       .eq("conversa_id", conversaId)
-      .order("created_at", { ascending: true });
-    const transcript = (msgs ?? [])
-      .map((m) => `${m.papel === "user" ? "Responsável" : "Kolo"}: ${m.conteudo}`)
-      .join("\n\n")
-      .slice(0, 8000);
+      .order("created_at", { ascending: false })
+      .limit(60);
+    if (erroMensagens) return { ok: false, error: "Não consegui consultar a conversa para preparar o registro." };
+    const janela = janelaFontesConversa([...(msgs ?? [])].reverse());
+    const { data: membrosDaFamilia, error: erroMembros } = await supabase.from("membros_atipicos")
+      .select("id, nome, ativo").eq("family_account_id", family.id);
+    if (erroMembros || (conversa.membro_atipico_id && !membrosDaFamilia?.some(m => m.id === conversa.membro_atipico_id && m.ativo !== false))) {
+      return { ok: false, error: "Não consegui conferir a pessoa desta conversa. O Perfil foi preservado." };
+    }
 
     const rel = conversa.membros_atipicos as
       | { nome: string; data_nascimento: string | null; perfil: string }
@@ -423,7 +464,18 @@ export async function proporAtualizacao(
     );
 
     const proposta = await extrairAtualizacoes({
-      transcript,
+      transcript: janela.transcript,
+      entradaNormalizada: janela.entradaNormalizada,
+      contextoRecente: janela.contextoRecente,
+      modo: "estrito",
+      fontes: janela.fontes.filter(m => Boolean(m.id)).map(m => ({
+        id: `mensagens_skill:${m.id!}`,
+        alvo: { family_account_id: family.id, membro_atipico_id: conversa.membro_atipico_id as string | null },
+        papel: "familia" as const,
+        // O recorte limita o pedido ao modelo, não a evidência original.
+        texto: msgs!.find(original => original.id === m.id)!.conteudo,
+        em: m.created_at ?? null,
+      })),
       koloVivoResumo,
       membro,
       // ⚠️ SERVICE ROLE, e só pra medir. `api_calls` é auditoria: a RLS recusa
@@ -435,10 +487,29 @@ export async function proporAtualizacao(
       via: "web_conversa",
       meta: { conversa_id: conversaId },
     });
+    const compativel = (f?: { citacao?: string | null; fonte?: { id: string } }) => {
+      const original = msgs?.find(m => `mensagens_skill:${m.id}` === f?.fonte?.id);
+      return Boolean(original) && citacaoCompativelComMembro(f?.citacao, conversa.membro_atipico_id as string | null, membrosDaFamilia ?? [], original!.conteudo);
+    };
+    proposta.koloVivo = proposta.koloVivo.filter(i => i.camada === "camada2" || compativel(i.fato));
+    proposta.fatos = proposta.fatos.filter(f => f.camada === "camada2" || compativel(f));
+    const conteudos: ConteudoPropostaWeb[] = proposta.koloVivo.map(item => ({ destino: "perfil", item }));
+    const quantidadePerfil = conteudos.length;
+    const conquista = conversa.membro_atipico_id && compativel(proposta.registros?.conquista) ? proposta.registros?.conquista : undefined;
+    const desafio = conversa.membro_atipico_id && compativel(proposta.registros?.desafio) ? proposta.registros?.desafio : undefined;
+    if (conquista) conteudos.push({ destino: "diario", campo: "conquista", registro: conquista });
+    if (desafio) conteudos.push({ destino: "diario", campo: "desafio", registro: desafio });
+    const referencia = await registrarPropostasWeb(supabase, {
+      alvo: { family_account_id: family.id, membro_atipico_id: conversa.membro_atipico_id as string | null },
+      via: "web_conversa", referenciaId: conversaId, conteudos,
+    });
     return {
       ok: true,
-      proposta,
+      proposta: { ...proposta, conquista: conquista?.texto ?? null, desafio: desafio?.texto ?? null },
       temMembro: Boolean(conversa.membro_atipico_id),
+      referencias: { grupoId: referencia.grupoId, perfil: referencia.ids.slice(0, quantidadePerfil),
+        conquista: conquista ? referencia.ids[quantidadePerfil] : undefined,
+        desafio: desafio ? referencia.ids[quantidadePerfil + (conquista ? 1 : 0)] : undefined },
     };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "Erro inesperado" };
@@ -447,32 +518,13 @@ export async function proporAtualizacao(
 
 const confirmarSchema = z.object({
   conversaId: z.string().uuid(),
-  koloVivo: z
-    .array(
-      z.object({
-        camada: z.enum(["camada1", "camada2"]),
-        campo: z.string().min(1),
-        subcampo: z.string().trim().nullable().optional(),
-        texto: z.string().trim().min(1),
-        operacao: z.enum(["adicionar", "reescrever"]).default("adicionar"),
-      }),
-    )
-    .default([]),
-  conquista: z.string().trim().min(1).nullable().default(null),
-  desafio: z.string().trim().min(1).nullable().default(null),
+  grupoId: z.string().uuid().optional(),
+  ids: z.array(z.string().uuid()).min(1).max(40).optional(),
+  // Clientes antigos recebem uma orientação de recarregar; seus textos não são aplicados.
+  koloVivo: z.array(z.unknown()).optional(),
+  conquista: z.string().nullable().optional(),
+  desafio: z.string().nullable().optional(),
 });
-
-const FAMILIA_CAMPOS = ["composicao", "rotina", "recursos", "dinamica"] as const;
-
-/**
- * ⚠️ `appendFato` e `aplicarTextoCampo` MORAVAM AQUI, copiados de
- * `lib/kolo-vivo/incorporar.ts`.
- *
- * As duas cópias eram idênticas — conferido removendo comentários e espaços:
- * a única diferença era a palavra `export`. Não havia divergência de
- * comportamento a resolver; havia duas verdades esperando para divergir na
- * primeira correção feita de um lado só. O merge do Kolo Vivo é UM.
- */
 
 export async function confirmarAtualizacao(
   input: z.infer<typeof confirmarSchema>,
@@ -481,210 +533,15 @@ export async function confirmarAtualizacao(
     const data = confirmarSchema.parse(input);
     const { supabase, family } = await requireFamily();
     await requireActiveWrite(family.id);
-
-    const { data: conversa } = await supabase
-      .from("conversas")
-      .select("id, membro_atipico_id")
-      .eq("id", data.conversaId)
-      .eq("family_account_id", family.id)
-      .maybeSingle();
-    if (!conversa) return { ok: false, error: "Conversa não encontrada." };
-    const membroId = conversa.membro_atipico_id as string | null;
-
-    const partes: string[] = [];
-    const now = new Date().toISOString();
-
-    const membroItens = data.koloVivo.filter(
-      (it) => it.camada === "camada1" && membroCampoStorage(it.campo) !== null,
-    );
-    const familiaItens = data.koloVivo.filter(
-      (it) => it.camada === "camada2" && (FAMILIA_CAMPOS as readonly string[]).includes(it.campo),
-    );
-
-    // Kolo Vivo do membro — aplica DIRETO (já revisado no preview), anexando ao
-    // texto existente. Campos legados vão em colunas; os domínios novos
-    // (nutricional, sono, comunicacao…) em categorias_extras.
-    if (membroItens.length > 0 && membroId) {
-      const { data: atual } = await supabase
-        .from("perfil_vivo_membro")
-        .select(
-          "essencial, como_e, corpo_rotina, desafios_regulacao, sensorial, categorias_extras",
-        )
-        .eq("membro_atipico_id", membroId)
-        .maybeSingle();
-
-      const toplevel: Record<string, Record<string, unknown>> = {};
-      for (const campo of MEMBRO_CAMPOS_TOPLEVEL) {
-        toplevel[campo] = (atual?.[campo] as Record<string, unknown>) ?? {};
-      }
-      const extras: Record<string, unknown> =
-        (atual?.categorias_extras as Record<string, unknown>) ?? {};
-
-      for (const it of membroItens) {
-        const onde = membroCampoStorage(it.campo);
-        if (onde === "toplevel") {
-          const prev = (toplevel[it.campo].texto as string) ?? "";
-          toplevel[it.campo] = {
-            ...toplevel[it.campo],
-            texto: aplicarTextoCampo(it.campo, prev, it),
-            atualizado_em: now,
-          };
-        } else if (onde === "extras") {
-          const atualCampo = (extras[it.campo] as Record<string, unknown>) ?? {};
-          const prev = (atualCampo.texto as string) ?? "";
-          extras[it.campo] = {
-            ...atualCampo,
-            texto: aplicarTextoCampo(it.campo, prev, it),
-            atualizado_em: now,
-          };
-        }
-      }
-
-      const { error } = await supabase
-        .from("perfil_vivo_membro")
-        .upsert(
-          {
-            membro_atipico_id: membroId,
-            family_account_id: family.id,
-            ...toplevel,
-            categorias_extras: extras,
-          },
-          { onConflict: "membro_atipico_id" },
-        );
-      if (error) return { ok: false, error: `Falha ao salvar no Perfil: ${error.message}` };
-      partes.push(`${membroItens.length} ${membroItens.length === 1 ? "item" : "itens"} no Perfil`);
-
-      // Linha do tempo (Livro Vivo): a WEB também alimenta a Evolução/relatório —
-      // se um fato confirmado for uma evolução, grava um marco DATADO (mesmo
-      // extrator do WhatsApp). Em after() + service-role: não trava o "confirmar"
-      // e é bônus (nunca quebra o salvamento).
-      const fatosConfirmados = membroItens.map((it) => it.texto).join("\n");
-      after(async () => {
-        try {
-          await extrairESalvarEventos(
-            createServiceRoleClient(),
-            family.id,
-            membroId,
-            fatosConfirmados,
-          );
-        } catch {
-          /* linha do tempo é bônus */
-        }
-      });
-    }
-
-    // Kolo Vivo da família — mesma lógica de anexar.
-    if (familiaItens.length > 0) {
-      const { data: atual } = await supabase
-        .from("perfil_vivo_familia")
-        .select("composicao, rotina, recursos, dinamica")
-        .eq("family_account_id", family.id)
-        .maybeSingle();
-      const secoes: Record<string, Record<string, unknown>> = {};
-      for (const campo of FAMILIA_CAMPOS) {
-        secoes[campo] = (atual?.[campo] as Record<string, unknown>) ?? {};
-      }
-      for (const it of familiaItens) {
-        const prev = (secoes[it.campo].texto as string) ?? "";
-        const novoTexto = it.operacao === "reescrever" ? it.texto : appendFato(prev, it.texto);
-        secoes[it.campo] = { ...secoes[it.campo], texto: novoTexto, atualizado_em: now };
-      }
-      const { error } = await supabase
-        .from("perfil_vivo_familia")
-        .upsert({ family_account_id: family.id, ...secoes });
-      if (error) return { ok: false, error: `Falha ao salvar no Perfil da família: ${error.message}` };
-      partes.push(`${familiaItens.length} ${familiaItens.length === 1 ? "item" : "itens"} no Perfil da família`);
-    }
-
-    // Conquista/desafio → diário (precisa de criança vinculada).
-    if (membroId && (data.conquista || data.desafio)) {
-      const { error } = await supabase.from("diarios").insert({
-        family_account_id: family.id,
-        membro_atipico_id: membroId,
-        data: hojeLocalISO(),
-        conquista: data.conquista ?? null,
-        desafio: data.desafio ?? null,
-        origem: "app",
-        incompleto: true,
-      });
-      if (error) return { ok: false, error: `Falha ao registrar no diário: ${error.message}` };
-      if (data.conquista) partes.push("conquista registrada");
-      if (data.desafio) partes.push("desafio registrado");
-    }
-
-    if (partes.length === 0) {
-      return { ok: false, error: "Nada selecionado pra registrar." };
-    }
-
+    if (!data.grupoId || !data.ids?.length) return { ok: false, error: 'Prepare novamente a proposta antes de salvar. O Perfil foi preservado.' };
+    const resumo = await confirmarPropostasConversa(supabase, {
+      familyId: family.id, conversaId: data.conversaId, grupoId: data.grupoId, ids: data.ids,
+    });
     revalidatePath(`/conversar/${data.conversaId}`);
-    revalidatePath("/kolo-vivo");
-    revalidatePath("/painel");
-    return { ok: true, resumo: partes.join(" · ") };
+    revalidatePath('/kolo-vivo');
+    revalidatePath('/painel');
+    return { ok: true, resumo };
   } catch (e) {
-    return { ok: false, error: e instanceof Error ? e.message : "Erro inesperado" };
+    return { ok: false, error: e instanceof Error ? e.message : 'Erro inesperado' };
   }
-}
-
-/**
- * Resumo compacto do Kolo Vivo atual — dado à IA pra ela não re-sugerir o
- * que já está registrado.
- */
-async function montarKoloVivoResumo(
-  supabase: Awaited<ReturnType<typeof createClient>>,
-  familyId: string,
-  membroId: string | null,
-): Promise<string> {
-  const linhas: string[] = [];
-
-  if (membroId) {
-    const { data: pvm } = await supabase
-      .from("perfil_vivo_membro")
-      .select(
-        "essencial, como_e, corpo_rotina, desafios_regulacao, sensorial, categorias_extras",
-      )
-      .eq("membro_atipico_id", membroId)
-      .maybeSingle();
-    if (pvm) {
-      // Toplevel legados.
-      for (const campo of MEMBRO_CAMPOS_TOPLEVEL) {
-        const resumo = resumoCampo((pvm as Record<string, unknown>)[campo]);
-        if (resumo) linhas.push(`[criança/${campo}] ${resumo}`);
-      }
-      // Domínios novos (categorias_extras) — sem isto, o extrator não enxerga
-      // o que já existe nesses domínios e acaba propondo duplicado.
-      const extras = (pvm.categorias_extras as Record<string, unknown> | null) ?? {};
-      for (const campo of MEMBRO_CAMPOS_EXTRAS) {
-        const resumo = resumoCampo(extras[campo]);
-        if (resumo) linhas.push(`[criança/${campo}] ${resumo}`);
-      }
-    }
-  }
-
-  const { data: pvf } = await supabase
-    .from("perfil_vivo_familia")
-    .select("composicao, rotina, recursos, dinamica")
-    .eq("family_account_id", familyId)
-    .maybeSingle();
-  if (pvf) {
-    for (const campo of ["composicao", "rotina", "recursos", "dinamica"] as const) {
-      const resumo = resumoCampo(pvf[campo]);
-      if (resumo) linhas.push(`[família/${campo}] ${resumo}`);
-    }
-  }
-
-  return linhas.join("\n");
-}
-
-function resumoCampo(json: unknown): string {
-  if (!json || typeof json !== "object") return "";
-  const obj = json as Record<string, unknown>;
-  if (typeof obj.texto === "string" && obj.texto.trim()) return obj.texto.trim();
-  // Onboarding rápido grava listas (interesses, desafios_iniciais, etc.).
-  const partes: string[] = [];
-  for (const [k, v] of Object.entries(obj)) {
-    if (k === "atualizado_em") continue;
-    if (typeof v === "string" && v.trim()) partes.push(v.trim());
-    else if (Array.isArray(v)) partes.push(v.filter((x) => typeof x === "string").join("; "));
-  }
-  return partes.filter(Boolean).join(" · ");
 }

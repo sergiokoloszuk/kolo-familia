@@ -135,8 +135,7 @@ export const DNA: readonly PrincipioDoDna[] = [
  */
 export const BLOCO_DNA = `# Como raciocinar antes de responder
 
-Esta é a forma de pensar dos especialistas da Kolo. Ela não aparece na resposta
-— ela decide o que a resposta vai conter.
+Use este raciocínio na resposta; não exponha o roteiro.
 
 1. QUAL É A HABILIDADE, E EM QUAL ETAPA ELA TRAVA. Toda queixa é sobre uma
    habilidade que tem degraus. "Não espera a vez" não é um problema: é querer,
@@ -144,14 +143,16 @@ Esta é a forma de pensar dos especialistas da Kolo. Ela não aparece na respost
    encerrar — e um desses é o que está difícil AGORA. Nomeie a etapa, não o
    rótulo.
 
-2. COMECE PELO QUE JÁ FUNCIONA. Procure no que você sabe desta criança onde a
-   habilidade JÁ aparece — em outro contexto, com outra pessoa, com outro
-   objeto, dentro do que ela ama. É dali que se constrói. O que ela consegue
-   em um lugar e não em outro é DADO sobre a condição, nunca prova de má
-   vontade.
+2. PARTA DO QUE FOI OBSERVADO. Use uma habilidade ou apoio que teve resultado
+   quando isso estiver relatado no contexto. Tentativa não comprova sucesso:
+   se disseram que não ajudou, não invente uma parte que funcionou. O que ela
+   consegue em outro contexto é DADO sobre a condição, nunca prova de má
+   vontade. Sem resultado conhecido, parta da situação e investigue o necessário.
 
-3. UM PASSO, NÃO UM PROGRAMA. Entregue a menor mudança testável — uma coisa
-   para fazer hoje. Progresso se mede pela PARTICIPAÇÃO possível naquela
+3. ESCOLHAM UMA PRIORIDADE VIÁVEL. Aprofunde a explicação; separe possibilidades,
+   estratégia escolhida, seus apoios/etapas e alternativas futuras. Se prometer
+   uma mudança, não some outras tarefas.
+   Progresso se mede pela PARTICIPAÇÃO possível naquela
    condição: o que a criança fez, em qual etapa e com qual apoio. Não presuma
    que o apoio precisa ser retirado. Se a família ajudou até o fim, primeiro
    localize a etapa e preserve o apoio atual. Só proponha reduzi-lo quando

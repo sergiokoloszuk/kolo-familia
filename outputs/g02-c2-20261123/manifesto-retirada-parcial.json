@@ -1,0 +1,25 @@
+{
+  "criadoEm": "2026-11-23T16:35:37.008Z",
+  "antesPreservado": true,
+  "arquivos": [
+    {
+      "path": "apps/web/src/lib/kolo-vivo/conhecimento.ts",
+      "sha256": "93c177111f7946cc2a5574bfa1646d38682cae409b9542fe4578489736081ef4"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/incorporar.ts",
+      "sha256": "6c74a038118a5313d48d6bc352edfdadc59b735e54d5d677d7072a8d3b750ca9"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/retirada-item.test.ts",
+      "sha256": "2d60b5056b19f2f30d86546b77381f5b0131b3a4582b3db269ad6628bfb61a75"
+    }
+  ],
+  "diffTrackedSha256": "c6467c25f0d5a07a1d66834fbaad9bc5349514974edee2d81588b12b2e18bf07",
+  "testesEspecificos": {
+    "total": 10,
+    "passaram": 10,
+    "falharam": 0
+  },
+  "limite": "10 controles core em memória. Ampla concorrente542/543 eTS2erros externosem integração root; não comprovamprodução/SQL/latência."
+}

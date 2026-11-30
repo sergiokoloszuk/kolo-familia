@@ -1,0 +1,33 @@
+{
+  "tipo": "Diagnóstico sintético offline, somente dois arquivos; aplicativo/testes/workflow intocados",
+  "artefatos": [
+    {
+      "arquivo": "outputs/ayla-publicacao-20261125/d/comparacao-dependencias-base.json",
+      "sha256": "a6d9d2d3cfbd24ff78710f57e146dbe5685e474f9d76ec11491c285eea2b103a"
+    },
+    {
+      "arquivo": "outputs/ayla-publicacao-20261125/d/comparacao-fontes-base.json",
+      "sha256": "922519a7aa6971cc9e02a2162b22d29ca86cfedc82ce6c2dc6a20987ab4d7f89"
+    },
+    {
+      "arquivo": "outputs/ayla-publicacao-20261125/d/diagnosticar-dois.mjs",
+      "sha256": "69761ba2ea9e2d3d214a71c7bbc513a0e63c2b3c4ff555575ca6bb0ff3e0715c"
+    },
+    {
+      "arquivo": "outputs/ayla-publicacao-20261125/d/diagnostico-reporter.mjs",
+      "sha256": "51606f001a0159a9e1ef2c05dbe698e65fb1d85f7fa336f56c975e57cbc4686b"
+    },
+    {
+      "arquivo": "outputs/ayla-publicacao-20261125/d/DIAGNOSTICO.md",
+      "sha256": "f92fefaf17ed45d152a7ccc9d37f5898b75ec1730c26994c834aab6a37b6a755"
+    },
+    {
+      "arquivo": "outputs/ayla-publicacao-20261125/d/dois-r1-execucao.json",
+      "sha256": "3ae408f0b6522761accc4046ed79196be740b83ca66f6cf572484543f4ae59f7"
+    },
+    {
+      "arquivo": "outputs/ayla-publicacao-20261125/d/dois-r1.json",
+      "sha256": "ebc7fc6f1560917de485232339f1227e41ed7b7e8265893b25d25ab91e9130cd"
+    }
+  ]
+}

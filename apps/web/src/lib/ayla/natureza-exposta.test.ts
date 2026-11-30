@@ -104,9 +104,12 @@ describe("B · a exposição, e o que ela não muda", () => {
     expect(ORQ).not.toMatch(/from "@\/lib\/conducao\/fronteiras-forma"/);
   });
 
-  it("11. ZERO chamada de modelo a mais — `chamadasLLM` segue 1", () => {
-    const metrica = EXP.slice(EXP.indexOf("      metrica: {"), EXP.indexOf("      metrica: {") + 900);
-    expect(metrica).toMatch(/chamadasLLM: 1,/);
+  it("11. observar natureza não cria outra chamada; a métrica usa o total medido", () => {
+    const metrica = EXP.slice(EXP.indexOf("      metrica: {"));
+    expect(metrica).toMatch(/chamadasLLM: chamadasModelo,/);
+    // Há um único ponto de invocação, reutilizado por recuperação/regeneração.
+    // Número fixo 1 ocultava as tentativas adicionais que precisam ser medidas.
+    expect((EXP.match(/gerarConversacional\(\{/g) ?? []).length).toBe(1);
   });
 
   it("10. a fala não é tocada: `natureza` entra em `metrica`, nunca em `texto`", () => {

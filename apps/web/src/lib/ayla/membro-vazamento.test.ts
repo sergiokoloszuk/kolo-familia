@@ -30,6 +30,7 @@ import { resolve } from "node:path";
 
 const ORCH = readFileSync(resolve(__dirname, "orchestrator.ts"), "utf8");
 const RESP = readFileSync(resolve(__dirname, "responder.ts"), "utf8");
+const ATRIBUIR = readFileSync(resolve(__dirname, "atribuir-membro-inbound.ts"), "utf8");
 
 describe("o histórico sabe de quem é cada fala", () => {
   it("o SELECT traz membro_atipico_id", () => {
@@ -43,10 +44,23 @@ describe("o histórico sabe de quem é cada fala", () => {
   });
 
   it("o inbound recebe o membro assim que ele é resolvido", () => {
-    // Ele é gravado antes (a trava de idempotência vem primeiro), então a
-    // atribuição é um UPDATE logo depois da resolução.
-    expect(ORCH).toMatch(/\.update\(\{ membro_atipico_id: membroContextoId \}\)/);
-    expect(ORCH).toMatch(/\.eq\("zaap_message_id", inbound\.messageId\)/);
+    // As duas portas delegam ao mesmo aplicador antes de consumir o alvo.
+    // O antigo update por ID externo não provava família, CAS ou recibo.
+    const oficial = ORCH.indexOf("const atribuicaoOficial");
+    const legacy = ORCH.indexOf("const atribuicaoLegacy");
+    const fimOficial = ORCH.indexOf("const exp = ctxExp", oficial);
+    const fimLegacy = ORCH.indexOf("const membroFoco =", legacy);
+    expect(oficial).toBeGreaterThan(0);
+    expect(legacy).toBeGreaterThan(oficial);
+    expect(fimOficial).toBeGreaterThan(oficial);
+    expect(fimLegacy).toBeGreaterThan(legacy);
+    expect(ORCH.slice(oficial, fimOficial))
+      .toContain("await atribuirMembroInbounds");
+    expect(ORCH.slice(legacy, fimLegacy))
+      .toContain("await atribuirMembroInbounds");
+    expect(ATRIBUIR).toContain('.eq("id", r.id).eq("family_account_id", p.familyId).eq("direcao", "inbound")');
+    expect(ATRIBUIR).toContain('.is("membro_atipico_id", null)');
+    expect(ORCH).not.toMatch(/\.eq\("zaap_message_id", inbound\.messageId\)/);
   });
 
   it("o caminho principal passa foco e nomes para o histórico", () => {

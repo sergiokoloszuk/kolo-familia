@@ -36,7 +36,7 @@ export type FeedbackRotina = {
    * - `aposentar`: não precisa mais do recurso → reduzir ao mínimo ou encerrar.
    * - `ajustar_trecho`: falhou num ponto → mexer SÓ nele.
    * - `investigar`: falhou e não dá pra saber onde → UMA pergunta.
-   * - `nenhum`: funcionou inteiro; só registra e comemora.
+   * - `nenhum`: não editar; o resultado distingue sucesso de não tentativa.
    */
   acao: "simplificar" | "aposentar" | "ajustar_trecho" | "investigar" | "nenhum";
 };
@@ -53,11 +53,24 @@ const JA_CONSEGUE =
 const APOSENTAR =
   /\bnao precisa mais (d[oa]s?|de)? ?(car[dt]|quadro|rotina|sequenc|painel)|\btirar? (o )?(quadro|car[dt]|painel)|\bnao usamos mais\b/;
 const NAO_FUNCIONOU =
-  /\bnao (funcionou|adiantou|ajudou|deu certo|rolou|serviu)\b|\bignorou\b|\bcontinuou (brigando|a mesma coisa)\b|\bnao mudou nada\b|\bpiorou\b/;
+  /\bnao (funcionou|funcionaram|adiantou|ajudou|ajudaram|deu certo|deram certo|rolou|serviu)\b|\bignorou\b|\bcontinuou (brigando|a mesma coisa)\b|\bnao mudou nada\b|\bpiorou\b/;
 const FUNCIONOU =
-  /\b(funcionou|ajudou|deu certo|foi melhor|melhorou|deu super certo|foi otimo)\b/;
+  /\b(funcionou|funcionaram|ajudou|ajudaram|deu certo|deram certo|foi melhor|melhorou|deu super certo|foi otimo)\b/;
 /** "funcionou até o banho, mas depois…" — o parcial tem uma dobradiça. */
 const PARCIAL = /\bate\b|\bmas (depois|na hora|quando)\b|\bem parte\b|\bmais ou menos\b|\bum pouco\b/;
+const NAO_TESTOU = /\bnao (?:cheguei a )?(?:testei|testamos|tentei|tentamos|usei|usamos|experimentei|experimentamos|coloquei em pratica|colocamos em pratica|consegui (?:testar|tentar|usar|experimentar))\b(?!\s+mais\b)|\bainda (?:vou|vamos) (?:testar|tentar|usar|experimentar)\b/;
+const ATRIBUIDA_A_AYLA = /\b(voce|a ayla|ayla|a kolo|kolo) (?:disse|falou|diz|comentou|sugeriu|acha|achou|pensa|pensou)\b/;
+const RESULTADO_INCERTO = /\b(talvez|sera|poderia|nao sei|nao sabemos|nao tenho certeza|nao temos certeza)\b/;
+
+function relatoDeResultado(texto: string): string {
+  return texto
+    .split(/(?<=[.!?;])\s*|\n+|,\s*(?=mas\b)|\s+(?=mas\b)/iu)
+    .filter((trecho) => {
+      const t = norm(trecho);
+      return !trecho.includes("?") && !ATRIBUIDA_A_AYLA.test(t) && !RESULTADO_INCERTO.test(t);
+    })
+    .join(" ");
+}
 
 /**
  * O texto fala do quadro que já existe? Só isso autoriza mexer nele.
@@ -81,8 +94,12 @@ export function falaDoQuadro(texto: string, etapas: readonly string[] = []): boo
  * na dúvida, não mexer no quadro é sempre a opção mais barata.
  */
 export function classificarFeedbackRotina(texto: string): FeedbackRotina | null {
-  const t = norm(texto ?? "");
+  const t = norm(relatoDeResultado(texto ?? ""));
   if (!t.trim()) return null;
+
+  // Antes de procurar "ajudou": a família pode estar citando uma promessa
+  // anterior e afirmando que ainda NÃO executou a estratégia.
+  if (NAO_TESTOU.test(t)) return { resultado: "nao_testou", acao: "nenhum" };
 
   // A ordem importa. "Não precisa mais do quadro" também casa com JA_CONSEGUE,
   // e a leitura certa é a mais específica: aposentar o recurso.
@@ -114,6 +131,9 @@ export function classificarFeedbackRotina(texto: string): FeedbackRotina | null 
  * acrescentar cartão pra "compensar", apagar o que estava funcionando.
  */
 export function instrucaoDeAjuste(f: FeedbackRotina): string {
+  if (f.resultado === "nao_testou") {
+    return "ELA CONTOU QUE AINDA NÃO EXPERIMENTOU. Não afirme que funcionou ou falhou, não comemore resultado e NÃO edite nem gere cartões. Respeite a disponibilidade dela; pode ajudar a tornar o começo viável se ela quiser, sem cobrança ou nova lista de tarefas.";
+  }
   switch (f.acao) {
     case "simplificar":
       return `ELA CONTOU QUE JÁ CONSEGUE PARTE DA SEQUÊNCIA. Isso é avanço — reconheça em uma linha, sem discurso. Depois TIRE do quadro as etapas que ela nomeou como dominadas, ou junte duas numa só quando fizer sentido ("camiseta, calça, meia" vira "vestir-se"). MANTENHA tudo o que ela não citou, na mesma ordem. NÃO acrescente etapa nova, NÃO refaça o quadro, NÃO troque as palavras das que ficam. Menos cartão aqui é o objetivo do recurso, não perda.`;

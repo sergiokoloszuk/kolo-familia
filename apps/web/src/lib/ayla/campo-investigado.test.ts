@@ -145,7 +145,9 @@ describe("PEND-187B · fluxo, segurança e recuperação", () => {
   it("a regeneração da fronteira também extrai a fala do envelope", () => {
     const bruto = JSON.stringify({ fala: "Vamos brincar com uma pista por vez.", campo_investigado: null });
     expect(lerEnvelope(bruto).fala).toBe("Vamos brincar com uma pista por vez.");
-    expect(FONTE_EXP).toContain("segunda = lerEnvelope(r2.texto).fala;");
+    expect(FONTE_EXP).toContain("envelopeSegunda = lerEnvelope(r2.texto);");
+    expect(FONTE_EXP).toContain("segunda = envelopeSegunda.fala;");
+    expect(FONTE_EXP).toContain("campoInvestigado = envelopeSegunda?.campo ?? null;");
     expect(FONTE_EXP).not.toContain('segunda = (r2.texto ?? "").trim()');
   });
 
@@ -157,10 +159,11 @@ describe("PEND-187B · fluxo, segurança e recuperação", () => {
   });
 
   it("na recuperação, campo_investigado NÃO é persistido como válido", () => {
-    const bloco = FONTE_EXP.slice(
-      FONTE_EXP.indexOf("if (envelopeFalhou)"),
-      FONTE_EXP.indexOf("const msModelo"),
-    );
+    const inicio = FONTE_EXP.indexOf("if (envelopeFalhou)");
+    const fim = FONTE_EXP.indexOf("const tInspecao", inicio);
+    expect(inicio).toBeGreaterThanOrEqual(0);
+    expect(fim).toBeGreaterThan(inicio);
+    const bloco = FONTE_EXP.slice(inicio, fim);
     expect(bloco).toMatch(/campoInvestigado = null/);
   });
 

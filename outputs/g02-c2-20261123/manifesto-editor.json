@@ -1,0 +1,65 @@
+{
+  "criadoEm": "2026-11-23T15:49:58.998Z",
+  "baseFundacaoSha256": "d26301b30e7ef01229a627cc2cbf3a90e4451f1e7486d833d0bf0c3250b18970",
+  "baselineEditorPreservado": true,
+  "baselineWebPreservado": true,
+  "arquivos": [
+    {
+      "path": "apps/web/src/lib/conhecimento/fato.ts",
+      "sha256": "4c6d634551e1e028b33bbdb6c99685c011027b35bf53749b75dfb83f7a699a32"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/extrair.ts",
+      "sha256": "9caa087f824bc8d4133dcffcbd2c0ae486cb09339cca231e53f03502b3a05f1d"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/extrair.test.ts",
+      "sha256": "743350c52aa9a7e5b14d0d88687cf25846983b1ede6f0a03c9622862af400c16"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/fronteira-do-fato.test.ts",
+      "sha256": "903e793c99b6b39c7d34b3ee58436dcb23b929f5a77540a61bc7083e637a165d"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/fato-fontes.test.ts",
+      "sha256": "7cee1d143ba0435ca1d59d5e50870c69b523182b61d3a541b7d9d57443971c22"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/extrair-proveniencia.test.ts",
+      "sha256": "ddda960bcc8187a95aa30561cf1268fe073a7e475ff68194b7a21eb8305bdfbb"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/conhecimento.ts",
+      "sha256": "58bc8e73e3dd51317a40384eca397caef054bfa2abe9da84c298e069caeae164"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/conhecimento.test.ts",
+      "sha256": "511d8dec091ea1db0c14bdda2edf4db64cd133ebbf4cc0e2b36e6265967ec946"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/incorporar.ts",
+      "sha256": "8c5751e7c7fd662b469767cc5c63d911631e76c797fc11772b6b90352ba32c9a"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/incorporar-conhecimento.test.ts",
+      "sha256": "3346844aa02c0ecfc6707510beece247707c8c99696246076e6d0020723ad0c5"
+    },
+    {
+      "path": "apps/web/src/app/(app)/kolo-vivo/actions.ts",
+      "sha256": "1b73fe707ef63562252fdb8866f5b45187883ece1d9ff140aa0cdf1684d13410"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/editor-actions.test.ts",
+      "sha256": "52b9739a8915c59114cccd498231cb9a77a8c7a941f4f1f687c7392bc12ab95b"
+    }
+  ],
+  "diffTrackedSha256": "b1a5462a9225899809937ff462a10e5fa40d49d8d83a2377ecf316d0257d49e3",
+  "testes": {
+    "arquivo": "vitest-editor-regressao.json",
+    "total": 469,
+    "passaram": 469,
+    "falharam": 0,
+    "sucesso": true
+  },
+  "limite": "Snapshot local; diff completo inclui mudanças prévias preservadas. Arquivos novos só nos hashes, não no diff tracked. Rodada inclui testes de consumidores do integrador; sem comprovação de banco real/produção/latência."
+}

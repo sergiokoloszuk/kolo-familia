@@ -350,7 +350,10 @@ describe("sabotagem — dois escritores sobre o mesmo Perfil Vivo", () => {
   it("o escritor novo grava no membro DO TURNO — nunca num irmão", () => {
     const i = ORQ.indexOf("async function escreverKoloVivoComExtrator(");
     const fn = ORQ.slice(i, ORQ.indexOf("\n}", i));
-    expect(fn).toMatch(/aplicarSugestaoNoMembro\(\s*supabase,\s*t\.familyId,\s*t\.membroId,/);
+    expect(fn).toMatch(/const alvo = \{ family_account_id: t\.familyId, membro_atipico_id: t\.membroId \}/);
+    expect(fn).toMatch(/aplicarContribuicoesNoMembro\(supabase, alvo, m\.camada1, \{/);
+    expect(fn).toMatch(/const fontes = proposta\.fontesConsultadas/);
+    expect(fn).not.toMatch(/aplicarSugestaoNoMembro\(/);
     // Sem criança resolvida não escreve nada.
     expect(fn).toMatch(/if \(!t\.membroId \|\| !t\.membro\) return;/);
   });
@@ -358,8 +361,11 @@ describe("sabotagem — dois escritores sobre o mesmo Perfil Vivo", () => {
   it("a escrita confere o próprio resultado, e a falha é ERRO persistido", () => {
     const i = ORQ.indexOf("async function escreverKoloVivoComExtrator(");
     const fn = ORQ.slice(i, ORQ.indexOf("\n}", i));
-    // §7: `aplicarSugestaoNoMembro` devolve boolean; ignorá-lo seria falso sucesso.
-    expect(fn).toMatch(/const ok = await aplicarSugestaoNoMembro\(/);
+    // §7: o recibo canônico é verificado; itens ricos conservam .fato/fontes.
+    expect(fn).toMatch(/const recibo = await aplicarContribuicoesNoMembro\(/);
+    expect(fn).toMatch(/if \("erro" in recibo\) throw new Error\(recibo\.erro\)/);
+    expect(fn).toMatch(/alvo, fontes, instante:/);
+    expect(fn).toMatch(/if \(!recibo\.ids\.length\)/);
     expect(fn).toMatch(/kind: "extrator_escrita_falhou"/);
     expect(fn).toMatch(/severity: "error"/);
   });
@@ -424,10 +430,11 @@ describe("o que a Fase 2 tem de preservar", () => {
   it("transcript = turno atual, contexto anterior separado, modo estrito", () => {
     const i = SOM.indexOf("export async function extrairDoTurno(");
     const fn = SOM.slice(i);
-    expect(fn).toMatch(/const transcript = `Responsável: \$\{t\.entrada\}`/);
+    expect(fn).toMatch(/const transcript = janela\.transcript/);
     expect(fn).toMatch(/contextoRecente,/);
     expect(fn).toMatch(/modo: "estrito"/);
-    expect(fn).toMatch(/entradaNormalizada: t\.entrada/);
+    expect(fn).toMatch(/entradaNormalizada: janela\.entradaNormalizada/);
+    expect(fn).toMatch(/fontes: fontesConsultadas/);
   });
 
   it("o custo do escritor é separável do custo da sombra", () => {

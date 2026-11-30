@@ -1,0 +1,126 @@
+{
+  "veredito": "PASSOU COM RESSALVAS",
+  "escopo": "Entrada Web de conversa; somente criarConversa/schema/import, formulário, chamador Estratégias e teste novo",
+  "alterados": {
+    "apps/web/src/app/(app)/conversar/actions.ts": "39df757bda48d28fe3138f7ba70ca256bad3e50d0fa664f5120bb209d566410e",
+    "apps/web/src/app/(app)/conversar/conversar-form.tsx": "6f8c1c15e1265130b4d71a22ce05b07885f50e63b4187640630a6d920182d222",
+    "apps/web/src/app/(app)/estrategias/page.tsx": "7838fb30ea02040f33eeb2b1debeb7277c73c06c88f95abfe3043780a35bce87",
+    "apps/web/src/app/(app)/conversar/entrada-conversa.test.tsx": "bc7244980e104592e33c93c99d64f8d9c18e01b3be857ca228e6c91ef4df6931"
+  },
+  "antes": [
+    {
+      "arquivo": "apps/web/src/app/(app)/conversar/actions.ts",
+      "snapshot": "outputs/ayla-web-entrada-20261125/c/actions-antes03.ts.snapshot",
+      "sha256": "48d3d42615626c1d610bfc4ae227dbbe4172167a4ad26ae4c191cf042b632574",
+      "sha03": "48d3d42615626c1d610bfc4ae227dbbe4172167a4ad26ae4c191cf042b632574"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/conversar/conversar-form.tsx",
+      "snapshot": "outputs/ayla-web-entrada-20261125/c/form-antes03.tsx.snapshot",
+      "sha256": "9ddf487d6479d1852492a5b00e7fd3327dc37254e7505b21825ea5b0bcaf5118",
+      "sha03": "9ddf487d6479d1852492a5b00e7fd3327dc37254e7505b21825ea5b0bcaf5118"
+    },
+    {
+      "arquivo": "apps/web/src/app/(app)/estrategias/page.tsx",
+      "snapshot": "outputs/ayla-web-entrada-20261125/c/estrategias-antes03.tsx.snapshot",
+      "sha256": "0b509a5da93068ca6b2544bfb80dd2eea90bb938cf5fb54379123ed14d2ac1b2",
+      "sha03": "0b509a5da93068ca6b2544bfb80dd2eea90bb938cf5fb54379123ed14d2ac1b2"
+    }
+  ],
+  "resultados": [
+    {
+      "arquivo": "outputs/ayla-web-entrada-20261125/c/antes.json",
+      "sha256": "ff094dceb446d836fbf8664f3dceaff695e62323dec465baff2c7c3a25b5e2c4",
+      "total": 15,
+      "passaram": 4,
+      "falharam": 11,
+      "ignorados": 0
+    },
+    {
+      "arquivo": "outputs/ayla-web-entrada-20261125/c/depois-inicial.json",
+      "sha256": "940f9913bea4a11ef39872f6020110801330e0c4e098d1a611f501cec4391db1",
+      "total": 15,
+      "passaram": 15,
+      "falharam": 0,
+      "ignorados": 0
+    },
+    {
+      "arquivo": "outputs/ayla-web-entrada-20261125/c/depois-expandido.json",
+      "sha256": "a7166ffc3214980b1999cfa437fb78fad448d33c09f98e9eaa30f62c138d7be9",
+      "total": 21,
+      "passaram": 21,
+      "falharam": 0,
+      "ignorados": 0
+    },
+    {
+      "arquivo": "outputs/ayla-web-entrada-20261125/c/antes-alvo-removido.json",
+      "sha256": "f179bb170a3f39ee0b69b8c900c65141753ede866e1fc75f3bf8785b7e3945cd",
+      "total": 22,
+      "passaram": 0,
+      "falharam": 1,
+      "ignorados": 21
+    },
+    {
+      "arquivo": "outputs/ayla-web-entrada-20261125/c/depois-final.json",
+      "sha256": "fc478a5fb7348c25dcede0d61eaff84e9cf716df697dfcbdf62217b670166bfc",
+      "total": 22,
+      "passaram": 22,
+      "falharam": 0,
+      "ignorados": 0
+    },
+    {
+      "arquivo": "outputs/ayla-web-entrada-20261125/c/antes-chamador.json",
+      "sha256": "808993134cbf5270b0fe55dfb7ebe4214d7421ca3d8b787dab406fbe9104bd6e",
+      "total": 27,
+      "passaram": 3,
+      "falharam": 2,
+      "ignorados": 22
+    },
+    {
+      "arquivo": "outputs/ayla-web-entrada-20261125/c/depois-chamador-final.json",
+      "sha256": "836915e2a91d1d61ceef56596427671742c582eae89a5c53942c119d9fe506b2",
+      "total": 27,
+      "passaram": 27,
+      "falharam": 0,
+      "ignorados": 0
+    }
+  ],
+  "preservacao": "Inversão em buffer de ações reproduz exatamente48d3d426... do pacote03; snapshots coincidem com03. Nenhum restore. C2, adicionarMensagemUsuario, gerador de plano e billing não foram editados por esta frente.",
+  "contrato": {
+    "input": "Extensão opcional retrocompatível requisicaoId UUID; sucesso existente {conversaId} preservado",
+    "origem": "Mensagem user persistida, ator autenticado, família/alvo conferidos, conteúdo original",
+    "idempotencia": "PKs existentes de conversas e mensagens, marcador versionado/hash do payload e ator; replay revalida o conteúdo real",
+    "contextoInicial": "JSONB nullable já existente, sem produtor/leitor identificado antes deste recorte na varredura literal apps/web/src. Namespace entrada_web_v1 contém só versão/hash/ator; não é fato/perfil/instrução e não é selecionado pelos consumidores conversacionais examinados"
+  },
+  "testes": {
+    "tipo": "Fixtures NOVAS sintéticas; DBmem emula PK; actions, SSR formulário e chamador real; after/provedor/transporte controlados",
+    "http": 0,
+    "lint": {
+      "exit": 0,
+      "erros": 0
+    },
+    "diffCheck": 0,
+    "comandoExecutado": "node --import=../../scripts/bancada/ayla-referencias/g07-c2-rede.mjs ../../node_modules/vitest/vitest.mjs run \"src/app/(app)/conversar/entrada-conversa.test.tsx\" --reporter=json --outputFile=../../outputs/ayla-web-entrada-20261125/c/depois-chamador-final.json",
+    "cwd": "apps/web",
+    "tiposBuildRegressaoAmpla": "Responsabilidade central; não executados por esta frente"
+  },
+  "consultas": "Entrada com membro: uma leitura de validação e duas escritas com retorno; família geral: duas escritas. Replay usa releituras após conflito. Sem nova chamada IA; título/analytics só após recibo e uma vez quando a mensagem foi inserida nesta execução.",
+  "limites": [
+    "Duas escritas não são transação; conversa pode ficar pendente sem fonte confirmada",
+    "Retry recupera enquanto a instância do formulário mantém a chave e o mesmo payload; reload/abandono não têm recuperação completa nova nesta entrega",
+    "Clientes antigos sem chave não ganham idempotência entre solicitações distintas",
+    "Hard-delete remove o marcador; não há tombstone durável que impeça reutilização posterior da chave",
+    "Banco em memória não prova RLS/PostgREST, corrida real ou latência de canal",
+    "SSR não substitui interação de navegador/Server Action real",
+    "Falha é devolvida à UI; não foi acrescentada telemetria persistente específica nesta fatia",
+    "Perfil/membro pode mudar depois da validação; não há transação cross-table de identidade",
+    "Sucesso não afirma geração de resposta/plano; só conversa e fonte confirmadas"
+  ],
+  "pendencias": "Relacionadas PEND018/194/254; nenhuma ficha/docs/migração alterada. Revisor D e integrador decidem gate/publicação.",
+  "rollback": "Reverter somente delta03 deste recorte. Sem migração. Marcador JSON/metadata pode permanecer inerte; não apagar conversas ou fontes para rollback.",
+  "producao": "Nenhuma publicação, consulta DB/modelo externo, configuração, envio ou agendamento realizado por esta frente",
+  "diff": {
+    "arquivo": "outputs/ayla-web-entrada-20261125/c/delta03.patch",
+    "sha256": "b58c5d87c80a48828e34a9fa9baba469a6977791a6bb4ff91206b90671ca6c75"
+  }
+}

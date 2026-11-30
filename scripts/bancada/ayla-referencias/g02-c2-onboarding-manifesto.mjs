@@ -1,0 +1,15 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+const raiz = fileURLToPath(new URL('../../../', import.meta.url)), out = raiz + 'outputs/g02-c2-20261123/';
+const hash = b => createHash('sha256').update(b).digest('hex');
+const antes = readFileSync(out + 'baseline-onboarding.json');
+if (hash(antes) !== '6b44ada0cd58f0492e870a3ecf81d2cbebdb79ba2d3965a9eec52b2663aaac84') throw new Error('Baseline onboarding modificado');
+const baseline = JSON.parse(antes), arquivos = baseline.fontes.map(f => ({ ...f, sha256Atual: hash(readFileSync(raiz + f.path)) }));
+if (arquivos.some(f => f.sha256 !== f.sha256Atual)) throw new Error('Fonte funcional modificada durante investigação');
+const diff = execFileSync('git', ['diff', '--', ...arquivos.map(f => f.path)], { cwd: raiz });
+if (diff.length) throw new Error('Há diff funcional nas portas investigadas');
+const t = JSON.parse(readFileSync(out + 'vitest-onboarding-antes.json', 'utf8'));
+writeFileSync(out + 'manifesto-onboarding-antes.json', JSON.stringify({ criadoEm: new Date().toISOString(), tipo: 'investigação/proposta sem alteração funcional, rede/env/produção', baselineSha256: hash(antes), arquivos, diffFuncionalBytes: diff.length, testes: { total: t.numTotalTests, passaram: t.numPassedTests, falharam: t.numFailedTests }, limite: 'Fixtures em memória não demonstram Postgres/RLS/atomicidade/produção; os testes verdes confirmam defeitos anteriores.' }, null, 2));
+process.stdout.write(JSON.stringify({ fontesIntocadas: arquivos.length, testes: t.numTotalTests, falhas: t.numFailedTests, diffFuncionalBytes: diff.length }) + '\n');

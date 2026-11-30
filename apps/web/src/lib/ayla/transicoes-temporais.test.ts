@@ -227,6 +227,25 @@ describe("Gate A · transições: o que NÃO pode ser bloqueado demais", () => {
   });
 });
 
+describe("C1 · execução e resultado permanecem distintos", () => {
+  it("resultado desconhecido conserva a estratégia sem dizer que ajudou", () => {
+    const bloco = blocoDeTransicoes([{ momento: "banho", estrategia: "cartões", funcionou: null }], HOJE);
+    expect(bloco).toContain("cartões");
+    expect(bloco).toContain("SEM EXECUÇÃO OU RESULTADO CONFIRMADOS");
+    expect(bloco).not.toContain("ESTRATÉGIAS QUE JÁ AJUDARAM");
+  });
+  it("só resultado positivo recebe o cabeçalho já ajudou", () => {
+    const bloco = blocoDeTransicoes([{ momento: "banho", estrategia: "música", funcionou: true }], HOJE);
+    expect(bloco).toContain("ESTRATÉGIAS QUE JÁ AJUDARAM");
+    expect(bloco).not.toContain("SEM EXECUÇÃO OU RESULTADO CONFIRMADOS");
+  });
+  it("resultado negativo conserva a tentativa sem cabeçalho positivo", () => {
+    const bloco = blocoDeTransicoes([{ momento: "banho", estrategia: "contagem", funcionou: false }], HOJE);
+    expect(bloco).toContain("já foi tentada e não funcionou");
+    expect(bloco).not.toContain("ESTRATÉGIAS QUE JÁ AJUDARAM");
+  });
+});
+
 /**
  * A SEXTA PORTA — 08/09/2026 11:16, e a mais bem escondida do dia.
  *

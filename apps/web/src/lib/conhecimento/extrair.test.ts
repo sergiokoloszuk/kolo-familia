@@ -245,15 +245,16 @@ describe("B · CONSOLIDAÇÃO — mesma entrada, mesma saída estrutural", () =>
     { camada: "camada2", campo: "recursos", texto: "faz fono 2x por semana", operacao: "adicionar" },
   ]);
 
-  it("8. o formato legado sai exatamente como saía", async () => {
+  it("8. campos legados preservados e fato canônico acompanha o adaptador", async () => {
     const r = await rodar({ ...LOTE, conquista: "comeu brócolis", desafio: "birra no mercado" });
-    expect(r.koloVivo).toEqual([
+    expect(r.koloVivo.map(({ camada, campo, subcampo, texto, operacao }) => ({ camada, campo, subcampo, texto, operacao }))).toEqual([
       { camada: "camada1", campo: "nutricional", subcampo: "rejeita", texto: "folhas", operacao: "adicionar" },
       { camada: "camada1", campo: "sono", subcampo: "outras", texto: "demora pra dormir", operacao: "adicionar" },
       { camada: "camada2", campo: "recursos", subcampo: null, texto: "faz fono 2x por semana", operacao: "adicionar" },
     ]);
     expect(r.conquista).toBe("comeu brócolis");
     expect(r.desafio).toBe("birra no mercado");
+    r.koloVivo.forEach((it, i) => expect(it.fato).toBe(r.fatos[i]));
   });
 
   it("9. `koloVivo` é DERIVADO de `fatos` — uma decisão, um dono", async () => {
@@ -295,9 +296,11 @@ describe("B · CONSOLIDAÇÃO — mesma entrada, mesma saída estrutural", () =>
     const src = readFileSync(resolve(__dirname, "../../app/(app)/conversar/actions.ts"), "utf8");
     expect(src).not.toMatch(/^function aplicarTextoCampo\(/m);
     expect(src).not.toMatch(/^function appendFato\(/m);
-    expect(src).toMatch(
-      /import \{ appendFato, aplicarTextoCampo \} from "@\/lib\/kolo-vivo\/incorporar"/,
-    );
+    expect(src).toMatch(/import \{ confirmarPropostasConversa \} from "@\/lib\/kolo-vivo\/confirmar-web"/);
+    const confirmador = readFileSync(resolve(__dirname, "../kolo-vivo/confirmar-web.ts"), "utf8");
+    expect(confirmador).toMatch(/aplicarContribuicoesNoMembro/);
+    expect(confirmador).toMatch(/aplicarContribuicoesNaFamilia/);
+    expect(confirmador).not.toMatch(/^function (aplicarTextoCampo|appendFato)\(/m);
   });
 });
 
@@ -340,12 +343,17 @@ describe("C · GUARDAS ligadas ao extrator", () => {
     expect(r.rejeitados[0].motivo).toBe("citacao_nao_comprovada");
   });
 
-  it("18. o modo estrito só existe atrás de parâmetro — a web não passa por ele", () => {
+  it("18. conversa Web liga modo estrito, entrada separada e fontes familiares identificadas", () => {
     const conversa = readFileSync(
       resolve(__dirname, "../../app/(app)/conversar/actions.ts"),
       "utf8",
     );
-    expect(conversa).not.toMatch(/modo: "estrito"/);
+    const chamada = conversa.slice(conversa.indexOf("extrairAtualizacoes({"));
+    expect(chamada).toMatch(/modo: "estrito"/);
+    expect(chamada).toMatch(/entradaNormalizada: janela\.entradaNormalizada/);
+    expect(chamada).toMatch(/fontes: janela\.fontes/);
+    expect(chamada).toMatch(/mensagens_skill:/);
+    expect(chamada).toMatch(/papel: "familia"/);
   });
 });
 

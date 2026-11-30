@@ -7,6 +7,7 @@ import { requireUser, loadFamilyContext } from "@/lib/auth/require-user";
 import { createServiceRoleClient } from "@/lib/supabase/server";
 import { getStripeClient } from "@/lib/stripe/client";
 import { logEvent, logServerError } from "@/lib/log";
+import { salvarIdentidadeResponsavel, atoIdentidadeAutenticado } from "@/lib/identidade/proveniencia";
 
 export type PerfilResult = { ok: true } | { ok: false; error: string };
 
@@ -25,20 +26,14 @@ export async function salvarPerfilAction(
 ): Promise<PerfilResult> {
   try {
     const data = perfilSchema.parse(input);
-    const { supabase, family } = await loadFamilyContext();
+    const { supabase, family, user } = await loadFamilyContext();
     if (!family) return { ok: false, error: "Família não inicializada." };
 
-    const { error } = await supabase
-      .from("family_profiles")
-      .upsert(
-        {
-          family_account_id: family.id,
+    const recibo = await salvarIdentidadeResponsavel(supabase, family.id, {
           nome_mae: data.nome_mae,
           como_chamar: data.como_chamar?.trim() ? data.como_chamar.trim() : null,
-        },
-        { onConflict: "family_account_id" },
-      );
-    if (error) return { ok: false, error: `Não consegui salvar: ${error.message}` };
+        }, atoIdentidadeAutenticado(user.id, "configuracoes/conta", true));
+    if ("erro" in recibo) return { ok: false, error: recibo.erro };
 
     revalidatePath("/configuracoes/conta");
     revalidatePath("/painel");

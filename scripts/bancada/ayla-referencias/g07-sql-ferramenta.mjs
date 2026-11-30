@@ -1,0 +1,20 @@
+// Ferramenta de teste isolada em outputs, sem dependência do app ou banco remoto.
+import { mkdirSync, writeFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { resolve } from "node:path";
+import assert from "node:assert/strict";
+const dir = resolve("outputs/ayla-g07-sql-20261123/ferramenta"), destino = resolve(dir, "pglite");
+const url = "https://registry.npmjs.org/@electric-sql/pglite/-/pglite-0.6.0.tgz";
+const integridade = "g3tAPFjRLEdN1g5FvawTl4ETo9LtmVwBRUJYnH6Erl6mhlKFRGB2mYhPABffIuXMYxki64mX0Al8U4UFUhuYDQ==";
+assert.ok(!existsSync(resolve(destino, "package.json")), "Ferramenta já extraída; não sobrescrever");
+const resposta = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(45000) });
+assert.equal(resposta.status, 200); const bytes = Buffer.from(await resposta.arrayBuffer());
+assert.equal(createHash("sha512").update(bytes).digest("base64"), integridade);
+mkdirSync(destino, { recursive: true }); const arquivo = resolve(dir, "pglite-0.6.0.tgz"); writeFileSync(arquivo, bytes);
+const tar = "C:/WINDOWS/system32/tar.exe";
+const nomes = execFileSync(tar, ["-tf", arquivo], { encoding: "utf8" }).trim().split(/\r?\n/);
+assert.ok(nomes.every(n => n.startsWith("package/") && !n.split("/").includes("..") && !n.includes("\\")), "Arquivo fora do pacote");
+execFileSync(tar, ["-xf", arquivo, "--strip-components", "1", "-C", destino]);
+writeFileSync(resolve(dir, "proveniencia.json"), JSON.stringify({ nome: "@electric-sql/pglite", versao: "0.6.0", url, sha512: integridade, dependencias: [], scriptsExecutados: false, arquivos: nomes.length, escopo: "Somente ferramenta de teste em outputs; nenhum banco remoto/produção/env real" }, null, 2));
+console.log("Ferramenta SQL isolada extraída e integridade conferida.");

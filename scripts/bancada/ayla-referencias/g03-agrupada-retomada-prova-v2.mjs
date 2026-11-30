@@ -1,0 +1,40 @@
+// Prova fria vs replay de C1–C3 usando HTTPs arquivados, sem qualquer rede real.
+import {readFileSync,writeFileSync,existsSync} from "node:fs";
+import {resolve,dirname} from "node:path";
+import {fileURLToPath,pathToFileURL} from "node:url";
+import {registerHooks} from "node:module";
+import {createHash} from "node:crypto";
+import assert from "node:assert/strict";
+import {consultaBp} from "./bp-memory.mjs";
+import {inicializarFixtureDeclarada} from "./g03-c2-fixtures.mjs";
+import {prepararHookFormato} from "./g03-agrupada-formato.mjs";
+import {prepararHookLacuna} from "./g03-agrupada-lacuna.mjs";
+const raiz=resolve(dirname(fileURLToPath(import.meta.url)),"../../.."),src=resolve(raiz,"apps/web/src"),pasta=resolve(raiz,"outputs/ayla-g03-agrupada-20261123"),h=s=>createHash("sha256").update(s).digest("hex");
+const modo=process.argv.find(x=>x.startsWith("--modo="))?.slice(7);assert.ok(["frio","replay"].includes(modo));const destino=resolve(pasta,`retomada-prova-${modo}-v2.json`);assert.ok(!existsSync(destino));
+const origem=resolve(pasta,"r2/simulacoes.json"),origemRaw=readFileSync(origem),d=JSON.parse(origemRaw),alvo=d.resultados.find(r=>r.id==="comunicacao-4");assert.ok(alvo&&!alvo.texto&&alvo.decisao.origem==="gpt");
+const anteriores=d.resultados.filter(r=>r.conversa==="comunicacao"&&r.id!==alvo.id);assert.equal(anteriores.length,3);assert.ok(anteriores.every(r=>r.texto&&r.erro===null));
+assert.deepEqual(alvo.historicoRecebido,anteriores.flatMap(r=>[{quem:"mae",texto:r.mensagem},{quem:"ayla",texto:r.texto}]));
+const formato=prepararHookFormato(raiz,"r2"),lacuna=prepararHookLacuna(raiz,"r2"),core=readFileSync(resolve(raiz,d.corePath),"utf8").trim();assert.equal(h(core),d.coreSha256);
+const snapshot=JSON.parse(readFileSync(resolve(raiz,"tmp/ayla-referencias-snapshot.json"),"utf8")),pilotoTexto=readFileSync(resolve(raiz,"docs/documentos-ayla/referencias-piloto-2026-11-23.json"),"utf8"),unidades=JSON.parse(pilotoTexto).filter(u=>u.curadoria?.estado==="aprovado_para_teste").map(u=>({...u,status:"ativo"}));
+assert.equal(h(JSON.stringify(snapshot)),d.snapshotEditorialSha256);assert.equal(h(pilotoTexto),d.pacoteSha256);
+for(const k of Object.keys(process.env))if(!["PATH","PATHEXT","SYSTEMROOT","WINDIR","COMSPEC","TEMP","TMP","USERPROFILE","HOME","NODE_ENV"].includes(k.toUpperCase()))delete process.env[k];Object.assign(process.env,{OPENAI_API_KEY:"fixture-offline-sem-credencial",OPENAI_MODEL_PRINCIPAL:"gpt-5.6-luna",AYLA_EXPERIMENTAL_TODAS:"true"});
+const fallback=JSON.parse(readFileSync(resolve(raiz,"outputs/ayla-g03-c2-20261123/v2-r2/simulacoes.json"),"utf8")).chamadas.find(c=>c.turno==="comunicacao-4"&&c.pedido.response_format?.json_schema?.name!=="decisao_do_turno");
+let corrente=null;const pedidos=[];
+globalThis.fetch=async(input,init={})=>{
+ assert.equal(new URL(typeof input==="string"?input:input.url).href,"https://api.openai.com/v1/chat/completions");assert.equal(init.method,"POST");
+ const pedido=JSON.parse(init.body);assert.notEqual(pedido.response_format?.json_schema?.name,"decisao_do_turno");pedidos.push({turno:corrente,pedido,pedidoSha256:h(init.body)});
+ const arquivado=d.chamadas.find(c=>c.turno===corrente&&c.pedido.response_format?.json_schema?.name!=="decisao_do_turno");
+ if(arquivado)assert.equal(h(init.body),arquivado.pedidoSha256,`Replay de ${corrente} não reproduziu o pedido original`);
+ const raw=JSON.parse((arquivado??fallback).respostaHttpRaw);raw.id="controle-offline-retomada";raw.usage={prompt_tokens:0,completion_tokens:0,total_tokens:0};return new Response(JSON.stringify(raw),{status:200,headers:{"content-type":"application/json"}});
+};
+registerHooks({resolve(s,c,n){if(s.startsWith("@/"))return n(pathToFileURL(resolve(src,`${s.slice(2)}.ts`)).href,c);if(s.startsWith(".")&&!/\.[a-z]+$/.test(s)){try{return n(`${s}.ts`,c);}catch{}}if(["next/headers","next/cache","server-only"].includes(s))return {url:pathToFileURL(resolve(raiz,"scripts/bancada/core-v9-vs-v2/stub-next.mjs")).href,shortCircuit:true};return n(s,c);},load:(u,c,n)=>formato.load(u,c,(url,ctx)=>lacuna.load(url,ctx,n))});
+const mod=p=>import(pathToFileURL(resolve(src,p)).href);
+const [{responderExperimental},{montarMundo},{reduzirContribuicoes},{lerIdadeIdentidade},{lerInteressesPerfil}]=await Promise.all([mod("lib/ayla/experimental.ts"),mod("lib/ayla/__harness/cenario.ts"),mod("lib/kolo-vivo/conhecimento.ts"),mod("lib/identidade/proveniencia.ts"),mod("lib/kolo-vivo/interesses.ts")]);
+const mundo=montarMundo({nomeMae:"Ana",criancas:[{nome:"Mila",nascimento:"2022-06-10",genero:"feminino"}]});
+const fixture=inicializarFixtureDeclarada(mundo,"fala",{reduzirContribuicoes,lerIdadeIdentidade,lerInteressesPerfil});assert.equal(h(JSON.stringify(fixture)),d.fixtures.find(f=>f.conversa==="comunicacao").sha256);
+mundo.db.semear("boas_praticas",structuredClone([...snapshot.bps,...unidades]));const from=mundo.db.from.bind(mundo.db);mundo.db.from=t=>t==="boas_praticas"?consultaBp(mundo.db.linhas(t),()=>{}):from(t);
+const rodar=async r=>{corrente=r.id;return responderExperimental(mundo.db,{familyId:mundo.familyId,membroPreferidoId:mundo.membros.Mila,mensagem:r.mensagem,rascunhoCore:{versao:snapshot.core.versao,conteudo:core},origem:"simulador",turnosSimulados:structuredClone(r.historicoRecebido),turnoClassificado:structuredClone(r.decisao)});};
+if(modo==="replay")for(const r of anteriores){const x=await rodar(r);assert.equal(x?.texto,r.texto,`Replay de ${r.id} alterou a resposta arquivada`);}
+const x=await rodar(alvo);assert.ok(x?.texto);const pendentes=pedidos.filter(p=>p.turno===alvo.id);assert.equal(pendentes.length,1);
+const resultado={estado:"PASSOU OFFLINE; NÃO É RESPOSTA REAL DO TURNO PENDENTE",modo,origemSha256:h(origemRaw),alvo:alvo.id,historicoSha256:h(JSON.stringify(alvo.historicoRecebido)),decisaoSha256:h(JSON.stringify(alvo.decisao)),fixtureSha256:h(JSON.stringify(fixture)),pedidoPendente:pendentes[0],pedidosReproduzidos:pedidos.filter(p=>p.turno!==alvo.id).map(p=>({turno:p.turno,pedidoSha256:p.pedidoSha256})),estadoPerfilSha256:h(JSON.stringify(mundo.db.linhas("perfil_vivo_membro"))),acessosSomenteMemoria:mundo.db.linhas("acessos_app").length,redeReal:0,modeloReal:false};
+writeFileSync(destino,JSON.stringify(resultado,null,2));console.log(JSON.stringify({arquivo:destino,modo,pedidoPendenteSha256:pendentes[0].pedidoSha256,replays:resultado.pedidosReproduzidos.length,redeReal:0}));

@@ -1,0 +1,95 @@
+{
+  "politica": "Apenas shape de mock em arquivos com harness sintético; sem títulos/valores/console",
+  "inventario": [
+    {
+      "arquivo": "src/lib/ayla/caso-juliana-daniel.test.ts",
+      "examinado": true,
+      "mockLote": true,
+      "controleNoBloco": false,
+      "idsNoBloco": false,
+      "falhas": 4
+    },
+    {
+      "arquivo": "src/lib/ayla/conversa-e2e.test.ts",
+      "examinado": true,
+      "mockLote": true,
+      "controleNoBloco": false,
+      "idsNoBloco": false,
+      "falhas": 7
+    },
+    {
+      "arquivo": "src/lib/ayla/experimental.test.ts",
+      "examinado": true,
+      "mockLote": true,
+      "controleNoBloco": false,
+      "idsNoBloco": false,
+      "falhas": 4
+    },
+    {
+      "arquivo": "src/lib/ayla/jornada-caminho-real.test.ts",
+      "examinado": true,
+      "mockLote": true,
+      "controleNoBloco": false,
+      "idsNoBloco": false,
+      "falhas": 15
+    },
+    {
+      "arquivo": "src/lib/ayla/lacuna-integracao-e2e.test.ts",
+      "examinado": true,
+      "mockLote": true,
+      "controleNoBloco": false,
+      "idsNoBloco": false,
+      "falhas": 5
+    },
+    {
+      "arquivo": "src/lib/ayla/latencia-turno.test.ts",
+      "examinado": true,
+      "mockLote": true,
+      "controleNoBloco": false,
+      "idsNoBloco": false,
+      "falhas": 6
+    },
+    {
+      "arquivo": "src/lib/ayla/membro-vazamento.test.ts",
+      "examinado": false,
+      "motivo": "fixture_nao_confirmada_no_cabecalho"
+    },
+    {
+      "arquivo": "src/lib/ayla/metadata-persistencia-e2e.test.ts",
+      "examinado": true,
+      "mockLote": true,
+      "controleNoBloco": false,
+      "idsNoBloco": false,
+      "falhas": 1
+    },
+    {
+      "arquivo": "src/lib/ayla/natureza-exposta.test.ts",
+      "examinado": false,
+      "motivo": "fixture_nao_confirmada_no_cabecalho"
+    },
+    {
+      "arquivo": "src/lib/ayla/pos-trial-coerente.test.ts",
+      "examinado": true,
+      "mockLote": true,
+      "controleNoBloco": false,
+      "idsNoBloco": false,
+      "falhas": 2
+    },
+    {
+      "arquivo": "src/lib/ayla/seguranca-gate-inbound.test.ts",
+      "examinado": true,
+      "mockLote": true,
+      "controleNoBloco": false,
+      "idsNoBloco": false,
+      "falhas": 1
+    },
+    {
+      "arquivo": "src/lib/ayla/video.test.ts",
+      "examinado": true,
+      "mockLote": true,
+      "controleNoBloco": false,
+      "idsNoBloco": false,
+      "falhas": 6
+    }
+  ]
+}

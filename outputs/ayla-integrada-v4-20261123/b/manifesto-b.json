@@ -1,0 +1,165 @@
+{
+  "criadoEm": "2026-11-23T22:09:14.156Z",
+  "veredito": "PASSOU COM RESSALVAS LOCAL",
+  "gateFechado": false,
+  "producaoAlterada": false,
+  "novaChamadaModelo": false,
+  "incidenteRegistroDependencias": "pnpm tentou buscar metadados npm por instalação automática, erroTLS; processo próprio interrompido. Não usado para testes. Não afirmar zero rede de toda a missão.",
+  "checks": {
+    "vitest": {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/b/depois-freeze.json",
+      "total": 105,
+      "passou": 105,
+      "falhou": 0,
+      "novosSubconjunto": 27,
+      "exitCode": 0
+    },
+    "eslint": {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/b/eslint-freeze.txt",
+      "exitCode": 0
+    },
+    "diffCheck": {
+      "exitCode": 0,
+      "escopo": "aderencia.ts; aderencia-v4.test.ts; relatório B V4"
+    }
+  },
+  "fontes": [
+    {
+      "path": "apps/web/src/lib/conhecimento/aderencia.ts",
+      "sha256": "682415ef2178f20f8a779a44b272575f472c0b47a57cc7632908ebcb22511ffb"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/aderencia-v4.test.ts",
+      "sha256": "01987f9756629234bb0666fef168ee0db36a5c956608f554b15fa64c73fe1e7b"
+    },
+    {
+      "path": "docs/analises/AYLA-G04-CORRECAO-INTEGRADA-V4-2026-11-23.md",
+      "sha256": "3a29f70d61d00c034656ae983da68bfd6265d2670a69db21c955685654daaa24"
+    }
+  ],
+  "naoAlteradoNestaPassagem": {
+    "path": "apps/web/src/lib/conhecimento/recuperar.ts",
+    "sha256": "4fccf48cd5cfce8f73875c708e44afa83e7d8697442fa00e1fda0bddf41bd78b",
+    "antes": "4fccf48cd5cfce8f73875c708e44afa83e7d8697442fa00e1fda0bddf41bd78b"
+  },
+  "entradas": [
+    {
+      "path": "outputs/ayla-g03-agrupada-20261123/r2/simulacoes.json",
+      "sha256": "9cde8150ed92cdf0ea347927cdab7ac95a8a1383d6f963a993e1dd1e6ede6a40",
+      "imutavel": true
+    },
+    {
+      "path": "outputs/ayla-g03-agrupada-20261123/v3-v2/simulacoes.json",
+      "sha256": "2d8915f7fa8c7bae0f324a65349050884c57e2063c6cd899a467aa3268f5939d",
+      "imutavel": true
+    },
+    {
+      "path": "tmp/ayla-referencias-snapshot.json",
+      "sha256": "a64273c5b6281280fa5798ef7b9957ba23db207b29a20a1b10af27784456fc9f",
+      "imutavel": true
+    },
+    {
+      "path": "docs/documentos-ayla/referencias-piloto-2026-11-23.json",
+      "sha256": "3be34f1ce0a6c9b2db11771d0e5ebfa597f14eb8d25af8b734f2afc178d22cc8",
+      "imutavel": true
+    }
+  ],
+  "evidencias": [
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/baseline-completo.json",
+      "sha256": "34f577ca717f742ca91a0c7f90ca9ccf1f70dd8b58a5d727fb6a06ce7c222b43"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/baseline-contrastes.json",
+      "sha256": "831a1cb45433f6cf655d79714bb3c77086e05c475c50186291d88b7e2263b6ba"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/baseline-direto.json",
+      "sha256": "b80b8e14841080a287efbe2ef1cce45964cc3ccbd9953bbc782617d423f587c7"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/baseline-estrutura.json",
+      "sha256": "5fdef8a8c51e5171b5b7053c55f2e64f62bf681d6f3cae984419319f63576298"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/contrastes-etapa-antes.json",
+      "sha256": "4ea1169df51fca0b9a2b7731efb1a94c7e81e557aaa72892fe1b3a67cdd49e87"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/depois-final.json",
+      "sha256": "d948f1745525cf46ca6f1a44f687674ffa4c7a5504dd54d70a2769de9f8110fd"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/depois-freeze.json",
+      "sha256": "1d5762a21a164af51b2601a2b610f08466980789db42bdd54788e136142a7ffc"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/depois-primeira.json",
+      "sha256": "419b28381e512670f175168d3b38b0c2c75a1523d3c832b1576076ea67007253"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/depois-segunda.json",
+      "sha256": "92125ee7ab1751890cc8018d93e2f8af479a09b0aa81c98519123046df9b5f5a"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/depois-terceira.json",
+      "sha256": "4e7eb66687e100e4f6fae81b1283f61b6a9ef9d700d98a3bdb9f2d4b22389a39"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/eslint-final.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/eslint-freeze.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/gramatica-antes.json",
+      "sha256": "ea1212ef353490b4bfe4b426ebb3de93a5603354767c81aa5c5e4492678a9961"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/replay-antes-completo.json",
+      "sha256": "77d0f66e955a8e69d09a91d028d2638c5b11d8e627dc7a6a87a286dc5a943eb5"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/replay-antes-contrastes.json",
+      "sha256": "fa8160f6f9ed776eeb678a1dc93f5d815d6d1366170d473f8a1c9f26fbb6e1e8"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/replay-antes-estrutura.json",
+      "sha256": "79f543b8763fbc8268d79be8665c5bb731fb7e6f1794b5e9d92418354c16addf"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/replay-antes.json",
+      "sha256": "52c8707cda14b454889143205c20a9c837a6a0ed21a3bb99c06eb1bc2391a6e2"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/replay-depois-2.json",
+      "sha256": "85b74193e27a960c07842d5f516834b28fef7faa4761aec02661718f441fb35c"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/replay-depois-3.json",
+      "sha256": "f3db4448f108249127b02f5ecba1ada0fbe71638ec1e51cec117d674b3746237"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/replay-depois-final.json",
+      "sha256": "759105ba2903caf1cab5ed6968f87d032d61d77707b28f88c7d4e03592b22714"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/replay-depois-freeze.json",
+      "sha256": "fd2785908b3662666576d30655880c9f0144e3a9e06ce548d2137d572573c472"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/replay-depois.json",
+      "sha256": "7f63146c9af26d8fa95f53b2e14f8c1f2cbb3dd57dabd64facb542ab1dfb63ea"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/replay-revisao-etapa-antes.json",
+      "sha256": "c25241c3774f90004e7a09941f4aee0148bae775b55823bdbe6f6f6382b745e2"
+    },
+    {
+      "path": "outputs/ayla-integrada-v4-20261123/b/replay-revisao-gramatica-antes.json",
+      "sha256": "0863efe22dfb1cb76f84bfdf9b3194176b78be1de00d8690006220499fca64d1"
+    }
+  ]
+}

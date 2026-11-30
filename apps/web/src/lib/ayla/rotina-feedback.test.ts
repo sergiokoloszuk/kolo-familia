@@ -157,6 +157,31 @@ describe("nada mexe no quadro sem âncora", () => {
   });
 });
 
+describe("C1 · sugestão, não tentativa e pergunta não viram sucesso", () => {
+  it.each(["Ainda não testei os cartões.", "Você falou que ajudou, mas eu ainda não testei os cartões.", "Ainda vou experimentar a rotina."])("reconhece não tentativa sem editar: %s", (texto) => {
+    expect(classificarFeedbackRotina(texto)).toEqual({ resultado: "nao_testou", acao: "nenhum" });
+  });
+  it.each(["Você acha que funcionou?", "Será que os cartões ajudaram?", "Talvez tenha ajudado."])("não inventa resultado para pergunta/dúvida: %s", (texto) => {
+    expect(classificarFeedbackRotina(texto)).toBeNull();
+  });
+  it("não apaga resultado afirmado só porque outra frase é uma pergunta", () => {
+    expect(classificarFeedbackRotina("Ela usou ontem e ajudou. Você acha que mantemos? ")?.resultado).toBe("funcionou");
+  });
+  it("negar uma mudança não nega que a estratégia ajudou", () => {
+    expect(classificarFeedbackRotina("Não quero mudar a rotina, ela ajudou.")?.resultado).toBe("funcionou");
+  });
+  it("plural conserva a mesma polaridade e não inverte a negativa", () => {
+    expect(classificarFeedbackRotina("Os cartões ajudaram.")?.resultado).toBe("funcionou");
+    expect(classificarFeedbackRotina("Os cartões não ajudaram.")?.resultado).toBe("nao_funcionou");
+  });
+  it("a instrução de nao_testou não usa o texto de comemoração de nenhum", () => {
+    const i = instrucaoDeAjuste({ resultado: "nao_testou", acao: "nenhum" });
+    expect(i).toContain("AINDA NÃO EXPERIMENTOU");
+    expect(i).toContain("NÃO edite nem gere cartões");
+    expect(i).not.toMatch(/^FUNCIONOU\./);
+  });
+});
+
 // ============================================================
 // A LIGAÇÃO
 // ============================================================

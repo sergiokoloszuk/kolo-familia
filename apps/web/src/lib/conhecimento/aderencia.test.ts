@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   ordenarPorAderencia,
+  aderenciaSuficiente,
   PISO_ADERENCIA,
   pontuarItem,
   termosDoRelato,
@@ -17,6 +18,98 @@ const bp = (id: string, titulo: string, extra: Partial<ItemRankeavel> = {}): Ite
   passos_praticos: [],
   tags: [],
   ...extra,
+});
+
+describe("G04 · cena, objetivo e ruído de conversa", () => {
+  it("compra não é compreender, mas compreender a tarefa permanece", () => {
+    const item = bp("tarefa", "Compreender e começar a tarefa");
+    expect(pontuarItem(item, termosDoRelato("Fazer compra no mercado")).ancoras).not.toContain("compr");
+    expect(aderenciaSuficiente(pontuarItem(item, termosDoRelato("Compreender como começar a tarefa")))).toBe(true);
+  });
+
+  it("cheio não vira cheiro/sons/texturas, preservando cheiro e sons reais", () => {
+    const item = bp("sensorial", "Texturas e sons durante brincadeiras");
+    expect(pontuarItem(item, termosDoRelato("O mercado estava menos cheio durante a compra")).termos).not.toContain("#barulh");
+    expect(aderenciaSuficiente(pontuarItem(item, termosDoRelato("Ela reage a sons e cheiro durante a brincadeira")))).toBe(true);
+  });
+
+  it("odor real não vira som ou textura apenas pelo domínio sensorial", () => {
+    const p = pontuarItem(bp("sons", "Sons e texturas na brincadeira"), termosDoRelato("Cheiro forte incomoda durante a brincadeira"));
+    expect(p.termos).not.toContain("#barulh"); expect(p.termos).not.toContain("#textur");
+    expect(aderenciaSuficiente(p)).toBe(false);
+  });
+
+  it("começou a chorar não vira início de tarefa nem com tarefa em outra frase", () => {
+    const item = bp("tarefa", "Compreender e começar a tarefa");
+    for (const relato of ["Começou a chorar na fila", "A tarefa acabou. Começou a chorar na fila."]) {
+      expect(pontuarItem(item, termosDoRelato(relato)).termos).not.toContain("#comec");
+    }
+    expect(aderenciaSuficiente(pontuarItem(item, termosDoRelato("Não consegue começar a tarefa")))).toBe(true);
+  });
+
+  it("recusa explicitamente negada não sustenta fonte de recusa", () => {
+    const item = bp("recusa", "Recusa de tarefa", { quando_usar: "Recusa ampla de tarefa ou aprendizagem" });
+    expect(aderenciaSuficiente(pontuarItem(item, termosDoRelato("Ela está recusando a tarefa")))).toBe(true);
+    for (const relato of ["Ela não está recusando a tarefa", "Ela não recusa a tarefa", "Não é falta de compreensão, é espera na fila"]) {
+      expect(aderenciaSuficiente(pontuarItem(item, termosDoRelato(relato)))).toBe(false);
+    }
+  });
+
+  it("a fronteira da negação preserva o contraste real e a queixa não fala", () => {
+    const t = termosDoRelato("Não é falta de compreensão mas é espera na fila; não está recusando tarefa, porém chora no caixa");
+    expect(t).toContain("esper"); expect(t).toContain("fila"); expect(t).toContain("chor");
+    expect(t).not.toContain("taref"); expect(t).not.toContain("compreens");
+    const fala = pontuarItem(bp("fala", "Poucas palavras e fala", { quando_usar: "Quando precisa ampliar comunicação e fala" }), termosDoRelato("Não fala, usa poucas palavras e gestos para comunicação"));
+    expect(aderenciaSuficiente(fala)).toBe(true);
+  });
+
+  it("pedir exemplo ou contar que gostou não define um subtema clínico", () => {
+    expect(termosDoRelato("Você pode dar um exemplo completo do conselho? Gostei e quero tentar de novo amanhã.")).toEqual([]);
+  });
+
+  it("entrar na brincadeira não é automaticamente começo de tarefa", () => {
+    const a = pontuarItem(bp("transicao", "Fim de brincadeira e transição", {
+      quando_usar: "Quando precisa encerrar a brincadeira ou sair de casa.",
+      versao_conversa: "Comece assim, com aviso prévio.",
+    }), termosDoRelato("Não sei como entrar na brincadeira com ela."));
+    expect(a.termos).not.toContain("#comec");
+    expect(aderenciaSuficiente(a)).toBe(false);
+  });
+
+  it("dois termos espalhados em campos diferentes não criam convergência", () => {
+    const a = pontuarItem(bp("pares", "Brincadeira com outra criança", {
+      quando_usar: "Durante brincadeira com pares.", tags: ["fala"],
+      versao_conversa: "Comente para ampliar a fala sobre colaboração.",
+    }), termosDoRelato("Quero uma brincadeira para ajudar a fala."));
+    expect(a.pontos).toBeGreaterThanOrEqual(PISO_ADERENCIA);
+    expect(a.convergencia).toBe(false);
+    expect(aderenciaSuficiente(a)).toBe(false);
+  });
+
+  it("tag de domínio e corpo não substituem uma âncora da situação", () => {
+    const a = pontuarItem(bp("recreio", "Isolamento no recreio", {
+      quando_usar: "Quando há dificuldade com pares no recreio.", tags: ["brincadeira"],
+      versao_conversa: "Use o interesse para entrar na brincadeira.",
+    }), termosDoRelato("Ela escolhe trens e não sei como entrar na brincadeira pelo interesse dela."));
+    expect(a.ancoras).toEqual([]);
+    expect(aderenciaSuficiente(a)).toBe(false);
+  });
+
+  it("palavra falada não é expandida como alfabetização", () => {
+    const a = pontuarItem(bp("ler", "Leitura e alfabetização por sílabas", {
+      quando_usar: "Quando vai decodificar uma leitura.",
+    }), termosDoRelato("Ela usa poucas palavras e eu quero apoiar a fala."));
+    expect(a.termos).not.toContain("#ler");
+    expect(aderenciaSuficiente(a)).toBe(false);
+  });
+
+  it("som não casa em somente, mas ruído e sons reais permanecem", () => {
+    const t = termosDoRelato("Muitos sons e barulhos atrapalham a brincadeira");
+    const falso = pontuarItem(bp("falso", "Somente brincar", { versao_conversa: "Somente acompanhe a brincadeira." }), t);
+    expect(falso.termos).not.toContain("#barulh");
+    const certo = pontuarItem(bp("certo", "Barulho na brincadeira", { quando_usar: "Sons intensos durante a brincadeira." }), t);
+    expect(aderenciaSuficiente(certo)).toBe(true);
+  });
 });
 
 describe("termos do relato", () => {

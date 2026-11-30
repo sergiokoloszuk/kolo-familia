@@ -2,9 +2,10 @@
 
 import { useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Sparkles, Plus } from "lucide-react";
 import { criarRotinaVisual } from "./actions";
-import { passosDoTexto } from "@/lib/ludico/interesses";
+import { passosDoTexto } from "@/lib/ludico/texto-rotina";
 
 /**
  * A FÓRMULA ÚNICA da Rotina Visual.
@@ -303,12 +304,13 @@ export function CriarRotinaVisual({
       ) : (
         <p className="text-sm text-muted-foreground">
           Quer que {nomeMembro || "a criança"} seja personagem dos cartões?{" "}
-          <a
+          <Link
             href="/configuracoes/avatar"
+            prefetch={false}
             className="font-semibold text-brand-purple hover:underline"
           >
             Criar personagem {nomeMembro ? `d${nomeMembro.endsWith("a") ? "a" : "o"} ${nomeMembro}` : ""} →
-          </a>
+          </Link>
         </p>
       )}
 

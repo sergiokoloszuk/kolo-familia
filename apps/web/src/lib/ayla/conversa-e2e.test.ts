@@ -143,10 +143,12 @@ vi.mock("@/lib/ludico/rotina-servico", () => ({
  * ⚠️ CONSEQUÊNCIA HONESTA: nenhum cenário deste arquivo prova comportamento de
  * RAJADA. Isso é [PEND-046] e continua sem prova.
  */
-vi.mock("./lote-inbound", () => ({
+vi.mock("./lote-inbound", async original => ({
+  ...await original<typeof import("./lote-inbound")>(),
   aguardarTurnoDaMae: async (_s: unknown, p: { textoAtual: string }) => ({
     texto: p.textoAtual,
-    ids: [],
+    quantidade: 1,
+    controle: { marcoSilencio: new Date().toISOString(), publicarNaoAntesDeMs: 0 } satisfies import("./lote-inbound").ControleTurno,
   }),
   descartarTurnoPendente: async () => {},
 }));

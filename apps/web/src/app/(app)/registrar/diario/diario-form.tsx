@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -12,15 +12,8 @@ import {
   proporKoloVivoDoDiario,
   salvarKoloVivoDoDiario,
   type RegistrarDiaInput,
+  type PropostaPerfilDiario,
 } from "./actions";
-
-type KvItem = {
-  camada: "camada1" | "camada2";
-  campo: string;
-  subcampo?: string | null;
-  texto: string;
-  operacao: "adicionar" | "reescrever";
-};
 
 const CAMPO_LABEL: Record<string, string> = {
   nutricional: "Alimentação",
@@ -103,9 +96,12 @@ export function DiarioForm({
   const [pending, startTransition] = useTransition();
   const [erro, setErro] = useState<string | null>(null);
   const [sucesso, setSucesso] = useState(false);
-  const [proposta, setProposta] = useState<{ koloVivo: KvItem[]; nome: string } | null>(null);
+  const [proposta, setProposta] = useState<PropostaPerfilDiario | null>(null);
+  const [selecionados, setSelecionados] = useState<string[]>([]);
+  const [erroPerfil, setErroPerfil] = useState<string | null>(null);
+  const operacao = useRef(0);
   const [kvPending, startKv] = useTransition();
-  const [kvFeito, setKvFeito] = useState<"salvo" | "dispensado" | null>(null);
+  const [kvFeito, setKvFeito] = useState<"salvo" | "ja_registrado" | "dispensado" | null>(null);
   const [form, setForm] = useState<FormState>({
     membroAtipicoId: membros.find((m) => m.id === ativaId)?.id ?? membros[0]?.id ?? null,
     escalaEmocionalMae: "neutro",
@@ -120,11 +116,13 @@ export function DiarioForm({
   });
 
   function update<K extends keyof FormState>(k: K, v: FormState[K]) {
+    operacao.current++;
     setForm((f) => ({ ...f, [k]: v }));
     setSucesso(false);
   }
 
   function resetar() {
+    operacao.current++;
     setForm({
       membroAtipicoId: membros[0]?.id ?? null,
       escalaEmocionalMae: "neutro",
@@ -141,6 +139,8 @@ export function DiarioForm({
     setErro(null);
     setProposta(null);
     setKvFeito(null);
+    setErroPerfil(null);
+    setSelecionados([]);
   }
 
   function handleSubmit(e: React.FormEvent) {
@@ -148,10 +148,14 @@ export function DiarioForm({
     setErro(null);
     setProposta(null);
     setKvFeito(null);
+    setErroPerfil(null);
+    setSelecionados([]);
+    const atual = ++operacao.current;
     const membroId = form.membroAtipicoId;
     startTransition(async () => {
+      let diarioConfirmado = false;
       try {
-        await registrarDia({
+        const recibo = await registrarDia({
           membroAtipicoId: membroId,
           data: hojeLocalISO(),
           escalaEmocionalMae: form.escalaEmocionalMae,
@@ -164,41 +168,51 @@ export function DiarioForm({
           estadoAdulto: form.estadoAdulto,
           reacaoAdulto: form.reacaoAdulto,
         });
+        diarioConfirmado = true;
+        if (atual !== operacao.current) return;
         setSucesso(true);
         router.refresh();
 
         // Diário → Kolo Vivo: lê o que foi escrito e oferece guardar o que é
         // novo (a mãe decide). Só com criança vinculada + algo escrito.
-        if (membroId && temEvento) {
-          const texto = [
-            form.conquista.trim() && `Conquista: ${form.conquista.trim()}`,
-            form.desafio.trim() && `Desafio: ${form.desafio.trim()}`,
-            form.possivelGatilho.trim() && `Possível gatilho: ${form.possivelGatilho.trim()}`,
-            form.observacaoLivre.trim() && `Observação: ${form.observacaoLivre.trim()}`,
-          ]
-            .filter(Boolean)
-            .join("\n");
-          const r = await proporKoloVivoDoDiario({ membroAtipicoId: membroId, texto });
-          if (r.ok && r.koloVivo.length > 0) {
-            setProposta({ koloVivo: r.koloVivo as KvItem[], nome: r.nome });
+        if (recibo.avisoPerfil) setErroPerfil(recibo.avisoPerfil);
+        if (membroId && recibo.diarioId && recibo.provaOrigem) {
+          const r = await proporKoloVivoDoDiario({ membroAtipicoId: membroId, diarioId: recibo.diarioId, provaOrigem: recibo.provaOrigem });
+          if (atual !== operacao.current) return;
+          if (r.ok && r.proposta.itens.length > 0) {
+            setProposta(r.proposta);
+            setSelecionados(r.proposta.itens.map(it => it.id));
+          } else if (!r.ok) {
+            setErroPerfil(`O diário está salvo. Não consegui preparar a revisão do Perfil: ${r.error}`);
           }
         }
       } catch (e) {
-        setErro(e instanceof Error ? e.message : "Erro inesperado");
+        if (atual !== operacao.current) return;
+        const mensagem = e instanceof Error ? e.message : "Erro inesperado";
+        if (diarioConfirmado) setErroPerfil(`O diário está salvo. A revisão do Perfil não foi concluída: ${mensagem}`);
+        else setErro(mensagem);
       }
     });
   }
 
   function salvarKv() {
-    if (!proposta || !form.membroAtipicoId) return;
-    const membroId = form.membroAtipicoId;
+    if (!proposta || !selecionados.length || kvPending) return;
+    const revisao = proposta;
+    const atual = operacao.current;
+    const ids = [...selecionados];
+    setErroPerfil(null);
     startKv(async () => {
-      const r = await salvarKoloVivoDoDiario({ membroAtipicoId: membroId, koloVivo: proposta.koloVivo });
-      if (r.ok) {
-        setKvFeito("salvo");
-        router.refresh();
-      } else {
-        setErro(r.error);
+      try {
+        const r = await salvarKoloVivoDoDiario({ membroAtipicoId: revisao.membroAtipicoId, diarioId: revisao.diarioId, grupoId: revisao.grupoId, ids });
+        if (atual !== operacao.current) return;
+        if (r.ok) {
+          setKvFeito(r.count > 0 ? "salvo" : "ja_registrado");
+          router.refresh();
+        } else {
+          setErroPerfil(r.error);
+        }
+      } catch (e) {
+        if (atual === operacao.current) setErroPerfil(e instanceof Error ? e.message : "Não consegui confirmar a atualização do Perfil.");
       }
     });
   }
@@ -229,21 +243,20 @@ export function DiarioForm({
         {pending && form.membroAtipicoId && (
           <p className="text-sm text-muted-foreground">Vendo se tem algo novo pro Perfil…</p>
         )}
+        {erroPerfil && <p role="alert" className="text-sm text-destructive">{erroPerfil}</p>}
 
-        {kvFeito === "salvo" ? (
-          <p className="text-sm font-medium text-brand-purple-dark">✓ Guardado no Perfil.</p>
-        ) : proposta && proposta.koloVivo.length > 0 && kvFeito !== "dispensado" ? (
+        {kvFeito === "salvo" || kvFeito === "ja_registrado" ? (
+          <p className="text-sm font-medium text-brand-purple-dark">{kvFeito === "salvo" ? "✓ Guardado no Perfil." : "✓ Já estava guardado no Perfil."}</p>
+        ) : proposta && proposta.itens.length > 0 && kvFeito !== "dispensado" ? (
           <div className="w-full rounded-xl border border-brand-purple/20 bg-white p-4">
             <p className="text-sm font-medium text-foreground">
               Percebi algo novo sobre {proposta.nome} — quer guardar no Perfil?
             </p>
             <ul className="mt-2 flex flex-col gap-1">
-              {proposta.koloVivo.map((it, i) => (
-                <li key={i} className="flex gap-2 text-sm text-muted-foreground">
-                  <span
-                    aria-hidden
-                    className="mt-[0.5em] size-1.5 shrink-0 rounded-full bg-brand-purple/40"
-                  />
+              {proposta.itens.map((it) => (
+                <li key={it.id} className="flex gap-2 text-sm text-muted-foreground">
+                  <input type="checkbox" aria-label={`Guardar: ${it.texto}`} checked={selecionados.includes(it.id)} disabled={kvPending}
+                    onChange={e => setSelecionados(ids => e.target.checked ? [...ids, it.id] : ids.filter(id => id !== it.id))} />
                   <span>
                     <span className="font-medium text-foreground">
                       {CAMPO_LABEL[it.campo] ?? it.campo}:
@@ -254,7 +267,7 @@ export function DiarioForm({
               ))}
             </ul>
             <div className="mt-3 flex flex-wrap gap-2">
-              <Button type="button" onClick={salvarKv} disabled={kvPending}>
+              <Button type="button" onClick={salvarKv} disabled={kvPending || !selecionados.length}>
                 {kvPending ? "Guardando..." : "Guardar no Perfil"}
               </Button>
               <Button type="button" variant="ghost" onClick={() => setKvFeito("dispensado")}>
@@ -268,7 +281,7 @@ export function DiarioForm({
           <Button type="button" onClick={() => router.push("/painel")}>
             Ver no painel
           </Button>
-          <Button type="button" variant="outline" onClick={resetar}>
+          <Button type="button" variant="outline" onClick={resetar} disabled={pending || kvPending}>
             Registrar outro
           </Button>
         </div>

@@ -82,8 +82,14 @@ vi.mock("./anthropic", () => ({
   AYLA_MODEL_FALLBACK: "claude-sonnet-4-6",
   getAylaAnthropicClient: () => clienteFalso({ alvo: mundoRef.alvo }, registros),
 }));
-vi.mock("./lote-inbound", () => ({
-  aguardarTurnoDaMae: async (_s: unknown, p: { textoAtual: string }) => ({ texto: p.textoAtual, quantidade: 1 }),
+vi.mock("./lote-inbound", async original => ({
+  ...await original<typeof import("./lote-inbound")>(),
+  aguardarTurnoDaMae: async (_s: unknown, p: { textoAtual: string }) => ({
+    texto: p.textoAtual, quantidade: 1,
+    controle: {
+      marcoSilencio: new Date().toISOString(), publicarNaoAntesDeMs: 0,
+    } satisfies import("./lote-inbound").ControleTurno,
+  }),
   descartarTurnoPendente: async () => {},
 }));
 vi.mock("@/lib/ai/prompts", () => ({ getSystemPrompt: async (_k: string, f: string) => f }));

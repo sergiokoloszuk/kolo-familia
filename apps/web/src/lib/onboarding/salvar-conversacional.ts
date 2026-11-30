@@ -2,10 +2,16 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { dataBrParaIso } from "@/lib/idade";
 import { capitalizarNome } from "@/lib/nome";
 import { numeroDeOutraConta } from "@/lib/whatsapp/porta";
-import { inferGeneroDePalavra } from "@/lib/ayla/pronomes";
 import { perfilPrimario, buildDiagnosticosFormais } from "@/lib/onboarding/diagnostico";
 import { CHAVES_TEMA } from "@/lib/conducao/temas";
 import { checarLimiteDeCriancas } from "@/lib/familia/limite-criancas";
+import { atoIdentidadeAutenticado, atualizarIdentidadeMembro, criarIdentidadeMembro, salvarIdentidadeResponsavel, avancarCheckpointPersistido } from "@/lib/identidade/proveniencia";
+import { randomUUID } from "node:crypto";
+import { habilidadeId, type FonteFato, type FatoAceito } from "@/lib/conhecimento/fato";
+import { aplicarContribuicoesNoMembro, aplicarContribuicoesNaFamilia } from "@/lib/kolo-vivo/incorporar";
+import { lerDominioConhecimento, type ContextoEscritaConhecimento, type PlanoMutacaoConhecimento } from "@/lib/kolo-vivo/conhecimento";
+import { planejarEdicaoPreferencias, listaInteresses, COLECOES_INTERESSE, type ListasPreferencias } from "@/lib/kolo-vivo/interesses";
+import { MEMBRO_CAMPOS_TOPLEVEL, MEMBRO_CAMPOS_EXTRAS } from "@/lib/kolo-vivo/campos";
 
 /**
  * Persistência do onboarding CONVERSACIONAL (Fatia 3) — em ETAPAS (checkpoints),
@@ -57,6 +63,81 @@ export type RascunhoOnboarding = {
 // conversar. Duplicar aqui foi como `escola` sumiu da leitura por meses.
 const DOMINIO_KEYS = CHAVES_TEMA;
 
+const objeto = (v: unknown): Record<string, unknown> => v && typeof v === "object" && !Array.isArray(v) ? v as Record<string, unknown> : {};
+type PerfilInicial = { interesses: string[]; desafios: string[]; porDominio?: Record<string, string[]>; conquista?: string; rotina?: string };
+function fonteOnboarding(alvo: ContextoEscritaConhecimento["alvo"], texto: string, instante: string, id: string): FonteFato {
+  return { id: `onboarding:${id}`, alvo, papel: "familia", texto, em: instante };
+}
+function itemDeclarado(campo: string, valor: string, fonte: FonteFato, contexto: ContextoEscritaConhecimento, familia = false, sugestao = false) {
+  const fato: FatoAceito = { habilidade_id: habilidadeId(campo, null), camada: familia ? "camada2" : "camada1", campo, subcampo: null,
+    valor, operacao: "adicionar", citacao: valor, inferido: false, fonte,
+    procedencia: { por: "familia", via: "perfil_manual", em: contexto.instante }, natureza: sugestao ? "sugestao" : "relato", certeza: sugestao ? "incerta" : "afirmada", temporalidade: "atual" };
+  return { camada: fato.camada, campo, subcampo: null, texto: valor, operacao: fato.operacao, fato };
+}
+/** Reenvio do cadastro só altera suas próprias declarações. Conhecimento posterior
+ * e as outras listas continuam no mesmo JSON e no mesmo CAS. */
+export async function salvarPerfilInicialOnboarding(admin: SupabaseClient, familyId: string, membroId: string, entrada: PerfilInicial, usuarioId: string) {
+  if (!usuarioId) throw new Error("Sessão não comprovada.");
+  const { data: membro, error } = await admin.from("membros_atipicos").select("id, ativo").eq("id", membroId).eq("family_account_id", familyId).maybeSingle();
+  if (error || !membro || membro.ativo === false) throw new Error("Pessoa do cadastro não encontrada ou inativa.");
+  const alvo = { family_account_id: familyId, membro_atipico_id: membroId }, instante = new Date().toISOString(), id = randomUUID();
+  const declaracoes = [...Object.entries(entrada.porDominio ?? {}).flatMap(([campo, textos]) => textos.filter(Boolean).map(texto => ({ campo, texto, sugestao: false }))),
+    ...(entrada.rotina ? [{ campo: "rotina", texto: entrada.rotina, sugestao: false }] : []),
+    ...(!entrada.porDominio ? entrada.desafios.filter(d => DOMINIO_KEYS.includes(d)).map(d => ({ campo: d, texto: `Tema escolhido para conversar: ${d}`, sugestao: true })) : []),
+    ...(entrada.conquista ? [{ campo: "essencial", texto: entrada.conquista, sugestao: false }] : [])];
+  const fonte = fonteOnboarding(alvo, [`Temas: ${entrada.interesses.join("; ")}`, ...declaracoes.map(d => d.texto)].join("\n"), instante, id);
+  const contexto: ContextoEscritaConhecimento = { alvo, fontes: [fonte], instante, operacaoId: `onboarding:${id}`,
+    calcularCompletude: perfil => {
+      const extras = objeto(perfil.categorias_extras);
+      const preenchidos = DOMINIO_KEYS.filter(c => entrada.desafios.includes(c) || Boolean(objeto(extras[c]).texto)).length;
+      return Math.max(typeof perfil.completude_pct === "number" ? perfil.completude_pct : 0, Math.round(preenchidos / DOMINIO_KEYS.length * 100));
+    } };
+  contexto.planejarMutacao = perfil => {
+    const extras = objeto(perfil.categorias_extras), preferencias = objeto(extras.preferencias);
+    const dominioInteresses = lerDominioConhecimento(perfil.como_e, alvo, "como_e");
+    const anterioresOnboarding = dominioInteresses.conhecimento.contribuicoes.filter(c => c.colecao === "temas" && c.estado === "vigente" && c.fonte?.id.startsWith("onboarding:"));
+    const listas = Object.fromEntries(COLECOES_INTERESSE.map(c => [c, listaInteresses(preferencias[c])])) as ListasPreferencias;
+    listas.temas = listaInteresses([...listas.temas.filter(v => !anterioresOnboarding.some(c => c.valor === v)), ...entrada.interesses]);
+    const plano = planejarEdicaoPreferencias(perfil, listas, { contexto, fonte });
+    const itens = [...(plano.itens ?? [])], retiradas = { ...plano.retiradas };
+    const campos = [...MEMBRO_CAMPOS_TOPLEVEL, ...MEMBRO_CAMPOS_EXTRAS].filter(c => c !== "como_e" && (c !== "essencial" || entrada.conquista !== undefined));
+    for (const campo of campos) {
+      const json = ["essencial", "como_e", "corpo_rotina", "desafios_regulacao", "sensorial"].includes(campo) ? perfil[campo] : extras[campo];
+      const anteriores = lerDominioConhecimento(json, alvo, campo).conhecimento.contribuicoes.filter(c => c.estado === "vigente" && c.fonte?.id.startsWith("onboarding:"));
+      const atuais = declaracoes.filter(d => d.campo === campo);
+      const removidos = anteriores.filter(c => !atuais.some(d => d.texto === c.valor));
+      if (removidos.length) retiradas[campo] = [...(retiradas[campo] ?? []), ...removidos.map(c => c.id)];
+      for (const d of atuais) if (!anteriores.some(c => c.valor === d.texto)) itens.push(itemDeclarado(campo, d.texto, fonte, contexto, false, d.sugestao));
+    }
+    return { ...plano, itens, retiradas, estruturados: { ...plano.estruturados, desafios_onboarding: entrada.desafios,
+      ...(entrada.conquista !== undefined ? { essencial: { conquista_inicial: entrada.conquista || null } } : {}) } } satisfies PlanoMutacaoConhecimento;
+  };
+  const recibo = await aplicarContribuicoesNoMembro(admin, alvo, [], contexto);
+  if ("erro" in recibo) throw new Error(recibo.erro);
+  return recibo;
+}
+
+export async function salvarContextoFamiliarOnboarding(admin: SupabaseClient, familyId: string, entrada: { quem_mora: string[]; quem_mora_outro?: string; irmaos: Array<{ nome: string; data_nascimento: string; brinca_junto: "sim" | "asvezes" | "nao" }>; observacao?: string }, usuarioId: string) {
+  if (!usuarioId) throw new Error("Sessão não comprovada.");
+  const alvo = { family_account_id: familyId, membro_atipico_id: null }, instante = new Date().toISOString(), id = randomUUID();
+  const textos = [entrada.observacao?.trim(), `Moram juntos: ${entrada.quem_mora.join("; ") || "nenhum item selecionado"}`,
+    ...(entrada.quem_mora_outro ? [`Outro morador informado: ${entrada.quem_mora_outro}`] : []),
+    ...(entrada.irmaos.length ? entrada.irmaos.map(i => `Irmão informado: ${i.nome}, nascimento informado ${i.data_nascimento}, brinca junto: ${i.brinca_junto}`) : ["Irmãos informados: nenhum"])].filter((v): v is string => Boolean(v));
+  const fonte = fonteOnboarding(alvo, textos.join("\n"), instante, id);
+  const contexto: ContextoEscritaConhecimento = { alvo, fontes: [fonte], instante, operacaoId: `onboarding:${id}`,
+    calcularCompletude: perfil => Math.max(typeof perfil.completude_pct === "number" ? perfil.completude_pct : 0,
+      entrada.irmaos.length || entrada.quem_mora.length || entrada.quem_mora_outro || entrada.observacao ? 50 : 0) };
+  contexto.planejarMutacao = perfil => {
+    const anteriores = lerDominioConhecimento(perfil.composicao, alvo, "composicao").conhecimento.contribuicoes.filter(c => c.estado === "vigente" && c.fonte?.id.startsWith("onboarding:"));
+    return { itens: textos.filter(texto => !anteriores.some(c => c.valor === texto)).map(texto => itemDeclarado("composicao", texto, fonte, contexto, true)),
+      retiradas: { composicao: anteriores.filter(c => !textos.includes(c.valor)).map(c => c.id) },
+      estruturados: { composicao: { quem_mora: entrada.quem_mora, quem_mora_outro: entrada.quem_mora_outro ?? null, irmaos: entrada.irmaos } } };
+  };
+  const recibo = await aplicarContribuicoesNaFamilia(admin, alvo, [], contexto);
+  if ("erro" in recibo) throw new Error(recibo.erro);
+  return recibo;
+}
+
 // onboarding_step do fluxo NOVO: 2=pessoa, 3=whatsapp, 4=aceite, 7=concluiu.
 async function bumpStep(admin: SupabaseClient, familyId: string, step: number) {
   await admin
@@ -64,23 +145,6 @@ async function bumpStep(admin: SupabaseClient, familyId: string, step: number) {
     .update({ onboarding_step: step })
     .eq("id", familyId)
     .lt("onboarding_step", step);
-}
-
-function faixaParaDataAprox(faixa: string | null | undefined): string | null {
-  const meio: Record<string, number> = { "18-25": 21, "26-35": 30, "36-45": 40, "46-59": 52, "60+": 65 };
-  const idade = faixa ? meio[faixa] : undefined;
-  if (!idade) return null;
-  const d = new Date();
-  d.setFullYear(d.getFullYear() - idade);
-  return d.toISOString().slice(0, 10);
-}
-
-function generoDoResponsavel(r: ResponsavelInput): "feminino" | "masculino" | "neutro" | null {
-  if (r.genero) return r.genero;
-  if (r.relacao === "mae" || r.relacao === "avo") return "feminino";
-  if (r.relacao === "pai" || r.relacao === "avoh") return "masculino";
-  if (r.relacaoOutro) return inferGeneroDePalavra(r.relacaoOutro) ?? null;
-  return null;
 }
 
 /**
@@ -106,14 +170,18 @@ export async function cpMembro(
   familyId: string,
   m: MembroInput,
   desafios: string[],
+  usuarioId?: string,
 ): Promise<SalvarResultado> {
   try {
+    if (!usuarioId) return { ok: false, motivo: "erro", mensagem: "Sessão de identidade não comprovada." };
+    const nascimento = dataBrParaIso(m.nascimento);
+    if (!nascimento || !Array.isArray(m.interesses) || m.interesses.length > 30 || m.interesses.some(i => typeof i !== "string")) return { ok: false, motivo: "erro", mensagem: "Confira os dados informados da criança." };
     const laudo = [...m.laudo];
     if (m.laudoOutro && !laudo.includes("Outro")) laudo.push("Outro");
     const diagParaPerfil = laudo.length ? laudo : m.investigacao.length ? ["EmInvestigacao"] : [];
     const campos = {
       nome: capitalizarNome(m.nome),
-      data_nascimento: dataBrParaIso(m.nascimento),
+      data_nascimento: nascimento,
       genero: m.genero,
       perfil: perfilPrimario(diagParaPerfil),
       diagnosticos_formais: buildDiagnosticosFormais({
@@ -124,17 +192,20 @@ export async function cpMembro(
     };
 
     // Idempotente: se já existe um membro (etapa reenviada ao corrigir), atualiza.
-    const { data: existente } = await admin
+    const { data: existentes, error: erroAlvo } = await admin
       .from("membros_atipicos")
       .select("id")
       .eq("family_account_id", familyId)
       .order("created_at", { ascending: true })
-      .limit(1)
-      .maybeSingle();
+      .limit(2);
+    if (erroAlvo || !existentes) return { ok: false, motivo: "erro", mensagem: "Não consegui conferir a pessoa do cadastro." };
+    if (existentes.length > 1) return { ok: false, motivo: "erro", mensagem: "Há mais de uma pessoa nesta família. Confira a pessoa em Configurações antes de retomar o cadastro." };
 
-    let membroId = existente?.id as string | undefined;
+    let membroId = existentes[0]?.id as string | undefined;
+    const ato = atoIdentidadeAutenticado(usuarioId, "onboarding/conversacional");
     if (membroId) {
-      await admin.from("membros_atipicos").update(campos).eq("id", membroId);
+      const recibo = await atualizarIdentidadeMembro(admin, familyId, membroId, campos, ato);
+      if ("erro" in recibo) return { ok: false, motivo: "erro", mensagem: recibo.erro };
     } else {
       // UMA CRIANÇA POR FAMÍLIA (não-admin). Este caminho já é idempotente —
       // reusa o membro existente e só insere quando não há nenhum —, então a
@@ -144,34 +215,14 @@ export async function cpMembro(
       const limite = await checarLimiteDeCriancas(admin, { familyId, novos: 1 });
       if (!limite.ok) return { ok: false, motivo: "limite", mensagem: limite.mensagem };
 
-      const { data: novo, error } = await admin
-        .from("membros_atipicos")
-        .insert({ family_account_id: familyId, ...campos })
-        .select("id")
-        .single();
-      if (error || !novo) return { ok: false, motivo: "erro", mensagem: error?.message ?? "sem id" };
-      membroId = novo.id as string;
+      const recibo = await criarIdentidadeMembro(admin, familyId, campos, ato, "onboarding_conversacional");
+      if ("erro" in recibo || !recibo.linha.id) return { ok: false, motivo: "erro", mensagem: "erro" in recibo ? recibo.erro : "Não consegui conferir a criança criada." };
+      membroId = recibo.linha.id as string;
     }
 
-    const extras: Record<string, unknown> = { desafios_onboarding: desafios };
-    for (const d of desafios) extras[d] = { texto: "" };
-    if (m.interesses.length) extras.preferencias = { temas: m.interesses };
-    // Completude: conta os domínios marcados (igual ao tela4 antigo), pra não
-    // derrubar a "completude média" do dashboard com um 0.
-    const preenchidos = desafios.filter((d) => DOMINIO_KEYS.includes(d)).length;
-    await admin.from("perfil_vivo_membro").upsert(
-      {
-        membro_atipico_id: membroId,
-        family_account_id: familyId,
-        como_e: m.interesses.length ? { interesses: m.interesses } : {},
-        essencial: {},
-        categorias_extras: extras,
-        completude_pct: Math.round((preenchidos / DOMINIO_KEYS.length) * 100),
-      },
-      { onConflict: "membro_atipico_id" },
-    );
+    await salvarPerfilInicialOnboarding(admin, familyId, membroId, { interesses: m.interesses, desafios }, usuarioId);
 
-    await bumpStep(admin, familyId, 2);
+    await avancarCheckpointPersistido(admin, familyId, 2);
     return { ok: true };
   } catch (e) {
     return { ok: false, motivo: "erro", mensagem: e instanceof Error ? e.message : "erro" };
@@ -249,17 +300,19 @@ export async function cpConcluir(
   familyId: string,
   r: ResponsavelInput,
   horario: string | null | undefined,
+  usuarioId?: string,
 ): Promise<SalvarResultado> {
   try {
+    if (!usuarioId) return { ok: false, motivo: "erro", mensagem: "Sessão de identidade não comprovada." };
     const ehOutro = !["mae", "pai", "avo", "avoh"].includes(r.relacao);
-    await admin.from("family_profiles").upsert({
-      family_account_id: familyId,
+    const recibo = await salvarIdentidadeResponsavel(admin, familyId, {
       nome_mae: capitalizarNome(r.nome),
-      data_nascimento_mae: faixaParaDataAprox(r.faixa),
+      ...(r.faixa ? { faixa_etaria: r.faixa } : {}),
       papel: ehOutro ? "outro" : r.relacao,
       papel_outro: ehOutro ? r.relacaoOutro ?? null : null,
-      genero_responsavel: generoDoResponsavel(r),
-    });
+      ...(r.genero ? { genero_responsavel: r.genero } : {}),
+    }, atoIdentidadeAutenticado(usuarioId, "onboarding/conclusao"));
+    if ("erro" in recibo) return { ok: false, motivo: "erro", mensagem: recibo.erro };
 
     if (horario && JANELAS[horario]) {
       await admin.from("ayla_preferences").upsert(
@@ -272,15 +325,15 @@ export async function cpConcluir(
       );
     }
 
-    const { error } = await admin
+    const { data: conclusao, error } = await admin
       .from("family_accounts")
       .update({
         onboarding_completed: true,
         onboarding_step: 7,
         boas_vindas_vista_at: new Date().toISOString(),
       })
-      .eq("id", familyId);
-    if (error) return { ok: false, motivo: "erro", mensagem: error.message };
+      .eq("id", familyId).select("id").maybeSingle();
+    if (error || !conclusao) return { ok: false, motivo: "erro", mensagem: "Não consegui confirmar a conclusão do cadastro." };
 
     // Concluiu: o rascunho cumpriu o papel dele. Em update separado pra que a
     // coluna ausente (0067 não aplicada) não derrube a conclusão do onboarding.

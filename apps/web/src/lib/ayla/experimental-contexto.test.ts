@@ -142,7 +142,8 @@ describe("o retrato traz o que importa", () => {
   });
 
   it("MORDE: os interesses chegam", () => {
-    expect(bloco).toContain("Interesses atuais:");
+    expect(bloco).toContain("origem e atualidade desconhecidas:");
+    expect(bloco).not.toContain("Interesses atuais:");
     expect(bloco).toContain("Dinossauro");
   });
 

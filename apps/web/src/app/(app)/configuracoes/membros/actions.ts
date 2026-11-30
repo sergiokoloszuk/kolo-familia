@@ -5,6 +5,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { dataBrParaIso, idadeAnos } from "@/lib/idade";
 import { resolveFamily } from "@/lib/auth/current-family";
+import { atualizarIdentidadeMembro, atoIdentidadeAutenticado } from "@/lib/identidade/proveniencia";
 
 export type AtualizarMembroResult = { ok: true } | { ok: false; error: string };
 
@@ -45,17 +46,12 @@ export async function atualizarMembro(
     const { data: family } = await resolveFamily(supabase);
     if (!family) return { ok: false, error: "Família não inicializada." };
 
-    const { error } = await supabase
-      .from("membros_atipicos")
-      .update({
+    const recibo = await atualizarIdentidadeMembro(supabase, family.id, data.id, {
         nome: data.nome,
         data_nascimento: dataBrParaIso(data.data_nascimento),
         perfil: data.perfil,
-      })
-      .eq("id", data.id)
-      .eq("family_account_id", family.id);
-
-    if (error) return { ok: false, error: `Não consegui salvar: ${error.message}` };
+      }, atoIdentidadeAutenticado(user.id, "configuracoes/membros", true));
+    if ("erro" in recibo) return { ok: false, error: recibo.erro };
 
     revalidatePath("/configuracoes/membros");
     revalidatePath("/painel");

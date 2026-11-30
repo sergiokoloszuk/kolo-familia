@@ -1,0 +1,68 @@
+{
+  "escopo": "Somente relatórios novos D/V4, não é censo nem anonimização do repositório.",
+  "registros": [
+    {
+      "arquivo": "testes-antes.json",
+      "hashBrutoSha256": "e5a376018ab0207e6dc0de7e4fb68bc4e0be8c7306aed6d469c43e4ae7d38845",
+      "hashRedigidoSha256": "8d3f5df7262346556b778254b5396500c1fcb5f7b5a8225bc7c9b4a164d6da2a",
+      "dataRedacao": "2026-11-23T21:55:27.139Z",
+      "total": 35,
+      "passaram": 23,
+      "falharam": 12
+    },
+    {
+      "arquivo": "testes-depois-inicial.json",
+      "hashBrutoSha256": "ca5ede10294dbf1905da416627ec2b6fd017ccd1d9734b80e4eca8db9f38ecb6",
+      "hashRedigidoSha256": "c4e3bc152b16cb61690835d52c9358411c867744b630cd1744fabe0cc4bec718",
+      "dataRedacao": "2026-11-23T21:55:27.147Z",
+      "total": 35,
+      "passaram": 35,
+      "falharam": 0
+    },
+    {
+      "arquivo": "contraprovas-depois-inicial.json",
+      "hashBrutoSha256": "76c471a5806ec578b4229b92550f40bb1b0109deec5fdcc25f820a7c825924de",
+      "hashRedigidoSha256": "91b9d77b68ad9632b271f9950a9a3ac4f86ca8ed63f72ed3f3bd9bd0949af289",
+      "dataRedacao": "2026-11-23T21:55:27.153Z",
+      "total": 39,
+      "passaram": 35,
+      "falharam": 4
+    },
+    {
+      "arquivo": "testes-depois-relacionados.json",
+      "hashBrutoSha256": "362616917ce9736f9f61d154f2e148d847a39089a6a2c18c9ba00140e5292b14",
+      "hashRedigidoSha256": "2cb74f8a642f1eccf903eb9bc38352aae7c4f127f990af980b5be41c3c6523c4",
+      "dataRedacao": "2026-11-23T21:55:27.166Z",
+      "total": 331,
+      "passaram": 331,
+      "falharam": 0
+    },
+    {
+      "arquivo": "testes-depois-final.json",
+      "hashBrutoSha256": "8e929df05ebdeaffae9dc3cdcd40a3756c0b2c063174033ace8acc2a6657c2b1",
+      "hashRedigidoSha256": "68b526f27ab1336b66d47803c53f0f38526cbb2f30d1f879077e10944e74df01",
+      "dataRedacao": "2026-11-23T21:55:27.173Z",
+      "total": 334,
+      "passaram": 333,
+      "falharam": 1
+    },
+    {
+      "arquivo": "testes-depois-final-2.json",
+      "hashBrutoSha256": "100e4bdbe8822537f5e21583b246e1b89e1684ec45c2b9af34c13e8d0bb1cc31",
+      "hashRedigidoSha256": "9d4ab7ccdca9520541a05bd9e341b71d67e7ffd3bc31ba34de0965acedd78e37",
+      "dataRedacao": "2026-11-23T21:55:27.184Z",
+      "total": 334,
+      "passaram": 334,
+      "falharam": 0
+    },
+    {
+      "arquivo": "testes-depois-final-3.json",
+      "hashBrutoSha256": "9cce54851121b100dec2dd0f1c83d29c777051cc62a2810be2a07c979faec15d",
+      "hashRedigidoSha256": "c5cdb89120ce8f276ca3c3ca716d4a81ab330653b88045ed02a727edec9c3c46",
+      "dataRedacao": "2026-11-23T21:55:27.196Z",
+      "total": 334,
+      "passaram": 334,
+      "falharam": 0
+    }
+  ]
+}

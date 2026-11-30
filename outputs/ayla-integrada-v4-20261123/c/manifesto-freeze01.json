@@ -1,0 +1,117 @@
+{
+  "escopo": "H02 local; fixtures novas fictícias; nenhum banco/API/transport real",
+  "baselinePreservado": true,
+  "demaisAlteracoesOrchestratorPreservadas": true,
+  "shaReversaoApenasH02": "3a6eee3098d9a9ce6405f3fb75174ccbd8063a0384309429f41622f0b9a4de94",
+  "resultados": [
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/c/h02-antes-quatro.json",
+      "sha256": "88d3edd341dc8419c8c8a4990f11c82e575937890a8cb5c8fe54defe72041895",
+      "total": 4,
+      "passou": 0,
+      "falhou": 4,
+      "naoExecutados": 0
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/c/h02-depois-inicial.json",
+      "sha256": "92a35dbbd7216d72537a6cd3929ffc6c252a96ce46b1cba13996f39fb2c9343c",
+      "total": 4,
+      "passou": 4,
+      "falhou": 0,
+      "naoExecutados": 0
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/c/h02-depois-expandido.json",
+      "sha256": "ae8262727ec0862688fe714810637a5a5b1f312303753f1bbcc4b6fd33fa1a34",
+      "total": 26,
+      "passou": 26,
+      "falhou": 0,
+      "naoExecutados": 0
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/c/h02-depois-custo.json",
+      "sha256": "99ed975b7c87df9d56947c0bb472b208a56031957adee916357ee314f63f73fa",
+      "total": 27,
+      "passou": 27,
+      "falhou": 0,
+      "naoExecutados": 0
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/c/h02-entrega-final.json",
+      "sha256": "c5c1083537035e71005bf1050a99235f5b96541627dd206cb83945e39238fbab",
+      "total": 27,
+      "passou": 25,
+      "falhou": 2,
+      "naoExecutados": 0
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/c/negativos-args-reais.json",
+      "sha256": "c6f1a5ce1fa066ae9e84d2c05d95c63457824bf7b6a850bd34a7c7cfe9e8041e",
+      "total": 27,
+      "passou": 0,
+      "falhou": 2,
+      "naoExecutados": 25
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/c/h02-apos-cache-imutavel.json",
+      "sha256": "4cd7b673e489eeffcfa2ceb546aca9db6c5eaf4b47df3f3ac96c515be308aaa3",
+      "total": 28,
+      "passou": 28,
+      "falhou": 0,
+      "naoExecutados": 0
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/c/h02-freeze.json",
+      "sha256": "7410572b376107e762c5b657b1559d953e84d3ada569054ab8d81039c3616ae3",
+      "total": 28,
+      "passou": 27,
+      "falhou": 1,
+      "naoExecutados": 0
+    },
+    {
+      "arquivo": "outputs/ayla-integrada-v4-20261123/c/h02-final-conferido.json",
+      "sha256": "fe426f83cd8c26c171c3822ec50948cf056e10fe59e58f7a4310cd95517a0b6b",
+      "total": 28,
+      "passou": 28,
+      "falhou": 0,
+      "naoExecutados": 0
+    }
+  ],
+  "arquivos": {
+    "apps/web/src/lib/ayla/orchestrator.ts": "778f8c977c2e62b8fd62f45125812bb0f4eddfcd81d956618c0c5672e261d3c6",
+    "apps/web/src/lib/ayla/atribuir-membro-inbound.ts": "cfdaf48bc9bde91f3d878bc3481e4221914fdea8744baad64ea9823a5ddf3782",
+    "apps/web/src/lib/ayla/atribuir-membro-inbound.test.ts": "784d1a5f6084a422eeb3b0e1a341d222fbe8f8a4953ebd3b2380fcb432db39de",
+    "docs/analises/AYLA-G02-WA-ATRIBUICAO-V4-2026-11-23.md": "3d54f0c0dfc1cd1924e9a0580f9f849006aedc198949163b41d36f2c532e2d79"
+  },
+  "artefatos": {
+    "outputs/ayla-integrada-v4-20261123/c/baseline-congelado.json": "8ef9406baf090d7e5b018e1384f710755281394f7d387f0ac5bba26642056e3f",
+    "outputs/ayla-integrada-v4-20261123/c/custo-porta-memoria.json": "8962d5d64933a96cb422554a62175a01af0de1e7201b11e83a954afa1fc29912",
+    "outputs/ayla-integrada-v4-20261123/c/h02-antes-quatro.json": "88d3edd341dc8419c8c8a4990f11c82e575937890a8cb5c8fe54defe72041895",
+    "outputs/ayla-integrada-v4-20261123/c/h02-antes.json": "7fa8d0c002772c70657bcf22bda56e2279ebda45028e6231e47576e6d5e30309",
+    "outputs/ayla-integrada-v4-20261123/c/h02-apos-cache-imutavel.json": "4cd7b673e489eeffcfa2ceb546aca9db6c5eaf4b47df3f3ac96c515be308aaa3",
+    "outputs/ayla-integrada-v4-20261123/c/h02-depois-custo.json": "99ed975b7c87df9d56947c0bb472b208a56031957adee916357ee314f63f73fa",
+    "outputs/ayla-integrada-v4-20261123/c/h02-depois-expandido.json": "ae8262727ec0862688fe714810637a5a5b1f312303753f1bbcc4b6fd33fa1a34",
+    "outputs/ayla-integrada-v4-20261123/c/h02-depois-inicial.json": "92a35dbbd7216d72537a6cd3929ffc6c252a96ce46b1cba13996f39fb2c9343c",
+    "outputs/ayla-integrada-v4-20261123/c/h02-entrega-final.json": "c5c1083537035e71005bf1050a99235f5b96541627dd206cb83945e39238fbab",
+    "outputs/ayla-integrada-v4-20261123/c/h02-entrega.json": "a703fa4166d9164e84c1e093646d18bb11f6898136e69b66ff98696b29351829",
+    "outputs/ayla-integrada-v4-20261123/c/h02-final-conferido.json": "fe426f83cd8c26c171c3822ec50948cf056e10fe59e58f7a4310cd95517a0b6b",
+    "outputs/ayla-integrada-v4-20261123/c/h02-freeze.json": "7410572b376107e762c5b657b1559d953e84d3ada569054ab8d81039c3616ae3",
+    "outputs/ayla-integrada-v4-20261123/c/hunks-exclusivos.json": "98043440c87a3a266cd336216f0caa979432375e090e1274f7a444045a3403f0",
+    "outputs/ayla-integrada-v4-20261123/c/negativos-args-reais.json": "c6f1a5ce1fa066ae9e84d2c05d95c63457824bf7b6a850bd34a7c7cfe9e8041e",
+    "outputs/ayla-integrada-v4-20261123/c/negativos-snapshots-diagnostico.json": "dd418b99881dd2128db7d66cd927dc5876aef3a3a5b56a2f25c6916fc1a1a311",
+    "outputs/ayla-integrada-v4-20261123/c/verificar-entrega.mjs": "2ad209ff8082c624317cd23a99b8af24bc671a18a6545382880447e80fcf425b"
+  },
+  "verificacoes": {
+    "lint": "exit0 (dois arquivos novos)",
+    "diffCheck": "exit0 (três arquivos funcionais/teste)",
+    "tipos": "Não executados isoladamente; integração central deve validar.",
+    "rede": "fetch bloqueada, zero chamadas nos 28 casos"
+  },
+  "limites": [
+    "Sem PostgreSQL/RLS/PostgREST",
+    "Sem produção/deploy",
+    "Lote não é atômico",
+    "Sem prova de latência real",
+    "G02 integral permanece aberto"
+  ]
+}

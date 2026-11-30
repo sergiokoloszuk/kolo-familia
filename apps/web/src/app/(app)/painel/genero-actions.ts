@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { resolveFamily } from "@/lib/auth/current-family";
+import { atualizarIdentidadeMembro, atoIdentidadeAutenticado } from "@/lib/identidade/proveniencia";
 
 /**
  * Salva o gênero de um membro a partir do banner do painel. Usado quando
@@ -29,12 +30,8 @@ export async function salvarGeneroMembro(
     const { data: family } = await resolveFamily(supabase);
     if (!family) return { ok: false, error: "Família não inicializada." };
 
-    const { error } = await supabase
-      .from("membros_atipicos")
-      .update({ genero: data.genero })
-      .eq("id", data.membroId)
-      .eq("family_account_id", family.id);
-    if (error) return { ok: false, error: error.message };
+    const recibo = await atualizarIdentidadeMembro(supabase, family.id, data.membroId, { genero: data.genero }, atoIdentidadeAutenticado(user.id, "painel/genero", true));
+    if ("erro" in recibo) return { ok: false, error: recibo.erro };
 
     revalidatePath("/painel");
     return { ok: true };

@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync,readdirSync,writeFileSync } from "node:fs";
+const pasta="outputs/g02-c2-interesses-reescrita-20261123",sha256=p=>createHash("sha256").update(readFileSync(p)).digest("hex"),ler=n=>JSON.parse(readFileSync(`${pasta}/${n}`,"utf8"));
+assert.equal(sha256(`${pasta}/baseline.json`),"39c25bcc7c97815b614d83ada727ac7be4ec6ac68e75c37123908866bb0e4fd8");
+assert.equal(ler("baseline.json").provas.length,4);
+const testes=["vitest-depois.json","vitest-replay-depois.json"].map(arquivo=>{const r=ler(arquivo);assert.equal(r.numFailedTests,0);assert.equal(r.numTotalTests,r.numPassedTests);return{arquivo:`${pasta}/${arquivo}`,total:r.numTotalTests,passaram:r.numPassedTests};});
+assert.equal(testes[0].total,23);assert.equal(testes[1].total,3);assert.equal(ler("depois-replay.json").provas.length,3);
+const fontes=["apps/web/src/lib/kolo-vivo/interesses.ts","apps/web/src/lib/kolo-vivo/interesses.test.ts","scripts/bancada/ayla-referencias/g02-c2-interesses-reescrita-baseline.config.mts","scripts/bancada/ayla-referencias/g02-c2-interesses-reescrita-baseline.test.mts","scripts/bancada/ayla-referencias/g02-c2-interesses-reescrita-replay.config.mts","scripts/bancada/ayla-referencias/g02-c2-interesses-reescrita-replay.test.mts","scripts/bancada/ayla-referencias/g02-c2-interesses-reescrita-verificar.mjs","docs/analises/AYLA-G02-INTERESSES-REESCRITA-2026-11-23.md"];
+const dependencias=["apps/web/src/lib/kolo-vivo/conhecimento.ts","apps/web/src/lib/conhecimento/fato.ts","apps/web/src/lib/kolo-vivo/subcampos.ts"];
+const r={estado:"PASSOU COM RESSALVAS LOCALMENTE; delta de leitura congelado para revisao central",gateG02:"ABERTO",producao:false,rede:false,modelo:false,testes,contagem:"Replay reutiliza3contraprovas do mesmo comportamento; nao somar como amostras independentes.",lint:{exitCode:0,escopo:"2arquivosproprios"},diffCheck:{exitCode:0},typecheck:"Central pendente",regressaoAmpla:"Nao executada",fontes:fontes.map(path=>({path,sha256:sha256(path)})),dependenciasDeOutrasFrentes:dependencias.map(path=>({path,sha256:sha256(path)})),artefatos:readdirSync(pasta).filter(n=>n!=="verificacao-entrega.json").map(n=>({path:`${pasta}/${n}`,sha256:sha256(`${pasta}/${n}`)}))};
+writeFileSync(`${pasta}/verificacao-entrega.json`,JSON.stringify(r,null,2)+"\n");console.log(JSON.stringify({estado:r.estado,testes,fontes:r.fontes.slice(0,2),manifestoSha256:sha256(`${pasta}/verificacao-entrega.json`)},null,2));

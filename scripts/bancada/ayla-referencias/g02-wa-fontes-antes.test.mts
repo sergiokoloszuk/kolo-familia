@@ -1,0 +1,13 @@
+import {afterAll,expect,it,vi} from "vitest";
+import {mkdirSync,readFileSync,writeFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {fileURLToPath} from "node:url";
+import {BancoMemoria} from "../../../apps/web/src/lib/ayla/__harness/banco-memoria";
+const e=vi.hoisted(()=>({pedidos:[]as any[],leituras:0,rede:0}));
+vi.mock("@/lib/ia/anthropic",()=>({MODELS:{principal:"modelo-controlado"},getAnthropicClient:()=>({messages:{stream:(p:any)=>{e.pedidos.push(p);return{finalMessage:async()=>({content:[{type:"text",text:JSON.stringify({kolo_vivo:[{camada:"camada1",campo:"comunicacao",subcampo:"outras",texto:"Aponta para pedir ajuda.",operacao:"adicionar",citacao:"Aponta para pedir ajuda.",inferido:false}],conquista:null,desafio:null})}],usage:{input_tokens:1,output_tokens:1}})};}}})}));
+vi.mock("@/lib/billing/logar",()=>({logarUsoApi:async()=>{}}));vi.mock("@/lib/log",()=>({logEvent:async()=>{}}));
+vi.stubGlobal("fetch",async()=>{e.rede++;throw Error("Rede bloqueada");});
+const {extrairDoTurno}=await import("../../../apps/web/src/lib/ayla/extrator-sombra");
+const raiz=fileURLToPath(new URL("../../../",import.meta.url)),path="apps/web/src/lib/ayla/extrator-sombra.ts",original=readFileSync(raiz+path,"utf8");let prova:any;
+it("baseline: entrada não persistida é extraível sem ler IDs ou conferir fonte",async()=>{const b=new BancoMemoria();b.semear("ayla_messages",[{id:"in-real",family_account_id:"fam",direcao:"inbound",texto:"Hoje quero conversar.",recebida_em:"2026-11-23T10:00:00Z",created_at:"2026-11-23T10:00:01Z"}]);const t={supabase:{from:(t:string)=>{e.leituras++;return b.from(t);}}as any,familyId:"fam",turnoId:"turno-aleatorio",membroId:"m",membro:{nome:"Mila",idade:4,perfil:"TEA"},historico:[],entrada:"Aponta para pedir ajuda.",via:"whatsapp_texto"as const,koloVivoResumo:"",inboundIds:["in-real"]};const r=await extrairDoTurno(t,{escrita:true});expect(e.leituras).toBe(0);expect(e.pedidos).toHaveLength(1);expect(e.pedidos[0].messages[0].content).toContain(t.entrada);expect(r.koloVivo).toHaveLength(1);expect(r.koloVivo[0].fato?.fonte).toBeUndefined();expect(e.rede).toBe(0);prova={entrada:t.entrada,persistido:b.linhas("ayla_messages")[0],proposta:r,leituras:e.leituras,pedido:e.pedidos[0],limite:"modelo controlado, não frequência real; sem escrita/env/rede/produção"};});
+afterAll(()=>{expect(readFileSync(raiz+path,"utf8")).toBe(original);const out=raiz+"outputs/ayla-g02-wa-fontes-20261123/antes/";mkdirSync(out,{recursive:true});writeFileSync(out+"extrator-sombra.ts.txt",original);writeFileSync(out+"diagnostico.json",JSON.stringify({caminho:path,sha256:createHash("sha256").update(original).digest("hex"),prova},null,2));vi.unstubAllGlobals();});

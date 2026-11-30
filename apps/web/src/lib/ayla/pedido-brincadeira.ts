@@ -91,6 +91,8 @@ praticar, sem prometer resultado.
 Não reembale manejo, treino, exposição sensorial ou atividade já tentada como
 jogo. Não exija fala nem olhar. Não reproduza sensibilidade registrada. Se
 houver desconforto, pausa ou saída vêm primeiro. Use um título curto, no máximo
-um emoji funcional e um único bloco executável. O objetivo técnico fica por
+um emoji funcional e uma unidade de conteúdo executável, com parágrafos curtos
+para preparar, jogar e continuar quando isso facilitar a leitura. Uma brincadeira
+não precisa ser um parágrafo único. O objetivo técnico fica por
 trás; a família recebe a brincadeira.
 </pedido_explicito_de_brincadeira>`;

@@ -54,7 +54,26 @@ export type MotivoVazio =
    * como "nenhum conhecimento necessário" quando era "conhecimento
    * indisponível" — as duas coisas mais opostas que este rastro pode confundir.
    */
-  | "catalogo_indisponivel";
+  | "catalogo_indisponivel"
+  | "sem_pertinencia"
+  | "revisao_indisponivel"
+  | "conhecimento_nao_necessario";
+
+export type RevisaoConhecimento = {
+  id: string;
+  versao: number | null;
+  hash_conteudo: string | null;
+  revisao_conferida: boolean;
+};
+
+export function revisoesDasPraticas(praticas: readonly BoaPraticaRecuperada[]): RevisaoConhecimento[] {
+  return praticas.map((bp) => ({
+    id: bp.id,
+    versao: bp.versao ?? null,
+    hash_conteudo: bp.hash_conteudo ?? null,
+    revisao_conferida: bp.revisao_conferida === true,
+  }));
+}
 
 export type RastroConhecimento = {
   canal: CanalConhecimento;
@@ -67,6 +86,8 @@ export type RastroConhecimento = {
   idade: number | null;
   recuperados: readonly string[];
   enviados: readonly string[];
+  revisoesRecuperadas?: readonly RevisaoConhecimento[];
+  revisoesEnviadas?: readonly RevisaoConhecimento[];
   motivoVazio?: MotivoVazio;
 };
 
@@ -84,11 +105,13 @@ export function motivoDoVazio(p: {
   erroNaConsulta?: boolean;
   /** O catálogo de skills não carregou — ver `catalogo_indisponivel`. */
   catalogoIndisponivel?: boolean;
+  motivoAbstencao?: MotivoVazio;
 }): MotivoVazio {
   // ⚠️ ANTES DE TUDO: sem catálogo não houve roteamento, então nem `sem_skill`
   // nem `acervo_vazio` seriam verdade. A causa mais a montante vence.
   if (p.catalogoIndisponivel) return "catalogo_indisponivel";
   if (p.erroNaConsulta) return "erro_na_consulta";
+  if (p.motivoAbstencao) return p.motivoAbstencao;
   if (p.skills.length === 0 && p.tags === 0) return "sem_skill";
   return "acervo_vazio";
 }
@@ -114,6 +137,7 @@ export function montarRastro(p: {
   erroNaConsulta?: boolean;
   /** Ver `catalogo_indisponivel`: falha a montante, não ausência de material. */
   catalogoIndisponivel?: boolean;
+  motivoAbstencao?: MotivoVazio;
 }): RastroConhecimento {
   const tags = p.tags ?? 0;
   const recuperados = p.recuperadas.map((b) => b.id).filter(Boolean);
@@ -127,6 +151,8 @@ export function montarRastro(p: {
     idade: p.idade ?? null,
     recuperados,
     enviados,
+    revisoesRecuperadas: revisoesDasPraticas(p.recuperadas),
+    revisoesEnviadas: revisoesDasPraticas(p.enviadas),
   };
   // Vazio é o que se mede pelo que CHEGOU ao modelo. Recuperar três e mandar
   // zero é, para a família, o mesmo que não ter encontrado nada.
@@ -138,6 +164,7 @@ export function montarRastro(p: {
         tags,
         erroNaConsulta: p.erroNaConsulta,
         catalogoIndisponivel: p.catalogoIndisponivel,
+        motivoAbstencao: p.motivoAbstencao,
       }),
     };
   }
@@ -167,6 +194,8 @@ export async function registrarRastroConhecimento(r: RastroConhecimento): Promis
         idade: r.idade,
         recuperados: r.recuperados,
         enviados: r.enviados,
+        revisoes_recuperadas: r.revisoesRecuperadas ?? [],
+        revisoes_enviadas: r.revisoesEnviadas ?? [],
         n_recuperados: r.recuperados.length,
         n_enviados: r.enviados.length,
         vazio: r.enviados.length === 0,

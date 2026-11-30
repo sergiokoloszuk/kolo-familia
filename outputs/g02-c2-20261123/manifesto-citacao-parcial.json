@@ -1,0 +1,30 @@
+{
+  "criadoEm": "2026-11-23T16:20:08.244Z",
+  "baselinePreservado": true,
+  "arquivos": [
+    {
+      "path": "apps/web/src/lib/conhecimento/fato.ts",
+      "sha256": "de6ac06e160046359d964395eadd251ba5c13c743debddc9d0b74625c31c3e47"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/conhecimento.ts",
+      "sha256": "69d95b6d1e5f94da7888421ee98172eceafe931d8a4a6c440911e518a381748d"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/citacao-contexto.test.ts",
+      "sha256": "e4dad6adb0eb518a23f89df59b078ead8bf91d601a49a25388117f605883370d"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/editor-actions.test.ts",
+      "sha256": "576900915103927f7c7ec5fad699c3c56a97d8db17d281fca7c9b72b850480f5"
+    }
+  ],
+  "diffTrackedSha256": "c42a3e3c179a9b7e9480cd83005fd5cf716416066ce7e8f5650133864937f0d1",
+  "testes": {
+    "arquivo": "vitest-citacao-parcial-regressao.json",
+    "total": 523,
+    "passaram": 523,
+    "falharam": 0
+  },
+  "limite": "Snapshot local, com testes de outras frentes no subtree. Diff tracked inclui mudanças prévias. Fonte de produção, modelo real, Postgres/RLS/latência não demonstrados."
+}

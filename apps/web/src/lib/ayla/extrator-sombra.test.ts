@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { ParamsExtracao } from "@/lib/conhecimento/extrair";
 
 /**
  * A SOMBRA NÃO PODE ESCREVER — PEND-194.
@@ -20,7 +21,7 @@ const escritas: string[] = [];
 const falharNaProxima = { valor: false };
 
 vi.mock("@/lib/conhecimento/extrair", () => ({
-  extrairAtualizacoes: async (p: unknown) => {
+  extrairAtualizacoes: async (p: ParamsExtracao) => {
     if (falharNaProxima.valor) {
       falharNaProxima.valor = false;
       throw new Error("modelo fora do ar");
@@ -28,10 +29,16 @@ vi.mock("@/lib/conhecimento/extrair", () => ({
     chamadasExtrair.push(p);
     return {
       koloVivo: [
-        { camada: "camada1", campo: "comunicacao", subcampo: "conversa", texto: "Conversa bem", operacao: "adicionar" },
-        { camada: "camada1", campo: "emocional", subcampo: "outras", texto: "algo solto", operacao: "adicionar" },
-        { camada: "camada2", campo: "dinamica", subcampo: null, texto: "família", operacao: "adicionar" },
-      ],
+        { camada: "camada1" as const, campo: "comunicacao", subcampo: "conversa", texto: "Conversa bem", operacao: "adicionar" as const },
+        { camada: "camada1" as const, campo: "emocional", subcampo: "outras", texto: "algo solto", operacao: "adicionar" as const },
+        { camada: "camada2" as const, campo: "dinamica", subcampo: null, texto: "família", operacao: "adicionar" as const },
+      ].map(i => ({ ...i, fato: {
+        habilidade_id: i.subcampo ? `${i.campo}.${i.subcampo}` : i.campo,
+        camada: i.camada, campo: i.campo, subcampo: i.subcampo, valor: i.texto, operacao: i.operacao,
+        citacao: p.fontes![0].texto, citacao_contexto: p.fontes![0].texto, inferido: false,
+        procedencia: { por: "familia", via: p.via, em: p.fontes![0].em },
+        fonte: { id: p.fontes![0].id, alvo: p.fontes![0].alvo, papel: p.fontes![0].papel, em: p.fontes![0].em },
+      } })),
       conquista: null,
       desafio: null,
       fatos: [],
@@ -55,13 +62,22 @@ const { medirExtratorEmSombra, extratorSombraLigado } = await import("./extrator
 
 /** Cliente que grita se alguém tentar escrever. */
 const supabaseFalso = {
-  from: (tabela: string) => ({
+  from: (tabela: string) => {
+    const filtros: Record<string, unknown> = {};
+    let ids: string[] = [];
+    const query = {
     insert: () => escritas.push(`insert:${tabela}`),
     update: () => escritas.push(`update:${tabela}`),
     upsert: () => escritas.push(`upsert:${tabela}`),
     delete: () => escritas.push(`delete:${tabela}`),
-    select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null }) }) }),
-  }),
+    select: () => query,
+    in: (_campo: string, valores: string[]) => { ids = valores; return query; },
+    eq: (campo: string, valor: unknown) => { filtros[campo] = valor; return query; },
+    then: (ok: (r: unknown) => unknown) => Promise.resolve({ data: tabela === "ayla_messages" && filtros.family_account_id === "fam-1" && filtros.direcao === "inbound" && ids.includes("inbound-persistido")
+      ? [{ id: "inbound-persistido", texto: "Quero ajudar ele a se comunicar melhor quando fica frustrado.", recebida_em: "2026-11-23T10:00:00Z", created_at: "2026-11-23T10:00:01Z" }] : [], error: null }).then(ok),
+    };
+    return query;
+  },
 } as unknown as SupabaseClient;
 
 const turno = {
@@ -73,6 +89,8 @@ const turno = {
   historico: [{ de: "mae" as const, texto: "ele trava quando fica bravo" }],
   entrada: "Quero ajudar ele a se comunicar melhor quando fica frustrado.",
   via: "whatsapp_texto" as const,
+  inboundIds: ["inbound-persistido"],
+  membros: [{ id: "membro-1", nome: "Mario" }],
   // A foto do perfil ANTES do aprendizado deste turno — PEND-200.
   koloVivoResumo: "",
 };

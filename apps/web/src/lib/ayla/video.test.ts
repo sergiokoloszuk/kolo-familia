@@ -117,6 +117,7 @@ vi.mock("./lote-inbound", async (original) => {
     aguardarTurnoDaMae: async (_s: unknown, p: { textoAtual: string }) => ({
       texto: p.textoAtual,
       quantidade: 1,
+      controle: { marcoSilencio: new Date().toISOString(), publicarNaoAntesDeMs: 0 } satisfies import("./lote-inbound").ControleTurno,
     }),
     descartarTurnoPendente: async () => {},
   };

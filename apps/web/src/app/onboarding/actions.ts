@@ -6,8 +6,10 @@ import { z } from "zod";
 import { createClient, createServiceRoleClient } from "@/lib/supabase/server";
 import { idadeAnos, dataBrParaIso } from "@/lib/idade";
 import { capitalizarNome } from "@/lib/nome";
+import { atoIdentidadeAutenticado, salvarIdentidadeResponsavel, atualizarIdentidadeMembro, criarIdentidadesMembros, avancarCheckpointPersistido } from "@/lib/identidade/proveniencia";
 import { numeroDeOutraConta, MSG_DUPLICADO } from "@/lib/whatsapp/porta";
 import { checarLimiteDeCriancas } from "@/lib/familia/limite-criancas";
+import { salvarPerfilInicialOnboarding, salvarContextoFamiliarOnboarding } from "@/lib/onboarding/salvar-conversacional";
 import {
   perfilPrimario,
   buildDiagnosticosFormais,
@@ -50,11 +52,7 @@ async function requireFamily() {
 }
 
 async function bumpStep(supabase: Awaited<ReturnType<typeof createClient>>, familyId: string, nextStep: number) {
-  const { error } = await supabase
-    .from("family_accounts")
-    .update({ onboarding_step: nextStep })
-    .eq("id", familyId);
-  if (error) throw new Error(`Erro ao avançar etapa: ${error.message}`);
+  await avancarCheckpointPersistido(supabase, familyId, nextStep);
   revalidatePath("/onboarding");
 }
 
@@ -214,20 +212,19 @@ export type Tela1Input = z.infer<typeof tela1Schema>;
 
 export async function saveTela1(raw: Tela1Input) {
   const data = tela1Schema.parse(raw);
-  const { supabase, family } = await requireFamily();
+  const { supabase, family, user } = await requireFamily();
 
   // Grau livre só em "outro"; o gênero é inferido da palavra (descricaoCuidador)
   // e só guardamos a escolha explícita quando a palavra foi ambígua.
   const ehOutro = data.papel === "outro";
-  const { error: errProfile } = await supabase.from("family_profiles").upsert({
-    family_account_id: family.id,
+  const recibo = await salvarIdentidadeResponsavel(supabase, family.id, {
     nome_mae: capitalizarNome(data.nome_mae),
-    data_nascimento_mae: data.data_nascimento_mae ? dataBrParaIso(data.data_nascimento_mae) : null,
+    ...(data.data_nascimento_mae ? { data_nascimento_mae: dataBrParaIso(data.data_nascimento_mae) } : {}),
     papel: data.papel,
     papel_outro: ehOutro ? data.papel_outro! : null,
     genero_responsavel: ehOutro ? (data.genero_responsavel ?? null) : null,
-  });
-  if (errProfile) throw new Error(`Erro ao salvar perfil: ${errProfile.message}`);
+  }, atoIdentidadeAutenticado(user.id, "onboarding/tela1"));
+  if ("erro" in recibo) throw new Error(recibo.erro);
 
   // Impede duas famílias com o mesmo WhatsApp (senão a Ayla responde pra
   // família errada). Compara pela chave normalizada (9º dígito/país). Usa
@@ -312,7 +309,7 @@ function camposMembro(m: MembroForm) {
 
 export async function saveTela2(raw: Tela2Input) {
   const data = tela2Schema.parse(raw);
-  const { supabase, family } = await requireFamily();
+  const { supabase, family, user } = await requireFamily();
 
   // ⚠️ O PORTÃO DA FASE 2A, e ele vive no SERVIDOR de propósito. O gate da
   // tela 1 é de tela, e tela se recarrega: sem esta linha bastaria voltar
@@ -340,29 +337,24 @@ export async function saveTela2(raw: Tela2Input) {
     });
     if (!limite.ok) throw new Error(limite.mensagem);
 
-    const { error } = await supabase
-      .from("membros_atipicos")
-      .insert(novos.map((m) => ({ family_account_id: family.id, ...camposMembro(m) })));
-    if (error) throw new Error(`Erro ao cadastrar criança(s): ${error.message}`);
+    const recibo = await criarIdentidadesMembros(supabase, family.id, novos.map(camposMembro), atoIdentidadeAutenticado(user.id, "onboarding/tela2"));
+    if ("erro" in recibo) throw new Error(recibo.erro);
   }
 
   for (const m of existentes) {
-    const { error } = await supabase
-      .from("membros_atipicos")
-      .update(camposMembro(m))
-      .eq("id", m.id!)
-      .eq("family_account_id", family.id);
-    if (error) throw new Error(`Erro ao atualizar criança: ${error.message}`);
+    const recibo = await atualizarIdentidadeMembro(supabase, family.id, m.id!, camposMembro(m), atoIdentidadeAutenticado(user.id, "onboarding/tela2", true));
+    if ("erro" in recibo) throw new Error(recibo.erro);
   }
 
   await bumpStep(supabase, family.id, Math.max(family.onboarding_step, 3));
 
   // Retorna a lista canônica do banco — wizard usa esses ids no step 4.
-  const { data: membros } = await supabase
+  const { data: membros, error: erroLista } = await supabase
     .from("membros_atipicos")
     .select("id, nome, data_nascimento, perfil, genero, diagnosticos_formais")
     .eq("family_account_id", family.id)
     .order("created_at", { ascending: true });
+  if (erroLista || !membros) throw new Error("Dados registrados, mas não consegui reler a lista de crianças.");
 
   return (membros ?? []).map((m) => {
     const row = m as {
@@ -389,11 +381,13 @@ export async function saveTela2(raw: Tela2Input) {
 
 export async function removeMembro(membroId: string) {
   const { supabase, family } = await requireFamily();
-  await supabase
+  const { data: removidos, error } = await supabase
     .from("membros_atipicos")
     .delete()
     .eq("id", membroId)
-    .eq("family_account_id", family.id);
+    .eq("family_account_id", family.id)
+    .select("id");
+  if (error || removidos?.length !== 1 || removidos[0].id !== membroId) throw new Error("Não consegui confirmar a exclusão desta pessoa. Reabra e confira.");
   revalidatePath("/onboarding");
 }
 
@@ -421,36 +415,19 @@ export type Tela3Input = z.infer<typeof tela3Schema>;
 
 export async function saveTela3(raw: Tela3Input) {
   const data = tela3Schema.parse(raw);
-  const { supabase, family } = await requireFamily();
+  const { supabase, family, user } = await requireFamily();
 
   const irmaos =
     data.tem_irmaos === "sim"
       ? data.irmaos.map((i) => ({
           nome: capitalizarNome(i.nome),
-          data_nascimento: dataBrParaIso(i.data_nascimento),
+          data_nascimento: dataBrParaIso(i.data_nascimento)!,
           brinca_junto: i.brinca_junto,
         }))
       : [];
 
-  // Guarda irmãos (estruturado, com data de nascimento p/ idade dinâmica) +
-  // nota livre opcional dentro de composicao. rotina/recursos/dinamica ficam
-  // pra detalhamento futuro — omitidos no upsert pra preservar o que já houver.
-  const composicao: Record<string, unknown> = { irmaos };
-  if (data.quem_mora.length > 0) composicao.quem_mora = data.quem_mora;
-  if (data.quem_mora_outro) composicao.quem_mora_outro = data.quem_mora_outro;
-  if (data.observacao) composicao.texto = data.observacao;
-
-  const temAlgo =
-    irmaos.length > 0 ||
-    data.quem_mora.length > 0 ||
-    Boolean(data.quem_mora_outro) ||
-    Boolean(data.observacao);
-  const { error } = await supabase.from("perfil_vivo_familia").upsert({
-    family_account_id: family.id,
-    composicao,
-    completude_pct: temAlgo ? 50 : 0,
-  });
-  if (error) throw new Error(`Erro ao salvar contexto: ${error.message}`);
+  await salvarContextoFamiliarOnboarding(supabase, family.id, { quem_mora: data.quem_mora,
+    quem_mora_outro: data.quem_mora_outro, irmaos, observacao: data.observacao }, user.id);
 
   await bumpStep(supabase, family.id, Math.max(family.onboarding_step, 4));
 }
@@ -486,22 +463,14 @@ const TEMA_PARA_DOMINIO: Record<string, string> = {
   "Alimentação": "nutricional",
 };
 
-// Domínios que viram card na tela do Kolo Vivo (pra calcular completude).
-const DOMINIO_KEYS = [
-  "sensorial", "nutricional", "comunicacao", "emocional", "foco",
-  "sono", "socializacao", "motor", "rotina",
-  "autonomia", "aprendizado", "imitacao", "tela_midia", "escola", "saude_geral",
-];
-
 export async function saveTela4(raw: Tela4Input) {
   const data = tela4Schema.parse(raw);
-  const { supabase, family } = await requireFamily();
+  const { supabase, family, user } = await requireFamily();
 
   for (const item of data.porMembro) {
     const interesses = item.interesses.filter(Boolean);
 
     // Distribui cada desafio "Tema: o que acontece" no domínio correspondente.
-    const extras: Record<string, unknown> = {};
     const porDominio: Record<string, string[]> = {};
     for (const d of item.desafios.filter(Boolean)) {
       const i = d.indexOf(": ");
@@ -510,26 +479,10 @@ export async function saveTela4(raw: Tela4Input) {
       const dominio = TEMA_PARA_DOMINIO[tema];
       if (dominio && texto) (porDominio[dominio] ??= []).push(texto);
     }
-    for (const [k, arr] of Object.entries(porDominio)) extras[k] = { texto: arr.join(". ") };
-    // Interesses viram os hiperfocos do hero (lidos de preferencias.temas).
-    if (interesses.length) extras.preferencias = { temas: interesses };
-    if (item.rotina) extras.rotina = { texto: item.rotina };
-
-    const preenchidos = Object.keys(extras).filter((k) => DOMINIO_KEYS.includes(k)).length;
-
-    const { error } = await supabase.from("perfil_vivo_membro").upsert(
-      {
-        membro_atipico_id: item.membro_id,
-        family_account_id: family.id,
-        // como_e mantém os interesses pra Ayla (campo legado que ela já lê).
-        como_e: interesses.length ? { interesses } : {},
-        essencial: item.conquista ? { conquista_inicial: item.conquista } : {},
-        categorias_extras: extras,
-        completude_pct: Math.round((preenchidos / DOMINIO_KEYS.length) * 100),
-      },
-      { onConflict: "membro_atipico_id" },
-    );
-    if (error) throw new Error(`Erro ao salvar primeiros sinais: ${error.message}`);
+    await salvarPerfilInicialOnboarding(supabase, family.id, item.membro_id, {
+      interesses, desafios: Object.keys(porDominio), porDominio,
+      conquista: item.conquista, rotina: item.rotina,
+    }, user.id);
   }
 
   await bumpStep(supabase, family.id, Math.max(family.onboarding_step, 5));

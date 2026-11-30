@@ -1,11 +1,15 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { extrairAtualizacoes } from "@/lib/conhecimento/extrair";
-import type { Via } from "@/lib/conhecimento/fato";
+import { extrairAtualizacoes, type PropostaAtualizacao } from "@/lib/conhecimento/extrair";
+import type { FonteFato, FatoAceito, Via } from "@/lib/conhecimento/fato";
 import { subcamposDe } from "@/lib/kolo-vivo/subcampos";
+import { citacaoCompativelComMembro, janelaFontesConversa } from "@/lib/kolo-vivo/fontes-conversa";
 import { logEvent } from "@/lib/log";
 
 /**
  * O EXTRATOR UNIFICADO EM SOMBRA — PEND-194, 10/09/2026.
+ *
+ * Histórico da fase inicial abaixo. extrairDoTurno é compartilhado pelo
+ * escritor e pela sombra; desde C2 a origem vem dos inbounds persistidos.
  *
  * ── por que isto existe ───────────────────────────────────────────────────
  *
@@ -89,6 +93,9 @@ export type TurnoParaSombra = {
   historico: ReadonlyArray<{ de: "mae" | "ayla"; texto: string }>;
   entrada: string;
   via: Via;
+  /** IDs dos inbounds realmente persistidos/claimados; turnoId não é fonte. */
+  inboundIds?: readonly string[];
+  membros?: readonly { id: string; nome: string }[];
   /**
    * O PERFIL COMO ESTAVA ANTES DO APRENDIZADO DESTE TURNO — PEND-200.
    *
@@ -173,20 +180,39 @@ export async function extrairDoTurno(
   t: TurnoParaSombra,
   opts: { escrita: boolean },
 ) {
-  /**
-   * ⚠️ A FONTE EXTRAÍVEL É O TURNO, E SÓ O TURNO — PEND-200.
-   *
-   * Até 11/09/2026 esta linha concatenava `t.historico` aqui dentro. Os 12
-   * turnos da bancada do Pedro mostraram o preço: 19 de 31 itens eram
-   * repetição da janela, 5 dos 11 fatos novos se perderam, um desabafo puro
-   * produziu 3 fatos — e, no pior caso, dois fatos da MANU saíram dentro de um
-   * turno do Pedro, com o `membro_atipico_id` do Pedro.
-   *
-   * `t.entrada` já é a fala INTEIRA do turno: o orquestrador reatribui
-   * `inbound.texto` para o texto do lote depois do debounce, então uma mãe que
-   * manda três mensagens seguidas continua sendo um turno só, completo.
-   */
-  const transcript = `Responsável: ${t.entrada}`.slice(0, 8000);
+  const vazio = (estado: string): PropostaAtualizacao & { fontesConsultadas: FonteFato[]; diagnosticoFontes: { estado: string; n_ids: number; n_fontes: number } } => ({
+    koloVivo: [], fatos: [], rejeitados: [], conquista: null, desafio: null, registros: {}, fontesConsultadas: [],
+    diagnosticoFontes: { estado, n_ids: t.inboundIds?.length ?? 0, n_fontes: 0 },
+  });
+  const ids = t.inboundIds;
+  if (!ids?.length) return vazio("sem_ids");
+  if (ids.length > 12 || ids.some(id => typeof id !== "string" || !id.trim() || id !== id.trim())
+    || new Set(ids).size !== ids.length) return vazio("ids_invalidos");
+  // Uma leitura para sombra/escrita. Sem vínculo persistido, não há extração factual.
+  let linhas: Array<{ id: string; texto: string; recebida_em: string | null; created_at: string | null }>;
+  try {
+    const { data, error } = await t.supabase.from("ayla_messages")
+      .select("id, texto, recebida_em, created_at").in("id", [...ids])
+      .eq("family_account_id", t.familyId).eq("direcao", "inbound");
+    if (error) return vazio("falha_consulta");
+    if (!data || data.length !== ids.length || ids.some(id => !data.some(m => m.id === id))) return vazio("ids_nao_conferidos");
+    linhas = data;
+  } catch { return vazio("falha_consulta"); }
+  const dataValida = (v: unknown): v is string => typeof v === "string" && Number.isFinite(Date.parse(v));
+  const textos = linhas.filter(m => typeof m.texto === "string" && m.texto.trim()).map(m => ({
+    ...m, em: dataValida(m.recebida_em) ? m.recebida_em : dataValida(m.created_at) ? m.created_at : null,
+  }));
+  if (textos.some(m => !m.em)) return vazio("data_nao_conferida");
+  textos.sort((a, b) => Date.parse(a.em!) - Date.parse(b.em!) || ids.indexOf(a.id) - ids.indexOf(b.id));
+  const janela = janelaFontesConversa(textos.map(m => ({ id: m.id, papel: "user", conteudo: m.texto, created_at: m.em })), 8000);
+  const originais = new Map(textos.map(m => [m.id, m]));
+  const fontesConsultadas: FonteFato[] = janela.fontes.map(m => ({
+    id: `ayla_messages:${m.id}`, alvo: { family_account_id: t.familyId, membro_atipico_id: t.membroId },
+    // O pedido tem orçamento; a autoridade retém o RAW inteiro já consultado.
+    papel: "familia", texto: originais.get(m.id!)!.texto, em: m.created_at ?? null,
+  }));
+  if (!fontesConsultadas.length) return vazio("sem_texto_persistido");
+  const transcript = janela.transcript;
 
   /**
    * O histórico continua indo — como CONTEXTO, em bloco próprio. Sem ele,
@@ -200,17 +226,18 @@ export async function extrairDoTurno(
     .join("\n\n")
     .slice(0, 6000);
 
-  return extrairAtualizacoes({
+  const proposta = await extrairAtualizacoes({
     transcript,
     contextoRecente,
     // ⚠️ NÃO RELER O PERFIL AQUI — PEND-200. Ver `koloVivoResumo` no tipo.
     koloVivoResumo: t.koloVivoResumo,
-    membro: t.membro,
+    membro: t.membroId ? t.membro : null,
     supabase: t.supabase,
     familyId: t.familyId,
     via: t.via,
     // ⚠️ É CONTRA ISTO que cada citação é conferida — e é o turno atual.
-    entradaNormalizada: t.entrada,
+    entradaNormalizada: janela.entradaNormalizada,
+    fontes: fontesConsultadas,
     /**
      * ⚠️ A ÂNCORA LIGADA, E É ELA QUE TORNA O VAZAMENTO IMPOSSÍVEL.
      *
@@ -224,7 +251,8 @@ export async function extrairDoTurno(
      * existia, estava testada, e nunca tinha sido exercida porque o modo
      * `compativel` não pede citação.
      *
-     * ⚠️ A WEB CONTINUA EM `compativel`. O modo não é alterado lá.
+     * O chamador de cada canal fornece suas fontes; não há fallback de origem
+     * para transcript, histórico ou identificador técnico do turno.
      */
     modo: "estrito",
     // ⚠️ O CUSTO TEM DE SER SEPARÁVEL. `sombra` marca a medição inofensiva;
@@ -232,6 +260,31 @@ export async function extrairDoTurno(
     // relatório de custo da Fase 2 não distingue observar de escrever.
     meta: opts.escrita ? { escrita: true } : { sombra: true },
   });
+  const membros = [...(t.membros ?? (t.membroId && t.membro ? [{ id: t.membroId, nome: t.membro.nome }] : []))];
+  const compativel = (f: FatoAceito | undefined) => Boolean(f?.fonte && fontesConsultadas.some(s => s.id === f.fonte!.id)
+    && (f.camada !== "camada1" || citacaoCompativelComMembro(f.citacao_contexto ?? f.citacao, t.membroId, membros,
+      fontesConsultadas.find(s => s.id === f.fonte!.id)!.texto)));
+  const recusados = proposta.koloVivo.filter(i => !compativel(i.fato));
+  const koloVivo = proposta.koloVivo.filter(i => compativel(i.fato));
+  const conquista = proposta.registros?.conquista;
+  const desafio = proposta.registros?.desafio;
+  const registroCompativel = (r: typeof conquista) => r && fontesConsultadas.some(s => s.id === r.fonte.id)
+    && citacaoCompativelComMembro(r.citacao_contexto ?? r.citacao, t.membroId, membros,
+      fontesConsultadas.find(s => s.id === r.fonte.id)!.texto);
+  const registros = {
+    ...(registroCompativel(conquista) ? { conquista } : {}),
+    ...(registroCompativel(desafio) ? { desafio } : {}),
+  };
+  return {
+    ...proposta, koloVivo, fatos: koloVivo.map(i => i.fato!), registros,
+    conquista: registros.conquista?.texto ?? null, desafio: registros.desafio?.texto ?? null,
+    rejeitados: [...proposta.rejeitados, ...recusados.map(i => ({
+      candidato: { camada: i.camada, campo: i.campo, subcampo: i.subcampo, valor: i.texto, operacao: i.operacao, citacao: i.fato?.citacao, inferido: i.fato?.inferido },
+      motivo: "citacao_nao_comprovada" as const, detalhe: "Fonte ou membro da cláusula não corresponde ao alvo.",
+    }))],
+    fontesConsultadas,
+    diagnosticoFontes: { estado: "ok", n_ids: ids.length, n_fontes: fontesConsultadas.length },
+  };
 }
 
 export async function medirExtratorEmSombra(t: TurnoParaSombra): Promise<void> {
@@ -258,6 +311,7 @@ export async function medirExtratorEmSombra(t: TurnoParaSombra): Promise<void> {
         // de saber de cabeça qual SHA servia o quê na hora da medição.
         modo: "estrito",
         escopo: "turno",
+        fontes: proposta.diagnosticoFontes,
         /**
          * ⚠️ PEND-194 FASE 2 — QUEM ESCREVEU O PERFIL NESTE TURNO.
          *

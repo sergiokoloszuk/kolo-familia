@@ -128,7 +128,8 @@ export type Via =
   | "web_diario"
   | "whatsapp_texto"
   | "whatsapp_audio"
-  | "onboarding";
+  | "onboarding"
+  | "perfil_manual";
 
 export type Procedencia = {
   por: Por;
@@ -137,6 +138,70 @@ export type Procedencia = {
    *  não consegue congelar o tempo e a simulação vira ruído. */
   em: string;
 };
+
+/** Resolvida pelo servidor a partir de mensagens/ações autorizadas, nunca do LLM. */
+export type FonteFato = {
+  id: string;
+  alvo: { family_account_id: string; membro_atipico_id: string | null };
+  papel: "familia" | "ayla" | "profissional" | "desconhecido";
+  texto: string;
+  em: string | null;
+};
+export type NaturezaFato = "relato" | "hipotese" | "leitura" | "sugestao" | "tentativa" | "resultado" | "desconhecida";
+export type CertezaFato = "afirmada" | "incerta" | "desconhecida";
+export type TemporalidadeFato = "atual" | "historica" | "desconhecida";
+
+/** Resolve somente vínculo literal/autorizado. Não comprova certeza semântica. */
+export function resolverFonteFamiliar(citacao: string, fontes: readonly FonteFato[], alvo?: FonteFato["alvo"]): FonteFato | null {
+  const candidatas = fontes.filter((f) => citacao.trim() && citacaoConfere(citacao, f.texto) && (!alvo || (f.alvo.family_account_id === alvo.family_account_id && (alvo.membro_atipico_id === null || f.alvo.membro_atipico_id === alvo.membro_atipico_id))));
+  return candidatas.length === 1 && candidatas[0].papel === "familia" ? candidatas[0] : null;
+}
+
+/** Resolve o menor trecho autorizado, sem contaminar um fato com outro tema. */
+export function clausulaDaCitacao(citacao: string, textoFonte: string, colecao?: FatoAceito["colecao"]): { texto: string | null; ambigua: boolean } {
+  // Um trecho que já é a fonte inteira não pode esconder qualificadores.
+  // Também preserva a edição humana de uma seção inteira com várias linhas.
+  if (normalizar(citacao) === normalizar(textoFonte)) return { texto: textoFonte.trim(), ambigua: false };
+  const partes = textoFonte.split(/(?<=[.!?;])\s*|\r?\n+/u)
+    .flatMap(p => p.split(/(?:,\s*)?(?=\b(?:mas|por[eé]m|entretanto|contudo)\b)|,\s*(?=(?:talvez|agora|hoje|atualmente|antes)\b)/iu))
+    .map(p => p.trim()).filter(Boolean);
+  let candidatas = partes.filter(p => citacaoConfere(citacao, p));
+  if (colecao && candidatas.length > 1) {
+    const daColecao = candidatas.filter(p => new RegExp(`^${colecao}\\s*:`, "iu").test(p));
+    if (daColecao.length) candidatas = daColecao;
+  }
+  return candidatas.length === 1 ? { texto: candidatas[0], ambigua: false } : { texto: null, ambigua: true };
+}
+export type QualificacaoFonteFato = { natureza: NaturezaFato; certeza: CertezaFato; temporalidade: TemporalidadeFato; pergunta: boolean; naoTestou: boolean; ambigua: boolean; clausula: string | null };
+/** Fonte completa fica só no servidor; classifica a cláusula, não só o fragmento. */
+export function qualificarFonteFato(citacao: string | null, inferido: boolean, temFonte: boolean, textoFonte?: string, colecao?: FatoAceito["colecao"]): QualificacaoFonteFato {
+  const resolvida = textoFonte !== undefined && citacao ? clausulaDaCitacao(citacao, textoFonte, colecao) : { texto: citacao, ambigua: false };
+  const trecho = resolvida.texto ?? "";
+  if (resolvida.ambigua) return { natureza: inferido ? "leitura" : "hipotese", certeza: "incerta", temporalidade: "desconhecida", pergunta: false, naoTestou: false, ambigua: true, clausula: null };
+  const incerta = /\b(talvez|acho que|pode ser|parece que|ser[aá] que|n[aã]o sei)\b/iu.test(trecho);
+  const naoTestou = /\b(?:(?:ainda\s+)?n[aã]o|nunca)\s+(?:cheg(?:uei|amos)\s+a\s+)?(?:tent(?:ei|amos|ou|aram)|test(?:ei|amos|ou|aram)|experiment(?:ei|amos|ou|aram)|us(?:ei|amos|ou|aram))\b/iu.test(trecho);
+  const natureza: NaturezaFato = inferido ? "leitura" : !temFonte ? "desconhecida" : incerta ? "hipotese"
+    : /\b(ayla|kolo|voc[eê])\s+(disse|falou|sugeriu|recomendou)\b/iu.test(trecho) ? "sugestao"
+    : /\b(vamos tentar|poderia|sugiro|que tal)\b/iu.test(trecho) ? "sugestao"
+    : naoTestou ? "relato"
+    : /\b(tentamos|testamos|experimentei|experimentamos|tentei|testei)\b/iu.test(trecho) ? "tentativa"
+    : /\b(ajudou|funcionou|n[aã]o ajudou|n[aã]o funcionou)\b/iu.test(trecho) ? "resultado" : "relato";
+  const temporalidade = temFonte && /\b(antes|antigamente|ano passado|costumava|gostava|antig[oa]s?)\b/iu.test(trecho) ? "historica" : temFonte && /\b(agora|hoje|atualmente|gosta|adora|curte|fala|come|dorme|usa|aponta|aceita|recusa)\b/iu.test(trecho) ? "atual" : "desconhecida";
+  return { natureza, certeza: inferido ? "incerta" : !temFonte ? "desconhecida" : incerta ? "incerta" : "afirmada", temporalidade, pergunta: /\?\s*$/u.test(trecho), naoTestou, ambigua: false, clausula: trecho.length <= 2000 ? trecho : null };
+}
+export function sentidoIncompativelComFonte(valor: string, qualificacao: QualificacaoFonteFato): boolean {
+  return qualificacao.naoTestou && !qualificarFonteFato(valor, false, true).naoTestou;
+}
+
+export type RegistroAncorado = { texto: string; citacao: string; citacao_contexto?: string | null; fonte: Omit<FonteFato, "texto">; natureza: NaturezaFato; certeza: CertezaFato; temporalidade: TemporalidadeFato };
+export function resolverRegistroAncorado(texto: string | null | undefined, citacao: string | null | undefined, fontes: readonly FonteFato[]): RegistroAncorado | null {
+  if (!texto?.trim() || !citacao?.trim() || citacao.length > 2000 || texto.length > 8000) return null;
+  const fonte = resolverFonteFamiliar(citacao, fontes);
+  if (!fonte) return null;
+  const q = qualificarFonteFato(citacao, false, true, fonte.texto);
+  if (q.pergunta || q.ambigua || sentidoIncompativelComFonte(texto, q)) return null;
+  return { texto: texto.trim(), citacao: citacao.trim(), citacao_contexto: q.clausula, fonte: { id: fonte.id, alvo: fonte.alvo, papel: fonte.papel, em: fonte.em }, natureza: q.natureza, certeza: q.certeza, temporalidade: q.temporalidade };
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 3 · O FATO
@@ -164,6 +229,8 @@ export type FatoCandidato = {
 
 /** O que sobreviveu às guardas e pode ser aplicado. */
 export type FatoAceito = {
+  /** Coleção de preferência definida por formulário/chamador servidor, nunca pelo LLM. */
+  colecao?: "temas" | "midia" | "materiais" | "musicas" | null;
   habilidade_id: string;
   camada: "camada1" | "camada2";
   campo: string;
@@ -171,8 +238,15 @@ export type FatoAceito = {
   valor: string;
   operacao: "adicionar" | "reescrever";
   citacao: string | null;
+  citacao_contexto?: string | null;
   inferido: boolean;
   procedencia: Procedencia;
+  /** Opcionais apenas para leitura do contrato anterior. Ausente não significa confirmado. */
+  fonte?: Omit<FonteFato, "texto">;
+  natureza?: NaturezaFato;
+  certeza?: CertezaFato;
+  temporalidade?: TemporalidadeFato;
+  observado_em?: string | null;
 };
 
 /**
@@ -202,6 +276,7 @@ export type MotivoRejeicao =
   | "subcampo_incompativel_com_o_estado"
   | "citacao_ausente"
   | "citacao_nao_comprovada"
+  | "sentido_incompativel_com_fonte"
   | "inferencia_sem_ancora";
 
 export const CAMPOS_CAMADA2 = ["composicao", "rotina", "recursos", "dinamica"] as const;
@@ -242,6 +317,7 @@ export function avaliarFatos(params: {
   procedenciaBase: { via: Via; em: string };
   modo?: ModoGuarda;
   estadoAtual?: Record<string, string>;
+  fontes?: readonly FonteFato[];
 }): ResultadoGuardas {
   const {
     candidatos,
@@ -399,6 +475,31 @@ export function avaliarFatos(params: {
       continue;
     }
 
+    // Quando fontes são fornecidas, texto de contexto deixa de ser uma origem.
+    // Ambiguidade entre papéis requer resolução pelo chamador, não adivinhação.
+    const fontes = params.fontes?.filter((f) => citacao != null && citacaoConfere(citacao, f.texto));
+    if (params.fontes && (!fontes?.length || (!inferido && fontes.some((f) => f.papel !== "familia")))) {
+      reject(c, "citacao_nao_comprovada", "Fonte não familiar, ausente ou ambígua");
+      continue;
+    }
+    const fonte = fontes?.length === 1 ? fontes[0] : undefined;
+    if (params.fontes && !fonte) {
+      reject(c, "citacao_nao_comprovada", "Mais de uma mensagem sustenta a citação; resolver a fonte");
+      continue;
+    }
+    const qualificacao = qualificarFonteFato(citacao, inferido, Boolean(fonte), fonte?.texto);
+    if (fonte && (qualificacao.ambigua || sentidoIncompativelComFonte(valorFinal, qualificacao))) {
+      reject(c, qualificacao.ambigua ? "citacao_nao_comprovada" : "sentido_incompativel_com_fonte", "Fragmento perdeu contexto necessário da fonte");
+      continue;
+    }
+    const pergunta = qualificacao.pergunta;
+    if (fonte && pergunta && !inferido) {
+      reject(c, "citacao_nao_comprovada", "Pergunta não confirma um fato");
+      continue;
+    }
+    // Sem fonte por mensagem, manter qualificação desconhecida: modo compatível
+    // não transforma transcript misto em comprovação de autoria.
+
     aceitos.push({
       habilidade_id: habilidadeId(c.campo, subcampo),
       camada: c.camada,
@@ -407,7 +508,13 @@ export function avaliarFatos(params: {
       valor: valorFinal,
       operacao: c.operacao === "reescrever" ? "reescrever" : "adicionar",
       citacao,
+      citacao_contexto: qualificacao.clausula,
       inferido,
+      ...(fonte ? { fonte: { id: fonte.id, alvo: fonte.alvo, papel: fonte.papel, em: fonte.em } } : {}),
+      natureza: qualificacao.natureza,
+      certeza: qualificacao.certeza,
+      temporalidade: qualificacao.temporalidade,
+      observado_em: null,
       procedencia: {
         // ⚠️ QUEM decide `por` é o pipeline, a partir de `inferido` — não o
         // modelo, e não quem chama. Um fato que a Ayla leu nas entrelinhas

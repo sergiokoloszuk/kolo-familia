@@ -50,10 +50,12 @@ vi.mock("./anthropic", () => ({
   getAylaAnthropicClient: () => clienteFalso({ alvo: mundoRef.alvo }, registros),
 }));
 
-vi.mock("./lote-inbound", () => ({
+vi.mock("./lote-inbound", async original => ({
+  ...await original<typeof import("./lote-inbound")>(),
   aguardarTurnoDaMae: async (_s: unknown, p: { textoAtual: string }) => ({
     texto: p.textoAtual,
     quantidade: 1,
+    controle: { marcoSilencio: new Date().toISOString(), publicarNaoAntesDeMs: 0 } satisfies import("./lote-inbound").ControleTurno,
   }),
   descartarTurnoPendente: async () => {},
 }));

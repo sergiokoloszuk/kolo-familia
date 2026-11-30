@@ -365,29 +365,33 @@ describe("T11 · sabotagem — devolver o histórico à fonte extraível", () =>
     // A INSTRUÇÃO do transcript, isolada — do `const` até o `;` da linha.
     const i = src.indexOf("const transcript");
     const instrucao = src.slice(i, src.indexOf("\n", i));
-    expect(instrucao).toMatch(/const transcript = `Responsável: \$\{t\.entrada\}`/);
+    expect(instrucao).toMatch(/const transcript = janela\.transcript/);
     // ⚠️ O HISTÓRICO NÃO PODE ENTRAR AQUI. Foi exatamente a concatenação nesta
     // linha que produziu o vazamento Manu → Pedro.
     expect(instrucao).not.toMatch(/historico/);
     // E ele continua indo — em variável própria, como contexto.
-    const bloco = src.slice(i, src.indexOf("return extrairAtualizacoes({"));
+    const bloco = src.slice(i, src.indexOf("const proposta = await extrairAtualizacoes({"));
     expect(bloco).toMatch(/const contextoRecente = t\.historico/);
+    expect(src).toMatch(/\.from\("ayla_messages"\)/);
+    expect(src).toMatch(/\.eq\("family_account_id", t\.familyId\)\.eq\("direcao", "inbound"\)/);
   });
 
   it("a âncora estrita está LIGADA na sombra — sem ela a fronteira é só um pedido", () => {
     const src = readFileSync(resolve(__dirname, "../ayla/extrator-sombra.ts"), "utf8");
     const chamada = src.slice(src.indexOf("extrairAtualizacoes({", src.indexOf("export async function extrairDoTurno(")));
     expect(chamada).toMatch(/modo: "estrito"/);
-    expect(chamada).toMatch(/entradaNormalizada: t\.entrada/);
+    expect(chamada).toMatch(/entradaNormalizada: janela\.entradaNormalizada/);
+    expect(chamada).toMatch(/fontes: fontesConsultadas/);
   });
 
-  it("a WEB continua em `compativel` — a mudança não atravessou para a família", () => {
-    for (const rel of ["../../app/(app)/conversar/actions.ts", "../../app/(app)/registrar/diario/actions.ts"]) {
-      const src = readFileSync(resolve(__dirname, rel), "utf8");
-      const chamada = src.slice(src.indexOf("extrairAtualizacoes({"));
-      expect(chamada).not.toMatch(/modo: "estrito"/);
-      expect(chamada).not.toMatch(/contextoRecente/);
-    }
+  it("conversa WEB tem fonte familiar recente separada do contexto Ayla", () => {
+    const src = readFileSync(resolve(__dirname, "../../app/(app)/conversar/actions.ts"), "utf8");
+    const chamada = src.slice(src.indexOf("extrairAtualizacoes({"));
+    expect(chamada).toMatch(/modo: "estrito"/);
+    expect(chamada).toMatch(/entradaNormalizada: janela\.entradaNormalizada/);
+    expect(chamada).toMatch(/contextoRecente: janela\.contextoRecente/);
+    expect(chamada).toMatch(/fontes: janela\.fontes/);
+    expect(chamada).toMatch(/papel: "familia"/);
   });
 });
 

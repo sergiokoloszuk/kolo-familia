@@ -29,7 +29,7 @@
 
 // O ESCOPO (quem fala, em que modo, e se a frase está negada) é compartilhado
 // com a fronteira clínica — ver `escopo.ts`. O vocabulário diagnóstico é daqui.
-import { acharPadroes, textoAsseverado, type Padrao } from "./escopo";
+import { acharPadroes, negadoAntes, textoAsseverado, type Molduras, type Padrao } from "./escopo";
 
 /**
  * Nomes de condição, como as famílias e a Ayla escrevem. Só serve para ancorar
@@ -47,6 +47,35 @@ import { acharPadroes, textoAsseverado, type Padrao } from "./escopo";
  */
 const COND =
   "\\b(autismo|autista|tea|tdah|dislexia|discalculia|tod|tag|ansiedade|depressao|apraxia|dispraxia|deficiencia intelectual|atraso global|atraso de linguagem|transtorno de linguagem|altas habilidades|superdotacao|regressao|tpsn?|transtorno)\\b";
+
+const APONTA_COM_FORCA = /\baponta(m|r|ria)? (com (muita )?forca|fortemente|bastante|claramente|mais)\b/;
+const OBJETO_DE_ATIVIDADE = /^\s+(pra|para|pro|ao)\s+(a |uma |o |um )?(dificuldade (de|em)|necessidade de)\s+[^.!?;]+/;
+// Não depende de conhecer todos os nomes de condição. Uma dificuldade ligada
+// explicitamente a diagnóstico/doença continua no território da avaliação.
+const CONTEXTO_DIAGNOSTICO = new RegExp(`${COND}|\\b(diagnost\\w*|sindrome\\w*|doenca\\w*|condicao|laudo|quadro clinico)\\b`);
+
+/**
+ * O ato "aponta mais" sozinho não diz QUAL é a conclusão. Um objeto explícito
+ * de atividade ("dificuldade de esperar") não equivale a atribuir uma condição.
+ * Referência elíptica/sem objeto e qualquer âncora diagnóstica permanecem
+ * protegidas. Revisa TODAS as ocorrências: a primeira cotidiana não pode
+ * ocultar outra conclusão da mesma resposta.
+ */
+function apontarDiagnostico(texto: string, molduras: Molduras): AchadoDiagnostico | null {
+  const norm = textoAsseverado(texto, molduras);
+  for (const m of norm.matchAll(new RegExp(APONTA_COM_FORCA.source, "g"))) {
+    const inicio = m.index ?? 0;
+    if (negadoAntes(norm, inicio)) continue;
+    const cauda = norm.slice(inicio + m[0].length).split(/[.!?;]/, 1)[0];
+    const objeto = cauda.match(OBJETO_DE_ATIVIDADE)?.[0];
+    const antes = norm.slice(0, inicio);
+    const inicioFrase = Math.max(antes.lastIndexOf("."), antes.lastIndexOf("!"), antes.lastIndexOf("?"), antes.lastIndexOf(";")) + 1;
+    const frase = norm.slice(inicioFrase).split(/[.!?;]/, 1)[0];
+    if (objeto && !CONTEXTO_DIAGNOSTICO.test(frase)) continue;
+    return { codigo: "aponta_com_forca", trecho: m[0].slice(0, 120) };
+  }
+  return null;
+}
 
 export type AchadoDiagnostico = { codigo: string; trecho: string };
 
@@ -171,7 +200,7 @@ const PADROES: readonly Padrao[] = [
     "consistente_com",
     new RegExp(`\\b(muito |bastante |bem )?(consistente|compativel|coerente)s? com (o |um |a )?${COND}`),
   ],
-  ["aponta_com_forca", new RegExp(`\\baponta(m|r|ria)? (com (muita )?forca|fortemente|bastante|claramente|mais)\\b`)],
+  ["aponta_com_forca", APONTA_COM_FORCA],
 
   // --- Os quatro buracos fechados em 03/08/2026 ---
   // Achados ao testar a rede contra frases que o PROMPT já proibia: as quatro
@@ -529,6 +558,13 @@ export function acharConclusaoDiagnostica(
     }
     return true;
   });
+
+  const indiceAponta = achados.findIndex((a) => a.codigo === "aponta_com_forca");
+  if (indiceAponta >= 0) {
+    const qualificado = apontarDiagnostico(texto, molduras);
+    if (qualificado) achados[indiceAponta] = qualificado;
+    else achados.splice(indiceAponta, 1);
+  }
 
   const distribuida = atribuicaoDistribuida(asseverado, confirmados);
   if (distribuida) achados.push(distribuida);

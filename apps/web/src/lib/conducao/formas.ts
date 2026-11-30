@@ -71,14 +71,10 @@ export function darRespiroVisual(
     MARCADOR_VISUAL.test(limpo)
   ) return original;
 
-  // O modelo pode criar um parágrafo para título, cenário, execução e retorno.
-  // No WhatsApp isso vira quatro mensagens para uma única ajuda. Compactamos
-  // somente whitespace, sem resumir ou reescrever, e preservamos duas bolhas.
-  if (blocos.length > 2) {
-    const corte = Math.ceil(blocos.length / 2);
-    return `${blocos.slice(0, corte).join(" ")}\n\n${blocos.slice(corte).join(" ")}`;
-  }
-  if (blocos.length === 2) return original;
+  // Separação visual já produzida é parte da legibilidade. Juntar cenário,
+  // execução e retorno criava dois paredões nos pedidos de aprofundamento.
+  // A quantidade de mensagens pertence ao transporte, não a este respiro.
+  if (blocos.length >= 2) return original;
 
   const candidatos: Array<{ inicio: number; fim: number }> = [];
   const re = /([.!?][”"']?)\s+(?=[A-ZÁÀÂÃÉÈÊÍÌÎÓÒÔÕÚÙÛÇ])/g;

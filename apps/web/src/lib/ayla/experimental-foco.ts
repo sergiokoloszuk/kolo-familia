@@ -106,7 +106,7 @@ export function porGenero(texto: string, membros: Membro[]): Membro | null {
   return c.length === 1 ? c[0] : null;
 }
 
-function citados(texto: string, membros: Membro[]): Membro[] {
+export function membrosCitados(texto: string, membros: Membro[]): Membro[] {
   const t = texto.toLowerCase();
   return membros.filter((m) => {
     const n = (m.nome ?? "").trim().toLowerCase();
@@ -164,7 +164,7 @@ export async function resolverFoco(
   if (ativos.length === 0) return { tipo: "ambiguo", membros: [] };
   if (ativos.length === 1) return { tipo: "unica", membros: ativos };
 
-  const nomes = citados(texto, ativos);
+  const nomes = membrosCitados(texto, ativos);
   if (nomes.length >= 2) return { tipo: "compartilhado", membros: nomes };
   if (PLURAL_IRMAOS.test(texto)) return { tipo: "compartilhado", membros: ativos };
   if (nomes.length === 1) return { tipo: "individual", membros: nomes };

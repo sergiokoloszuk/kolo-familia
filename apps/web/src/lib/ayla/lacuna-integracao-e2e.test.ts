@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { inboundDe, montarMundo, type Mundo } from "./__harness/cenario";
 import { clienteFalso, type Registro } from "./__harness/modelo";
 
@@ -30,6 +30,45 @@ import { clienteFalso, type Registro } from "./__harness/modelo";
 // ── OS DUPLOS ────────────────────────────────────────────────────────────
 const registros: Registro[] = [];
 const mundoRef: { atual: Mundo | null; alvo: string | null } = { atual: null, alvo: null };
+const pedidosExtrator: Array<{ system: string; user: string }> = [];
+
+// Este corpus prova lacunas com Perfil que NÃO cresce (desenho declarado
+// abaixo). Só a decisão do modelo auxiliar é fixa; fontes/guardas são reais.
+vi.mock("@/lib/ia/anthropic", () => ({
+  MODELS: { leve: "claude-haiku-4-5", principal: "claude-sonnet-4-6" },
+  getAnthropicClient: () => ({ messages: { stream: (p: { system: unknown; messages: Array<{ content: string }> }) => {
+    pedidosExtrator.push({ system: JSON.stringify(p.system), user: p.messages[0].content });
+    return { finalMessage: async () => ({
+      content: [{ type: "text", text: JSON.stringify({ kolo_vivo: [], conquista: null, desafio: null }) }],
+      usage: { input_tokens: 10, output_tokens: 5 },
+    }) };
+  } } }),
+}));
+
+vi.mock("@/lib/supabase/server", async (orig) => ({
+  ...((await orig()) as Record<string, unknown>),
+  createServiceRoleClient: () => {
+    if (!mundoRef.atual) throw new Error("mundo sintético ausente");
+    return mundoRef.atual.db.cliente();
+  },
+}));
+let fetchControlado: { mock: { calls: unknown[] }; mockRestore: () => void } | null = null;
+beforeEach(() => {
+  pedidosExtrator.length = 0;
+  fetchControlado = vi.spyOn(globalThis, "fetch").mockRejectedValue(new Error("rede proibida neste cenário"));
+});
+afterEach(() => {
+  const tentativas = fetchControlado?.mock.calls.length ?? 0;
+  fetchControlado?.mockRestore();
+  expect(tentativas, "a fixture deixou escapar uma chamada externa").toBe(0);
+  for (const p of pedidosExtrator) {
+    expect(p.system).toContain("Você é o assistente de registro do Kolo Família");
+    const fontePersistida = mundoRef.atual?.db.linhas("ayla_messages").some((l) =>
+      l.direcao === "inbound" && typeof l.texto === "string" && l.texto.trim() && p.user.includes(l.texto),
+    );
+    expect(fontePersistida, "o modelo controlado não recebeu fonte persistida").toBe(true);
+  }
+});
 
 /** O que o cenário manda a Ayla FALAR e o decisor de turno DECIDIR. */
 const roteiro: { fala: string; skills: string[] } = { fala: "", skills: [] };
@@ -104,10 +143,12 @@ vi.mock("./anthropic", () => ({
   getAylaAnthropicClient: () => clienteFalso({ alvo: mundoRef.alvo }, registros),
 }));
 
-vi.mock("./lote-inbound", () => ({
+vi.mock("./lote-inbound", async original => ({
+  ...await original<typeof import("./lote-inbound")>(),
   aguardarTurnoDaMae: async (_s: unknown, p: { textoAtual: string }) => ({
     texto: p.textoAtual,
-    ids: [],
+    quantidade: 1,
+    controle: { marcoSilencio: new Date().toISOString(), publicarNaoAntesDeMs: 0 } satisfies import("./lote-inbound").ControleTurno,
   }),
   descartarTurnoPendente: async () => {},
 }));

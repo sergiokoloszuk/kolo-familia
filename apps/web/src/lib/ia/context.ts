@@ -8,39 +8,12 @@ import {
   carregarPerfilConsultavel,
   type PerfilConsultavel,
 } from "@/lib/kolo-vivo/consultar";
-import { montarRastro, registrarRastroConhecimento } from "@/lib/conhecimento/rastro";
-import { idadeAnos } from "@/lib/idade";
+import { montarRastro, registrarRastroConhecimento, type MotivoVazio } from "@/lib/conhecimento/rastro";
+import { lerIdadeIdentidade, formatarIdentidadeParaContexto } from "@/lib/identidade/proveniencia";
 import { descricaoCuidador, type Genero } from "@/lib/ayla/pronomes";
 import { resumirComposicao } from "@/lib/familia/composicao";
-
-// Campos jsonb top-level em perfil_vivo_membro (legados, mantidos)
-const KOLO_VIVO_FIELDS_MEMBRO_TOPLEVEL = [
-  "essencial",
-  "como_e",
-  "corpo_rotina",
-  "desafios_regulacao",
-  "sensorial",
-] as const;
-
-// Chaves dentro de perfil_vivo_membro.categorias_extras (Adendo PRD v1 §6).
-// Skills lêem essas como gavetas espelho. Coletadas pela Ayla via conversa.
-const KOLO_VIVO_FIELDS_MEMBRO_EXTRAS = [
-  "comunicacao",
-  "socializacao",
-  "imitacao",
-  "motor",
-  "autonomia",
-  "aprendizado",
-  "foco",
-  "sono",
-  "nutricional",
-  "tela_midia",
-  "escola",
-  "saude_geral",
-  // Domínios do Retrato vivo (tela Kolo Vivo) gravados em categorias_extras.
-  "emocional",
-  "rotina",
-] as const;
+import { MEMBRO_CAMPOS_TOPLEVEL as KOLO_VIVO_FIELDS_MEMBRO_TOPLEVEL, MEMBRO_CAMPOS_EXTRAS as KOLO_VIVO_FIELDS_MEMBRO_EXTRAS } from "@/lib/kolo-vivo/campos";
+import { contextoConhecimento, qualificarPerfilParaModelo } from "@/lib/kolo-vivo/contexto-conhecimento";
 
 const KOLO_VIVO_FIELDS_MEMBRO = [
   ...KOLO_VIVO_FIELDS_MEMBRO_TOPLEVEL,
@@ -75,6 +48,7 @@ export type ContextoSkillResposta = {
     id: string;
     nome: string;
     idade: number | null;
+    identidadeContexto?: string;
     perfil: string;
     genero: Genero;
     /**
@@ -95,6 +69,7 @@ export type ContextoSkillResposta = {
   membros: Array<{
     nome: string;
     idade: number | null;
+    identidadeContexto?: string;
     genero: Genero;
     perfil: string;
   }>;
@@ -163,6 +138,8 @@ export async function buildContext(
   }
   // Sempre incluir essencial — identidade básica do membro.
   camposMembroAcionados.add("essencial");
+  camposMembroAcionados.add("como_e");
+  camposMembroAcionados.add("gostos");
 
   const tagsConhecimento = new Set<string>();
   for (const s of skills) {
@@ -180,7 +157,6 @@ export async function buildContext(
     familiaResult,
     diariosResult,
     checkinResult,
-    boasPraticasResult,
     historicoResult,
     profileResult,
     membrosResult,
@@ -188,8 +164,10 @@ export async function buildContext(
     membroAtipicoId
       ? supabase
           .from("membros_atipicos")
-          .select("id, nome, data_nascimento, perfil, genero, diagnosticos_formais")
+          .select("id, nome, data_nascimento, perfil, genero, diagnosticos_formais, identidade_proveniencia")
           .eq("id", membroAtipicoId)
+          .eq("family_account_id", familyId)
+          .eq("ativo", true)
           .maybeSingle()
       : Promise.resolve({ data: null }),
     membroAtipicoId
@@ -199,6 +177,7 @@ export async function buildContext(
             "essencial, como_e, corpo_rotina, desafios_regulacao, sensorial, categorias_extras",
           )
           .eq("membro_atipico_id", membroAtipicoId)
+          .eq("family_account_id", familyId)
           .maybeSingle()
       : Promise.resolve({ data: null }),
     supabase
@@ -221,12 +200,6 @@ export async function buildContext(
       .eq("family_account_id", familyId)
       .order("data", { ascending: false })
       .limit(1),
-    supabase
-      .from("boas_praticas")
-      .select("titulo, versao_curta, versao_conversa, peso_relevancia, skills_relacionadas, tags")
-      .eq("status", "ativo")
-      .order("peso_relevancia", { ascending: false })
-      .limit(20),
     conversaId
       ? supabase
           .from("mensagens_skill")
@@ -237,14 +210,14 @@ export async function buildContext(
       : Promise.resolve({ data: [] }),
     supabase
       .from("family_profiles")
-      .select("nome_mae, como_chamar, papel, papel_outro, genero_responsavel")
+      .select("nome_mae, como_chamar, papel, papel_outro, genero_responsavel, data_nascimento_mae, identidade_proveniencia")
       .eq("family_account_id", familyId)
       .maybeSingle(),
     // Elenco completo — sempre, pra a Kolo saber quem são os membros (e um
     // snapshot de cada) mesmo quando a conversa é sobre "a família em geral".
     supabase
       .from("membros_atipicos")
-      .select("nome, data_nascimento, genero, perfil")
+      .select("nome, data_nascimento, genero, perfil, identidade_proveniencia")
       .eq("family_account_id", familyId)
       .eq("ativo", true)
       .order("created_at", { ascending: true }),
@@ -254,7 +227,8 @@ export async function buildContext(
     ? {
         id: (membroResult.data as { id: string }).id,
         nome: (membroResult.data as { nome: string }).nome,
-        idade: idadeAnos((membroResult.data as { data_nascimento: string | null }).data_nascimento),
+        idade: lerIdadeIdentidade(membroResult.data).anosExatos,
+        identidadeContexto: formatarIdentidadeParaContexto(membroResult.data),
         perfil: (membroResult.data as { perfil: string }).perfil,
         // Confirmado x hipótese em investigação — mesma leitura da Ayla no
         // WhatsApp. Sem isto, a web só via o enum `perfil`.
@@ -265,7 +239,7 @@ export async function buildContext(
         ),
         genero: (membroResult.data as { genero: Genero }).genero ?? null,
         secoes: filterMembroSections(
-          perfilMembroResult.data as Record<string, unknown> | null,
+          qualificarPerfilParaModelo(perfilMembroResult.data as Record<string, unknown> | null, { family_account_id: familyId, membro_atipico_id: membroAtipicoId }),
           camposMembroAcionados,
         ),
       }
@@ -273,6 +247,7 @@ export async function buildContext(
 
   const familia = extractFamiliaSections(
     familiaResult.data as Record<string, unknown> | null,
+    familyId,
   );
 
   const membros = ((membrosResult.data ?? []) as Array<{
@@ -280,9 +255,11 @@ export async function buildContext(
     data_nascimento: string | null;
     genero: Genero;
     perfil: string | null;
+    identidade_proveniencia?: unknown;
   }>).map((m) => ({
     nome: m.nome,
-    idade: idadeAnos(m.data_nascimento),
+    idade: lerIdadeIdentidade(m).anosExatos,
+    identidadeContexto: formatarIdentidadeParaContexto(m),
     genero: (m.genero ?? null) as Genero,
     perfil: m.perfil ?? "",
   }));
@@ -330,22 +307,17 @@ export async function buildContext(
   // 371 BPs e era ignorada — e a trazer `quando_usar`, `erros_comuns` e
   // `passos_praticos`, que o bloco descartava.
   let erroNaConsulta = false;
+  let motivoAbstencao: MotivoVazio | undefined;
   const boasPraticas = await recuperarBoasPraticas({
     supabase,
     skills: skillsNomes,
     tags: [...tagsConhecimento],
     idade: membroFoco?.idade ?? null,
-    // FASE 4A.1 · o ranking por aderência. Fora do piloto isto é `undefined`, e
-    // `recuperarBoasPraticas` volta a escolher as 3 por peso — que é o que ele
-    // sempre fez e o que o WhatsApp continua recebendo.
-    relato: piloto ? params.relato : undefined,
-    // FASE 4A.3 · o repertório novo entra SÓ no piloto, e sem sair do rascunho.
-    //
-    // Publicar (status = ativo) para poder testar exporia o WhatsApp e toda a
-    // web ao conteúdo de uma vez — e ele ainda não foi revisto pela Karina.
-    // `statusAceitos` foi criado exatamente para isto: os 10 registros
-    // continuam invisíveis para produção e visíveis para quem opta.
-    statusAceitos: piloto ? ["ativo", "rascunho"] : undefined,
+    // Pertinência usa o relato também fora do enriquecimento 4A; não cria LLM extra.
+    relato: params.relato,
+    // Rollout de contexto/ranking não é aprovação editorial. Prévia de rascunhos
+    // pertence à bancada isolada, sem liberação por família de produção.
+    statusAceitos: ["ativo"],
     // DUAS, e não três, dentro do piloto.
     //
     // Medido em 09/08/2026, 5 rodadas do mesmo caso em cada condição: com 3 BPs
@@ -361,6 +333,7 @@ export async function buildContext(
     aoFalhar: () => {
       erroNaConsulta = true;
     },
+    aoAbster: (motivo) => { motivoAbstencao = motivo; },
   });
 
   // FASE 4A.1 · BASE 2 — como COMPREENDER antes de orientar.
@@ -404,6 +377,7 @@ export async function buildContext(
       recuperadas: boasPraticas,
       enviadas: boasPraticas,
       erroNaConsulta,
+      motivoAbstencao,
     }),
   );
 
@@ -497,6 +471,7 @@ function filterMembroSections(
 
 function extractFamiliaSections(
   json: Record<string, unknown> | null,
+  familyId: string,
 ): Partial<Record<KoloVivoFieldFamilia, string>> {
   if (!json) return {};
   const out: Partial<Record<KoloVivoFieldFamilia, string>> = {};
@@ -504,14 +479,15 @@ function extractFamiliaSections(
   for (const c of KOLO_VIVO_FIELDS_FAMILIA_TOPLEVEL) {
     // composicao guarda irmãos estruturados — formata com idade calculada na
     // hora (atualiza com o tempo) + nota livre opcional.
-    const texto = c === "composicao" ? resumirComposicao(json[c]) : extractTextoFrom(json[c]);
+    const canonico = contextoConhecimento(json[c], { family_account_id: familyId, membro_atipico_id: null }, c);
+    const texto = canonico?.texto ?? (c === "composicao" ? resumirComposicao(json[c]) : extractTextoFrom(json[c]));
     if (texto) out[c] = texto;
   }
   // categorias_extras (novas)
   const extras = json.categorias_extras as Record<string, unknown> | undefined;
   if (extras && typeof extras === "object") {
     for (const c of KOLO_VIVO_FIELDS_FAMILIA_EXTRAS) {
-      const texto = extractTextoFrom(extras[c]);
+      const texto = contextoConhecimento(extras[c], { family_account_id: familyId, membro_atipico_id: null }, c)?.texto ?? extractTextoFrom(extras[c]);
       if (texto) out[c] = texto;
     }
   }

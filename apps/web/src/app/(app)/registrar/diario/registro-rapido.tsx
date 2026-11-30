@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Check, ChevronDown, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,7 @@ import {
   registrarDia,
   proporKoloVivoDoDiario,
   salvarKoloVivoDoDiario,
+  type PropostaPerfilDiario,
 } from "./actions";
 
 const MOODS = [
@@ -70,30 +71,28 @@ const CAMPO_LABEL: Record<string, string> = {
   desafios_regulacao: "Desafios",
 };
 
-type KvItem = {
-  camada: "camada1" | "camada2";
-  campo: string;
-  subcampo?: string | null;
-  texto: string;
-  operacao: "adicionar" | "reescrever";
-};
-
 /**
  * Registro do dia — leve. Humor (1 toque) + "celebrar?"/"desafio?" em texto
- * livre; a IA limpa e etiqueta por área (registrarDia). Em sinal de CRISE
+ * livre; a IA etiqueta por área sem substituir o relato (registrarDia). Em sinal de CRISE
  * (humor difícil/muito difícil OU desafio escrito), pede o possível gatilho.
  * "Detalhar" guarda a profundidade (quem estava, estado/reação do adulto).
  * Subject = criança ativa. Reusa o fluxo de proposta de Perfil pós-registro.
  */
-export function RegistroRapido({
-  nomeCrianca,
-  genero,
-  membroId,
-}: {
+type RegistroRapidoProps = {
   nomeCrianca: string | null;
   genero?: string | null;
   membroId: string | null;
-}) {
+};
+
+export function RegistroRapido(props: RegistroRapidoProps) {
+  return <RegistroRapidoDaPessoa key={props.membroId ?? "familia"} {...props} />;
+}
+
+function RegistroRapidoDaPessoa({
+  nomeCrianca,
+  genero,
+  membroId,
+}: RegistroRapidoProps) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [mood, setMood] = useState<Mood | null>(null);
@@ -106,8 +105,13 @@ export function RegistroRapido({
   const [reacaoAdulto, setReacaoAdulto] = useState<string | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [sucesso, setSucesso] = useState(false);
-  const [proposta, setProposta] = useState<{ koloVivo: KvItem[]; nome: string } | null>(null);
-  const [kvFeito, setKvFeito] = useState<"salvo" | null>(null);
+  const [proposta, setProposta] = useState<PropostaPerfilDiario | null>(null);
+  const [selecionados, setSelecionados] = useState<string[]>([]);
+  const [erroPerfil, setErroPerfil] = useState<string | null>(null);
+  const operacao = useRef(0);
+  // A chave por pessoa remonta o formulário; callbacks antigos não atualizam a nova tela.
+  useEffect(() => () => { operacao.current++; }, []);
+  const [kvFeito, setKvFeito] = useState<"salvo" | "ja_registrado" | null>(null);
   const [kvPending, startKv] = useTransition();
 
   // Sinal de crise → puxa o possível gatilho (alimenta a detecção de padrões).
@@ -119,9 +123,13 @@ export function RegistroRapido({
     setErro(null);
     setProposta(null);
     setKvFeito(null);
+    setErroPerfil(null);
+    setSelecionados([]);
+    const atual = ++operacao.current;
     start(async () => {
+      let diarioConfirmado = false;
       try {
-        await registrarDia({
+        const recibo = await registrarDia({
           membroAtipicoId: membroId,
           data: hojeLocalISO(),
           escalaEmocionalMae: mood ?? "neutro",
@@ -133,36 +141,48 @@ export function RegistroRapido({
           estadoAdulto: (estadoAdulto as never) ?? null,
           reacaoAdulto: (reacaoAdulto as never) ?? null,
         });
+        diarioConfirmado = true;
+        if (atual !== operacao.current) return;
         setSucesso(true);
         router.refresh();
-        if (membroId && (conquista.trim() || desafio.trim())) {
-          const texto = [
-            conquista.trim() && `Conquista: ${conquista.trim()}`,
-            desafio.trim() && `Desafio: ${desafio.trim()}`,
-            gatilho.trim() && `Possível gatilho: ${gatilho.trim()}`,
-          ]
-            .filter(Boolean)
-            .join("\n");
-          const r = await proporKoloVivoDoDiario({ membroAtipicoId: membroId, texto });
-          if (r.ok && r.koloVivo.length > 0) {
-            setProposta({ koloVivo: r.koloVivo as KvItem[], nome: r.nome });
+        if (recibo.avisoPerfil) setErroPerfil(recibo.avisoPerfil);
+        if (membroId && recibo.diarioId && recibo.provaOrigem) {
+          const r = await proporKoloVivoDoDiario({ membroAtipicoId: membroId, diarioId: recibo.diarioId, provaOrigem: recibo.provaOrigem });
+          if (atual !== operacao.current) return;
+          if (r.ok && r.proposta.itens.length > 0) {
+            setProposta(r.proposta);
+            setSelecionados(r.proposta.itens.map(it => it.id));
+          } else if (!r.ok) {
+            setErroPerfil(`O diário está salvo. Não consegui preparar a revisão do Perfil: ${r.error}`);
           }
         }
       } catch (e) {
-        setErro(e instanceof Error ? e.message : "Erro inesperado");
+        if (atual !== operacao.current) return;
+        const mensagem = e instanceof Error ? e.message : "Erro inesperado";
+        if (diarioConfirmado) setErroPerfil(`O diário está salvo. A revisão do Perfil não foi concluída: ${mensagem}`);
+        else setErro(mensagem);
       }
     });
   }
 
   function salvarKv() {
-    if (!proposta || !membroId) return;
+    if (!proposta || !selecionados.length || kvPending) return;
+    const revisao = proposta;
+    const atual = operacao.current;
+    const ids = [...selecionados];
+    setErroPerfil(null);
     startKv(async () => {
-      const r = await salvarKoloVivoDoDiario({ membroAtipicoId: membroId, koloVivo: proposta.koloVivo });
-      if (r.ok) {
-        setKvFeito("salvo");
-        router.refresh();
-      } else {
-        setErro(r.error);
+      try {
+        const r = await salvarKoloVivoDoDiario({ membroAtipicoId: revisao.membroAtipicoId, diarioId: revisao.diarioId, grupoId: revisao.grupoId, ids });
+        if (atual !== operacao.current) return;
+        if (r.ok) {
+          setKvFeito(r.count > 0 ? "salvo" : "ja_registrado");
+          router.refresh();
+        } else {
+          setErroPerfil(r.error);
+        }
+      } catch (e) {
+        if (atual === operacao.current) setErroPerfil(e instanceof Error ? e.message : "Não consegui confirmar a atualização do Perfil.");
       }
     });
   }
@@ -186,18 +206,20 @@ export function RegistroRapido({
         </div>
 
         {pending && <p className="text-sm text-muted-foreground">Vendo se tem algo novo pro Perfil…</p>}
+        {erroPerfil && <p role="alert" className="text-sm text-destructive">{erroPerfil}</p>}
 
-        {kvFeito === "salvo" ? (
-          <p className="text-sm font-medium text-brand-purple-dark">✓ Guardado no Perfil.</p>
-        ) : proposta && proposta.koloVivo.length > 0 ? (
+        {kvFeito === "salvo" || kvFeito === "ja_registrado" ? (
+          <p className="text-sm font-medium text-brand-purple-dark">{kvFeito === "salvo" ? "✓ Guardado no Perfil." : "✓ Já estava guardado no Perfil."}</p>
+        ) : proposta && proposta.itens.length > 0 ? (
           <div className="w-full rounded-xl border border-brand-purple/20 bg-white p-4">
             <p className="text-sm font-medium text-foreground">
               Percebi algo novo sobre {proposta.nome} — guardar no Perfil?
             </p>
             <ul className="mt-2 flex flex-col gap-1">
-              {proposta.koloVivo.map((it, i) => (
-                <li key={i} className="flex gap-2 text-sm text-muted-foreground">
-                  <span aria-hidden className="mt-[0.5em] size-1.5 shrink-0 rounded-full bg-brand-purple/40" />
+              {proposta.itens.map((it) => (
+                <li key={it.id} className="flex gap-2 text-sm text-muted-foreground">
+                  <input type="checkbox" aria-label={`Guardar: ${it.texto}`} checked={selecionados.includes(it.id)} disabled={kvPending}
+                    onChange={e => setSelecionados(ids => e.target.checked ? [...ids, it.id] : ids.filter(id => id !== it.id))} />
                   <span>
                     <span className="font-medium text-foreground">{CAMPO_LABEL[it.campo] ?? it.campo}:</span>{" "}
                     {it.texto}
@@ -206,7 +228,7 @@ export function RegistroRapido({
               ))}
             </ul>
             <div className="mt-3 flex gap-2">
-              <Button type="button" size="sm" onClick={salvarKv} disabled={kvPending}>
+              <Button type="button" size="sm" onClick={salvarKv} disabled={kvPending || !selecionados.length}>
                 {kvPending ? "Guardando…" : "Guardar no Perfil"}
               </Button>
               <button
@@ -222,7 +244,9 @@ export function RegistroRapido({
 
         <button
           type="button"
+          disabled={pending || kvPending}
           onClick={() => {
+            operacao.current++;
             setSucesso(false);
             setMood(null);
             setConquista("");
@@ -230,6 +254,8 @@ export function RegistroRapido({
             setGatilho("");
             setProposta(null);
             setKvFeito(null);
+            setErroPerfil(null);
+            setSelecionados([]);
           }}
           className="text-sm font-semibold text-brand-purple underline-offset-4 hover:underline"
         >

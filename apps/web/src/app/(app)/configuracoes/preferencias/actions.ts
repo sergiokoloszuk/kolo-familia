@@ -3,6 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { createHash, randomUUID } from "node:crypto";
+import { resolveFamily } from "@/lib/auth/current-family";
+import { aplicarContribuicoesNoMembro } from "@/lib/kolo-vivo/incorporar";
+import { COLECOES_INTERESSE, listaInteresses, planejarEdicaoPreferencias } from "@/lib/kolo-vivo/interesses";
+import type { FonteFato } from "@/lib/conhecimento/fato";
+import type { ContextoEscritaConhecimento } from "@/lib/kolo-vivo/conhecimento";
 
 export type PreferenciasResult = { ok: true } | { ok: false; error: string };
 
@@ -19,6 +25,7 @@ const schema = z.object({
   midia: z.array(z.string().trim().min(1)).max(30),
   materiais: z.array(z.string().trim().min(1)).max(30),
   musicas: z.array(z.string().trim().min(1)).max(30),
+  operacaoId: z.string().uuid().optional(),
 });
 
 export async function salvarPreferencias(
@@ -31,54 +38,28 @@ export async function salvarPreferencias(
       data: { user },
     } = await supabase.auth.getUser();
     if (!user) return { ok: false, error: "Não autenticado." };
-    const { data: family } = await supabase
-      .from("family_accounts")
-      .select("id")
-      .eq("user_id", user.id)
-      .single();
+    const { data: family } = await resolveFamily(supabase);
     if (!family) return { ok: false, error: "Família não inicializada." };
 
     // Confirma que o membro é da família (defesa dupla com RLS)
-    const { data: membro } = await supabase
+    const { data: membro, error: membroErro } = await supabase
       .from("membros_atipicos")
       .select("id")
       .eq("id", data.membroId)
       .eq("family_account_id", family.id)
       .maybeSingle();
-    if (!membro) return { ok: false, error: "Pessoa não encontrada." };
+    if (membroErro || !membro) return { ok: false, error: "Pessoa não encontrada ou indisponível." };
 
-    // Mescla preferencias dentro de categorias_extras, sem perder outras chaves.
-    const { data: atual } = await supabase
-      .from("perfil_vivo_membro")
-      .select("categorias_extras")
-      .eq("membro_atipico_id", data.membroId)
-      .maybeSingle();
-    const extras =
-      (atual?.categorias_extras as Record<string, unknown> | null) ?? {};
-    const novasExtras = {
-      ...extras,
-      preferencias: {
-        temas: data.temas,
-        midia: data.midia,
-        materiais: data.materiais,
-        musicas: data.musicas,
-        // Carimbo da edição: é a evidência de que estes gostos valem agora
-        // (ver `lib/ayla/memoria-temporal.ts`).
-        atualizado_em: new Date().toISOString(),
-      },
-    };
-
-    const { error } = await supabase
-      .from("perfil_vivo_membro")
-      .upsert(
-        {
-          membro_atipico_id: data.membroId,
-          family_account_id: family.id,
-          categorias_extras: novasExtras,
-        },
-        { onConflict: "membro_atipico_id" },
-      );
-    if (error) return { ok: false, error: `Não consegui salvar: ${error.message}` };
+    const listas = { temas: listaInteresses(data.temas), midia: listaInteresses(data.midia), materiais: listaInteresses(data.materiais), musicas: listaInteresses(data.musicas) };
+    const alvo = { family_account_id: family.id, membro_atipico_id: data.membroId };
+    const instante = new Date().toISOString();
+    const operacaoId = `preferencias:${data.operacaoId ?? randomUUID()}:${createHash("sha256").update(JSON.stringify(listas)).digest("hex")}`;
+    const fonte: FonteFato = { id: operacaoId, alvo, papel: "familia", em: instante,
+      texto: COLECOES_INTERESSE.map(a => `${a}: ${listas[a].join("; ")}`).join("\n") };
+    const contexto: ContextoEscritaConhecimento = { alvo, fontes: [fonte], instante, operacaoId, confirmacao: { fonteId: fonte.id, em: instante } };
+    const recibo = await aplicarContribuicoesNoMembro(supabase, alvo, [], { ...contexto,
+      planejarMutacao: perfil => planejarEdicaoPreferencias(perfil, listas, { contexto, fonte }) });
+    if ("erro" in recibo) return { ok: false, error: recibo.erro };
 
     revalidatePath("/configuracoes/preferencias");
     return { ok: true };

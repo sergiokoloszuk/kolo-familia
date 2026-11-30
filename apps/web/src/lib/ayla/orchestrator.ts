@@ -1,5 +1,7 @@
+import { conferirReciboContribuicao } from "@/lib/kolo-vivo/recibo-conhecimento";
+import { aplicarItensNoMembro, aplicarContribuicoesNoMembro, aplicarContribuicoesNaFamilia } from "@/lib/kolo-vivo/incorporar";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { classificarInteresses, lerMencoesRecentes } from "./memoria-temporal";
+import { interessesParaOrientacao, lerMencoesRecentes } from "./memoria-temporal";
 import { hojeLocalISO, idadeAnos } from "@/lib/idade";
 import { chaveTelefoneBR } from "@/lib/telefone";
 import { enviarListaBotoes, enviarTexto, type InboundWhatsApp } from "./whatsappSender";
@@ -18,7 +20,6 @@ import {
 // ⚠️ MESMA FUNÇÃO que o Registro Diário e o editor da web já usam. Um segundo
 // detector de transição divergiria do primeiro — e história divergente é pior
 // que história ausente.
-import { detectarMarcos, type Marco } from "@/lib/kolo-vivo/incorporar";
 import { detectarConflitoCrossCampo } from "./conflito-kolo-vivo";
 import { rotearFatoSubcampo } from "./incorporar-subcampo";
 import { gerarRespostaAyla, type RespostaParams } from "./responder";
@@ -106,7 +107,7 @@ import { recuperarBoasPraticas, blocoBoasPraticas } from "@/lib/conhecimento/rec
 import { pilotoQuatroA } from "@/lib/conducao/piloto";
 import { carregarPerfilConsultavel } from "@/lib/kolo-vivo/consultar";
 import { secoesDe, temMaterial } from "@/lib/conducao/base2";
-import { montarRastro, registrarRastroConhecimento } from "@/lib/conhecimento/rastro";
+import { montarRastro, registrarRastroConhecimento, type MotivoVazio } from "@/lib/conhecimento/rastro";
 import { dividirEmBolhas, ritmoDasBolhas, TETO_ESPERA_SEGUNDOS } from "./bolhas";
 import { paraWhatsApp, residuoDeEscrita } from "./apresentacao";
 import { decidirConfirmacaoCurta, ehFechamentoSocial, textoFechamentoCurto } from "./confirmacao-curta";
@@ -119,6 +120,7 @@ import { dispararGeracao } from "./rotina-guiada";
 import { resolverRotinaOrfa, rotinaOrfaDaFamilia } from "./rotina-reconciliacao";
 import { pedeArtefatoImprimivel, apontaProRecente } from "./rotina-pdf-rota";
 import { resolverMembroAlvo, textoDoTurnoSemResposta } from "./membro-alvo";
+import { atribuirMembroInbounds } from "./atribuir-membro-inbound";
 import {
   segurancaAberta,
   mensagemPedeSeguranca,
@@ -151,7 +153,8 @@ import {
   metricasDaProposta,
   type TurnoParaSombra,
 } from "./extrator-sombra";
-import type { Via } from "@/lib/conhecimento/fato";
+import { habilidadeId, type Via, type FonteFato, type FatoAceito } from "@/lib/conhecimento/fato";
+import { lerDominioConhecimento } from "@/lib/kolo-vivo/conhecimento";
 import {
   decidirConviteDePerfil,
   destinoDoConvite,
@@ -160,8 +163,6 @@ import {
 } from "./convite-perfil";
 import {
   escritorDoPerfil,
-  planejarEscritaDeFatos,
-  type FatoParaEscrever,
 } from "./extrator-escrita";
 import { montarKoloVivoResumo } from "@/lib/kolo-vivo/incorporar";
 import { acessoLiberado } from "@/lib/auth/acesso";
@@ -379,6 +380,7 @@ async function sendConviteCriancaEspecifica(
 ): Promise<EnvioResultado | null> {
   const pendente = await criancaPendente(supabase, familyAccountId);
   if (!pendente) return null;
+  if (pendente.estado !== "unica") return { enviada: false, motivo: pendente.estado === "ambigua" ? "Mais de um cadastro pendente; não selecionar automaticamente." : "Não foi possível conferir a identidade." };
 
   const podeRes = await podeEnviarProativa(
     supabase,
@@ -1470,8 +1472,9 @@ export async function sendRepertorioSugestao(
   const [{ data: perfil }, mencoes] = await Promise.all([
     supabase
       .from("perfil_vivo_membro")
-      .select("categorias_extras, created_at")
+      .select("family_account_id, membro_atipico_id, como_e, categorias_extras, created_at")
       .eq("membro_atipico_id", membroFoco.id)
+      .eq("family_account_id", familyAccountId)
       .maybeSingle(),
     lerMencoesRecentes(supabase, familyAccountId, agora),
   ]);
@@ -1486,14 +1489,7 @@ export async function sendRepertorioSugestao(
   // "algo adjacente ao álbum da Copa" seis meses depois era uma das portas do
   // defeito de memória velha, e o texto enviado voltava ao histórico como se
   // fosse assunto de agora. Sem interesse recente, a sugestão não sai.
-  const interesses = classificarInteresses({
-    interesses: [...lista(pref.temas), ...lista(pref.midia), ...lista(pref.materiais)],
-    mencoes,
-    membroId: membroFoco.id,
-    perfilCriadoEm: (perfil as { created_at?: string | null } | null)?.created_at ?? null,
-    preferenciasAtualizadasEm: typeof pref.atualizado_em === "string" ? pref.atualizado_em : null,
-    agora,
-  }).recentes;
+  const interesses = interessesParaOrientacao({ perfil, familyId: familyAccountId, membroId: membroFoco.id, mencoes, agora });
   if (interesses.length === 0) {
     return { enviada: false, motivo: "Sem interesses recentes pra sugerir." };
   }
@@ -3199,13 +3195,18 @@ async function processInboundInterno(
   // criança definida nada mais faz sentido.
   {
     const pendente = await criancaPendente(supabase, family.id);
-    if (pendente) {
-      const msg = await resolverCriancaPendente(supabase, { pendente, texto: inbound.texto });
+    if (pendente && !mensagemPedeSeguranca(inbound.texto)) {
+      const msg = pendente.estado === "unica"
+        ? await resolverCriancaPendente(supabase, { familyId: family.id, pendente, texto: inbound.texto,
+            inboundId: controleTurno.idsClaimados?.length ? controleTurno.idsClaimados : inboundMessageRowId ? [inboundMessageRowId] : [] })
+        : pendente.estado === "ambigua"
+          ? "Encontrei mais de um cadastro sem identificação definida. Para não misturar as informações, escolha no Perfil qual cadastro quer atualizar antes de registrar o nome e a idade."
+          : "Não consegui conferir o cadastro agora. Essa atualização ainda não foi salva; tente novamente em instantes.";
       if (msg) {
         const ctxC = await loadFamiliaParaEnvio(supabase, family.id);
         const resp = await enviarEPersistir(supabase, {
           family_account_id: family.id,
-          membro_atipico_id: pendente.membroId,
+          membro_atipico_id: pendente.estado === "unica" ? pendente.membroId : null,
           phone: ctxC?.whatsapp_e164 ?? inbound.phoneE164,
           texto: msg,
           category: "reativa",
@@ -3414,8 +3415,8 @@ async function processInboundInterno(
                 .map((l) => ({ direcao: l.direcao, texto: l.texto })),
             }),
           ),
-          // `carregarHistorico` preserva o comportamento legado de ordenar a
-          // cópia memoizada; o estado acima já recebeu uma cópia própria.
+          // Cada consumidor ordena uma cópia; a promessa memoizada continua
+          // do mais recente para o mais antigo para resolver o alvo do turno.
           historicoPromise.then((historico) =>
             ultimasFalas(supabase, family.id, inbound.texto, historico),
           ),
@@ -4045,13 +4046,13 @@ async function processInboundInterno(
   // 3b. "Sim" curto → confirma a última sugestão pendente da Ayla pro Kolo Vivo.
   // Se não houver nada pendente, segue pro parser (pode ser "sim" a outra coisa).
   if (ehAfirmacaoCurta(inbound.texto)) {
-    const aplicada = await confirmarSugestaoPendente(supabase, family.id);
+    const aplicada = await confirmarSugestaoPendente(supabase, family.id, inbound.midiaTipo === "audio" ? "whatsapp_audio" : "whatsapp_texto");
     if (aplicada) {
       const resp = await enviarEPersistir(supabase, {
         family_account_id: family.id,
         membro_atipico_id: aplicada.membro_atipico_id,
         phone: inbound.phoneE164,
-        texto: `Pronto, guardei no Perfil${aplicada.nomeMembro ? ` do ${aplicada.nomeMembro}` : ""}: "${aplicada.texto}". 🌿`,
+        texto: `${aplicada.novaGravacao ? "Guardei como sugestão no Perfil" : "Essa sugestão já está no Perfil"}${aplicada.nomeMembro ? ` de ${aplicada.nomeMembro}` : ""}: "${aplicada.texto}". Isso ainda não registra uma tentativa ou resultado. 🌿`,
         category: "reativa",
         tipo: "confirmacao_sugestao",
         controleTurno,
@@ -4282,6 +4283,24 @@ async function processInboundInterno(
     const membroPreferidoId = alvoDoTurno?.tipo === "resolvido"
       ? alvoDoTurno.membroId
       : null;
+    const idsInboundsOficial = controleTurno.idsClaimados?.length
+      ? controleTurno.idsClaimados : inboundMessageRowId ? [inboundMessageRowId] : [];
+    // A fonte ganha alvo antes de o montador do Oficial reler o histórico.
+    // ID externo ausente não elimina a fonte interna já persistida.
+    const atribuicaoOficial = ctxExp ? await atribuirMembroInbounds(supabase, {
+      familyId: family.id, inboundIds: idsInboundsOficial,
+      membroId: membroPreferidoId, membros: ctxExp.membros,
+      textoDoTurno: textoDoTurnoSemResposta(await historicoDoTurno(), inbound.texto),
+      membroContextoId: membroConversa,
+    }) : null;
+    const membroFonteOficial = atribuicaoOficial && ["aplicado", "sem_mudanca"].includes(atribuicaoOficial.status)
+      ? membroPreferidoId : null;
+    if (atribuicaoOficial && ["falhou", "conflito", "parcial"].includes(atribuicaoOficial.status)) {
+      void logEvent({ kind: "inbound_atribuicao_membro_falhou", severity: "warn", persistir: true,
+        family_account_id: family.id, payload: { turno: rastro.turno, caminho: "oficial",
+          status: atribuicaoOficial.status, codigo: "codigo" in atribuicaoOficial ? atribuicaoOficial.codigo : null,
+          ids: idsInboundsOficial, ids_confirmados: atribuicaoOficial.ids } }).catch(() => {});
+    }
     const exp = ctxExp
       ? await responderExperimental(supabase, {
           familyId: family.id,
@@ -4838,7 +4857,7 @@ async function processInboundInterno(
       // pré-filtro por regex e só chama modelo quando o texto PARECE trazer um
       // evento — e roda DEPOIS da bolha, então não entra no caminho crítico.
       // É a peça que faz o experimento deixar de ser amnésico.
-      if (exp.membroId) {
+      if (exp.membroId && exp.membroId === membroFonteOficial) {
         await extrairESalvarEventos(
           supabase,
           family.id,
@@ -4924,6 +4943,9 @@ async function processInboundInterno(
           // criança, o registro é dela — o parser não pode filar conteúdo em
           // outro irmão depois de a resposta já ter saído.
           if (exp.membroId) parsedExp.membro_atipico_id = exp.membroId;
+          // Falha/ambiguidade de atribuição não autoriza aprendizagem infantil.
+          // Uma conversa familiar sem alvo não é convertida em dado de um filho.
+          if (parsedExp.membro_atipico_id && parsedExp.membro_atipico_id !== membroFonteOficial) return;
 
           /**
            * ⚠️ A FOTOGRAFIA DO PERFIL, ANTES DO APRENDIZADO DESTE TURNO — PEND-200.
@@ -4996,6 +5018,8 @@ async function processInboundInterno(
           const turnoParaExtrator = {
             supabase,
             familyId: family.id,
+            inboundIds: parsedExp.membro_atipico_id ? atribuicaoOficial?.ids ?? [] : idsInboundsOficial,
+            membros: ctxExp.membros.map(m => ({ id: m.id, nome: m.nome })),
             // A MESMA chave que `turno_externo` publica — ver `extrator-sombra.ts`.
             turnoId: rastro.turno,
             membroId: parsedExp.membro_atipico_id,
@@ -5231,12 +5255,19 @@ async function processInboundInterno(
   // aqui, assim que ele é resolvido. Sem isto o histórico volta sem dono e
   // observação de um irmão vira fato sobre o outro — o caso Mario→Manu.
   const nomePorMembro = new Map(ctx.membros.map((m) => [m.id, m.nome]));
-  if (membroContextoId && inbound.messageId) {
-    await supabase
-      .from("ayla_messages")
-      .update({ membro_atipico_id: membroContextoId })
-      .eq("zaap_message_id", inbound.messageId)
-      .then(undefined, () => {});
+  const idsInboundsLegacy = controleTurno.idsClaimados?.length
+    ? controleTurno.idsClaimados : inboundMessageRowId ? [inboundMessageRowId] : [];
+  const atribuicaoLegacy = await atribuirMembroInbounds(supabase, {
+    familyId: family.id, inboundIds: idsInboundsLegacy,
+    membroId: precisaEscolherMembro ? null : membroContextoId,
+    membros: ctx.membros, textoDoTurno: inbound.texto, membroContextoId: ultimoMembroId,
+  });
+  const fonteInfantilLegacyConfirmada = ["aplicado", "sem_mudanca"].includes(atribuicaoLegacy.status);
+  if (["falhou", "conflito", "parcial"].includes(atribuicaoLegacy.status)) {
+    void logEvent({ kind: "inbound_atribuicao_membro_falhou", severity: "warn", persistir: true,
+      family_account_id: family.id, payload: { turno: rastro.turno, caminho: "legacy",
+        status: atribuicaoLegacy.status, codigo: "codigo" in atribuicaoLegacy ? atribuicaoLegacy.codigo : null,
+        ids: idsInboundsLegacy, ids_confirmados: atribuicaoLegacy.ids } }).catch(() => {});
   }
 
   const membroFoco = membroContextoId
@@ -5309,27 +5340,23 @@ async function processInboundInterno(
   // RASTRO: registra o que foi consultado e o que chegou ao prompt. Não muda
   // nada do que é escolhido nem do que é enviado — só deixa de ser invisível.
   //
-  // ⚠️ FASE 4A · 10/08/2026. Até aqui esta chamada era deliberadamente CRUA — o
-  // teste 7 de `piloto.test.ts` mordia se alguém passasse `relato`, e o motivo
-  // era bom: em 4A.1 o ranking ainda não tinha sido medido, e ligá-lo no
-  // WhatsApp sem medição teria escondido a causa de qualquer mudança. A medição
-  // aconteceu (bancada de 09/08, `docs/bancada/4a1-ranking-2026-08-09.txt`), e a
-  // decisão mudou. O teste mudou junto, e continua mordendo — agora garantindo
-  // que os parâmetros só entrem DENTRO do piloto.
+  // Pertinência e aprovação não dependem do rollout de contexto. O piloto
+  // preserva seus enriquecimentos/limite; não libera rascunhos para famílias.
   const noPiloto4A = pilotoQuatroA(family.id);
   let erroNaConsulta = false;
+  let motivoAbstencao: MotivoVazio | undefined;
   const bpsRecuperadas = await recuperarBoasPraticas({
     supabase,
     skills: turnoClassificado.skills,
     idade: idadeFoco,
-    // Fora do piloto os três são `undefined`, e o recuperador volta a escolher
-    // 3 por peso — byte a byte o que este canal sempre recebeu.
-    relato: noPiloto4A ? inbound.texto : undefined,
-    statusAceitos: noPiloto4A ? ["ativo", "rascunho"] : undefined,
+    // Mesmo relato e elegibilidade nos dois ramos, sem outra classificação.
+    relato: inbound.texto,
+    statusAceitos: ["ativo"],
     limite: noPiloto4A ? 2 : undefined,
     aoFalhar: () => {
       erroNaConsulta = true;
     },
+    aoAbster: (motivo) => { motivoAbstencao = motivo; },
   });
   const repertorio = blocoBoasPraticas(bpsRecuperadas);
 
@@ -5362,6 +5389,7 @@ async function processInboundInterno(
       // O bloco leva tudo o que foi recuperado; vazio quando não há bloco.
       enviadas: repertorio ? bpsRecuperadas : [],
       erroNaConsulta,
+      motivoAbstencao,
       // PEND-184: sem catálogo não houve roteamento — o vazio é falha a
       // montante, não "nenhum conhecimento necessário".
       catalogoIndisponivel: turnoClassificado.skillsAvaliadas === false,
@@ -5420,7 +5448,7 @@ async function processInboundInterno(
   // Agora que a mãe JÁ recebeu a resposta, grava o registro nos bastidores
   // (check-in/diário/Kolo Vivo — as chamadas de IA que tiramos da frente).
   // Best-effort: nunca quebra o retorno.
-  if (deveRegistrar) {
+  if (deveRegistrar && fonteInfantilLegacyConfirmada) {
     try {
       await persistirRegistro(supabase, family.id, parsed);
     } catch (e) {
@@ -5446,7 +5474,7 @@ async function processInboundInterno(
   // fale de outra pessoa. PROVEI que "o irmão dela, João, começou a andar"
   // virava marco da Ana em 3/3. Quem separa é o extrator saber de quem é a
   // linha do tempo — e `nomePorMembro` já está montado neste turno.
-  await extrairESalvarEventos(
+  if (fonteInfantilLegacyConfirmada) await extrairESalvarEventos(
     supabase,
     family.id,
     membroContextoId,
@@ -5855,85 +5883,22 @@ async function aplicarSugestaoNoMembro(
   texto: string,
   operacao: "adicionar" | "reescrever" = "adicionar",
 ): Promise<boolean> {
-  const storage = membroCampoStorage(campo);
-  if (storage === null) return false;
-
-  const { data: atual } = await supabase
-    .from("perfil_vivo_membro")
-    .select(
-      "essencial, como_e, corpo_rotina, desafios_regulacao, sensorial, categorias_extras",
-    )
-    .eq("membro_atipico_id", membroId)
-    .maybeSingle();
-
-  const now = new Date().toISOString();
-  let patch: Record<string, unknown>;
-
-  // ── A TRANSIÇÃO VIRA HISTÓRIA (17/08/2026, PEND-090 · Peça 1) ────────────
-  //
-  // ⚠️ ESTE CAMINHO SOBRESCREVIA EM SILÊNCIO. Domínio com sub-campos chega aqui
-  // com `operacao = "reescrever"`, e o seletor é trocado inteiro: uma criança
-  // registrada como "Não-verbal" que passa a "Fala palavras soltas" perdia o
-  // valor anterior sem deixar rastro. `aplicarItensNoMembro` (Registro Diário)
-  // e o editor da web JÁ chamavam `detectarMarcos` nesse mesmo ponto; o caminho
-  // da Ayla — que é o que mais escreve — não chamava.
-  //
-  // MEDI em produção antes de corrigir: **1 perfil de 128 tinha marcos**. O
-  // mecanismo de "ANTES → AGORA" existia, funcionava, e estava desligado
-  // justamente onde a informação nova chega.
-  //
-  // `detectarMarcos` é comparação de string pura — sem modelo, sem consulta,
-  // sem latência. E só dispara em sub-campo de SELETOR (`opcoes`), que é uma
-  // transição discreta e inequívoca: texto livre não vira marco, então
-  // diferença de contexto e ambiguidade de linguagem não viram alarme falso.
-  const marcos: Marco[] = [];
-
-  if (storage === "toplevel") {
-    const secaoAtual = (atual as Record<string, SecaoJson> | null)?.[campo] ?? {};
-    const prev = secaoAtual?.texto ?? "";
-    const novoTexto = operacao === "reescrever" ? texto.trim() : appendFato(prev, texto);
-    marcos.push(...detectarMarcos(campo, prev, novoTexto, now));
-    patch = { [campo]: { ...secaoAtual, texto: novoTexto, atualizado_em: now } };
-    // ⚠️ Marco de campo TOPLEVEL mora em `categorias_extras` do mesmo jeito —
-    // é lá que a lista vive. Sem este ramo, a transição do único domínio
-    // toplevel com seletor seria detectada e jogada fora.
-    if (marcos.length) {
-      const extras = { ...((atual?.categorias_extras as Record<string, unknown>) ?? {}) };
-      const anteriores = Array.isArray(extras.marcos) ? (extras.marcos as Marco[]) : [];
-      extras.marcos = [...marcos, ...anteriores].slice(0, 40);
-      patch = { ...patch, categorias_extras: extras };
-    }
-  } else {
-    const extras = {
-      ...((atual?.categorias_extras as Record<string, unknown>) ?? {}),
-    };
-    const secaoAtual = (extras[campo] as SecaoJson) ?? {};
-    const prev = secaoAtual?.texto ?? "";
-    const novoTexto = operacao === "reescrever" ? texto.trim() : appendFato(prev, texto);
-    marcos.push(...detectarMarcos(campo, prev, novoTexto, now));
-    extras[campo] = { ...secaoAtual, texto: novoTexto, atualizado_em: now };
-    if (marcos.length) {
-      const anteriores = Array.isArray(extras.marcos) ? (extras.marcos as Marco[]) : [];
-      extras.marcos = [...marcos, ...anteriores].slice(0, 40);
-    }
-    patch = { categorias_extras: extras };
+  if (membroCampoStorage(campo) === null) return false;
+  try {
+    // Compatibilidade sem fonte verificável: guarda legado desconhecido.
+    // Não transforma resumo/dedup da Ayla em declaração familiar.
+    await aplicarItensNoMembro(supabase, familyId, membroId, [{
+      camada: "camada1", campo, texto, operacao,
+    }]);
+    return true;
+  } catch {
+    await logEvent({
+      kind: "perfil_vivo_escrita_falhou", severity: "error", family_account_id: familyId,
+      message: "Atualização não confirmada; Perfil preservado.",
+      payload: { membro_atipico_id: membroId, campo },
+    });
+    return false;
   }
-
-  if (marcos.length) {
-    console.log(
-      `[ayla:kv] marco registrado — ${marcos.map((m) => m.texto).join(" · ")}`,
-    );
-  }
-
-  const { error } = await supabase.from("perfil_vivo_membro").upsert(
-    {
-      membro_atipico_id: membroId,
-      family_account_id: familyId,
-      ...patch,
-    },
-    { onConflict: "membro_atipico_id" },
-  );
-  return !error;
 }
 
 /** Lê o texto atual de uma seção, considerando toplevel vs categorias_extras. */
@@ -5984,64 +5949,42 @@ async function escreverKoloVivoComExtrator(
     const proposta = await extrairDoTurno(t, { escrita: true });
     const m = metricasDaProposta(proposta);
 
-    // ⚠️ O TEXTO ATUAL VEM DA MESMA LEITURA para todos os domínios. Ler por
-    // domínio, em sequência, reabriria a janela de ler-modificar-gravar que o
-    // agrupamento existe para fechar.
-    const { data: rowAtual } = await supabase
-      .from("perfil_vivo_membro")
-      .select(
-        "essencial, como_e, corpo_rotina, desafios_regulacao, sensorial, categorias_extras",
-      )
-      .eq("membro_atipico_id", t.membroId)
-      .maybeSingle();
-
-    const fatos: FatoParaEscrever[] = m.camada1.map((i) => ({
-      campo: i.campo,
-      subcampo: i.subcampo ?? null,
-      texto: i.texto,
-      operacao: i.operacao === "reescrever" ? "reescrever" : "adicionar",
-    }));
-    const textoAtualPorCampo: Record<string, string> = {};
-    for (const f of fatos) {
-      textoAtualPorCampo[f.campo] = lerTextoAtualDaSecao(rowAtual, f.campo);
-    }
-
-    const { escritas, ignorados } = planejarEscritaDeFatos(fatos, textoAtualPorCampo);
-
-    const aplicados: string[] = [];
-    const falhas: string[] = [];
-    for (const e of escritas) {
-      // ⚠️ A ESCRITA CONFERE O PRÓPRIO RESULTADO (§7). `aplicarSugestaoNoMembro`
-      // devolve `false` quando o upsert falhou — e um `false` engolido aqui
-      // seria exatamente o caso da Rochelle: fluxo seguindo como sucesso.
-      const ok = await aplicarSugestaoNoMembro(
-        supabase,
-        t.familyId,
-        t.membroId,
-        e.campo,
-        e.texto,
-        e.operacao,
-      );
-      (ok ? aplicados : falhas).push(e.campo);
-
-      // A linha de auditoria, um por domínio escrito — o mesmo papel que ela
-      // já tem no caminho antigo: log do que entrou e por qual origem.
-      await supabase.from("sugestao_perfil_vivos").insert({
-        family_account_id: t.familyId,
-        membro_atipico_id: t.membroId,
-        camada: "camada1",
-        campo: e.campo,
-        texto_sugerido: e.texto,
-        origem: "ayla",
-        origem_detalhe: {
-          auto: true,
-          escritor: "extrator_unificado",
-          turno: t.turnoId,
-          subcampos: e.subcampos,
-          operacao: e.operacao,
-        },
-        status: ok ? "aprovada" : "pendente",
+    if (!m.camada1.length) {
+      if (proposta.diagnosticoFontes?.estado !== "ok") await logEvent({
+        kind: "extrator_escrita_sem_fonte", severity: "error", family_account_id: t.familyId,
+        message: "Perfil não atualizado: origem persistida indisponível.",
+        payload: { turno: t.turnoId, ...proposta.diagnosticoFontes },
       });
+      return;
+    }
+    const fontes = proposta.fontesConsultadas;
+    if (!fontes?.length || m.camada1.some(i => !i.fato?.fonte)) throw new Error("Extração sem fonte persistida verificável; Perfil preservado.");
+    const alvo = { family_account_id: t.familyId, membro_atipico_id: t.membroId };
+    const operacaoId = `wa:perfil:${t.membroId}:${[...new Set(fontes.map(f => f.id))].sort().join(",")}`;
+    // Um único CAS para os itens ricos; não remontar cinco campos e perder .fato.
+    const recibo = await aplicarContribuicoesNoMembro(supabase, alvo, m.camada1, {
+      alvo, fontes, instante: new Date().toISOString(), operacaoId,
+    });
+    if ("erro" in recibo) throw new Error(recibo.erro);
+    if (!recibo.ids.length) throw new Error("O Perfil não devolveu recibo das contribuições.");
+    if (recibo.status === "sem_mudanca") {
+      const { data: perfil, error } = await supabase.from("perfil_vivo_membro").select("*")
+        .eq("family_account_id", t.familyId).eq("membro_atipico_id", t.membroId).maybeSingle();
+      if (error || !perfil || m.camada1.some(i => !conferirReciboContribuicao(perfil, alvo, i, operacaoId))) throw new Error("Contribuição anterior removida ou alterada; replay não reaplicado.");
+    }
+    const aplicados = [...new Set(m.camada1.map(i => i.campo))];
+    const falhas: string[] = [];
+    for (const campo of recibo.status === "aplicado" ? aplicados : []) {
+      const itens = m.camada1.filter(i => i.campo === campo);
+      const { data: auditoria, error } = await supabase.from("sugestao_perfil_vivos").insert({
+        family_account_id: t.familyId, membro_atipico_id: t.membroId, camada: "camada1", campo,
+        texto_sugerido: itens.map(i => i.texto).join("\n"), origem: "ayla",
+        origem_detalhe: { auto: true, escritor: "extrator_unificado", turno: t.turnoId, operacao_id: operacaoId,
+          fontes: fontes.map(f => f.id), subcampos: itens.map(i => i.subcampo), quantidade: itens.length },
+        status: "aprovada",
+      }).select("id").maybeSingle();
+      if (error || !auditoria) await logEvent({ kind: "extrator_auditoria_falhou", severity: "error", family_account_id: t.familyId,
+        message: "Perfil aplicado; auditoria secundária não confirmada.", payload: { turno: t.turnoId, campo } });
     }
 
     if (falhas.length) {
@@ -6058,13 +6001,15 @@ async function escreverKoloVivoComExtrator(
       kind: "extrator_escreveu",
       family_account_id: t.familyId,
       persistir: true,
-      message: `escritor novo: ${aplicados.length} domínio(s), ${m.n_camada1} fato(s)`,
+      message: `Perfil ${recibo.status}: ${aplicados.length} domínio(s) conferidos`,
       payload: {
         turno: t.turnoId,
         via: t.via,
         modo: "estrito",
         escopo: "turno",
         escritor: "extrator_unificado",
+        estado_gravacao: recibo.status,
+        quantidade_escrita: recibo.quantidade,
         membro_atipico_id: t.membroId,
         n_itens: m.n_itens,
         n_camada1: m.n_camada1,
@@ -6076,7 +6021,7 @@ async function escreverKoloVivoComExtrator(
         // o que foi de fato ao banco
         dominios_escritos: aplicados,
         dominios_com_falha: falhas,
-        ignorados: ignorados.map((i) => `${i.campo}.${i.subcampo ?? "-"}:${i.motivo}`),
+        ignorados: [],
         /**
          * ⚠️ A DIVERGÊNCIA, NO MESMO EVENTO. Sem isto, comparar os dois
          * caminhos exigiria cruzar duas consultas e adivinhar o par. O parser
@@ -6701,15 +6646,6 @@ function ehAfirmacaoCurta(texto: string): boolean {
   return AFIRMACOES.has(norm);
 }
 
-/** Anexa um fato curto ao texto da seção, sem substituir o que já existe. */
-function appendFato(prev: string, fato: string): string {
-  const p = (prev ?? "").trim();
-  const f = fato.trim();
-  if (!p) return f;
-  if (p.toLowerCase().includes(f.toLowerCase())) return p;
-  return `${p}\n${f}`;
-}
-
 const CAMPOS_FAMILIA = ["composicao", "rotina", "recursos", "dinamica"];
 
 type SecaoJson = { texto?: string } | null;
@@ -6720,65 +6656,55 @@ type SecaoJson = { texto?: string } | null;
  * nada pendente — aí o "sim" segue pro fluxo normal.
  */
 async function confirmarSugestaoPendente(
-  supabase: SupabaseClient,
-  familyId: string,
-): Promise<{ texto: string; membro_atipico_id: string | null; nomeMembro: string | null } | null> {
+  supabase: SupabaseClient, familyId: string, via: Via = "whatsapp_texto",
+): Promise<{ texto: string; membro_atipico_id: string | null; nomeMembro: string | null; novaGravacao: boolean } | null> {
   const desde = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString();
-  const { data: sug } = await supabase
-    .from("sugestao_perfil_vivos")
-    .select("id, membro_atipico_id, camada, campo, texto_sugerido")
-    .eq("family_account_id", familyId)
-    .eq("origem", "ayla")
-    .eq("status", "pendente")
-    .gte("created_at", desde)
-    .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  if (!sug) return null;
-
-  const now = new Date().toISOString();
-
-  if (sug.camada === "camada1" && sug.membro_atipico_id) {
-    const ok = await aplicarSugestaoNoMembro(
-      supabase,
-      familyId,
-      sug.membro_atipico_id,
-      sug.campo,
-      sug.texto_sugerido,
-    );
-    if (!ok) return null;
-  } else if (sug.camada === "camada2") {
-    if (!CAMPOS_FAMILIA.includes(sug.campo)) return null;
-    const { data: atual } = await supabase
-      .from("perfil_vivo_familia")
-      .select("composicao, rotina, recursos, dinamica")
-      .eq("family_account_id", familyId)
-      .maybeSingle();
-    const secaoAtual = (atual as Record<string, SecaoJson> | null)?.[sug.campo] ?? {};
-    const novoTexto = appendFato(secaoAtual?.texto ?? "", sug.texto_sugerido);
-    const { error } = await supabase
-      .from("perfil_vivo_familia")
-      .upsert({ family_account_id: familyId, [sug.campo]: { ...secaoAtual, texto: novoTexto, atualizado_em: now } });
-    if (error) return null;
-  } else {
-    return null;
-  }
-
-  await supabase
-    .from("sugestao_perfil_vivos")
-    .update({ status: "aprovada", decidido_em: now })
-    .eq("id", sug.id);
-
+  const { data: pendentes, error: erroFila } = await supabase.from("sugestao_perfil_vivos")
+    .select("id, membro_atipico_id, camada, campo, texto_sugerido, created_at")
+    .eq("family_account_id", familyId).eq("origem", "ayla").eq("status", "pendente")
+    .gte("created_at", desde).order("created_at", { ascending: false }).limit(2);
+  // Um "sim" sem referência não escolhe entre duas propostas.
+  if (erroFila || pendentes?.length !== 1) return null;
+  const sug = pendentes[0];
+  if ((sug.camada !== "camada1" && sug.camada !== "camada2") || !sug.texto_sugerido?.trim()
+    || (sug.camada === "camada1" && (!sug.membro_atipico_id || membroCampoStorage(sug.campo) === null))
+    || (sug.camada === "camada2" && !CAMPOS_FAMILIA.includes(sug.campo))) return null;
   let nomeMembro: string | null = null;
   if (sug.membro_atipico_id) {
-    const { data: m } = await supabase
-      .from("membros_atipicos")
-      .select("nome")
-      .eq("id", sug.membro_atipico_id)
-      .maybeSingle();
-    nomeMembro = m?.nome ?? null;
+    const { data: membro, error } = await supabase.from("membros_atipicos").select("id, nome")
+      .eq("id", sug.membro_atipico_id).eq("family_account_id", familyId).eq("ativo", true).maybeSingle();
+    if (error || !membro) return null;
+    nomeMembro = membro.nome;
   }
-  return { texto: sug.texto_sugerido, membro_atipico_id: sug.membro_atipico_id, nomeMembro };
+  const agora = new Date().toISOString();
+  const alvo = { family_account_id: familyId, membro_atipico_id: sug.camada === "camada1" ? sug.membro_atipico_id : null };
+  const fonte: FonteFato = { id: `sugestao_perfil_vivos:${sug.id}`, alvo: { family_account_id: familyId, membro_atipico_id: sug.membro_atipico_id },
+    papel: "ayla", texto: sug.texto_sugerido, em: sug.created_at ?? null };
+  const fato: FatoAceito = { habilidade_id: habilidadeId(sug.campo, null), camada: sug.camada, campo: sug.campo, subcampo: null,
+    valor: sug.texto_sugerido, operacao: "adicionar", citacao: sug.texto_sugerido, inferido: true,
+    procedencia: { por: "ayla", via, em: agora }, fonte: { id: fonte.id, alvo: fonte.alvo, papel: fonte.papel, em: fonte.em },
+    natureza: "sugestao", certeza: "incerta", temporalidade: "desconhecida" };
+  const item = { camada: fato.camada, campo: fato.campo, subcampo: fato.subcampo, texto: fato.valor, operacao: fato.operacao, fato };
+  const operacaoId = `wa:sugestao:${sug.id}`;
+  const contexto = { alvo, fontes: [fonte], instante: agora, operacaoId,
+    validarEstadoAtual: (perfil: Readonly<Record<string, unknown>>) => {
+      const extras = perfil.categorias_extras as Record<string, unknown> | undefined;
+      const dominio = lerDominioConhecimento(alvo.membro_atipico_id && membroCampoStorage(item.campo) === "extras" ? extras?.[item.campo] : perfil[item.campo], alvo, item.campo).conhecimento;
+      if (dominio.operacoes.includes(operacaoId) && !conferirReciboContribuicao(perfil, alvo, item, operacaoId)) throw new Error("Sugestão anterior retirada ou corrigida; não reaplicar.");
+    } };
+  const recibo = sug.camada === "camada1"
+    ? await aplicarContribuicoesNoMembro(supabase, alvo, [item], contexto)
+    : await aplicarContribuicoesNaFamilia(supabase, alvo, [item], contexto);
+  if ("erro" in recibo || !recibo.ids.length) return null;
+  const { data: aprovada, error: erroAprovacao } = await supabase.from("sugestao_perfil_vivos")
+    .update({ status: "aprovada", decidido_em: agora }).eq("id", sug.id).eq("family_account_id", familyId)
+    .eq("status", "pendente").select("id").maybeSingle();
+  if (erroAprovacao || !aprovada) {
+    await logEvent({ kind: "perfil_fila_confirmacao_falhou", severity: "error", family_account_id: familyId,
+      message: "Sugestão no Perfil; confirmação da fila pendente.", payload: { sugestao_id: sug.id } });
+    return null;
+  }
+  return { texto: sug.texto_sugerido, membro_atipico_id: alvo.membro_atipico_id, nomeMembro, novaGravacao: recibo.status === "aplicado" };
 }
 
 // ============================================================
@@ -6819,7 +6745,7 @@ export async function loadFamiliaParaEnvio(
       .maybeSingle(),
     supabase
       .from("membros_atipicos")
-      .select("id, nome, data_nascimento, perfil, genero, diagnosticos_formais")
+      .select("id, nome, data_nascimento, perfil, genero, diagnosticos_formais, identidade_proveniencia")
       .eq("family_account_id", familyAccountId)
       .eq("ativo", true)
       .order("created_at", { ascending: true }),
@@ -7717,6 +7643,7 @@ async function carregarHistorico(
 > {
   const data = brutoDoTurno ?? (await lerHistoricoBruto(supabase, familyId));
   const turnos = (data ?? [])
+    .slice()
     .reverse()
     .filter((m) => typeof m.texto === "string" && m.texto.trim())
     .map((m) => {

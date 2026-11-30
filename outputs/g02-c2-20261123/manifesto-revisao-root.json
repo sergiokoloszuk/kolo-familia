@@ -1,0 +1,131 @@
+{
+  "criadoEm": "2026-11-23T18:19:41.332Z",
+  "head": "5003f3cd12ae59bbd1ce8ecfc2259f7c8e830d5b",
+  "modo": "REVISÃO independente. Frente C criou só scripts/testes/documento; nenhum appedit. Correções funcionais de recibo/legado feitas pelo root.",
+  "fontes": [
+    {
+      "path": "apps/web/src/lib/kolo-vivo/confirmar-web.ts",
+      "sha256": "d5b35fd20dda9d62b5839e93700dac7342bf765ed556d44c3b267c6e3047b1d3"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/fontes-conversa.ts",
+      "sha256": "1aee77504800402e81e39134424700d7a9ec8e31c02d0a3e9f1cd8264191a122"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/propostas-web.ts",
+      "sha256": "4536a817194e54998e89224fb60763182ad42235bad035ebe6eb8d39d07aea4e"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/recibo-conhecimento.ts",
+      "sha256": "c9ed45b9ed4d75cc2c8ad3ec50dd27ae912fe06997382f47b895e0cd97519e4b"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/contexto-conhecimento.ts",
+      "sha256": "313b04fd882f6cbc3f58c4c7e598ca8eaa6d658c010beb5c5d1bb0890709d740"
+    },
+    {
+      "path": "apps/web/src/app/(app)/conversar/actions.ts",
+      "sha256": "48d3d42615626c1d610bfc4ae227dbbe4172167a4ad26ae4c191cf042b632574"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/orchestrator.ts",
+      "sha256": "3a6eee3098d9a9ce6405f3fb75174ccbd8063a0384309429f41622f0b9a4de94"
+    },
+    {
+      "path": "apps/web/src/lib/ia/context.ts",
+      "sha256": "7a971be001a0252aa7e5f888efbbdd9e91b43c58f8251c383427a59a809356ab"
+    },
+    {
+      "path": "apps/web/src/lib/ia/prompt.ts",
+      "sha256": "a7a41f4ff5b426e841ba5b1b828deae28186a87af59787f4a894fc272d8130e5"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/experimental-contexto.ts",
+      "sha256": "bff0ccc31664f58f844b0d95dcc7416684fae3d05da959c841ea396101c8874b"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/experimental.ts",
+      "sha256": "4838272ee3c5c74677a0c11266e616e18f6bea0b2a6183142e60549701209fb1"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/fato.ts",
+      "sha256": "6b255ae9925028819bd6f71e9068e49366247013804f87aef8e7d7440250fcf9"
+    },
+    {
+      "path": "apps/web/src/lib/identidade/proveniencia.ts",
+      "sha256": "271221438d59d04b8e412139d5726d8ab436d97f279bd8996a9e8091497326f1"
+    }
+  ],
+  "arquivosCriados": [
+    {
+      "path": "scripts/bancada/ayla-referencias/g02-c2-revisao-root-baseline.config.mts",
+      "sha256": "6a9582f74a9231d120b06b6678fe7ba7dd0c312e7f73412b2011adfb9cec7b82"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g02-c2-revisao-root-baseline.test.mts",
+      "sha256": "14d2ecb9b027695d89f841733f87ea2e2e3aa75d2ac34bc3959e6b92003f75f7"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g02-c2-revisao-root-depois.config.mts",
+      "sha256": "b84549b99ecf7ba6351bf35749c2b07e796818e1564d786a78687402af3c6e59"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g02-c2-revisao-root-depois.test.mts",
+      "sha256": "58c45fcddcda38352b09bdc4a39a3cbadf4dc078bf0186ac8dd41c2bacd23736"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g02-c2-revisao-root-manifesto.mjs",
+      "sha256": "dc64fbac47baf64b7be9fc592cb891f2ff42ca44b7ca7fc3b82de530c5d3d3f2"
+    },
+    {
+      "path": "docs/analises/AYLA-G02-C2-REVISAO-INDEPENDENTE-ROOT-2026-11-23.md",
+      "sha256": "fb9c15e7175ecea4d571e9f943d983dee8da93e82b6f024fcae9011f6767e803"
+    }
+  ],
+  "baseline": {
+    "path": "baseline-revisao-root.json",
+    "sha256": "7fa64a35a6b598d578f56b5389faa5a4b22caab38379e1e61203c1e40feae7a3"
+  },
+  "testes": [
+    {
+      "nome": "vitest-revisao-root-antes.json",
+      "sha256": "36b27d74ea3622a2053bf0e122b0fe12651b22e8affb01f140042fcfcdd52886",
+      "total": 4,
+      "passaram": 4,
+      "falharam": 0,
+      "observacao": "Diagnósticos verdes reproduzem dois bloqueios e dois controles anteriores."
+    },
+    {
+      "nome": "vitest-revisao-root-depois.json",
+      "sha256": "53ebbd1ee39d38ac4b6d46e94381a6e754088e6ada9c09b91b025190ab0e0e81",
+      "total": 8,
+      "passaram": 8,
+      "falharam": 0,
+      "observacao": "Aceitação independente depois dos dois hunks familiares."
+    },
+    {
+      "nome": "vitest-revisao-root-web.json",
+      "sha256": "808e6050ddad673171079a8b8861aba33a045db6b627fe418ef2a3f5c91992f5",
+      "total": 17,
+      "passaram": 17,
+      "falharam": 0,
+      "observacao": "Regressão anterior aos dois últimos hunks; não substituir ampla central."
+    },
+    {
+      "nome": "vitest-revisao-root-wa.json",
+      "sha256": "4404943136556c4a0aff14e2e96b8f1089fbb81a1ce2a16a1bdbfe0c4a2c87ec",
+      "total": 2,
+      "passaram": 2,
+      "falharam": 0,
+      "observacao": "Regressão anterior aos dois últimos hunks; não substituir ampla central."
+    }
+  ],
+  "identidadeApiCongeladaPreservada": true,
+  "veredito": "PASSOU COM RESSALVAS — pacote local revisado; G02 e produção não aprovados integralmente.",
+  "limites": [
+    "Modelo, rede, env e produção não usados.",
+    "Regressão central/build/TSC são do integrador.",
+    "Sim global sem vínculo explícito e limites de contexto/correferência permanecem pendências.",
+    "Nenhuma ficha PEND criada/editada/encerrada nesta revisão."
+  ]
+}

@@ -62,7 +62,7 @@ describe("Peça 1 · a transição é detectada", () => {
     expect(m).toHaveLength(0);
   });
 
-  it("5. o caminho da Ayla chama o detector — e é o MESMO dos outros caminhos", async () => {
+  it("5. Ayla delega ao incorporador comum, onde o detector único registra marcos", async () => {
     const fonte = await import("node:fs").then((fs) =>
       fs.readFileSync(new URL("./orchestrator.ts", import.meta.url), "utf8"),
     );
@@ -70,11 +70,12 @@ describe("Peça 1 · a transição é detectada", () => {
       fonte.indexOf("async function aplicarSugestaoNoMembro"),
       fonte.indexOf("async function aplicarSugestaoNoMembro") + 3000,
     );
-    expect(bloco, "o caminho da Ayla voltou a sobrescrever sem registrar").toMatch(
-      /detectarMarcos\(campo, prev, novoTexto, now\)/,
-    );
-    // Importado, não reimplementado: um segundo detector divergiria do primeiro.
-    expect(fonte).toMatch(/import \{ detectarMarcos, type Marco \} from "@\/lib\/kolo-vivo\/incorporar"/);
+    expect(bloco, "Ayla não pode voltar a escrever seção por um caminho paralelo").toMatch(/await aplicarItensNoMembro\(supabase, familyId, membroId,/);
+    expect(bloco).not.toMatch(/\.from\("perfil_vivo_membro"\)/);
+    const comum = await import("node:fs").then(fs => fs.readFileSync(new URL("../kolo-vivo/incorporar.ts", import.meta.url), "utf8"));
+    expect(comum.match(/export function detectarMarcos\(/g)).toHaveLength(1);
+    expect(comum).toMatch(/marcos\.push\(\.\.\.detectarMarcos\(/);
+    expect(comum).toMatch(/await aplicarContribuicoesNoMembro\(supabase, alvo, itens,/);
   });
 });
 
@@ -151,11 +152,16 @@ describe("o bloco de contexto", () => {
     }
   });
 
-  it("12. MORDE: sem marco, o bloco fica byte a byte igual ao de antes", () => {
+  it("12. MORDE: sem marco, conserva nome/DOB legado sem inventar idade exata", () => {
     const perfil = { como_e: { interesses: ["dinossauros"] } } as never;
     const { bloco } = montarContextoBase({ nomeResponsavel: "Karina", membro: MEMBRO, perfilVivo: perfil });
     expect(bloco).not.toContain("Mudou recentemente");
-    expect(bloco).toContain("Criança: Manu, 6 anos");
+    expect(bloco).toContain("Manu");
+    expect(bloco).toContain("2020-03-01");
+    const identidade = bloco.split("\n").find(linha => linha.includes(MEMBRO.data_nascimento));
+    expect(identidade).toMatch(/origem\/precisão (?:desconhecidas|não comprovadas)/);
+    expect(bloco).not.toMatch(/Manu, \d+ anos|Idade com precisão exata/);
+    expect(bloco).not.toContain("6 anos");
     expect(bloco).toContain("dinossauros");
   });
 

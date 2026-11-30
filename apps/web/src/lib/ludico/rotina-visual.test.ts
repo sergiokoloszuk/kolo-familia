@@ -192,7 +192,8 @@ describe("o texto colado vira passos", () => {
   });
 
   it("o formulário usa o mesmo divisor — não tem cópia própria", () => {
-    expect(FORM).toMatch(/import \{ passosDoTexto \} from "@\/lib\/ludico\/interesses"/);
+    expect(FORM).toMatch(/import \{ passosDoTexto \} from "@\/lib\/ludico\/texto-rotina"/);
+    expect(FORM).not.toMatch(/from "@\/lib\/ludico\/interesses"/);
   });
 });
 

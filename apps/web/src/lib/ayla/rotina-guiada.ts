@@ -818,13 +818,16 @@ export function blocoDeTransicoes(
 ): string {
   const corte = agora.getTime() - JANELA_PADRAO_ATUAL_DIAS * 86400_000;
   const padroesAtuais: string[] = [];
-  const estrategias: string[] = [];
+  const estrategiasQueAjudaram: string[] = [];
+  const estrategiasQueNaoAjudaram: string[] = [];
+  const estrategiasSemResultado: string[] = [];
 
   for (const t of transicoes) {
     const estrategia = (t.estrategia ?? "").trim();
     // "não funcionou" é aprendizado tão útil quanto "funcionou", mas nunca
     // entra como sugestão: entra como coisa a não repetir.
     const falhou = t.funcionou === false;
+    const ajudou = t.funcionou === true;
 
     const quando = t.atualizado_em ? new Date(t.atualizado_em).getTime() : NaN;
     const recente = Number.isFinite(quando) && quando >= corte;
@@ -835,7 +838,7 @@ export function blocoDeTransicoes(
       if (momento) {
         padroesAtuais.push(
           estrategia
-            ? `${momento} → ${estrategia}${falhou ? " (não funcionou, tentar outra)" : ""}`
+            ? `${momento} → ${estrategia}${falhou ? " (não funcionou, tentar outra)" : ajudou ? " (ajudou antes)" : " (estratégia mencionada; execução e resultado não confirmados)"}`
             : momento,
         );
         continue;
@@ -844,7 +847,9 @@ export function blocoDeTransicoes(
     // Todo o resto — episódio, legado sem tipo, padrão velho — contribui só com
     // o COMO. O `momento` fica fora do prompt, e é isso que zera barco e sudoku.
     if (estrategia) {
-      estrategias.push(falhou ? `${estrategia} (já foi tentada e não funcionou)` : estrategia);
+      if (falhou) estrategiasQueNaoAjudaram.push(`${estrategia} (já foi tentada e não funcionou)`);
+      else if (ajudou) estrategiasQueAjudaram.push(estrategia);
+      else estrategiasSemResultado.push(estrategia);
     }
   }
 
@@ -854,10 +859,16 @@ export function blocoDeTransicoes(
       `MOMENTOS DIFÍCEIS QUE SE REPETEM NA VIDA DELE(A) (padrões conhecidos e recentes — pode usar, não re-pergunte): ${[...new Set(padroesAtuais)].join("; ")}`,
     );
   }
-  if (estrategias.length) {
+  if (estrategiasQueAjudaram.length) {
     partes.push(
-      `ESTRATÉGIAS QUE JÁ AJUDARAM ESTA CRIANÇA ANTES (inspiração para o COMO fazer). ⚠️ São aprendizados de outras situações: NÃO são o que está acontecendo hoje, NÃO viram etapa da sequência e NÃO devem ser mencionadas como acontecimento atual. Use só se couberem no que a família pediu agora: ${[...new Set(estrategias)].join("; ")}`,
+      `ESTRATÉGIAS QUE JÁ AJUDARAM ESTA CRIANÇA ANTES (inspiração para o COMO fazer). ⚠️ São aprendizados de outras situações: NÃO são o que está acontecendo hoje, NÃO viram etapa da sequência e NÃO devem ser mencionadas como acontecimento atual. Use só se couberem no que a família pediu agora: ${[...new Set(estrategiasQueAjudaram)].join("; ")}`,
     );
+  }
+  if (estrategiasQueNaoAjudaram.length) {
+    partes.push(`ESTRATÉGIAS TENTADAS QUE NÃO AJUDARAM: ${[...new Set(estrategiasQueNaoAjudaram)].join("; ")}. NÃO são o que está acontecendo hoje, NÃO viram etapa da sequência; não repita a mesma orientação como se fosse nova.`);
+  }
+  if (estrategiasSemResultado.length) {
+    partes.push(`ESTRATÉGIAS MENCIONADAS, SEM EXECUÇÃO OU RESULTADO CONFIRMADOS: ${[...new Set(estrategiasSemResultado)].join("; ")}. NÃO são o que está acontecendo hoje, NÃO viram etapa da sequência. Não trate menção como aceite, tentativa ou sucesso.`);
   }
   return partes.join("\n");
 }
@@ -3403,13 +3414,13 @@ export async function editarRotina(
 ): Promise<string | null> {
   try {
     const dia = resolverDia(params.texto, params.timezone);
-    type RotSel = { id: string; nome: string; tema: string | null; cards_status: string | null };
+    type RotSel = { id: string; nome: string; tema: string | null; cards_status: string | null; resultado?: string | null };
     let rot: RotSel | null = null;
 
     if (dia != null) {
       const { data } = await supabase
         .from("rotinas")
-        .select("id, nome, tema, cards_status")
+        .select("id, nome, tema, cards_status, resultado")
         .eq("membro_atipico_id", params.membroAtipicoId)
         .eq("family_account_id", params.familyId)
         .eq("dia_semana", dia)
@@ -3421,7 +3432,7 @@ export async function editarRotina(
     if (!rot) {
       const { data } = await supabase
         .from("rotinas")
-        .select("id, nome, tema, cards_status")
+        .select("id, nome, tema, cards_status, resultado")
         .eq("membro_atipico_id", params.membroAtipicoId)
         .eq("family_account_id", params.familyId)
         .order("created_at", { ascending: false })
@@ -3444,7 +3455,11 @@ export async function editarRotina(
     // que tira a rotina da fila do follow-up e evita a mãe receber "você
     // chegou a testar?" no dia seguinte a ter contado que funcionou.
     if (params.feedback) {
-      await supabase
+      // "Ainda não tentei" hoje não apaga um resultado conhecido de uma
+      // tentativa anterior. O histórico da conversa conserva o relato novo.
+      const naoTestou = params.feedback.resultado === "nao_testou";
+      if (naoTestou && rot.resultado && rot.resultado !== "nao_testou") return null;
+      let gravacao = supabase
         .from("rotinas")
         .update({
           resultado: params.feedback.resultado,
@@ -3452,7 +3467,21 @@ export async function editarRotina(
           resultado_em: new Date().toISOString(),
         })
         .eq("id", rotinaId)
-        .then(undefined, () => {});
+        .eq("family_account_id", params.familyId)
+        .eq("membro_atipico_id", params.membroAtipicoId);
+      // Protege também a corrida em que um resultado chega depois da leitura.
+      if (naoTestou) gravacao = rot.resultado === "nao_testou"
+        ? gravacao.eq("resultado", "nao_testou")
+        : gravacao.is("resultado", null);
+      const { data: gravado, error: erroResultado } = await gravacao.select("id, resultado").maybeSingle();
+      if (erroResultado) {
+        return "Não consegui registrar como foi desta vez. Os cartões continuam como estavam.";
+      }
+      if (!gravado) {
+        // Nenhuma confirmação de escrita se o registro mudou/sumiu.
+        if (naoTestou) return null;
+        return "Não consegui registrar como foi desta vez. Os cartões continuam como estavam.";
+      }
       // "Não funcionou, mas não sei onde" não edita nada — pergunta.
       if (params.feedback.acao === "investigar" || params.feedback.acao === "nenhum") return null;
     }

@@ -1,0 +1,247 @@
+{
+  "criadoEm": "2026-11-23T18:07:11.020Z",
+  "head": "5003f3cd12ae59bbd1ce8ecfc2259f7c8e830d5b",
+  "escopo": "Últimos hunks autorizados: sujeito adulto/JSONB/delete; callback pré-replay entregue antes. Sem nova mudança funcional além desses, sem deploy/env/produção.",
+  "arquivos": [
+    {
+      "path": "apps/web/src/lib/identidade/proveniencia.ts",
+      "sha256": "271221438d59d04b8e412139d5726d8ab436d97f279bd8996a9e8091497326f1"
+    },
+    {
+      "path": "apps/web/src/app/onboarding/actions.ts",
+      "sha256": "153159356c0e242f0f6a6adccc7a3f1950a07124c36d1afa162fa14e40755ad7"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g02-c2-identidade-fronteiras-baseline.config.mts",
+      "sha256": "b43f92af1556f9584f4ddcaf5243698662cbfe59dadee9fc396ef3d5c5551898"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g02-c2-identidade-fronteiras-baseline.test.mts",
+      "sha256": "91d8879f2eab30db0252bc5c689c73be79e31f6980d1a8253d294118fcb21d28"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g02-c2-identidade-fronteiras-depois.config.mts",
+      "sha256": "5e573df90ddbed75734249e6d834088a51bd0e4496cb808a156a08d4669847a4"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g02-c2-identidade-fronteiras-depois.test.mts",
+      "sha256": "e1c2af82156b8a8767d3dcef9563bd07511bcb68a733ed7391003b1f59cb22e4"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g02-c2-c-final-manifesto.mjs",
+      "sha256": "0a5331697c8ad4923dc120f3585512e9cc2f1abee240fc77fb1aadf57583cf7f"
+    },
+    {
+      "path": "docs/analises/AYLA-G02-C2-FECHAMENTO-TECNICO-C-2026-11-23.md",
+      "sha256": "435145c4d666402888afc48747c08a3fc58db33645a1539280d7e4b172506f12"
+    }
+  ],
+  "contratosIntegrados": [
+    {
+      "path": "apps/web/src/lib/kolo-vivo/conhecimento.ts",
+      "sha256": "828b6a576fd3a40fe158d9522a4c9f01727f916d719ff4324f86e2e77d2d889b"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/incorporar.ts",
+      "sha256": "c1d647fdb2379797a8f730f74c7629448aff89e150ca51e4c454bff00f02a6a2"
+    },
+    {
+      "path": "apps/web/src/lib/identidade/proveniencia.ts",
+      "sha256": "271221438d59d04b8e412139d5726d8ab436d97f279bd8996a9e8091497326f1"
+    },
+    {
+      "path": "apps/web/src/app/onboarding/actions.ts",
+      "sha256": "153159356c0e242f0f6a6adccc7a3f1950a07124c36d1afa162fa14e40755ad7"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/fato.ts",
+      "sha256": "6b255ae9925028819bd6f71e9068e49366247013804f87aef8e7d7440250fcf9"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/extrair.ts",
+      "sha256": "9caa087f824bc8d4133dcffcbd2c0ae486cb09339cca231e53f03502b3a05f1d"
+    },
+    {
+      "path": "apps/web/src/app/(app)/kolo-vivo/actions.ts",
+      "sha256": "1b73fe707ef63562252fdb8866f5b45187883ece1d9ff140aa0cdf1684d13410"
+    },
+    {
+      "path": "apps/web/src/app/onboarding/actions-conversacional.ts",
+      "sha256": "a8f117230ce4977eadbc6c471a06c025e5fba0d19796ec4e4ee3d858cb2efea8"
+    },
+    {
+      "path": "apps/web/src/lib/onboarding/salvar-conversacional.ts",
+      "sha256": "0b2a71292a7c5bdab55cc665fc025ae3012d2643015fbee140987815a5694a56"
+    },
+    {
+      "path": "apps/web/src/app/(app)/configuracoes/membros/actions.ts",
+      "sha256": "60271ffe8d3f2b3e4841327e2203ebf2e995f76770c51fbcb86848109f3b1d75"
+    },
+    {
+      "path": "apps/web/src/app/(app)/painel/genero-actions.ts",
+      "sha256": "9f5a8fb136bc67c3670e2cdd0af299d02b1f4e57a95687613d02c3b957bdba95"
+    },
+    {
+      "path": "apps/web/src/app/(app)/configuracoes/conta/actions.ts",
+      "sha256": "c70ba3a8c9862186f61c210f64c74e49f52767ab798c19cc3be635af970fa0c7"
+    },
+    {
+      "path": "supabase/migrations/20261123170000_identidade_proveniencia.sql",
+      "sha256": "2cb7425cd1307bf2b2e47a707be9c4529ca4299ee38655ffea7548d021a98527"
+    }
+  ],
+  "anterioresPreservados": [
+    {
+      "path": "apps/web/src/app/onboarding/actions-conversacional.ts",
+      "sha256": "a8f117230ce4977eadbc6c471a06c025e5fba0d19796ec4e4ee3d858cb2efea8",
+      "preservado": true
+    },
+    {
+      "path": "apps/web/src/lib/onboarding/salvar-conversacional.ts",
+      "sha256": "0b2a71292a7c5bdab55cc665fc025ae3012d2643015fbee140987815a5694a56",
+      "preservado": true
+    },
+    {
+      "path": "apps/web/src/app/(app)/configuracoes/membros/actions.ts",
+      "sha256": "60271ffe8d3f2b3e4841327e2203ebf2e995f76770c51fbcb86848109f3b1d75",
+      "preservado": true
+    },
+    {
+      "path": "apps/web/src/app/(app)/painel/genero-actions.ts",
+      "sha256": "9f5a8fb136bc67c3670e2cdd0af299d02b1f4e57a95687613d02c3b957bdba95",
+      "preservado": true
+    },
+    {
+      "path": "apps/web/src/app/(app)/configuracoes/conta/actions.ts",
+      "sha256": "c70ba3a8c9862186f61c210f64c74e49f52767ab798c19cc3be635af970fa0c7",
+      "preservado": true
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/fato.ts",
+      "sha256": "6b255ae9925028819bd6f71e9068e49366247013804f87aef8e7d7440250fcf9",
+      "preservado": true
+    },
+    {
+      "path": "apps/web/src/lib/identidade/proveniencia.test.ts",
+      "sha256": "7ce2328190b6c66a9c3d0e530deeae26ac2cea674c696fa4024524038a418200",
+      "preservado": true
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/conhecimento-ordem-controles.test.ts",
+      "sha256": "c5fcefd827f240e680ee0edfc80ddd9ebb4559b20bfc79e9418085a4e0627bdf",
+      "preservado": true
+    },
+    {
+      "path": "supabase/migrations/20261123170000_identidade_proveniencia.sql",
+      "sha256": "2cb7425cd1307bf2b2e47a707be9c4529ca4299ee38655ffea7548d021a98527",
+      "preservado": true
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g02-c2-onboarding-depois.config.mts",
+      "sha256": "5d58de0c243657ed4a44b1a8ae2758405e795adc9615247827c3d49c1bd642e3",
+      "preservado": true
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g02-c2-onboarding-depois.test.mts",
+      "sha256": "f4002165521448719dfe906a76914fbbd0373a26e888c9f275a7323a40531064",
+      "preservado": true
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g02-c2-onboarding-depois-manifesto.mjs",
+      "sha256": "6401471f5671c32e6ed8803238503f558f92d9cc9a242b678e410a966855aaf0",
+      "preservado": true
+    },
+    {
+      "path": "docs/analises/AYLA-G02-ONBOARDING-IDENTIDADE-CORRECOES-2026-11-23.md",
+      "sha256": "ee6a79e07bee6c369516d2bcb2fb486a192286f47d00e9ac3c7f0fbf0029beed",
+      "preservado": true
+    }
+  ],
+  "provas": [
+    {
+      "nome": "vitest-identidade-fronteiras-antes.json",
+      "sha256": "ac4c4f9dc412409f718b6b8fb35483ffc92cf1d592b91ef877f0acac486aad15",
+      "executados": 9,
+      "passaram": 9,
+      "falharam": 0,
+      "ignorados": 0,
+      "ressalva": "Diagnósticos verdes confirmam riscos anteriores; não são aceitação."
+    },
+    {
+      "nome": "vitest-identidade-fronteiras-depois-final.json",
+      "sha256": "a29deeaad03bc851bc5085a2cb9716827c56fbbfe10608db54b5626d383c557a",
+      "executados": 17,
+      "passaram": 17,
+      "falharam": 0,
+      "ignorados": 0,
+      "ressalva": "Local controlado, não produção."
+    },
+    {
+      "nome": "vitest-onboarding-pos-fronteiras.json",
+      "sha256": "2cecafb590dbcb3a2e43204ad56b23522efdaaea4d1edc25b0894690340b6dcb",
+      "executados": 12,
+      "passaram": 12,
+      "falharam": 0,
+      "ignorados": 0,
+      "ressalva": "Local controlado, não produção."
+    },
+    {
+      "nome": "vitest-c2-c-especificos-congelado.json",
+      "sha256": "aa75fe2dcbad0829769341637486a0e916029cb53c784f38b3d4091c8c5984e2",
+      "executados": 67,
+      "passaram": 67,
+      "falharam": 0,
+      "ignorados": 0,
+      "ressalva": "Local controlado, não produção."
+    },
+    {
+      "nome": "vitest-validacao-pre-replay-integrado.json",
+      "sha256": "ca0a58ed7b6c29dabf42327fe0cabd750866b22b9a608b1ecf986e9594a02210",
+      "executados": 3,
+      "passaram": 3,
+      "falharam": 0,
+      "ignorados": 36,
+      "ressalva": "Local controlado, não produção."
+    }
+  ],
+  "evidenciasExternas": [
+    {
+      "path": "outputs/ayla-g07-sql-20261123/identidade-sql.json",
+      "dono": "root; PostgreSQL WASM local8/8, sem RLS/auth/PostgREST/produção",
+      "sha256": "4b00458c2b50f9f8bafdc30f1637806b9b02fc5cf5e67731214a8aa7bb32d29b"
+    },
+    {
+      "path": "outputs/ayla-g02-identidade-wa-depois-20261123/apos-guarda-adulto-central.json",
+      "dono": "D; integração WA controlada, sem publicar",
+      "sha256": "23fded061aed3e1aec6e4a6feda01f7f5904d38da90b570ce4e139cd8ce5c17a"
+    }
+  ],
+  "baselines": [
+    {
+      "path": "baseline-identidade-fronteiras.json",
+      "sha256": "26c48bca90a43e15ccb8698a253ee4402c3f7ef0eaadf9e38dad55bccc37dc46"
+    },
+    {
+      "path": "baseline-onboarding.json",
+      "sha256": "6b44ada0cd58f0492e870a3ecf81d2cbebdb79ba2d3965a9eec52b2663aaac84"
+    }
+  ],
+  "verificacoes": {
+    "lintFinalSaida": 0,
+    "typescriptFinalSaida": 0,
+    "diffCheckSaida": 0
+  },
+  "diff": {
+    "path": "diff-c2-c-final.patch",
+    "sha256": "f9995f56179b2beeec9aa262a670e91a2add082ddcb2be96451d4bad5c2d50df",
+    "limite": "Cumulativo só nos caminhos C revisáveis; inclui fatias anteriores. Novos arquivos sem stage são identificados nos hashes."
+  },
+  "veredito": "PASSOU COM RESSALVAS — local. G02 global não encerrado.",
+  "limites": [
+    "DDL/índice não aplicados, conflitos remotos/comerciais não comprovados.",
+    "PostgREST/RLS/concorrência entre conexões e produção pendentes.",
+    "Identidade e Perfil em duas linhas: erro parcial honesto, não transação global.",
+    "Guarda de sujeito explícito não é resolvedor universal de português.",
+    "Sem PEND criada/editada/encerrada pela frente C."
+  ]
+}

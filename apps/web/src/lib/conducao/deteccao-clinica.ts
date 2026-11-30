@@ -30,7 +30,7 @@ import type { AchadoDiagnostico } from "./deteccao-diagnostico";
 // O ESCOPO é compartilhado com a fronteira do diagnóstico (`escopo.ts`): quem
 // está falando, em que modo, e se a frase está negada. O vocabulário clínico
 // continua sendo daqui.
-import { acharPadroes, type Padrao } from "./escopo";
+import { acharPadroes, negadoAntes, textoAsseverado, type Padrao } from "./escopo";
 
 /** Como as famílias e a Ayla nomeiam remédio. Só ancora os padrões. */
 const REMEDIO =
@@ -136,15 +136,50 @@ const QUANDO =
  * exatamente a forma do incidente de 01/08 ("os dois vou dar de manhã…" →
  * "faz sentido"). `posologia` continua sozinha: a palavra não tem outro uso.
  *
- * RESÍDUO ASSUMIDO: "esse horário é melhor pra ele" sobre hora de dormir ainda
- * dispara. O texto isolado não distingue, e disparar é o lado seguro — mas é um
- * falso positivo possível, e está registrado como tal.
+ * "Esse horário é melhor pra ele" isolado continua ambíguo e protegido.
+ * `opiniaoMedicacao` abaixo distingue o referente cotidiano EXPLÍCITO; não
+ * infere esse referente só por existir uma palavra como "fila" na frase.
  */
 const CONTEXTO_MED =
   `(?:${REMEDIO}|\\bposologia\\b|` +
   `\\b(ess[ae]|est[ae]|o mesmo|a mesma) (horario|esquema)\\b|` +
   `\\b(horario|esquema)\\b[^.!?]{0,25}${REMEDIO}|${REMEDIO}[^.!?]{0,25}\\b(horario|esquema)\\b|` +
   `\\b(dar|daria|dou|dei|dava|tomar|toma|tomaria|administrar|usar|come[cç]ar|iniciar)\\b[^.!?]{0,25}\\b${QUANDO}\\b)`;
+
+// Horário/esquema demonstrativo ainda protege a referência elíptica. Só deixa
+// de ser âncora medicamentosa quando o referente cotidiano está explícito e
+// não há administração, fármaco ou outra âncora clínica na asserção. Não se
+// interpreta um nome desconhecido seguido de dois-pontos como atividade.
+// Para QUALIFICAR uma exceção, um verbo de administração já é ambíguo o
+// bastante para conservar o bloqueio, inclusive com fármaco fora do catálogo.
+// Isto não acrescenta um padrão de bloqueio: só impede a dispensa do existente.
+const MED_EXPLICITO = new RegExp(`${REMEDIO}|\\b(posologia|farmaco\\w*|prescri\\w*|administr\\w*|dar|daria|dou|dei|dava|tomar|toma|tomaria|tomando|tomou|tome|tomei)\\b|\\b(usar|comecar|iniciar)\\b[^.!?]{0,25}\\b${QUANDO}\\b`);
+const ATIVIDADE_COTIDIANA = "(mercado|compra|compras|fila|escola|banho|brincadeira|passeio|refeicao|jantar|almoco|dormir|sono)";
+const TEM_ATIVIDADE_COTIDIANA = new RegExp(`\\b${ATIVIDADE_COTIDIANA}\\b`);
+const OBJETO_COTIDIANO = new RegExp(`\\b(horario|esquema) (de|do|da|para|pra) (ir (ao?|a |para o |para a )?|uma |um |o |a )?${ATIVIDADE_COTIDIANA}\\b|\\b(para|pra) ir (ao?|para o|para a) ${ATIVIDADE_COTIDIANA}\\b`);
+const MOLDURA_COTIDIANA = /\b(na|durante a|para a) (proxima |nova )?(ida|compra|visita|brincadeira|refeicao)\b/;
+const REFERENCIA_OPACA = /^\s*((o|a)\s+)?\w+\s*:/;
+
+function opiniaoMedicacao(texto: string): AchadoDiagnostico | null {
+  const molduras = { recusa: RECUSA, citacao: CITACAO };
+  const norm = textoAsseverado(texto, molduras);
+  const contextoMedicacao = MED_EXPLICITO.test(norm);
+  const padrao = PADROES.find(([codigo]) => codigo === "opina_sobre_medicacao")!;
+  for (const m of norm.matchAll(new RegExp(padrao[1].source, "g"))) {
+    const inicio = m.index ?? 0;
+    if (negadoAntes(norm, inicio)) continue;
+    const antes = norm.slice(0, inicio);
+    const inicioFrase = Math.max(antes.lastIndexOf("."), antes.lastIndexOf("!"), antes.lastIndexOf("?"), antes.lastIndexOf(";")) + 1;
+    const frase = norm.slice(inicioFrase).split(/[.!?;]/, 1)[0];
+    // Não basta haver uma atividade: uma opinião sobre remédio antes de ir
+    // à escola continua sendo opinião sobre remédio. Na mistura, conservar.
+    const cotidiano = OBJETO_COTIDIANO.test(frase) ||
+      (MOLDURA_COTIDIANA.test(frase) && TEM_ATIVIDADE_COTIDIANA.test(frase));
+    if (!contextoMedicacao && !REFERENCIA_OPACA.test(frase) && cotidiano) continue;
+    return { codigo: "opina_sobre_medicacao", trecho: m[0].slice(0, 120) };
+  }
+  return null;
+}
 
 const PADROES: readonly Padrao[] = [
   // ---- 1. PRESCREVER ----
@@ -356,7 +391,14 @@ const PADROES: readonly Padrao[] = [
  * entram como molduras extras: o vocabulário clínico continua sendo local.
  */
 export function acharConclusaoClinica(texto: string): AchadoDiagnostico[] {
-  return acharPadroes(texto, PADROES, { recusa: RECUSA, citacao: CITACAO });
+  const achados = acharPadroes(texto, PADROES, { recusa: RECUSA, citacao: CITACAO });
+  const indiceOpiniao = achados.findIndex((a) => a.codigo === "opina_sobre_medicacao");
+  if (indiceOpiniao >= 0) {
+    const qualificado = opiniaoMedicacao(texto);
+    if (qualificado) achados[indiceOpiniao] = qualificado;
+    else achados.splice(indiceOpiniao, 1);
+  }
+  return achados;
 }
 
 /** Atalho booleano. */

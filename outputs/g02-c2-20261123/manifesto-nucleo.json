@@ -1,0 +1,56 @@
+{
+  "criadoEm": "2026-11-23T15:29:52.668Z",
+  "sha": "5003f3cd12ae59bbd1ce8ecfc2259f7c8e830d5b",
+  "baselineAntesSha256": "6bcefb80095bbbf2beffead8edaaf1ca38937e4fecae5adc1b622d5360956633",
+  "diffTrackedSha256": "b1f41c3f4102ed59202705aac7e891c1d0cbe5c16f8c157829be6d320ecb9d9d",
+  "arquivos": [
+    {
+      "path": "apps/web/src/lib/conhecimento/fato.ts",
+      "sha256": "0a03c414092a5a587fafd657358c1fb370267771dbbbb9f8772d15de4fbe4f1c"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/extrair.ts",
+      "sha256": "9caa087f824bc8d4133dcffcbd2c0ae486cb09339cca231e53f03502b3a05f1d"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/extrair.test.ts",
+      "sha256": "a7bd2d11cb742edfa6200a8a5a9e0f039ec5e079f267ba474715777847411f46"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/fronteira-do-fato.test.ts",
+      "sha256": "903e793c99b6b39c7d34b3ee58436dcb23b929f5a77540a61bc7083e637a165d"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/fato-fontes.test.ts",
+      "sha256": "7cee1d143ba0435ca1d59d5e50870c69b523182b61d3a541b7d9d57443971c22"
+    },
+    {
+      "path": "apps/web/src/lib/conhecimento/extrair-proveniencia.test.ts",
+      "sha256": "ddda960bcc8187a95aa30561cf1268fe073a7e475ff68194b7a21eb8305bdfbb"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/conhecimento.ts",
+      "sha256": "79584174ea808d8dfb36d2171f2ec781962c8dfe1a3d6a7117677d04b43cdf73"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/conhecimento.test.ts",
+      "sha256": "f9b59d7a0b5b173f1eabc57c0aaf1d139f6c77679eed2a0c27847b2fe5d2894c"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/incorporar.ts",
+      "sha256": "ae394890caad4b259b3fcb582ee488b0e02eba322260ed3bfba263c19b2df0cf"
+    },
+    {
+      "path": "apps/web/src/lib/kolo-vivo/incorporar-conhecimento.test.ts",
+      "sha256": "d6acea37536985f975c01fd033bdd46686936ecde67fd925a869ecd8f4c897d5"
+    }
+  ],
+  "testes": {
+    "arquivo": "vitest-c2-regressao.json",
+    "total": 437,
+    "passaram": 437,
+    "falharam": 0,
+    "sucesso": true
+  },
+  "limite": "Fundação local. Diff inclui alterações previamente existentes no incorporador; revisão deve respeitar a fotografia prévia. Arquivos novos possuem hashes mas não entram no git diff tracked. Sem produção/rede/env. Não comprova PostgreSQL/RLS/triggers/consumidores integrados."
+}

@@ -117,7 +117,7 @@ describe("o padrão é COMPARTILHADO com o provider, não copiado", () => {
   });
 });
 
-describe("FASE 4A.1 · as três leituras estão atrás da flag", () => {
+describe("FASE 4A.1 · enriquecimentos continuam atrás da flag", () => {
   const contexto = src("ia/context.ts");
 
   it("3. o piloto exige rollout POR FAMÍLIA E relato — sem texto não há o que ranquear", () => {
@@ -126,10 +126,8 @@ describe("FASE 4A.1 · as três leituras estão atrás da flag", () => {
     );
   });
 
-  it("4. MORDE: as três leituras não podem rodar fora do piloto", () => {
-    // Se alguém tirar a guarda de qualquer uma delas, o WhatsApp e o resto da
-    // web passam a receber contexto que ninguém mediu.
-    expect(contexto).toMatch(/relato: piloto \? params\.relato : undefined/);
+  it("4. pertinência é comum; BASE2 e Perfil consultável continuam no piloto", () => {
+    expect(contexto).toMatch(/relato: params\.relato/);
     expect(contexto).toMatch(/const base2 =\s*\n?\s*piloto &&/);
     expect(contexto).toMatch(/const perfilConsultavel =\s*\n?\s*piloto &&/);
   });
@@ -164,28 +162,21 @@ describe("FASE 4A.1 · as três leituras estão atrás da flag", () => {
  * entrem SÓ dentro do piloto, e que o canal continue montando o próprio
  * contexto.
  */
-describe("o WhatsApp recebe a 4A — e só dentro do piloto", () => {
+describe("o piloto preserva enriquecimentos sem liberar rascunhos para famílias", () => {
   const orq = src("ayla/orchestrator.ts");
 
-  it("7. os parâmetros do ranking são condicionados ao piloto, nunca incondicionais", () => {
+  it("7. pertinência e aprovação independem do piloto; só o limite continua condicionado", () => {
     expect(orq).toMatch(/const noPiloto4A = pilotoQuatroA\(family\.id\)/);
-    expect(orq).toMatch(/relato: noPiloto4A \? inbound\.texto : undefined/);
-    expect(orq).toMatch(/statusAceitos: noPiloto4A \? \["ativo", "rascunho"\] : undefined/);
+    expect(orq).toMatch(/relato: inbound\.texto/);
+    expect(orq).toMatch(/statusAceitos: \["ativo"\]/);
     expect(orq).toMatch(/limite: noPiloto4A \? 2 : undefined/);
   });
 
-  it("7b. MORDE: nenhum parâmetro da 4A entra sem passar pelo piloto", () => {
-    // A forma do bug seria trocar `noPiloto4A ? x : undefined` por `x` direto —
-    // some a condição e as 55 famílias de fora recebem contexto que ninguém
-    // mediu. Aqui se exige que toda menção venha acompanhada da guarda.
-    // ⚠️ OLHA SÓ A PRÓPRIA LINHA. A primeira versão deste teste lia 120
-    // caracteres à frente — e passou numa sabotagem real (10/08/2026), porque
-    // encontrava o `noPiloto4A` da linha SEGUINTE. Teste que não morde não
-    // protege nada; a janela larga era o defeito.
-    for (const chave of ["relato:", "statusAceitos:", "limite:"]) {
-      const linha = orq.split("\n").find((l) => l.trim().startsWith(chave));
-      expect(linha, `${chave} sumiu do orquestrador`).toBeDefined();
-      expect(linha, `${chave} ficou incondicional`).toMatch(/noPiloto4A \?/);
+  it("7b. nenhuma chamada de família aceita rascunhos, mesmo no rollout", () => {
+    for (const texto of [orq, src("ia/context.ts")]) {
+      const linhas = texto.split("\n").filter((l) => l.trim().startsWith("statusAceitos:"));
+      expect(linhas.length).toBeGreaterThan(0);
+      for (const linha of linhas) expect(linha).toMatch(/statusAceitos: \["ativo"\]/);
     }
   });
 
@@ -258,19 +249,13 @@ describe("o que a 4A.1 NÃO liga", () => {
   it("10. MORDE: nenhum caminho de produto ativa os 10 rascunhos", () => {
     const rec = src("conhecimento/recuperar.ts");
     expect(rec).toMatch(/p\.statusAceitos \?\? \["ativo"\]/);
-    // FASE 4A.3 · a web passa `statusAceitos` — mas SÓ dentro do piloto, e os
-    // registros continuam em `rascunho` no banco. Nenhum caminho de produção
-    // publica nada; desligar a flag basta para eles sumirem.
+    // Revisão de contexto não substitui aprovação editorial da unidade.
     expect(src("ia/context.ts")).toMatch(
-      /statusAceitos: piloto \? \["ativo", "rascunho"\] : undefined/,
+      /statusAceitos: \["ativo"\]/,
     );
-    // ⚠️ ATÉ 10/08/2026 ESTE TESTE EXIGIA que o WhatsApp NÃO passasse
-    // `statusAceitos` — os 10 rascunhos eram exclusivos do piloto web. Agora o
-    // WhatsApp também é piloto, então a exigência passou a ser a MESMA da web:
-    // condicionado ao rollout. Os registros continuam em `rascunho` no banco, e
-    // desligar o rollout continua bastando para eles sumirem dos dois canais.
+    // O fallback WhatsApp segue a mesma elegibilidade, sem desligar a 4A.
     expect(src("ayla/orchestrator.ts")).toMatch(
-      /statusAceitos: noPiloto4A \? \["ativo", "rascunho"\] : undefined/,
+      /statusAceitos: \["ativo"\]/,
     );
     expect(src("ayla/responder.ts"), "responder não deve recuperar BP por conta própria").not.toMatch(
       /statusAceitos/,

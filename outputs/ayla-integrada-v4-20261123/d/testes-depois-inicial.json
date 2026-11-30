@@ -1,0 +1,190 @@
+{
+  "formato": "vitest-resumo-redigido-v1",
+  "redigido": true,
+  "bytesIguaisAoOriginal": false,
+  "motivo": "Não transportar títulos, mensagens de erro, snapshots, console ou textos de casos herdados para os artefatos desta rodada.",
+  "inicioExecucaoMs": 1795470605545,
+  "sucesso": true,
+  "total": 35,
+  "passaram": 35,
+  "falharam": 0,
+  "pendentes": 0,
+  "testes": [
+    {
+      "id": "7693dcf07f7bf826954d490d79373f44adb8fe4eb4ee8f0da0d6e1fd4385de1c",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "b18f1b5ae5d4aae9f309f185290ce1fbf5663f61915ddb43d5e996cb81f5aaa9",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "5c4fa760a70298b11862c581adccc888dbf2b30623ea706c56fdd4e093280e73",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "f8c634acc69b0c6aef0055d49d5737d19655fbcda5efa3112eba9e44728d4d73",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "f67cad02ab5c281d12a2692bf8a8ecd70017f4d6e5a68038a5234c630736d47f",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "c448425e7962121fc03b465c939b682d059630b943b154c36a6d9b8ad5d87a01",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "1ce6ad844a3608daa69d1b1f04ff9fe3d6965a0974b15bd502967cfcf655565d",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "4f536482d9204581f9437a26c0dff40956d34ccdb18772e15232ea548d46f8e4",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "f0f30e5b13c2cc83399def4bed6583b164dac1f3319e7b30a4b2b148cd0f56a4",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "76bf3cc3f08ea133542102b98307c01068440ca3df129e65e40b359b070d38a0",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "c6f7f4a9067c6e822c8f5cf33875814d19fc284f785747232996fd84c48dd066",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "6b4062eba41a6b50659829a5fb06d080bb4c59b825e0d1e3033e25b1b8e0ba4a",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "ab168cf65b82ded9999b4a72eb3968a57f558d11978d10c88b1e069eb5de7567",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "00d5485dbae9c28a08a965c9126f69b5e23504a49c77a7a40698d2b4dd8f2198",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "ff4d5c4384d8f50b0341d54bd008e908faf7da5be0950ec0c4cebe061a3e3c60",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "32050d99ff7af56287c41396c7acc78b10489e99919ed665be19e66e5de5344b",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "e1c06a5093ad7993f46248b7cf3c6dfd2ec17ccfecce3a6890eec1c8c685e06c",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "1e06545d5665abc73ee4cb4e5a097edb35e4a1814eafcb674896b10b6329bb5c",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "355c7c2aa336d24d903fb8ad01b13ec82847bd6dc3e1b846d1a71f14e3a99b1a",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "be4640299874b537735be665204a8b492f51e4977e6370e51e4b98d4a919aa31",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "7dc5475a7f7952f4941ebaf2518c054222aff572df5912256a38e28f085c33d6",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "ca3af956bb445829e688c61f13a034b31b5672d4713a795671c379323f48d2c9",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "f77e52d51796c6aee8c3d49d4f3e33aa6dfad9045828d07212cd5f50edd2c6ba",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "a147be8bfd8ec654240c737881f861df04fc310ebcba84ee7a77c6c2a0ac141f",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "3c2b590d0e8003f8f8ea5b0de8784513bd1a3dea6e893a72e0ee6aff78d2927b",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "2741511a995ca8e2f593d047ef3fa4cfc75c0ad2ea94835eba9f4e781d4982b8",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "cecfbc0519d481cdc31cd0e9e21267a3416d0dd28983f0adeadc9dd62fbd82e8",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "c961b05626494697f01d5db7121722b1fa9cdabcd24144c75de3cc78b4448db4",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "7a3dfaf86f2d8e2d5dfb88d9cf276ebf0377a6176efdb129203ccd0dc2ada936",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "437a08e5cd19ce4dc83553050c131d51e8a900c6b6a667d1f6f87ded0c65a890",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "ebed7007f8e38f7210e606074052cb68f83dacd64e530e350a7bb1ccb8774231",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "6c37976df215b2b8e045d5cdd0f16c4aa8217aded578aeea632c2c4ae9f2114f",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "ceb51374ec609279b3a8468ae390197ab4a20f7e5a342448e114f1c0dc7742ef",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "7a866569ad9880886167f3322eb7016a48f8b5483eab950a069608f8df4f6a70",
+      "status": "passed",
+      "local": null
+    },
+    {
+      "id": "4b010bc413844c5680733dbf19dba86a84d97bb8f400d36b9d95dcc1c5837b03",
+      "status": "passed",
+      "local": null
+    }
+  ],
+  "falhas": []
+}

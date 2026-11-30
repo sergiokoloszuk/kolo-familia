@@ -12,6 +12,12 @@ import { pathDeImagem } from "@/lib/storage/imagens";
 import { resolveFamily } from "@/lib/auth/current-family";
 import { trackFeature } from "@/lib/analytics/track";
 import { atualizarIntencaoLudico } from "@/lib/ludico/intencao";
+import { createHash, randomUUID } from "node:crypto";
+import { aplicarContribuicoesNoMembro } from "@/lib/kolo-vivo/incorporar";
+import { contextoInteressesPerfil, lerInteressesPerfil, planejarEnriquecimentoInteresse } from "@/lib/kolo-vivo/interesses";
+import { qualificarPerfilParaModelo } from "@/lib/kolo-vivo/contexto-conhecimento";
+import type { FonteFato } from "@/lib/conhecimento/fato";
+import type { ContextoEscritaConhecimento } from "@/lib/kolo-vivo/conhecimento";
 
 /**
  * Busca os bytes do avatar com retry. O bucket é PRIVADO, então baixa via
@@ -193,33 +199,28 @@ export async function criarHistoria(
     };
 
     // Lê Kolo Vivo (resumo + gostos) já aqui — o cliente do user ainda está vivo.
-    const { data: kv } = await supabase
+    const { data: kv, error: erroPerfil } = await supabase
       .from("perfil_vivo_membro")
-      .select("essencial, como_e, corpo_rotina, desafios_regulacao, sensorial, categorias_extras")
+      .select("family_account_id, membro_atipico_id, essencial, como_e, corpo_rotina, desafios_regulacao, sensorial, categorias_extras")
       .eq("membro_atipico_id", data.membroId)
+      .eq("family_account_id", family.id)
       .maybeSingle();
-    const resumo = kv
+    const perfilQualificado = erroPerfil ? null : qualificarPerfilParaModelo(kv, { family_account_id: family.id, membro_atipico_id: data.membroId });
+    const resumo = erroPerfil ? "Perfil indisponível nesta leitura; não concluir ausência de informações nem inventar preferências."
+      : perfilQualificado
       ? Object.entries(CAMPOS_KV)
           .map(([campo, label]) => {
-            const t = ((kv as Record<string, { texto?: string } | null>)[campo]?.texto ?? "").trim();
+            const t = ((perfilQualificado as Record<string, { texto?: string } | null>)[campo]?.texto ?? "").trim();
             return t ? `${label}: ${t}` : "";
           })
           .filter(Boolean)
           .join("\n")
       : "";
     const pref =
-      (kv?.categorias_extras as { preferencias?: Record<string, unknown> } | null)
+      ((erroPerfil ? null : kv?.categorias_extras) as { preferencias?: Record<string, unknown> } | null)
         ?.preferencias ?? {};
-    const lista = (v: unknown) =>
-      Array.isArray(v) ? v.filter((x): x is string => typeof x === "string").join(", ") : "";
-    const gostos = [
-      lista(pref.midia) && `Personagens/desenhos favoritos: ${lista(pref.midia)}`,
-      lista(pref.temas) && `Temas que ama: ${lista(pref.temas)}`,
-      lista(pref.materiais) && `Materiais/brincadeiras favoritos: ${lista(pref.materiais)}`,
-      lista(pref.musicas) && `Músicas/sons: ${lista(pref.musicas)}`,
-    ]
-      .filter(Boolean)
-      .join("\n");
+    const gostos = erroPerfil ? "Interesses indisponíveis nesta leitura."
+      : contextoInteressesPerfil(lerInteressesPerfil(kv, { alvo: { familyId: family.id, membroId: data.membroId } }));
 
     after(async () => {
       const admin = createServiceRoleClient();
@@ -326,7 +327,7 @@ export async function criarHistoria(
     return {
       ok: true,
       id: historiaId,
-      enriquecimento: proximoEnriquecimento(membroSnap.nome, pref),
+      enriquecimento: erroPerfil ? null : proximoEnriquecimento(membroSnap.nome, pref),
     };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "Erro inesperado" };
@@ -365,16 +366,18 @@ const enriquecimentoSchema = z.object({
   membroId: z.string().uuid(),
   area: z.enum(["materiais", "temas"]),
   valor: z.string().trim().min(1).max(60),
+  finalidade: z.enum(["tema_historia", "informar_preferencia_atual"]).default("tema_historia"),
+  operacaoId: z.string().uuid().optional(),
 });
 
 export type EnriquecimentoResult = { ok: true } | { ok: false; error: string };
 
 /**
- * Salva a resposta da perguntinha de enriquecimento: anexa `valor` à lista
- * `area` dentro de categorias_extras.preferencias, sem perder o resto.
+ * Sem ato explícito de informar gosto, tema pontual é sugestão. Nenhum
+ * chamador UI desta action foi localizado na revisão C2 de 23/11/2026.
  */
 export async function responderEnriquecimento(
-  input: z.infer<typeof enriquecimentoSchema>,
+  input: z.input<typeof enriquecimentoSchema>,
 ): Promise<EnriquecimentoResult> {
   try {
     const data = enriquecimentoSchema.parse(input);
@@ -386,42 +389,24 @@ export async function responderEnriquecimento(
     const { data: family } = await resolveFamily(supabase);
     if (!family) return { ok: false, error: "Família não inicializada." };
 
-    const { data: membro } = await supabase
+    const { data: membro, error: membroErro } = await supabase
       .from("membros_atipicos")
       .select("id")
       .eq("id", data.membroId)
       .eq("family_account_id", family.id)
       .maybeSingle();
-    if (!membro) return { ok: false, error: "Pessoa não encontrada." };
+    if (membroErro || !membro) return { ok: false, error: "Pessoa não encontrada ou indisponível." };
 
-    const { data: atual } = await supabase
-      .from("perfil_vivo_membro")
-      .select("categorias_extras")
-      .eq("membro_atipico_id", data.membroId)
-      .maybeSingle();
-
-    const extras = { ...((atual?.categorias_extras as Record<string, unknown>) ?? {}) };
-    const pref = { ...((extras.preferencias as Record<string, unknown>) ?? {}) };
-    const listaAtual = Array.isArray(pref[data.area])
-      ? (pref[data.area] as unknown[]).filter((x): x is string => typeof x === "string")
-      : [];
-    if (!listaAtual.some((x) => x.toLowerCase() === data.valor.toLowerCase())) {
-      listaAtual.push(data.valor);
-    }
-    pref[data.area] = listaAtual;
-    extras.preferencias = pref;
-
-    const { error } = await supabase
-      .from("perfil_vivo_membro")
-      .upsert(
-        {
-          membro_atipico_id: data.membroId,
-          family_account_id: family.id,
-          categorias_extras: extras,
-        },
-        { onConflict: "membro_atipico_id" },
-      );
-    if (error) return { ok: false, error: `Não consegui salvar: ${error.message}` };
+    const alvo = { family_account_id: family.id, membro_atipico_id: data.membroId };
+    const instante = new Date().toISOString();
+    const operacaoId = `historia-enriquecimento:${data.operacaoId ?? randomUUID()}:${createHash("sha256").update(JSON.stringify([data.area, data.valor, data.finalidade])).digest("hex")}`;
+    const fonte: FonteFato = { id: operacaoId, alvo, papel: "familia", em: instante,
+      texto: `Área: ${data.area}\nFinalidade: ${data.finalidade}\nValor: ${data.valor}` };
+    const contexto: ContextoEscritaConhecimento = { alvo, fontes: [fonte], instante, operacaoId,
+      confirmacao: data.finalidade === "informar_preferencia_atual" ? { fonteId: fonte.id, em: instante } : undefined };
+    const recibo = await aplicarContribuicoesNoMembro(supabase, alvo, [], { ...contexto,
+      planejarMutacao: perfil => planejarEnriquecimentoInteresse(perfil, data, { contexto, fonte }) });
+    if ("erro" in recibo) return { ok: false, error: recibo.erro };
 
     revalidatePath("/configuracoes/preferencias");
     revalidatePath("/kolo-vivo");

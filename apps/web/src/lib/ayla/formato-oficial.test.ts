@@ -53,7 +53,7 @@ describe("respiro visual determinístico", () => {
     expect(darRespiroVisual(uma, "orientacao")).toBe(uma);
   });
 
-  it("compacta quatro parágrafos de uma ajuda em duas bolhas sem trocar palavras", () => {
+  it("preserva cenário execução e retorno já separados numa orientação longa", () => {
     const longa = [
       "*Jogo da panela* 🍳",
       "Use a cozinha de brinquedo e uma panela que seja fácil de abrir.",
@@ -61,10 +61,8 @@ describe("respiro visual determinístico", () => {
       "Abra com uma surpresa engraçada e troquem o objeto na rodada seguinte. Isso pratica pedir ajuda.",
     ].join("\n\n");
     const saiu = darRespiroVisual(longa, "orientacao");
-    expect(saiu.split(/\n\s*\n/).filter(Boolean)).toHaveLength(2);
-    expect(saiu.replace(/\s+/g, " ").trim()).toBe(
-      longa.replace(/\s+/g, " ").trim(),
-    );
+    expect(saiu).toBe(longa);
+    expect(saiu.split(/\n\s*\n/).filter(Boolean)).toHaveLength(4);
     expect(darRespiroVisual(saiu, "orientacao")).toBe(saiu);
   });
 

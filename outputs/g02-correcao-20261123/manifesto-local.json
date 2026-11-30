@@ -1,0 +1,206 @@
+{
+  "criadoEm": "2026-11-23T14:47:21.937Z",
+  "status": "PASSOU COM RESSALVAS",
+  "escopo": "C1 local; não fecha G02 nem comprova produção",
+  "typecheck": {
+    "comando": "node ../../node_modules/typescript/bin/tsc --noEmit --incremental false",
+    "exit_code": 1,
+    "output": "src/lib/conhecimento/recuperar.test.ts(215,39): error TS2339: Property 'curadoria' does not exist on type '{ versao: number; status: string; }'.\r\nsrc/lib/conhecimento/recuperar.test.ts(215,93): error TS2339: Property 'id' does not exist on type '{ versao: number; status: string; }'.\r\nsrc/lib/conhecimento/recuperar.test.ts(216,42): error TS2339: Property 'curadoria' does not exist on type '{ versao: number; status: string; }'.\r\nsrc/lib/conhecimento/recuperar.test.ts(216,96): error TS2339: Property 'id' does not exist on type '{ versao: number; status: string; }'.\r\n",
+    "escopo": "checkout compartilhado; erros em recuperar.test.ts da frente B; arquivo não alterado pela frente C"
+  },
+  "baselineSha256": "941ff369fcfacec545438c3045c575e2d705e9f04cf38defbd945b987b088692",
+  "comparacao": {
+    "baselineSha256": "941ff369fcfacec545438c3045c575e2d705e9f04cf38defbd945b987b088692",
+    "interesses": [
+      {
+        "id": "afirmacao_atual",
+        "esperado": [
+          "trens"
+        ],
+        "antes": [
+          "trens"
+        ],
+        "depois": [
+          "trens"
+        ],
+        "passou": true
+      },
+      {
+        "id": "hipotese_e_fato_na_mesma_fala",
+        "esperado": [
+          "trens"
+        ],
+        "antes": [
+          "dinossauros",
+          "trens"
+        ],
+        "depois": [
+          "trens"
+        ],
+        "passou": true
+      },
+      {
+        "id": "passado_e_agora",
+        "esperado": [
+          "trens"
+        ],
+        "antes": [
+          "dinossauros",
+          "trens"
+        ],
+        "depois": [
+          "trens"
+        ],
+        "passou": true
+      },
+      {
+        "id": "retirada_nao_apaga_novidade",
+        "esperado": [
+          "trens"
+        ],
+        "antes": [],
+        "depois": [
+          "trens"
+        ],
+        "passou": true
+      },
+      {
+        "id": "pergunta_nao_e_interesse",
+        "esperado": [],
+        "antes": [
+          "dinossauros"
+        ],
+        "depois": [],
+        "passou": true
+      },
+      {
+        "id": "negacao_direta",
+        "esperado": [],
+        "antes": [
+          "dinossauros"
+        ],
+        "depois": [],
+        "passou": true
+      },
+      {
+        "id": "sugestao_de_terceiro",
+        "esperado": [],
+        "antes": [
+          "dinossauros"
+        ],
+        "depois": [],
+        "passou": true
+      },
+      {
+        "id": "relato_contextual_positivo",
+        "esperado": [
+          "dinossauros"
+        ],
+        "antes": [
+          "dinossauros"
+        ],
+        "depois": [
+          "dinossauros"
+        ],
+        "passou": true
+      }
+    ],
+    "feedback": [
+      {
+        "id": "nao_testou",
+        "esperado": "nao_testou",
+        "antes": null,
+        "depois": "nao_testou",
+        "passou": true
+      },
+      {
+        "id": "fala_da_ayla_nao_e_tentativa",
+        "esperado": "nao_testou",
+        "antes": "funcionou",
+        "depois": "nao_testou",
+        "passou": true
+      },
+      {
+        "id": "pergunta_nao_e_resultado",
+        "esperado": null,
+        "antes": "funcionou",
+        "depois": null,
+        "passou": true
+      },
+      {
+        "id": "positivo_com_tentativa",
+        "esperado": "funcionou",
+        "antes": "funcionou",
+        "depois": "funcionou",
+        "passou": true
+      },
+      {
+        "id": "negativo_direto",
+        "esperado": "nao_funcionou",
+        "antes": "nao_funcionou",
+        "depois": "nao_funcionou",
+        "passou": true
+      },
+      {
+        "id": "recusa_nao_e_resultado",
+        "esperado": null,
+        "antes": null,
+        "depois": null,
+        "passou": true
+      },
+      {
+        "id": "negar_mudanca_preserva_sucesso",
+        "esperado": "funcionou",
+        "antes": "funcionou",
+        "depois": "funcionou",
+        "passou": true
+      }
+    ],
+    "total": 15,
+    "passados": 15
+  },
+  "regressao": {
+    "total": 580,
+    "passados": 580,
+    "falhas": 0
+  },
+  "fontes": [
+    {
+      "path": "apps/web/src/lib/ayla/memoria-temporal.ts",
+      "sha256": "3189fbcd39722d13d99f7da49a9db016af16cf273cc99b75e226457c0a323a7c",
+      "rastreado": true
+    },
+    {
+      "path": "apps/web/src/lib/ayla/rotina-feedback.ts",
+      "sha256": "3432fa7dab8cbacfba096e186bbd61900f90a8f71db045dde64dd9115300f2e8",
+      "rastreado": true
+    },
+    {
+      "path": "apps/web/src/lib/ayla/rotina-guiada.ts",
+      "sha256": "1f2ddfc155ef414c49926008f5fdd7149c84966be442469517df4fb9c6543e91",
+      "rastreado": true
+    },
+    {
+      "path": "apps/web/src/lib/ayla/memoria-temporal.test.ts",
+      "sha256": "98f4c6845a3707486abe54a1fd6007332793daa56672894a77b27e706fa577e6",
+      "rastreado": true
+    },
+    {
+      "path": "apps/web/src/lib/ayla/rotina-feedback.test.ts",
+      "sha256": "b27800baf4beb2bef6c61c606aaa273d79de930e654e4ea6ad2c87016dbdfe60",
+      "rastreado": true
+    },
+    {
+      "path": "apps/web/src/lib/ayla/transicoes-temporais.test.ts",
+      "sha256": "5234d56950a968bfa2cbd2c37737789c29608dc1e9c99397ff937035d42ba43d",
+      "rastreado": true
+    },
+    {
+      "path": "apps/web/src/lib/ayla/rotina-feedback-escrita.test.ts",
+      "sha256": "10e77835fe3b8452672c1569d29d12d7ca545ea569c12633033577b84f2f52ad",
+      "rastreado": false
+    }
+  ],
+  "diffSha256": "5776258c72a6d18e8c8a6cf83a794a635896ecc7e94a0a09568aa34c8a736e4b",
+  "limite": "O patch inclui somente arquivos rastreados; o teste novo tem hash/caminho separado no manifesto. Typecheck/lint são registrados no relatório da execução."
+}

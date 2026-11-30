@@ -1,6 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { membroCampoStorage } from "@/lib/kolo-vivo/campos";
-import { parsearSubcampos, serializarSubcampos, subcamposDe } from "@/lib/kolo-vivo/subcampos";
+import { parsearSubcampos, serializarSubcampos, subcamposDe, joinItens, splitItens } from "@/lib/kolo-vivo/subcampos";
 
 /**
  * QUEM ESCREVE O PERFIL VIVO — PEND-194 Fase 2.
@@ -207,7 +207,10 @@ export function planejarEscritaDeFatos(
         // `ehBaldeDeSobra` usa para medir. As duas contas têm de concordar.
         const destino = f.subcampo ?? ultimo;
         if (destino === ultimo) noBalde++;
-        valores[destino] = f.texto;
+        const definicao = subs.find(s => s.key === destino)!;
+        valores[destino] = definicao.lista && f.operacao === "adicionar"
+          ? joinItens([...splitItens(valores[destino] ?? ""), ...splitItens(f.texto)])
+          : f.texto;
         if (!tocados.includes(destino)) tocados.push(destino);
       }
 

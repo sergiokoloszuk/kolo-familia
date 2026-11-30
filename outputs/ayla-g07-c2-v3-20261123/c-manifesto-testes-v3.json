@@ -1,0 +1,114 @@
+{
+  "criadoEm": "2026-11-23T19:02:26.608Z",
+  "escopo": "Somente5arquivos de testes; nenhum funcional alterado por C",
+  "arquivos": [
+    {
+      "path": "apps/web/src/lib/ayla/contexto-genero.test.ts",
+      "antesSha256": "c7edcd00069ce7cc19deb02158b32395d11e6c0b30a9f67501ac67b390566d49",
+      "depoisSha256": "4807fd8d4df4ec70d3d37a0f25d120e30ef8d57e9e70f9fdaecd640430478afb"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/experimental-onboarding.test.ts",
+      "antesSha256": "185c22e6d0a7be0d79a7f9362321fd7eabb9d3c72d118cb95f1fdb6df94af333",
+      "depoisSha256": "0c86bf5e7c9b36c7cd7d3711d171e2539b6ba3b84587e2cdb4c60a460b347327"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/identidade-no-modelo.test.ts",
+      "antesSha256": "f5b27e1dee5fe3db595e779704b4fafbe5d545dfaf4dbadb4431a9d4c4d7a545",
+      "depoisSha256": "4f9a40c36ffcca02bdb6fc99de9d04880489d150e10807fb14591ae8fae1f3f2"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/perfil-marcos.test.ts",
+      "antesSha256": "ac85449b4a5ef91def7389fe8d7942c7f0889297bb6b82f8c3b0c5e16f3f9f2b",
+      "depoisSha256": "83d22077d98938f898c7d17ce57689bf1cca661a81c5008e98cfa043fe2da552"
+    },
+    {
+      "path": "apps/web/src/lib/ayla/memoria-continuidade-caminho-real.test.ts",
+      "antesSha256": "9c8b3a8d1c63acd06397a47e76cbcc6368af0b6c3211b7ae04b8b884926c0daa",
+      "depoisSha256": "3d47b2c2a2e0a317b2eb8bf5563eaa1151590d26b8d2b46828630956fa8fb1d5"
+    }
+  ],
+  "diffs": [
+    {
+      "path": "c-diff-contexto-genero.test.ts.patch",
+      "sha256": "f7edca60582d18b9c373dba23509e328a776c63d7074dc01585bf2c9669a840e"
+    },
+    {
+      "path": "c-diff-experimental-onboarding.test.ts.patch",
+      "sha256": "964697ecf2581cbb2e01abbe65ca4325179d793198d163cfd57f90b262e7ab35"
+    },
+    {
+      "path": "c-diff-identidade-no-modelo.test.ts.patch",
+      "sha256": "d45a2a0368594e76a11710283d7b7df54e3bbcc3ed91afb182b33b10b03a008e"
+    },
+    {
+      "path": "c-diff-perfil-marcos.test.ts.patch",
+      "sha256": "2d8ef6644d4007942cc7c79fc89a61dcbf574fdbc534d24a6c0c9b2206243007"
+    },
+    {
+      "path": "c-diff-memoria-continuidade-caminho-real.test.ts.patch",
+      "sha256": "dab46815f78e3b1eaf2179ef2135fb5c0e45776a69b7df882bbb5238cb18a3a6"
+    }
+  ],
+  "snapshotV2": {
+    "path": "c-testes-v2-antes.json",
+    "sha256": "55ff3713e806f587d98c4f9a22cc04f27c7fb47f1e219e60949bf532742a411e"
+  },
+  "amplaV2Preservada": {
+    "path": "outputs/ayla-g07-c2-v2-20261123/regressao.json",
+    "sha256": "c07b0a5f67d366cdb0a566e151246bd2a84fa142a87987739662f8ee3a97cdee"
+  },
+  "testes": [
+    {
+      "nome": "c-memoria-cred-ficticia-antes.json",
+      "sha256": "1483ecc513c1aac49f018fb5fe53eae6ac79a509105c7f307ae939f4bc01c90e",
+      "total": 4,
+      "passaram": 0,
+      "falharam": 1,
+      "ignorados": 3,
+      "continuidade": [
+        {
+          "caso": "M02: aprender e usar no turno seguinte adiciona a novidade à criança certa e a releitura envia os dois gostos ao modelo",
+          "status": "failed",
+          "ms": 30011.6575
+        }
+      ]
+    },
+    {
+      "nome": "c-cinco-testes-depois.json",
+      "sha256": "c1a01b5f3899b1f3b8e9aad69d8fe1f8016569316364f3951f5682addd729dea",
+      "total": 60,
+      "passaram": 60,
+      "falharam": 0,
+      "ignorados": 0,
+      "continuidade": [
+        {
+          "caso": "M02: aprender e usar no turno seguinte adiciona a novidade à criança certa e a releitura envia os dois gostos ao modelo",
+          "status": "passed",
+          "ms": 20076.752199999995
+        }
+      ]
+    }
+  ],
+  "verificacoes": {
+    "lint5Saida": 0,
+    "typescriptSaida": 0,
+    "diffCheckSaida": 0
+  },
+  "garantiaFixture": "createServiceRoleClient usa o mesmo BancoMemoria; contador fetch deve ser0 em cada caso; sem elevar timeout30s nem mockarwriter/debounce.",
+  "extras": [
+    {
+      "path": "docs/analises/AYLA-G02-C2-TESTES-C-V3-2026-11-23.md",
+      "sha256": "5114f4ebfe0265a309e2ab519671a0a285fadf24d2719d33b0fac1b9da9a5990"
+    },
+    {
+      "path": "scripts/bancada/ayla-referencias/g02-c2-c-testes-v3-manifesto.mjs",
+      "sha256": "184beb366b72659bbf8a97a77cdbf9c99ef72241493c9d64e83e02a5ff2173bf"
+    }
+  ],
+  "veredito": "PASSOU COM RESSALVAS nos60específicos. Não substitui ampla/buildV3 nem liberaA/B/produção.",
+  "limites": [
+    "Sem rede/modelo/banco real nesta prova.",
+    "Gates e PEND centrais não encerrados por C."
+  ]
+}
