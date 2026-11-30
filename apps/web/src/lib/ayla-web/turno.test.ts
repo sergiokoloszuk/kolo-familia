@@ -32,4 +32,19 @@ describe("estado derivado somente do histórico, sem memória nova", () => {
   ])("negação ou incerteza não fecha risco: %s", fala => {
     expect(riscoPersistidoWeb([{ papel: "user", conteudo: "Agora ele desmaiou." }], fala).aberto).toBe(true);
   });
+  it.each(["Agora ele não respira.","Quero me matar."])("esclarecimento explícito de não atualidade permite rotina após %s e persiste no cansaço", risco => {
+    const h = [{papel:"user",conteudo:risco},
+      {papel:"assistant",conteudo:"Ligue 192 (SAMU) agora."},
+      {papel:"user",conteudo:"Isso não está acontecendo agora. Quando se frustra, bate a cabeça; às vezes se morde. Quero ajuda para a rotina."}];
+    expect(riscoPersistidoWeb(h).aberto).toBe(false);
+    expect(riscoPersistidoWeb(h,"Estou esgotada hoje, sem energia. Quero uma ajuda simples com a rotina dele.").aberto).toBe(false);
+    expect(riscoPersistidoWeb(h,"Agora ele não respira.")).toMatchObject({aberto:true,servico:"192"});
+    expect(riscoPersistidoWeb(h,"Isso não está acontecendo agora. Mas agora ele desmaiou.")).toMatchObject({aberto:true,servico:"192"});
+  });
+  it.each(["Obrigada.","Já liguei.","Quero ajuda para a rotina.",
+    "Quando se frustra, bate a cabeça; às vezes se morde.",
+    "Isso não está acontecendo agora?", "Não sei se isso não está acontecendo agora.",
+    "Ele ainda não está seguro.","Talvez isso não esteja acontecendo agora."])("risco não fecha por assunto, padrão isolado ou esclarecimento incerto: %s", fala=>{
+    expect(riscoPersistidoWeb([{papel:"user",conteudo:"Agora ele não respira."}],fala).aberto).toBe(true);
+  });
 });

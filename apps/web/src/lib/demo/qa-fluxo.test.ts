@@ -158,6 +158,11 @@ describe("demonstração candidata QA — fluxo real com dependências fictícia
     const s = await iniciar(); await api("mensagem", { token: s.token, texto });
     expect(m.bps.mock.calls[0][0].idade).toBe(esperado);
   });
+  it("envelope JSON cercado por Markdown vira resposta e botões, nunca código na tela", async () => {
+    m.modelo.mockResolvedValueOnce({ provider:"openai",model:"modelo-sintetico-qa",tokensIn:10,tokensOut:20,ms:2,texto:'```json\n'+JSON.stringify({resposta:"Em qual parte da rotina trava?",tipo:"investigacao",sugestoes:["Na saída","Na hora de dormir"]})+'\n```' });
+    const s=await iniciar();const r=await(await api("mensagem",{token:s.token,texto:"Quero ajuda com a rotina."})).json();
+    expect(r).toMatchObject({ok:true,persistido:true,resposta:"Em qual parte da rotina trava?",sugestoes:["Na saída","Na hora de dormir"]});
+  });
   it("três erros bloqueiam o código; 10 minutos expiram e 20 minutos encerram a conversa", async () => {
     const p = await (await api("codigo", { ...FIXTURES_DEMO_QA[0], aceite: true })).json(); const errado = p.codigoSimulado === "000000" ? "111111" : "000000";
     for (let i = 0; i < 3; i++) await api("confirmar", { demoId: p.demoId, codigo: errado });

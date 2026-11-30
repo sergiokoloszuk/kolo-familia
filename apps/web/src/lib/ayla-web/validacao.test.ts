@@ -36,3 +36,5 @@ describe("sinais específicos da bancada, não avaliação automática das cinco
     expect(propostaEquivalenteWeb(anterior, "Dê um aviso de 5 minutos antes de encerrar a brincadeira.")).toBe(true);
   });
 });
+
+ it("causa afirmada dentro de JSON cercado também reprova",()=>{ expect(violacaoRespostaWeb("```json\n"+JSON.stringify({resposta:"Ele aprendeu que basta chorar para ganhar."})+"\n```",false)).toBe("causa_afirmada_sem_hipotese"); });

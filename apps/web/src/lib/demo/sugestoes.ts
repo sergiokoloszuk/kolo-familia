@@ -1,3 +1,5 @@
+import { normalizarEnvelopeJsonWeb } from "@/lib/ayla-web/validacao";
+
 export const formatoTurnoDemo = {
   type: "json_schema",
   json_schema: {
@@ -17,7 +19,7 @@ export const formatoTurnoDemo = {
 };
 
 export function lerTurnoDemo(texto: string): { resposta: string; sugestoes: string[] } {
-  const bruto = texto.trim();
+  const bruto = normalizarEnvelopeJsonWeb(texto);
   if (!bruto) throw new Error("resposta vazia do modelo");
   // Respostas em texto livre continuam legíveis quando o transporte não devolve o envelope.
   if (!bruto.startsWith("{")) return { resposta: bruto, sugestoes: [] };

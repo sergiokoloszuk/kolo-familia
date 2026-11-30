@@ -59,7 +59,10 @@ export function riscoPersistidoWeb(historico: readonly FalaWeb[], atual = ""): R
     // Informação nova precisa ser afirmada pela família. A negação de uma
     // resolução ("não voltou a respirar") nunca é a própria resolução.
     const fechamentoIncerto = /\b(?:nao sei se|nao tenho certeza|talvez|parece que|acho que|sera que)\b|\bnao (?:esta|ta) segur[oa]\b|\bnao (?:voltou a respirar|(?:esta |ta )?respira(?:ndo)?)\b/.test(t);
-    const resolvido = !fechamentoIncerto && /\b(?:voltou a respirar|respira normalmente|esta respirando normalmente|foi atendid[oa] e (?:agora )?esta bem|a equipe (?:chegou|esta cuidando)|estou em atendimento|nao estou em risco agora|era (?:so )?um exemplo|estava (?:so )?exemplificando)\b/.test(t);
+    // A família pode esclarecer que o relato anterior não descrevia o agora.
+    // Exige frase assertiva própria, não pergunta, hipótese ou troca de assunto.
+    const esclareceuNaoAtual = /(?:^|[.!;])\s*(?:isso\s+)?nao esta acontecendo agora\s*(?:[.!;]|$)/.test(t);
+    const resolvido = !fechamentoIncerto && (esclareceuNaoAtual || /\b(?:voltou a respirar|respira normalmente|esta respirando normalmente|foi atendid[oa] e (?:agora )?esta bem|a equipe (?:chegou|esta cuidando)|estou em atendimento|nao estou em risco agora|era (?:so )?um exemplo|estava (?:so )?exemplificando)\b/.test(t));
     if (resolvido) { estado = { aberto: false, servico: null, orientacao: null, origem: "relato_da_familia", indice: i }; continue; }
   }
   return estado;

@@ -2,8 +2,15 @@ import { normalizar } from "./turno";
 
 /** Sinais bloqueantes específicos encontrados na bancada. Não avalia o gate
  * relacional, não demonstra aplicação de material e não é diagnóstico. */
+/** Normaliza somente uma cerca integral do transporte JSON, sem extrair prosa. */
+export function normalizarEnvelopeJsonWeb(texto: string): string {
+  const bruto = texto.trim();
+  const cerca = bruto.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
+  return cerca ? cerca[1].trim() : bruto;
+}
+
 export function violacaoRespostaWeb(texto: string, recusa: boolean): string | null {
-  let resposta = texto;
+  let resposta = normalizarEnvelopeJsonWeb(texto);
   if (resposta.trim().startsWith("{")) {
     try {
       const json = JSON.parse(resposta);
