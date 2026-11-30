@@ -11750,8 +11750,17 @@ STATUS: **BLOQUEADO** · Aberta em: 2026-11-30
   (`npx next build --webpack`, exit 0). A ausência dos arquivos de Atribuição
   quebraria o build da branch de Admin; não explica o failure de `887a0c22`,
   que não importa esses arquivos.
+- **30/11/2026, esta branch:** o commit `0f01d258` também ficou `failure`.
+  O status passou de "Vercel is deploying your app" (12:25:07Z) para
+  failure às 12:25:41Z, deployment `dpl_EkCWmTEvpRWDUgyRRKkEkm5xxoSp`.
+  Cerca de 34 segundos. O `next build --webpack` local, com os
+  placeholders do CI, levou mais de um minuto e saiu 0. O intervalo curto
+  não prova a causa; mostra que o painel encerrou antes de um build
+  webpack completo como o daqui.
 - **Bloqueio:** alguém com acesso ao projeto `kolo-familia-web` precisa ler
-  o log desse deployment. Esta ficha não afirma a causa.
+  o log desse deployment. Esta ficha não afirma a causa. Não há token
+  `VERCEL_TOKEN` nesta sessão, e a API de deployments do GitHub não
+  devolveu linha para esta branch.
 - **Critério de conclusão:** o erro do log está registrado, e um Preview de
   branch que não é `main` fica Ready. Não promover a produção daqui.
 
