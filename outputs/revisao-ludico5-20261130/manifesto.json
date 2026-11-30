@@ -1,0 +1,13 @@
+{
+  "original_sha256": "ee0338a5feac8cee15832f6fa65a36355f7b08dd64ed1c3275877c709ad658e6",
+  "prompt_sha256": "627a2a3a0632cace84cb0e8fa448c2ca5bd50f781558ac964e1d9db76b4cf94e",
+  "telas_e_estados": 62,
+  "estado": "PREVIA_VISUAL_LOCAL_SEM_INTEGRACAO_FUNCIONAL",
+  "arquivos": {
+    "original-recebido.html": "ee0338a5feac8cee15832f6fa65a36355f7b08dd64ed1c3275877c709ad658e6",
+    "original-comparacao.html": "5612775080f721f900e29b52608b127cacb29021db891ca15b8cabf930ad44cd",
+    "corrigido-visual.html": "8b200b80b75f07b2572b11cf19ea5ffffed3ceb5aadc79ba2e5db0eeb32af2c3",
+    "telas.json": "76e7dc53293d9cebb319ab23cef9b4432046c855979f7335449ec46a18d251d7",
+    "correcoes.json": "e26ce457dba0b26d31a396434eb34593c50a53d0d18cbae64e7f59ea2559e060"
+  }
+}

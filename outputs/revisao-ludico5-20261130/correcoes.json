@@ -1,0 +1,82 @@
+[
+  {
+    "correcao": "Histórico de esperas inicialmente vazio",
+    "antes": "hist:{3:[0,0],5:[0,0]}",
+    "depois": "hist:{}"
+  },
+  {
+    "correcao": "Relógio real por padrão",
+    "antes": "speed:'fast'",
+    "depois": "speed:'real'"
+  },
+  {
+    "correcao": "Resultado observado sem afirmar prontidão",
+    "antes": "A Manu está pronta para mais tempo",
+    "depois": "Quer experimentar outro tempo?"
+  },
+  {
+    "correcao": "Duração sem critério automático de capacidade",
+    "antes": "[10,'Quando já espera bem'],[15,'Depois do 10']",
+    "depois": "[10,'Se fizer sentido'],[15,'Se fizer sentido']"
+  },
+  {
+    "correcao": "Experimento reversível e escolhido pela família",
+    "antes": "Comece com até 5 minutos, brincando, numa hora tranquila. Quando ela já esperar o bichinho terminar, passe para 10 e depois 15. Ir direto para um tempo longo pode frustrar vocês duas.",
+    "depois": "Escolha um tempo que caiba na situação de vocês. Aumentar é uma experiência opcional. Vocês podem manter o tempo ou voltar ao anterior."
+  },
+  {
+    "correcao": "Voltar ao tempo anterior num toque",
+    "antes": "if(a==='t3up'){const T=st.t3;T.dur=T.sugg;T.sugg=null;st.toast=`Pronto: o cronômetro agora começa com ${T.dur} minutos.`;return render(1)}",
+    "depois": "if(a==='t3up'){const T=st.t3;T.previousDur=T.dur;T.dur=T.sugg;T.sugg=null;st.toast=`Experimento desta prévia: ${T.dur} minutos. O tempo anterior continua disponível.`;return render(1)}\n if(a==='reviewundo'){const T=st.t3;T.dur=T.previousDur;T.previousDur=null;T.acc=0;T.run=false;return render(1)}"
+  },
+  {
+    "correcao": "Botão explícito para concluir a escolha de personagem",
+    "antes": "if(w===2&&false)btn='';",
+    "depois": "if(w===2)btn=`<button class=\"btn yl bigb wnext\" data-act=\"rwconfirm\">${r.me?'✦ Criar a rotina':'Próximo: escolher tema'}</button>`;"
+  },
+  {
+    "correcao": "Seleção de personagem separada da confirmação, somente na simulação visual",
+    "antes": "if(a==='rwme'){r.me=+t.dataset.v;if(r.me){r.gen=true;render(1);setTimeout(()=>{r.gen=false;r.cur=0;r.done=false;r.mode='use';r.w=0;go('r3')},1600);return}r.w=3;return render(1)}",
+    "depois": "if(a==='rwme'){r.me=+t.dataset.v;return render(1)}\n if(a==='rwconfirm'){if(r.me){r.cur=0;r.done=false;r.mode='use';r.w=0;return go('r3')}r.w=3;return render(1)}"
+  },
+  {
+    "correcao": "Atalho do Kit abre lagarta, cinco minutos, no cronômetro ativo",
+    "antes": "if(a==='kettm'){Object.assign(st.tm,{theme:1,dur:300,left:300,next:'',end:false});return go('tm')}",
+    "depois": "if(a==='kettm'){Object.assign(st.t3,{th:'butter',dur:5,acc:0,run:false,endShown:false});return go('tm')}"
+  },
+  {
+    "correcao": "Kit sem alegação de habilidade e sem abrir a história do zoológico",
+    "antes": "<button class=\"kb\" data-go=\"h4\"><div class=\"kp\">${im('r3')}</div><b>Mini-história</b><small>“A Manu sabe esperar”</small></button>",
+    "depois": "<button class=\"kb\" data-act=\"reviewwaitstory\"><div class=\"kp\">${im('r3')}</div><b>Mini-história</b><small>Uma história sobre esperar</small></button>"
+  },
+  {
+    "correcao": "Destino de história pertinente com estado incompleto declarado",
+    "antes": "function h4(){const h=st.h,p=h.pg,P=STORY[p];",
+    "depois": "function h4(){const h=st.h,p=h.pg,P=STORY[p];\n if(h.waiting)return bar()+head('KIT DE ESPERA','Uma história sobre esperar','A história pertinente ainda precisa ser conectada ao gerador real.',null,0,['ke','Kit de espera'])+`<main><div class=\"wrap\"><div class=\"card\"><h2>História da espera</h2><p>Esta prévia mostra o destino correto. O conteúdo da história ainda está pendente de integração. A história do zoológico não ocupa este lugar.</p><button class=\"btn\" data-go=\"ke\">Voltar ao Kit</button></div></div></main>`;"
+  },
+  {
+    "correcao": "Roteamento do novo atalho da história no Kit",
+    "antes": "if(a==='grp'){st.grp=t.dataset.v;return go('grp')}",
+    "depois": "if(a==='reviewwaitstory'){st.h.waiting=true;return go('h4')}\n if(a==='grp'){st.grp=t.dataset.v;return go('grp')}"
+  },
+  {
+    "correcao": "Leitura do desenho somente pelo relato, imagem presente e aviso visível",
+    "antes": "function d3(){const d=st.d,said=d.ans.trim()||'pato com roupa preferida na lagoa encantada';\n return bar()+head('ENTENDER UM DESENHO','O pato <em>na lagoa encantada</em>','12/06 · Manu · contexto: estava ansiosa para passear',DST,2,['dl','Desenhos da Manu'])+`<main><div class=\"wrap split\"><div>\n <div class=\"one\"><small>Em uma frase</small>A Manu transformou o desenho numa cena de movimento e magia: um pato com a roupa preferida, numa lagoa encantada. O mundo dela aparece aqui, e é por ele que a conversa pode seguir.</div>\n <details open><summary>💛 A partir do que a Manu contou</summary><p>Ela olhou para o próprio desenho e trouxe uma história inteira: “${esc(said)}”. Nomeou o personagem, o lugar e um detalhe afetivo, a roupa preferida. A leitura começa e termina nela.</p></details>\n <details><summary>👀 O que observamos no desenho</summary><ul><li>Cores quentes dominam: laranja e amarelo, com azul embaixo.</li><li>Linhas amplas e curvas, que se enrolam no centro e se abrem para os lados.</li><li>Na parte de baixo, linhas azuis onduladas, como água em movimento.</li><li>No topo, uma escrita separada do desenho.</li></ul></details>\n <details><summary>⭐ O que parece importante para a Manu</summary><ul><li>A roupa preferida: escolha e identidade podem estar em evidência agora.</li><li>A lagoa encantada: um mundo imaginativo, que parece seguro para ela.</li><li>Ela estava ansiosa para passear e criou uma cena de movimento. Vale observar, sem concluir.</li></ul></details>\n <details><summary>💬 Próximas perguntas</summary><ul><li>Que roupa é essa que o pato está usando?</li><li>Por que a lagoa é encantada?</li><li>Quem mais mora nessa lagoa?</li></ul></details>\n <details><summary>🌱 Para acompanhar</summary><p>Se o pato, a lagoa ou a roupa preferida voltarem nos próximos desenhos, especialmente em dias de muita expectativa.</p></details>\n <p class=\"note\">É uma leitura observacional, para ajudar a perguntar e acompanhar. Não é diagnóstico e não substitui profissionais de saúde.</p>\n </div><div class=\"aside\">${im('d1')}<div class=\"card\" style=\"margin-top:14px;background:var(--pur2);border-color:var(--pur3)\"><h3>Continuar a história do pato</h3><p style=\"margin:0 0 12px;font-size:15px\">A Kolo transforma o que a Manu contou numa história ilustrada, com o personagem dela.</p><button class=\"btn\" style=\"width:100%\" data-act=\"d2h\">Criar história</button></div></div></div></main>\n <div class=\"foot\"><div class=\"fin\"><button class=\"btn bk\" data-go=\"d2\">← Voltar</button><span class=\"sp\"></span><button class=\"btn gh\" data-go=\"dl\">Ver todos os desenhos</button></div></div>`}\n",
+    "depois": "function d3(){const d=st.d,said=d.ans.trim();\n return bar()+head('ENTENDER UM DESENHO','O que a Manu <em>contou</em>','A partir das palavras ou da comunicação da criança.',DST,2,['dl','Desenhos da Manu'])+`<main><div class=\"wrap split\"><div>\n <div class=\"one\"><small>Relato da criança</small>${said?`“${esc(said)}”`:'A criança ainda não contou. O espaço continua aberto para ouvi-la.'}</div>\n ${said?`<details open><summary>💛 A partir do que ela contou</summary><p>Você registrou: “${esc(said)}”. Podemos continuar a conversa a partir dessas palavras, respeitando o significado que ela der.</p></details><details><summary>💬 Para continuar a conversa</summary><p>“Você quer me mostrar mais alguma coisa?” Ela pode responder com palavras, gestos ou os recursos de comunicação que já usa.</p></details>`:'<p class=\"note\">Não vamos completar a história por ela nem interpretar suas emoções, identidade ou segurança a partir do desenho.</p>'}\n <p class=\"note review-drawing-notice\">Esta conversa não é diagnóstico e não substitui profissionais de saúde.</p>\n </div><div class=\"aside\">${im('d1')}<p class=\"note\">O desenho permanece junto da conversa.</p></div></div></main>\n <div class=\"foot\"><div class=\"fin\"><button class=\"btn bk\" data-go=\"d2\">← Voltar</button><span class=\"sp\"></span><button class=\"btn gh\" data-go=\"dl\">Ver todos os desenhos</button></div></div>`}\n"
+  },
+  {
+    "correcao": "Aplicação do invólucro roxo existente às telas ainda creme",
+    "antes": "const V={rw,av:avw,cur,hub,grp,r1,r2,r3,rl,h1,h2,h3,h4,d1,d2,d3,dl,tm:tm3,pd,cd,ke,cm,ac:ac3,co:co3,br,mv,lm};",
+    "depois": "Object.assign(WRAP,{cm:'Cartões para pedir e escolher',br:'Brincadeiras',r1:'Nova rotina',r2:'Nova rotina',r3:'Usar a rotina',rl:'Suas rotinas',dl:'Desenhos'});if(st.s==='ac'&&st.ac.tab===1)WRAP.ac='Como ela está?';if(st.s==='co'&&!st.c3.res)WRAP.co='Colorir';\n const V={rw,av:avw,cur,hub,grp,r1,r2,r3,rl,h1,h2,h3,h4,d1,d2,d3,dl,tm:tm3,pd,cd,ke,cm,ac:ac3,co:co3,br,mv,lm};"
+  },
+  {
+    "correcao": "Aplicação das correções de revisão depois da renderização",
+    "antes": "window.scrollTo(0,y);side();mountAll()}",
+    "depois": "window.scrollTo(0,y);side();mountAll();reviewCorrections()}"
+  },
+  {
+    "correcao": "Pausa de um minuto usa sessenta segundos",
+    "antes": "st.mv.left=10;render(1);tick=setInterval",
+    "depois": "st.mv.left=60;render(1);tick=setInterval"
+  }
+]

@@ -1,0 +1,604 @@
+[
+  {
+    "id": "hub",
+    "title": "Entrada",
+    "group": "Início",
+    "route": "hub",
+    "patch": {}
+  },
+  {
+    "id": "grp",
+    "title": "Grupo: esperar ou trocar",
+    "group": "Início",
+    "route": "grp",
+    "patch": {
+      "grp": "espera"
+    }
+  },
+  {
+    "id": "pd",
+    "title": "Primeiro, depois",
+    "group": "Preparar",
+    "route": "pd",
+    "patch": {}
+  },
+  {
+    "id": "cd",
+    "title": "Quantos sonos faltam",
+    "group": "Preparar",
+    "route": "cd",
+    "patch": {}
+  },
+  {
+    "id": "cur",
+    "title": "Curadoria (equipe)",
+    "group": "Interno",
+    "route": "cur",
+    "patch": {}
+  },
+  {
+    "id": "tm",
+    "title": "Cronômetros",
+    "group": "Esperar",
+    "route": "tm",
+    "patch": {}
+  },
+  {
+    "id": "ke",
+    "title": "Kit de espera",
+    "group": "Esperar",
+    "route": "ke",
+    "patch": {}
+  },
+  {
+    "id": "cm",
+    "title": "Cartões para pedir e escolher",
+    "group": "Comunicar",
+    "route": "cm",
+    "patch": {}
+  },
+  {
+    "id": "ac",
+    "title": "Respirar juntas",
+    "group": "Acalmar",
+    "route": "ac",
+    "patch": {}
+  },
+  {
+    "id": "ac1",
+    "title": "Como estou?",
+    "group": "Acalmar",
+    "route": "ac1",
+    "patch": {}
+  },
+  {
+    "id": "co",
+    "title": "Colorir e imprimir",
+    "group": "Criar e brincar",
+    "route": "co",
+    "patch": {}
+  },
+  {
+    "id": "br",
+    "title": "Brincadeiras",
+    "group": "Criar e brincar",
+    "route": "br",
+    "patch": {}
+  },
+  {
+    "id": "mv",
+    "title": "Pausas de movimento",
+    "group": "Criar e brincar",
+    "route": "mv",
+    "patch": {}
+  },
+  {
+    "id": "lm",
+    "title": "Livro de memórias",
+    "group": "Criar e brincar",
+    "route": "lm",
+    "patch": {}
+  },
+  {
+    "id": "r1",
+    "title": "Rotina · 1 O que vai acontecer",
+    "group": "Rotina visual",
+    "route": "r1",
+    "patch": {}
+  },
+  {
+    "id": "r2",
+    "title": "Rotina · 2 Como vai ficar",
+    "group": "Rotina visual",
+    "route": "r2",
+    "patch": {}
+  },
+  {
+    "id": "r3",
+    "title": "Rotina · 3 Usar com a Manu",
+    "group": "Rotina visual",
+    "route": "r3",
+    "patch": {}
+  },
+  {
+    "id": "rl",
+    "title": "Rotinas guardadas",
+    "group": "Rotina visual",
+    "route": "rl",
+    "patch": {}
+  },
+  {
+    "id": "h1",
+    "title": "História · 1 Sobre o quê",
+    "group": "Histórias",
+    "route": "h1",
+    "patch": {}
+  },
+  {
+    "id": "h2",
+    "title": "História · 2 Para quê",
+    "group": "Histórias",
+    "route": "h2",
+    "patch": {}
+  },
+  {
+    "id": "h3",
+    "title": "História · 3 Quem vive e o visual",
+    "group": "Histórias",
+    "route": "h3",
+    "patch": {}
+  },
+  {
+    "id": "h4",
+    "title": "História · Ler juntas",
+    "group": "Histórias",
+    "route": "h4",
+    "patch": {}
+  },
+  {
+    "id": "d1",
+    "title": "Desenho · 1 Enviar",
+    "group": "O que o desenho conta",
+    "route": "d1",
+    "patch": {}
+  },
+  {
+    "id": "d2",
+    "title": "Desenho · 2 Ouvir a Manu",
+    "group": "O que o desenho conta",
+    "route": "d2",
+    "patch": {}
+  },
+  {
+    "id": "d3",
+    "title": "Desenho · 3 A leitura",
+    "group": "O que o desenho conta",
+    "route": "d3",
+    "patch": {}
+  },
+  {
+    "id": "dl",
+    "title": "Desenhos da Manu",
+    "group": "O que o desenho conta",
+    "route": "dl",
+    "patch": {}
+  },
+  {
+    "id": "grupo-acalmar",
+    "title": "Grupo · Acalmar",
+    "group": "Entrada",
+    "route": "grp",
+    "patch": {
+      "grp": "acalmar"
+    }
+  },
+  {
+    "id": "grupo-organizar",
+    "title": "Grupo · Organizar o dia",
+    "group": "Entrada",
+    "route": "grp",
+    "patch": {
+      "grp": "organizar"
+    }
+  },
+  {
+    "id": "grupo-brincar",
+    "title": "Grupo · Brincar e criar",
+    "group": "Entrada",
+    "route": "grp",
+    "patch": {
+      "grp": "brincar"
+    }
+  },
+  {
+    "id": "grupo-comunicar",
+    "title": "Grupo · Comunicar",
+    "group": "Entrada",
+    "route": "grp",
+    "patch": {
+      "grp": "comunicar"
+    }
+  },
+  {
+    "id": "rotina-passo-0",
+    "title": "Nova rotina · Escolher a rotina",
+    "group": "Nova rotina",
+    "route": "rw",
+    "patch": {
+      "r": {
+        "w": 0,
+        "me": 1
+      }
+    }
+  },
+  {
+    "id": "rotina-passo-1",
+    "title": "Nova rotina · Editar passos",
+    "group": "Nova rotina",
+    "route": "rw",
+    "patch": {
+      "r": {
+        "w": 1,
+        "me": 1
+      }
+    }
+  },
+  {
+    "id": "rotina-passo-2",
+    "title": "Nova rotina · Quem aparece",
+    "group": "Nova rotina",
+    "route": "rw",
+    "patch": {
+      "r": {
+        "w": 2,
+        "me": 1
+      }
+    }
+  },
+  {
+    "id": "rotina-passo-3",
+    "title": "Nova rotina · Tema",
+    "group": "Nova rotina",
+    "route": "rw",
+    "patch": {
+      "r": {
+        "w": 3,
+        "me": 0
+      }
+    }
+  },
+  {
+    "id": "avatar-galeria",
+    "title": "Personagem · galeria",
+    "group": "Personagem",
+    "route": "av",
+    "patch": {
+      "avw": {
+        "mode": "home"
+      }
+    }
+  },
+  {
+    "id": "avatar-origem",
+    "title": "Personagem · origem",
+    "group": "Personagem",
+    "route": "av",
+    "patch": {
+      "avw": {
+        "mode": "new",
+        "s": 0
+      }
+    }
+  },
+  {
+    "id": "avatar-estilo",
+    "title": "Personagem · estilo",
+    "group": "Personagem",
+    "route": "av",
+    "patch": {
+      "avw": {
+        "mode": "new",
+        "s": 1,
+        "src": "desc",
+        "sty": 0
+      }
+    }
+  },
+  {
+    "id": "avatar-descricao",
+    "title": "Personagem · conferir descrição",
+    "group": "Personagem",
+    "route": "av",
+    "patch": {
+      "avw": {
+        "mode": "new",
+        "s": 2,
+        "src": "desc",
+        "sty": 0
+      }
+    }
+  },
+  {
+    "id": "avatar-foto",
+    "title": "Personagem · foto",
+    "group": "Personagem",
+    "route": "av",
+    "patch": {
+      "avw": {
+        "mode": "new",
+        "s": 2,
+        "src": "foto",
+        "sty": 0
+      }
+    }
+  },
+  {
+    "id": "avatar-pronto",
+    "title": "Personagem · resultado visual",
+    "group": "Personagem",
+    "route": "av",
+    "patch": {
+      "avw": {
+        "mode": "new",
+        "s": 3,
+        "src": "desc",
+        "sty": 0
+      }
+    }
+  },
+  {
+    "id": "avatar-roupa",
+    "title": "Personagem · escolher ocasião",
+    "group": "Personagem",
+    "route": "av",
+    "patch": {
+      "avw": {
+        "mode": "wear",
+        "s": 0,
+        "occ": 0
+      }
+    }
+  },
+  {
+    "id": "avatar-vestido",
+    "title": "Personagem · roupa",
+    "group": "Personagem",
+    "route": "av",
+    "patch": {
+      "avw": {
+        "mode": "wear",
+        "s": 1,
+        "occ": 0
+      }
+    }
+  },
+  {
+    "id": "timer-frog",
+    "title": "Cronômetro · Sapinho",
+    "group": "Cronômetros",
+    "route": "tm",
+    "patch": {
+      "t3": {
+        "th": "frog"
+      }
+    }
+  },
+  {
+    "id": "timer-hippo",
+    "title": "Cronômetro · Hipopótamo",
+    "group": "Cronômetros",
+    "route": "tm",
+    "patch": {
+      "t3": {
+        "th": "hippo"
+      }
+    }
+  },
+  {
+    "id": "timer-butter",
+    "title": "Cronômetro · Lagarta e borboleta",
+    "group": "Cronômetros",
+    "route": "tm",
+    "patch": {
+      "t3": {
+        "th": "butter"
+      }
+    }
+  },
+  {
+    "id": "timer-nest",
+    "title": "Cronômetro · Ovo do ninho",
+    "group": "Cronômetros",
+    "route": "tm",
+    "patch": {
+      "t3": {
+        "th": "nest"
+      }
+    }
+  },
+  {
+    "id": "timer-turtle",
+    "title": "Cronômetro · Tartaruguinhas",
+    "group": "Cronômetros",
+    "route": "tm",
+    "patch": {
+      "t3": {
+        "th": "turtle"
+      }
+    }
+  },
+  {
+    "id": "timer-kal",
+    "title": "Cronômetro · Caleidoscópio",
+    "group": "Cronômetros",
+    "route": "tm",
+    "patch": {
+      "t3": {
+        "th": "kal"
+      }
+    }
+  },
+  {
+    "id": "timer-garden",
+    "title": "Cronômetro · Jardim",
+    "group": "Cronômetros",
+    "route": "tm",
+    "patch": {
+      "t3": {
+        "th": "garden"
+      }
+    }
+  },
+  {
+    "id": "timer-elev",
+    "title": "Cronômetro · Elevador",
+    "group": "Cronômetros",
+    "route": "tm",
+    "patch": {
+      "t3": {
+        "th": "elev"
+      }
+    }
+  },
+  {
+    "id": "timer-ajustes",
+    "title": "Cronômetro · ajustes",
+    "group": "Cronômetros",
+    "route": "tm",
+    "patch": {
+      "t3": {
+        "adj": true
+      }
+    }
+  },
+  {
+    "id": "timer-resultado",
+    "title": "Cronômetro · como foi",
+    "group": "Cronômetros",
+    "route": "tm",
+    "patch": {
+      "t3": {
+        "endShown": true
+      }
+    }
+  },
+  {
+    "id": "timer-experimento",
+    "title": "Cronômetro · experimento opcional",
+    "group": "Cronômetros",
+    "route": "tm",
+    "patch": {
+      "t3": {
+        "hist": {
+          "5": [
+            0,
+            0,
+            0
+          ]
+        },
+        "sugg": 10
+      }
+    }
+  },
+  {
+    "id": "pedir-escolher",
+    "title": "Cartões · escolher entre dois",
+    "group": "Comunicação",
+    "route": "cm",
+    "patch": {
+      "cm": {
+        "tab": 1
+      }
+    }
+  },
+  {
+    "id": "desenho-relato",
+    "title": "Desenho · com relato fictício",
+    "group": "Desenho",
+    "route": "d3",
+    "patch": {
+      "d": {
+        "up": true,
+        "ans": "pato com roupa preferida na lagoa encantada"
+      }
+    }
+  },
+  {
+    "id": "desenho-vazio",
+    "title": "Desenho · sem relato",
+    "group": "Desenho",
+    "route": "d3",
+    "patch": {
+      "d": {
+        "up": true,
+        "ans": ""
+      }
+    }
+  },
+  {
+    "id": "kit-historia",
+    "title": "Kit · destino da história",
+    "group": "Kit",
+    "route": "h4",
+    "patch": {
+      "h": {
+        "waiting": true
+      }
+    }
+  },
+  {
+    "id": "respirar-0",
+    "title": "Respirar · Flor",
+    "group": "Respirar",
+    "route": "ac",
+    "patch": {
+      "b3": {
+        "mode": 0
+      }
+    }
+  },
+  {
+    "id": "respirar-1",
+    "title": "Respirar · Vela",
+    "group": "Respirar",
+    "route": "ac",
+    "patch": {
+      "b3": {
+        "mode": 1
+      }
+    }
+  },
+  {
+    "id": "respirar-2",
+    "title": "Respirar · Dente-de-leão",
+    "group": "Respirar",
+    "route": "ac",
+    "patch": {
+      "b3": {
+        "mode": 2
+      }
+    }
+  },
+  {
+    "id": "respirar-3",
+    "title": "Respirar · Dinossauro",
+    "group": "Respirar",
+    "route": "ac",
+    "patch": {
+      "b3": {
+        "mode": 3
+      }
+    }
+  },
+  {
+    "id": "respirar-4",
+    "title": "Respirar · Catavento",
+    "group": "Respirar",
+    "route": "ac",
+    "patch": {
+      "b3": {
+        "mode": 4
+      }
+    }
+  }
+]

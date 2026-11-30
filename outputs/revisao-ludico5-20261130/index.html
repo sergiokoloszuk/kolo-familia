@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Lúdico5 · comparação para revisão</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f0f6;color:#241332;font:14px/1.5 system-ui,sans-serif}button,select{font:inherit;min-height:44px;border:1px solid #d6cedd;border-radius:9px;padding:9px 12px;background:#fff;color:inherit;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #c393ed;outline-offset:2px}button[aria-pressed=true]{background:#532387;color:white;border-color:#532387}.top{padding:18px 22px;background:#fff;border-bottom:1px solid #dfd7e5}h1{font-size:21px;font-weight:600;margin:0 0 6px}p{margin:0}.note{color:#625569;max-width:1000px}.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:16px}.controls label{display:flex;align-items:center;gap:8px}select{max-width:min(450px,100%)}.spacer{flex:1}.screen-note{margin-top:12px;font-size:13px;color:#5a4a66}.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px}.pane{min-width:0}.pane h2{margin:0;font-size:16px}.pane-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.pane-head a{color:#542189;font-size:13px}.stage{position:relative;width:100%;height:760px;overflow:hidden;border:1px solid #ddd5e3;background:#fff;border-radius:10px}.stage iframe{position:absolute;left:0;top:0;border:0;transform-origin:top left;background:#faf6ef}.compare.single{grid-template-columns:minmax(0,1fr)}[hidden]{display:none!important}.legend{background:#fff;padding:20px 22px;margin:0 16px 16px;border:1px solid #ddd5e3;border-radius:12px}.legend h2{font-size:18px;margin:0 0 10px}.legend summary{cursor:pointer;min-height:44px;font-weight:600}.legend ul{padding-left:21px;margin:12px 0}.legend li{margin:8px 0}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:12px}th,td{padding:10px 8px;text-align:left;border-bottom:1px solid #e8e1ed;vertical-align:top;font-size:13px}th{font-weight:600}.missing{color:#9b302b}.partial{color:#755009}.pending-box{padding:12px 14px;background:#fff2d9;border-radius:9px;margin-top:12px}.counter{font-size:12px;color:#74677b}.button-group{display:flex;gap:6px;flex-wrap:wrap}@media(max-width:700px){.top{padding:16px}.compare{grid-template-columns:1fr}.stage{height:720px}.pane-head{flex-wrap:wrap}.controls label{width:100%;display:block}.controls select{width:100%;max-width:100%;margin-top:5px}.spacer{display:none}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>O Lúdico aprovado, tela por tela</h1>
+  <p class="note">Esquerda com o protótipo recebido. Direita com as correções visuais propostas sobre o mesmo arquivo. Ambas são simulações locais com exemplos fictícios. A versão da direita ainda precisa ser integrada aos serviços reais do aplicativo.</p>
+  <div class="controls">
+    <label>Tela ou estado <select id="screen" aria-label="Tela ou estado"></select></label>
+    <div class="button-group"><button id="previous" aria-label="Tela anterior">←</button><button id="next" aria-label="Próxima tela">→</button></div>
+    <span id="counter" class="counter"></span><span class="spacer"></span>
+    <div class="button-group" aria-label="Tamanho da tela"><button data-size="1280" aria-pressed="true">Desktop</button><button data-size="390" aria-pressed="false">Celular</button></div>
+    <div class="button-group" aria-label="Modo de comparação"><button data-focus="both" aria-pressed="true">Lado a lado</button><button data-focus="original" aria-pressed="false">Ampliar original</button><button data-focus="candidate" aria-pressed="false">Ampliar corrigida</button></div>
+  </div>
+  <p id="screen-note" class="screen-note" aria-live="polite">Carregando as telas do arquivo recebido…</p>
+</header>
+<main>
+  <div id="compare" class="compare">
+    <section class="pane" id="original-pane"><div class="pane-head"><h2>Protótipo aprovado</h2><a href="original-comparacao.html" target="_blank" rel="noopener">Abrir em outra aba ↗</a></div><div class="stage"><iframe id="original-frame" src="original-comparacao.html" title="Protótipo original do Claude"></iframe></div></section>
+    <section class="pane" id="candidate-pane"><div class="pane-head"><h2>Prévia visual com correções</h2><a href="corrigido-visual.html" target="_blank" rel="noopener">Abrir em outra aba ↗</a></div><div class="stage"><iframe id="candidate-frame" src="corrigido-visual.html" title="Prévia visual corrigida, ainda sem integração real"></iframe></div></section>
+  </div>
+  <section class="legend">
+    <h2>O que esta comparação permite aprovar</h2>
+    <p>Visual, navegação da simulação, ilustrações e textos. Salvamento, IA, fotografias, exclusão e continuidade entre canais dependem da implementação e dos testes de cada módulo.</p>
+    <div class="pending-box"><b>Atividades ainda sem fluxo dedicado no app</b><p>Primeiro e depois, Kit de espera, Respirar juntas, Como ela está, Contar os dias, Cartões para pedir e escolher, Colorir, Brincadeiras, Pausas de movimento e Livro de memórias.</p></div>
+    <details open><summary>Estado de cada atividade no código publicado</summary><div class="table-wrap"><table><thead><tr><th>Atividade do original</th><th>Estado no app</th><th>O que ainda precisa chegar</th></tr></thead><tbody id="inventory"></tbody></table></div></details>
+    <details><summary>Correções demonstradas nesta prévia</summary><ul><li>Histórico de espera começa vazio e o relógio começa em tempo real.</li><li>Resultado de espera não declara prontidão. A mudança de duração é opcional e reversível.</li><li>Escolher personagem não gera automaticamente. Existe um botão explícito para confirmar a rotina.</li><li>O Kit abre lagarta/borboleta com cinco minutos. O destino da história declara a integração que falta, sem reutilizar a história do zoológico.</li><li>Desenho sem relato fica sem interpretação. A imagem acompanha as etapas e o aviso de não diagnóstico fica visível.</li><li>A tela de pedir e escolher traz o aviso sobre CAA.</li><li>As telas que estavam em creme recebem o invólucro roxo que o próprio protótipo já usa.</li><li>Controles de protótipo ficam fora da prévia da tela familiar. O seletor desta página continua disponível para a revisão interna.</li><li>A pausa de um minuto usa sessenta segundos. Os botões passam a ter alvo mínimo de 44 px.</li></ul></details>
+    <p class="counter">O original tem 15 atividades distintas. Rotina r1 e o novo fluxo rw são a mesma atividade. Entrada e integração completam os 17 módulos do plano anterior. Sons e Meditação, pedidos em outro momento, não são telas deste HTML.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const frames=[document.getElementById('original-frame'),document.getElementById('candidate-frame')];
+  const compare=document.getElementById('compare');
+  let cases=[];
+  let screenIndex=0;
+  let viewport=1280;
+  let focus='both';
+  const inventory=[
+    ['Rotina em cartões','Fluxo existente','Aplicar o assistente e o visual do original, com os contratos de salvamento e concorrência já existentes.'],
+    ['Personagem','Fluxo existente','Aplicar o fluxo aprovado de criação/roupa e comprovar consentimento e descarte da foto.'],
+    ['Cronômetro com bichinhos','Parcial','As oito cenas animadas do original e o registro real dos resultados ainda faltam na ferramenta atual.'],
+    ['Primeiro e depois','Falta fluxo dedicado','Conectar dois cartões e a continuidade ao desafio.'],
+    ['Kit de espera','Falta fluxo dedicado','Compor ferramentas, preservar parâmetros e retornar ao Kit/Plano.'],
+    ['Respirar juntas','Falta fluxo dedicado','Cinco cenas, modos de participação e recusa. Meditação textual não substitui essa interação.'],
+    ['Como ela está?','Falta fluxo dedicado','Autoexpressão e observação do adulto com origens distintas, sem rótulos.'],
+    ['Contar os dias','Falta fluxo dedicado','Evento e data reais, contagem e retomada.'],
+    ['Colorir','Falta fluxo dedicado','Contorno, áreas pintáveis, desfazer, impressão e salvamento confirmado.'],
+    ['Histórias','Fluxo existente','Aplicar as etapas e o visual aprovado e conectar a história certa ao Kit.'],
+    ['Brincadeiras','Falta fluxo dedicado','Catálogo visual e cenas usando repertório revisado. Orientação textual existente é só parte do apoio.'],
+    ['Pausas de movimento','Falta fluxo dedicado','Seleção e sessão com um minuto real, opção de parar e retorno.'],
+    ['Livro de memórias','Falta fluxo dedicado','Fotos escolhidas, fatos confirmados, consentimento, armazenamento e exclusão.'],
+    ['Entender um desenho','Fluxo existente','Aplicar a leitura sem inferências e comprovar retenção e exclusão da foto.'],
+    ['Cartões para pedir e escolher','Falta fluxo dedicado','Vocabulário, escolhas e recusa, CAA visível, guardar e reabrir.']
+  ];
+  const tbody=document.getElementById('inventory');
+  for(const values of inventory){const row=document.createElement('tr');values.forEach((value,index)=>{const cell=document.createElement('td');cell.textContent=value;if(index===1)cell.className=value.startsWith('Falta')?'missing':'partial';row.append(cell)});tbody.append(row)}
+  function resize(){
+    for(const frame of frames){if(frame.closest('.pane').hidden)continue;const stage=frame.parentElement;const scale=Math.min(1,stage.clientWidth/viewport);const logicalHeight=viewport===390?844:900;frame.style.width=viewport+'px';frame.style.height=logicalHeight+'px';frame.style.transform=`scale(${scale})`;stage.style.height=Math.ceil(logicalHeight*scale)+'px'}
+  }
+  function show(){
+    if(!cases.length)return;const chosen=cases[screenIndex];
+    for(const frame of frames){if(frame.contentWindow?.__reviewLudico)frame.contentWindow.__reviewLudico.show(chosen)}
+    document.getElementById('screen').value=chosen.id;
+    document.getElementById('counter').textContent=`${screenIndex+1} de ${cases.length}`;
+    document.getElementById('screen-note').textContent=chosen.group==='Interno'?'Tela exclusiva da equipe, sem oferta no menu da família.':chosen.id==='kit-historia'?'A história pertinente ainda está pendente de integração. A prévia declara essa falta no destino correto.':chosen.id==='timer-experimento'?'Cenário fictício preparado para comparar a linguagem após três resultados. O histórico inicial normal permanece vazio.':'As duas páginas estão no mesmo estado de comparação. As ações dentro de cada uma são locais e independentes.';
+    resize();
+  }
+  frames.forEach(frame=>frame.addEventListener('load',show));
+  document.getElementById('screen').addEventListener('change',event=>{screenIndex=cases.findIndex(c=>c.id===event.target.value);show()});
+  document.getElementById('previous').addEventListener('click',()=>{screenIndex=(screenIndex-1+cases.length)%cases.length;show()});
+  document.getElementById('next').addEventListener('click',()=>{screenIndex=(screenIndex+1)%cases.length;show()});
+  document.querySelectorAll('[data-size]').forEach(button=>button.addEventListener('click',()=>{viewport=Number(button.dataset.size);document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));resize()}));
+  document.querySelectorAll('[data-focus]').forEach(button=>button.addEventListener('click',()=>{focus=button.dataset.focus;document.getElementById('original-pane').hidden=focus==='candidate';document.getElementById('candidate-pane').hidden=focus==='original';compare.classList.toggle('single',focus!=='both');document.querySelectorAll('[data-focus]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));resize()}));
+  new ResizeObserver(resize).observe(compare);
+  fetch('telas.json').then(response=>{if(!response.ok)throw Error('Inventário de telas indisponível');return response.json()}).then(data=>{cases=data;const select=document.getElementById('screen');for(const c of cases){const option=document.createElement('option');option.value=c.id;option.textContent=c.group+' · '+c.title;select.append(option)}show()}).catch(error=>{document.getElementById('screen-note').textContent=error.message});
+})();
+</script>
+</body>
+</html>
