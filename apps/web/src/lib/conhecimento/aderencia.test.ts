@@ -39,6 +39,21 @@ describe("termos do relato", () => {
     expect(termosDoRelato("   ")).toEqual([]);
     expect(termosDoRelato("ele não")).toEqual([]);
   });
+
+  it("3b. relato de tela não transforma 'acabou' em permanência nem cortesia em tema", () => {
+    const termos = termosDoRelato(
+      "Quando desligamos o desenho ele se joga no chão e chora muito. Fico repetindo que acabou mas parece piorar. Como posso ajudar?",
+    );
+    expect(termos).not.toContain("acabou");
+    expect(termos).not.toContain("parece");
+    expect(termos).not.toContain("posso");
+    expect(termos).not.toContain("ajudar");
+    const mercado = bp("mercado", "No primeiro teste no mercado, mude só o ambiente antes de concluir desatenção", {
+      quando_usar: "Quando a dificuldade aparece em ambiente com muito som, luz, movimento ou pessoas e há pista sensorial.",
+      tags: ["mercado", "ambiente_cheio", "barulho", "luz", "movimento"],
+    });
+    expect(pontuarItem(mercado, termos).pontos).toBeLessThan(PISO_ADERENCIA);
+  });
 });
 
 describe("não é caça-palavra", () => {

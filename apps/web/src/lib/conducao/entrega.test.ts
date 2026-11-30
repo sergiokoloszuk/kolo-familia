@@ -264,6 +264,13 @@ describe("formas de entrega", () => {
     expect(wa).toMatch(/escolha UM e entregue bem/);
   });
 
+  it("convida a detalhar por áudio só quando isso muda a orientação, depois de ajudar", () => {
+    const nucleo = nucleoConducao();
+    expect(nucleo).toMatch(/Ajude primeiro\. Se detalhes ainda faltarem/);
+    expect(nucleo).toMatch(/pode contar por áudio, se for mais fácil/);
+    expect(nucleo).toMatch(/depois de ouvir, oriente sem nova bateria/);
+  });
+
   it("um tipo de ajuda só = texto corrido, sem título nenhum", () => {
     // A válvula de escape virou a regra: título só quando separa naturezas
     // diferentes. "Na dúvida, prosa" é a instrução, não a exceção.

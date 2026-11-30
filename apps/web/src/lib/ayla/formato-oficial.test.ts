@@ -2,8 +2,10 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { itensDoSystem } from "./__harness/system-array";
+import { paraWhatsApp } from "./apresentacao";
 import {
   FORMATO_WHATSAPP,
+  ETAPAS_EMOCIONAIS,
   darRespiroVisual,
   formasDeEntrega,
   pedeEntregaEstruturada,
@@ -62,6 +64,18 @@ describe("respiro visual determinístico", () => {
     const comDoutora = mario.replace("Antes", "Converse com a Dra. Ana. Antes");
     expect(darRespiroVisual(comDoutora, "orientacao")).toContain("Dra. Ana.");
     expect(darRespiroVisual(comDoutora, "orientacao")).not.toContain("Dra.\n\nAna");
+  });
+
+  it("não parte frase pronta nem destaque no meio", () => {
+    const comFala =
+      'Hoje experimente dizer **“Eu fico aqui. Você pode fazer uma pausa.”** com voz baixa. ' +
+      'Depois observe se ele consegue voltar à atividade sem pressão. A mudança pode ser pequena, mas já ajuda a decidir o próximo passo. ' +
+      'Não é preciso transformar essa tentativa em uma cobrança; vocês podem ajustar o ritmo conforme ele mostrar que está pronto.';
+    const saiu = darRespiroVisual(comFala, "orientacao");
+    expect(saiu).toContain('**“Eu fico aqui. Você pode fazer uma pausa.”**');
+    expect(saiu).not.toContain('Eu fico aqui.\n\nVocê');
+    expect(saiu).toContain('baixa.\n\nDepois');
+    expect(paraWhatsApp(saiu)).toContain('*“Eu fico aqui. Você pode fazer uma pausa.”*');
   });
 });
 const PROMPT_WEB = readFileSync(resolve(__dirname, "../ia/prompt.ts"), "utf8");
@@ -274,6 +288,24 @@ describe("F · NADA do Core do Legacy veio junto", () => {
 
 // ─────────────────────────────────────────────────────────────────────────────
 describe("G · custo — zero chamada nova", () => {
+  it("separa ajuda no pico de aprendizado posterior, sem cobrar fala para atender", () => {
+    expect(ETAPAS_EMOCIONAIS).toMatch(/primeiro ajude a atravessar o momento/);
+    expect(ETAPAS_EMOCIONAIS).toMatch(/só depois, quando estiverem tranquilos/);
+    expect(ETAPAS_EMOCIONAIS).toMatch(/sem exigir repetição para atender/);
+    expect(ETAPAS_EMOCIONAIS).toMatch(/não sugira "mais um" nem outra rodada/);
+    expect(ETAPAS_EMOCIONAIS).toMatch(/voltar com o resultado e continue dali/);
+    expect(ETAPAS_EMOCIONAIS).toMatch(/Não transforme isto em três blocos obrigatórios/);
+    expect(ETAPAS_EMOCIONAIS).not.toContain("contato visual");
+    expect(FORMATO_WHATSAPP).not.toContain("ETAPAS_EMOCIONAIS");
+    expect(EXPERIMENTAL).toMatch(/skillsDoTurno\.includes\("emocional"\) \? \[ETAPAS_EMOCIONAIS\]/);
+  });
+
+  it("só explicita ausência de interesses quando o Perfil da criança em foco não os registra", () => {
+    expect(EXPERIMENTAL).toMatch(/emFoco\.length === 1 && interessesAtuais\(perfis\[0\] \?\? null\)\.length === 0/);
+    expect(EXPERIMENTAL).toMatch(/ctxTurno\.interessesDesconhecidos/);
+    expect(EXPERIMENTAL).toMatch(/não nomeie brinquedos ou temas específicos como se os conhecesse/);
+  });
+
   it("17. o formato é prompt, não chamada: nenhum `await` novo foi introduzido", () => {
     const src = semComentarios(EXPERIMENTAL);
     const bloco = src.slice(src.indexOf("const entrega = pedeEntregaEstruturada"), src.indexOf("const { bloco,"));

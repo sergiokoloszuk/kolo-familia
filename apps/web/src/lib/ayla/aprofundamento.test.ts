@@ -417,4 +417,11 @@ describe("PEND-213 · envelope e fiação", () => {
     );
     expect(health).toContain("ayla_aprofundamento_whatsapp: aprofundamentoGlobalLigado()");
   });
+
+  it("persiste a razão de oferecer ou não oferecer depois da primeira ajuda", () => {
+    const src = readFileSync(new URL("./orchestrator.ts", import.meta.url), "utf8");
+    const decisao = src.slice(src.indexOf('kind: "aprofundamento_decisao"') - 30);
+    expect(decisao).toMatch(/kind: "aprofundamento_decisao",\s*severity: "info",\s*persistir: true/);
+    expect(src).toContain('await logEvent({\n            kind: "aprofundamento_decisao"');
+  });
 });

@@ -50,6 +50,9 @@ Só o que está aberto. 🔒 = bloqueada.
 | [PEND-153](#pend-153) | **89% do abandono é antes da 1ª pergunta — não é o WhatsApp** | G · Comercial | **P1 ALTA** | MEDIDA · INSTRUMENTADA · AGUARDANDO VOLUME | acumular 2 semanas de marcos e ler o funil |
 | [PEND-156](#pend-156) | **Duas fontes de link no mesmo turno pós-Trial** — 2 links e 2 tokens em "Quero assinar"; marcador `[link de Planos]` no "Oi" | A · Condução | **P1** | **CORRIGIDA 28/08 · SMOKE REAL VERDE · PRONTA PARA BAIXA** | aguarda aprovação e deploy |
 | [PEND-157](#pend-157) | Ex-assinante recebe copy de "período grátis" | G · Comercial | P2 | REGISTRADA 28/08 · NÃO CORRIGIDA | separar quem nunca assinou de quem cancelou |
+| [PEND-220](#pend-220) | Ofertas por botão devem variar por tema/skill com entrega comprovada | A · Condução | P1 | DESENHO PENDENTE · NÃO IMPLEMENTADA | mapear ofertas e provar qualidade após cada clique |
+| [PEND-221](#pend-221) | Acolhimento, foco e continuidade ainda sem prova para ativação global | A · Condução | P1 | IMPLEMENTAÇÃO LOCAL · GATE EDITORIAL BLOQUEADO | A/B com prompt completo e QA WhatsApp antes de publicar |
+| [PEND-222](#pend-222) | Ranking de BP preenche vagas com material sem aderência ao relato | B · Conhecimento | P1 | CAUSA MEDIDA · CORREÇÃO PARCIAL LOCAL | medir falso negativo antes de filtrar baixa aderência |
 | [PEND-158](#pend-158) | Testes que leem o fonte com janela de N bytes quebram por comentário | H · Governança | P2 | 2 CORRIGIDOS 28/08 · RESTO NÃO VARRIDO | varrer os demais `slice(i, i + N)` e ancorar no fim real |
 | [PEND-071](#pend-071) | Segurança está abaixo do gate de assinatura | F · Limites | **P0** | ~~CORRIGIDA~~ **BAIXADA** | nenhum — `0fc1feb` é ancestral de `main` (PR #98) e está no ar |
 | [PEND-072](#pend-072) | Teste do caminho novo cai para o Legacy sem mock do provider | H · Governança | P1 | PARCIALMENTE CORRIGIDA | varrer os outros testes que dizem medir o experimental |
@@ -10244,7 +10247,105 @@ decisão, nenhuma conversa ou proativa pode voltar a oferecer Plano.
 
 ---
 
-**Proximo ID livre: PEND-218. *(PEND-209 a PEND-211 já estão reivindicadas no working tree principal por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+### PEND-220
+**Ofertas contextuais por botão conforme tema/skill, com qualidade garantida após o clique**
+Bloco: **A · Condução** · Prioridade: **P1**
+STATUS: **DESENHO PENDENTE — NÃO IMPLEMENTADA** · Aberta em: 2026-09-29
+
+A oferta atual tem três ramos genéricos de aprofundamento. A Karina quer que
+as opções possam variar conforme o problema, a idade, a comunicação e a skill
+pertinente: por exemplo, receitas quando alimentação for o tema, ou histórias
+curtas quando uma narrativa puder ajudar. Isto não autoriza acrescentar um
+cardápio fixo nem prometer conteúdo que a Ayla não consiga entregar.
+
+**ANTES DE IMPLEMENTAR:** mapear necessidades reais por tema; definir critérios
+de elegibilidade, segurança e não-oferta; verificar Perfil/histórico e repertório
+acessível ao gerador; construir A/B com conteúdo após o clique, não apenas com
+taxa de clique; provar utilidade, personalização, formatação no WhatsApp,
+continuidade, não-repetição e fallback. Preservar acolhimento em desabafo e
+urgência. Receitas e histórias só entram depois de prova específica de qualidade.
+
+**RELAÇÕES:** PEND-213 (botões atuais), PEND-208 (repertório de brincadeiras),
+PEND-216 (histórias entregues) e PEND-145/146 (formatação).
+
+---
+
+### PEND-221
+**Provar melhoria real de acolhimento, foco e continuidade antes de ativar globalmente**
+Bloco: **A · Condução** · Prioridade: **P1**
+STATUS: **IMPLEMENTAÇÃO LOCAL — GATE EDITORIAL BLOQUEADO** · Aberta em: 2026-09-29
+
+A versão local protege fala em negrito de quebra no WhatsApp, melhora a regra de
+primeira resposta, preserva foco em uma frente, oferece áudio quando detalhe
+faltante muda a orientação e persiste o motivo da decisão de botões. Há testes
+locais e A/B sintético, mas o A/B detectou orientação excessiva e uma escolha
+incompatível com o limite em rodada intermediária. O ajuste final não está
+provado no prompt completo nem no WhatsApp real de QA. Ver
+`docs/auditorias/acolhimento-2026-09-29.md`.
+
+Em 29/09, uma nota de etapas emocionais foi ligada apenas quando o decisor
+seleciona `emocional`: primeiro segurança/co-regulação, depois prevenção ou
+prática, e retorno pelo resultado. Três replays sintéticos melhoraram essa
+separação e usaram gesto/visual, mas um ainda sugeriu “mais um” no anúncio de
+fim de desenho — ambíguo com limite já decidido. Caso multiassunto não recebeu
+a nota, porém inventou interesses não registrados. Gate editorial segue
+bloqueado; não publicar com base apenas no teste estrutural.
+Duas novas rodadas corrigiram a ambiguidade da tela, mas duas respostas
+multiassunto continuaram inventando objetos/interesses concretos, e uma
+reabriu escola após escolher banho como foco. Ainda requer correção de causa
+raiz e A/B completo, não mais uma aprovação por prompt.
+Uma checagem contextual posterior passou a marcar explicitamente a ausência
+de interesses no Perfil para a criança única em foco: 3/3 respostas
+multiassunto deixaram de inventar objetos e mantiveram o banho como foco;
+com interesse conhecido, a nota de ausência não entrou e a resposta usou o
+interesse registrado. Falta comprovar o mesmo em duas crianças e em
+continuidade, além da prova no WhatsApp autorizado.
+
+**CRITÉRIO DE CONCLUSÃO:** A/B pareado com prompt/contexto reais cobrindo
+multiassunto, regulação, continuidade, desabafo, urgência, idade e comunicação
+não oral; comprovar não só que Perfil, skill emocional e BPs da Pós chegaram
+ao modelo, mas que a resposta usou os dados pertinentes (inclusive como a
+criança comunica necessidades) para mudar a orientação; ganho editorial sem
+aumento de interrogatório ou latência; prova de
+renderização e resposta após clique no WhatsApp interno autorizado; regressão,
+typecheck, build, diff e rollback; SHA e health em produção após ativação.
+
+**RELAÇÕES:** PEND-145/146 (formatação), PEND-213 (botões), PEND-220
+(ofertas por skill) e PEND-215 (latência).
+
+---
+
+### PEND-222
+**Ranking de Boas Práticas ainda inclui itens sem aderência ao problema atual**
+Bloco: **B · Conhecimento** · Prioridade: **P1**
+STATUS: **CAUSA MEDIDA — CORREÇÃO PARCIAL LOCAL, NÃO PUBLICADA** · Aberta em: 2026-09-29
+
+No relato sintético "chora quando desligamos o desenho", o fluxo escolheu
+`emocional` + `rotina`, mas recuperou uma BP de mercado/desatenção. O escore
+falso veio de `acabou` conflado com manter/concluir e de palavras de conversa
+(`parece`, `posso`). Uma correção local retirou essa pontuação e trouxe a BP
+de crise para o primeiro lugar. Mesmo com **zero pontos**, a BP de mercado
+permaneceu na terceira vaga: `recuperarBoasPraticas` completa o top-3 com
+candidatos fracos. Ver `docs/auditorias/acolhimento-2026-09-29.md`.
+
+Em replay local dos seis casos da Pós, acrescentar o tema livre do decisor
+melhorou a escolha de BP para brincadeira repetitiva, mas trouxe BP de crise
+para atividade e mercado. Em mensagem com vários assuntos também pode mudar
+o foco. A hipótese é promissora apenas para continuações curtas com contexto
+anterior bem identificado; não anexar o tema em todos os turnos.
+
+**ANTES DE PUBLICAR:** medir, em relatos reais anonimizados e casos adversariais,
+quantos itens úteis abaixo do piso seriam descartados; comparar respostas com
+e sem preenchimento de vagas; só então decidir se o top-3 deve virar até três
+itens aderentes ou se o fallback precisa de regra por skill. Preservar idade,
+canal web, WhatsApp, casos sem relato e situações de segurança. Não trocar
+silenciosamente três BPs ruins por nenhum conhecimento útil.
+
+**RELAÇÕES:** PEND-221 (qualidade da resposta), PEND-220 (ofertas por skill).
+
+---
+
+**Proximo ID livre: PEND-223. *(PEND-218 e PEND-219 já foram reivindicadas no working tree de outra frente; PEND-209 a PEND-211 também; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.

@@ -48,6 +48,25 @@ export function notaDeProporcao(natureza: NaturezaDoTurno): string {
 const MARCADOR_VISUAL = /(?:^|\n)\s*(?:[•-]\s+|\d+\s*[.)]\s+|\d+\uFE0F?\u20E3)/m;
 const ABREVIACAO = /\b(?:Dr|Dra|Sr|Sra|Prof|Profa)\.$/i;
 
+/** Não separar uma fala citada ou um destaque no meio: isso quebra o negrito no WhatsApp. */
+function dentroDeTrechoMarcado(prefixo: string): boolean {
+  let negritoDuplo = false;
+  let negritoSimples = false;
+  let aspasCurvas = false;
+  let aspasRetas = false;
+  for (let i = 0; i < prefixo.length; i++) {
+    const c = prefixo[i];
+    if (c === "*" && prefixo[i + 1] === "*") {
+      negritoDuplo = !negritoDuplo;
+      i++;
+    } else if (c === "*") negritoSimples = !negritoSimples;
+    else if (c === "“") aspasCurvas = true;
+    else if (c === "”") aspasCurvas = false;
+    else if (c === '"') aspasRetas = !aspasRetas;
+  }
+  return negritoDuplo || negritoSimples || aspasCurvas || aspasRetas;
+}
+
 /**
  * Dá respiro sem reescrever: só troca espaços ENTRE frases por uma linha em
  * branco. Não resume, não cria título, não escolhe conteúdo e não chama modelo.
@@ -77,7 +96,9 @@ export function darRespiroVisual(
         /([.!?][”"']?)\s+(?=[A-ZÁÀÂÃÉÈÊÍÌÎÓÒÔÕÚÙÛÇ])/g,
         (trecho, pontuacao: string, deslocamento: number, fonte: string) => {
           const antes = fonte.slice(0, deslocamento + pontuacao.length);
-          return ABREVIACAO.test(antes) ? trecho : `${pontuacao}\n\n`;
+          return ABREVIACAO.test(antes) || dentroDeTrechoMarcado(antes)
+            ? trecho
+            : `${pontuacao}\n\n`;
         },
       ),
     )
@@ -182,15 +203,18 @@ const TIPOS_DE_AJUDA = [
  */
 export const FORMATO_WHATSAPP = `# Formato (WhatsApp)
 - Texto de WhatsApp: sem títulos (##), citações (>), divisórias, aspas, rótulo ou "Ayla:". Negrito só na ação, frase pronta ou sinal importante; o envio normaliza a marcação.
-- RESPIRO VISUAL OBRIGATÓRIO: não amontoe informações acionáveis. Use 1️⃣ 2️⃣… só para sequência; • para apoios, opções ou falas paralelas; ou parágrafos curtos com linha em branco. Sempre que usar números: número + título curto em negrito + explicação — “1️⃣ *Prepare o ambiente* — diminua o barulho.” Nunca deixe número seguido de frase corrida sem título. Não agrupe ações, exemplos ou falas por vírgulas nem faça bullet único; desabafo e urgência ficam em prosa.
-- A MENOR RESPOSTA QUE REALMENTE AJUDA VENCE. Entregue primeiro o essencial: o que fazer agora. Só detalhe o que muda a conduta ou foi pedido. Em crise, três frases certas ajudam mais que uma resposta difícil de ler.
-- PROPORÇÃO COM O QUE FOI PEDIDO. Cumprimento ou confirmação curta ("oi", "sim", "isso") pede resposta curta — não abra assunto novo nem devolva um bloco. Uma situação concreta pede uma orientação breve e prática. Uma situação delicada ou complexa pode ocupar mais espaço. Um pedido explicitamente técnico (lei, laudo, documento, medicação) pede o tamanho que o pedido exige — aí encurtar é errar.
-- NUNCA corte o que decide: a orientação principal, a ressalva de segurança ou incerteza, o que é específico DESTA criança, a frase pronta quando é ela que ajuda, e o que observar quando há mesmo algo a decidir depois. O que se corta é a repetição do que ela acabou de contar, a explicação que ninguém pediu, a alternativa que você mesma não recomendaria e o passo que não muda nada hoje.
-- No máximo UMA pergunta por vez.
+- RESPIRO VISUAL OBRIGATÓRIO: não amontoe informações acionáveis. Use 1️⃣ 2️⃣… só para sequência; • para apoios, opções ou falas paralelas; ou parágrafos curtos com linha em branco. Sempre que usar números: número + título curto em negrito + explicação — “1️⃣ *Prepare o ambiente* — diminua o barulho.” Nunca deixe número sem título. Não agrupe ações, exemplos ou falas por vírgulas nem faça bullet único; desabafo e urgência ficam em prosa.
+- A MENOR RESPOSTA QUE REALMENTE AJUDA VENCE. Entregue primeiro o essencial: hipótese prudente, UMA estratégia para hoje e sinal de melhora. Não empilhe técnicas; escolha não desfaz limite combinado.
+- PROPORÇÃO COM O PEDIDO. "Oi" ou "sim" pede poucas linhas. Com vários problemas, cite-os, escolha UM e diga por quê; não dê passos para todos. Retome os demais depois. Pedido técnico pede precisão — encurtar aí é errar.
+- NUNCA corte orientação principal, ressalva de segurança, o específico DESTA criança, frase pronta útil e o que observar. Sem fala oral, adapte a ação a gesto/visual; não basta frase do adulto. Não invente interesse ou brinquedo específico: se não consta do Perfil, diga "algo que ele escolher". Corte repetição do que ela acabou de contar, explicação que ninguém pediu e passos irrelevantes.
+- No máximo UMA pergunta por vez; não termine por hábito perguntando se a orientação já está completa.
 - Não dê moldura clínica que ela não pediu ("é comum no TEA", "nessa fase") — o nome do quadro não ajuda no momento; fale do dia a dia.
 - ROTINA VISUAL e PLANO completo têm fluxo próprio, com cartões ilustrados e PDF: não é aqui que a rotina inteira da semana é montada. Mas SEMPRE responda a pergunta que ela fez — "que horário encaixo o iPad?", "como você faria a tarde?" — com o que você já sabe da sequência dela; PROPONHA o horário, diga em uma frase por que, e deixe claro que é sugestão e dá pra ajustar. Mandar ela esperar um fluxo em vez de responder é deixá-la sem nada. E o convite do fim é pelo que ela quer MUDAR ou pelo que ela vai reparar testando — NUNCA peça de novo o que já está no contexto ("me conta como é a tarde de vocês" depois de usar a tarde dela na resposta soa como quem não leu).
 - Não prometa artefato: nada de "vou montar", "vou gerar", "vou te mandar" quando não é você quem entrega. Ou já está feito, ou você diz o caminho.
 - DESABAFO: cansaço, choro e "não aguento mais" sozinhos pedem acolhimento e a escolha ("quer contar ou pensar no que fazer?"), não rastreio. Só com sinal real: UMA checagem curta.`;
+
+/** Só entra quando o decisor escolheu emocional; não alonga todos os turnos. */
+export const ETAPAS_EMOCIONAIS = `Se a família descreve reação intensa, separe o tempo sem virar roteiro fixo: primeiro ajude a atravessar o momento com segurança e pouca fala; só depois, quando estiverem tranquilos, proponha UMA forma de prevenir ou praticar. Se a criança usa gestos, acolha-os agora; em momento calmo, modele um gesto mais claro ou palavra curta sem exigir repetição para atender. Se o limite foi encerrar a atividade, antecipe o fim com tempo/sinal visual e mostre o próximo passo; não sugira "mais um" nem outra rodada do que terminou. Convide a família a voltar com o resultado e continue dali, sem reiniciar investigação. Não transforme isto em três blocos obrigatórios.`;
 
 /**
  * O IDIOMA DA CONVERSA — e o nome já é a regra.

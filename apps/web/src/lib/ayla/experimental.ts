@@ -68,6 +68,7 @@ import {
 } from "./mini-investigacao";
 import {
   FORMATO_WHATSAPP,
+  ETAPAS_EMOCIONAIS,
   darRespiroVisual,
   formasDeEntrega,
   pedeEntregaEstruturada,
@@ -452,6 +453,8 @@ type ContextoDoTurno = {
    * que hoje alcança 3 famílias — a trava de uma criança vale desde 08/08.
    */
   idadeFoco: number | null;
+  /** Uma criança em foco, sem interesses registrados nas duas fontes do Perfil. */
+  interessesDesconhecidos: boolean;
   /**
    * ESTA CONVERSA JÁ PRODUZIU ALGUMA AJUDA? — 26/08/2026, rede de forma.
    *
@@ -826,6 +829,8 @@ async function montarContexto(
       emFoco.length === 1
         ? idadeAnos(lista.find((x) => x.id === emFoco[0]?.id)?.data_nascimento ?? null)
         : null,
+    interessesDesconhecidos:
+      emFoco.length === 1 && interessesAtuais(perfis[0] ?? null).length === 0,
     jaHouveOrientacao,
     msOndas: { onda1: msOnda1, foco: msFoco, onda3: msOnda3 },
   };
@@ -1217,6 +1222,10 @@ export async function responderExperimental(
     const formato = [
       FORMATO_WHATSAPP,
       proporcao,
+      ...(!posTrial && ctxTurno.interessesDesconhecidos
+        ? ["O Perfil não registra interesses desta criança. Ao dar escolhas, peça que usem objetos que ela já gosta e estão disponíveis; não nomeie brinquedos ou temas específicos como se os conhecesse."]
+        : []),
+      ...(!posTrial && skillsDoTurno.includes("emocional") ? [ETAPAS_EMOCIONAIS] : []),
       ...(entrega
         ? [
             formasDeEntrega({ canal: "whatsapp", tema: params.turnoClassificado?.tema }),

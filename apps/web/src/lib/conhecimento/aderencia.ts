@@ -60,7 +60,7 @@ const VAZIAS = new Set([
   "ele", "ela", "eles", "elas", "nao", "sim", "com", "sem", "por", "que",
   "the", "and", "filho", "filha", "crianca", "menino", "menina", "anos",
   "consegue", "fica", "faz", "fazer", "tem", "ter", "estar", "esta", "muita",
-  "acontece", "acaba", "outra", "outro", "algum", "alguma", "sobre", "pouco",
+  "acontece", "acaba", "acabou", "parece", "posso", "ajudar", "outra", "outro", "algum", "alguma", "sobre", "pouco",
 ]);
 
 export function normalizar(s: string): string {
@@ -127,7 +127,8 @@ const CONCEITOS: ReadonlyArray<readonly string[]> = [
   // Entrar na tarefa.
   ["comec", "inici", "arranc", "entrar", "partida"],
   // Permanecer nela.
-  ["mant", "sustent", "termin", "conclu", "acab", "finaliz"],
+  ["mant", "sustent", "permanec"],
+  ["termin", "conclu", "finaliz"],
   // Quem está do outro lado do conflito em casa.
   ["irma", "irmao", "irmaos", "irmas"],
   // Ler.

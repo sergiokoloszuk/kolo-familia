@@ -4463,9 +4463,10 @@ async function processInboundInterno(
             conviteConcorrente: Boolean(conviteTexto || houveNudge),
             ofertaRecente,
           });
-          void logEvent({
+          await logEvent({
             kind: "aprofundamento_decisao",
             severity: "info",
+            persistir: true,
             family_account_id: family.id,
             payload: {
               turno: rastro.turno,
