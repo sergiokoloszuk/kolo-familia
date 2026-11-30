@@ -48,6 +48,17 @@ export function notaDeProporcao(natureza: NaturezaDoTurno): string {
 const MARCADOR_VISUAL = /(?:^|\n)\s*(?:[•-]\s+|\d+\s*[.)]\s+|\d+\uFE0F?\u20E3)/m;
 const ABREVIACAO = /\b(?:Dr|Dra|Sr|Sra|Prof|Profa)\.$/i;
 
+/** Não separar no meio de uma fala literal que a família pode repetir. */
+function dentroDeAspasDuplas(texto: string, ate: number): boolean {
+  let aberta = false;
+  for (let i = 0; i < ate; i++) {
+    if (texto[i] === "“") aberta = true;
+    else if (texto[i] === "”") aberta = false;
+    else if (texto[i] === '"') aberta = !aberta;
+  }
+  return aberta;
+}
+
 /**
  * Dá respiro sem reescrever: só troca espaços ENTRE frases por uma linha em
  * branco. Não resume, não cria título, não escolhe conteúdo e não chama modelo.
@@ -77,7 +88,9 @@ export function darRespiroVisual(
         /([.!?][”"']?)\s+(?=[A-ZÁÀÂÃÉÈÊÍÌÎÓÒÔÕÚÙÛÇ])/g,
         (trecho, pontuacao: string, deslocamento: number, fonte: string) => {
           const antes = fonte.slice(0, deslocamento + pontuacao.length);
-          return ABREVIACAO.test(antes) ? trecho : `${pontuacao}\n\n`;
+          return ABREVIACAO.test(antes) || dentroDeAspasDuplas(fonte, deslocamento)
+            ? trecho
+            : `${pontuacao}\n\n`;
         },
       ),
     )

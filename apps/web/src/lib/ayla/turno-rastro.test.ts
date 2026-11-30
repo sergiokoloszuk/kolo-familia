@@ -60,6 +60,26 @@ describe("o rastro cobre todas as saídas do turno", () => {
     }
   });
 
+  it("a oferta interativa de objetivo também mede a primeira aceitação", () => {
+    const inicio = ORQ.indexOf("async function publicarOfertaObjetivoHistoria(");
+    const fim = ORQ.indexOf("async function publicarOfertaAprofundamento(", inicio);
+    const oferta = ORQ.slice(inicio, fim);
+    expect(oferta).toContain("aceiteEmMs = Date.now()");
+    expect(oferta).toContain("provedorMs: aceiteEmMs - inicioProvedor");
+    expect(oferta).toContain("persistenciaMs: Date.now() - inicioPersistencia");
+    expect(ORQ).toMatch(/if \(resp\.enviada && resp\.metrica\) \{\s*registrarPrimeiraResposta\(rastro, resp\.metrica\)/);
+  });
+
+  it("o clique de objetivo registra geração e aceite da história no turno", () => {
+    const inicio = ORQ.indexOf("async function processarEscolhaObjetivoHistoria(");
+    const fim = ORQ.indexOf("async function processarEscolhaAprofundamento(", inicio);
+    const clique = ORQ.slice(inicio, fim);
+    expect(clique).toContain('registrarDetalhe(params.rastro, "historia_objetivo_modelo", exp.metrica.msModelo)');
+    expect(clique).toContain('funcao: "responderExperimental_historia_objetivo"');
+    expect(clique).toContain("registrarPrimeiraResposta(params.rastro, resposta.metrica)");
+    expect(ORQ).toMatch(/processarEscolhaObjetivoHistoria\(supabase, \{[\s\S]{0,180}?rastro,/);
+  });
+
   it("MEDIR NÃO PODE MUDAR O CÓDIGO MEDIDO", () => {
     // Onze testes prendem a forma das chamadas do orquestrador; um deles CONTA
     // ocorrências. Por isso a instrumentação é carimbo, nunca invólucro.

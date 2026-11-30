@@ -201,6 +201,7 @@ describe("continuidade da história no WhatsApp", () => {
     expect(bloco).toContain("ENTREGUE A HISTÓRIA AGORA");
     expect(bloco).toContain("um próximo passo concreto");
     expect(bloco).toContain("Não faça nenhuma pergunta");
+    expect(bloco).toContain("sem cidade ou viagem específica");
     expect(blocoEntregaHistoriaWhatsApp(OBJETIVO_ESCOLHA_AYLA)).toContain(
       "Selecione o objetivo que mais ajuda esta criança agora",
     );
@@ -222,6 +223,17 @@ describe("guia fiel do Lúdico", () => {
     expect(guia).toContain("3 a 6 páginas");
     expect(guia).toContain("Criar história");
     expect(guia).toContain("https://kolo.test/auth/wa");
+  });
+  it("numa nova história mantém o link sem repetir o tutorial inteiro", () => {
+    const guia = guiaHistoriaNoLudico({
+      link: "https://kolo.test/auth/wa?next=%2Fhistorias%2Fcriar",
+      nomeCrianca: "Darlison",
+      caminhoJaApresentado: true,
+    });
+    expect(guia).toContain("https://kolo.test/auth/wa");
+    expect(guia).toContain("Darlison");
+    expect(guia).not.toContain("3 a 6 páginas");
+    expect(guia).toContain("relembre os passos");
   });
 });
 
@@ -253,7 +265,8 @@ describe("integração no caminho oficial", () => {
   it("envia história e guia separadamente sem perfil, plano ou botões concorrentes", () => {
     expect(ORCH).toContain("`/historias/criar?membro=${encodeURIComponent(membroHistoriaId)}`");
     expect(ORCH).toContain('motivo: "historia_em_entrega"');
-    expect(ORCH).toContain("guiaHistoriaNoLudico({ link: linkHistoria, nomeCrianca })");
+    expect(ORCH).toContain("guiaHistoriaNoLudico({ link: linkHistoria, nomeCrianca, caminhoJaApresentado })");
+    expect(ORCH).toContain('guiaLudicoRecente(');
     expect(ORCH).toContain("if (resp.enviada && !entregaHistoria)");
   });
 

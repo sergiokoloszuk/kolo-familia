@@ -63,6 +63,15 @@ describe("respiro visual determinístico", () => {
     expect(darRespiroVisual(comDoutora, "orientacao")).toContain("Dra. Ana.");
     expect(darRespiroVisual(comDoutora, "orientacao")).not.toContain("Dra.\n\nAna");
   });
+
+  it("não quebra uma fala pronta no meio das aspas ao dar respiro", () => {
+    const comFala =
+      'Quando ficar difícil, diga: “O barulho ficou difícil. Vamos sair.” Depois procure um canto mais quieto e observe se ele se aproxima de você. Antes da próxima ida, tente um horário menos cheio e leve um objeto familiar. Se funcionar, mantenha a mudança ambiental.';
+    const saiu = darRespiroVisual(comFala, "orientacao");
+    expect(saiu).toContain('“O barulho ficou difícil. Vamos sair.”');
+    expect(saiu).not.toContain('difícil.\n\nVamos');
+    expect(saiu.replace(/\s+/g, " ")).toBe(comFala);
+  });
 });
 const PROMPT_WEB = readFileSync(resolve(__dirname, "../ia/prompt.ts"), "utf8");
 

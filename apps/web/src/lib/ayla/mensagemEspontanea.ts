@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { getAylaAnthropicClient, AYLA_MODEL } from "./anthropic";
+import { gerarConversacional, MODELO_CONVERSA } from "@/lib/ia/provider";
 import { logarUsoApi } from "@/lib/billing/logar";
 import {
   pronomesPara,
@@ -14,6 +14,7 @@ import { gerarMagicLink } from "./ponte";
 import { carregarCadenciaMap } from "@/lib/crm/ayla-cadencia";
 import { primeiroNomeConfiavel } from "./crianca-nome";
 import { planosWhatsappLigados } from "./plano-disponibilidade";
+import { assuntoRecenteParaRetomar, type FalaProativa } from "./memoria-proativa";
 
 const MS_DIA = 86_400_000;
 
@@ -54,7 +55,8 @@ export type Intent =
   | "feedback_plano"
   | "menu_do_dia"
   | "aprofundar_tema"
-  | "explorar_temas";
+  | "explorar_temas"
+  | "retomar_recente";
 
 export type MensagemEspontaneaResult = {
   texto: string;
@@ -167,12 +169,14 @@ type Context = {
   temasSemInfo: string[];
   /** Interesses da criança (pra cruzar com os desafios nos planos/histórias). */
   interesses: string[];
+  assuntoRecente: string | null;
 };
 
 async function loadContext(
   supabase: SupabaseClient,
   familyId: string,
   membroFocoId: string,
+  agora: Date,
 ): Promise<Context | null> {
   const [
     { data: profile },
@@ -182,6 +186,7 @@ async function loadContext(
     { data: conta },
     { data: sub },
     { data: inbound },
+    { data: falasRecentes },
   ] = await Promise.all([
     supabase
       .from("family_profiles")
@@ -203,6 +208,8 @@ async function loadContext(
     supabase.from("family_accounts").select("created_at").eq("id", familyId).maybeSingle(),
     supabase.from("subscription_accesses").select("status").eq("family_account_id", familyId).maybeSingle(),
     supabase.from("ayla_messages").select("id").eq("family_account_id", familyId).eq("direcao", "inbound").limit(1),
+    supabase.from("ayla_messages").select("created_at,direcao,tipo,texto,membro_atipico_id")
+      .eq("family_account_id", familyId).order("created_at", { ascending: false }).limit(16),
   ]);
 
   if (!membros || membros.length === 0) return null;
@@ -223,7 +230,7 @@ async function loadContext(
   const criado = conta?.created_at ? new Date(conta.created_at as string).getTime() : null;
   const diaTrial =
     status === "trialing" && criado
-      ? Math.min(7, Math.max(1, Math.floor((Date.now() - criado) / MS_DIA) + 1))
+      ? Math.min(7, Math.max(1, Math.floor((agora.getTime() - criado) / MS_DIA) + 1))
       : null;
   const idadeFoco = idadeAnos((foco.data_nascimento as string | null) ?? null);
 
@@ -269,6 +276,12 @@ async function loadContext(
     temasComInfo,
     temasSemInfo,
     interesses,
+    assuntoRecente: assuntoRecenteParaRetomar({
+      falas: (falasRecentes ?? []) as FalaProativa[],
+      agora,
+      membroFocoId,
+      nomesMembros: membros.map((m) => ({ id: m.id as string, nome: primeiroNome(m.nome as string) })),
+    }),
   };
 }
 
@@ -428,6 +441,18 @@ Regras:
 Gere UMA nova mensagem.`;
 }
 
+function promptRetomarRecente(ctx: Context): string {
+  return `INTENÇÃO: retomar_recente
+
+CONTEXTO:
+- Quem recebe: ${ctx.nomeMae}
+- Em foco: ${ctx.nomeMembro}${ctx.idadeMembro != null ? `, ${ctx.idadeMembro} anos` : ""}
+- Relato recente da família: "${ctx.assuntoRecente ?? ""}"
+
+TAREFA:
+Retome o fio sem recitar o relato nem começar por "você contou". Se o relato trouxer uma dificuldade concreta, ofereça UMA ajuda pequena e reversível ligada ao que aconteceu, com algo simples para observar; não se limite a "como está agora?". Se houver data futura, pergunte pela preparação sem falar como se o evento já tivesse acontecido. Se o relato for apenas uma correção de fato antigo ou evento encerrado, reconheça a atualização sem citar novamente o destino nem investigar o episódio; não trate o passado como agenda atual. Se a família relatou exaustão ou sofrimento, acolha sem pedir prestação de contas nem tratar como tarefa. Não mude para outro assunto do Perfil e não encaixe automaticamente um interesse antigo. Não pressuponha resultado, necessidade de ajuda ou sentimento. No máximo uma pergunta decisiva. Mencione áudio só se realmente reduzir esforço, não como fecho automático. Não ofereça Plano nem catálogo de recursos.`;
+}
+
 function promptExplorarTema(ctx: Context, dominioLabel: string): string {
   const usaInteresses = ctx.interesses.length
     ? ` Você já sabe que a ${ctx.nomeMembro} ama: ${ctx.interesses.join(", ")}.`
@@ -533,7 +558,7 @@ export async function gerarMensagemEspontanea(
     membroFocoId: string;
   },
 ): Promise<MensagemEspontaneaResult> {
-  const ctx = await loadContext(supabase, params.familyId, params.membroFocoId);
+  const ctx = await loadContext(supabase, params.familyId, params.membroFocoId, params.agora);
   if (!ctx) {
     throw new Error("Sem contexto da família/membro pra gerar mensagem espontânea.");
   }
@@ -547,6 +572,10 @@ export async function gerarMensagemEspontanea(
     temTemaComInfo: ctx.temasComInfo.length > 0,
     temGapExplorar: ctx.ehCrianca && ctx.temasSemInfo.length > 0,
   });
+  // Uma novidade trazida pela família tem prioridade sobre o sorteio de temas
+  // do Perfil. A helper também impede retomada ambígua entre irmãos e repetição
+  // depois de uma proativa que já cobriu a mesma entrada.
+  if (ctx.assuntoRecente && ctx.interagiu) intent = "retomar_recente";
   const planosLigados = planosWhatsappLigados();
   if (
     !planosLigados &&
@@ -603,6 +632,8 @@ export async function gerarMensagemEspontanea(
       ? ctx.temasSemInfo[hashSeed(`${seed}-explorar`) % ctx.temasSemInfo.length]
       : null;
     userPrompt = dom ? promptExplorarTema(ctx, dom) : promptAcolhimento(ctx);
+  } else if (intent === "retomar_recente") {
+    userPrompt = promptRetomarRecente(ctx);
   } else {
     userPrompt = promptAcolhimento(ctx);
   }
@@ -622,26 +653,27 @@ export async function gerarMensagemEspontanea(
     userPrompt += `\n\nORIENTAÇÃO DA KARINA (prioridade — ajuste a mensagem a isto): ${diretriz}`;
   }
 
-  const client = getAylaAnthropicClient();
-  const resp = await client.messages.create({
-    model: AYLA_MODEL,
-    max_tokens: 300,
+  const modelo = MODELO_CONVERSA.openai;
+  const resp = await gerarConversacional({
+    provider: "openai",
+    model: modelo,
+    maxTokens: 600,
+    esforcoRaciocinio: "low",
     system: SYSTEM_PROMPT,
     messages: [{ role: "user", content: userPrompt }],
   });
 
   await logarUsoApi(supabase, {
     family_account_id: params.familyId,
-    provider: "anthropic",
-    model: AYLA_MODEL,
+    provider: "openai",
+    model: modelo,
     feature: "ayla_espontanea",
-    input_tokens: resp.usage.input_tokens,
-    output_tokens: resp.usage.output_tokens,
-    meta: { intent },
+    input_tokens: resp.tokensIn,
+    output_tokens: resp.tokensOut,
+    meta: { intent, ms: resp.ms },
   });
 
-  const block = resp.content[0];
-  const texto = block?.type === "text" ? block.text.trim() : "";
+  const texto = resp.texto.trim();
   if (!texto) throw new Error("Modelo devolveu texto vazio.");
 
   return { texto, intent };

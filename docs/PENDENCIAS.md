@@ -11,6 +11,56 @@ As regras de uso estão no fim deste documento.
 
 ## Régua de estado das frentes de EXPERIÊNCIA
 
+### Atualização de experiência — 26/09/2026
+
+Auditoria somente leitura de 730 mensagens em 47 contas (inclui testes internos),
+19–26/09; leitura qualitativa dirigida, não revisão integral de cada conversa.
+Relatório e matriz dos pedidos da agência:
+[Ayla — experiência e agência](auditorias/ayla-experiencia-agencia-2026-09-26.md).
+Não houve mudança funcional nem baixa de pendência nesta rodada.
+
+Ordem **proposta**: memória/relevância (018/089/090/082/218) → concluir latência
+(215/058/201) → entrega/formatação (145/146/213/216) → repertório/Pós
+(017/104/106/208) → trial por valor (021/009/074/110/113/152) → coleta contextual
+(018/016) → evolução com evidências (020/137/194/197) → inventário de fontes
+UNESCO/MEC/adultos (017/022/100) → decisão sobre Plano (217/027/108).
+Prioridades operacionais de segurança, backup e cobrança não são rebaixadas.
+
+- **PEND-018/089/090/082:** novos casos reproduzíveis: Fortaleza inserida em
+  história para fim de semana atual (25/09, viagem já passada segundo a usuária);
+  proativa de André sobre alimentação/Copa após relato de palestra em 7/10;
+  passas repetidas em nove saídas da conta interna. Interesse ainda existir não
+  justifica usá-lo sempre. Aceite: separar evento passado, agenda e preferência;
+  correção recente prevalece; preservar histórico sem usar dado antigo como atual.
+- **PEND-218:** repetição não se limita à sobremesa; aparece como personalização
+  decorativa em mercado, comunicação e massinha. Ampliar replay mantendo
+  restrições alimentares e sem culpar o modelo de menor raciocínio sem A/B.
+- **PEND-145/146:** respiro melhorou, mas há fala citada quebrada no meio,
+  passos sem título e aprofundamento com separador markdown. Provar renderização
+  final; texto salvo não equivale à tela do WhatsApp. Evitar fragmentar cada frase.
+- **PEND-104/106/208:** há artefatos posteriores de incorporação da Pós e bancada
+  de produção de 24/09; o rótulo histórico “não ativo” não descreve toda essa
+  etapa. Não reabrir a incorporação publicada. Falta provar por turno recuperado
+  → enviado → decisão útil. 54 eventos de conhecimento na janela NÃO constituem
+  taxa de cobertura do WhatsApp: amostra recente marca `web`/uso não observável.
+- **PEND-021/009/074/110/113/152:** `trial` v5 ativo e alinhado à agência, mas
+  boas-vindas amostrada inclui catálogo/vídeo automático; família sem tempo recebe
+  oferta antes de ajuda. Revisar execução, não somente prompt. Aviso de prazo não
+  equivale a acompanhamento. Sem nova medição de conversão, não reciclar taxas
+  de agosto como se fossem atuais. Fechamento não deve exigir perguntas já
+  respondidas nem atrasar pedido explícito de assinatura.
+- **PEND-216:** histórias entregues, mas tutorial Lúdico completo repetido em
+  histórias consecutivas. Avaliar exceção à pergunta de objetivo quando já claro;
+  essa mudança é proposta, não implementada.
+
+Health 26/09 08:47 BRT: `151ff36`, main/production, banco saudável, botões ativos,
+Plano WhatsApp desligado, extrator escrita=todas. Isso atualiza publicação,
+não comprova todos os gates editoriais/comportamentais. Veredito de aderência
+global à agência: **FALHOU**; preservar avanços e corrigir gaps antes de declarar
+experiência integralmente aprovada. PENDs acima atualizadas; nenhum ID novo.
+
+### Régua permanente
+
 Frente que uma família percebe não recebe baixa porque o código existe. A régua
 tem cinco degraus, e cada um é uma afirmação diferente:
 
@@ -7201,7 +7251,21 @@ Publicada em: 2026-08-24 · `28a8d97` · produção servindo às 15:22Z (health 
 ### PEND-152
 **27 famílias que chegaram ao D2+ nunca receberam convite de assinatura**
 Bloco: **G · Comercial** · Prioridade: **P1 ALTA**
-STATUS: **MEDIDA · NÃO INVESTIGADA** · Aberta em: 2026-08-26
+STATUS: **REINVESTIGADA PARCIALMENTE · CAUSA AINDA ABERTA** · Aberta em: 2026-08-26
+
+**RELEITURA 26/09 (somente leitura; não é ainda o funil oficial).** Das 259
+contas criadas desde 28/07, 113 enviaram ao menos um inbound; 78 enviaram
+algum inbound pelo menos 48 horas depois do cadastro; 50 dessas 78 têm um dos
+tipos de convite existentes, **28 não têm**. Das 28, 26 têm fim de trial em
+agosto (população histórica) e as duas de setembro **ainda não venceram**:
+ausência de fechamento nelas é correta. Uma consulta separada de trials de
+setembro já vencidos encontrou três sem convite, todos com tentativas
+registradas e bloqueio por falta de consentimento explícito — também correto.
+As 28 podem incluir contas internas e status `trialing` vencido, portanto não
+equivalem a 28 famílias comerciais elegíveis nem demonstram falha atual do
+cron. Restam investigar os 26 históricos e medir a coorte atual com a regra
+correta de elegibilidade; não disparar recuperação nem alterar a régua com base
+apenas nessa contagem.
 
 - **MEDI (26/08/2026)**, coorte de 60 dias, fluxo histórico (213 contas criadas
   antes de 21/08):
@@ -7419,6 +7483,15 @@ STATUS: **ABERTA · CAUSADA POR `f2e3c2e`** · Aberta em: 2026-08-31
 **GPT como cérebro único da Ayla: geração *e* interpretação — Claude ainda fala com família e ainda interpreta criança**
 Bloco: **B · Ayla** · Prioridade: **P1**
 STATUS: **ABERTA** · Aberta em: 2026-09-05
+
+**ANDAMENTO LOCAL 26/09 (não publicado).** O caminho `ayla_espontanea` foi
+alterado para o mesmo provider OpenAI já usado no produto, com
+`gpt-5.6-luna` por padrão, raciocínio baixo e telemetria de uso normalizada.
+Uma geração somente leitura com o relato interno da palestra futura devolveu
+retomada correta, sem Copa, em 1.790 ms (488 tokens de entrada, 37 de saída).
+É uma amostra de qualidade, não A/B amplo nem prova após deploy. Os demais
+módulos listados nesta ficha não foram migrados por esta alteração; a PEND
+continua aberta.
 
 **DECISÃO DE PRODUTO (05/09/2026):** o GPT é o cérebro conversacional **e
 interpretativo** da Ayla. Claude não escreve texto que chega à família em canal
@@ -9847,20 +9920,102 @@ do Perfil e queda de genericidade. **PENDENTE** — sem trafego no SHA novo ate
 Bloco: **B · Ayla** · Prioridade: **P1**
 STATUS: **ABERTA — medida, nao corrigida** · Aberta em: 2026-09-14
 
-**PUBLICAÇÃO AUTORIZADA COM RESSALVAS (28/09).** A diretriz compartilhada de
-brincadeira cobre pedido direto, conversa web, apoio, aprofundamento e proposta
-espontânea, respeitando idade, comunicação, Perfil, segurança e quantidade do
-formato. A/B sintético, testes dirigidos, typecheck e build passaram. Falta
-prova editorial em casos reais pós-publicação: fazer varredura somente leitura
-em 05/10/2026, sem envio a famílias. Não baixar esta pendência antes disso.
+**PROVA REAL INTERNA 28/09 — REPROVOU.** Karina pediu uma brincadeira para Manu
+ligada ao barulho do mercado e informou comunicação por gestos. A resposta
+persistida às 09:45 BRT sugeriu montar um “mercadinho” com embalagens, ensinar
+gestos de pausa e acrescentar som baixo por segundos. Isso é sobretudo ensaio
+de sinal/estímulo e manejo de ambiente, não uma brincadeira compartilhada com
+enredo, turnos e prazer próprios; a usuária explicitamente a avaliou como
+ruim. Na sequência, a Ayla enviou um tutorial completo do Lúdico com link de
+história ilustrada, embora o pedido fosse de brincadeira — desvio de intenção
+e volume. Não publicar candidata de repertório com base nesse turno. Critério
+adicional para o próximo A/B: a brincadeira precisa existir como experiência
+divertida mesmo sem o objetivo terapêutico, ser executável por uma mãe cansada
+e não acionar automaticamente a ponte de história. IDs/links pessoais ficam
+fora desta ficha.
 
-**CANDIDATA LOCAL 28/09 — NÃO PUBLICADA.** Pedido explícito de brincadeira
-ganhou três opções com fala pronta do adulto, resposta possível da criança
-por gesto ou palavra, reação seguinte e capacidade exercitada. A/B sintético
-com modelo real cobriu mercado, foco, pedido livre, fala emergente e adolescente;
-a qualidade ainda oscila no caso de mercado. O pedido de manejo ficou manejo.
-Proteção local impede tutorial de história após pedido de brincadeira. Ver
-`docs/auditorias/brincadeira-pedido-2026-09-28.md`. Falta prova no WhatsApp.
+**CANDIDATA LOCAL 28/09 — EM VALIDAÇÃO, NÃO PUBLICADA.** Pedido explícito de
+brincadeira ganhou três opções visualmente separadas, com mecânicas diferentes,
+participação por gesto e sem som provocado como treino. No A/B sintético do
+mercado, a primeira versão repetiu o erro de som suave; versões refinadas
+produziram jogos em ambiente confortável. O pedido-controle de manejo
+permaneceu manejo. `docs/auditorias/brincadeira-pedido-2026-09-28.md` congela
+o baseline e os critérios. Ainda faltam robustez, regressão completa,
+WhatsApp interno e aceite editorial; não dar baixa nesta PEND.
+
+**GATE EDITORIAL 28/09 — AINDA REPROVADO PARA DEPLOY.** A usuária aprovou o
+formato com três opções, fala pronta do adulto, participação possível da
+criança por gesto/palavra, reação do adulto e uma capacidade pertinente em
+cada opção. Prompt e teste locais foram ajustados. Replays posteriores ainda
+produziram uma terceira opção que era só estratégia de pausa, e outras opções
+com brincadeira fraca/repetitiva; portanto três blocos formatados não bastam
+para fechar a PEND. Suíte: 4106 passam, 2 falhas de baseline (PEND-205 e
+PEND-214), 7 pulados; typecheck e build passaram. Falta robustez editorial,
+prova no canal real e isolamento do diff antes de qualquer ativação.
+
+**DIRETRIZ ENTRE CANAIS 28/09 — CANDIDATA LOCAL.** Pedido direto no WhatsApp,
+fallback residual, conversa web, botão de apoio/ramo Brincar e sugestão
+espontânea passaram a receber o mesmo contrato de brincadeira executável,
+adaptada a idade, comunicação e Perfil. O contrato respeita a quantidade de
+cada formato (três no pedido direto, 2–3 no apoio web, uma no aprofundamento/
+proativa). Testes dirigidos 58/58, typecheck e build passaram; suíte completa
+com 4.120 passes, 7 pulos e duas falhas antigas PEND-205/PEND-214. Ainda
+faltam A/B e prova real de cada
+caminho; texto de prompt presente não garante qualidade de saída. Não publicar
+nem dar baixa antes do gate editorial e de canal.
+
+**A/B WEB 28/09 — PROMPT COMUM SOZINHO NÃO BASTOU.** Conversa web e botão
+`brincadeiras` com família sintética, BPs reais em leitura e GPT real
+reembalaram escolha de trajeto/produtos como jogo. Mecânicas candidatas
+melhoraram os dois caminhos; o botão ainda precisou de veto explícito a som
+suave para o caso sensorial. Últimos replays pontuais: Manu com jogo silencioso
+e Bia adolescente com jogo musical sem infantilização. A regra condicional
+também cobre sugestão incidental em turnos comuns. Falta corpus maior,
+proativa e canal real; não declarar “sempre” provado por estes dois casos.
+
+**A/B DE 27/09 — CANDIDATA REPROVADA E RETIRADA ANTES DE PUBLICAR.** Foi
+testada uma recuperação conservadora para pedido explícito de brincadeira com
+habilidade nomeada. Com o mesmo Perfil sintético e o produtor real, o ramo B
+passou a receber duas BPs para foco e comunicação; porém as escolhidas foram
+"Transição (fim de brincadeira...)" e, para comunicação, "Aviso prévio de 5
+minutos". A primeira resposta sem BP já era concreta e personalizada;
+acrescentar essas BPs não melhorou claramente a brincadeira nem mudou a
+decisão útil. No pedido genérico, ambos os ramos continuaram sem BP. A mudança
+funcional foi removida do working tree: mais BPs consultadas não é o critério
+de aceite. A bancada foi somente leitura no banco, sem WhatsApp, usando
+família sintética. Próxima candidata precisa curar repertório próprio de
+brincar/atividade e medir a resposta, sem forçar skill vizinha.
+
+**SEGUNDA CANDIDATA NO MESMO DIA — TAMBÉM REPROVADA.** Uma BP sintética de
+brincar compartilhado foi projetada só em memória (sem banco nem produto):
+partir da ação da criança, acrescentar uma troca, aceitar gesto/palavra e
+explicitar os turnos. Em três A/B com o mesmo Perfil sintético, o ramo B
+continuou oferecendo "restaurante dos dinossauros" nos três casos. Para foco,
+o roteiro ficou mais executável; para comunicação, o ganho foi marginal; no
+pedido genérico, B perdeu a instrução de observar o resultado e facilitar se
+ficasse difícil, presente em A. Portanto **não passou** o critério de decisão
+útil nem a proteção de experiência. A BP não foi inserida, e a rota não foi
+ligada. Harness somente leitura em
+`scripts/bancada/repertorio-atividade-ab.mjs` reproduz a projeção.
+
+**REPLAY COM HISTÓRICO NO MESMO DIA.** A bancada repetiu os três pedidos após
+uma sugestão anterior de "restaurante dos dinossauros". O ramo A, sem nova BP,
+já mudou para caça/expedição com pistas, usando gesto ou palavra, observação e
+adaptação de dificuldade. A candidata B, agora com exemplos de mecânicas
+alternativas, produziu variações muito próximas dessa mesma caça; não houve
+ganho significativo de decisão. Isso reduz a confiança no baseline antigo de
+0% de alto valor como retrato da versão atual, mas **não prova** que a taxa
+geral melhorou. A PEND continua aberta até corpus diverso (idade, comunicação,
+interesse, histórico e sensibilidades) e aceite editorial acima de 50%.
+
+**CHECAGEM 26/09 (somente leitura).** O catálogo ativo não contém skill de
+brincadeira/atividade livre: `socializacao` traz entradas para brincar com
+pares, `foco` para atenção, mas não há rota que trate o pedido amplo "me dá uma
+brincadeira". Isso é consistente com o replay da PEND-209 que retornou
+`skills: []` e zero BP; não prova sozinho que adicionar uma skill resolva a
+criatividade. A próxima intervenção precisa comparar uma rota curada para
+brincadeira genérica com o caminho atual e reprovar atividade que apenas troca
+o nome do interesse da criança.
 
 ⚠️ **ESTA FICHA EXISTE PARA QUE O GANHO DA PEND-207 NAO SEJA LIDO COMO VITORIA
 COMPLETA.** O DNA subiu alto valor de 4% para 24%. O teto e 24%: **tres em cada
@@ -9927,7 +10082,7 @@ WhatsApp, Perfil Vivo ou conversa.
 ### PEND-213
 **Aprofundamento contextual por botões no WhatsApp**
 Bloco: **B · Ayla** · Prioridade: **P1**
-STATUS: **CORREÇÃO EM CURSO — botões renderizam; teste real encontrou mensagem textual presa; rollback global ativo (`flag=false`)** · Aberta em: 2026-09-24
+STATUS: **PUBLICADA — flag ativa confirmada em 26/09; provas finais e qualidade permanecem em aberto** · Aberta em: 2026-09-24
 
 Hoje a Ayla ajuda por texto no WhatsApp, mas não oferece bifurcações clicáveis.
 O `whatsappSender` só conhece texto/documento e o webhook não lê
@@ -10046,7 +10201,7 @@ contrato do provider sem depender da mensagem variável de um erro externo.
 ### PEND-215
 **Latência perceptível da Ayla no WhatsApp, inclusive em cliques estruturados**
 Bloco: **B · Ayla** · Prioridade: **P1**
-STATUS: **SEGUNDA CORREÇÃO PRONTA PARA PROVA REAL — aceite de produção pendente** · Aberta em: 2026-09-25
+STATUS: **PUBLICADA — melhora real medida; amostra e telemetria ainda incompletas** · Aberta em: 2026-09-25
 
 **BASELINE CORRIGIDO (produção, antes da implementação).** Os **36.243 ms**,
 **30.917 ms** e **35.560 ms** inicialmente lidos em `turno_externo` mediam a
@@ -10133,12 +10288,72 @@ tempo, turnos e facilitação; crenças da criança/adulto em linguagem de
 possibilidade. Limite da prova: mede o gerador com dados internos reais, não a
 viagem completa pelo webhook/Z-API; o aceite final depende do WhatsApp real.
 
+**PROVA REAL DA SEGUNDA CORREÇÃO (25/09, 19:31–19:35 BRT).** Conta interna
+autorizada, SHA `151ff36f04e4192453a7a30a0a4b43e7cff152c7`. Quatro respostas
+comuns: **14.544, 15.609, 12.436, 11.784 ms** até a primeira aceitação pelo
+provedor; mediana **13.490 ms**, redução de **44,8%** frente à mediana de
+24.440,5 ms das quatro mensagens internas do deploy anterior. Amostra pequena
+e mensagens diferentes: não é A/B controlado. Os cliques de objetivo de história
+levaram **6.262 e 5.342 ms**; não são cliques dos três ramos de aprofundamento
+e não substituem essa prova. Aceitação pelo provedor não mede exibição no
+aparelho. Os quatro turnos comuns tiveram 6–7% de tempo não atribuído até a
+resposta, modelo GPT e contexto preservado.
+
+A · **Percepção:** oito inbounds (quatro orientações, duas ofertas de objetivo
+e dois cliques) receberam as saídas esperadas; cada clique entregou história e
+guia do Lúdico separados. Nenhum outbound duplicado observado. A alimentação
+teve problemas editoriais registrados em PEND-218; qualidade global ainda não
+aprovada.
+
+B · **Runtime:** turnos comuns `tn_muhjc73o_7jgeag`, `tn_muhjdifr_f1lns5`,
+`tn_muhje15q_8n3iup`, `tn_muhjei3x_ex2nmd`; ofertas
+`tn_muhjeyzm_9hqheg`, `tn_muhjgmpx_l2u8qc`; cliques
+`tn_muhjfjox_2nxt3s`, `tn_muhjh15a_p497fn`. Todas as saídas foram ligadas à
+mesma criança alvo. O fato sobre texturas aceitas foi confirmado na linha do
+Perfil, além do evento `extrator_escreveu`. O segundo clique de história
+registrou skill nutricional e duas BPs injetadas. Nenhum envio de teste pelo
+agente, alteração de conta ou criação de fixtures.
+
+C · **O que quase aconteceu / limites:** o decisor seguiu sugerindo lacuna
+nutricional em turnos seguintes, mas a resposta não repetiu a pergunta;
+convites ao Perfil foram barrados e o ramo de história desativou a
+mini-investigação. Nas duas ofertas, `ms_ate_primeira_resposta` ficou nulo:
+o envio interativo retorna sem `metrica`. Há aceite nas mensagens
+(aproximadamente 17,1 e 13,1 s desde o recebimento), mas falta atribuição por
+etapa nesse caminho. Cliques de história também não registram chamada de
+modelo no rastro externo. Corrigir essas lacunas nesta PEND antes da baixa.
+Não houve rajada concorrente neste teste humano; a prova de cancelamento
+segue apenas local. Falta ao menos uma quinta orientação comum e a prova dos
+cliques de aprofundamento. Veredito parcial: **PASSOU COM RESSALVAS**, sem
+baixa da PEND-215.
+
 **CRITÉRIO DE CONCLUSÃO:** `turno_externo` atribui tempo a todas as etapas
 relevantes (debounce, identidade/alvo, contexto e repertório, modelo,
 persistência e provedor); clique estruturado não paga debounce de texto sem
 necessidade; uma amostra real autorizada comprova melhora de P50 e P95 sem
 reduzir personalização, segurança, continuidade ou qualidade editorial; os
 limites de aceite ficam documentados antes da implementação.
+
+**LEITURA COMPLEMENTAR (26/09, somente leitura).** Desde 25/09 22:29 UTC,
+`turno_externo` tem 10 turnos tratados, dos quais 8 registraram espera até a
+primeira aceitação: P50 **12.346 ms**, P95 observado **15.609 ms**. Dois eventos
+continuam sem essa métrica (caminho interativo). Amostra ainda pequena, sem
+separação confiável por tipo de mensagem; não comprova SLA global nem permite
+baixar a pendência. Não encurtar a janela de agrupamento com base nela.
+
+**CORREÇÃO LOCAL DE TELEMETRIA (26/09, ainda não publicada).** A primeira
+oferta de objetivo de história com botões agora devolve ao rastro o instante da
+aceitação pelo provedor e o tempo de persistência, tal como o envio textual. O
+clique que gera a história atribui ao mesmo turno o contexto, o modelo e o
+aceite da primeira resposta. Não muda o debounce, o modelo nem o conteúdo.
+Testes focados e typecheck passaram; falta regressão completa, build e prova
+real após publicação. Nenhum percentil de produção deve ser recalculado com
+essa correção antes do deploy.
+
+**GATE LOCAL CONJUNTO (26/09).** Typecheck e build Webpack passaram; 106 rotas
+geradas. A regressão completa teve **4.099 testes aprovados, 7 pulados e só
+as duas falhas anteriores PEND-205/PEND-214**. Ainda não é prova de WhatsApp
+nem autoriza baixar a pendência.
 
 **RELAÇÕES:** PEND-201 (cobertura de `turno_externo`) e PEND-213 (botões no
 WhatsApp).
@@ -10148,7 +10363,7 @@ WhatsApp).
 ### PEND-216
 **Ayla oferece história, recebe o tema e volta a investigar em vez de entregar**
 Bloco: **B · Ayla / Lúdico** · Prioridade: **P0**
-STATUS: **IMPLEMENTADA E TESTADA LOCALMENTE — NÃO publicada** · Aberta em: 2026-09-25
+STATUS: **PUBLICADA — entrega real observada; continuidade/editorial ainda requerem revisão** · Aberta em: 2026-09-25
 
 **CASO REAL.** A Ayla perguntou qual situação a família queria transformar em
 história para Darlison. Quatro horas depois, a família trouxe luto e lembranças
@@ -10204,6 +10419,16 @@ do novo texto com modelo real foi bloqueada pelo certificado TLS do host; não
 houve bypass inseguro. Nenhum WhatsApp foi enviado e a migração não foi
 aplicada.
 
+**AJUSTE LOCAL DE CONTINUIDADE (26/09, ainda não publicado).** Depois de uma
+história, o primeiro guia do Lúdico continua completo. Se o mesmo membro já
+recebeu esse guia nos últimos sete dias, outra história mantém o link correto
+e oferece relembrar os passos, sem repetir automaticamente todo o tutorial.
+Falha de consulta preserva o guia completo. A história no WhatsApp continua
+primeiro e independente do link. Falta prova no WhatsApp real.
+
+O mesmo gate local conjunto registrou 4.099 aprovações, 7 pulos, duas falhas
+anteriores conhecidas, typecheck e build aprovados. Não há deploy desta mudança.
+
 **RELAÇÕES:** PEND-191 (brincadeira entregue, não prometida), PEND-208
 (repertório criativo), PEND-213 (botões) e PEND-215 (latência).
 
@@ -10212,7 +10437,7 @@ aplicada.
 ### PEND-217
 **Reavaliar se Plano deve continuar existindo como artefato da Ayla**
 Bloco: **B · Ayla / Produto** · Prioridade: **P1**
-STATUS: **SUSPENSÃO IMPLEMENTADA LOCALMENTE — decisão de produto pendente** · Aberta em: 2026-09-25
+STATUS: **SUSPENSÃO PUBLICADA — flag false confirmada em 26/09; decisão de produto pendente** · Aberta em: 2026-09-25
 
 Por decisão da Karina, a entrega de Plano pelo WhatsApp deve ficar suspensa
 enquanto o produto verifica se o artefato ainda melhora a experiência ou se a
@@ -10244,7 +10469,78 @@ decisão, nenhuma conversa ou proativa pode voltar a oferecer Plano.
 
 ---
 
-**Proximo ID livre: PEND-218. *(PEND-209 a PEND-211 já estão reivindicadas no working tree principal por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+### PEND-218
+**Alimentação: pedido de alternativa repete sugestões e Perfil contraditório não é resolvido**
+Bloco: **B · Ayla / Qualidade** · Prioridade: **P1**
+STATUS: **ABERTA — achado no teste de latência; correção editorial não implementada** · Aberta em: 2026-09-25
+
+Na prova interna de 25/09, SHA `151ff36`, a família pediu sobremesa sem leite
+e sem glúten, recebeu banana com passas/maçã e reiterou que queria um doce.
+A resposta seguinte repetiu as mesmas opções quase integralmente, em vez de
+interpretar o pedido como necessidade de outra opção. A primeira sugestão
+também chamou uva-passa de crocante ou mastigável, sem distinguir texturas.
+O Perfil consultado registra simultaneamente banana como aceita e rejeitada
+pelo cheiro; não há evidência suficiente para afirmar preferência atual por
+ela. O novo fato sobre texturas crocantes/lisas foi salvo corretamente.
+
+**EVIDÊNCIA:** inbounds `5b55a58c-18f3-4ba6-a46d-5aa316455cf1` e
+`cf3292c3-c18f-47a8-a86d-1ff3c7ff4d68`, outbounds
+`22d4bba3-3363-4507-ac72-25d5067d5e8e` e
+`898d0842-498e-418a-b988-b761d03b453a`. A resposta sobre jantar também sugere
+misturar a carne ao alimento aceito e depois colocá-la ao lado; revisar a
+clareza da ação proposta. Não se estabeleceu se esses problemas foram causados
+pela redução de raciocínio: exigir comparação controlada antes de atribuir.
+
+**CRITÉRIO DE CONCLUSÃO:** replay com contexto idêntico compara configuração
+anterior/atual; pedido de alternativa produz opção nova e executável, preserva
+as restrições informadas, distingue texturas e não transforma informação
+contraditória do Perfil em preferência confirmada. Regressão cobre repetição,
+correção da família e continuidade. Não editar o Perfil para fazer o teste passar.
+
+**RELAÇÕES:** PEND-215 (latência sem perda de qualidade).
+
+---
+
+### PEND-219
+**Áudio transcrito e respondido pela Ayla não chega à família após falha da Z-API**
+Bloco: **B · Ayla / WhatsApp** · Prioridade: **P0 incidente; P1 correção estrutural**
+STATUS: **ABERTA — reenvio aceito pelo provedor; correção estrutural pendente** · Aberta em: 2026-09-28
+
+Em 28/09, 15h08 BRT, o áudio da família foi transcrito e persistido como inbound
+`044e0c21-fc5b-4c5e-9cce-40b5bd6243a3`. O lote foi marcado `processada_em`
+às 15h08. A resposta da Ayla foi gerada em ~8 s, mas o envio levou ~170 s e
+terminou com `Z-API 502` (`ayla_send_log.id=1f0b20b5-a641-4073-9b12-12db7ab012db`,
+`status=falha`). Não há outbound desta família depois do áudio. O rastro
+`turno_externo` encerrou como `saida=tratada` após 200.767 ms, apesar de nenhum
+envio ter sido aceito. A Z-API informou instância conectada na investigação.
+Nos últimos 7 dias, esta é a única linha `status=falha` encontrada no log de
+envios, mas isso não prova que outros caminhos não tenham falhado sem registro.
+
+**Recuperação imediata:** confirmar no canal que não houve entrega tardia;
+reenviar uma única vez a resposta já gerada, com autorização da usuária;
+registrar aceitação pelo provedor e persistência outbound separadamente.
+Não reabrir `processada_em` nem regenerar a resposta sem deduplicação.
+Às 18h33 BRT, a usuária autorizou o reenvio único; o preflight confirmou
+ausência de outbound posterior e conexão da instância. A Z-API aceitou em
+123 ms, ID `E31722204884894BB86C`. Novo send log
+`0496a3b0-ffd0-4c10-85d6-396827dae263` e outbound
+`50575332-3fad-4da2-b5b5-48d29511cf5f` foram persistidos e verificados.
+**Aceite do provedor não comprova entrega no aparelho.** A usuária confirmou
+visualmente que a resposta apareceu no WhatsApp da Fernanda. A recuperação do
+caso passou; a correção estrutural do retry e alerta continua aberta.
+
+**CRITÉRIO DE CONCLUSÃO:** falha/timeout de envio não pode parecer turno
+concluído; resposta gerada fica recuperável; retry é durável, limitado e
+idempotente mesmo sob retorno ambíguo do provedor; falha gera alerta;
+regressão cobre 502, timeout, duplicação, entrega tardia e falha de
+persistência. Provar no WhatsApp interno autorizado, sem enviar para família
+real em QA.
+
+**RELAÇÕES:** PEND-215 (latência), PEND-213 (entrega de aprofundamento).
+
+---
+
+**Proximo ID livre: PEND-220. *(PEND-209 a PEND-211 já estão reivindicadas no working tree principal por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.

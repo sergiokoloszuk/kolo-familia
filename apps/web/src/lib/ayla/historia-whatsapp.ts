@@ -235,6 +235,8 @@ ENTREGUE A HISTÓRIA AGORA. Não volte a investigar o tema, não peça para a fa
 
 Escreva uma história curta, completa e pronta para ser lida para a criança no WhatsApp. Use o nome, a idade, a forma de comunicação, os interesses, as sensibilidades e o histórico que estiverem disponíveis — sem inventar o que não sabemos.
 
+O pedido atual determina o cenário. Não transporte para uma história nova o destino de uma viagem, festa ou compromisso anterior apenas porque aparece no histórico. Se a família disser “neste fim de semana” sem informar o lugar, crie uma aventura sem cidade ou viagem específica. Um acontecimento passado pode inspirar uma habilidade ou um recurso, mas só pode virar cenário atual se a família o trouxer de volta explicitamente neste pedido.
+
 Formato leve: comece com um título curto em negrito, em uma linha própria, e escreva de 4 a 7 parágrafos breves, com respiro. A história precisa ter começo, pequeno desafio, apoio possível e fechamento acolhedor. Linguagem concreta e compatível com a idade e a comunicação da criança; não infantilize adolescentes ou adultos.
 
 Quando houver luto ou pessoas que morreram, trate o encontro como lembrança, sonho ou imaginação. Saudade e vínculo afetivo só entram se estiverem expressos pela família ou pelo Perfil e não houver informação de trauma ou violência que os contradiga. Nunca afirme que a pessoa falecida está fisicamente presente. Isso não impede a entrega da história.
@@ -260,8 +262,16 @@ export function blocoEntregaHistoriaWhatsApp(
 export function guiaHistoriaNoLudico(params: {
   link: string;
   nomeCrianca?: string | null;
+  caminhoJaApresentado?: boolean;
 }): string {
   const nome = params.nomeCrianca?.trim();
+  if (params.caminhoJaApresentado) {
+    return [
+      `✨ Se quiser criar outra versão ilustrada com o avatar de ${nome ?? "a criança"}, o caminho está aqui:`,
+      params.link,
+      `Se quiser que eu relembre os passos de avatar e história, é só me dizer.`,
+    ].join("\n\n");
+  }
   return [
     `✨ *Quer transformar essa ideia em uma história ilustrada${nome ? ` com o avatar de ${nome}` : " com o avatar da criança"}?*`,
     "",

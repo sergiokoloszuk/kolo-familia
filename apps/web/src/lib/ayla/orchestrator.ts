@@ -2050,6 +2050,32 @@ async function reivindicarObjetivoHistoria(
   return ((data ?? [])[0] as OfertaObjetivoHistoriaReivindicada | undefined) ?? null;
 }
 
+/** O tutorial completo só reaparece se ainda não foi enviado para esta criança. */
+async function guiaLudicoRecente(
+  supabase: SupabaseClient,
+  familyId: string,
+  membroId: string | null,
+): Promise<boolean> {
+  // Sem alvo inequívoco, não inferir que a família já viu o guia desta criança.
+  if (!membroId) return false;
+  const desde = new Date(Date.now() - 7 * 86_400_000).toISOString();
+  try {
+    const { data, error } = await supabase
+      .from("ayla_messages")
+      .select("id")
+      .eq("family_account_id", familyId)
+      .eq("membro_atipico_id", membroId)
+      .eq("direcao", "outbound")
+      .contains("metadata", { historia_ludico: { etapa: "guia" } })
+      .gte("created_at", desde)
+      .limit(1);
+    // Na dúvida, ensinar o caminho completo é melhor que omiti-lo.
+    return !error && Boolean(data?.length);
+  } catch {
+    return false;
+  }
+}
+
 /**
  * O clique retoma a história antes do classificador comum. A oferta carrega as
  * skills do pedido original, então Perfil, histórico e BPs continuam no mesmo
@@ -2062,6 +2088,7 @@ async function processarEscolhaObjetivoHistoria(
     phone: string | null;
     inbound: InboundWhatsApp;
     inboundMessageRowId: string;
+    rastro: RastroTurno;
   },
 ): Promise<{ tratada: boolean; familia: string; resposta?: EnvioResultado } | null> {
   if (!params.phone) return null;
@@ -2157,6 +2184,21 @@ async function processarEscolhaObjetivoHistoria(
     membroPreferidoId: oferta.membro_atipico_id,
   });
 
+  if (exp) {
+    registrarDetalhe(params.rastro, "historia_objetivo_contexto", exp.metrica.msContexto);
+    registrarDetalhe(params.rastro, "historia_objetivo_modelo", exp.metrica.msModelo);
+    registrarDetalhe(params.rastro, "historia_objetivo_inspecao", exp.metrica.msInspecao);
+    registrarLLM(params.rastro, {
+      funcao: "responderExperimental_historia_objetivo",
+      provider: exp.metrica.provider,
+      modelo: exp.metrica.modelo,
+      ms: exp.metrica.msModelo,
+      tokens_in: exp.metrica.tokensEntrada,
+      tokens_out: exp.metrica.tokensSaida,
+      desfecho: "ok",
+    });
+  }
+
   if (!exp) {
     await atualizarOfertaObjetivoHistoria(supabase, oferta.oferta_id, {
       status: "falhou",
@@ -2171,6 +2213,10 @@ async function processarEscolhaObjetivoHistoria(
       tipo: "resposta_registro",
       meta: { oferta_id: oferta.oferta_id, etapa: "geracao_falhou" },
     });
+    if (resposta.enviada && resposta.metrica) {
+      registrarPrimeiraResposta(params.rastro, resposta.metrica);
+      registrarDetalhe(params.rastro, "persistencia_apos_provedor", resposta.metrica.persistenciaMs);
+    }
     return { tratada: true, familia: params.familyId, resposta };
   }
 
@@ -2191,6 +2237,10 @@ async function processarEscolhaObjetivoHistoria(
     },
     meta: { ayla_path: "historia_objetivo", oferta_id: oferta.oferta_id, ...exp.metrica },
   });
+  if (resposta.enviada && resposta.metrica) {
+    registrarPrimeiraResposta(params.rastro, resposta.metrica);
+    registrarDetalhe(params.rastro, "persistencia_apos_provedor", resposta.metrica.persistenciaMs);
+  }
   if (!resposta.enviada) {
     await atualizarOfertaObjetivoHistoria(supabase, oferta.oferta_id, {
       status: "falhou",
@@ -2222,6 +2272,9 @@ async function processarEscolhaObjetivoHistoria(
 
   const link = await linkPromise;
   if (link) {
+    const caminhoJaApresentado = await guiaLudicoRecente(
+      supabase, params.familyId, membroId,
+    );
     const { data: membro } = membroId
       ? await supabase.from("membros_atipicos").select("nome").eq("id", membroId).maybeSingle()
       : { data: null };
@@ -2229,7 +2282,7 @@ async function processarEscolhaObjetivoHistoria(
       family_account_id: params.familyId,
       membro_atipico_id: membroId,
       phone: params.phone,
-      texto: guiaHistoriaNoLudico({ link, nomeCrianca: membro?.nome ?? null }),
+      texto: guiaHistoriaNoLudico({ link, nomeCrianca: membro?.nome ?? null, caminhoJaApresentado }),
       category: "reativa",
       tipo: "resposta_registro",
       metadataMensagem: {
@@ -2653,6 +2706,7 @@ async function processInboundInterno(
       phone: family.whatsapp_e164,
       inbound,
       inboundMessageRowId,
+      rastro,
     });
     if (historia) {
       marco(rastro, "interacao_estruturada_fim");
@@ -4340,13 +4394,16 @@ async function processInboundInterno(
 
         const linkHistoria = await linkHistoriaPromise;
         if (linkHistoria) {
+          const caminhoJaApresentado = await guiaLudicoRecente(
+            supabase, family.id, exp.membroId,
+          );
           const nomeCrianca =
             ctxExp.membros?.find((m) => m.id === exp.membroId)?.nome ?? null;
           const guia = await enviarEPersistir(supabase, {
             family_account_id: family.id,
             membro_atipico_id: exp.membroId,
             phone: ctxExp.whatsapp_e164,
-            texto: guiaHistoriaNoLudico({ link: linkHistoria, nomeCrianca }),
+            texto: guiaHistoriaNoLudico({ link: linkHistoria, nomeCrianca, caminhoJaApresentado }),
             category: "reativa",
             tipo: "resposta_registro",
             metadataMensagem: {
@@ -6790,6 +6847,8 @@ async function publicarOfertaObjetivoHistoria(
     return { enviada: false, motivo: "turno_cedido_mensagem_mais_nova" };
   }
   let provider: Awaited<ReturnType<typeof enviarListaBotoes>>;
+  const inicioProvedor = Date.now();
+  let aceiteEmMs: number;
   try {
     provider = await enviarListaBotoes({
       phoneE164: params.phone,
@@ -6799,6 +6858,7 @@ async function publicarOfertaObjetivoHistoria(
         label: objetivo.label,
       })),
     });
+    aceiteEmMs = Date.now();
   } catch (erroBotao) {
     await logEvent({
       kind: "historia_objetivo_fallback",
@@ -6849,6 +6909,7 @@ async function publicarOfertaObjetivoHistoria(
     return fallback;
   }
 
+  const inicioPersistencia = Date.now();
   let offerMessageId: string | null = null;
   try {
     const { data: mensagem, error: mensagemErro } = await supabase
@@ -6902,7 +6963,16 @@ async function publicarOfertaObjetivoHistoria(
     persistir: true,
     payload: { oferta_id: params.ofertaId, canal: "botao" },
   }).catch(() => {});
-  return { enviada: true, messageId: provider.messageId, aylaMessageId: offerMessageId };
+  return {
+    enviada: true,
+    messageId: provider.messageId,
+    aylaMessageId: offerMessageId,
+    metrica: {
+      aceitoEmMs: aceiteEmMs,
+      provedorMs: aceiteEmMs - inicioProvedor,
+      persistenciaMs: Date.now() - inicioPersistencia,
+    },
+  };
 }
 
 /**

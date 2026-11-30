@@ -99,6 +99,7 @@ import {
 import { pronomesPara, type Genero } from "./pronomes";
 import { resolverFoco, blocoDeFoco, type Foco } from "./experimental-foco";
 import { lerEventos, eventosRelevantes, blocoDeEventos } from "./experimental-memoria";
+import { blocoDeExemplosRepetidos } from "./memoria-exemplos";
 import { BLOCO_PEDIDO_BRINCADEIRA, auditarBrincadeiras, blocoMecanicasBrincadeira, pedidoExplicitoDeBrincadeira } from "./pedido-brincadeira";
 import { DIRETRIZES_BRINCADEIRA, REGRA_BRINCADEIRA_SE_SURGIR } from "@/lib/conducao/brincadeira-diretrizes";
 import { recuperarBoasPraticas, blocoBoasPraticas } from "@/lib/conhecimento/recuperar";
@@ -653,6 +654,15 @@ async function montarContexto(
         });
 
   const falasCronologicas = ((falas ?? []) as Fala[]).slice().reverse();
+  const exemplosRepetidos = emFoco.length === 1
+    ? blocoDeExemplosRepetidos({
+        textoDoPerfil: String(((perfis[0] ?? null)?.como_e as { texto?: string } | null)?.texto ?? ""),
+        interesses: interessesAtuais(perfis[0] ?? null),
+        falasRecentes: (falas ?? []) as Fala[],
+        membroId: emFoco[0].id,
+        pedidoAtual: mensagem,
+      })
+    : "";
   const miniInvestigacao =
     modo === "normal" && emFoco.length === 1 && perfilConsultavel
       ? decidirMiniInvestigacao({
@@ -739,6 +749,7 @@ async function montarContexto(
           // Depois do retrato da criança e antes da trajetória: a casa é contexto de
           // quem ela é, não um assunto próprio.
           blocoDaFamilia(perfilDaFamilia),
+          exemplosRepetidos,
           blocoDeEventos(eventosRelevantes(eventos, mensagem)),
           historico.length
             ? `<conversa_recente>${NL}${historico.slice(-10).join(NL)}${NL}</conversa_recente>`
