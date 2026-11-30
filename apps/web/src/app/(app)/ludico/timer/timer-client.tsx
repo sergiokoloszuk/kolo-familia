@@ -2,10 +2,12 @@
 
 import { track } from "@/lib/analytics/track-client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { conviteDeTempo, RELATOS_ESPERA, textoAoVoltar, type RelatoEspera } from "@/lib/ludico/espera";
+import { definirTempoDaEspera, registrarEspera } from "../apoio-actions";
 
 const DURACOES = [1, 2, 3, 5, 10, 15, 20, 30];
 const DEPOIS_SUGESTOES = ["jantar", "dormir", "tomar banho", "guardar os brinquedos", "ir pra escola"];
@@ -84,11 +86,34 @@ const TEMAS: Record<TemaKey, Tema> = {
   },
 };
 
-export function TimerClient() {
+export function TimerClient({
+  temaInicial = "arco_iris",
+  minutosInicial = 10,
+  depoisInicial = "",
+  membroId,
+  bens = [],
+  anterior = null,
+}: {
+  temaInicial?: TemaKey;
+  minutosInicial?: number;
+  depoisInicial?: string;
+  membroId?: string;
+  bens?: { duracaoMin: number; n: number }[];
+  anterior?: number | null;
+} = {}) {
   const [fase, setFase] = useState<Fase>("setup");
-  const [duracaoMin, setDuracaoMin] = useState(10);
-  const [depois, setDepois] = useState("");
-  const [tema, setTema] = useState<TemaKey>("arco_iris");
+  const [duracaoMin, setDuracaoMin] = useState(DURACOES.includes(minutosInicial) ? minutosInicial : 10);
+  const [depois, setDepois] = useState(depoisInicial);
+  const [tema, setTema] = useState<TemaKey>(temaInicial in TEMAS ? temaInicial : "arco_iris");
+  const [bem, setBem] = useState<Record<number, number>>(() => {
+    const contagem: Record<number, number> = {};
+    for (const item of bens) contagem[item.duracaoMin] = item.n;
+    return contagem;
+  });
+  const [anteriorLocal, setAnteriorLocal] = useState<number | null>(anterior);
+  const [convite, setConvite] = useState<ReturnType<typeof conviteDeTempo>>(null);
+  const [relatoAviso, setRelatoAviso] = useState<string | null>(null);
+  const [, start] = useTransition();
 
   const totalMs = duracaoMin * 60 * 1000;
 
@@ -147,8 +172,52 @@ export function TimerClient() {
   const restanteMs = Math.max(totalMs - elapsed, 0);
   const depoisTxt = depois.trim() || "a próxima atividade";
 
+  function registrar(relato: RelatoEspera) {
+    const vezes = (bem[duracaoMin] ?? 0) + (relato === "bem" ? 1 : 0);
+    if (relato === "bem") setBem((atual) => ({ ...atual, [duracaoMin]: vezes }));
+    setConvite(relato === "bem" ? conviteDeTempo(duracaoMin, vezes) : null);
+    setRelatoAviso(null);
+    if (!membroId) return;
+    start(async () => {
+      const r = await registrarEspera({ membroId, duracaoMin, relato });
+      if (!r.ok) setRelatoAviso(r.error);
+    });
+  }
+
+  function aceitarConvite() {
+    if (!convite) return;
+    const anteriorAgora = convite.atual;
+    const proximo = convite.proximo;
+    setDuracaoMin(proximo);
+    setAnteriorLocal(anteriorAgora);
+    setConvite(null);
+    setFase("setup");
+    if (!membroId) return;
+    start(async () => {
+      const r = await definirTempoDaEspera({ membroId, minutos: proximo, anterior: anteriorAgora });
+      if (!r.ok) setRelatoAviso(r.error);
+    });
+  }
+
+  function voltarTempo() {
+    if (anteriorLocal == null) return;
+    const minutos = anteriorLocal;
+    setDuracaoMin(minutos);
+    setAnteriorLocal(null);
+    if (!membroId) return;
+    start(async () => {
+      await definirTempoDaEspera({ membroId, minutos, anterior: null });
+    });
+  }
+
   if (fase === "setup") {
     return (
+      <div className="flex flex-col gap-4">
+        {anteriorLocal != null && (
+          <button type="button" onClick={voltarTempo} className="min-h-11 w-fit rounded-full border border-brand-purple/30 px-4 text-sm font-semibold text-brand-purple">
+            {textoAoVoltar(anteriorLocal)}
+          </button>
+        )}
       <Setup
         duracaoMin={duracaoMin}
         setDuracaoMin={setDuracaoMin}
@@ -158,6 +227,7 @@ export function TimerClient() {
         setTema={setTema}
         onAvancar={() => setFase("antecipacao")}
       />
+      </div>
     );
   }
 
@@ -203,12 +273,33 @@ export function TimerClient() {
           </p>
           <p className="mt-4 font-heading text-xl text-brand-purple">Agora é hora de {depoisTxt}.</p>
         </div>
+        {convite ? (
+          <div className="flex w-full max-w-md flex-col gap-2 rounded-3xl bg-white p-4 text-left text-[#1E1433]">
+            <h2 className="font-heading text-2xl">{convite.titulo}</h2>
+            <p>{convite.texto}</p>
+            <button type="button" onClick={aceitarConvite} className="min-h-[60px] rounded-full bg-[#F5B50E] font-extrabold">
+              Sim, tentar {convite.proximo} minutos
+            </button>
+            <button type="button" onClick={() => { setConvite(null); voltarSetup(); }} className="min-h-11 rounded-full border font-bold">
+              Continuar com {convite.atual} por enquanto
+            </button>
+            <p className="text-sm text-[#62586F]">Vocês decidem. Se ficar difícil, dá para voltar ao tempo anterior.</p>
+          </div>
+        ) : (
+          <div className="flex w-full max-w-md flex-col gap-2">
+            <p className="font-heading text-xl">Como foi a espera?</p>
+            {RELATOS_ESPERA.map((item) => (
+              <button key={item.id} type="button" onClick={() => registrar(item.id)} className="min-h-11 rounded-2xl border-2 border-[#E8DFD1] bg-white font-extrabold text-[#1E1433]">
+                {item.rotulo}
+              </button>
+            ))}
+            <button type="button" onClick={voltarSetup} className="min-h-11 text-sm text-muted-foreground">Pular</button>
+          </div>
+        )}
+        {relatoAviso ? <p role="alert" className="text-sm text-amber-800">{relatoAviso}</p> : null}
         <div className="flex gap-3">
           <Button type="button" variant="outline" onClick={recomecar}>
             <RotateCcw className="size-4" aria-hidden /> De novo
-          </Button>
-          <Button type="button" onClick={voltarSetup}>
-            Voltar
           </Button>
         </div>
       </div>
@@ -276,11 +367,6 @@ export function TimerClient() {
  */
 function Visual({ tema, progresso }: { tema: Tema; progresso: number }) {
   const [ausente, setAusente] = useState(false);
-
-  // Tema mudou → tenta de novo (o novo tema pode ter vídeo).
-  useEffect(() => {
-    setAusente(false);
-  }, [tema.video]);
 
   if (ausente) {
     return <AnelProgresso progresso={progresso} emoji={tema.emoji} />;
