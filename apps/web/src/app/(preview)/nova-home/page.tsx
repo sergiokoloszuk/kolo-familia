@@ -23,7 +23,7 @@ import { ASSINAR_HREF, AUTISMO_EM_SINTONIA_SPOTIFY_URL, PRECO_MENSAL_PREVIEW } f
 export const metadata: Metadata = {
   title: "Kolo Família",
   description: "Orientações personalizadas para o dia a dia de famílias atípicas, com a Ayla no WhatsApp.",
-  robots: { index: false, follow: false },
+  alternates: { canonical: "/nova-home" },
 };
 
 const desafios = [

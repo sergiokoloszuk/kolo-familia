@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: number;
   }> = [
     { path: "/", changeFrequency: "weekly", priority: 1.0 },
+    { path: "/nova-home", changeFrequency: "weekly", priority: 0.9 },
     { path: "/precos", changeFrequency: "monthly", priority: 0.9 },
     { path: "/sobre", changeFrequency: "monthly", priority: 0.7 },
     { path: "/contato", changeFrequency: "monthly", priority: 0.6 },
