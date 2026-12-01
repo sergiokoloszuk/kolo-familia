@@ -17,6 +17,19 @@ const nextConfig: NextConfig = {
   },
   // Não anunciar a stack em toda resposta (`X-Powered-By: Next.js`).
   poweredByHeader: false,
+  // O domínio principal (kolofamilia.com.br, antes no Base44) abre direto a
+  // landing nova. Só a raiz muda; app.kolofamilia.com.br continua igual.
+  // Temporário (307) enquanto a home definitiva não está decidida.
+  async redirects() {
+    return [
+      {
+        source: "/",
+        has: [{ type: "host", value: "(www\\.)?kolofamilia\\.com\\.br" }],
+        destination: "/nova-home",
+        permanent: false,
+      },
+    ];
+  },
   // Cabeçalhos de segurança (auditoria de 12/11/2026: em produção só havia
   // HSTS). Nada aqui restringe script, estilo ou imagem — a CSP abaixo só
   // proíbe o app de ser aberto dentro de iframe de outro site (clickjacking).
