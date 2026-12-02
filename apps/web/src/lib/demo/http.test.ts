@@ -68,14 +68,14 @@ describe("CORS", () => {
   });
 });
 
-describe("período de teste (só os celulares liberados)", () => {
-  it("MORDE: sem DEMO_PUBLICO=1 e sem lista, ninguém recebe código", async () => {
+describe("acesso público e janela interna da Demo", () => {
+  it("com a Demo habilitada, o público não depende de uma segunda flag", async () => {
     const { telefoneLiberadoNaDemo } = await import("./http");
-    expect(telefoneLiberadoNaDemo("11987654321", {})).toBe(false);
+    expect(telefoneLiberadoNaDemo("11987654321", {})).toBe(true);
   });
-  it("aceita o celular da lista, com qualquer máscara", async () => {
+  it("DEMO_PUBLICO=0 restringe à lista, com qualquer máscara", async () => {
     const { telefoneLiberadoNaDemo } = await import("./http");
-    const env = { DEMO_TELEFONES_TESTE: "+55 (11) 98765-4321, 21999990000" };
+    const env = { DEMO_PUBLICO: "0", DEMO_TELEFONES_TESTE: "+55 (11) 98765-4321, 21999990000" };
     expect(telefoneLiberadoNaDemo("(11) 98765-4321", env)).toBe(true);
     expect(telefoneLiberadoNaDemo("5521999990000", env)).toBe(true);
     expect(telefoneLiberadoNaDemo("11912345678", env)).toBe(false);

@@ -10,6 +10,10 @@ const CANDIDATA = readFileSync(
   resolve(process.cwd(), "src/lib/demo/candidata-publica.ts"),
   "utf8",
 );
+const REGRAS = readFileSync(
+  resolve(process.cwd(), "src/lib/demo/regras.ts"),
+  "utf8",
+);
 
 describe("jornada pública da Demo", () => {
   it("tem começo, meio e fim satisfeito sempre acessível", () => {
@@ -37,5 +41,12 @@ describe("jornada pública da Demo", () => {
     expect(CANDIDATA).toContain("aliasesDeSkillsDoContexto");
     expect(CANDIDATA).toMatch(/selecionarSkillsParaConversa\([\s\S]*?\)\.slice\(0, 2\)/);
     expect(CANDIDATA).toContain("contexto_informado_nesta_demo");
+  });
+
+  it("preserva o que funcionava no app anterior sem transformar diagnóstico em certeza", () => {
+    expect(REGRAS).toContain("o mecanismo por trás do comportamento");
+    expect(REGRAS).toContain("Interesses são pontes valiosas");
+    expect(REGRAS).toContain("Entregue um bloco completo e útil por vez");
+    expect(REGRAS).toContain("não transforme diagnóstico em perfil automático");
   });
 });

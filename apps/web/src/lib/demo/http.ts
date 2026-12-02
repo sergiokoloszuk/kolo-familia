@@ -25,16 +25,16 @@ export function demoHabilitada(): boolean {
 }
 
 /**
- * Período de teste da responsável: enquanto `DEMO_PUBLICO` não for "1", só os
- * celulares de `DEMO_TELEFONES_TESTE` (separados por vírgula, qualquer
- * máscara) recebem código. Fail-closed: lista vazia = ninguém. Liberar para
- * todos é pôr `DEMO_PUBLICO=1`.
+ * Com a Demo habilitada, o acesso é público por padrão. `DEMO_PUBLICO=0`
+ * recoloca temporariamente a allowlist de `DEMO_TELEFONES_TESTE` para uma
+ * janela interna de QA. O desligamento de emergência continua fail-closed em
+ * `DEMO_AYLA_HABILITADA`: sem ele, nenhuma rota executa nem envia WhatsApp.
  */
 export function telefoneLiberadoNaDemo(
   whatsapp: unknown,
   env: Record<string, string | undefined> = process.env,
 ): boolean {
-  if (env.DEMO_PUBLICO === "1") return true;
+  if (env.DEMO_PUBLICO !== "0") return true;
   const e164 = whatsappParaE164(String(whatsapp ?? ""));
   if (!e164) return true; // a validação do serviço devolve "dados_invalidos"
   const chave = chaveDoTelefone(e164);

@@ -8,6 +8,22 @@ import { SimuladorDemo } from "./simulador-demo";
 
 export const dynamic = "force-dynamic";
 
+function telefoneLegivel(valor: string): string {
+  const digitos = valor.replace(/\D/g, "");
+  const nacional = digitos.startsWith("55") ? digitos.slice(2) : digitos;
+  if (nacional.length !== 11) return valor;
+  return `+55 (${nacional.slice(0, 2)}) ${nacional.slice(2, 7)}-${nacional.slice(7)}`;
+}
+
+function dataLegivel(valor: string | null): string {
+  if (!valor) return "—";
+  return new Intl.DateTimeFormat("pt-BR", {
+    dateStyle: "short",
+    timeStyle: "short",
+    timeZone: "America/Sao_Paulo",
+  }).format(new Date(valor));
+}
+
 /**
  * SIMULADOR DA DEMONSTRAÇÃO DA LANDING (PEND-259).
  *
@@ -19,9 +35,15 @@ export default async function DemonstracaoAdminPage() {
   await requireAdmin();
   const ligada = demoHabilitada();
   const db = createServiceRoleClient();
-  const [base, encanto] = await Promise.all([
+  const [base, encanto, celulares] = await Promise.all([
     metricasDemo(db, "nova"),
     metricasEncantamentoDemo(db, "nova"),
+    db
+      .from("demonstracoes_ayla")
+      .select("id,nome,telefone_e164,verificado_em,encerrada_em,turnos", { count: "exact" })
+      .not("verificado_em", "is", null)
+      .order("verificado_em", { ascending: false })
+      .limit(200),
   ]);
   const valor = (n: number | "erro") => n === "erro" ? "—" : n.toLocaleString("pt-BR");
   return (
@@ -70,6 +92,54 @@ export default async function DemonstracaoAdminPage() {
             ["Clicaram para assinar", encanto.demo_assinatura_aberta],
           ].map(([rotulo, total]) => <div key={String(rotulo)} className="rounded-2xl border bg-white p-4"><p className="text-sm text-muted-foreground">{rotulo}</p><p className="mt-1 text-2xl font-semibold">{valor(total as number | "erro")}</p></div>)}
         </div>
+      </section>
+
+      <section className="space-y-3">
+        <div>
+          <h2 className="font-heading text-2xl">Celulares que já usaram a Demo</h2>
+          <p className="text-sm text-muted-foreground">
+            Confirmar o código consome a única demonstração desse celular. A trava usa o número normalizado,
+            então variações com +55, máscara ou sem o nono dígito não liberam uma segunda tentativa.
+            {typeof celulares.count === "number" ? ` Total confirmado: ${celulares.count.toLocaleString("pt-BR")}.` : ""}
+          </p>
+        </div>
+        {celulares.error ? (
+          <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+            Não foi possível carregar os celulares agora. A trava da Demo continua ativa.
+          </p>
+        ) : celulares.data && celulares.data.length > 0 ? (
+          <div className="overflow-x-auto rounded-2xl border bg-white">
+            <table className="w-full min-w-[720px] text-left text-sm">
+              <thead className="border-b bg-muted/40 text-muted-foreground">
+                <tr>
+                  <th className="px-4 py-3 font-medium">Celular</th>
+                  <th className="px-4 py-3 font-medium">Pessoa</th>
+                  <th className="px-4 py-3 font-medium">Confirmou em</th>
+                  <th className="px-4 py-3 font-medium">Conversa</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y">
+                {celulares.data.map((item) => (
+                  <tr key={item.id}>
+                    <td className="whitespace-nowrap px-4 py-3 font-medium">{telefoneLegivel(item.telefone_e164)}</td>
+                    <td className="px-4 py-3">{item.nome}</td>
+                    <td className="whitespace-nowrap px-4 py-3">{dataLegivel(item.verificado_em)}</td>
+                    <td className="px-4 py-3">
+                      {item.encerrada_em ? "Encerrada" : `${item.turnos} turno${item.turnos === 1 ? "" : "s"}`}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <p className="rounded-2xl border bg-white p-4 text-sm text-muted-foreground">
+            Nenhum celular confirmou a demonstração ainda.
+          </p>
+        )}
+        {typeof celulares.count === "number" && celulares.count > 200 && (
+          <p className="text-xs text-muted-foreground">Mostrando os 200 usos confirmados mais recentes.</p>
+        )}
       </section>
 
       <SimuladorDemo />

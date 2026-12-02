@@ -163,6 +163,13 @@ Se vier `motivo: "envio_falhou"` (503), a landing pode chamar de novo depois de 
 - **Jeito de pensar** (Core): é o mesmo Core da Ayla das famílias. Ajustar o Core muda as duas.
 - **Fronteiras fixas** (no código, `REGRAS_FIXAS_DEMONSTRACAO`): não promete dias grátis, não diz que conhece a criança, não pede documentos e orienta CVV 188, SAMU 192 ou 190 em caso de risco.
 
+## Consultar quem já utilizou
+
+`/admin/demonstracao` lista somente registros com `verificado_em`: são os
+celulares que receberam e confirmaram o código e, portanto, consumiram a única
+Demo. Pedidos de código não confirmados não aparecem como uso. A lista mostra
+os 200 mais recentes e o total confirmado; seu acesso exige Admin.
+
 ## Dados pessoais
 
 Nome, e-mail, telefone e conversa ficam em `demonstracoes_ayla` e

@@ -11822,6 +11822,17 @@ TypeScript, lint focal e build Next/Webpack com 113 páginas. O smoke público
 confirmou `/teste-gratis` HTTP 200 e as novas rotas `/api/demo/sessao` e
 `/api/demo/evento` falhando fechadas, sem telefone, código ou WhatsApp. Isso
 prova a publicação técnica, não o aceite humano da conversa.
+
+**02/12/2026 — candidata seguinte, ainda local:** o Admin passa a listar os
+celulares que efetivamente confirmaram o código (nome, data e estado da
+conversa), sem confundir pedido de código com uso consumido. A trava existente
+continua em duas camadas: consulta por `telefone_chave` normalizada e índice
+único parcial para demonstrações confirmadas. A voz da conversa também
+incorpora o que funcionava no app anterior — explicação do mecanismo, forças,
+cuidado com a pessoa adulta, interesses confirmados e caminhos visíveis — sem
+herdar relatórios gigantes, números universais ou inferências automáticas pelo
+diagnóstico. Prova local: 33 testes focais e lint focal passaram; TypeScript
+passou depois da inclusão da lista. Publicação e prova no Admin ainda faltam.
 **02/12/2026 — próxima missão planejada:** a evolução para uma Demo que parte
 de contexto zero, preserva a voz dos Especialistas, integra questões que
 misturam temas, mede utilidade/cabimento e convida ao pagamento só depois de
