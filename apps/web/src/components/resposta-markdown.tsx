@@ -16,7 +16,7 @@ const RE_DIVISOR = /^(-{3,}|\*{3,}|_{3,})$/;
 const RE_TITULO = /^(#{1,6})\s+(.*)$/;
 const RE_CITACAO = /^>\s?/;
 const RE_BULLET = /^([-*•])\s+/;
-const RE_ORDENADA = /^\d+\.\s+/;
+const RE_ORDENADA = /^(\d+)\.\s+/;
 
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
   const nodes: ReactNode[] = [];
@@ -145,9 +145,11 @@ export function RespostaMarkdown({
     }
 
     if (RE_ORDENADA.test(t)) {
-      const itens: string[] = [];
+      const itens: Array<{ numero: string; texto: string }> = [];
       while (i < linhas.length && RE_ORDENADA.test(linhas[i].trim())) {
-        itens.push(linhas[i].trim().replace(RE_ORDENADA, ""));
+        const item = linhas[i].trim();
+        const match = item.match(RE_ORDENADA)!;
+        itens.push({ numero: match[1], texto: item.replace(RE_ORDENADA, "") });
         i++;
       }
       blocks.push(
@@ -155,9 +157,9 @@ export function RespostaMarkdown({
           {itens.map((it, ii) => (
             <li key={ii} className="flex gap-2.5 leading-relaxed">
               <span aria-hidden className="shrink-0 font-semibold text-brand-purple">
-                {ii + 1}.
+                {it.numero}.
               </span>
-              <span className="flex-1">{renderInline(it, `ol-${key}-${ii}`)}</span>
+              <span className="flex-1">{renderInline(it.texto, `ol-${key}-${ii}`)}</span>
             </li>
           ))}
         </ol>,
