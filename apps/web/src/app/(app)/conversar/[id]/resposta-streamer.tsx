@@ -173,7 +173,9 @@ export function RespostaStreamer({
         </div>
       )}
 
-      {opcoesDisponiveis.length > 0 && !streaming && !pendingUser && (
+      {opcoesDisponiveis.length > 0 &&
+        !streaming &&
+        (!pendingUser || respostaChegou) && (
         <div className="flex flex-col gap-3">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
             {opcoesResposta.length > 0

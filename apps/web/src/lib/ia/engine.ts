@@ -25,7 +25,10 @@ import {
   type ValidationResult,
 } from "./validators";
 import { validateWithAI } from "./validator-ai";
-import { PROMPT_PILOTO_AYLA_POR_TEMA } from "@/lib/ayla/ayla-por-tema";
+import {
+  intencaoParaEspecialista,
+  PROMPT_PILOTO_AYLA_POR_TEMA,
+} from "@/lib/ayla/ayla-por-tema";
 
 export type EngineResponse = {
   texto: string;
@@ -167,12 +170,15 @@ export async function prepararRespostaStream(params: {
   }
 
   const temaDoTurno = especialista?.tema ?? turno.tema;
+  const intencaoDoPrompt = especialista
+    ? intencaoParaEspecialista(turno.intencao)
+    : turno.intencao;
   const { system: systemBase, messages } = assemblePrompt({
     skills: roteadas.map((r) => r.skill),
     ctx,
     userInput,
     modo: { kind: "conversa" },
-    intencao: turno.intencao,
+    intencao: intencaoDoPrompt,
     tema: temaDoTurno,
     aceite: turno.aceite,
     fatosComerciais: semTrial ? FATOS_COMERCIAIS_SEM_TRIAL : FATOS_COMERCIAIS,

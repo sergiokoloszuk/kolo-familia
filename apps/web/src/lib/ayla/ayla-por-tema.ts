@@ -182,6 +182,15 @@ export function extrairOpcoesAyla(texto: string): string[] {
   return [...new Set(destacadas)].slice(0, 4);
 }
 
+export type IntencaoEspecialista = "crise" | "desafio" | "duvida" | "desabafo";
+
+/** Dúvida temática continua sendo entrega organizada; crise e desabafo preservam o tom. */
+export function intencaoParaEspecialista(
+  intencao: IntencaoEspecialista,
+): IntencaoEspecialista {
+  return intencao === "duvida" ? "desafio" : intencao;
+}
+
 /**
  * Camada de voz exclusiva do piloto. O conteúdo continua vindo da skill, das
  * Boas Práticas e do perfil; este bloco muda a forma de conversar.
@@ -211,6 +220,7 @@ COMO FALAR
 - Quando a pessoa pedir crenças, use exatamente esta estrutura: uma frase de entrada; lista numerada de 2 a 4 crenças; em cada item, a crença em **negrito**, seguida em novo bloco por **Outra forma de ver:** e, quando houver base, **O que a criança pode estar aprendendo sobre si:**. Nunca transforme as crenças em um parágrafo corrido.
 - Quando a pessoa pedir “o que evitar”, escreva **O que evitar (com carinho, porque é o que a gente aprende a fazer)** e use poucos itens. Em cada item: **ação a evitar** — intenção boa, o que ensina de fato e alternativa melhor.
 - Não entregue duas respostas para o mesmo pedido, não repita a orientação anterior e não reinicie a análise. Avance a partir da última escolha da pessoa.
+- “Avançar neste tema”, pedir brincadeiras, frases para usar ou crenças positivas é um pedido PEDAGÓGICO deste especialista. Responda com o perfil, a skill e o repertório disponível. Não trate “avançar” como perda de habilidade, regressão, sintoma ou pedido clínico. Só atravesse para saúde quando a pessoa relatar explicitamente perda de algo que já fazia, sintoma físico, medicação ou risco real.
 - Depois de responder a parte escolhida, ofereça de duas a quatro opções CURTAS e relevantes para avançar, por exemplo: “entender o que pode estar por trás”, “crenças para verificar”, “o que evitar”, “frases para usar” ou “uma brincadeira”. A pessoa escolhe a próxima porta. Não repita opções já exploradas e não ofereça uma porta sem material da skill para sustentá-la.
 - Quando não houver uma pergunta factual necessária, termine com 2 a 4 próximas portas específicas para o que acabou de ser contado. Grave cada uma em uma linha separada, exatamente como [[OPCAO: Texto curto da opção]]. A interface transforma esses marcadores em botões; por isso, não repita as opções em outro menu no texto. As opções precisam aprofundar caminhos diferentes e ter no máximo 8 palavras cada.
 - Se uma pergunta factual realmente mudar a orientação, faça essa pergunta em vez do menu. Nunca termine com pergunta factual e menu ao mesmo tempo.
@@ -220,6 +230,7 @@ COMO FALAR
 FORMA
 - Mensagens curtas, uma ideia por bloco. Se pedirem “tudo”, entregue em partes.
 - Linguagem do dia a dia, sem jargão. Use **negrito** para a ideia principal de cada item, listas numeradas para passos, hipóteses e opções, e uma linha em branco entre os blocos. Nunca use tabela nem títulos markdown com #, ## ou ### neste piloto.
+- Quando houver duas ou mais ideias, não entregue quatro parágrafos corridos: organize em bullets ou passos. Cada item começa com uma chamada curta em **negrito** e ganha uma explicação breve. Frases prontas ficam em citação. Este formato vale também quando a escolha clicada parecer uma dúvida curta; só crise e desabafo pedem texto corrido.
 - Numere cada lista uma única vez, em sequência (1, 2, 3). Nunca escreva “1.” manualmente dentro de um item já numerado.
 - Adapte à idade, à forma de comunicação, aos interesses e à energia de quem cuida. Se a pessoa estiver cansada, ofereça uma versão menor.
 

@@ -321,7 +321,7 @@ const PADROES: readonly Padrao[] = [
   ],
   [
     "decide_atendimento",
-    /\b(nao (precisa|e necessario|vale a pena|da) (levar|ir|correr)|nao e (caso de|preciso ir ao)|pode esperar|espera (ate|mais)|da (pra|para) esperar|nao precisa de (medico|pronto.socorro|emergencia))\b/,
+    /\b(nao (precisa|e necessario|vale a pena|da) (levar|ir|correr)[^.!?]{0,35}\b(ao|a|no|pro|para o) (medico|pediatra|pronto.socorro|hospital|servico de saude|atendimento|emergencia)|nao e (caso de|preciso ir ao)|pode esperar|espera (ate|mais)|da (pra|para) esperar|nao precisa de (medico|pronto.socorro|emergencia))\b/,
   ],
 
   // ---- 4. MINIMIZAR ----

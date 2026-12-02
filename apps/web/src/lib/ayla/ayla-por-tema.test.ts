@@ -3,6 +3,7 @@ import {
   PROMPT_PILOTO_AYLA_POR_TEMA,
   TEMAS_AYLA,
   extrairOpcoesAyla,
+  intencaoParaEspecialista,
   resolverSkillDoTema,
   temaAylaPorKey,
 } from "./ayla-por-tema";
@@ -40,6 +41,7 @@ describe("Ayla por tema", () => {
     expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("uma linha em branco");
     expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("quero tudo");
     expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("[[OPCAO:");
+    expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("pedido PEDAGÓGICO");
   });
 
   it("extrai próximas portas estruturadas e reconhece a frase já publicada", () => {
@@ -58,5 +60,11 @@ describe("Ayla por tema", () => {
       "um combinado visual",
       "perceber os sinais antes",
     ]);
+  });
+
+  it("mantém dúvida temática no formato organizado sem mudar crise ou desabafo", () => {
+    expect(intencaoParaEspecialista("duvida")).toBe("desafio");
+    expect(intencaoParaEspecialista("crise")).toBe("crise");
+    expect(intencaoParaEspecialista("desabafo")).toBe("desabafo");
   });
 });
