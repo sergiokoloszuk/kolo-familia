@@ -87,6 +87,23 @@ describe("Cronômetro com bichinhos", () => {
     expect(markup).toContain("tomar banho");
     expect(markup).toContain("5:00");
     expect(markup).toContain("Começar");
+    expect(markup).toContain("Esperando junto");
+    expect(markup).toContain("Robô neutro da Kolo");
+  });
+
+  it("mostra o avatar selecionado da criança quando ele existe", () => {
+    const markup = html({ avatarUrl: "https://cdn.exemplo.test/avatar-assinado.webp" });
+    expect(markup).toContain("https://cdn.exemplo.test/avatar-assinado.webp");
+    expect(markup).toContain("Avatar de Manu");
+    expect(markup).not.toContain("Robô neutro da Kolo");
+  });
+
+  it("convida a criar avatar sem bloquear o cronômetro", () => {
+    const markup = html({ avatarHref: "/configuracoes/avatar/crianca-1?retomar=%2Fludico%2Ftimer" });
+    expect(markup).toContain("Criar avatar de Manu");
+    expect(markup).toContain("nas Rotinas e nas Histórias");
+    expect(markup).toContain('href="/configuracoes/avatar/crianca-1?retomar=%2Fludico%2Ftimer"');
+    expect(markup).toContain("Começar");
   });
 
   it("mostra as oito cenas aprovadas com ilustração e descrição", () => {
@@ -127,8 +144,23 @@ describe("Cronômetro com bichinhos", () => {
   it("separa o histórico por família e criança na rota autenticada", () => {
     const pagina = readFileSync(new URL("../../app/(app)/ludico/timer/page.tsx", import.meta.url), "utf8");
     expect(pagina).toContain('.eq("family_account_id", family!.id)');
+    expect(pagina).toContain('.eq("membro_atipico_id", ativaId)');
+    expect(pagina).toContain('from("avatares_membros_atipicos")');
+    expect(pagina).toContain("assinarImagem");
+    expect(pagina).toContain("avatarUrl={avatarUrl}");
+    expect(pagina).toContain("avatarHref=");
     expect(pagina).toContain("key={ativaId}");
     expect(pagina).toContain('storageScope={`${family!.id}:${ativaId}`}');
     expect(pagina).toContain('origem === "kit-espera"');
+  });
+
+  it("mantém movimento contínuo e respeita redução de movimento", () => {
+    const css = readFileSync(new URL("../../app/(app)/ludico/timer/timer-animations.module.css", import.meta.url), "utf8");
+    const cenas = readFileSync(new URL("../../app/(app)/ludico/timer/timer-scenes.tsx", import.meta.url), "utf8");
+    expect(css).toContain("animation: spin 7s linear infinite");
+    expect(css).toContain("@media (prefers-reduced-motion: reduce)");
+    expect(cenas).toContain("className={motion.spin}");
+    expect(cenas).toContain("className={motion.fly}");
+    expect(cenas).toContain("className={motion.swim}");
   });
 });

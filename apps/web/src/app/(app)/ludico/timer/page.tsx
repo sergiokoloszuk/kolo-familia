@@ -1,6 +1,7 @@
 import { loadFamilyContext } from "@/lib/auth/require-user";
 import { resolverCriancaAtivaId } from "@/lib/crianca-ativa";
 import { capitalizarNome } from "@/lib/nome";
+import { assinarImagem } from "@/lib/storage/imagens";
 import { TimerClient } from "./timer-client";
 import type { TimerThemeKey } from "./timer-scenes";
 
@@ -52,6 +53,21 @@ export default async function TimerPage({
   }));
   const ativaId = (await resolverCriancaAtivaId(criancas)) ?? criancas[0]?.id ?? "sem-crianca";
   const nomeCrianca = criancas.find((crianca) => crianca.id === ativaId)?.nome ?? "";
+  const { data: avatar } = ativaId !== "sem-crianca"
+    ? await supabase
+        .from("avatares_membros_atipicos")
+        .select("imagem_url")
+        .eq("membro_atipico_id", ativaId)
+        .eq("family_account_id", family!.id)
+        .order("selecionado", { ascending: false })
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle()
+    : { data: null };
+  const avatarUrl = await assinarImagem(
+    supabase,
+    (avatar?.imagem_url as string | null | undefined) ?? null,
+  );
   const depoisInicial = typeof params.depois === "string"
     ? params.depois.slice(0, 80)
     : "ir para a mesa";
@@ -69,6 +85,8 @@ export default async function TimerPage({
         retornoHref={veioDoKit ? "/ludico/kit-espera" : "/ludico"}
         retornoLabel={veioDoKit ? "Kit de espera" : "Lúdico"}
         nomeCrianca={nomeCrianca}
+        avatarUrl={avatarUrl}
+        avatarHref={ativaId !== "sem-crianca" ? `/configuracoes/avatar/${ativaId}?retomar=${encodeURIComponent("/ludico/timer")}` : null}
         storageScope={`${family!.id}:${ativaId}`}
       />
     </div>

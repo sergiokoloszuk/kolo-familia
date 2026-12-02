@@ -33,6 +33,16 @@ Referência visual e funcional: `ludico5.html`, SHA-256
 Cada cena é vetorial e seu estado deriva do progresso real do cronômetro. Não
 há vídeo em loop fingindo marcar o tempo nem fallback com emoji.
 
+Além da transformação ligada ao relógio, todas as cenas têm movimento ambiente
+contínuo para a experiência não parecer congelada. O caleidoscópio gira durante
+toda a espera. A preferência do sistema por movimento reduzido é respeitada.
+
+O avatar selecionado da criança ativa acompanha a cena. Se ainda não houver um
+avatar, aparece o robô neutro da Kolo — nunca o avatar de outra criança ou
+família. Nesse caso, um convite não bloqueante leva à criação do avatar e volta
+ao Timer. Rotina Visual e Histórias oferecem o mesmo convite nos seus fluxos.
+A descrição usada para criar avatares inclui também a cor dos olhos.
+
 ## Fluxo
 
 1. A cena abre pronta com Sapinho, cinco minutos e “ir para a mesa”.

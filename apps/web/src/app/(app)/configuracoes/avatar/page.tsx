@@ -62,6 +62,7 @@ export default async function AvataresIndexPage() {
         idade: d.idade ?? idade,
         generoVisual: d.generoVisual ?? null,
         tomPele: d.tomPele ?? null,
+        olhosCor: d.olhosCor ?? null,
         cabeloCor: d.cabeloCor ?? null,
         cabeloComprimento: d.cabeloComprimento ?? null,
         cabeloTextura: d.cabeloTextura ?? null,
@@ -74,6 +75,7 @@ export default async function AvataresIndexPage() {
         idade,
         generoVisual: null,
         tomPele: null,
+        olhosCor: null,
         cabeloCor: null,
         cabeloComprimento: null,
         cabeloTextura: null,
@@ -109,8 +111,8 @@ export default async function AvataresIndexPage() {
         </h1>
         <p className="max-w-2xl text-sm text-muted-foreground">
           Aqui você cria os personagens ilustrados de cada um (vários estilos 3D —
-          animação, massinha, boneco…). <strong>São eles que entram nas Histórias e
-          nas Rotinas visuais.</strong> Crie quantos quiser por pessoa e escolha qual
+          animação, massinha, boneco…). <strong>São eles que entram nas Histórias,
+          nas Rotinas visuais e no Cronômetro.</strong> Crie quantos quiser por pessoa e escolha qual
           fica em uso. Não guardamos fotos — só a ilustração.
         </p>
         <div className="mt-1 flex flex-wrap gap-2">
@@ -125,6 +127,12 @@ export default async function AvataresIndexPage() {
             className="inline-flex items-center gap-1.5 rounded-full border border-brand-purple/30 bg-white px-3 py-1.5 text-xs font-semibold text-brand-purple transition-colors hover:bg-kolo-lilas-bg-2"
           >
             Montar uma rotina visual →
+          </Link>
+          <Link
+            href="/ludico/timer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-brand-purple/30 bg-white px-3 py-1.5 text-xs font-semibold text-brand-purple transition-colors hover:bg-kolo-lilas-bg-2"
+          >
+            Abrir o cronômetro →
           </Link>
         </div>
       </header>

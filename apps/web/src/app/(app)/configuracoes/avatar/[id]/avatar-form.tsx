@@ -176,6 +176,16 @@ export function AvatarForm({
           }
         />
         <Field
+          label="Cor dos olhos"
+          control={
+            <Input
+              value={form.olhosCor ?? ""}
+              onChange={(e) => update("olhosCor", e.target.value || null)}
+              placeholder="Ex: castanhos, verdes, azuis"
+            />
+          }
+        />
+        <Field
           label="Cor do cabelo"
           control={
             <Input

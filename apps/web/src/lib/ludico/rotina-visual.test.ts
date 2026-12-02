@@ -465,7 +465,10 @@ describe("a tela é ferramenta, não landing", () => {
 
   it("sem personagem criado, oferece criar — e não uma opção quebrada", () => {
     expect(FORM).toMatch(/Criar personagem/);
-    expect(FORM).toMatch(/href="\/configuracoes\/avatar"/);
+    expect(FORM).toMatch(/Criar avatar/);
+    expect(FORM).toMatch(/A rotina continua disponível mesmo sem ele/);
+    expect(FORM).toMatch(/\/configuracoes\/avatar\/\$\{membroId\}/);
+    expect(FORM).toMatch(/href=\{avatarHref\}/);
   });
 
   it("a miniatura do personagem aparece quando existe", () => {

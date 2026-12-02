@@ -93,6 +93,7 @@ export function CriarRotinaVisual({
   const [enviando, iniciar] = useTransition();
 
   const passos = useMemo(() => linhas.map((l) => l.trim()).filter(Boolean), [linhas]);
+  const avatarHref = `/configuracoes/avatar/${membroId}?retomar=${encodeURIComponent("/ludico/rotinas")}`;
 
   /**
    * Os interesses REAIS da criança vêm primeiro — é o que faz o cartão ter a
@@ -176,6 +177,19 @@ export function CriarRotinaVisual({
           <span className="text-sm text-white/80">Passo {Math.min(etapa + 1, total)} de {total}</span>
         </div>
       </header>
+
+      {!temAvatar ? (
+        <aside className="mx-auto mt-3 flex w-full max-w-2xl flex-wrap items-center gap-3 rounded-3xl border border-white/25 bg-white/12 p-3 text-white shadow-lg backdrop-blur-sm">
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-2xl text-[#6A1FB0]" aria-hidden>✦</span>
+          <p className="min-w-44 flex-1 text-sm leading-snug text-white/90">
+            <strong className="block text-white">Quer {nomeMembro || "a criança"} nos cartões?</strong>
+            Crie o personagem uma vez. A rotina continua disponível mesmo sem ele.
+          </p>
+          <Link href={avatarHref} className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#F5B50E] px-4 text-sm font-extrabold text-[#1E1433] shadow-md">
+            Criar avatar{nomeMembro ? ` de ${nomeMembro}` : ""}
+          </Link>
+        </aside>
+      ) : null}
 
       <div className="mx-auto mt-3 grid w-full max-w-2xl gap-1.5" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }} aria-hidden>
         {Array.from({ length: total }, (_, k) => (
@@ -344,7 +358,7 @@ export function CriarRotinaVisual({
             <div className="flex flex-col gap-3">
               <p className="rounded-3xl bg-white p-4 text-[#1E1433]">
                 Quer que {nomeMembro || "a criança"} seja personagem dos cartões?{" "}
-                <Link href="/configuracoes/avatar" className="font-semibold text-[#6A1FB0]">
+                <Link href={avatarHref} className="font-semibold text-[#6A1FB0]">
                   Criar personagem {nomeMembro ? `d${nomeMembro.endsWith("a") ? "a" : "o"} ${nomeMembro}` : ""} →
                 </Link>
               </p>

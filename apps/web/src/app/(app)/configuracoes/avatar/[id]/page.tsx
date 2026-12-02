@@ -69,6 +69,7 @@ export default async function AvatarMembroPage(
     idade: descricao.idade ?? idade,
     generoVisual: descricao.generoVisual ?? null,
     tomPele: descricao.tomPele ?? null,
+    olhosCor: descricao.olhosCor ?? null,
     cabeloCor: descricao.cabeloCor ?? null,
     cabeloComprimento: descricao.cabeloComprimento ?? null,
     cabeloTextura: descricao.cabeloTextura ?? null,
@@ -105,7 +106,7 @@ export default async function AvatarMembroPage(
             <CardTitle className="text-base">Avatares de {membro.nome}</CardTitle>
             <CardDescription>
               Toque em <strong>Usar este</strong> pra escolher qual avatar entra nas
-              Histórias, Rotinas e ilustrações.
+              Histórias, Rotinas, Cronômetros e ilustrações.
             </CardDescription>
           </CardHeader>
           <CardContent>

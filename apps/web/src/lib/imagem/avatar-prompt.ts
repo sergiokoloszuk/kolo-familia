@@ -123,6 +123,7 @@ export type AvatarDescricao = {
   idade?: number | null;
   generoVisual?: "menino" | "menina" | "neutro" | null;
   tomPele?: "muito_clara" | "clara" | "media" | "morena" | "negra_clara" | "negra" | null;
+  olhosCor?: string | null; // texto livre: "castanhos", "verdes", etc
   cabeloCor?: string | null; // texto livre: "castanho escuro", "ruivo", etc
   cabeloComprimento?: "curto" | "medio" | "longo" | null;
   cabeloTextura?: "liso" | "ondulado" | "cacheado" | "crespo" | null;
@@ -166,6 +167,8 @@ export function montarPromptCanonico(d: AvatarDescricao): string {
     };
     sujeitoBase.push(`de ${pele[d.tomPele]}`);
   }
+
+  if (d.olhosCor) sujeitoBase.push(`olhos ${d.olhosCor}`);
 
   // Cabelo
   if (d.cabeloCor || d.cabeloComprimento || d.cabeloTextura) {

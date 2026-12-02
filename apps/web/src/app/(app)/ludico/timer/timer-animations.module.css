@@ -1,0 +1,96 @@
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+@keyframes fly {
+  0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+  35% { transform: translate(8px, -7px) rotate(5deg); }
+  70% { transform: translate(-5px, 4px) rotate(-2deg); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+@keyframes flutter {
+  0%, 100% { transform: rotate(-3deg) translateY(0); }
+  50% { transform: rotate(4deg) translateY(-9px); }
+}
+
+@keyframes wiggle {
+  0%, 70%, 100% { transform: rotate(0deg); }
+  76% { transform: rotate(-3deg); }
+  82% { transform: rotate(3deg); }
+  88% { transform: rotate(-2deg); }
+  94% { transform: rotate(2deg); }
+}
+
+@keyframes swim {
+  0%, 100% { transform: translateX(0) rotate(-2deg); }
+  50% { transform: translateX(7px) rotate(3deg); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: .35; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+@keyframes pour {
+  to { stroke-dashoffset: -38; }
+}
+
+@keyframes arrowPulse {
+  0%, 100% { opacity: .55; transform: translateY(3px); }
+  50% { opacity: 1; transform: translateY(-3px); }
+}
+
+.bob,
+.breathe,
+.flutter,
+.wiggle,
+.swim,
+.spin,
+.sparkle,
+.arrowPulse,
+.avatarBob {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bob { animation: bob 2.2s ease-in-out infinite; }
+.fly { animation: fly 1.7s ease-in-out infinite; }
+.breathe { animation: breathe 2.4s ease-in-out infinite; }
+.flutter { animation: flutter 1.35s ease-in-out infinite; }
+.wiggle { animation: wiggle 2.1s ease-in-out infinite; }
+.swim { animation: swim 1.8s ease-in-out infinite; }
+.spin {
+  animation: spin 7s linear infinite;
+  transform-box: view-box;
+  transform-origin: 400px 230px;
+}
+.sparkle { animation: sparkle 1.9s ease-in-out infinite; }
+.pour { animation: pour .9s linear infinite; }
+.arrowPulse { animation: arrowPulse 1.15s ease-in-out infinite; }
+.avatarBob { animation: bob 2.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bob,
+  .fly,
+  .breathe,
+  .flutter,
+  .wiggle,
+  .swim,
+  .spin,
+  .sparkle,
+  .pour,
+  .arrowPulse,
+  .avatarBob {
+    animation: none;
+  }
+}

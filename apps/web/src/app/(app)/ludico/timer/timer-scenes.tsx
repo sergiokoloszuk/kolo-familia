@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import motion from "./timer-animations.module.css";
 
 export type TimerThemeKey =
   | "sapinho"
@@ -92,22 +93,26 @@ function FrogScene({ progress }: { progress: number }) {
       ))}
       {[0, 1, 2, 3, 4].map((index) => (
         <g key={index} style={stepStyle(index >= completed)} transform={`translate(${195 + index * 112} ${235 + (index % 2) * 34})`}>
-          <ellipse cx="-7" cy="-5" rx="8" ry="4" fill="#E6F7FF" />
-          <ellipse cx="7" cy="-5" rx="8" ry="4" fill="#E6F7FF" />
-          <circle r="6" fill="#28173D" />
-          <circle cx="2" cy="-2" r="1.5" fill="#FFFFFF" />
+          <g className={motion.fly} style={{ animationDelay: `${index * -.27}s` }}>
+            <ellipse cx="-7" cy="-5" rx="8" ry="4" fill="#E6F7FF" />
+            <ellipse cx="7" cy="-5" rx="8" ry="4" fill="#E6F7FF" />
+            <circle r="6" fill="#28173D" />
+            <circle cx="2" cy="-2" r="1.5" fill="#FFFFFF" />
+          </g>
         </g>
       ))}
       <g style={{ transform: `translateX(${frogX - 88}px)`, transition: "transform 500ms linear" }}>
-        <ellipse cx="88" cy="367" rx="54" ry="15" fill="#275C66" opacity=".35" />
-        <ellipse cx="88" cy="342" rx="47" ry="35" fill="#65B83E" />
-        <circle cx="67" cy="311" r="18" fill="#78CA4F" />
-        <circle cx="109" cy="311" r="18" fill="#78CA4F" />
-        <circle cx="67" cy="309" r="10" fill="#FFFFFF" /><circle cx="109" cy="309" r="10" fill="#FFFFFF" />
-        <circle cx="70" cy="309" r="5" fill="#1E2432" /><circle cx="106" cy="309" r="5" fill="#1E2432" />
-        <ellipse cx="88" cy="346" rx="28" ry="21" fill="#D7F1A8" />
-        <path d="M74 335 Q88 348 102 335" fill="none" stroke="#245B32" strokeWidth="4" strokeLinecap="round" />
-        <circle cx="51" cy="335" r="7" fill="#F68FA4" opacity=".7" /><circle cx="125" cy="335" r="7" fill="#F68FA4" opacity=".7" />
+        <g className={motion.bob}>
+          <ellipse cx="88" cy="367" rx="54" ry="15" fill="#275C66" opacity=".35" />
+          <ellipse cx="88" cy="342" rx="47" ry="35" fill="#65B83E" />
+          <circle cx="67" cy="311" r="18" fill="#78CA4F" />
+          <circle cx="109" cy="311" r="18" fill="#78CA4F" />
+          <circle cx="67" cy="309" r="10" fill="#FFFFFF" /><circle cx="109" cy="309" r="10" fill="#FFFFFF" />
+          <circle cx="70" cy="309" r="5" fill="#1E2432" /><circle cx="106" cy="309" r="5" fill="#1E2432" />
+          <ellipse cx="88" cy="346" rx="28" ry="21" fill="#D7F1A8" />
+          <path d="M74 335 Q88 348 102 335" fill="none" stroke="#245B32" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="51" cy="335" r="7" fill="#F68FA4" opacity=".7" /><circle cx="125" cy="335" r="7" fill="#F68FA4" opacity=".7" />
+        </g>
       </g>
       <g transform="translate(752 344)">
         <ellipse rx="46" ry="42" fill="#70B84A" />
@@ -129,7 +134,7 @@ function HippoScene({ progress }: { progress: number }) {
       <Sun />
       <path d="M0 255 Q210 220 400 255 T800 240 V460 H0Z" fill="#9DD477" />
       {[80, 230, 390, 560, 720].map((x) => <g key={x}><rect x={x} y="170" width="12" height="92" fill="#75522C" /><ellipse cx={x + 6} cy="166" rx="38" ry="15" fill="#55963C" /></g>)}
-      <g transform="translate(178 322)">
+      <g transform="translate(178 322)" className={motion.breathe}>
         <ellipse cy="73" rx="132" ry="24" fill="#5A7C3B" opacity=".3" />
         <ellipse rx="108" ry="69" fill="#9875D0" />
         <circle cx="80" cy="-37" r="58" fill="#9875D0" />
@@ -175,10 +180,12 @@ function ButterflyScene({ progress }: { progress: number }) {
         <path d="M380 220 Q405 235 418 205 M378 246 Q404 260 422 231 M381 272 Q402 281 419 258" stroke="#AF8A48" strokeWidth="4" fill="none" />
       </g>
       <g style={{ opacity: butterfly, transform: `translate(${460 + butterfly * 170}px ${215 - Math.sin(butterfly * Math.PI) * 100}px) scale(${.65 + butterfly * .35})`, transformOrigin: "center", transition: "all 500ms ease" }}>
-        <path d="M0 0 C-62 -66 -104 -20 -55 28 C-96 82 -28 88 0 25Z" fill="#F49AC2" stroke="#6B3D8E" strokeWidth="5" />
-        <path d="M0 0 C62 -66 104 -20 55 28 C96 82 28 88 0 25Z" fill="#F5C34D" stroke="#6B3D8E" strokeWidth="5" />
-        <ellipse cy="20" rx="9" ry="39" fill="#563678" />
-        <path d="M-3 -16 q-17 -25 -28 -18 M3 -16 q17 -25 28 -18" stroke="#563678" strokeWidth="4" fill="none" strokeLinecap="round" />
+        <g className={motion.flutter}>
+          <path d="M0 0 C-62 -66 -104 -20 -55 28 C-96 82 -28 88 0 25Z" fill="#F49AC2" stroke="#6B3D8E" strokeWidth="5" />
+          <path d="M0 0 C62 -66 104 -20 55 28 C96 82 28 88 0 25Z" fill="#F5C34D" stroke="#6B3D8E" strokeWidth="5" />
+          <ellipse cy="20" rx="9" ry="39" fill="#563678" />
+          <path d="M-3 -16 q-17 -25 -28 -18 M3 -16 q17 -25 28 -18" stroke="#563678" strokeWidth="4" fill="none" strokeLinecap="round" />
+        </g>
       </g>
       <text x="400" y="412" textAnchor="middle" fontSize="20" fontWeight="750" fill="#365D39">Folhas → casulo → voo</text>
     </SceneShell>
@@ -199,8 +206,10 @@ function NestScene({ progress }: { progress: number }) {
         <ellipse cy="33" rx="116" ry="31" fill="#8C5E38" />
         <path d="M-106 24 Q0 77 106 24" fill="#A87849" />
         <g style={{ transform: `translateY(${-hatch * 34}px)`, transition: "transform 500ms ease" }}>
-          <ellipse cy="-31" rx="50" ry="65" fill="#F9F7EE" />
-          {completed > 0 && <path d="M-12 -85 l16 21 -19 12 22 20 -17 18" fill="none" stroke="#A7B8C0" strokeWidth={4 + completed * .5} strokeLinecap="round" strokeLinejoin="round" />}
+          <g className={hatch < .5 ? motion.wiggle : undefined}>
+            <ellipse cy="-31" rx="50" ry="65" fill="#F9F7EE" />
+            {completed > 0 && <path d="M-12 -85 l16 21 -19 12 22 20 -17 18" fill="none" stroke="#A7B8C0" strokeWidth={4 + completed * .5} strokeLinecap="round" strokeLinejoin="round" />}
+          </g>
         </g>
         <g style={{ opacity: hatch, transform: `translateY(${42 - hatch * 82}px) scale(${.6 + hatch * .4})`, transformOrigin: "center", transition: "all 500ms ease" }}>
           <circle cy="-8" r="42" fill="#7EC5E7" />
@@ -214,8 +223,8 @@ function NestScene({ progress }: { progress: number }) {
   );
 }
 
-function Turtle({ x, y, scale = 1, visible = true }: { x: number; y: number; scale?: number; visible?: boolean }) {
-  return <g transform={`translate(${x} ${y}) scale(${scale})`} style={{ opacity: visible ? 1 : .18, transition: "all 500ms ease" }}><ellipse rx="28" ry="20" fill="#57B676" /><path d="M-20 0 Q0 -26 20 0 Q0 19 -20 0Z" fill="#79C95D" stroke="#328D62" strokeWidth="3" /><circle cx="31" cy="-3" r="10" fill="#79C95D" /><circle cx="34" cy="-6" r="2" fill="#213039" /><path d="M-18 13 l-13 10 M18 13 l13 10 M-17 -12 l-14 -8 M17 -12 l14 -8" stroke="#57B676" strokeWidth="7" strokeLinecap="round" /></g>;
+function Turtle({ x, y, scale = 1, visible = true, delay = 0 }: { x: number; y: number; scale?: number; visible?: boolean; delay?: number }) {
+  return <g transform={`translate(${x} ${y}) scale(${scale})`} style={{ opacity: visible ? 1 : .18, transition: "all 500ms ease" }}><g className={motion.swim} style={{ animationDelay: `${delay}s` }}><ellipse rx="28" ry="20" fill="#57B676" /><path d="M-20 0 Q0 -26 20 0 Q0 19 -20 0Z" fill="#79C95D" stroke="#328D62" strokeWidth="3" /><circle cx="31" cy="-3" r="10" fill="#79C95D" /><circle cx="34" cy="-6" r="2" fill="#213039" /><path d="M-18 13 l-13 10 M18 13 l13 10 M-17 -12 l-14 -8 M17 -12 l14 -8" stroke="#57B676" strokeWidth="7" strokeLinecap="round" /></g></g>;
 }
 
 function TurtlesScene({ progress }: { progress: number }) {
@@ -229,7 +238,7 @@ function TurtlesScene({ progress }: { progress: number }) {
       <path d="M0 326 Q300 300 800 325 V460 H0Z" fill="#F5D59A" />
       {[0, 1, 2, 3, 4].map((i) => {
         const local = Math.max(0, Math.min(1, progress * 5 - i));
-        return <Turtle key={i} x={115 + i * 125} y={405 - ease(local) * 155} scale={.75 + (i % 2) * .08} visible={i <= completed} />;
+        return <Turtle key={i} x={115 + i * 125} y={405 - ease(local) * 155} scale={.75 + (i % 2) * .08} visible={i <= completed} delay={i * -.22} />;
       })}
       <g transform="translate(730 400)"><circle r="17" fill="#F36F55" /><circle cx="-15" cy="-5" r="12" fill="#F36F55" /><circle cx="15" cy="-5" r="12" fill="#F36F55" /><circle cx="-7" cy="-10" r="3" fill="#23243A" /><circle cx="7" cy="-10" r="3" fill="#23243A" /></g>
       <text x="400" y="446" textAnchor="middle" fontSize="18" fontWeight="750" fill="#7C5A2D">Da areia até o mar, uma de cada vez</text>
@@ -245,17 +254,19 @@ function KaleidoscopeScene({ progress }: { progress: number }) {
       <rect width="800" height="460" fill="#130725" />
       {[0, 1, 2, 3, 4].map((ring) => <circle key={ring} cx="400" cy="230" r={65 + ring * 42} fill="none" stroke={colors[ring]} strokeWidth="2" strokeDasharray="4 12" opacity={ring < completed ? .85 : .2} />)}
       <g style={{ transform: `rotate(${progress * 180}deg)`, transformOrigin: "400px 230px", transition: "transform 700ms linear" }}>
-        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => (
-          <g key={i} transform={`rotate(${i * 30} 400 230)`} style={stepStyle(i / 12 <= Math.max(.08, progress))}>
-            <path d="M400 215 C374 162 386 128 400 92 C414 128 426 162 400 215Z" fill={colors[i % colors.length]} opacity=".92" />
-            <circle cx="400" cy="118" r="7" fill="#FFF8D7" />
-          </g>
-        ))}
+        <g className={motion.spin}>
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => (
+            <g key={i} transform={`rotate(${i * 30} 400 230)`} style={stepStyle(i / 12 <= Math.max(.08, progress))}>
+              <path d="M400 215 C374 162 386 128 400 92 C414 128 426 162 400 215Z" fill={colors[i % colors.length]} opacity=".92" />
+              <circle cx="400" cy="118" r="7" fill="#FFF8D7" />
+            </g>
+          ))}
+        </g>
       </g>
       <circle cx="400" cy="230" r="54" fill="#281047" stroke="#FFCF4A" strokeWidth="5" />
       {[0, 1, 2, 3, 4, 5].map((i) => <ellipse key={i} cx="400" cy="190" rx="14" ry="38" fill={colors[i]} transform={`rotate(${i * 60} 400 230)`} opacity=".9" />)}
       <circle cx="400" cy="230" r="13" fill="#FFF6CD" />
-      {[0, 1, 2, 3, 4].map((i) => <circle key={i} cx={85 + i * 155} cy={65 + (i % 2) * 330} r={3 + i % 3} fill={colors[(i + 2) % colors.length]} opacity=".8" />)}
+      {[0, 1, 2, 3, 4].map((i) => <circle key={i} className={motion.sparkle} style={{ animationDelay: `${i * -.31}s` }} cx={85 + i * 155} cy={65 + (i % 2) * 330} r={3 + i % 3} fill={colors[(i + 2) % colors.length]} opacity=".8" />)}
     </SceneShell>
   );
 }
@@ -276,10 +287,12 @@ function GardenScene({ progress }: { progress: number }) {
         return <g key={i} transform={`translate(${x} 355)`}><path d="M-32 10 h64 l-9 72 h-46Z" fill={["#C9794E", "#E19751", "#BC6E6E", "#C77B45", "#A76C55"][i]} /><path d="M0 8 v-78" stroke="#4E9A4A" strokeWidth="7" /><path d="M0 -34 q-32 -14 -35 14 q22 5 35 -4 M0 -48 q31 -15 35 13 q-22 7 -35 -3" fill="#70B854" />{bloomed ? <g style={stepStyle(true)}>{[0, 1, 2, 3, 4, 5].map((p) => <ellipse key={p} transform={`rotate(${p * 60}) translate(0 -83)`} rx="14" ry="25" fill={["#FF78A7", "#9B7BFF", "#F6C945", "#FF8C62", "#6ACDE0"][i]} />)}<circle cy="-83" r="12" fill="#FFD34D" /></g> : <circle cy="-76" r="15" fill="#6DAE50" />}</g>;
       })}
       <g style={{ transform: `translateX(${waterX - 132}px)`, transition: "transform 500ms linear" }}>
-        <path d="M77 126 h82 q22 0 22 22 v47 H77Z" fill="#68BFD2" stroke="#377E93" strokeWidth="5" />
-        <path d="M159 143 q74 0 78 50 q-42 3 -63 -18" fill="none" stroke="#377E93" strokeWidth="13" strokeLinecap="round" />
-        <path d="M78 144 q-48 -12 -54 43" fill="none" stroke="#377E93" strokeWidth="10" strokeLinecap="round" />
-        <path d="M28 191 q25 22 54 52" stroke="#59BEE0" strokeWidth="5" strokeDasharray="8 11" opacity={progress < 1 ? 1 : 0} />
+        <g className={motion.bob}>
+          <path d="M77 126 h82 q22 0 22 22 v47 H77Z" fill="#68BFD2" stroke="#377E93" strokeWidth="5" />
+          <path d="M159 143 q74 0 78 50 q-42 3 -63 -18" fill="none" stroke="#377E93" strokeWidth="13" strokeLinecap="round" />
+          <path d="M78 144 q-48 -12 -54 43" fill="none" stroke="#377E93" strokeWidth="10" strokeLinecap="round" />
+          <path className={motion.pour} d="M28 191 q25 22 54 52" fill="none" stroke="#59BEE0" strokeWidth="5" strokeDasharray="8 11" opacity={progress < 1 ? 1 : 0} />
+        </g>
       </g>
     </SceneShell>
   );
@@ -301,7 +314,7 @@ function ElevatorScene({ progress }: { progress: number }) {
       <g style={{ transform: `translateY(${carY - 365}px)`, transition: "transform 600ms linear" }}>
         <rect x="590" y="325" width="145" height="92" rx="16" fill="#1E123A" stroke="#8B63B8" strokeWidth="5" />
         <text x="630" y="382" textAnchor="middle" fontSize="44" fontWeight="850" fill="#FFBA00">{Math.max(1, floor)}</text>
-        <path d="M691 372 l12 -17 12 17Z" fill="#66D28D" />
+        <path className={motion.arrowPulse} d="M691 372 l12 -17 12 17Z" fill="#66D28D" />
         <text x="663" y="403" textAnchor="middle" fontSize="12" fontWeight="700" fill="#FFFFFF">até o próximo passo</text>
       </g>
       <rect x="300" y="31" width="200" height="40" rx="20" fill="#6B1FA8" />

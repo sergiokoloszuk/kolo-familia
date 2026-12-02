@@ -34,4 +34,15 @@ describe("avatar 3D adequado à idade", () => {
     expect(prompt).toContain("um adulto, de 34 anos");
     expect(prompt).not.toContain("menino");
   });
+
+  it("leva a cor dos olhos para a descrição visual do avatar", () => {
+    const prompt = montarPromptCanonico({
+      estilo: "animacao_3d",
+      idade: 8,
+      generoVisual: "neutro",
+      olhosCor: "verdes",
+    });
+
+    expect(prompt).toContain("olhos verdes");
+  });
 });

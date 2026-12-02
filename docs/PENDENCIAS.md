@@ -1775,29 +1775,27 @@ conflito. Esta ficha é o registro de estado; o laudo é a prova.
 Categoria: Produto · Prioridade: **P2** · Estado: **AGUARDANDO VALIDAÇÃO**
 Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
 
-- **Cronômetro com oito cenas — candidata publicada somente em Preview em
-  02/12/2026; produção permanece intacta.** Karina aprovou a proposta visual e pediu acabamento
-  premium. A rota canônica `/ludico/timer` agora reproduz a experiência
-  imersiva de `ludico5.html`, com Sapinho, Hipopótamo, Lagarta/Borboleta, Ovo
-  do ninho, Tartaruguinhas, Caleidoscópio, Jardim e Elevador. As cenas são SVGs
-  vetoriais sincronizados ao relógio real, sem depender dos três MP4 ausentes
-  que faziam a versão anterior cair no anel genérico. Há 3/5/10/15 minutos,
-  pausa, retomada, reinício, tela cheia, “Depois”, fechamento e avaliação
-  honesta. A sugestão de progressão usa apenas `localStorage`, com chave
-  separada por família e criança e aviso explícito de que fica neste aparelho;
-  nenhuma migration foi aplicada. O Kit continua abrindo Lagarta/5 minutos e
-  retornando ao Kit. Prova local: typecheck, lint focal, 18/18 testes das três
-  atividades e build Next/webpack de 114 páginas passaram. A regressão geral
-  teve 4.987 aprovações, sete ignorados e uma falha **fora desta frente**, já
-  presente na `main` recebida: `oficial-x-legacy.test.ts` rejeita o novo
-  `@/lib/conducao/contrato-orientacao` adicionado por `86f3aa4e`. QA visual em
-  1440×1000 e 390×844 confirmou a cena inteira e ausência de overflow. O código
-  está em `bec46b17`, integrado à `main` vigente na candidata `afba3ba6`; o
-  status público do GitHub/Vercel marcou `success` e “Deployment has completed”
-  às 13h07 (America/Sao_Paulo). Ainda não houve smoke autenticado do Preview: o
-  painel Vercel exigiu configuração de 2FA e não foi contornado. **Não baixar e
-  não publicar em produção:** falta comparação humana desta candidata por
-  Karina.
+- **Cronômetro com oito cenas — primeira candidata de 02/12/2026 reprovada;
+  correção local pronta, produção intacta.** A candidata em `ff32f552` foi
+  publicada somente em Preview e Karina identificou três faltas: o avatar não
+  acompanhava a cena, a descrição do avatar não oferecia cor dos olhos e as
+  cenas pareciam paradas entre as mudanças do relógio. A correção busca o
+  avatar selecionado da criança ativa, isolado por membro e família, e mostra o
+  robô neutro apenas quando ele não existe. Nesse caso, Timer e Rotina exibem
+  convite não bloqueante para criar o avatar e voltar; Histórias já possuía esse
+  caminho. O formulário e o prompt canônico agora incluem cor dos olhos. As
+  oito cenas ganharam movimento ambiente contínuo, seguindo a lógica observada
+  diretamente em `ludico5.html`: moscas, sapo, hipopótamo, borboleta, ovo,
+  tartarugas, água, elevador e avatar se movem; o caleidoscópio gira durante
+  toda a espera. `prefers-reduced-motion` continua respeitado. Duas capturas
+  separadas do caleidoscópio produziram imagens e hashes diferentes, provando o
+  giro; desktop e 390×844 mantêm o avatar dentro da cena. Prova local atual:
+  81/81 testes focados, TypeScript, lint focal e build Next/webpack de 114
+  páginas passaram. A experiência anterior de 3/5/10/15 minutos, pausa,
+  retomada, reinício, tela cheia, “Depois”, fechamento, avaliação e isolamento
+  do histórico por família/criança foi preservada; nenhuma migration foi
+  aplicada. **Não baixar e não publicar em produção:** falta publicar esta nova
+  candidata em Preview e receber a comparação/aprovação específica de Karina.
 - **Kit de espera implementado e autorizado para publicação por Karina em
   02/12/2026.** A rota `/ludico/kit-espera` segue o visual aprovado de
   `ludico5.html`, aparece no hub e na Ajuda e entrega quatro atalhos reais:

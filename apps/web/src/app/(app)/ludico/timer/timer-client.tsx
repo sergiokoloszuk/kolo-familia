@@ -11,6 +11,7 @@ import {
   TimerScene,
   type TimerThemeKey,
 } from "./timer-scenes";
+import motion from "./timer-animations.module.css";
 
 const DURACOES = [3, 5, 10, 15] as const;
 const DEPOIS_SUGESTOES = ["ir para a mesa", "tomar banho", "sair de casa", "dormir", "brincar"];
@@ -53,6 +54,8 @@ export function TimerClient({
   retornoHref = "/ludico",
   retornoLabel = "Lúdico",
   nomeCrianca = "",
+  avatarUrl = null,
+  avatarHref = null,
   storageScope = "",
 }: {
   depoisInicial?: string;
@@ -61,6 +64,8 @@ export function TimerClient({
   retornoHref?: string;
   retornoLabel?: string;
   nomeCrianca?: string;
+  avatarUrl?: string | null;
+  avatarHref?: string | null;
   storageScope?: string;
 }) {
   const [fase, setFase] = useState<Fase>("pronto");
@@ -232,6 +237,19 @@ export function TimerClient({
           </button>
         </header>
 
+        {!avatarUrl && avatarHref ? (
+          <aside className="mt-3 flex flex-wrap items-center gap-3 rounded-[22px] border border-white/25 bg-white/12 px-4 py-3 shadow-lg backdrop-blur-sm">
+            <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-2xl" aria-hidden>✦</span>
+            <p className="min-w-48 flex-1 text-sm leading-snug text-white/90">
+              <strong className="block text-white">Quer {nomeCrianca || "a criança"} esperando junto?</strong>
+              Crie o personagem uma vez; ele aparece aqui, nas Rotinas e nas Histórias.
+            </p>
+            <Link href={avatarHref} className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#F5B50E] px-4 text-sm font-extrabold text-[#1E1433] shadow-md transition hover:-translate-y-0.5">
+              Criar avatar{nomeCrianca ? ` de ${nomeCrianca}` : ""}
+            </Link>
+          </aside>
+        ) : null}
+
         <section className="mt-3 grid grid-cols-[auto_1fr] items-center gap-x-4 rounded-[26px] bg-white px-5 py-3 text-[#1E1433] shadow-[0_18px_40px_rgba(15,10,35,.2)] sm:px-7 sm:py-4">
           <strong className="row-span-2 font-heading text-5xl font-medium tabular-nums sm:text-6xl">{faltam}</strong>
           <span className="self-end text-lg font-extrabold leading-none">{faltam === 1 ? "falta" : "faltam"}</span>
@@ -252,8 +270,23 @@ export function TimerClient({
         </div>
 
         <div className="mt-3 overflow-hidden rounded-[28px] bg-white/10 shadow-[0_24px_70px_rgba(8,5,24,.28)] ring-1 ring-white/15">
-          <div className="aspect-[800/460] w-full">
+          <div className="relative aspect-[800/460] w-full">
             <TimerScene tema={tema} progresso={progresso} />
+            <div className={cn("absolute left-3 top-3 flex items-center gap-2 rounded-full bg-white/90 p-1.5 pr-3 text-[#1E1433] shadow-lg ring-2 ring-white/70 sm:left-5 sm:top-5", motion.avatarBob)}>
+              <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#EEE5F5] sm:size-16">
+                {avatarUrl ? (
+                  // URL assinada do bucket privado, já autorizada para esta família.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={avatarUrl} alt={`Avatar de ${nomeCrianca || "esta criança"}`} className="h-full w-full object-cover" />
+                ) : (
+                  <RobotAvatar />
+                )}
+              </span>
+              <span className="hidden max-w-32 sm:block">
+                <small className="block text-[10px] font-black uppercase tracking-wide text-[#6A1FB0]">Esperando junto</small>
+                <strong className="block truncate text-sm">{nomeCrianca || "Personagem Kolo"}</strong>
+              </span>
+            </div>
           </div>
         </div>
 
@@ -344,6 +377,21 @@ export function TimerClient({
         </div>
       ) : null}
     </div>
+  );
+}
+
+function RobotAvatar() {
+  return (
+    <svg viewBox="0 0 80 80" role="img" aria-label="Robô neutro da Kolo" className="h-full w-full">
+      <circle cx="40" cy="40" r="38" fill="#E6D8F4" />
+      <path d="M40 15v-7" stroke="#6A1FB0" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="40" cy="8" r="4" fill="#F5B50E" />
+      <rect x="17" y="19" width="46" height="39" rx="15" fill="#FFFFFF" stroke="#6A1FB0" strokeWidth="4" />
+      <circle cx="31" cy="36" r="5" fill="#1E1433" />
+      <circle cx="49" cy="36" r="5" fill="#1E1433" />
+      <path d="M30 47q10 9 20 0" fill="none" stroke="#6A1FB0" strokeWidth="4" strokeLinecap="round" />
+      <path d="M25 60v8M55 60v8" stroke="#6A1FB0" strokeWidth="5" strokeLinecap="round" />
+    </svg>
   );
 }
 

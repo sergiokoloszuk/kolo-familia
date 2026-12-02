@@ -44,6 +44,7 @@ const descricaoSchema = z.object({
     .nullable()
     .optional(),
   cabeloCor: z.string().trim().max(80).nullable().optional(),
+  olhosCor: z.string().trim().max(80).nullable().optional(),
   cabeloComprimento: z.enum(["curto", "medio", "longo"]).nullable().optional(),
   cabeloTextura: z.enum(["liso", "ondulado", "cacheado", "crespo"]).nullable().optional(),
   oculos: z.coerce.boolean().optional(),
