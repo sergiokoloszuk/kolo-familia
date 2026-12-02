@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { simularDemonstracao } from "./actions";
+import type { TipoTurnoDemo } from "@/lib/demo/sugestoes";
 
 type Mensagem = { papel: "pessoa" | "ayla"; texto: string };
 
@@ -9,6 +10,7 @@ export function SimuladorDemo() {
   const [historico, setHistorico] = useState<Mensagem[]>([]);
   const [texto, setTexto] = useState("");
   const [sugestoes, setSugestoes] = useState<string[]>([]);
+  const [tipoTurno, setTipoTurno] = useState<TipoTurnoDemo>("outra");
   const [aviso, setAviso] = useState<string | null>(null);
   const [pendente, iniciar] = useTransition();
 
@@ -27,6 +29,7 @@ export function SimuladorDemo() {
       setHistorico((h) => [...h, { papel: "pessoa", texto: t }, { papel: "ayla", texto: r.resposta }]);
       setTexto("");
       setSugestoes(r.sugestoes ?? []);
+      setTipoTurno(r.tipoTurno ?? "outra");
       setAviso("Mesma voz e mesmo motor da Demo pública. Este teste não envia WhatsApp nem consome celular.");
     });
   }
@@ -58,8 +61,12 @@ export function SimuladorDemo() {
       </div>
 
       {sugestoes.length > 0 ? (
-        <div className="flex flex-wrap gap-2">
-          {sugestoes.map((sugestao) => (
+        <div className="space-y-2 rounded-2xl border border-amber-300 bg-amber-50 p-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-900">
+            {tipoTurno === "investigacao" ? "Você pode responder por aqui" : "O que você quer aprofundar?"}
+          </p>
+          <p className="text-sm text-amber-900">Toque em uma opção ou escreva do seu jeito.</p>
+          <div className="flex flex-wrap gap-2">{sugestoes.map((sugestao) => (
             <button
               key={sugestao}
               type="button"
@@ -69,7 +76,7 @@ export function SimuladorDemo() {
             >
               {sugestao}
             </button>
-          ))}
+          ))}</div>
         </div>
       ) : null}
 
@@ -80,7 +87,8 @@ export function SimuladorDemo() {
           rows={3}
           maxLength={1500}
           className="min-w-0 flex-1 rounded-xl border px-4 py-2 text-sm"
-          placeholder="Mensagem da visitante"
+          aria-label="Prefere responder com suas palavras?"
+          placeholder="Escreva sua resposta para a Ayla."
         />
         <div className="flex gap-2 sm:flex-col">
           <button
@@ -94,6 +102,7 @@ export function SimuladorDemo() {
             onClick={() => {
               setHistorico([]);
               setSugestoes([]);
+              setTipoTurno("outra");
               setAviso(null);
             }}
             className="rounded-full border px-5 py-2 text-sm"

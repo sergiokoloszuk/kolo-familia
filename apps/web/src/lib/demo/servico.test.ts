@@ -272,11 +272,11 @@ describe("3. conversar", () => {
       ...deps(),
       responder: async (p: { turno: number; historico: unknown[] }) => {
         vistos.push({ turno: p.turno, historico: p.historico });
-        return { resposta: `Voz ${p.turno}`, sugestoes: ["À noite", "De manhã"] };
+        return { resposta: `Voz ${p.turno}`, sugestoes: ["À noite", "De manhã"], tipoTurno: "investigacao" as const };
       },
     };
     const r1 = await conversar(comVoz, { token, texto: "primeira" });
-    expect(r1).toMatchObject({ ok: true, resposta: "Voz 1", sugestoes: ["À noite", "De manhã"] });
+    expect(r1).toMatchObject({ ok: true, resposta: "Voz 1", sugestoes: ["À noite", "De manhã"], tipoTurno: "investigacao" });
     await conversar(comVoz, { token, texto: "segunda" });
     expect(vistos[1]).toMatchObject({ turno: 2, historico: [{ papel: "pessoa", texto: "primeira" }, { papel: "ayla", texto: "Voz 1" }] });
     expect(prompts).toHaveLength(0);

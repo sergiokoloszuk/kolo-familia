@@ -14,6 +14,7 @@ const grupos = [
     ["/admin/ayla", "Ayla e mensagens"], ["/admin/boas-praticas", "Boas práticas"], ["/admin/skills", "Skills"],
     ["/admin/prompts", "Prompts"], ["/admin/qualidade", "Qualidade das conversas"], ["/admin/documentos", "Documentos"], ["/admin/regras", "Regras"],
     ["/admin/vetos", "Vetos"], ["/admin/padroes", "Padrões"], ["/admin/demonstracao", "Simular a demonstração da landing"],
+    ["/admin/jornada-temas", "Prototipar jornada por temas"],
     ["/admin/inteligencia", "Testar versões do Core"],
   ] },
   { nome: "Uso e saúde", itens: [

@@ -8,7 +8,7 @@ import { MODELO_CONVERSA } from "@/lib/ia/provider";
 import { validateAntiCopy } from "@/lib/ia/validators";
 import { recuperarBoasPraticas, blocoBoasPraticas } from "@/lib/conhecimento/recuperar";
 import { logarUsoApi } from "@/lib/billing/logar";
-import { formatoTurnoDemo, lerTurnoDemo } from "./sugestoes";
+import { formatoTurnoDemo, lerTurnoDemo, type TipoTurnoDemo } from "./sugestoes";
 import { montarSystemDemonstracaoQA } from "./regras";
 import {
   aliasesDeSkillsDoContexto,
@@ -49,10 +49,10 @@ export async function responderDemoPublica(p: {
   admin: SupabaseClient; demoId: string; turno: number;
   nome: string; historico: Fala[]; texto: string; segundos: number;
   contexto: ContextoDemo | null;
-}): Promise<{ resposta: string; sugestoes: string[] }> {
+}): Promise<{ resposta: string; sugestoes: string[]; tipoTurno: TipoTurnoDemo }> {
   const riscoAberto = riscoPersistidoWeb(p.historico.map(m => ({ papel: m.papel === "pessoa" ? "user" : "assistant", conteudo: m.texto })), p.texto);
   const cuidado = riscoAberto.orientacao ?? encaminhamentoRiscoAtual(p.texto, riscoAberto.aberto, undefined, { candidataWeb: true }) ?? perguntaSobreEmergenciaAtual(p.texto);
-  if (cuidado) return { resposta: cuidado, sugestoes: [] };
+  if (cuidado) return { resposta: cuidado, sugestoes: [], tipoTurno: "outra" };
   const falas = [...p.historico.filter(m => m.papel === "pessoa").map(m => m.texto), p.texto];
   const contextoTexto = p.contexto ? textoContextoDemo(p.contexto) : "";
   const relatoParaConsulta = [contextoTexto, ...falas.slice(-10)].filter(Boolean).join("\n");
@@ -94,5 +94,6 @@ export async function responderDemoPublica(p: {
   const fronteira = fronteiraAtravessada(turno.resposta, null);
   if (!validateAntiCopy(turno.resposta, bps).ok) throw new Error("A resposta precisa ser reformulada para preservar a fonte.");
   return { resposta: fronteira ? fronteira.fronteira.piso({ nomeCuidador: p.nome, nomeMembro: null }) : turno.resposta,
-    sugestoes: fronteira ? [] : turno.sugestoes };
+    sugestoes: fronteira ? [] : turno.sugestoes,
+    tipoTurno: fronteira ? "outra" : turno.tipoTurno };
 }

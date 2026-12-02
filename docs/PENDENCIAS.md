@@ -72,7 +72,7 @@ PEND-092 → 017 → 098 → 093 → 094 → 095 → 039 → 042 → 097 → 099
 substitui a prioridade atual de segurança nem a análise de produção.
 
 <!-- PENDENCIAS-INDEX:START -->
-Índice completo gerado de 201 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
+Índice completo gerado de 202 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
 
 | ID | Pendência | Prioridade | Estado da ficha |
 |---|---|---|---|
@@ -277,6 +277,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-263](#pend-263) | Preview da Vercel falha em commits fora de main e o log não foi lido | P1 | PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE |
 | [PEND-264](#pend-264) | Validar em uso real a Ayla por tema e o registro revisado no Perfil | P1 | EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE |
 | [PEND-265](#pend-265) | Teste do menu familiar ainda exige cinco portas depois da inclusão da Ayla por tema | P2 · | CONCLUÍDA. - |
+| [PEND-266](#pend-266) | Ampliar o monitor do WhatsApp em relatórios diário, semanal e mensal | P1 | PROPOSTA — RELATÓRIOS NOVOS NÃO ESTÃO EM PRODUÇÃO |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -11035,6 +11036,14 @@ decisão, nenhuma conversa ou proativa pode voltar a oferecer Plano.
 **RELAÇÕES:** PEND-213 (aprofundamento), PEND-215 (latência) e PEND-216
 (histórias entregues no WhatsApp).
 
+**02/12/2026 — redesenho iniciado sem restaurar o Plano:** Produto aprovou
+prototipar no Admin uma jornada leve por temas que reaproveita somente
+capacidades úteis — experimentar, observar, registrar, ajustar e celebrar —
+sem tornar o Plano novamente visível. A Ayla permanece livre, sem bloqueio por
+tema. A primeira entrega usa personagens fictícios, estado local e zero IA,
+banco, Perfil ou WhatsApp. Missão:
+[jornada por temas e conquistas](MISSAO-JORNADA-TEMAS-CONQUISTAS-2026-12-02.md).
+
 ---
 
 ### PEND-218
@@ -11881,6 +11890,37 @@ contrato comum nos três canais, o simulador sem consumo, zero WhatsApps antes
 da escolha de resumo, um depois da escolha e inclusão do link. Não foi enviado
 WhatsApp de QA. O aceite humano da conversa e a verificação de que
 `roteixeira3003@gmail.com` aparece ativa em `/admin/admins` continuam pendentes.
+
+**02/12/2026 — defeito encontrado por Rosangela e corrigido localmente:** a
+Ayla perguntava o que a pessoa já havia tentado, mas a tela chamava as três
+respostas possíveis de “O que você quer aprofundar?” e mantinha “Conte o que
+aconteceu” no campo livre. A causa era objetiva: o envelope do modelo já
+classificava o turno como `investigacao` ou `outra`, porém o parser descartava
+essa informação antes de chegar à página. A candidata preserva o tipo pelo
+parser, serviço e API; numa investigação mostra imediatamente “Você pode
+responder por aqui”, permite tocar numa alternativa ou escrever, e só exibe a
+checagem de compreensão depois da orientação. “Aprofundar” fica reservado às
+portas reais de aprofundamento. O simulador do Admin recebeu o mesmo contrato.
+Prova local: 38 testes dirigidos, TypeScript e lint focal passaram; o build
+Next/Webpack compilou e gerou 114 páginas usando as variáveis fictícias do CI.
+O commit `09f061402fb6001c78f783f84a6ffeec9aeffef4` recebeu Vercel
+`success` e foi servido pelo health em `main`, ambiente `production`, com banco
+saudável, em 02/12/2026. A repetição humana do percurso ainda falta; não houve
+novo WhatsApp nem consumo de número durante a prova técnica.
+
+**02/12/2026 — percurso humano no simulador de produção:** um caso fictício
+foi percorrido por três turnos no Admin, sem telefone, OTP, WhatsApp ou família
+real. A correção passou: as três portas de investigação apareceram como
+“Você pode responder por aqui”; cada resposta foi incorporada no turno seguinte;
+não houve repetição do conselho anterior nem uso indevido de “aprofundar”. A
+orientação evoluiu de uma instrução por vez para pista visual e depois para
+ponto de checagem visível. Ressalvas: os três turnos levaram aproximadamente
+**16,6 s · 18,0 s · 17,1 s**, acima da meta perceptiva de 10 s; e no simulador
+o toque na alternativa apenas preenche o campo antes de “Enviar”, enquanto a
+landing pública envia a escolha diretamente. O caminho público com OTP não foi
+reexecutado: não se consumiu número de QA nem se disparou mensagem. O aceite em
+celular real, o envio opcional do resumo e o fechamento continuam pendentes.
+
 **02/12/2026 — próxima missão planejada:** a evolução para uma Demo que parte
 de contexto zero, preserva a voz dos Especialistas, integra questões que
 misturam temas, mede utilidade/cabimento e convida ao pagamento só depois de
@@ -12074,6 +12114,20 @@ STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-0
   resposta no formato aprovado, checagem sem repetição, handoff sem sumir e
   incorporação proativa de fato confirmado sem gravar hipótese da Ayla.
 
+**02/12/2026 — protótipo interno iniciado:** a rota Admin
+`/admin/jornada-temas` permite testar com duas famílias fictícias a passagem de
+prioridades do onboarding para experimento, resultado, conquista confirmada e
+memória entre temas. O estado existe somente na tela; não chama IA, banco,
+Perfil, WhatsApp ou família real. O protótipo deixa explícito que a progressão
+organiza apenas a Web e que a Ayla aprofunda qualquer tema imediatamente. Isso
+não altera o comportamento em produção das famílias nem fecha esta ficha.
+Prova local: 7 testes focais, TypeScript, lint focal, índice e `diff --check`
+passaram. O commit `b81d2c5e17030f845d39eb10a71e124f17ba4ff1`
+foi publicado em `main`: Vercel marcou `success` e o health de produção serviu
+exatamente esse SHA, ambiente `production`, com banco saudável, em 02/12/2026.
+O aceite humano de Karina ainda falta; por isso o protótipo não autoriza
+persistência, liberação progressiva ou uso com família real.
+
 ---
 
 ### PEND-265
@@ -12099,7 +12153,41 @@ STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-0
   principal definitiva e atualizar implementação e oráculo em conjunto; a
   suíte completa deve terminar sem essas duas falhas.
 
-**Proximo ID livre: PEND-266. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+---
+
+### PEND-266
+
+**Ampliar o monitor do WhatsApp em relatórios diário, semanal e mensal**
+
+Bloco: **G · Operação e métricas** · Prioridade: **P1**
+STATUS: **PROPOSTA — RELATÓRIOS NOVOS NÃO ESTÃO EM PRODUÇÃO** · Aberta em: 2026-12-02
+
+- **O que já existe em produção:** `runHealthcheck()` em
+  `app/api/ayla/cron/route.ts` roda no monitor das 8h e envia ao destinatário
+  de `ADMIN_MONITOR_WHATSAPP` a conexão Z-API/Ayla, cadastros de
+  ontem/semana/mês e preços vigentes. A usuária confirmou que recebe essa
+  mensagem no WhatsApp.
+- **O que não existe:** varredura qualitativa das conversas, distribuição e
+  cobertura das avaliações, novos pagantes deduplicados, assinaturas ativas
+  com 8+ dias, cancelamento/reembolso/chargeback, retenção e comparativos
+  semanais/mensais no WhatsApp.
+- **Decisão:** o relatório deve chegar ao mesmo destinatário operacional via
+  `ADMIN_MONITOR_WHATSAPP`, nunca por telefone novo fixado no código. Diário,
+  semanal e mensal devem compartilhar consultas e não gerar três mensagens
+  repetidas no mesmo horário.
+- **Proteções obrigatórias:** somente leitura; sem nomes, telefones, e-mails,
+  falas identificáveis ou dados de crianças; erro é `ERRO` e ausência é
+  `SEM RASTRO`; reserva/idempotência por período e destinatário; confirmação
+  do provedor; retry seguro; custo próprio; Preview com dados fictícios; nenhum
+  WhatsApp real em QA.
+- **Estado das automações Codex:** as três automações inicialmente criadas para
+  entregar no chat foram pausadas ao confirmar que o canal desejado é o
+  WhatsApp. Elas não provam nem substituem a integração de produção.
+- **Critério de conclusão:** exemplo aprovado no Preview, consultas e cobertura
+  auditadas, disparos diário/semanal/mensal idempotentes, produção servindo o
+  SHA, uma entrega real confirmada pelo provedor e aceite humano da destinatária.
+
+**Proximo ID livre: PEND-267. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.

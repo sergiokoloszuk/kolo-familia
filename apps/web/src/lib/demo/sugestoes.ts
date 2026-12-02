@@ -1,5 +1,13 @@
 import { normalizarEnvelopeJsonWeb } from "@/lib/ayla-web/validacao";
 
+export type TipoTurnoDemo = "investigacao" | "outra";
+
+export type TurnoDemo = {
+  resposta: string;
+  sugestoes: string[];
+  tipoTurno: TipoTurnoDemo;
+};
+
 export const formatoTurnoDemo = {
   type: "json_schema",
   json_schema: {
@@ -18,14 +26,15 @@ export const formatoTurnoDemo = {
   },
 };
 
-export function lerTurnoDemo(texto: string): { resposta: string; sugestoes: string[] } {
+export function lerTurnoDemo(texto: string): TurnoDemo {
   const bruto = normalizarEnvelopeJsonWeb(texto);
   if (!bruto) throw new Error("resposta vazia do modelo");
   // Respostas em texto livre continuam legíveis quando o transporte não devolve o envelope.
-  if (!bruto.startsWith("{")) return { resposta: bruto, sugestoes: [] };
+  if (!bruto.startsWith("{")) return { resposta: bruto, sugestoes: [], tipoTurno: "outra" };
   const turno = JSON.parse(bruto);
   if (typeof turno?.resposta !== "string" || !turno.resposta.trim()) throw new Error("turno de demonstração inválido");
   const resposta = turno.resposta.trim();
+  const tipoTurno: TipoTurnoDemo = turno.tipo === "investigacao" ? "investigacao" : "outra";
   const sugestoes: string[] = [];
   if (Array.isArray(turno.sugestoes)) {
     for (const item of turno.sugestoes) {
@@ -36,5 +45,5 @@ export function lerTurnoDemo(texto: string): { resposta: string; sugestoes: stri
       if (sugestoes.length === 4) break;
     }
   }
-  return { resposta, sugestoes: sugestoes.length >= 2 ? sugestoes : [] };
+  return { resposta, sugestoes: sugestoes.length >= 2 ? sugestoes : [], tipoTurno };
 }

@@ -29,7 +29,7 @@ export async function simularDemonstracao(entrada: {
       segundos: 20 * 60,
       contexto: null,
     });
-    return { ok: true as const, resposta: turno.resposta, sugestoes: turno.sugestoes };
+    return { ok: true as const, resposta: turno.resposta, sugestoes: turno.sugestoes, tipoTurno: turno.tipoTurno };
   } catch {
     return { ok: false as const, motivo: "indisponivel" as const };
   }

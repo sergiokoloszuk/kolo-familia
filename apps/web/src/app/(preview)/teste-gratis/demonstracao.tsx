@@ -16,10 +16,11 @@ import {
   type ContextoDemo,
   type SituacaoDiagnosticaDemo,
 } from "@/lib/demo/contexto";
+import type { TipoTurnoDemo } from "@/lib/demo/sugestoes";
 
 type Etapa = "entrada" | "codigo" | "contexto" | "conversa" | "encerramento" | "resumo";
 type Mensagem = { papel: "pessoa" | "ayla"; texto: string };
-type Resposta = { ok: boolean; motivo?: string; aviso?: string; campo?: string; demoId?: string; token?: string; nome?: string; historico?: Mensagem[]; resposta?: string; sugestoes?: string[]; segundosRestantes?: number; estado?: string; resumo?: string; resumoEnviado?: boolean; linkCadastro?: string };
+type Resposta = { ok: boolean; motivo?: string; aviso?: string; campo?: string; demoId?: string; token?: string; nome?: string; historico?: Mensagem[]; resposta?: string; sugestoes?: string[]; tipoTurno?: TipoTurnoDemo; segundosRestantes?: number; estado?: string; resumo?: string; resumoEnviado?: boolean; linkCadastro?: string };
 const BOTAO = "inline-flex min-h-11 items-center justify-center rounded-2xl bg-[#6B298A] px-5 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50";
 const CAMPO = "min-h-11 w-full min-w-0 rounded-xl border border-purple-200 bg-white px-3 py-3 text-base outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-100";
 const SUPORTE = "Não recebeu? Fale com a gente: (11) 94037-7337";
@@ -71,6 +72,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
   const [agora, setAgora] = useState(0);
   const [historico, setHistorico] = useState<Mensagem[]>([]);
   const [sugestoes, setSugestoes] = useState<string[]>([]);
+  const [tipoTurno, setTipoTurno] = useState<TipoTurnoDemo>("outra");
   const campoResposta = useRef<HTMLTextAreaElement>(null);
   const [texto, setTexto] = useState("");
   const [ocupado, setOcupado] = useState(false);
@@ -246,6 +248,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
       guardarSessao(token, novoContexto);
       setHistorico([{ papel: "pessoa", texto: atual }, { papel: "ayla", texto: r.resposta }]);
       setSugestoes(r.sugestoes ?? []);
+      setTipoTurno(r.tipoTurno ?? "outra");
       const t = Date.now();
       setAgora(t);
       setExpiraEm(t + (r.segundosRestantes ?? 0) * 1000);
@@ -287,6 +290,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
       if (!r.resposta) { setErro("A resposta chegou vazia. Sua mensagem não foi apagada."); return; }
       setHistorico(h => [...h, { papel: "pessoa", texto: mensagem }, { papel: "ayla", texto: r.resposta! }]);
       setSugestoes(r.sugestoes ?? []);
+      setTipoTurno(r.tipoTurno ?? "outra");
       if (r.aviso) setAviso(r.aviso);
       setTexto(""); const t = Date.now(); setAgora(t); setExpiraEm(t + (r.segundosRestantes ?? 0) * 1000);
       if (r.estado && r.estado !== "ativa") setEtapa("encerramento");
@@ -403,7 +407,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
             {historico.map((m, i) => <div key={i} className={`max-w-[95%] break-words rounded-2xl p-4 text-sm leading-relaxed ${m.papel === "pessoa" ? "ml-auto whitespace-pre-wrap bg-purple-100" : "bg-white"}`}><span className="mb-1 block text-xs font-semibold text-purple-900">{m.papel === "pessoa" ? "Você" : "Ayla"}</span>{m.papel === "ayla" ? <RespostaMarkdown texto={m.texto} className="flex flex-col gap-3" /> : m.texto}</div>)}
             {ocupado && <p className="text-sm text-purple-800">Ayla respondendo…</p>}<div ref={finalDaConversa} />
           </div>
-          {!ocupado && respostasAyla >= 1 && !avaliacaoCompreensao && <div className="space-y-3 rounded-2xl border border-purple-200 bg-purple-50 p-4"><p className="font-semibold">Isso se parece com o que acontece por aí?</p><div className="flex flex-wrap gap-2">
+          {!ocupado && respostasAyla >= 1 && !avaliacaoCompreensao && tipoTurno !== "investigacao" && <div className="space-y-3 rounded-2xl border border-purple-200 bg-purple-50 p-4"><p className="font-semibold">Isso se parece com o que acontece por aí?</p><div className="flex flex-wrap gap-2">
             <button type="button" className="min-h-11 rounded-full bg-[#6B298A] px-4 py-2 text-sm font-semibold text-white" onClick={() => { setAvaliacaoCompreensao("sim"); registrarAcao("avaliacao_compreensao_positiva"); }}>Sim, descreveu bem</button>
             <button type="button" className="min-h-11 rounded-full border border-purple-200 bg-white px-4 py-2 text-sm" onClick={() => { setAvaliacaoCompreensao("parcial"); registrarAcao("avaliacao_compreensao_ajuste"); enviarTexto("Fez sentido em parte. Quero ajustar a leitura antes de avançar."); }}>Em parte</button>
             <button type="button" className="min-h-11 rounded-full border border-purple-200 bg-white px-4 py-2 text-sm" onClick={() => { setAvaliacaoCompreensao("nao"); registrarAcao("avaliacao_compreensao_ajuste"); enviarTexto("Ainda não é bem isso. Pode fazer uma pergunta curta para entender melhor?"); }}>Ainda não é isso</button>
@@ -414,10 +418,10 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
             <button type="button" className="min-h-11 rounded-full border border-amber-300 bg-white px-4 py-2 text-sm" onClick={() => { setAvaliacaoRotina("nao_sei"); registrarAcao("avaliacao_rotina_ajuste"); enviarTexto("Ainda não sei como encaixar isso na nossa rotina."); }}>Não sei como encaixar</button>
           </div></div>}
           {segundos > 0 ? <form onSubmit={enviar} className="space-y-3">
-            {!texto && sugestoes.length > 0 && Boolean(avaliacaoCompreensao) && <div className="space-y-2 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-4"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#745B00]">O que você quer aprofundar?</p><div role="group" aria-label="Sugestões de resposta" className="flex flex-wrap gap-2">
+            {!texto && sugestoes.length > 0 && (tipoTurno === "investigacao" || Boolean(avaliacaoCompreensao)) && <div className="space-y-2 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-4"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#745B00]">{tipoTurno === "investigacao" ? "Você pode responder por aqui" : "O que você quer aprofundar?"}</p><p className="text-sm text-[#6A5500]">Toque em uma opção ou escreva do seu jeito.</p><div role="group" aria-label="Sugestões de resposta" className="flex flex-wrap gap-2">
               {sugestoes.map(opcao => <button key={opcao} type="button" disabled={ocupado} className="min-h-11 rounded-full border border-amber-300 bg-white px-4 text-sm font-medium text-[#4F3D00]" onClick={() => enviarTexto(opcao)}>{opcao}</button>)}
             </div></div>}
-            <label className="block space-y-2"><span>Conte o que aconteceu</span><textarea ref={campoResposta} disabled={ocupado} className={CAMPO} rows={3} maxLength={1500} required value={texto} onChange={e => setTexto(e.target.value)} placeholder="Pode contar do seu jeito." /></label><button className={`${BOTAO} w-full`} disabled={ocupado || !texto.trim()}>Enviar para a Ayla</button></form> : <p>Os 20 minutos terminaram. Você pode abrir o resumo abaixo.</p>}
+            <label className="block space-y-2"><span>Prefere responder com suas palavras?</span><textarea ref={campoResposta} disabled={ocupado} className={CAMPO} rows={3} maxLength={1500} required value={texto} onChange={e => setTexto(e.target.value)} placeholder="Escreva sua resposta para a Ayla." /></label><button className={`${BOTAO} w-full`} disabled={ocupado || !texto.trim()}>Enviar para a Ayla</button></form> : <p>Os 20 minutos terminaram. Você pode abrir o resumo abaixo.</p>}
           <div className="sticky bottom-2 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-3 shadow-sm">
             <button className="min-h-11 w-full rounded-xl bg-[#F4B400] px-4 py-3 font-semibold text-[#342900] disabled:opacity-50" disabled={ocupado} onClick={() => { registrarAcao("encerramento_aberto"); setEtapa("encerramento"); }}>Já me ajudou · quero meu resumo</button>
             <p className="mt-2 text-center text-xs text-[#6A5500]">Você pode encerrar satisfeita a qualquer momento.</p>
