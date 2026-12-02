@@ -11908,6 +11908,15 @@ STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-0
   com banco saudável. Smoke autenticado, teste mobile e medida real
   antes/depois ainda estão pendentes; não declarar ganho global de latência
   antes dessa amostra.
+- **02/12/2026, hotfix de interesses candidato:** o Perfil Essencial exibia
+  12 categorias de interesse, mas a action reutilizava o limite de oito das
+  perguntas anteriores. Marcar mais de oito fazia a etapa final falhar e
+  expunha o erro técnico do Zod. A validação de interesses agora aceita as 12
+  opções exibidas e erros de entrada recebem mensagem humana. As etapas
+  anteriores permanecem salvas porque cada uma grava ao ser confirmada. Prova
+  local: 16 testes focais, TypeScript e lint focal passaram; o build Next
+  16.2.5 com Webpack gerou as 112 páginas. Publicação e repetição autenticada
+  do caso da Manu ainda são necessárias antes de considerar o defeito fechado.
 - **Critério de conclusão:** evidência autenticada de skill e perfil corretos,
   resposta no formato aprovado, checagem sem repetição, handoff sem sumir e
   incorporação proativa de fato confirmado sem gravar hipótese da Ayla.

@@ -87,6 +87,13 @@ describe("frente prioritária dos Especialistas", () => {
     expect(CONTEXT).toContain('camposMembroAcionados.add("especialistas_essencial")');
   });
 
+  it("aceita todas as categorias de interesse exibidas e nunca mostra erro técnico", () => {
+    expect(HUB_ACTIONS).toContain("listaInteressesSchema");
+    expect(HUB_ACTIONS).toMatch(/listaInteressesSchema[\s\S]*?\.max\(12\)/);
+    expect(HUB_ACTIONS).toContain("error instanceof z.ZodError");
+    expect(HUB_ACTIONS).toContain("Revise as opções marcadas e tente novamente.");
+  });
+
   it("a segunda visita oferece consulta e atualização sem botão de encerramento", () => {
     expect(HUB).toContain("Retrato deste tema");
     expect(HUB).toContain("Ver e atualizar");

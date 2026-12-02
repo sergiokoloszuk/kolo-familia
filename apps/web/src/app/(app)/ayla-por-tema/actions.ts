@@ -22,6 +22,12 @@ export type IniciarEspecialistaResultado =
   | { ok: false; error: string };
 
 const listaCurtaSchema = z.array(z.string().trim().min(1).max(120)).min(1).max(8);
+// A tela oferece 12 categorias de interesse e permite marcar todas. Este campo
+// não pode herdar o limite 8 das perguntas anteriores.
+const listaInteressesSchema = z
+  .array(z.string().trim().min(1).max(120))
+  .min(1)
+  .max(12);
 const salvarPerfilEssencialSchema = z.discriminatedUnion("campo", [
   z.object({
     membroId: z.string().uuid(),
@@ -41,7 +47,7 @@ const salvarPerfilEssencialSchema = z.discriminatedUnion("campo", [
   z.object({
     membroId: z.string().uuid(),
     campo: z.literal("interesses"),
-    valores: listaCurtaSchema,
+    valores: listaInteressesSchema,
     outroInteresse: z.string().trim().max(120).default(""),
     interessePrincipal: z.string().trim().max(120).default(""),
     comoAjuda: z.array(z.string().trim().min(1).max(120)).max(8).default([]),
@@ -133,7 +139,12 @@ export async function salvarPerfilEssencialEspecialistas(
   } catch (error) {
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Erro inesperado.",
+      error:
+        error instanceof z.ZodError
+          ? "Revise as opções marcadas e tente novamente."
+          : error instanceof Error
+            ? error.message
+            : "Erro inesperado.",
     };
   }
 }
@@ -201,7 +212,12 @@ export async function atualizarRetratoTema(
   } catch (error) {
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Erro inesperado.",
+      error:
+        error instanceof z.ZodError
+          ? "Revise as informações e tente novamente."
+          : error instanceof Error
+            ? error.message
+            : "Erro inesperado.",
     };
   }
 }
