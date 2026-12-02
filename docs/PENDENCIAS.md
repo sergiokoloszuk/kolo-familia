@@ -11870,6 +11870,11 @@ STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-0
   serviram esse SHA em `main`, com banco e OpenAI disponíveis. Ainda falta a
   prova humana autenticada da seleção, das checagens e da permissão/transcrição
   do microfone em navegador real; por isso o status continua pendente.
+- **02/12/2026, próxima missão desenhada:** qualidade, avaliações estruturadas
+  no Admin e latência Web foram consolidadas em
+  [missão com 11 gates](MISSAO-ESPECIALISTAS-QUALIDADE-FEEDBACK-LATENCIA-2026-12-02.md).
+  A Demo fica bloqueada até os Gates 0–9 passarem e Produto liberar o Gate 10.
+  O documento não inicia implementação nem dá baixa nesta ficha.
 - **Critério de conclusão:** evidência autenticada de skill correta, perfil
   correto, resposta no formato aprovado e gravação somente após revisão.
 
