@@ -30,14 +30,20 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // beforeFiles: a raiz já tem página própria (a do app), e o rewrite comum só
+  // vale quando não existe página no caminho.
   async rewrites() {
-    return [
-      {
-        source: "/",
-        has: [{ type: "host", value: "(www\\.)?kolofamilia\\.com\\.br" }],
-        destination: "/nova-home",
-      },
-    ];
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          has: [{ type: "host", value: "(www\\.)?kolofamilia\\.com\\.br" }],
+          destination: "/nova-home",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   // Cabeçalhos de segurança (auditoria de 12/11/2026: em produção só havia
   // HSTS). Nada aqui restringe script, estilo ou imagem — a CSP abaixo só
