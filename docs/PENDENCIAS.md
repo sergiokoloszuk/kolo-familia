@@ -11850,6 +11850,15 @@ celular. O resumo segue sem envio automático: zero WhatsApps antes da escolha e
 um depois; o link escolhido abre `/precos?de=demonstracao` com UTM. Prova
 local: 124 testes focais, TypeScript e lint focal sem erros passaram. Falta
 publicar, confirmar o SHA e validar acesso de Rosangela em `/admin/admins`.
+
+**02/12/2026 — segunda candidata publicada:** o commit `86f3aa4e` foi servido
+pelo health em `main`, ambiente `production`, com banco saudável. Vercel
+concluiu o deploy; `/teste-gratis` e `/precos?de=demonstracao` responderam HTTP
+200, e a página de preços entregou os planos. A prova automatizada confirma o
+contrato comum nos três canais, o simulador sem consumo, zero WhatsApps antes
+da escolha de resumo, um depois da escolha e inclusão do link. Não foi enviado
+WhatsApp de QA. O aceite humano da conversa e a verificação de que
+`roteixeira3003@gmail.com` aparece ativa em `/admin/admins` continuam pendentes.
 **02/12/2026 — próxima missão planejada:** a evolução para uma Demo que parte
 de contexto zero, preserva a voz dos Especialistas, integra questões que
 misturam temas, mede utilidade/cabimento e convida ao pagamento só depois de
