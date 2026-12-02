@@ -176,17 +176,17 @@ describe("2. confirmar e o 1 por número", () => {
     expect(Date.parse(linha.expira_em as string) - agora).toBe(DURACAO_MIN * 60 * 1000);
   });
 
-  it("código errado conta tentativa; na 5ª, bloqueia", async () => {
+  it("código errado conta tentativa; na 3ª, bloqueia conforme a regra aprovada", async () => {
     const p = await pedirCodigo(deps(), PESSOA);
     const demoId = (p as { demoId: string }).demoId;
     const certo = codigoEnviado();
     const errado = certo === "000000" ? "111111" : "000000";
     const motivos: string[] = [];
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 3; i++) {
       const r = await confirmarCodigo(deps(), { demoId, codigo: errado });
       motivos.push((r as { motivo: string }).motivo);
     }
-    expect(motivos).toEqual(["codigo_errado", "codigo_errado", "codigo_errado", "codigo_errado", "max_tentativas"]);
+    expect(motivos).toEqual(["codigo_errado", "codigo_errado", "max_tentativas"]);
     expect(await confirmarCodigo(deps(), { demoId, codigo: certo })).toEqual({ ok: false, motivo: "max_tentativas" });
   });
 
@@ -262,6 +262,25 @@ describe("3. conversar", () => {
     expect(prompts).toHaveLength(0);
   });
 
+  it("com a voz pública (`responder`), não exige documento e devolve as sugestões", async () => {
+    const { token } = await demoConfirmada();
+    db.tabelas.set("ayla_documentos", db.linhas("ayla_documentos").filter((d) => d.chave !== "demonstracao"));
+    esquecerCacheDeDocumentos();
+    const vistos: { turno: number; historico: unknown[] }[] = [];
+    const comVoz = {
+      ...deps(),
+      responder: async (p: { turno: number; historico: unknown[] }) => {
+        vistos.push({ turno: p.turno, historico: p.historico });
+        return { resposta: `Voz ${p.turno}`, sugestoes: ["À noite", "De manhã"] };
+      },
+    };
+    const r1 = await conversar(comVoz, { token, texto: "primeira" });
+    expect(r1).toMatchObject({ ok: true, resposta: "Voz 1", sugestoes: ["À noite", "De manhã"] });
+    await conversar(comVoz, { token, texto: "segunda" });
+    expect(vistos[1]).toMatchObject({ turno: 2, historico: [{ papel: "pessoa", texto: "primeira" }, { papel: "ayla", texto: "Voz 1" }] });
+    expect(prompts).toHaveLength(0);
+  });
+
   it("token inválido, mensagem vazia ou longa demais", async () => {
     const { token } = await demoConfirmada();
     expect(await conversar(deps(), { token: "x".repeat(43), texto: "oi" })).toEqual({ ok: false, motivo: "token_invalido" });
@@ -292,7 +311,7 @@ describe("4. encerrar e o resumo", () => {
     const link = "https://app.exemplo.com/signup?de=demonstracao";
     const r1 = await encerrar(deps(), { token, linkCadastro: link });
     const r2 = await encerrar(deps(), { token, linkCadastro: link });
-    expect(r1).toEqual({ ok: true, resumoEnviado: true, linkCadastro: link });
+    expect(r1).toEqual({ ok: true, resumoEnviado: true, linkCadastro: link, resumo: expect.any(String) });
     expect(r2.ok).toBe(true);
     expect(envios).toHaveLength(1);
     expect(envios[0].phoneE164).toBe("+5511988887777");
