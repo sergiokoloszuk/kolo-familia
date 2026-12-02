@@ -11789,13 +11789,16 @@ STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-0
   e confirmar que a conversa não cruza entre crianças, e revisar/confirmar uma
   descoberta no fluxo existente de “Guardar no Kolo Vivo”. Não usar família
   real nem concluir só porque a resposta textual parece correta.
-- **02/12/2026, ampliação em validação:** esta frente acrescentou, no código,
+- **02/12/2026, ampliação publicada:** o commit `6b18e4a6` acrescentou
   situações comuns por tema e faixa etária com seleção múltipla e prioridade,
   duas checagens leves (“fez sentido?” e “cabe na rotina?”) e microfone com
   transcrição revisável antes do envio. O áudio não é persistido. O catálogo
   tem 8 testes passando; typecheck, lint dos arquivos alterados e build Next
-  com os placeholders do CI passaram. Essa ampliação ainda não tem prova
-  autenticada em produção e não altera o status da validação humana.
+  com os placeholders do CI passaram. A Vercel marcou o deploy como `success`
+  em 02/12/2026 e os healths de `app.kolofamilia.com.br` e do domínio Vercel
+  serviram esse SHA em `main`, com banco e OpenAI disponíveis. Ainda falta a
+  prova humana autenticada da seleção, das checagens e da permissão/transcrição
+  do microfone em navegador real; por isso o status continua pendente.
 - **Critério de conclusão:** evidência autenticada de skill correta, perfil
   correto, resposta no formato aprovado e gravação somente após revisão.
 
