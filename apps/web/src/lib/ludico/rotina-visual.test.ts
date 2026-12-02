@@ -25,6 +25,14 @@ const FORM = readFileSync(
   resolve(__dirname, "../../app/(app)/ludico/rotinas/criar-rotina-visual.tsx"),
   "utf8",
 );
+const USAR = readFileSync(
+  resolve(__dirname, "../../app/(app)/ludico/rotinas/[id]/usar-agora.tsx"),
+  "utf8",
+);
+const EDITOR = readFileSync(
+  resolve(__dirname, "../../app/(app)/ludico/rotinas/[id]/rotina-editor.tsx"),
+  "utf8",
+);
 const ACTIONS = readFileSync(
   resolve(__dirname, "../../app/(app)/ludico/rotinas/actions.ts"),
   "utf8",
@@ -469,5 +477,39 @@ describe("a tela é ferramenta, não landing", () => {
     const iSemana = PAGE.indexOf("Ver a rotina da semana");
     expect(iSemana).toBeGreaterThan(iBotao);
     expect(PAGE).toMatch(/não pode competir com a fórmula nova/);
+  });
+
+  it("a criação é imersiva e reproduz o cabeçalho aprovado", () => {
+    expect(PAGE).toMatch(/fixed inset-0 z-\[100\].*bg-\[#4A2A78\]/);
+    expect(FORM).toMatch(/Nova rotina/);
+    expect(FORM).toMatch(/Passo \{Math\.min\(etapa \+ 1, total\)\} de \{total\}/);
+    expect(FORM).toMatch(/repeat\(\$\{total\}, minmax\(0, 1fr\)\)/);
+    expect(FORM).toMatch(/Que rotina vamos montar\?/);
+    expect(FORM).toMatch(/m\.nome === "Passeio" \? "border-\[#F5B50E\]"/);
+  });
+
+  it("o uso também é imersivo e mostra agora, depois, organizar e recomeçar", () => {
+    expect(USAR).toMatch(/fixed inset-0 z-\[120\].*bg-\[#4A2A78\]/);
+    expect(USAR).toMatch(/Voltar às rotinas guardadas/);
+    expect(USAR).toMatch(/Organizar/);
+    expect(USAR).toMatch(/>Agora</);
+    expect(USAR).toMatch(/>Depois</);
+    expect(USAR).toMatch(/Começar de novo/);
+  });
+
+  it("durante a geração, cada cartão informa se está pronto ou desenhando", () => {
+    expect(EDITOR).toMatch(/Andamento dos cartões/);
+    expect(EDITOR).toMatch(/tarefa\.imagemUrl \? "Pronto" : "Desenhando…"/);
+    expect(EDITOR).toMatch(/cardsStatus === "pronto" && !editando/);
+  });
+
+  it("reordenar confere os erros devolvidos pelo banco", () => {
+    const reordenar = ACTIONS.slice(
+      ACTIONS.indexOf("export async function reordenarTarefas"),
+      ACTIONS.indexOf("const modoSchema"),
+    );
+    expect(reordenar).toMatch(/const resultados = await Promise\.all/);
+    expect(reordenar).toMatch(/resultados\.find\(\(resultado\) => resultado\.error\)/);
+    expect(reordenar).toMatch(/if \(falha\?\.error\) return \{ ok: false/);
   });
 });

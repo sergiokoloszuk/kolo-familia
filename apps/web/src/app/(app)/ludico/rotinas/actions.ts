@@ -550,11 +550,14 @@ export async function reordenarTarefas(
     const { supabase, family } = await requireFamily();
     if (!(await rotinaDaFamilia(supabase, family.id, rotinaId)))
       return { ok: false, error: "Rotina não encontrada." };
-    await Promise.all(
+    const resultados = await Promise.all(
       ordemIds.map((id, i) =>
         supabase.from("rotina_tarefas").update({ ordem: i }).eq("id", id).eq("rotina_id", rotinaId),
       ),
     );
+    const falha = resultados.find((resultado) => resultado.error);
+    if (falha?.error) return { ok: false, error: `Não consegui salvar a nova ordem: ${falha.error.message}` };
+    revalidatePath(`/ludico/rotinas/${rotinaId}`);
     return { ok: true };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "Erro inesperado" };

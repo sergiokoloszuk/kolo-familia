@@ -40,6 +40,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { progressoDaRotina, resumoDoProgresso } from "@/lib/ludico/rotina-progresso";
+import { UsarAgora } from "./usar-agora";
 import {
   RESPOSTAS_FEEDBACK,
   type RespostaFeedback,
@@ -108,19 +109,28 @@ function StepBadge({ n }: { n: number }) {
   );
 }
 
-/** Cartão de espera (geração dos cartões) — moldura amarela, animado, "não travou". */
-function CardGerando({ total }: { total: number }) {
+/** Estado honesto de cada cartão enquanto as ilustrações são preparadas. */
+function CardGerando({ tarefas }: { tarefas: Array<{ id: string; texto: string; imagemUrl: string | null }> }) {
+  const faltantes = tarefas.filter((tarefa) => !tarefa.imagemUrl).length;
   return (
-    <div role="status" aria-live="polite" className="flex flex-col items-center gap-3 rounded-2xl border-2 border-brand-yellow/60 bg-brand-yellow/[0.1] px-4 py-8 text-center shadow-[0_4px_20px_rgba(230,180,40,0.15)] print:hidden">
+    <div role="status" aria-live="polite" className="flex flex-col items-center gap-4 rounded-2xl border-2 border-brand-yellow/60 bg-brand-yellow/[0.1] px-4 py-6 text-center shadow-[0_4px_20px_rgba(230,180,40,0.15)] print:hidden">
       <Sparkles className="size-9 animate-pulse text-brand-purple" aria-hidden />
       <p className="font-heading text-lg text-brand-purple-dark">
-        {total > 0 ? `Preparando ${total} cart${total === 1 ? "ão" : "ões"}…` : "Finalizando a rotina…"}
+        {faltantes > 0 ? `Desenhando ${faltantes} cart${faltantes === 1 ? "ão" : "ões"}…` : "Finalizando a rotina…"}
       </p>
-      <div className="flex gap-1.5" aria-hidden>
-        <span className="size-2 animate-bounce rounded-full bg-brand-yellow" style={{ animationDelay: "0ms" }} />
-        <span className="size-2 animate-bounce rounded-full bg-brand-purple/60" style={{ animationDelay: "150ms" }} />
-        <span className="size-2 animate-bounce rounded-full bg-brand-yellow" style={{ animationDelay: "300ms" }} />
-      </div>
+      <ol className="grid w-full grid-cols-2 gap-2 text-left sm:grid-cols-3" aria-label="Andamento dos cartões">
+        {tarefas.map((tarefa, i) => (
+          <li key={tarefa.id} className="flex min-w-0 items-center gap-2 rounded-xl bg-white px-3 py-2 text-sm text-foreground">
+            <span className={tarefa.imagemUrl ? "grid size-8 shrink-0 place-items-center rounded-lg bg-emerald-100 font-bold text-emerald-800" : "grid size-8 shrink-0 animate-pulse place-items-center rounded-lg bg-brand-yellow/20 font-bold text-brand-purple"}>
+              {tarefa.imagemUrl ? "✓" : i + 1}
+            </span>
+            <span className="min-w-0">
+              <b className="block truncate">{tarefa.texto}</b>
+              <small className={tarefa.imagemUrl ? "text-emerald-700" : "text-muted-foreground"}>{tarefa.imagemUrl ? "Pronto" : "Desenhando…"}</small>
+            </span>
+          </li>
+        ))}
+      </ol>
       <p className="max-w-sm text-sm text-muted-foreground">
         Pode levar alguns minutos. Você pode sair e voltar. Esta página se atualiza
         sozinha. Os cartões aparecem conforme ficam prontos.
@@ -402,6 +412,16 @@ export function RotinaEditor({
         </div>
       </div>
 
+      {visual && cardsStatus === "pronto" && !editando && tarefasExibidas.length > 0 && (
+        <UsarAgora
+          nome={nome}
+          tarefas={tarefasExibidas.map((t) => ({ id: t.id, texto: t.texto, concluida: t.concluida, imagemUrl: t.imagemUrl }))}
+          onFeito={toggle}
+          onOrganizar={() => setEditando(true)}
+          onRecomecar={resetar}
+        />
+      )}
+
       {visual && ["nenhum", "aguardando", "revisao"].includes(cardsStatus) && (
         <section className="flex flex-col gap-4 rounded-2xl border-2 border-brand-purple/25 bg-white p-4 shadow-sm print:hidden">
           <div>
@@ -462,7 +482,7 @@ export function RotinaEditor({
           )}
         </section>
       )}
-      {cardsStatus === "gerando" && <CardGerando total={faltantes} />}
+      {cardsStatus === "gerando" && <CardGerando tarefas={tarefasExibidas} />}
       {cardsStatus === "erro" && (
         <p className="rounded-2xl border border-amber-300/60 bg-amber-50 px-4 py-3 text-sm text-amber-800 print:hidden">
           {faltantes > 0 ? "Alguns cartões ainda não ficaram prontos. Os que já estão salvos continuam aqui; tente novamente só os que faltam." : "As imagens estão disponíveis. Não consegui concluir a atualização da rotina; atualize a página para conferir."}

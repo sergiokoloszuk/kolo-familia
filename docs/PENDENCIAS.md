@@ -1773,6 +1773,23 @@ conflito. Esta ficha é o registro de estado; o laudo é a prova.
 Categoria: Produto · Prioridade: **P2** · Estado: **AGUARDANDO VALIDAÇÃO**
 Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
 
+- **Preparação isolada do PR #175 em 30/11/2026, sem aplicar a 0102.**
+  Branch `cursor/ludico-rotina-kit-974c`; recebida em `a704dd87`, atualizada
+  com a integração `b1007e57` no merge local `be6101b8`. O HTML original
+  `ludico5.html` foi recuperado e conferido por SHA-256 `EE0338A5FEAC8CEE15832F6FA65A36355F7B08DD64ED1C3275877C709AD658E6`.
+  A regressão antes da correção teve 4.745 aprovados, sete falhas e sete
+  pendentes; as sete falhas coincidem com a baseline de `5a9bc579`.
+  Dez controles novos de ausência das tabelas e uso local tiveram oito
+  aprovações e duas falhas reais: Kit e Primeiro e depois tentavam gravar
+  mesmo com persistência indisponível. Após manter o aviso e impedir essa
+  gravação conhecida como indisponível, os dez controles e os sete do bloco
+  anterior passaram (17/17). Isso prova fallback local, não continuidade
+  entre visitas: sem a 0102, Kit e Primeiro e depois não ficam salvos.
+  Rotina usa as tabelas existentes e conserva sua persistência própria.
+  Comparação visual e smoke autenticado desktop/celular no novo Preview
+  continuam pendentes. Relatório e oráculos:
+  `outputs/ludico-pr175-sem0102-20261130/`. Nenhum SQL ou rollback foi
+  executado; nenhuma baixa operacional de produção é dada por estes testes.
 - **Inspeção de produção em 29/11/2026, após ajuste de infraestrutura.** A
   consulta de catálogo foi executada pelo console do contêiner PostgreSQL
   do serviço Supabase, em transação `BEGIN READ ONLY` encerrada por

@@ -11,6 +11,7 @@ const EXEMPLOS = [
   "Como mudo o nome que aparece pra mim?",
   "Onde registro uma conquista do dia?",
   "Como crio o avatar?",
+  "Como crio uma rotina visual?",
   "Quero pedir ideias de brincadeira",
 ];
 

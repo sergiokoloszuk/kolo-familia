@@ -13,7 +13,7 @@ vi.mock('@/lib/supabase/server',()=>({createServiceRoleClient:()=>h.db.cliente()
   };
  }return q;
 }})}));
-const {editarTarefa}=await import('@/app/(app)/ludico/rotinas/actions');
+const {editarTarefa,reordenarTarefas}=await import('@/app/(app)/ludico/rotinas/actions');
 beforeEach(()=>{h.falha=false;h.corrida=false;h.db=new BancoMemoria();h.db.semear('rotinas',[{id:r,family_account_id:f}]);h.db.semear('rotina_tarefas',[{id:t,rotina_id:r,texto:'Tomar café',nome_tematico:'CAFÉ DA MANHÃ',imagem_url:'qa/imagem-existente.jpg',cena:'Cena QA',hora:'08:00'}]);vi.stubGlobal('fetch',vi.fn(()=>{throw Error('REDE_PROIBIDA');}));});
 describe('editar etapa e reler cartão salvo',()=>{
  it('texto novo retira título derivado antigo sem apagar imagem/cena/horário',async()=>{expect((await editarTarefa({rotinaId:r,tarefaId:t,texto:'Tomar café QA'})).ok).toBe(true);expect(h.db.tabelas.get('rotina_tarefas')![0]).toMatchObject({texto:'Tomar café QA',nome_tematico:null,imagem_url:'qa/imagem-existente.jpg',cena:'Cena QA',hora:'08:00'});});
@@ -22,4 +22,5 @@ describe('editar etapa e reler cartão salvo',()=>{
  it('etapa ausente não produz falso sucesso',async()=>{h.db.tabelas.set('rotina_tarefas',[]);expect((await editarTarefa({rotinaId:r,tarefaId:t,texto:'Novo'})).ok).toBe(false);});
  it('falha devolvida pela escrita é informada',async()=>{h.falha=true;expect((await editarTarefa({rotinaId:r,tarefaId:t,texto:'Novo'})).ok).toBe(false);});
  it('exclusão entre leitura e escrita não produz falso sucesso',async()=>{h.corrida=true;expect((await editarTarefa({rotinaId:r,tarefaId:t,texto:'Novo'})).ok).toBe(false);});
+ it('falha devolvida ao reordenar não é apresentada como sucesso',async()=>{h.falha=true;const resultado=await reordenarTarefas({rotinaId:r,ordemIds:[t]});expect(resultado.ok).toBe(false);if(!resultado.ok)expect(resultado.error).toContain('Não consegui salvar a nova ordem');});
 });
