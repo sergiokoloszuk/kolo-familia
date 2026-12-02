@@ -59,7 +59,7 @@ describe("conversão da demonstração", () => {
 
   it("o funil de encanto conta demos únicas, não cliques repetidos", async () => {
     const consultas: unknown[][] = [];
-    const respostas = Array.from({ length: 11 }, (_, indice) => ({
+    const respostas = Array.from({ length: 15 }, (_, indice) => ({
       data: indice === 0
         ? [{ payload: { demo_id: "d1" } }, { payload: { demo_id: "d1" } }, { payload: { demo_id: "d2" } }]
         : [{ payload: { demo_id: `d${indice + 1}` } }],
@@ -82,6 +82,8 @@ describe("conversão da demonstração", () => {
     } as unknown as SupabaseClient;
     const metricas = await metricasEncantamentoDemo(db, "nova");
     expect(metricas.demo_contexto_concluido).toBe(2);
+    expect(metricas.demo_avaliacao_utilidade_alta).toBe(1);
+    expect(metricas.demo_link_copiado).toBe(1);
     expect(metricas.demo_encerrada_satisfeita).toBe(1);
     expect(consultas.every((q) => q.some((parte) => Array.isArray(parte) && parte[0] === "gte"))).toBe(true);
   });

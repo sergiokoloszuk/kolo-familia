@@ -27,6 +27,7 @@ describe("jornada pública da Demo", () => {
     expect(CLIENTE).toContain("Ver meu resumo");
     expect(CLIENTE).toContain("Isso se parece com o que acontece por aí?");
     expect(CLIENTE).toContain("Isso cabe na rotina de vocês hoje?");
+    expect(CLIENTE).toContain("Este tipo de orientação personalizada seria útil no dia a dia de vocês?");
   });
 
   it("mostra o resumo antes de oferecer o envio opcional", () => {
@@ -37,7 +38,11 @@ describe("jornada pública da Demo", () => {
 
   it("oferece indicação sem incluir a conversa", () => {
     expect(CLIENTE).toContain("utm_source=indicacao_demo");
-    expect(CLIENTE).toContain("A indicação leva apenas o link da Demo");
+    expect(CLIENTE).toContain("https://www.kolofamilia.com.br/?utm_source=indicacao_demo");
+    expect(CLIENTE).toContain("utm_medium=whatsapp");
+    expect(CLIENTE).toContain("utm_medium=link_copiado");
+    expect(CLIENTE).toContain("Copiar link da Kolo");
+    expect(CLIENTE).toContain("Ela receberá apenas o link da página inicial da Kolo");
     expect(CLIENTE).not.toMatch(/INDICAR_HREF[\s\S]{0,400}historico/);
   });
 

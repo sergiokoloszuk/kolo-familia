@@ -11866,6 +11866,18 @@ entregar valor está descrita em
 [Demo: encantamento com contexto zero](MISSAO-DEMO-ENCANTAMENTO-CONTEXTO-ZERO-2026-12-02.md).
 O documento agora registra a candidata implementada, mas continua sem valer
 como prova de produção ou de validação humana.
+
+**02/12/2026 — terceira candidata local:** o fechamento ganhou uma pergunta
+opcional de utilidade percebida (`sim`, `talvez` ou `não agora`) depois da
+entrega de valor e antes do resumo, sem bloquear a continuação. A indicação
+agora oferece **Copiar link** e **Enviar pelo WhatsApp**, leva à página inicial
+`www.kolofamilia.com.br`, nunca inclui conversa ou resumo e usa UTMs distintas
+para atribuir cadastros/conversões por canal. O Admin mede as três respostas de
+utilidade, cópias e aberturas do WhatsApp por demonstrações únicas. Prova local:
+37 testes focais, TypeScript, lint focal e `git diff --check` passaram. O build
+compilou e concluiu TypeScript, mas **FALHOU** ao pré-renderizar `/boas-vindas`
+porque este worktree não tem URL/chave do Supabase; não é prova de produção.
+Publicação, SHA de produção e aceite humano de Rosangela ainda faltam.
 **Critério:** demonstração completa com número de QA, segunda tentativa
 bloqueada, Admin livre, resumo recebido, e passagem para cadastro sem teste.
 

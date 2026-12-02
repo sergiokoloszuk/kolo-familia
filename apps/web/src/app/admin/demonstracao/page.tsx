@@ -85,11 +85,15 @@ export default async function DemonstracaoAdminPage() {
             ["Pediram ajuste da leitura", encanto.demo_avaliacao_compreensao_ajuste],
             ["Disseram “cabe na rotina”", encanto.demo_avaliacao_rotina_positiva],
             ["Pediram versão mais viável", encanto.demo_avaliacao_rotina_ajuste],
+            ["Disseram “seria útil”", encanto.demo_avaliacao_utilidade_alta],
+            ["Querem conhecer melhor", encanto.demo_avaliacao_utilidade_media],
+            ["Disseram “não agora”", encanto.demo_avaliacao_utilidade_baixa],
             ["Abriram o fechamento", encanto.demo_encerramento_aberto],
             ["Encerraram satisfeitas", encanto.demo_encerrada_satisfeita],
             ["Viram o resumo", encanto.demo_resumo_preparado],
             ["Receberam no WhatsApp", encanto.demo_resumo_enviado],
             ["Abriram a indicação", encanto.demo_indicacao_aberta],
+            ["Copiaram o link", encanto.demo_link_copiado],
             ["Clicaram para assinar", encanto.demo_assinatura_aberta],
           ].map(([rotulo, total]) => <div key={String(rotulo)} className="rounded-2xl border bg-white p-4"><p className="text-sm text-muted-foreground">{rotulo}</p><p className="mt-1 text-2xl font-semibold">{valor(total as number | "erro")}</p></div>)}
         </div>

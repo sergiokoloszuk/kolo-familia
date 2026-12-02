@@ -610,7 +610,11 @@ const EVENTOS_DEMO = new Set([
   "avaliacao_compreensao_ajuste",
   "avaliacao_rotina_positiva",
   "avaliacao_rotina_ajuste",
+  "avaliacao_utilidade_alta",
+  "avaliacao_utilidade_media",
+  "avaliacao_utilidade_baixa",
   "encerramento_aberto",
+  "link_copiado",
   "indicacao_aberta",
   "assinatura_aberta",
 ]);
