@@ -7,10 +7,39 @@ Vínculos: [PEND-259](PENDENCIAS.md#pend-259) ·
 
 ## Estado desta missão
 
-**PLANEJADA · NÃO IMPLEMENTADA.** Este documento não autoriza ligar a Demo,
-aplicar migração nem alterar produção. A experiência dos Especialistas é a
-referência de voz, estrutura e aprofundamento; a Demo tem regras próprias por
-começar sem Perfil e precisar demonstrar valor antes de convidar à assinatura.
+**EM IMPLEMENTAÇÃO · CANDIDATA LOCAL VALIDADA.** A experiência dos
+Especialistas é a referência de voz, estrutura e aprofundamento; a Demo tem
+regras próprias por começar sem Perfil e precisar demonstrar valor antes de
+convidar à assinatura. Em 02/12/2026, a candidata descrita abaixo passou em 47
+testes focais, TypeScript e lint focal. Build, Preview humano e prova do SHA em
+produção ainda são gates abertos e não podem ser presumidos por este estado.
+
+### Verdade operacional encontrada em 02/12/2026
+
+- a Demo já estava ligada em produção: `/teste-gratis` respondeu HTTP 200 e
+  `/api/demo/codigo` respondeu a um corpo inválido com `dados_invalidos`;
+- a conversa pública usa `responderDemoPublica`, com roteamento para até duas
+  skills; o simulador do Admin ainda usa o caminho legado e **não é uma prova
+  exata da conversa pública**;
+- nome, e-mail, telefone e transcrição permanecem sem prazo de retenção e
+  exclusão formalizado. A candidata não acrescenta o retrato inicial às
+  tabelas: ele fica na sessão do navegador e é reenviado a cada turno;
+- não houve alteração de migração, disparo de WhatsApp de QA nem uso de
+  dados de uma família real nesta etapa.
+
+### Estado dos gates nesta candidata
+
+| Gate | Estado em 02/12/2026 | Evidência ou falta |
+|---|---|---|
+| D0 | **PARCIAL** | baseline reconstruído; retenção/exclusão e responsável pela decisão jurídica ainda abertos |
+| D1 | **CANDIDATA LOCAL** | retrato em três passos, retomada por `sessionStorage` + rota de sessão e primeira ajuda sem Perfil |
+| D2 | **CANDIDATA LOCAL** | temas explícitos entram no roteamento; no máximo duas skills compõem uma resposta |
+| D3 | **PARCIAL** | Markdown, respiro, escolhas e amarelo Kolo implementados; áudio não pertence a esta candidata |
+| D4 | **PARCIAL** | avaliações, encerramento satisfeito, resumo, indicação e assinatura aparecem no Admin; latência por etapa ainda falta |
+| D5 | **PARCIAL** | cliques estruturados reagem no cliente e histórico pode ser retomado; p50/p95 reais ainda faltam |
+| D6 | **PARCIAL** | 47 testes focais passaram; o corpus completo que morde ainda não foi executado |
+| D7 | **PENDENTE** | navegador isolado não alcançou o servidor local; faltam Android e iPhone com identidade de QA |
+| D8 | **PENDENTE** | exige SHA publicado, health, smoke sem disparo indevido e leitura dos eventos reais |
 
 ## Resultado que queremos
 
@@ -44,8 +73,10 @@ temas. A família não precisa conhecer a organização interna dos especialista
   escola ou rotina não recebe encaminhamento de emergência. Fronteiras
   clínicas e de risco continuam fixas.
 - **Contexto não vira Perfil sem conta e consentimento:** a Demo usa o contexto
-  da sessão. Na criação da conta, a pessoa escolhe se quer levá-lo para o
-  Perfil; retenção e exclusão precisam estar decididas antes de ligar.
+  da sessão e não afirma tê-lo guardado no Perfil. Uma futura passagem para a
+  conta exige escolha explícita. Retenção e exclusão da identidade e da
+  transcrição existentes seguem como lacuna formal, embora a Demo já estivesse
+  ligada quando esta missão começou.
 
 ## Jornada proposta
 

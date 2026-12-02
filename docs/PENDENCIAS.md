@@ -271,7 +271,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-256](#pend-256) | Virada comercial: conta nova sem teste grátis a partir de uma data programada | P0 | PARCIAL — em produção (3b9f53a4), sem efeito até a data ser programada em /admin/virada |
 | [PEND-257](#pend-257) | Chat web da Ayla ainda recebe o fato comercial "teste grátis de 7 dias" depois da virada | P2 | IMPLEMENTADA — o chat da web usa o fato da jornada; vale ao publicar |
 | [PEND-258](#pend-258) | A migração 0084 perdeu a checagem do ledger por e-mail que a 0081 fazia | P2 | ABERTA — medida só por leitura do SQL |
-| [PEND-259](#pend-259) | Demonstração única da Ayla na landing (20 min, código no WhatsApp, resumo, 1 por número) | P1 | PARCIAL — código em produção (3b9f53a4), desligado; falta aplicar a 0101, ligar DEMO_AYLA_HABILITADA, ativar o documento e integrar a landing |
+| [PEND-259](#pend-259) | Demonstração única da Ayla na landing (20 min, código no WhatsApp, resumo, 1 por número) | P1 | PARCIAL — DEMO LIGADA; CANDIDATA DE CONTEXTO ZERO VALIDADA LOCALMENTE, PRODUÇÃO E VALIDAÇÃO HUMANA PENDENTES |
 | [PEND-261](#pend-261) | Duas migrações de branches diferentes disputam o número 0098 | P1 | BLOQUEADO |
 | [PEND-262](#pend-262) | A branch de Admin importa Atribuição em arquivos que não estão no destino certo | P1 | ARQUIVOS NO DESTINO · PREVIEW AINDA SEM PROVA |
 | [PEND-263](#pend-263) | Preview da Vercel falha em commits fora de main e o log não foi lido | P1 | PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE |
@@ -11760,7 +11760,7 @@ decidir se restaura.
 ### PEND-259
 **Demonstração única da Ayla na landing (20 min, código no WhatsApp, resumo, 1 por número)**
 Bloco: **F · Assinatura, cobrança e fiscal** · Prioridade: **P1**
-STATUS: **PARCIAL — código em produção (3b9f53a4), desligado; falta aplicar a 0101, ligar DEMO_AYLA_HABILITADA, ativar o documento e integrar a landing** · Aberta em: 2026-11-27
+STATUS: **PARCIAL — DEMO LIGADA; CANDIDATA DE CONTEXTO ZERO VALIDADA LOCALMENTE, PRODUÇÃO E VALIDAÇÃO HUMANA PENDENTES** · Aberta em: 2026-11-27
 
 Backend pronto na branch comercial/virada-2026-12: migração 0101
 (`demonstracoes_ayla`, `demonstracao_mensagens`, 1 por número no índice único,
@@ -11768,16 +11768,37 @@ RLS sem políticas), rotas `/api/demo/{codigo,confirmar,mensagem,encerrar}`
 (fail-closed por `DEMO_AYLA_HABILITADA`, CORS por `DEMO_ORIGENS_PERMITIDAS`),
 condução no documento `demonstracao` do Admin (versionado) e simulador livre
 em `/admin/demonstracao`. Contrato em `docs/specs/demonstracao-landing.md`.
-Falta: aplicar a 0101 em produção; a landing da Karina chamar as rotas;
-Karina escrever e ativar a condução; decidir retenção/exclusão dos dados
-pessoais (nome, e-mail, telefone, conversa).
+**02/12/2026 — verdade operacional corrigida:** a landing
+`/teste-gratis` respondeu HTTP 200 em produção e a rota `/api/demo/codigo`
+respondeu `dados_invalidos` a um corpo vazio; portanto a Demo e a migração
+não estavam desligadas nem aguardando integração. A conversa pública usa
+`responderDemoPublica`; o simulador do Admin usa a condução legada e não é
+prova exata do que a família recebe.
+
+**02/12/2026 — candidata de encantamento implementada localmente:** retrato
+mínimo em três passos sem criar Perfil; seleção de até três temas e casos
+mistos; situações comuns; retomada depois de atualizar a página; respostas em
+Markdown com voz dos Especialistas e portas amarelas; avaliação de leitura e
+cabimento na rotina; encerramento satisfeito a qualquer momento; resumo visto
+antes do envio opcional; convite elegante à assinatura no WhatsApp; indicação
+a uma amiga somente com o link público; e contagens únicas dos sinais no Admin.
+O contexto estruturado permanece no `sessionStorage` e é reenviado a cada
+turno, sem nova coluna ou Perfil. Prova local atual: 47 testes focais,
+TypeScript e lint focal passaram. Build, corpus completo, Android/iPhone e SHA
+de produção ainda não foram provados; não dar baixa.
+
+**Lacunas mantidas abertas:** decidir com revisão jurídica o prazo de retenção
+e a exclusão de nome, e-mail, telefone e transcrição já persistidos; tornar o
+simulador do Admin equivalente ao caminho público; medir latência p50/p95 por
+etapa; testar em celulares de QA; e decidir se uma futura conta pode importar
+o contexto mediante escolha explícita.
 **02/12/2026 — próxima missão planejada:** a evolução para uma Demo que parte
 de contexto zero, preserva a voz dos Especialistas, integra questões que
 misturam temas, mede utilidade/cabimento e convida ao pagamento só depois de
 entregar valor está descrita em
 [Demo: encantamento com contexto zero](MISSAO-DEMO-ENCANTAMENTO-CONTEXTO-ZERO-2026-12-02.md).
-O documento é plano, não prova de implementação nem autorização para ligar a
-Demo.
+O documento agora registra a candidata implementada, mas continua sem valer
+como prova de produção ou de validação humana.
 **Critério:** demonstração completa com número de QA, segunda tentativa
 bloqueada, Admin livre, resumo recebido, e passagem para cadastro sem teste.
 

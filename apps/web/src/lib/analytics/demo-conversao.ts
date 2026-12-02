@@ -40,6 +40,47 @@ export async function metricasDemo(db: SupabaseClient, coorte: Coorte) {
   return { iniciadas, usadas, cliquesNaAssinatura };
 }
 
+type LinhaEventoDemo = { payload: unknown };
+async function demosUnicasNoEvento(
+  consulta: PromiseLike<{ data: LinhaEventoDemo[] | null; error: unknown }>,
+): Promise<number | "erro"> {
+  try {
+    const { data, error } = await consulta;
+    if (error || !data) return "erro";
+    return new Set(data.flatMap((linha) => {
+      if (!linha.payload || typeof linha.payload !== "object") return [];
+      const id = (linha.payload as Record<string, unknown>).demo_id;
+      return typeof id === "string" && id ? [id] : [];
+    })).size;
+  } catch {
+    return "erro";
+  }
+}
+
+/** Funil da experiência, sempre contando demos únicas — nunca cliques brutos. */
+export async function metricasEncantamentoDemo(db: SupabaseClient, coorte: Coorte) {
+  const eventos = [
+    "demo_contexto_concluido",
+    "demo_avaliacao_compreensao_positiva",
+    "demo_avaliacao_compreensao_ajuste",
+    "demo_avaliacao_rotina_positiva",
+    "demo_avaliacao_rotina_ajuste",
+    "demo_encerramento_aberto",
+    "demo_encerrada_satisfeita",
+    "demo_resumo_preparado",
+    "demo_resumo_enviado",
+    "demo_indicacao_aberta",
+    "demo_assinatura_aberta",
+  ] as const;
+  const contagens = await Promise.all(eventos.map(async (evento) => {
+    let q = db.from("eventos_app").select("payload").eq("kind", evento);
+    if (coorte === "nova") q = q.gte("created_at", VIRADA);
+    if (coorte === "historico") q = q.lt("created_at", VIRADA);
+    return [evento, await demosUnicasNoEvento(q)] as const;
+  }));
+  return Object.fromEntries(contagens) as Record<(typeof eventos)[number], number | "erro">;
+}
+
 export async function totaisFeedbackAjuda(db: SupabaseClient) {
   const categorias = [
     ["elogio", "Elogios"], ["reclamacao", "Reclamações"],

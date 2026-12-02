@@ -4,6 +4,10 @@ import { MODELO_CONVERSA } from "@/lib/ia/provider";
 import { resolverDocumento, lerRascunho } from "@/lib/ayla/documentos";
 import { logEvent } from "@/lib/log";
 import {
+  normalizarContextoDemo,
+  type ContextoDemo,
+} from "./contexto";
+import {
   COOLDOWN_REENVIO_SEG,
   DURACAO_MIN,
   MAX_CHARS_MENSAGEM,
@@ -58,6 +62,7 @@ export type Dependencias = {
   responder?: (p: {
     admin: SupabaseClient; demoId: string; turno: number;
     nome: string; historico: MensagemHistorico[]; texto: string; segundos: number;
+    contexto: ContextoDemo | null;
   }) => Promise<{ resposta: string; sugestoes: string[] }>;
   agora?: () => number;
 };
@@ -302,6 +307,51 @@ async function lerSessao(admin: SupabaseClient, token: unknown): Promise<LinhaDe
   return (data as LinhaDemo | null) ?? null;
 }
 
+export type ResultadoRetomada =
+  | {
+      ok: true;
+      nome: string;
+      historico: MensagemHistorico[];
+      segundosRestantes: number;
+      estado: EstadoSessao;
+    }
+  | { ok: false; motivo: "token_invalido" | "erro" };
+
+/**
+ * Reabre a mesma demonstração depois de um refresh. O token continua sendo
+ * bearer e fica somente na sessão do navegador; esta porta nunca cria uma
+ * segunda demonstração nem altera o banco.
+ */
+export async function retomar(
+  deps: Pick<Dependencias, "admin" | "agora">,
+  entrada: { token?: unknown },
+): Promise<ResultadoRetomada> {
+  const agora = deps.agora?.() ?? Date.now();
+  try {
+    const linha = await lerSessao(deps.admin, entrada.token);
+    if (!linha || !linha.verificado_em) {
+      return { ok: false, motivo: "token_invalido" };
+    }
+    const { data, error } = await deps.admin
+      .from(MENSAGENS)
+      .select("papel, texto")
+      .eq("demonstracao_id", linha.id)
+      .order("created_at", { ascending: true })
+      .order("papel", { ascending: false })
+      .order("id", { ascending: true });
+    if (error) throw error;
+    return {
+      ok: true,
+      nome: linha.nome,
+      historico: (data ?? []) as MensagemHistorico[],
+      segundosRestantes: segundosRestantes(linha.expira_em, agora),
+      estado: estadoDaSessao(linha, agora),
+    };
+  } catch {
+    return { ok: false, motivo: "erro" };
+  }
+}
+
 /**
  * O system e as mensagens de um turno — compartilhado entre a demonstração
  * real e a simulação do Admin, para o Admin testar EXATAMENTE o que a pessoa
@@ -338,11 +388,17 @@ async function gerarResposta(
 
 export async function conversar(
   deps: Dependencias,
-  entrada: { token?: unknown; texto?: unknown },
+  entrada: { token?: unknown; texto?: unknown; contexto?: unknown },
 ): Promise<ResultadoConversa> {
   const agora = deps.agora?.() ?? Date.now();
   const texto = String(entrada.texto ?? "").trim();
   if (!texto || texto.length > MAX_CHARS_MENSAGEM) return { ok: false, motivo: "mensagem_invalida" };
+  const contexto = entrada.contexto == null
+    ? null
+    : normalizarContextoDemo(entrada.contexto);
+  if (entrada.contexto != null && !contexto) {
+    return { ok: false, motivo: "mensagem_invalida" };
+  }
   const { admin } = deps;
 
   try {
@@ -387,6 +443,7 @@ export async function conversar(
         ({ resposta, sugestoes } = await deps.responder({
           admin, demoId: linha.id, turno: turnosAntes + 1, nome: linha.nome,
           historico: (hist ?? []) as MensagemHistorico[], texto, segundos,
+          contexto,
         }));
       } else resposta = await gerarResposta(deps, {
         conducao: conducao.conteudo,
@@ -432,7 +489,12 @@ export type ResultadoEncerramento =
 
 export async function encerrar(
   deps: Dependencias,
-  entrada: { token?: unknown; linkCadastro: string },
+  entrada: {
+    token?: unknown;
+    linkCadastro: string;
+    enviarResumo?: boolean;
+    motivoSatisfacao?: unknown;
+  },
 ): Promise<ResultadoEncerramento> {
   const agora = deps.agora?.() ?? Date.now();
   const { admin } = deps;
@@ -442,7 +504,8 @@ export async function encerrar(
     const linha = await lerSessao(admin, entrada.token);
     if (!linha || !linha.verificado_em) return { ok: false, motivo: "token_invalido" };
 
-    if (!linha.encerrada_em) {
+    const encerradaAntes = Boolean(linha.encerrada_em);
+    if (!encerradaAntes) {
       const { error } = await admin
         .from(TABELA)
         .update({ encerrada_em: iso(agora) })
@@ -450,18 +513,14 @@ export async function encerrar(
         .is("encerrada_em", null);
       if (error) throw error;
     }
-    if (linha.resumo_enviado_em) return { ok: true, resumoEnviado: true, linkCadastro };
-
-    // Reserva primeiro: dois "encerrar" ao mesmo tempo mandam UM resumo.
-    const { data: reserva, error: erroReserva } = await admin
-      .from(TABELA)
-      .update({ resumo_reservado_em: iso(agora) })
-      .eq("id", linha.id)
-      .is("resumo_reservado_em", null)
-      .select("id");
-    if (erroReserva) throw erroReserva;
-    if (!Array.isArray(reserva) || reserva.length === 0) return { ok: true, resumoEnviado: true, linkCadastro };
-
+    if (!encerradaAntes) {
+      const motivoSatisfacao = String(entrada.motivoSatisfacao ?? "").trim().slice(0, 120);
+      await registrar("demo_encerrada_satisfeita", "info", "visitante encerrou a Demo satisfeita", {
+        demo_id: linha.id,
+        motivo: motivoSatisfacao || null,
+        turnos: linha.turnos,
+      });
+    }
     const { data: hist, error: erroHist } = await admin
       .from(MENSAGENS)
       .select("papel, texto")
@@ -470,14 +529,10 @@ export async function encerrar(
       .order("created_at", { ascending: true }).order("papel", { ascending: false }).order("id", { ascending: true });
     if (erroHist) throw erroHist;
     const mensagens = (hist ?? []) as MensagemHistorico[];
-    // Sem conversa não há o que resumir — e nada é enviado.
+    // Sem conversa não há o que resumir — e nada é enviado nem gerado.
     if (!mensagens.some((m) => m.papel === "pessoa")) return { ok: true, resumoEnviado: false, linkCadastro };
 
-    const liberarReserva = () =>
-      admin.from(TABELA).update({ resumo_reservado_em: null }).eq("id", linha.id);
-
-    let resumo = "";
-    try {
+    const gerarResumo = async () => {
       const transcricao = mensagens
         .map((m) => `${m.papel === "pessoa" ? linha.nome : "Ayla"}: ${m.texto}`)
         .join("\n\n");
@@ -489,8 +544,37 @@ export async function encerrar(
         maxTokens: 1500,
         esforcoRaciocinio: "low",
       });
-      resumo = (saida.texto ?? "").trim();
+      const resumo = (saida.texto ?? "").trim();
       if (!resumo) throw new Error("resumo vazio");
+      return resumo;
+    };
+
+    // Primeiro a pessoa vê o resumo na tela; só depois escolhe se quer enviar.
+    if (entrada.enviarResumo === false) {
+      const resumo = await gerarResumo();
+      await registrar("demo_resumo_preparado", "info", "resumo exibido antes da escolha de envio", {
+        demo_id: linha.id,
+      });
+      return { ok: true, resumoEnviado: false, linkCadastro, resumo };
+    }
+    if (linha.resumo_enviado_em) return { ok: true, resumoEnviado: true, linkCadastro };
+
+    // Reserva primeiro: dois "enviar no WhatsApp" ao mesmo tempo mandam UM resumo.
+    const { data: reserva, error: erroReserva } = await admin
+      .from(TABELA)
+      .update({ resumo_reservado_em: iso(agora) })
+      .eq("id", linha.id)
+      .is("resumo_reservado_em", null)
+      .select("id");
+    if (erroReserva) throw erroReserva;
+    if (!Array.isArray(reserva) || reserva.length === 0) return { ok: true, resumoEnviado: true, linkCadastro };
+
+    const liberarReserva = () =>
+      admin.from(TABELA).update({ resumo_reservado_em: null }).eq("id", linha.id);
+
+    let resumo = "";
+    try {
+      resumo = await gerarResumo();
       await deps.enviarWhatsApp({
         phoneE164: linha.telefone_e164,
         texto: textoDoResumo({ nome: linha.nome.split(" ")[0], resumo, linkCadastro }),
@@ -516,6 +600,36 @@ export async function encerrar(
     await registrar("demo_encerramento_erro", "error", "falha ao encerrar a demonstração", {
       erro: e instanceof Error ? e.message : "erro",
     });
+    return { ok: false, motivo: "erro" };
+  }
+}
+
+const EVENTOS_DEMO = new Set([
+  "contexto_concluido",
+  "avaliacao_compreensao_positiva",
+  "avaliacao_compreensao_ajuste",
+  "avaliacao_rotina_positiva",
+  "avaliacao_rotina_ajuste",
+  "encerramento_aberto",
+  "indicacao_aberta",
+  "assinatura_aberta",
+]);
+
+export async function registrarEventoDemo(
+  deps: Pick<Dependencias, "admin">,
+  entrada: { token?: unknown; evento?: unknown },
+): Promise<{ ok: true } | { ok: false; motivo: "token_invalido" | "mensagem_invalida" | "erro" }> {
+  const evento = String(entrada.evento ?? "");
+  if (!EVENTOS_DEMO.has(evento)) return { ok: false, motivo: "mensagem_invalida" };
+  try {
+    const linha = await lerSessao(deps.admin, entrada.token);
+    if (!linha || !linha.verificado_em) return { ok: false, motivo: "token_invalido" };
+    await registrar(`demo_${evento}`, "info", "ação na jornada da demonstração", {
+      demo_id: linha.id,
+      turnos: linha.turnos,
+    });
+    return { ok: true };
+  } catch {
     return { ok: false, motivo: "erro" };
   }
 }

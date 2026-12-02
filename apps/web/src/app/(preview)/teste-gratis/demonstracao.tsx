@@ -2,13 +2,29 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { RespostaMarkdown } from "@/components/resposta-markdown";
+import { TEMAS_AYLA } from "@/lib/ayla/ayla-por-tema";
+import {
+  DIAGNOSTICOS_DEMO,
+  OPCOES_COMPREENSAO_DEMO,
+  OPCOES_COMUNICACAO_DEMO,
+  OPCOES_INTERACAO_DEMO,
+  SITUACOES_DIAGNOSTICAS_DEMO,
+  mensagemInicialContextoDemo,
+  normalizarContextoDemo,
+  situacoesParaContextoDemo,
+  type ContextoDemo,
+  type SituacaoDiagnosticaDemo,
+} from "@/lib/demo/contexto";
 
-type Etapa = "entrada" | "codigo" | "conversa" | "resumo";
+type Etapa = "entrada" | "codigo" | "contexto" | "conversa" | "encerramento" | "resumo";
 type Mensagem = { papel: "pessoa" | "ayla"; texto: string };
-type Resposta = { ok: boolean; motivo?: string; aviso?: string; campo?: string; demoId?: string; token?: string; resposta?: string; sugestoes?: string[]; segundosRestantes?: number; estado?: string; resumo?: string; resumoEnviado?: boolean; linkCadastro?: string };
+type Resposta = { ok: boolean; motivo?: string; aviso?: string; campo?: string; demoId?: string; token?: string; nome?: string; historico?: Mensagem[]; resposta?: string; sugestoes?: string[]; segundosRestantes?: number; estado?: string; resumo?: string; resumoEnviado?: boolean; linkCadastro?: string };
 const BOTAO = "inline-flex min-h-11 items-center justify-center rounded-2xl bg-[#6B298A] px-5 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50";
 const CAMPO = "min-h-11 w-full min-w-0 rounded-xl border border-purple-200 bg-white px-3 py-3 text-base outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-100";
 const SUPORTE = "Não recebeu? Fale com a gente: (11) 94037-7337";
+const SESSAO_KEY = "kolo_demo_sessao_v1";
+const INDICAR_HREF = `https://wa.me/?text=${encodeURIComponent("Conheci uma demonstração da Ayla, da Kolo Família, e lembrei de você. Se quiser experimentar: https://www.kolofamilia.com.br/teste-gratis?utm_source=indicacao_demo&utm_medium=whatsapp&utm_campaign=demo_encantamento")}`;
 const ERROS: Record<string, string> = {
   desligada: "O teste grátis está indisponível no momento. Você já pode assinar.",
   fora_do_teste: "O teste grátis ainda está em fase final de ajustes e abre em breve. Enquanto isso, você já pode assinar.",
@@ -59,13 +75,95 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
   const [erro, setErro] = useState("");
   const [aviso, setAviso] = useState("");
   const [fim, setFim] = useState<Resposta | null>(null);
+  const [passoContexto, setPassoContexto] = useState(0);
+  const [temasSelecionados, setTemasSelecionados] = useState<string[]>([]);
+  const [nomeCrianca, setNomeCrianca] = useState("");
+  const [idadeCrianca, setIdadeCrianca] = useState("");
+  const [situacaoDiagnostica, setSituacaoDiagnostica] = useState<SituacaoDiagnosticaDemo | "">("");
+  const [diagnosticos, setDiagnosticos] = useState<string[]>([]);
+  const [outroDiagnostico, setOutroDiagnostico] = useState("");
+  const [comunicacao, setComunicacao] = useState("");
+  const [compreensao, setCompreensao] = useState("");
+  const [interacao, setInteracao] = useState("");
+  const [situacoes, setSituacoes] = useState<string[]>([]);
+  const [prioridade, setPrioridade] = useState("");
+  const [questaoLivre, setQuestaoLivre] = useState("");
+  const [contexto, setContexto] = useState<ContextoDemo | null>(null);
+  const [motivoSatisfacao, setMotivoSatisfacao] = useState("");
+  const [avaliacaoCompreensao, setAvaliacaoCompreensao] = useState("");
+  const [avaliacaoRotina, setAvaliacaoRotina] = useState("");
   const trava = useRef(false);
   const finalDaConversa = useRef<HTMLDivElement>(null);
   useEffect(() => { const id = window.setInterval(() => setAgora(Date.now()), 1000); return () => window.clearInterval(id); }, []);
   useEffect(() => { finalDaConversa.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [historico, ocupado]);
+  useEffect(() => {
+    const salvo = window.sessionStorage.getItem(SESSAO_KEY);
+    if (!salvo) return;
+    let ativo = true;
+    void (async () => {
+      try {
+        const sessao = JSON.parse(salvo) as { token?: string; nome?: string; contexto?: unknown; avaliacaoCompreensao?: string; avaliacaoRotina?: string };
+        if (!sessao.token) return;
+        setOcupado(true);
+        const r = await chamar("sessao", { token: sessao.token });
+        if (!ativo) return;
+        if (!r.ok) {
+          window.sessionStorage.removeItem(SESSAO_KEY);
+          return;
+        }
+        const contextoSalvo = normalizarContextoDemo(sessao.contexto);
+        setToken(sessao.token);
+        setNome(r.nome || sessao.nome || "");
+        setHistorico(r.historico ?? []);
+        setContexto(contextoSalvo);
+        setAvaliacaoCompreensao(sessao.avaliacaoCompreensao ?? "");
+        setAvaliacaoRotina(sessao.avaliacaoRotina ?? "");
+        const t = Date.now();
+        setAgora(t);
+        setExpiraEm(t + (r.segundosRestantes ?? 0) * 1000);
+        if (r.estado === "ativa") setEtapa(contextoSalvo ? "conversa" : "contexto");
+        else setEtapa("encerramento");
+      } catch {
+        window.sessionStorage.removeItem(SESSAO_KEY);
+      } finally {
+        if (ativo) setOcupado(false);
+      }
+    })();
+    return () => { ativo = false; };
+  }, []);
+  useEffect(() => {
+    if (!token) return;
+    window.sessionStorage.setItem(SESSAO_KEY, JSON.stringify({
+      token,
+      nome,
+      ...(contexto ? { contexto } : {}),
+      avaliacaoCompreensao,
+      avaliacaoRotina,
+    }));
+  }, [token, nome, contexto, avaliacaoCompreensao, avaliacaoRotina]);
   const segundos = Math.max(0, Math.ceil((expiraEm - agora) / 1000));
   const cooldown = Math.max(0, Math.ceil((reenvioEm - agora) / 1000));
   const codigoExpirou = codigoExpiraEm > 0 && agora >= codigoExpiraEm;
+  const situacoesSugeridas = situacoesParaContextoDemo(
+    temasSelecionados.filter((tema) => tema !== "nao_sei"),
+    idadeCrianca === "" ? null : Number(idadeCrianca),
+  );
+  const respostasAyla = historico.filter((mensagem) => mensagem.papel === "ayla").length;
+
+  function guardarSessao(tokenAtual: string, contextoAtual?: ContextoDemo | null) {
+    window.sessionStorage.setItem(SESSAO_KEY, JSON.stringify({
+      token: tokenAtual,
+      nome,
+      ...(contextoAtual ? { contexto: contextoAtual } : {}),
+      avaliacaoCompreensao,
+      avaliacaoRotina,
+    }));
+  }
+
+  function alternar(lista: string[], valor: string, limite: number): string[] {
+    if (lista.includes(valor)) return lista.filter((item) => item !== valor);
+    return lista.length < limite ? [...lista, valor] : lista;
+  }
 
   async function executar(acao: () => Promise<void>) {
     if (trava.current) return;
@@ -99,31 +197,89 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
     void executar(async () => {
       const r = await chamar("confirmar", { demoId, codigo });
       if (!r.ok || !r.token) { explicar(r); return; }
-      setToken(r.token); const t = Date.now(); setAgora(t); setExpiraEm(t + (r.segundosRestantes ?? 0) * 1000); setEtapa("conversa");
+      setToken(r.token);
+      guardarSessao(r.token);
+      const t = Date.now();
+      setAgora(t);
+      setExpiraEm(t + (r.segundosRestantes ?? 0) * 1000);
+      setEtapa("contexto");
     });
   }
 
-  async function finalizar() {
-    const r = await chamar("encerrar", { token });
-    if (!r.ok) { explicar(r); return; }
-    setFim(r); setEtapa("resumo");
+  function contextoAtual(): ContextoDemo | null {
+    return normalizarContextoDemo({
+      versao: 1,
+      nomeCrianca,
+      idade: Number(idadeCrianca),
+      situacaoDiagnostica,
+      diagnosticos,
+      outroDiagnostico,
+      comunicacao,
+      compreensao,
+      interacao,
+      temas: temasSelecionados,
+      situacoes,
+      prioridade,
+      questaoLivre,
+    });
   }
 
-  function enviar(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault(); const atual = texto.trim(); if (!atual) return;
+  function comecarConversa(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const novoContexto = contextoAtual();
+    if (!novoContexto) {
+      setErro("Revise as respostas acima para a Ayla começar com o contexto certo.");
+      return;
+    }
     void executar(async () => {
-      const r = await chamar("mensagem", { token, texto: atual });
+      const atual = mensagemInicialContextoDemo(novoContexto);
+      registrarAcao("contexto_concluido");
+      const r = await chamar("mensagem", { token, texto: atual, contexto: novoContexto });
+      if (!r.ok || !r.resposta) { explicar(r); return; }
+      setContexto(novoContexto);
+      guardarSessao(token, novoContexto);
+      setHistorico([{ papel: "pessoa", texto: atual }, { papel: "ayla", texto: r.resposta }]);
+      setSugestoes(r.sugestoes ?? []);
+      const t = Date.now();
+      setAgora(t);
+      setExpiraEm(t + (r.segundosRestantes ?? 0) * 1000);
+      setEtapa("conversa");
+    });
+  }
+
+  async function finalizar(enviarResumo: boolean) {
+    const r = await chamar("encerrar", { token, enviarResumo, motivoSatisfacao });
+    if (!r.ok) { explicar(r); return; }
+    if (enviarResumo) window.sessionStorage.removeItem(SESSAO_KEY);
+    setFim(r);
+    setEtapa("resumo");
+  }
+
+  function registrarAcao(evento: "contexto_concluido" | "avaliacao_compreensao_positiva" | "avaliacao_compreensao_ajuste" | "avaliacao_rotina_positiva" | "avaliacao_rotina_ajuste" | "encerramento_aberto" | "indicacao_aberta" | "assinatura_aberta") {
+    void chamar("evento", { token, evento }).catch(() => undefined);
+  }
+
+  function enviarTexto(atual: string) {
+    const mensagem = atual.trim();
+    if (!mensagem) return;
+    void executar(async () => {
+      const r = await chamar("mensagem", { token, texto: mensagem, contexto });
       if (!r.ok) {
-        if (["encerrada", "tempo_esgotado", "turnos_esgotados"].includes(r.motivo ?? "")) { await finalizar(); return; }
+        if (["encerrada", "tempo_esgotado", "turnos_esgotados"].includes(r.motivo ?? "")) { setEtapa("encerramento"); return; }
         explicar(r); return;
       }
       if (!r.resposta) { setErro("A resposta chegou vazia. Sua mensagem não foi apagada."); return; }
-      setHistorico(h => [...h, { papel: "pessoa", texto: atual }, { papel: "ayla", texto: r.resposta! }]);
+      setHistorico(h => [...h, { papel: "pessoa", texto: mensagem }, { papel: "ayla", texto: r.resposta! }]);
       setSugestoes(r.sugestoes ?? []);
       if (r.aviso) setAviso(r.aviso);
       setTexto(""); const t = Date.now(); setAgora(t); setExpiraEm(t + (r.segundosRestantes ?? 0) * 1000);
-      if (r.estado && r.estado !== "ativa") await finalizar();
+      if (r.estado && r.estado !== "ativa") setEtapa("encerramento");
     });
+  }
+
+  function enviar(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    enviarTexto(texto);
   }
 
   return (
@@ -141,14 +297,14 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
               <li>São até <strong>20 minutos</strong> de conversa com a Ayla, com calma, sobre um desafio real da sua rotina.</li>
               <li>O teste é <strong>gratuito e acontece uma vez só</strong> por número de celular.</li>
               <li>Pedimos o seu WhatsApp para confirmar que o número é seu, com um código.</li>
-              <li>No fim, você recebe o <strong>resumo da conversa no seu WhatsApp</strong>.</li>
+              <li>No fim, você escolhe se quer receber o <strong>resumo da conversa no seu WhatsApp</strong>.</li>
             </ul>
           </div>
           <p>Para começar, confirme seu WhatsApp. A conversa abre depois do código correto.</p>
           <label className="block space-y-2"><span>Como posso chamar você?</span><input className={CAMPO} autoComplete="given-name" maxLength={120} minLength={2} required value={nome} onChange={e => setNome(e.target.value)} /></label>
           <label className="block space-y-2"><span>E-mail</span><input className={CAMPO} type="email" autoComplete="email" maxLength={200} required value={email} onChange={e => setEmail(e.target.value)} /></label>
           <label className="block space-y-2"><span>Celular com WhatsApp e DDD</span><input className={CAMPO} type="tel" autoComplete="tel" inputMode="tel" required value={whatsapp} onChange={e => setWhatsapp(e.target.value)} placeholder="DDD e número" /></label>
-          <label className="flex min-h-11 items-start gap-3 text-sm leading-relaxed"><input type="checkbox" className="mt-1 size-5 shrink-0" required checked={aceite} onChange={e => setAceite(e.target.checked)} /><span>Li os <Link href="/termos" className="underline">Termos</Link> e a <Link href="/privacidade" className="underline">Política de Privacidade</Link> e autorizo o código e o resumo deste teste pelo WhatsApp. Este aceite não inclui ofertas.</span></label>
+          <label className="flex min-h-11 items-start gap-3 text-sm leading-relaxed"><input type="checkbox" className="mt-1 size-5 shrink-0" required checked={aceite} onChange={e => setAceite(e.target.checked)} /><span>Declaro que sou responsável pela criança e li os <Link href="/termos" className="underline">Termos</Link> e a <Link href="/privacidade" className="underline">Política de Privacidade</Link>. Autorizo o código pelo WhatsApp; o resumo só será enviado se eu escolher recebê-lo. Este aceite não inclui ofertas.</span></label>
           <button className={`${BOTAO} w-full`} disabled={ocupado}>{ocupado ? "Pedindo código…" : "Receber código"}</button>
           <p className="text-xs leading-relaxed text-gray-600">Um teste por número. A conversa é usada só para este teste e para o seu resumo.</p>
         </form>}
@@ -163,26 +319,117 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
           <button className="min-h-11 w-full rounded-xl border border-purple-200 px-4 py-3 disabled:opacity-50" disabled={ocupado || cooldown > 0 || reenvios >= 3} onClick={() => pedir()}>{cooldown > 0 ? `Reenviar em ${cooldown}s` : "Reenviar código"}</button>
           {reenvios >= 3 && <p className="text-sm">{SUPORTE}</p>}
         </div>}
+        {etapa === "contexto" && <div className="space-y-5">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6B298A]">Antes da primeira orientação</p>
+              <h2 className="mt-1 text-xl font-semibold">Só o contexto que muda a ajuda</h2>
+            </div>
+            <span className="rounded-full bg-[#FFF3B8] px-3 py-1 text-xs font-semibold text-[#614B00]">{passoContexto + 1} de 3</span>
+          </div>
+          <p className="text-sm leading-relaxed text-gray-600">Essas respostas valem apenas para esta demonstração e não criam um Perfil. Você pode escrever do seu jeito quando preferir.</p>
+
+          {passoContexto === 0 && <div className="space-y-4">
+            <div>
+              <h3 className="font-semibold">Por onde você gostaria de começar?</h3>
+              <p className="mt-1 text-sm text-gray-600">Escolha até três temas. Se a questão mistura assuntos, marque todos os que fizerem sentido.</p>
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Temas da demonstração">
+              {TEMAS_AYLA.map(tema => {
+                const ativo = temasSelecionados.includes(tema.key);
+                return <button key={tema.key} type="button" aria-pressed={ativo} className={`min-h-11 rounded-full border px-4 py-2 text-sm font-medium transition ${ativo ? "border-[#6B298A] bg-[#6B298A] text-white" : "border-purple-200 bg-white text-[#372044]"}`} onClick={() => setTemasSelecionados(atual => alternar(atual.filter(item => item !== "nao_sei"), tema.key, 3))}>{tema.nome}</button>;
+              })}
+              <button type="button" aria-pressed={temasSelecionados.includes("nao_sei")} className={`min-h-11 rounded-full border px-4 py-2 text-sm font-medium ${temasSelecionados.includes("nao_sei") ? "border-[#F4B400] bg-[#FFF3B8] text-[#4E3B00]" : "border-amber-300 bg-white text-[#594500]"}`} onClick={() => setTemasSelecionados(["nao_sei"])}>Não sei qual escolher</button>
+            </div>
+            <button type="button" className={`${BOTAO} w-full bg-[#F4B400] text-[#342900]`} disabled={temasSelecionados.length === 0} onClick={() => setPassoContexto(1)}>Continuar</button>
+          </div>}
+
+          {passoContexto === 1 && <div className="space-y-5">
+            <div className="grid gap-4 sm:grid-cols-[1fr_9rem]">
+              <label className="block space-y-2"><span className="font-medium">Como podemos chamar a criança?</span><input className={CAMPO} maxLength={60} value={nomeCrianca} onChange={e => setNomeCrianca(e.target.value)} placeholder="Primeiro nome ou apelido" /></label>
+              <label className="block space-y-2"><span className="font-medium">Idade</span><input className={CAMPO} type="number" inputMode="numeric" min={0} max={21} value={idadeCrianca} onChange={e => setIdadeCrianca(e.target.value)} /></label>
+            </div>
+            <div className="space-y-2">
+              <p className="font-medium">Sobre diagnóstico hoje</p>
+              <div className="flex flex-wrap gap-2">{SITUACOES_DIAGNOSTICAS_DEMO.map(opcao => <button key={opcao.value} type="button" aria-pressed={situacaoDiagnostica === opcao.value} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${situacaoDiagnostica === opcao.value ? "border-[#6B298A] bg-purple-50 font-semibold text-[#51206B]" : "border-gray-200"}`} onClick={() => { setSituacaoDiagnostica(opcao.value); if (opcao.value !== "confirmado") setDiagnosticos([]); }}>{opcao.label}</button>)}</div>
+            </div>
+            {situacaoDiagnostica === "confirmado" && <div className="space-y-2 rounded-2xl bg-[#FAF8F4] p-4">
+              <p className="text-sm font-medium">Qual ou quais?</p>
+              <div className="flex flex-wrap gap-2">{DIAGNOSTICOS_DEMO.map(opcao => <button key={opcao.value} type="button" aria-pressed={diagnosticos.includes(opcao.value)} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${diagnosticos.includes(opcao.value) ? "border-[#6B298A] bg-[#6B298A] text-white" : "border-purple-200 bg-white"}`} onClick={() => setDiagnosticos(atual => alternar(atual, opcao.value, 4))}>{opcao.label}</button>)}</div>
+              {diagnosticos.includes("outro") && <input className={CAMPO} maxLength={120} value={outroDiagnostico} onChange={e => setOutroDiagnostico(e.target.value)} placeholder="Se quiser, diga qual" />}
+            </div>}
+            <div className="space-y-3">
+              <fieldset className="space-y-2"><legend className="font-medium">Como se comunica hoje?</legend><div className="flex flex-wrap gap-2">{OPCOES_COMUNICACAO_DEMO.map(opcao => <button key={opcao} type="button" aria-pressed={comunicacao === opcao} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${comunicacao === opcao ? "border-[#1677D2] bg-blue-50 font-semibold text-blue-900" : "border-gray-200"}`} onClick={() => setComunicacao(opcao)}>{opcao}</button>)}</div></fieldset>
+              <fieldset className="space-y-2"><legend className="font-medium">Como entende melhor o que acontece?</legend><div className="flex flex-wrap gap-2">{OPCOES_COMPREENSAO_DEMO.map(opcao => <button key={opcao} type="button" aria-pressed={compreensao === opcao} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${compreensao === opcao ? "border-[#159C72] bg-emerald-50 font-semibold text-emerald-900" : "border-gray-200"}`} onClick={() => setCompreensao(opcao)}>{opcao}</button>)}</div></fieldset>
+              <fieldset className="space-y-2"><legend className="font-medium">Quando alguém chama, mostra ou propõe algo…</legend><p className="text-sm text-gray-600">Queremos entender como costuma notar, responder ou entrar na interação — não medir obediência.</p><div className="flex flex-wrap gap-2">{OPCOES_INTERACAO_DEMO.map(opcao => <button key={opcao} type="button" aria-pressed={interacao === opcao} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${interacao === opcao ? "border-[#E43D8F] bg-pink-50 font-semibold text-pink-900" : "border-gray-200"}`} onClick={() => setInteracao(opcao)}>{opcao}</button>)}</div></fieldset>
+            </div>
+            <div className="flex gap-3"><button type="button" className="min-h-11 rounded-2xl border border-purple-200 px-5" onClick={() => setPassoContexto(0)}>Voltar</button><button type="button" className={`${BOTAO} flex-1 bg-[#F4B400] text-[#342900]`} disabled={!nomeCrianca.trim() || idadeCrianca === "" || !situacaoDiagnostica || (situacaoDiagnostica === "confirmado" && diagnosticos.length === 0) || !comunicacao || !compreensao || !interacao} onClick={() => setPassoContexto(2)}>Continuar</button></div>
+          </div>}
+
+          {passoContexto === 2 && <form onSubmit={comecarConversa} className="space-y-5">
+            <div>
+              <h3 className="font-semibold">O que mais pesa agora?</h3>
+              <p className="mt-1 text-sm text-gray-600">Marque o que se parece com a rotina. Depois escolha por onde começar.</p>
+            </div>
+            {situacoesSugeridas.length > 0 && <div className="flex flex-wrap gap-2">{situacoesSugeridas.map(item => {
+              const ativo = situacoes.includes(item);
+              return <button key={item} type="button" aria-pressed={ativo} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${ativo ? "border-[#6B298A] bg-[#6B298A] text-white" : "border-purple-200"}`} onClick={() => { const proxima = alternar(situacoes, item, 6); setSituacoes(proxima); if (!ativo && !prioridade) setPrioridade(item); if (ativo && prioridade === item) setPrioridade(""); }}>{item}</button>;
+            })}</div>}
+            {situacoes.length > 0 && <div className="space-y-2 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-4"><p className="font-medium text-[#4F3D00]">Qual delas mais precisa de ajuda agora?</p><div className="flex flex-wrap gap-2">{situacoes.map(item => <button key={item} type="button" aria-pressed={prioridade === item} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${prioridade === item ? "border-[#F4B400] bg-[#F4B400] font-semibold text-[#342900]" : "border-amber-300 bg-white"}`} onClick={() => setPrioridade(item)}>{item}</button>)}</div></div>}
+            <label className="block space-y-2"><span className="font-medium">Quer contar com suas palavras?</span><textarea className={CAMPO} rows={3} maxLength={600} value={questaoLivre} onChange={e => setQuestaoLivre(e.target.value)} placeholder="Pode ser uma situação que mistura temas." /></label>
+            <div className="flex gap-3"><button type="button" className="min-h-11 rounded-2xl border border-purple-200 px-5" onClick={() => setPassoContexto(1)}>Voltar</button><button className={`${BOTAO} flex-1 bg-[#F4B400] text-[#342900]`} disabled={ocupado || (!prioridade && !questaoLivre.trim())}>{ocupado ? "Ayla preparando sua primeira orientação…" : "Conversar sobre isso"}</button></div>
+          </form>}
+        </div>}
         {etapa === "conversa" && <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-semibold">Sua conversa com a Ayla</h2><span className="text-sm tabular-nums">{Math.floor(segundos / 60)}:{String(segundos % 60).padStart(2, "0")} restantes</span></div>
           <div className="max-h-[48dvh] space-y-4 overflow-y-auto rounded-2xl bg-[#FAF8F4] p-4" role="log" aria-live="polite" aria-label="Conversa">
             {historico.length === 0 && <p className="leading-relaxed">Oi, {nome.split(" ")[0]}. O que está pesando hoje?</p>}
-            {historico.map((m, i) => <div key={i} className={`max-w-[95%] whitespace-pre-wrap break-words rounded-2xl p-4 text-sm leading-relaxed ${m.papel === "pessoa" ? "ml-auto bg-purple-100" : "bg-white"}`}><span className="mb-1 block text-xs font-semibold text-purple-900">{m.papel === "pessoa" ? "Você" : "Ayla"}</span>{m.texto}</div>)}
+            {historico.map((m, i) => <div key={i} className={`max-w-[95%] break-words rounded-2xl p-4 text-sm leading-relaxed ${m.papel === "pessoa" ? "ml-auto whitespace-pre-wrap bg-purple-100" : "bg-white"}`}><span className="mb-1 block text-xs font-semibold text-purple-900">{m.papel === "pessoa" ? "Você" : "Ayla"}</span>{m.papel === "ayla" ? <RespostaMarkdown texto={m.texto} className="flex flex-col gap-3" /> : m.texto}</div>)}
             {ocupado && <p className="text-sm text-purple-800">Ayla respondendo…</p>}<div ref={finalDaConversa} />
           </div>
+          {!ocupado && respostasAyla >= 1 && !avaliacaoCompreensao && <div className="space-y-3 rounded-2xl border border-purple-200 bg-purple-50 p-4"><p className="font-semibold">Isso se parece com o que acontece por aí?</p><div className="flex flex-wrap gap-2">
+            <button type="button" className="min-h-11 rounded-full bg-[#6B298A] px-4 py-2 text-sm font-semibold text-white" onClick={() => { setAvaliacaoCompreensao("sim"); registrarAcao("avaliacao_compreensao_positiva"); }}>Sim, descreveu bem</button>
+            <button type="button" className="min-h-11 rounded-full border border-purple-200 bg-white px-4 py-2 text-sm" onClick={() => { setAvaliacaoCompreensao("parcial"); registrarAcao("avaliacao_compreensao_ajuste"); enviarTexto("Fez sentido em parte. Quero ajustar a leitura antes de avançar."); }}>Em parte</button>
+            <button type="button" className="min-h-11 rounded-full border border-purple-200 bg-white px-4 py-2 text-sm" onClick={() => { setAvaliacaoCompreensao("nao"); registrarAcao("avaliacao_compreensao_ajuste"); enviarTexto("Ainda não é bem isso. Pode fazer uma pergunta curta para entender melhor?"); }}>Ainda não é isso</button>
+          </div></div>}
+          {!ocupado && respostasAyla >= 2 && avaliacaoCompreensao === "sim" && !avaliacaoRotina && <div className="space-y-3 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-4"><p className="font-semibold text-[#4F3D00]">Isso cabe na rotina de vocês hoje?</p><div className="flex flex-wrap gap-2">
+            <button type="button" className="min-h-11 rounded-full bg-[#F4B400] px-4 py-2 text-sm font-semibold text-[#342900]" onClick={() => { setAvaliacaoRotina("sim"); registrarAcao("avaliacao_rotina_positiva"); }}>Sim, consigo testar</button>
+            <button type="button" className="min-h-11 rounded-full border border-amber-300 bg-white px-4 py-2 text-sm" onClick={() => { setAvaliacaoRotina("menor"); registrarAcao("avaliacao_rotina_ajuste"); enviarTexto("Preciso de uma versão ainda menor para testar hoje."); }}>Preciso de algo menor</button>
+            <button type="button" className="min-h-11 rounded-full border border-amber-300 bg-white px-4 py-2 text-sm" onClick={() => { setAvaliacaoRotina("nao_sei"); registrarAcao("avaliacao_rotina_ajuste"); enviarTexto("Ainda não sei como encaixar isso na nossa rotina."); }}>Não sei como encaixar</button>
+          </div></div>}
           {segundos > 0 ? <form onSubmit={enviar} className="space-y-3">
-            {!texto && sugestoes.length > 0 && <div role="group" aria-label="Sugestões de resposta" className="flex flex-wrap gap-2">
-              {sugestoes.map(opcao => <button key={opcao} type="button" disabled={ocupado} className="min-h-11 rounded-full border border-purple-200 px-4 text-sm text-purple-900" onClick={() => { setTexto(opcao); campoResposta.current?.focus(); }}>{opcao}</button>)}
-            </div>}
+            {!texto && sugestoes.length > 0 && Boolean(avaliacaoCompreensao) && <div className="space-y-2 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-4"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#745B00]">O que você quer aprofundar?</p><div role="group" aria-label="Sugestões de resposta" className="flex flex-wrap gap-2">
+              {sugestoes.map(opcao => <button key={opcao} type="button" disabled={ocupado} className="min-h-11 rounded-full border border-amber-300 bg-white px-4 text-sm font-medium text-[#4F3D00]" onClick={() => enviarTexto(opcao)}>{opcao}</button>)}
+            </div></div>}
             <label className="block space-y-2"><span>Conte o que aconteceu</span><textarea ref={campoResposta} disabled={ocupado} className={CAMPO} rows={3} maxLength={1500} required value={texto} onChange={e => setTexto(e.target.value)} placeholder="Pode contar do seu jeito." /></label><button className={`${BOTAO} w-full`} disabled={ocupado || !texto.trim()}>Enviar para a Ayla</button></form> : <p>Os 20 minutos terminaram. Você pode abrir o resumo abaixo.</p>}
-          <button className="min-h-11 w-full rounded-xl border border-purple-200 px-4 py-3 disabled:opacity-50" disabled={ocupado} onClick={() => void executar(finalizar)}>Encerrar e ver resumo</button>
+          <div className="sticky bottom-2 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-3 shadow-sm">
+            <button className="min-h-11 w-full rounded-xl bg-[#F4B400] px-4 py-3 font-semibold text-[#342900] disabled:opacity-50" disabled={ocupado} onClick={() => { registrarAcao("encerramento_aberto"); setEtapa("encerramento"); }}>Já me ajudou · quero meu resumo</button>
+            <p className="mt-2 text-center text-xs text-[#6A5500]">Você pode encerrar satisfeita a qualquer momento.</p>
+          </div>
           <p className="text-xs text-gray-600">Nesta demonstração, responda por texto. O envio de áudio não está disponível aqui.</p>
+        </div>}
+        {etapa === "encerramento" && <div className="space-y-5">
+          <div className="rounded-2xl bg-[#FFF9DC] p-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#745B00]">Fechando com sentido</p>
+            <h2 className="mt-2 text-xl font-semibold">Que bom que esta conversa já te ajudou.</h2>
+            <p className="mt-2 text-sm leading-relaxed text-gray-700">Antes do resumo, se quiser, conte o que fez mais diferença. Isso nos ajuda a melhorar sem pedir que você escreva uma avaliação.</p>
+          </div>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="O que mais ajudou">
+            {["Entendi melhor o que pode estar acontecendo", "Saí com algo concreto para testar", "As frases e exemplos ajudaram", "Senti que a orientação foi feita para nós"].map(opcao => <button key={opcao} type="button" aria-pressed={motivoSatisfacao === opcao} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${motivoSatisfacao === opcao ? "border-[#6B298A] bg-[#6B298A] text-white" : "border-purple-200"}`} onClick={() => setMotivoSatisfacao(opcao)}>{opcao}</button>)}
+          </div>
+          <button className={`${BOTAO} w-full bg-[#F4B400] text-[#342900]`} disabled={ocupado || historico.length === 0} onClick={() => void executar(() => finalizar(false))}>{ocupado ? "Preparando seu resumo…" : "Ver meu resumo"}</button>
+          {segundos > 0 && <button className="min-h-11 w-full rounded-xl border border-purple-200 px-4 py-3" disabled={ocupado} onClick={() => setEtapa("conversa")}>Quero continuar conversando</button>}
         </div>}
         {etapa === "resumo" && <div className="space-y-4">
           <h2 className="text-xl font-semibold">O que ficou desta conversa</h2>
-          {fim?.resumo ? <p className="whitespace-pre-wrap rounded-2xl bg-purple-50 p-5 leading-relaxed">{fim.resumo}</p> : <p>{fim?.resumoEnviado ? "O resumo desta conversa foi enviado para o seu WhatsApp." : "Ainda não houve conversa suficiente para gerar um resumo."}</p>}
-          {fim?.resumo && <p className="text-sm text-gray-600">Este resumo também foi enviado para o seu WhatsApp.</p>}
-          <Link href={assinarHref} className={`${BOTAO} w-full`}>Assinar · {preco}/mês</Link>
+          {fim?.resumo ? <div className="rounded-2xl bg-purple-50 p-5 leading-relaxed"><RespostaMarkdown texto={fim.resumo} className="flex flex-col gap-3" /></div> : <p>{fim?.resumoEnviado ? "O resumo desta conversa foi enviado para o seu WhatsApp." : "Ainda não houve conversa suficiente para gerar um resumo."}</p>}
+          {fim?.resumoEnviado ? <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">Resumo e link para conhecer a Kolo enviados para o seu WhatsApp.</p> : fim?.resumo ? <button className={`${BOTAO} w-full`} disabled={ocupado} onClick={() => void executar(() => finalizar(true))}>{ocupado ? "Enviando…" : "Enviar este resumo + link da Kolo no WhatsApp"}</button> : null}
+          <Link href={assinarHref} className={`${BOTAO} w-full`} onClick={() => registrarAcao("assinatura_aberta")}>Assinar a Kolo · {preco}/mês</Link>
+          <div className="rounded-2xl border border-purple-100 p-4 text-center">
+            <p className="font-semibold">Conhece alguém que também gostaria dessa orientação?</p>
+            <p className="mt-1 text-sm text-gray-600">A indicação leva apenas o link da Demo — nunca a sua conversa.</p>
+            <a href={INDICAR_HREF} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 items-center justify-center rounded-xl border border-purple-200 px-4 py-2 font-semibold text-[#6B298A]" onClick={() => registrarAcao("indicacao_aberta")}>Indicar para uma amiga pelo WhatsApp</a>
+          </div>
           <details className="rounded-xl border border-purple-100 p-4"><summary className="min-h-11 cursor-pointer">Reler a conversa</summary>{historico.map((m, i) => <p key={i} className="mt-3 whitespace-pre-wrap break-words text-sm"><strong>{m.papel === "pessoa" ? "Você" : "Ayla"}:</strong> {m.texto}</p>)}</details>
         </div>}
         {aviso && <p role="status" className="rounded-xl bg-purple-50 p-3 text-sm text-purple-900">{aviso}</p>}

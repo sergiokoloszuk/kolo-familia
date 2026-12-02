@@ -12,5 +12,10 @@ export function OPTIONS(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  return rotaDemo(req, (corpo, deps) => encerrar(deps, { token: corpo.token, linkCadastro: linkCadastro() }));
+  return rotaDemo(req, (corpo, deps) => encerrar(deps, {
+    token: corpo.token,
+    linkCadastro: linkCadastro(),
+    enviarResumo: corpo.enviarResumo !== false,
+    motivoSatisfacao: corpo.motivoSatisfacao,
+  }));
 }

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/require-admin";
+import { createServiceRoleClient } from "@/lib/supabase/server";
+import { metricasDemo, metricasEncantamentoDemo } from "@/lib/analytics/demo-conversao";
 import { DURACAO_MIN, MAX_TURNOS } from "@/lib/demo/regras";
 import { demoHabilitada } from "@/lib/demo/http";
 import { SimuladorDemo } from "./simulador-demo";
@@ -16,6 +18,12 @@ export const dynamic = "force-dynamic";
 export default async function DemonstracaoAdminPage() {
   await requireAdmin();
   const ligada = demoHabilitada();
+  const db = createServiceRoleClient();
+  const [base, encanto] = await Promise.all([
+    metricasDemo(db, "nova"),
+    metricasEncantamentoDemo(db, "nova"),
+  ]);
+  const valor = (n: number | "erro") => n === "erro" ? "—" : n.toLocaleString("pt-BR");
   return (
     <div className="space-y-8">
       <div>
@@ -39,6 +47,30 @@ export default async function DemonstracaoAdminPage() {
         <span className="font-semibold">Demonstração na landing: </span>
         {ligada ? "ligada (DEMO_AYLA_HABILITADA=1)." : "desligada — a landing recebe “indisponível” até a variável DEMO_AYLA_HABILITADA=1 existir na Vercel."}
       </div>
+
+      <section className="space-y-3">
+        <div>
+          <h2 className="font-heading text-2xl">Sinais de encantamento</h2>
+          <p className="text-sm text-muted-foreground">Demonstrações únicas desde 1º/12. O funil separa uso, satisfação, resumo, indicação e intenção de assinatura.</p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {[
+            ["Iniciaram", base.iniciadas],
+            ["Receberam resposta", base.usadas],
+            ["Concluíram o contexto", encanto.demo_contexto_concluido],
+            ["Disseram “é isso”", encanto.demo_avaliacao_compreensao_positiva],
+            ["Pediram ajuste da leitura", encanto.demo_avaliacao_compreensao_ajuste],
+            ["Disseram “cabe na rotina”", encanto.demo_avaliacao_rotina_positiva],
+            ["Pediram versão mais viável", encanto.demo_avaliacao_rotina_ajuste],
+            ["Abriram o fechamento", encanto.demo_encerramento_aberto],
+            ["Encerraram satisfeitas", encanto.demo_encerrada_satisfeita],
+            ["Viram o resumo", encanto.demo_resumo_preparado],
+            ["Receberam no WhatsApp", encanto.demo_resumo_enviado],
+            ["Abriram a indicação", encanto.demo_indicacao_aberta],
+            ["Clicaram para assinar", encanto.demo_assinatura_aberta],
+          ].map(([rotulo, total]) => <div key={String(rotulo)} className="rounded-2xl border bg-white p-4"><p className="text-sm text-muted-foreground">{rotulo}</p><p className="mt-1 text-2xl font-semibold">{valor(total as number | "erro")}</p></div>)}
+        </div>
+      </section>
 
       <SimuladorDemo />
     </div>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { coorteDe, metricasDemo, percentual, totaisFeedbackAjuda, VIRADA } from "./demo-conversao";
+import { coorteDe, metricasDemo, metricasEncantamentoDemo, percentual, totaisFeedbackAjuda, VIRADA } from "./demo-conversao";
 
 function banco(respostas: Array<{ count: number | null; error: unknown }>) {
   const consultas: unknown[][] = [];
@@ -55,5 +55,34 @@ describe("conversão da demonstração", () => {
       expect(q).toContainEqual(["select", "id", { count: "exact", head: true }]);
       expect(q).toContainEqual(["eq", "origem", "ajuda"]);
     }
+  });
+
+  it("o funil de encanto conta demos únicas, não cliques repetidos", async () => {
+    const consultas: unknown[][] = [];
+    const respostas = Array.from({ length: 11 }, (_, indice) => ({
+      data: indice === 0
+        ? [{ payload: { demo_id: "d1" } }, { payload: { demo_id: "d1" } }, { payload: { demo_id: "d2" } }]
+        : [{ payload: { demo_id: `d${indice + 1}` } }],
+      error: null,
+    }));
+    const db = {
+      from(tabela: string) {
+        const registro: unknown[] = [tabela];
+        consultas.push(registro);
+        const resposta = respostas.shift()!;
+        const q = {
+          select(...args: unknown[]) { registro.push(["select", ...args]); return q; },
+          eq(...args: unknown[]) { registro.push(["eq", ...args]); return q; },
+          gte(...args: unknown[]) { registro.push(["gte", ...args]); return q; },
+          lt(...args: unknown[]) { registro.push(["lt", ...args]); return q; },
+          then(resolve: (r: typeof resposta) => unknown) { return Promise.resolve(resposta).then(resolve); },
+        };
+        return q;
+      },
+    } as unknown as SupabaseClient;
+    const metricas = await metricasEncantamentoDemo(db, "nova");
+    expect(metricas.demo_contexto_concluido).toBe(2);
+    expect(metricas.demo_encerrada_satisfeita).toBe(1);
+    expect(consultas.every((q) => q.some((parte) => Array.isArray(parte) && parte[0] === "gte"))).toBe(true);
   });
 });

@@ -1,0 +1,41 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+
+const CLIENTE = readFileSync(
+  resolve(process.cwd(), "src/app/(preview)/teste-gratis/demonstracao.tsx"),
+  "utf8",
+);
+const CANDIDATA = readFileSync(
+  resolve(process.cwd(), "src/lib/demo/candidata-publica.ts"),
+  "utf8",
+);
+
+describe("jornada pública da Demo", () => {
+  it("tem começo, meio e fim satisfeito sempre acessível", () => {
+    expect(CLIENTE).toContain("Só o contexto que muda a ajuda");
+    expect(CLIENTE).toContain("Sua conversa com a Ayla");
+    expect(CLIENTE).toContain("Já me ajudou · quero meu resumo");
+    expect(CLIENTE).toContain("Ver meu resumo");
+    expect(CLIENTE).toContain("Isso se parece com o que acontece por aí?");
+    expect(CLIENTE).toContain("Isso cabe na rotina de vocês hoje?");
+  });
+
+  it("mostra o resumo antes de oferecer o envio opcional", () => {
+    expect(CLIENTE).toContain("finalizar(false)");
+    expect(CLIENTE).toContain("Enviar este resumo + link da Kolo no WhatsApp");
+    expect(CLIENTE).toContain("finalizar(true)");
+  });
+
+  it("oferece indicação sem incluir a conversa", () => {
+    expect(CLIENTE).toContain("utm_source=indicacao_demo");
+    expect(CLIENTE).toContain("A indicação leva apenas o link da Demo");
+    expect(CLIENTE).not.toMatch(/INDICAR_HREF[\s\S]{0,400}historico/);
+  });
+
+  it("leva contexto misto a no máximo duas skills numa única geração", () => {
+    expect(CANDIDATA).toContain("aliasesDeSkillsDoContexto");
+    expect(CANDIDATA).toMatch(/selecionarSkillsParaConversa\([\s\S]*?\)\.slice\(0, 2\)/);
+    expect(CANDIDATA).toContain("contexto_informado_nesta_demo");
+  });
+});

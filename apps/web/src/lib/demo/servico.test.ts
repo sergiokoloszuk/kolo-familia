@@ -28,6 +28,7 @@ const {
   pedirCodigo,
   confirmarCodigo,
   conversar,
+  retomar,
   encerrar,
   simularNoAdmin,
 } = await import("./servico");
@@ -300,9 +301,46 @@ describe("3. conversar", () => {
     db.linhas("demonstracoes_ayla")[0].turnos = MAX_TURNOS;
     expect(await conversar(deps(), { token, texto: "mais uma" })).toEqual({ ok: false, motivo: "turnos_esgotados" });
   });
+
+  it("retoma a mesma sessão e o histórico depois de um refresh", async () => {
+    const { token } = await demoConfirmada();
+    await conversar(deps(), { token, texto: "primeira" });
+    expect(await retomar(deps(), { token })).toMatchObject({
+      ok: true,
+      nome: "Marina Souza",
+      estado: "ativa",
+      historico: [
+        { papel: "pessoa", texto: "primeira" },
+        { papel: "ayla", texto: "Resposta 1" },
+      ],
+    });
+  });
 });
 
 describe("4. encerrar e o resumo", () => {
+  it("mostra o resumo primeiro e só envia ao WhatsApp quando a pessoa escolhe", async () => {
+    const { token } = await demoConfirmada();
+    await conversar(deps(), { token, texto: "Quero uma ideia para a rotina" });
+    envios = [];
+    const previa = await encerrar(deps(), {
+      token,
+      linkCadastro: "https://app.exemplo.com/signup?de=demonstracao",
+      enviarResumo: false,
+      motivoSatisfacao: "Saí com algo concreto para testar",
+    });
+    expect(previa).toMatchObject({ ok: true, resumoEnviado: false, resumo: expect.any(String) });
+    expect(envios).toHaveLength(0);
+    expect(logs.some((item) => item.kind === "demo_encerrada_satisfeita")).toBe(true);
+
+    const envio = await encerrar(deps(), {
+      token,
+      linkCadastro: "https://app.exemplo.com/signup?de=demonstracao",
+      enviarResumo: true,
+    });
+    expect(envio).toMatchObject({ ok: true, resumoEnviado: true });
+    expect(envios).toHaveLength(1);
+  });
+
   it("resumo vai UMA vez para o número confirmado, com o link de cadastro e sem teste grátis", async () => {
     const { token } = await demoConfirmada();
     await conversar(deps(), { token, texto: "Hora de dormir é um caos" });
