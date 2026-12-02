@@ -11886,6 +11886,19 @@ O commit `09f061402fb6001c78f783f84a6ffeec9aeffef4` recebeu Vercel
 saudável, em 02/12/2026. A repetição humana do percurso ainda falta; não houve
 novo WhatsApp nem consumo de número durante a prova técnica.
 
+**02/12/2026 — percurso humano no simulador de produção:** um caso fictício
+foi percorrido por três turnos no Admin, sem telefone, OTP, WhatsApp ou família
+real. A correção passou: as três portas de investigação apareceram como
+“Você pode responder por aqui”; cada resposta foi incorporada no turno seguinte;
+não houve repetição do conselho anterior nem uso indevido de “aprofundar”. A
+orientação evoluiu de uma instrução por vez para pista visual e depois para
+ponto de checagem visível. Ressalvas: os três turnos levaram aproximadamente
+**16,6 s · 18,0 s · 17,1 s**, acima da meta perceptiva de 10 s; e no simulador
+o toque na alternativa apenas preenche o campo antes de “Enviar”, enquanto a
+landing pública envia a escolha diretamente. O caminho público com OTP não foi
+reexecutado: não se consumiu número de QA nem se disparou mensagem. O aceite em
+celular real, o envio opcional do resumo e o fechamento continuam pendentes.
+
 **02/12/2026 — próxima missão planejada:** a evolução para uma Demo que parte
 de contexto zero, preserva a voz dos Especialistas, integra questões que
 misturam temas, mede utilidade/cabimento e convida ao pagamento só depois de
