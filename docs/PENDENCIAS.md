@@ -246,7 +246,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-214](#pend-214) | provider.test.ts depende da mensagem de erro da rede ao remover a chave Anthropic | P3 | ABERTA — achado fora do escopo, NÃO corrigido |
 | [PEND-215](#pend-215) | Latência perceptível da Ayla no WhatsApp, inclusive em cliques estruturados | P1 | SEGUNDA CORREÇÃO PRONTA PARA PROVA REAL — aceite de produção pendente |
 | [PEND-216](#pend-216) | Ayla oferece história, recebe o tema e volta a investigar em vez de entregar | P0 | PARCIAL — código publicado; entrega real e destino não comprovados |
-| [PEND-217](#pend-217) | Reavaliar se Plano deve continuar existindo como artefato da Ayla | P1 | OCULTO LOCALMENTE · PUBLICAÇÃO E PROVA PENDENTES |
+| [PEND-217](#pend-217) | Reavaliar se Plano deve continuar existindo como artefato da Ayla | P1 | EM PRODUÇÃO · DECISÃO FINAL PENDENTE |
 | [PEND-218](#pend-218) | Ponte WhatsApp → Lúdico para avatar, histórias e confirmação do Perfil | P1 | EM IMPLEMENTAÇÃO ISOLADA |
 | [PEND-219](#pend-219) | Dar nome e significado aos atalhos por ícone abaixo de Admin no menu mobile | P2 | ABERTA |
 | [PEND-220](#pend-220) | Ayla precisa conhecer e navegar toda a plataforma sem inventar caminhos | P1 | ABERTA — depende da fundação da PEND-218 |
@@ -276,7 +276,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-262](#pend-262) | A branch de Admin importa Atribuição em arquivos que não estão no destino certo | P1 | ARQUIVOS NO DESTINO · PREVIEW AINDA SEM PROVA |
 | [PEND-263](#pend-263) | Preview da Vercel falha em commits fora de main e o log não foi lido | P1 | PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE |
 | [PEND-264](#pend-264) | Validar em uso real a Ayla por tema e o registro revisado no Perfil | P1 | EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE |
-| [PEND-265](#pend-265) | Teste do menu familiar ainda exige cinco portas depois da inclusão da Ayla por tema | P2 · | CORRIGIDA LOCALMENTE · PRODUÇÃO PENDENTE. - |
+| [PEND-265](#pend-265) | Teste do menu familiar ainda exige cinco portas depois da inclusão da Ayla por tema | P2 · | CONCLUÍDA. - |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -10908,7 +10908,7 @@ aplicada.
 ### PEND-217
 **Reavaliar se Plano deve continuar existindo como artefato da Ayla**
 Bloco: **B · Ayla / Produto** · Prioridade: **P1**
-STATUS: **OCULTO LOCALMENTE · PUBLICAÇÃO E PROVA PENDENTES** · Aberta em: 2026-09-25
+STATUS: **EM PRODUÇÃO · DECISÃO FINAL PENDENTE** · Aberta em: 2026-09-25
 
 Por decisão da Karina, a entrega de Plano pelo WhatsApp deve ficar suspensa
 enquanto o produto verifica se o artefato ainda melhora a experiência ou se a
@@ -10946,6 +10946,14 @@ o artefato. O smoke encontrou texto e atalhos antigos (“criar planos” e
 substitui por Ayla por tema e passou 122/122 controles focados, TypeScript e
 lint direcionado. **Ainda falta republicar e repetir o smoke; não baixar por
 esta prova intermediária.**
+
+**PROVA FINAL EM PRODUÇÃO, 02/12/2026.** O SHA `2c1e5c70` ficou `success` na
+Vercel e o health o serviu em `main`, ambiente production, banco saudável. O
+smoke autenticado confirmou: menu com cinco portas sem Plano; Home sem “criar
+planos” e sem “Estratégias”; `/planos` redirecionando para `/painel`; Rotina
+Visual abrindo normalmente. A suspensão está operacional, mas a pendência não
+é encerrada: ainda falta a decisão posterior entre manter, redesenhar ou
+retirar definitivamente o artefato.
 
 **EVIDÊNCIA LOCAL (2026-09-25).** Os testes focados passaram (`99/99`), o
 typecheck passou e o build de produção concluiu as `106` rotas. A regressão
@@ -11871,8 +11879,7 @@ STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-0
 
 **Teste do menu familiar ainda exige cinco portas depois da inclusão da Ayla por tema**
 
-- **Categoria:** Qualidade · **Prioridade:** P2 · **Estado:** CORRIGIDA
-  LOCALMENTE · PRODUÇÃO PENDENTE.
+- **Categoria:** Qualidade · **Prioridade:** P2 · **Estado:** CONCLUÍDA.
 - **Origem:** regressão completa da candidata da Rotina Visual em 02/12/2026,
   já sobre `origin/main` em `eb41a147`.
 - **Evidência:** `apps/web/src/app/(app)/sidebar.tsx` inclui a sexta entrada
@@ -11885,7 +11892,8 @@ STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-0
   menu legitimamente a cinco entradas; o oráculo agora exige Home, Perfil,
   Ayla por tema, Evolução e Lúdico, e proíbe Plano. Os controles focados
   passaram e a regressão completa fechou com 4.930 aprovações, sete ignorados e
-  nenhuma falha. Falta provar no SHA publicado.
+  nenhuma falha. O SHA `2c1e5c70` foi servido pelo health em produção e o
+  smoke autenticado confirmou as cinco portas sem Plano.
 - **Critério de conclusão:** decidir se “Ayla por tema” integra a navegação
   principal definitiva e atualizar implementação e oráculo em conjunto; a
   suíte completa deve terminar sem essas duas falhas.

@@ -70,3 +70,8 @@ ambiente production. Em sessão autenticada, `/ludico/rotinas` abriu a entrada
 aprovada para a criança ativa, mostrou os cinco caminhos de criação e as
 rotinas guardadas. Não foi criada rotina de teste nem alterado dado da família.
 Falta a prova humana de Karina descrita acima.
+
+Após a correção apenas textual da ocultação do Plano, o smoke foi repetido no
+SHA `2c1e5c70`: health e banco saudáveis, rota da Rotina aberta e menu sem
+Plano. A prova funcional da criação continua reservada ao teste humano de
+Karina para não criar artefatos na família real durante QA.

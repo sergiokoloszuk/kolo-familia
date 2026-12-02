@@ -55,6 +55,20 @@ atalhos válidos para `/ayla-por-tema`. Após a correção, 122/122 controles
 focados, TypeScript e lint direcionado passaram. A prova final depende do novo
 SHA em produção.
 
+## Prova final de produção
+
+O SHA `2c1e5c70` concluiu o deploy da Vercel com sucesso. O health do domínio
+oficial confirmou esse commit em `main`, ambiente production e banco saudável.
+No smoke autenticado:
+
+- o menu exibiu Home, Perfil, Ayla por tema, Evolução e Lúdico;
+- a Home não exibiu “criar planos” nem “Estratégias”;
+- abrir `/planos` redirecionou para `/painel`;
+- a Rotina Visual continuou abrindo normalmente.
+
+Nenhum dado de Plano foi apagado ou alterado. A suspensão está publicada; a
+decisão de produto da PEND-217 continua aberta.
+
 ## Reativação
 
 Antes de mudar a flag para `true`, revisar PEND-217 e decidir documentadamente o
