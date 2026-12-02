@@ -1,0 +1,134 @@
+import React from "react";
+import { readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const h = vi.hoisted(() => ({
+  slots: [] as unknown[],
+  cursor: 0,
+  refs: [] as Array<{ current: unknown }>,
+  refCursor: 0,
+}));
+
+vi.mock("react", async () => {
+  const real = await vi.importActual<typeof import("react")>("react");
+  return {
+    ...real,
+    useState: (initial: unknown) => {
+      const indice = h.cursor++;
+      if (!(indice in h.slots)) h.slots[indice] = typeof initial === "function" ? (initial as () => unknown)() : initial;
+      return [h.slots[indice], (valor: unknown) => {
+        h.slots[indice] = typeof valor === "function"
+          ? (valor as (atual: unknown) => unknown)(h.slots[indice])
+          : valor;
+      }];
+    },
+    useEffect: () => {},
+    useRef: (initial: unknown) => {
+      const indice = h.refCursor++;
+      if (!(indice in h.refs)) h.refs[indice] = { current: initial };
+      return h.refs[indice];
+    },
+  };
+});
+
+vi.mock("next/link", () => ({
+  default: ({ href, children, ...props }: React.ComponentProps<"a">) => <a href={String(href)} {...props}>{children}</a>,
+}));
+vi.mock("@/lib/analytics/track-client", () => ({ track: vi.fn() }));
+
+import { TimerClient } from "@/app/(app)/ludico/timer/timer-client";
+import { TIMER_THEMES, TimerScene } from "@/app/(app)/ludico/timer/timer-scenes";
+
+type No = { type?: unknown; props?: Record<string, unknown> };
+
+function todos(valor: unknown): No[] {
+  if (!valor || typeof valor !== "object") return [];
+  if (Array.isArray(valor)) return valor.flatMap(todos);
+  const no = valor as No;
+  return [no, ...todos(no.props?.children)];
+}
+
+function tela(props: React.ComponentProps<typeof TimerClient> = {}) {
+  h.cursor = 0;
+  h.refCursor = 0;
+  return TimerClient({ nomeCrianca: "Manu", storageScope: "familia:manu", ...props });
+}
+
+function html(props: React.ComponentProps<typeof TimerClient> = {}) {
+  return renderToStaticMarkup(tela(props));
+}
+
+function texto(no: No) {
+  return renderToStaticMarkup(no as React.ReactElement).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function botao(rotulo: string) {
+  return todos(tela()).find((no) => no.type === "button" && texto(no).includes(rotulo))!;
+}
+
+function clicar(no: No) {
+  (no.props?.onClick as (() => void) | undefined)?.();
+}
+
+beforeEach(() => {
+  h.slots = [];
+  h.cursor = 0;
+  h.refs = [];
+  h.refCursor = 0;
+  vi.unstubAllGlobals();
+});
+
+describe("Cronômetro com bichinhos", () => {
+  it("abre na experiência imersiva aprovada e entrega o combinado", () => {
+    const markup = html({ depoisInicial: "tomar banho" });
+    expect(markup).toContain("O sapinho do lago");
+    expect(markup).toContain("5 minutos");
+    expect(markup).toContain("tomar banho");
+    expect(markup).toContain("5:00");
+    expect(markup).toContain("Começar");
+  });
+
+  it("mostra as oito cenas aprovadas com ilustração e descrição", () => {
+    clicar(botao("Ajustar"));
+    const markup = html();
+    expect(TIMER_THEMES).toHaveLength(8);
+    for (const tema of TIMER_THEMES) {
+      expect(markup).toContain(tema.label);
+      expect(markup).toContain(tema.descricao);
+      expect(renderToStaticMarkup(<TimerScene tema={tema.key} progresso={.4} />)).toContain("<svg");
+    }
+    expect(markup).toContain("3 min");
+    expect(markup).toContain("15 min");
+    expect(markup).not.toContain("Velocidade");
+  });
+
+  it("mantém a configuração do Kit: lagarta, cinco minutos e volta correta", () => {
+    const markup = html({ temaInicial: "lagarta", duracaoInicial: 5, retornoHref: "/ludico/kit-espera", retornoLabel: "Kit de espera" });
+    expect(markup).toContain("Da lagarta à borboleta");
+    expect(markup).toContain("5 minutos");
+    expect(markup).toContain('href="/ludico/kit-espera"');
+    expect(markup).toContain("Folhas → casulo → voo");
+  });
+
+  it("conclui com o próximo passo e as três avaliações honestas", () => {
+    tela();
+    h.slots[0] = "fim";
+    h.slots[4] = 5 * 60 * 1000;
+    const markup = html({ depoisInicial: "ir para a mesa" });
+    expect(markup).toContain("Acabou!");
+    expect(markup).toContain("Agora:");
+    expect(markup).toContain("Esperou bem");
+    expect(markup).toContain("Esperou com ajuda");
+    expect(markup).toContain("Foi difícil hoje");
+    expect(markup).toContain("fica somente neste aparelho");
+  });
+
+  it("separa o histórico por família e criança na rota autenticada", () => {
+    const pagina = readFileSync(new URL("../../app/(app)/ludico/timer/page.tsx", import.meta.url), "utf8");
+    expect(pagina).toContain('.eq("family_account_id", family!.id)');
+    expect(pagina).toContain("key={ativaId}");
+    expect(pagina).toContain('storageScope={`${family!.id}:${ativaId}`}');
+    expect(pagina).toContain('origem === "kit-espera"');
+  });
+});

@@ -127,14 +127,10 @@ describe("Kit de espera", () => {
 
   it("pré-configura o Timer com lagarta e cinco minutos", () => {
     h.cursor = 0;
-    const arvore = TimerClient({ temaInicial: "lagarta", duracaoInicial: 5 });
-    const setup = todos(arvore).find((no) => typeof no.type === "function" && (no.type as { name?: string }).name === "Setup")!;
-    const setupArvore = (setup.type as (props: Record<string, unknown>) => unknown)(setup.props!);
-    const botoes = todos(setupArvore).filter((no) => no.type === "button");
-    const lagarta = botoes.find((no) => texto(no).includes("Lagarta vira borboleta"))!;
-    const cinco = botoes.find((no) => texto(no) === "5 min")!;
-    expect(String(lagarta.props?.className)).toContain("bg-brand-purple");
-    expect(String(cinco.props?.className)).toContain("bg-brand-purple");
+    const markup = renderToStaticMarkup(TimerClient({ temaInicial: "lagarta", duracaoInicial: 5 }));
+    expect(markup).toContain("Da lagarta à borboleta");
+    expect(markup).toContain("5 minutos");
+    expect(markup).toContain("Folhas → casulo → voo");
   });
 
   it("fica descobrível, isolado por família e remontado na troca de criança", () => {

@@ -81,7 +81,8 @@ describe("Primeiro e depois", () => {
   it("o cronômetro recebe a atividade seguinte já preenchida", () => {
     h.cursor = 0;
     const html = renderToStaticMarkup(TimerClient({ depoisInicial: "princesa" }));
-    expect(html).toContain('value="princesa"');
+    expect(html).toContain("Depois");
+    expect(html).toContain("princesa");
   });
 
   it("ao concluir o primeiro cartão, destaca o segundo como Agora e permite recomeçar", () => {

@@ -1,7 +1,31 @@
-import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
+import { loadFamilyContext } from "@/lib/auth/require-user";
+import { resolverCriancaAtivaId } from "@/lib/crianca-ativa";
+import { capitalizarNome } from "@/lib/nome";
 import { TimerClient } from "./timer-client";
-import { Eyebrow } from "@/components/brand/eyebrow";
+import type { TimerThemeKey } from "./timer-scenes";
+
+export const metadata = {
+  title: "Cronômetro com bichinhos — Kolo Família",
+};
+
+const TEMAS_VALIDOS = new Set<TimerThemeKey>([
+  "sapinho",
+  "hipopotamo",
+  "lagarta",
+  "ninho",
+  "tartarugas",
+  "caleidoscopio",
+  "jardim",
+  "elevador",
+]);
+
+function resolverTema(valor: string | string[] | undefined): TimerThemeKey {
+  if (valor === "arco_iris") return "sapinho";
+  if (valor === "piscina") return "tartarugas";
+  return typeof valor === "string" && TEMAS_VALIDOS.has(valor as TimerThemeKey)
+    ? valor as TimerThemeKey
+    : "sapinho";
+}
 
 export default async function TimerPage({
   searchParams,
@@ -13,41 +37,39 @@ export default async function TimerPage({
     origem?: string | string[];
   }>;
 }) {
-  const params = await searchParams;
-  const depoisInicial = typeof params.depois === "string" ? params.depois.slice(0, 80) : "";
-  const temaInicial = params.tema === "lagarta" || params.tema === "piscina" ? params.tema : "arco_iris";
-  const duracaoRecebida = typeof params.duracao === "string" ? Number(params.duracao) : 10;
-  const duracaoInicial = [1, 2, 3, 5, 10, 15, 20, 30].includes(duracaoRecebida)
-    ? duracaoRecebida
-    : 10;
+  const [params, contexto] = await Promise.all([searchParams, loadFamilyContext()]);
+  const { supabase, family } = contexto;
+  const { data: membros } = await supabase
+    .from("membros_atipicos")
+    .select("id, nome")
+    .eq("family_account_id", family!.id)
+    .eq("ativo", true)
+    .order("created_at", { ascending: true });
+
+  const criancas = (membros ?? []).map((membro) => ({
+    id: membro.id as string,
+    nome: capitalizarNome(membro.nome as string),
+  }));
+  const ativaId = (await resolverCriancaAtivaId(criancas)) ?? criancas[0]?.id ?? "sem-crianca";
+  const nomeCrianca = criancas.find((crianca) => crianca.id === ativaId)?.nome ?? "";
+  const depoisInicial = typeof params.depois === "string"
+    ? params.depois.slice(0, 80)
+    : "ir para a mesa";
+  const duracaoRecebida = typeof params.duracao === "string" ? Number(params.duracao) : 5;
+  const duracaoInicial = [3, 5, 10, 15].includes(duracaoRecebida) ? duracaoRecebida : 5;
   const veioDoKit = params.origem === "kit-espera";
-  const retornoHref = veioDoKit ? "/ludico/kit-espera" : "/ludico";
-  const retornoLabel = veioDoKit ? "Kit de espera" : "Lúdico";
+
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-8">
-      <Link
-        href={retornoHref}
-        className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-      >
-        <ChevronLeft aria-hidden className="size-3" /> {retornoLabel}
-      </Link>
-
-      <header>
-        <Eyebrow>Timer lúdico</Eyebrow>
-        <h1 className="mt-1 font-heading text-3xl text-foreground md:text-4xl">
-          O tempo vira um <em className="not-italic text-brand-purple">arco-íris</em>
-        </h1>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Escolha quanto tempo e o que vem depois. As cores do arco-íris vão chegando uma por
-          uma — quando ele fica completo, o tempo acabou. A criança vê o fim se formar e sabe,
-          desde o começo, o que vem na sequência. Previsibilidade pra transições sem susto.
-        </p>
-      </header>
-
+    <div className="fixed inset-0 z-[100] overflow-y-auto bg-[#1E4A5C]">
       <TimerClient
+        key={ativaId}
         depoisInicial={depoisInicial}
-        temaInicial={temaInicial}
+        temaInicial={resolverTema(params.tema)}
         duracaoInicial={duracaoInicial}
+        retornoHref={veioDoKit ? "/ludico/kit-espera" : "/ludico"}
+        retornoLabel={veioDoKit ? "Kit de espera" : "Lúdico"}
+        nomeCrianca={nomeCrianca}
+        storageScope={`${family!.id}:${ativaId}`}
       />
     </div>
   );

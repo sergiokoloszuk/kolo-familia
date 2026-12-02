@@ -1775,6 +1775,24 @@ conflito. Esta ficha é o registro de estado; o laudo é a prova.
 Categoria: Produto · Prioridade: **P2** · Estado: **AGUARDANDO VALIDAÇÃO**
 Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
 
+- **Cronômetro com oito cenas — candidata local implementada em 02/12/2026,
+  ainda não publicada.** Karina aprovou a proposta visual e pediu acabamento
+  premium. A rota canônica `/ludico/timer` agora reproduz a experiência
+  imersiva de `ludico5.html`, com Sapinho, Hipopótamo, Lagarta/Borboleta, Ovo
+  do ninho, Tartaruguinhas, Caleidoscópio, Jardim e Elevador. As cenas são SVGs
+  vetoriais sincronizados ao relógio real, sem depender dos três MP4 ausentes
+  que faziam a versão anterior cair no anel genérico. Há 3/5/10/15 minutos,
+  pausa, retomada, reinício, tela cheia, “Depois”, fechamento e avaliação
+  honesta. A sugestão de progressão usa apenas `localStorage`, com chave
+  separada por família e criança e aviso explícito de que fica neste aparelho;
+  nenhuma migration foi aplicada. O Kit continua abrindo Lagarta/5 minutos e
+  retornando ao Kit. Prova local: typecheck, lint focal, 18/18 testes das três
+  atividades e build Next/webpack de 114 páginas passaram. A regressão geral
+  teve 4.987 aprovações, sete ignorados e uma falha **fora desta frente**, já
+  presente na `main` recebida: `oficial-x-legacy.test.ts` rejeita o novo
+  `@/lib/conducao/contrato-orientacao` adicionado por `86f3aa4e`. QA visual em
+  1440×1000 e 390×844 confirmou a cena inteira e ausência de overflow. **Não
+  baixar e não publicar:** falta comparação humana desta candidata por Karina.
 - **Kit de espera implementado e autorizado para publicação por Karina em
   02/12/2026.** A rota `/ludico/kit-espera` segue o visual aprovado de
   `ludico5.html`, aparece no hub e na Ajuda e entrega quatro atalhos reais:
@@ -1794,8 +1812,9 @@ Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
   `production`, com `ok=true` e banco saudável. Smoke autenticado com Mario
   confirmou os quatro contextos, a brincadeira com nova cor, os cartões e o
   limite de CAA, a segunda página da história com ilustração e o Timer com
-  lagarta e cinco minutos, além do retorno ao Kit. **Não baixar:** falta o
-  aceite posterior de Karina no app.
+  lagarta e cinco minutos, além do retorno ao Kit. Karina deu o aceite posterior
+  no app em 02/12/2026 e autorizou avançar para o Cronômetro. **Não baixar:** as
+  demais atividades do Lúdico continuam em execução uma a uma.
 - **“Primeiro e depois” aprovado, publicado e aprovado por Karina no app
   (02/12/2026).** O commit funcional `1bc18665`, integrado à `main` em
   `e3a338ec`, entrega a rota canônica `/ludico/primeiro-depois` e a nova entrada
