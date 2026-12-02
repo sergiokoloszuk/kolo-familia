@@ -17,18 +17,33 @@ const nextConfig: NextConfig = {
   },
   // Não anunciar a stack em toda resposta (`X-Powered-By: Next.js`).
   poweredByHeader: false,
-  // O domínio principal (kolofamilia.com.br, antes no Base44) abre direto a
-  // landing nova. Só a raiz muda; app.kolofamilia.com.br continua igual.
-  // Temporário (307) enquanto a home definitiva não está decidida.
+  // O domínio principal (www.kolofamilia.com.br, antes no Base44; o sem www
+  // redireciona para ele na Vercel) mostra a landing nova na própria raiz, sem
+  // "/nova-home" no endereço. app.kolofamilia.com.br continua igual.
   async redirects() {
     return [
       {
-        source: "/",
+        source: "/nova-home",
         has: [{ type: "host", value: "(www\\.)?kolofamilia\\.com\\.br" }],
-        destination: "/nova-home",
+        destination: "/",
         permanent: false,
       },
     ];
+  },
+  // beforeFiles: a raiz já tem página própria (a do app), e o rewrite comum só
+  // vale quando não existe página no caminho.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          has: [{ type: "host", value: "(www\\.)?kolofamilia\\.com\\.br" }],
+          destination: "/nova-home",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   // Cabeçalhos de segurança (auditoria de 12/11/2026: em produção só havia
   // HSTS). Nada aqui restringe script, estilo ou imagem — a CSP abaixo só

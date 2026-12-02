@@ -6,6 +6,7 @@ import { RespostaMarkdown, limparRespostaKolo } from "@/components/resposta-mark
 import { ofereceuPlano } from "@/lib/ia/marcadores";
 import { pedeUmPlano } from "@/lib/ia/pedido-plano";
 import { RespostaStreamer } from "./resposta-streamer";
+import { extrairOpcoesAyla, temaAylaPorKey } from "@/lib/ayla/ayla-por-tema";
 
 // "Montar plano completo" roda uma chamada longa do Sonnet (server action
 // criarPlanoDaConversa) nesta rota. Sem isso, a função do Vercel estourava o
@@ -28,7 +29,7 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
   const { data: conversa } = await supabase
     .from("conversas")
     .select(
-      "id, titulo, created_at, encerrada, membro_atipico_id, membros_atipicos(nome)",
+      "id, titulo, created_at, encerrada, membro_atipico_id, contexto_inicial, membros_atipicos(nome)",
     )
     .eq("id", id)
     .eq("family_account_id", familyId)
@@ -44,6 +45,7 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
 
   const msgs = mensagens ?? [];
   const temResposta = msgs.some((m) => m.papel === "assistant");
+  const temMensagemUsuario = msgs.some((m) => m.papel === "user");
   const ultima = msgs[msgs.length - 1];
   const precisaResposta = ultima?.papel === "user";
 
@@ -67,45 +69,65 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
       ? membrosRel[0]?.nome
       : membrosRel.nome
     : null;
+  const contexto = conversa.contexto_inicial as {
+    origem?: string;
+    tema?: string;
+  } | null;
+  const especialista =
+    contexto?.origem === "ayla_por_tema" && contexto.tema
+      ? temaAylaPorKey(contexto.tema)
+      : null;
+  const opcoesResposta =
+    especialista && ultimaResposta?.conteudo
+      ? extrairOpcoesAyla(String(ultimaResposta.conteudo))
+      : [];
 
   return (
-    <div className="flex flex-col gap-10">
-      <header className="flex flex-col gap-2">
+    <div className={especialista ? "mx-auto w-full max-w-4xl overflow-hidden rounded-[32px] bg-kolo-lilas-bg-2 shadow-xl" : "flex flex-col gap-10"}>
+      <header
+        className={especialista ? "flex flex-col gap-2 px-6 py-7 text-white md:px-9" : "flex flex-col gap-2"}
+        style={especialista ? { backgroundColor: especialista.cor } : undefined}
+      >
         <Link
-          href="/estrategias"
-          className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+          href={especialista ? "/ayla-por-tema" : "/estrategias"}
+          className={especialista ? "flex w-fit items-center gap-1 text-sm text-white/80 hover:text-white" : "flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground"}
         >
           <ChevronLeft aria-hidden="true" className="size-3" />
           Voltar
         </Link>
-        <h1 className="font-heading text-2xl text-foreground md:text-3xl">
-          {conversa.titulo ?? "Conversa"}
+        <h1 className={especialista ? "mt-3 font-heading text-3xl text-white md:text-4xl" : "font-heading text-2xl text-foreground md:text-3xl"}>
+          {conversa.titulo ?? (especialista ? `Ayla · ${especialista.nome}` : "Conversa")}
         </h1>
         {membroNome && (
-          <p className="text-sm text-muted-foreground">Sobre {membroNome}</p>
+          <p className={especialista ? "text-sm font-medium text-white/85" : "text-sm text-muted-foreground"}>
+            {especialista ? especialista.subtitulo : `Sobre ${membroNome}`}
+            {especialista && membroNome ? ` · Sobre ${membroNome}` : null}
+          </p>
         )}
       </header>
 
+      <div className={especialista ? "flex flex-col gap-8 p-4 md:p-8" : "contents"}>
+
       <ul className="flex flex-col gap-8">
         {(mensagens ?? []).map((m) => (
-          <li key={m.id}>
+          <li key={m.id} className={especialista && m.papel === "user" ? "ml-auto max-w-[88%]" : undefined}>
             {m.papel === "user" ? (
-              <div>
+              <div className={especialista ? "rounded-3xl bg-brand-purple px-5 py-4 text-white shadow-sm" : undefined}>
                 <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
                   Você
                 </span>
-                <p className="mt-2 whitespace-pre-wrap text-base leading-relaxed text-foreground/75">
+                <p className={`mt-2 whitespace-pre-wrap text-base leading-relaxed ${especialista ? "text-white/95" : "text-foreground/75"}`}>
                   {m.conteudo}
                 </p>
               </div>
             ) : (
-              <div>
+              <div className={especialista ? "rounded-3xl border border-white/70 bg-white px-5 py-5 shadow-sm md:px-7 md:py-6" : undefined}>
                 <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-purple">
-                  Kolo
+                  {especialista ? "Ayla" : "Kolo"}
                 </span>
                 <RespostaMarkdown
                   texto={limparRespostaKolo(m.conteudo)}
-                  className="mt-2 flex flex-col gap-3 text-base text-foreground"
+                  className={especialista ? "mt-3 flex flex-col gap-5 text-[17px] leading-8 text-foreground" : "mt-2 flex flex-col gap-3 text-base text-foreground"}
                 />
               </div>
             )}
@@ -120,7 +142,12 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
         temResposta={temResposta}
         msgCount={msgs.length}
         planoOferecido={planoOferecido}
+        assistantLabel={especialista ? "Ayla" : "Kolo"}
+        atalhos={especialista && !temMensagemUsuario ? especialista.atalhos : []}
+        opcoesResposta={opcoesResposta}
+        especialistaVisual={Boolean(especialista)}
       />
+      </div>
     </div>
   );
 }

@@ -20,6 +20,10 @@ export function RespostaStreamer({
   temResposta,
   msgCount,
   planoOferecido,
+  assistantLabel = "Kolo",
+  atalhos = [],
+  opcoesResposta = [],
+  especialistaVisual = false,
 }: {
   conversaId: string;
   precisaResposta: boolean;
@@ -29,6 +33,10 @@ export function RespostaStreamer({
   msgCount: number;
   /** A Kolo ofereceu o plano na última resposta? Só então mostra o botão. */
   planoOferecido: boolean;
+  assistantLabel?: string;
+  atalhos?: string[];
+  opcoesResposta?: string[];
+  especialistaVisual?: boolean;
 }) {
   const router = useRouter();
   const [streaming, setStreaming] = useState(false);
@@ -37,6 +45,7 @@ export function RespostaStreamer({
   const [erro, setErro] = useState<string | null>(null);
   const [texto, setTexto] = useState("");
   const jaIniciou = useRef(false);
+  const streamAtivo = useRef(false);
   // Quantas mensagens existiam quando o stream atual começou. A resposta salva
   // "chegou" quando msgCount passa desse valor — só então limpamos o transmitido.
   const baselineRef = useRef(msgCount);
@@ -44,8 +53,11 @@ export function RespostaStreamer({
   // exibição usam isso pra esconder o transmitido sem buraco; o parcial em si
   // é sobrescrito no início do próximo stream (setParcial("")).
   const respostaChegou = msgCount > baselineRef.current;
+  const opcoesDisponiveis = opcoesResposta.length > 0 ? opcoesResposta : atalhos;
 
   async function stream() {
+    if (streamAtivo.current) return;
+    streamAtivo.current = true;
     setErro(null);
     setParcial("");
     setStreaming(true);
@@ -59,6 +71,7 @@ export function RespostaStreamer({
       if (!res.ok || !res.body) {
         setErro("Não consegui responder agora. Tente de novo.");
         setStreaming(false);
+        streamAtivo.current = false;
         return;
       }
       const reader = res.body.getReader();
@@ -73,10 +86,12 @@ export function RespostaStreamer({
       // Mantém o texto transmitido na tela e pede o refresh. O parcial só some
       // quando a versão salva entra na lista (via msgCount), sem flash.
       setStreaming(false);
+      streamAtivo.current = false;
       router.refresh();
     } catch {
       setErro("A resposta foi interrompida. Tente de novo.");
       setStreaming(false);
+      streamAtivo.current = false;
     }
   }
 
@@ -89,10 +104,11 @@ export function RespostaStreamer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [precisaResposta]);
 
-  async function enviar() {
-    const t = texto.trim();
+  async function enviar(textoDireto?: string) {
+    const t = (textoDireto ?? texto).trim();
     if (!t || streaming) return;
     setErro(null);
+    jaIniciou.current = true;
     setTexto("");
     setPendingUser(t);
     // Entra em "Pensando..." JÁ — assim o bloco de ações da resposta anterior
@@ -114,11 +130,11 @@ export function RespostaStreamer({
     <div className="flex flex-col gap-8">
       {/* Mensagem do usuário otimista (enquanto persiste/transmite no continuar) */}
       {pendingUser && !respostaChegou && (
-        <div>
+        <div className={especialistaVisual ? "ml-auto max-w-[88%] rounded-3xl bg-brand-purple px-5 py-4 text-white shadow-sm" : undefined}>
           <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
             Você
           </span>
-          <p className="mt-2 whitespace-pre-wrap text-base leading-relaxed text-foreground/75">
+          <p className={`mt-2 whitespace-pre-wrap text-base leading-relaxed ${especialistaVisual ? "text-white/95" : "text-foreground/75"}`}>
             {pendingUser}
           </p>
         </div>
@@ -126,14 +142,14 @@ export function RespostaStreamer({
 
       {/* Resposta da Kolo: transmitindo OU já transmitida e ainda não salva na lista */}
       {(streaming || (parcial && !respostaChegou)) && (
-        <div>
+        <div className={especialistaVisual ? "rounded-3xl border border-white/70 bg-white px-5 py-5 shadow-sm md:px-7 md:py-6" : undefined}>
           <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-purple">
-            Kolo
+            {assistantLabel}
           </span>
           {parcial ? (
             <RespostaMarkdown
               texto={limparRespostaKolo(parcial)}
-              className="mt-2 flex flex-col gap-3 text-base text-foreground"
+              className="mt-3 flex flex-col gap-5 text-[17px] leading-8 text-foreground"
             />
           ) : (
             <p className="mt-2 inline-flex items-center gap-2 text-sm text-muted-foreground">
@@ -157,13 +173,38 @@ export function RespostaStreamer({
         </div>
       )}
 
+      {opcoesDisponiveis.length > 0 &&
+        !streaming &&
+        (!pendingUser || respostaChegou) && (
+        <div className="flex flex-col gap-3">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+            {opcoesResposta.length > 0
+              ? "O que você quer aprofundar?"
+              : "Por onde você quer começar?"}
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {opcoesDisponiveis.map((atalho) => (
+              <Button
+                key={atalho}
+                type="button"
+                variant="outline"
+                onClick={() => void enviar(atalho)}
+                className="h-auto rounded-full px-4 py-2 text-left"
+              >
+                {atalho}
+              </Button>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Caixa de resposta — logo após a conversa, nunca cortada/empurrada. */}
       <form
         onSubmit={(e) => {
           e.preventDefault();
           enviar();
         }}
-        className="flex flex-col gap-3"
+        className={especialistaVisual ? "flex flex-col gap-3 rounded-3xl bg-white p-4 shadow-sm" : "flex flex-col gap-3"}
       >
         <textarea
           rows={3}

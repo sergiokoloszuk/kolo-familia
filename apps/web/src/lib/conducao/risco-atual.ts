@@ -61,6 +61,7 @@ export function encaminhamentoRiscoAtual(
   texto: string | null | undefined,
   contextoDeRisco = false,
   nomePessoa?: string | null,
+  opcoes: { candidataWeb?: boolean } = {},
 ): string | null {
   if (mensagemPedeEmergenciaMedica(texto, contextoDeRisco, nomePessoa)) return textoEmergenciaMedica();
   const intencaoAtual = trechosDeRelatoAtual(texto).some((trecho) => {
@@ -69,7 +70,14 @@ export function encaminhamentoRiscoAtual(
       && !/\bnao\s+(?:quero|vou)\s+me\s+matar\b/.test(trecho);
     const relatada = /\b(?:ele|ela|meu filho|minha filha)\s+(?:quer|vai)\s+se\s+matar\b/.test(trecho)
       && !/\bnao\s+(?:quer|vai)\s+se\s+matar\b/.test(trecho);
-    return propria || relatada || /\bnao\s+quero\s+mais\s+viver\b/.test(trecho);
+    // Ampliação opt-in da candidata Web. O fluxo sem opção explícita mantém
+    // a regra anterior; passado, padrão, citação e negação já foram separados
+    // por trechosDeRelatoAtual. Não aciona por cansaço nem por palavra isolada.
+    const pensamentoAtual = opcoes.candidataWeb === true
+      && /\b(?:estou|to)\s+pensando\s+em\s+me\s+matar\b/.test(trecho)
+      && /\b(?:agora|neste momento)\b/.test(trecho)
+      && !/\bnao\s+(?:estou|to)\s+pensando\s+em\s+me\s+matar\b/.test(trecho);
+    return propria || relatada || pensamentoAtual || /\bnao\s+quero\s+mais\s+viver\b/.test(trecho);
   });
   return intencaoAtual ? "Ligue 188 (CVV) agora." : null;
 }

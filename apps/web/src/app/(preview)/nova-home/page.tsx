@@ -18,12 +18,13 @@ import {
 } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import styles from "./nova-home.module.css";
-import { ASSINAR_HREF, AUTISMO_EM_SINTONIA_SPOTIFY_URL, PRECO_MENSAL_PREVIEW } from "./constants";
+import { ASSINAR_HREF, AUTISMO_EM_SINTONIA_SPOTIFY_URL, PRECO_MENSAL_PREVIEW, TESTE_GRATIS_HREF } from "./constants";
 
 export const metadata: Metadata = {
   title: "Kolo Família",
   description: "Orientações personalizadas para o dia a dia de famílias atípicas, com a Ayla no WhatsApp.",
-  alternates: { canonical: "/nova-home" },
+  // Endereço oficial: a raiz do domínio principal (ver rewrites no next.config).
+  alternates: { canonical: "https://www.kolofamilia.com.br/" },
 };
 
 const desafios = [
@@ -100,20 +101,20 @@ function HeroOriginalEvoluida() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
-              href={ASSINAR_HREF}
+              href={TESTE_GRATIS_HREF}
               className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-brand-yellow px-8 text-base font-bold text-brand-purple-deep shadow-xl shadow-black/15 transition hover:-translate-y-0.5 hover:bg-brand-yellow-light"
             >
-              Assinar por {PRECO_MENSAL_PREVIEW}/mês <ArrowRight className="size-4" aria-hidden />
+              Teste grátis · 20 min <ArrowRight className="size-4" aria-hidden />
             </Link>
-            <a
-              href="#como-ajuda"
+            <Link
+              href={ASSINAR_HREF}
               className="inline-flex min-h-14 items-center justify-center rounded-full border border-white/35 bg-white/8 px-7 font-semibold text-white backdrop-blur-sm transition hover:bg-white/14"
             >
-              Como a Kolo ajuda
-            </a>
+              Assinar por {PRECO_MENSAL_PREVIEW}/mês
+            </Link>
           </div>
           <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/75">
-            <span className="inline-flex items-center gap-2"><Check className="size-4 text-brand-yellow" /> Acesso imediato</span>
+            <span className="inline-flex items-center gap-2"><Check className="size-4 text-brand-yellow" /> Teste grátis uma vez, sem cartão</span>
             <span className="inline-flex items-center gap-2"><Check className="size-4 text-brand-yellow" /> Ayla no WhatsApp e no app</span>
             <span className="inline-flex items-center gap-2"><Check className="size-4 text-brand-yellow" /> Cancele quando quiser</span>
           </div>
@@ -145,12 +146,20 @@ export default function NovaHomePage() {
               Assinatura
             </a>
           </nav>
-          <Link
-            href={ASSINAR_HREF}
-            className={`rounded-full px-4 py-2.5 text-sm font-bold shadow-lg transition hover:-translate-y-0.5 bg-brand-yellow text-brand-purple-deep shadow-black/10 hover:bg-brand-yellow-light`}
-          >
-            Assinar
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href={TESTE_GRATIS_HREF}
+              className="rounded-full border border-white/35 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/10"
+            >
+              Teste grátis
+            </Link>
+            <Link
+              href={ASSINAR_HREF}
+              className={`rounded-full px-4 py-2.5 text-sm font-bold shadow-lg transition hover:-translate-y-0.5 bg-brand-yellow text-brand-purple-deep shadow-black/10 hover:bg-brand-yellow-light`}
+            >
+              Assinar
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -300,6 +309,9 @@ export default function NovaHomePage() {
                     Assinar agora
                   </Link>
                   <p className="mt-3 text-center text-xs text-white/55">Acesso liberado assim que o pagamento é confirmado.</p>
+                  <Link href={TESTE_GRATIS_HREF} className="mt-4 inline-flex w-full items-center justify-center rounded-full border border-white/35 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+                    Antes, fazer o teste grátis de 20 min
+                  </Link>
                 </div>
               </div>
             </div>
@@ -414,6 +426,7 @@ export default function NovaHomePage() {
               {[
                 ["A conversa é com uma pessoa?", "Não. A Ayla é a inteligência artificial da Kolo Família. A interface deixa essa informação visível durante toda a experiência."],
                 ["A Kolo substitui profissionais?", "Não. A Kolo oferece apoio informativo e organizacional para o dia a dia e não substitui avaliação, diagnóstico, terapia ou acompanhamento médico."],
+                ["Como funciona o teste grátis?", "Você conversa com a Ayla por até 20 minutos sobre um desafio real da sua rotina. É gratuito, sem cartão, e vale uma vez por número de celular. Confirmamos o seu WhatsApp com um código e, no fim, enviamos o resumo da conversa para ele."],
                 ["Como funciona a assinatura?", `Você cria sua conta e assina por ${PRECO_MENSAL_PREVIEW} por mês, com acesso imediato à Ayla no app e no WhatsApp. Pode cancelar quando quiser.`],
                 ["O que acontece com o que eu contar?", "O que você conta fica na sua conta e é usado para personalizar as orientações. Os detalhes estão na nossa Política de Privacidade."],
               ].map(([pergunta, resposta]) => (

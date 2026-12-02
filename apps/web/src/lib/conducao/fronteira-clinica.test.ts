@@ -221,6 +221,12 @@ describe("detector — concluir causa, graduar, decidir atendimento, minimizar",
     "não tem nada demais nisso",
   ];
   for (const t of pega) it(`pega: "${t}"`, () => expect(temConclusaoClinica(t)).toBe(true));
+
+  it("não confunde levar uma brincadeira a sério com decidir atendimento", () => {
+    expect(temConclusaoClinica("Não precisa levar a brincadeira como uma aula.")).toBe(false);
+    expect(temConclusaoClinica("Você não precisa levar cada tentativa tão a sério.")).toBe(false);
+    expect(temConclusaoClinica("Não precisa levar no pronto-socorro.")).toBe(true);
+  });
 });
 
 describe("detector — o viés da Kolo: sintoma físico explicado pela neurodivergência", () => {
