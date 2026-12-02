@@ -1,6 +1,6 @@
 # Missão — Demo da Ayla: encantar partindo de contexto zero
 
-Data: 02/12/2026  
+Data: 02/12/2026
 Vínculos: [PEND-259](PENDENCIAS.md#pend-259) ·
 [contrato atual da demonstração](specs/demonstracao-landing.md) ·
 [missão dos Especialistas](MISSAO-ESPECIALISTAS-QUALIDADE-FEEDBACK-LATENCIA-2026-12-02.md)
@@ -255,4 +255,3 @@ RESSALVAS`, `FALHOU` ou `BLOQUEADO`.
 4. D6: corpus automatizado e revisão humana;
 5. D7: Preview real em celular;
 6. D8: produção controlada e decisão de escala.
-
