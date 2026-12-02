@@ -7,9 +7,29 @@ PEND-259 · 27/11/2026 · código em `apps/web/src/lib/demo/` e `apps/web/src/ap
 1. Na landing, a seção de teste avisa que a demonstração precisa de **cerca de 20 minutos de atenção**.
 2. Ela informa **nome, e-mail e WhatsApp** e aceita os termos.
 3. Recebe no WhatsApp um **código de 6 dígitos** e o digita na página.
-4. Conversa com a Ayla **na própria página**, por até **20 minutos** (no máximo 30 mensagens).
-5. Ao encerrar, ou quando o tempo acaba, recebe no WhatsApp o **resumo da conversa** com o link para criar a conta e escolher o plano. Não há dias grátis.
-6. O mesmo WhatsApp **não faz outra demonstração**. O número é comparado sem o país e sem o 9º dígito, então `+55 11 98888-7777` e `11 8888-7777` são o mesmo número.
+4. Preenche um retrato mínimo em três passos: temas; nome/idade, situação
+   diagnóstica, comunicação, compreensão e entrada na interação; situações
+   comuns e prioridade. Pode combinar até três temas ou escolher que não sabe.
+5. Conversa com a Ayla **na própria página**, por até **20 minutos** (no
+   máximo 30 mensagens). As respostas usam seções, negritos, listas curtas,
+   fala pronta, porquê e portas de aprofundamento, como nos Especialistas.
+6. Depois da primeira compreensão, avalia se a leitura se parece com a rotina;
+   depois da orientação, avalia se a ação cabe hoje. Uma resposta negativa
+   pede ajuste à Ayla em vez de apenas encerrar.
+7. A qualquer momento pode tocar em **"Já me ajudou · quero meu resumo"**,
+   indicar o que mais ajudou e ver o resumo na tela. O envio ao WhatsApp é uma
+   escolha separada e explícita.
+8. Se escolher o WhatsApp, recebe o resumo com um convite sem urgência para
+   conhecer a Kolo. Pode também indicar a Demo a uma amiga; a indicação leva
+   somente o link público, nunca a conversa.
+9. O mesmo WhatsApp **não faz outra demonstração**. O número é comparado
+   sem o país e sem o 9º dígito, então `+55 11 98888-7777` e
+   `11 8888-7777` são o mesmo número.
+
+O retrato mínimo não cria Perfil. Ele fica no `sessionStorage` do navegador e
+é reenviado como contexto a cada turno; a tabela de mensagens recebe apenas a
+mensagem inicial escolhida e os turnos da conversa. O servidor trata esse
+retrato como dado da família, nunca como instrução para o modelo.
 
 ## Ligar e desligar
 
@@ -51,7 +71,7 @@ Pedir de novo depois de 60 s gera um código novo e invalida o anterior (máximo
 
 | Resposta | HTTP | O que a landing faz |
 |---|---|---|
-| `{ "ok": true, "token": "...", "segundosRestantes": 1200 }` | 200 | Guarda o `token` só na memória da página (não em cookie) e abre o chat com o cronômetro |
+| `{ "ok": true, "token": "...", "segundosRestantes": 1200 }` | 200 | Guarda o `token` no `sessionStorage` (não em cookie) e abre o retrato mínimo; recarregar a aba retoma a sessão |
 | `motivo: "codigo_errado"` | 400 | "Código incorreto" |
 | `motivo: "max_tentativas"` | 429 | "Muitas tentativas — peça outro código" |
 | `motivo: "expirado"` / `"sem_pedido"` | 410 | "Código vencido — peça outro" |
@@ -60,12 +80,30 @@ Pedir de novo depois de 60 s gera um código novo e invalida o anterior (máximo
 ### 3. `POST /api/demo/mensagem`
 
 ```json
-{ "token": "...", "texto": "Meu filho não quer dormir" }
+{
+  "token": "...",
+  "texto": "Meu filho não quer dormir",
+  "contexto": {
+    "versao": 1,
+    "nomeCrianca": "Leo",
+    "idade": 7,
+    "situacaoDiagnostica": "investigacao",
+    "diagnosticos": [],
+    "outroDiagnostico": "",
+    "comunicacao": "Fala frases e conversa",
+    "compreensao": "Entende melhor quando mostramos junto",
+    "interacao": "Responde melhor quando o assunto interessa",
+    "temas": ["sono", "rotina"],
+    "situacoes": ["Demora muito para desacelerar"],
+    "prioridade": "Demora muito para desacelerar",
+    "questaoLivre": ""
+  }
+}
 ```
 
 | Resposta | HTTP | O que a landing faz |
 |---|---|---|
-| `{ "ok": true, "resposta": "...", "segundosRestantes": 980, "estado": "ativa" }` | 200 | Mostra a resposta. Se `estado` não for `ativa`, chama a rota 4 |
+| `{ "ok": true, "resposta": "...", "sugestoes": ["..."], "segundosRestantes": 980, "estado": "ativa" }` | 200 | Mostra a resposta em Markdown e as portas sugeridas. Se `estado` não for `ativa`, abre o fechamento |
 | `motivo: "tempo_esgotado"` / `"turnos_esgotados"` / `"encerrada"` | 409 | Chama a rota 4 e mostra o fechamento |
 | `motivo: "concorrente"` | 409 | Outra mensagem ainda está sendo respondida; espere e tente de novo |
 | `motivo: "mensagem_invalida"` | 400 | Mensagem vazia ou com mais de 1500 caracteres |
@@ -74,24 +112,63 @@ Pedir de novo depois de 60 s gera um código novo e invalida o anterior (máximo
 
 Uma mensagem de cada vez: a landing deve travar o botão de envio enquanto espera a resposta, que pode levar alguns segundos.
 
-### 4. `POST /api/demo/encerrar`
+### 4. `POST /api/demo/sessao`
 
 ```json
 { "token": "..." }
 ```
 
-`{ "ok": true, "resumoEnviado": true, "linkCadastro": "https://app.kolofamilia.com.br/signup?de=demonstracao" }`
+Retorna `nome`, `historico`, `segundosRestantes` e `estado`. Serve para retomar
+a mesma conversa depois de recarregar a aba, sem gastar novo uso nem novo
+turno. O contexto continua no `sessionStorage`; não volta desta rota.
 
-Pode ser chamada mais de uma vez: o resumo sai **uma** vez. A landing mostra o fechamento ("Enviei o resumo no seu WhatsApp") e o botão **Criar minha conta** apontando para `linkCadastro`.
+### 5. `POST /api/demo/evento`
+
+Aceita somente eventos da jornada previamente permitidos. O servidor resolve
+o `demo_id` pelo token; o cliente não envia identidade nem texto da conversa.
+Os eventos atuais cobrem contexto concluído, leitura correta/ajuste, cabimento
+na rotina/ajuste, abertura do fechamento, indicação e assinatura. Contagens no
+Admin usam `demo_id` único para que cliques repetidos não inflem o resultado.
+
+### 6. `POST /api/demo/encerrar`
+
+Primeiro, para ver o resumo sem enviar:
+
+```json
+{ "token": "...", "enviarResumo": false, "motivoSatisfacao": "Saí com algo concreto para testar" }
+```
+
+Depois, somente se a pessoa escolher o WhatsApp:
+
+```json
+{ "token": "...", "enviarResumo": true }
+```
+
+`{ "ok": true, "resumoEnviado": false, "resumo": "...", "linkCadastro": "..." }`
+ou `{ "ok": true, "resumoEnviado": true, "linkCadastro": "..." }`.
+
+Pode ser chamada mais de uma vez: o WhatsApp sai **uma** vez. O link de cadastro
+no WhatsApp usa UTM própria da Demo; a indicação a uma amiga usa outra UTM e
+não inclui o resumo nem a transcrição.
 
 Se vier `motivo: "envio_falhou"` (503), a landing pode chamar de novo depois de alguns segundos.
 
 ## Ajustar a Ayla da demonstração
 
-- **Condução** (tom, caminho, perguntas): documento "Demonstração (landing)" em `/admin/documentos`. Salvar como rascunho, testar em `/admin/demonstracao` e então ativar. Voltar a uma versão anterior é ativar a versão antiga, como no Core.
+- **Condução pública:** o caminho atual usa `responderDemoPublica`, as
+  regras fixas, a voz dos Especialistas e até duas skills selecionadas pelo
+  contexto e pela mensagem. O simulador em `/admin/demonstracao` ainda usa o
+  documento legado e **não é equivalente** ao caminho público; não usá-lo como
+  prova final até essa divergência ser fechada.
 - **Jeito de pensar** (Core): é o mesmo Core da Ayla das famílias. Ajustar o Core muda as duas.
 - **Fronteiras fixas** (no código, `REGRAS_FIXAS_DEMONSTRACAO`): não promete dias grátis, não diz que conhece a criança, não pede documentos e orienta CVV 188, SAMU 192 ou 190 em caso de risco.
 
 ## Dados pessoais
 
-Nome, e-mail, telefone e conversa ficam em `demonstracoes_ayla` e `demonstracao_mensagens`. Só o servidor acessa essas tabelas (RLS sem políticas). O código e o token ficam guardados apenas como hash. O prazo de retenção e a exclusão ainda precisam ser decididos (PEND-259).
+Nome, e-mail, telefone e conversa ficam em `demonstracoes_ayla` e
+`demonstracao_mensagens`. Só o servidor acessa essas tabelas (RLS sem
+políticas). O código e o token ficam guardados apenas como hash. O retrato
+estruturado da criança não é persistido nessas tabelas nesta versão. O prazo
+de retenção e a exclusão de identidade e transcrição ainda precisam ser
+decididos e revisados juridicamente (PEND-259); a existência da Demo em
+produção não resolve essa lacuna.

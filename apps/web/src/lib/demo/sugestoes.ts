@@ -27,13 +27,13 @@ export function lerTurnoDemo(texto: string): { resposta: string; sugestoes: stri
   if (typeof turno?.resposta !== "string" || !turno.resposta.trim()) throw new Error("turno de demonstração inválido");
   const resposta = turno.resposta.trim();
   const sugestoes: string[] = [];
-  if (turno.tipo === "investigacao" && Array.isArray(turno.sugestoes)) {
+  if (Array.isArray(turno.sugestoes)) {
     for (const item of turno.sugestoes) {
       if (typeof item !== "string") continue;
       const opcao = item.trim();
       if (!opcao || opcao.length > 60 || /[\r\n]/.test(opcao)) continue;
       if (!sugestoes.some(s => s.localeCompare(opcao, "pt-BR", { sensitivity: "base" }) === 0)) sugestoes.push(opcao);
-      if (sugestoes.length === 3) break;
+      if (sugestoes.length === 4) break;
     }
   }
   return { resposta, sugestoes: sugestoes.length >= 2 ? sugestoes : [] };
