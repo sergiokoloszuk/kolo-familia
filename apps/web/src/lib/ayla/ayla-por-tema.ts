@@ -475,6 +475,18 @@ export function intencaoParaEspecialista(
 }
 
 /**
+ * Uma escolha estruturada já traz tema e intenção de continuidade definidos
+ * pela interface. Texto livre continua classificado para distinguir crise,
+ * desabafo e desafio sem fazer a família usar palavras mágicas.
+ */
+export function classificadorNecessarioNoTurno(params: {
+  especialista: boolean;
+  turnoEstruturado: boolean;
+}): boolean {
+  return !(params.especialista && params.turnoEstruturado);
+}
+
+/**
  * Camada de voz exclusiva do piloto. O conteúdo continua vindo da skill, das
  * Boas Práticas e do perfil; este bloco muda a forma de conversar.
  */

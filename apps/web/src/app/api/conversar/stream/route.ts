@@ -21,6 +21,7 @@ import { aprenderComTurnoEspecialista } from "@/lib/ayla/aprender-especialista";
  * Persiste a mensagem do assistente quando o stream termina.
  */
 export async function POST(req: NextRequest) {
+  const inicioRota = Date.now();
   try {
     const supabase = await createClient();
     const {
@@ -84,6 +85,8 @@ export async function POST(req: NextRequest) {
     const userInput = ultima.conteudo as string;
     const metadataUltima = ultima.metadata as {
       especialista_situacoes?: { selecionadas?: unknown };
+      especialista_acao?: { tipo?: unknown };
+      especialista_feedback?: unknown;
     } | null;
     const situacoesConfirmadas = Array.isArray(
       metadataUltima?.especialista_situacoes?.selecionadas,
@@ -92,6 +95,14 @@ export async function POST(req: NextRequest) {
           (valor): valor is string => typeof valor === "string" && Boolean(valor.trim()),
         )
       : [];
+    const tipoAcao = metadataUltima?.especialista_acao?.tipo;
+    const turnoEstruturado = Boolean(
+      especialista &&
+        (tipoAcao === "situacoes" ||
+          tipoAcao === "atalho" ||
+          (metadataUltima?.especialista_feedback &&
+            typeof metadataUltima.especialista_feedback === "object")),
+    );
 
     // O Perfil aprende ao longo da conversa, não quando a pessoa resolve
     // apertar um botão de encerramento. `after` mantém a extração fora do
@@ -111,7 +122,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const { system, messages, roteadas, intencao, tema, ctx } = await prepararRespostaStream({
+    const inicioPreparacao = Date.now();
+    const { system, messages, roteadas, intencao, tema, ctx, performance } = await prepararRespostaStream({
       supabase,
       // O MESMO privilégio pontual do billing lá embaixo, pela mesma razão:
       // `api_calls` é auditoria e a sessão da família não a escreve. Tudo o
@@ -122,7 +134,9 @@ export async function POST(req: NextRequest) {
       conversaId,
       userInput,
       especialista,
+      turnoEstruturado,
     });
+    const antesDaPreparacaoMs = inicioPreparacao - inicioRota;
 
     // O PROVIDER É UMA VARIÁVEL DE AMBIENTE, e o modelo vem dele — nunca uma
     // constante escrita aqui. É o que permite a volta atrás sem deploy e o que
@@ -209,6 +223,8 @@ export async function POST(req: NextRequest) {
             // controller já fechado — ignora
           }
 
+          const ateExibicaoMs = Date.now() - inicioRota;
+          const inicioPersistencia = Date.now();
           const { error: persistenciaError } = await supabase.from("mensagens_skill").insert({
             conversa_id: conversaId,
             family_account_id: family.id,
@@ -234,6 +250,14 @@ export async function POST(req: NextRequest) {
               especialista_tema: especialista?.tema ?? null,
               especialista_skill: especialista?.skill ?? null,
               piloto_ayla_por_tema: Boolean(especialista),
+              performance: {
+                versao: 1,
+                antes_preparacao_ms: antesDaPreparacaoMs,
+                ...performance,
+                geracao_ms: r.ms,
+                ate_exibicao_ms: ateExibicaoMs,
+                turno_estruturado: turnoEstruturado,
+              },
             },
             tokens_input: r.tokensIn,
             tokens_output: r.tokensOut,
@@ -241,6 +265,7 @@ export async function POST(req: NextRequest) {
           if (persistenciaError) {
             throw new Error(`Falha ao salvar resposta: ${persistenciaError.message}`);
           }
+          const persistenciaMs = Date.now() - inicioPersistencia;
 
           // BILLING — esta rota é a conversa da web. Provider e modelo saem do
           // RETORNO da chamada, nunca de uma constante local: é o único jeito
@@ -273,6 +298,17 @@ export async function POST(req: NextRequest) {
               origem: "conversa",
               ms: r.ms,
               cache_read: r.cacheRead,
+              especialista_tema: especialista?.tema ?? null,
+              performance: {
+                versao: 1,
+                antes_preparacao_ms: antesDaPreparacaoMs,
+                ...performance,
+                geracao_ms: r.ms,
+                ate_exibicao_ms: ateExibicaoMs,
+                persistencia_ms: persistenciaMs,
+                total_rota_ms: Date.now() - inicioRota,
+                turno_estruturado: turnoEstruturado,
+              },
             },
           });
 

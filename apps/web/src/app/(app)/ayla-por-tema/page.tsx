@@ -2,6 +2,10 @@ import { Bot, Leaf, Sparkles } from "lucide-react";
 import { loadFamilyContext } from "@/lib/auth/require-user";
 import { lerCriancaAtivaId, resolverCriancaAtiva } from "@/lib/crianca-ativa";
 import { TEMAS_AYLA, resolverSkillDoTema } from "@/lib/ayla/ayla-por-tema";
+import {
+  lerPerfilEssencialEspecialistas,
+  retratoDoTema,
+} from "@/lib/ayla/perfil-essencial-especialistas";
 import { AylaPorTemaClient } from "./ayla-por-tema-client";
 
 type ContextoInicial = {
@@ -13,7 +17,7 @@ export default async function AylaPorTemaPage() {
   const { supabase, family } = await loadFamilyContext();
   const familyId = family!.id;
 
-  const [membrosResult, skillsResult, conversasResult] = await Promise.all([
+  const [membrosResult, skillsResult, conversasResult, perfisResult] = await Promise.all([
     supabase
       .from("membros_atipicos")
       .select("id, nome, data_nascimento")
@@ -31,9 +35,18 @@ export default async function AylaPorTemaPage() {
       .eq("encerrada", false)
       .order("created_at", { ascending: false })
       .limit(50),
+    supabase
+      .from("perfil_vivo_membro")
+      .select("membro_atipico_id, sensorial, categorias_extras")
+      .eq("family_account_id", familyId),
   ]);
 
-  if (membrosResult.error || skillsResult.error || conversasResult.error) {
+  if (
+    membrosResult.error ||
+    skillsResult.error ||
+    conversasResult.error ||
+    perfisResult.error
+  ) {
     throw new Error("Não foi possível carregar os especialistas agora.");
   }
   const membros = membrosResult.data;
@@ -41,6 +54,15 @@ export default async function AylaPorTemaPage() {
   const conversas = conversasResult.data;
 
   const ativa = resolverCriancaAtiva(membros ?? [], await lerCriancaAtivaId());
+  const perfilAtivo =
+    ((perfisResult.data ?? []).find(
+      (perfil) => perfil.membro_atipico_id === ativa?.id,
+    ) as Record<string, unknown> | undefined) ?? null;
+  const categoriasExtras =
+    perfilAtivo?.categorias_extras && typeof perfilAtivo.categorias_extras === "object"
+      ? perfilAtivo.categorias_extras
+      : null;
+  const perfilEssencial = lerPerfilEssencialEspecialistas(categoriasExtras);
   const skillsAtivas = (skills ?? []).map((row) => String(row.name));
   const conversaPorTema = new Map<string, string>();
   for (const conversa of conversas ?? []) {
@@ -59,6 +81,7 @@ export default async function AylaPorTemaPage() {
     tema,
     disponivel: Boolean(resolverSkillDoTema(tema, skillsAtivas)),
     conversaId: conversaPorTema.get(tema.key) ?? null,
+    retrato: retratoDoTema(tema.key, perfilAtivo),
   }));
 
   return (
@@ -92,11 +115,16 @@ export default async function AylaPorTemaPage() {
         </div>
         <div className="relative mt-6 flex items-center gap-2 rounded-2xl border border-brand-purple/10 bg-kolo-lilas-bg-2/55 px-4 py-3 text-sm text-muted-foreground">
           <Sparkles className="size-4 shrink-0 text-brand-purple" aria-hidden />
-          O que surgir na conversa só entra no Perfil depois que você revisar e confirmar.
+          A Ayla usa o que já conhece sobre {ativa?.nome ?? "seu filho"} e aprende com o que você confirma nas conversas.
         </div>
       </header>
 
-      <AylaPorTemaClient membroId={ativa?.id ?? null} cards={cards} />
+      <AylaPorTemaClient
+        membroId={ativa?.id ?? null}
+        membroNome={ativa?.nome ?? null}
+        perfilEssencial={perfilEssencial}
+        cards={cards}
+      />
     </div>
   );
 }

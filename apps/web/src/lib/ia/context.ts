@@ -25,6 +25,7 @@ const KOLO_VIVO_FIELDS_MEMBRO_TOPLEVEL = [
 // Chaves dentro de perfil_vivo_membro.categorias_extras (Adendo PRD v1 §6).
 // Skills lêem essas como gavetas espelho. Coletadas pela Ayla via conversa.
 const KOLO_VIVO_FIELDS_MEMBRO_EXTRAS = [
+  "especialistas_essencial",
   "comunicacao",
   "socializacao",
   "imitacao",
@@ -163,6 +164,10 @@ export async function buildContext(
   }
   // Sempre incluir essencial — identidade básica do membro.
   camposMembroAcionados.add("essencial");
+  // Forma de comunicação, compreensão, entrada na interação e interesses são
+  // apoios transversais: qualquer especialista precisa deles para adaptar a
+  // orientação. O bloco só existe depois de confirmado pela família.
+  camposMembroAcionados.add("especialistas_essencial");
 
   const tagsConhecimento = new Set<string>();
   for (const s of skills) {

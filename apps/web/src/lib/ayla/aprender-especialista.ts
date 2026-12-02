@@ -6,6 +6,7 @@ import {
   montarKoloVivoResumo,
 } from "@/lib/kolo-vivo/incorporar";
 import { extrairDoTurno } from "./extrator-sombra";
+import { CAMPO_PERFIL_POR_TEMA } from "./perfil-essencial-especialistas";
 
 type Params = {
   supabase: SupabaseClient;
@@ -16,21 +17,6 @@ type Params = {
   entrada: string;
   tema?: string | null;
   situacoesConfirmadas?: string[];
-};
-
-const CAMPO_PERFIL_POR_TEMA: Record<string, string> = {
-  sensorial: "sensorial",
-  comunicacao: "comunicacao",
-  socializacao: "socializacao",
-  imitacao: "imitacao",
-  motor: "motor",
-  autonomia: "autonomia",
-  aprendizado: "aprendizado",
-  foco: "foco",
-  rotina: "rotina",
-  sono: "sono",
-  alimentacao: "nutricional",
-  emocional: "emocional",
 };
 
 /**

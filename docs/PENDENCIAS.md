@@ -11891,6 +11891,23 @@ STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-0
   completo em `main`, ambiente `production`, com banco saudável. Ainda falta
   a prova humana da sequência da Manu e da incorporação no Perfil; o status
   permanece pendente.
+- **02/12/2026, frente P2 candidata:** a primeira entrada passa a coletar, uma
+  vez por criança, comunicação, compreensão, entrada na interação e interesses;
+  cada etapa confirmada grava imediatamente e a retomada abre na primeira
+  lacuna. Nas visitas seguintes, cada card oferece `Retrato deste tema` para
+  consultar e atualizar o Perfil. A interface inicial mostra seis situações e
+  `Mostrar mais`; o aprofundamento, o progresso e as ações principais receberam
+  o amarelo Kolo. Em performance, cliques estruturados deixam de chamar o
+  classificador de intenção, catálogo e jornada começam juntos e cada resposta
+  registra a decomposição de preparação, contexto, classificador, geração,
+  persistência e tempo até exibir. Texto livre e inspeção de segurança foram
+  preservados. Prova local: 28 testes focais e regressão completa com 4.914
+  aprovações e sete testes ignorados; TypeScript, lint focal sem erros e build
+  Webpack das 112 páginas passaram. O commit funcional `71cb1925` foi publicado
+  em `main`; o health de produção serviu o SHA completo, ambiente `production`,
+  com banco saudável. Smoke autenticado, teste mobile e medida real
+  antes/depois ainda estão pendentes; não declarar ganho global de latência
+  antes dessa amostra.
 - **Critério de conclusão:** evidência autenticada de skill e perfil corretos,
   resposta no formato aprovado, checagem sem repetição, handoff sem sumir e
   incorporação proativa de fato confirmado sem gravar hipótese da Ayla.
