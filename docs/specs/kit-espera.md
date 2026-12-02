@@ -1,6 +1,6 @@
 # Kit de espera
 
-Estado em 02/12/2026: **IMPLEMENTADA · PUBLICAÇÃO AUTORIZADA POR KARINA**.
+Estado em 02/12/2026: **PUBLICADA · AGUARDANDO AVALIAÇÃO DE KARINA NO APP**.
 
 Referência visual: `C:/Users/karin/Downloads/ludico5.html`, SHA-256
 `EE0338A5FEAC8CEE15832F6FA65A36355F7B08DD64ED1C3275877C709AD658E6`.
@@ -43,7 +43,7 @@ ativa e precisa provar que a troca entre irmãos limpa o estado local anterior.
 | P5 · Identidade | PASS por desenho | Consulta restrita ao `family_account_id`; `ConteudoDaCrianca` bloqueia a troca e o cliente é remontado pela chave do membro. Falta a prova visual final. |
 | P6 · Continuidade | NÃO SE APLICA | O Kit é deliberadamente efêmero nesta fatia. Não há artefato para reencontrar; a ausência de persistência é informada antes do uso. |
 | P7 · Falha e medida | PASS por desenho | Não há chamada paga ou escrita. Eventos medem abertura, contexto, atalho e conclusão da história; falha das imagens preserva o texto pelo `alt`, mas a build precisa provar os arquivos. |
-| P8 · Prova e entrega | PASS local · produção pendente | 187 testes do Lúdico e regressão completa com 4.965 aprovações e sete ignorados; TypeScript, lint focal e build das 114 páginas passaram. Comparação desktop e viewport 390 × 844 sem overflow horizontal. Karina dispensou a revisão prévia por urgência e autorizou publicar para avaliar depois; health e smoke ainda precisam comprovar o SHA em produção. |
+| P8 · Prova e entrega | PASS técnico | 187 testes do Lúdico e regressão completa com 4.965 aprovações e sete ignorados; TypeScript, lint focal e build das 114 páginas passaram. Comparação desktop e viewport 390 × 844 sem overflow horizontal. Karina dispensou a revisão prévia por urgência e autorizou publicar para avaliar depois. O health serviu `6a8abd9d` em `production`, com banco saudável; smoke autenticado com Mario comprovou os quatro apoios e o retorno do Timer. Falta somente a avaliação posterior de Karina. |
 
 ## Estados
 

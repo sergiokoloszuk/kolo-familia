@@ -1789,8 +1789,13 @@ Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
   4.965 aprovações e sete ignorados; TypeScript, lint focal e build Next
   16.2.5/Webpack com 114 páginas passaram. A captura em 390 × 844 mediu
   `scrollWidth=390`, sem overflow horizontal. Por urgência, Karina autorizou
-  publicar antes de avaliar visualmente. **Não baixar:** faltam health no SHA,
-  smoke autenticado e o aceite posterior de Karina no app.
+  publicar antes de avaliar visualmente. O commit funcional `a3aa2922` foi
+  integrado à `main` em `6a8abd9d`; o health serviu esse SHA em
+  `production`, com `ok=true` e banco saudável. Smoke autenticado com Mario
+  confirmou os quatro contextos, a brincadeira com nova cor, os cartões e o
+  limite de CAA, a segunda página da história com ilustração e o Timer com
+  lagarta e cinco minutos, além do retorno ao Kit. **Não baixar:** falta o
+  aceite posterior de Karina no app.
 - **“Primeiro e depois” aprovado, publicado e aprovado por Karina no app
   (02/12/2026).** O commit funcional `1bc18665`, integrado à `main` em
   `e3a338ec`, entrega a rota canônica `/ludico/primeiro-depois` e a nova entrada
