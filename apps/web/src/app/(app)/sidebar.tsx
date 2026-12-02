@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   BarChart3,
+  Bot,
   ChevronRight,
   CreditCard,
   HelpCircle,
@@ -31,7 +32,7 @@ type NavItem = {
 };
 
 /**
- * Menu familiar: Home · Perfil · Plano · Evolução · Lúdico.
+ * Menu familiar: Home · Perfil · Ayla por tema · Plano · Evolução · Lúdico.
  * Diário e planos anteriores ficam dentro do Plano; rotas preservadas.
  *
  * Configurações e Assinatura saem do menu principal — viram links
@@ -44,6 +45,7 @@ type NavItem = {
 const NAV_ITEMS: NavItem[] = [
   { href: "/painel", label: "Home", icon: Home },
   { href: "/kolo-vivo", label: "Perfil", icon: Leaf },
+  { href: "/ayla-por-tema", label: "Ayla por tema", icon: Bot },
   { href: "/planos/desenvolvimento", label: "Plano", icon: Sparkles },
   { href: "/evolucao", label: "Evolução", icon: TrendingUp },
   { href: "/ludico", label: "Lúdico", icon: Shapes },
@@ -140,7 +142,7 @@ export function Sidebar({
         </Link>
       ) : null}
 
-      {/* Navegação plana — 5 itens. Item ativo segue o protótipo §nav-item.active:
+      {/* Navegação plana — 6 itens. Item ativo segue o protótipo §nav-item.active:
           bg lilás claro + texto roxo escuro + traço amarelo lateral 3px (não bg
           sólido roxo). Ícones com stroke 1.5 pra menos peso visual. */}
       <nav className="flex flex-1 flex-col gap-1" aria-label="Navegação principal">

@@ -25,6 +25,7 @@ import {
   type ValidationResult,
 } from "./validators";
 import { validateWithAI } from "./validator-ai";
+import { PROMPT_PILOTO_AYLA_POR_TEMA } from "@/lib/ayla/ayla-por-tema";
 
 export type EngineResponse = {
   texto: string;
@@ -92,13 +93,31 @@ export async function prepararRespostaStream(params: {
   membroAtipicoId: string | null;
   conversaId: string;
   userInput: string;
+  especialista?: { skill: string; tema: string } | null;
 }) {
-  const { supabase, telemetria, familyId, membroAtipicoId, conversaId, userInput } = params;
+  const {
+    supabase,
+    telemetria,
+    familyId,
+    membroAtipicoId,
+    conversaId,
+    userInput,
+    especialista = null,
+  } = params;
 
   const skills = await loadActiveSkills(supabase);
   if (skills.length === 0) {
     throw new Error("Nenhuma skill ativa cadastrada.");
   }
+  const skillEspecialista = especialista
+    ? skills.find((skill) => skill.name === especialista.skill)
+    : null;
+  if (especialista && !skillEspecialista) {
+    throw new Error(`A skill ${especialista.skill} não está ativa.`);
+  }
+  const roteamento: Promise<RoutedSkill[]> = skillEspecialista
+    ? Promise.resolve([{ skill: skillEspecialista, score: 100, matchedKeywords: [] }])
+    : routeSkillsAI(userInput, skills);
   // O CLASSIFICADOR PRECISA DA CONVERSA. Até 06/08/2026 ele era chamado só com
   // o texto do turno — `classificarIntencao({supabase, familyId, texto})` e mais
   // nada. O parâmetro `historico` existia e nenhum caller o preenchia, então no
@@ -112,7 +131,7 @@ export async function prepararRespostaStream(params: {
   // app seguia dizendo "o teste grátis é de 7 dias" depois que o teste acabou
   // para quem chega. Mesma decisão do WhatsApp; erro de leitura = o fato de hoje.
   const [roteadas, anterior, semTrial] = await Promise.all([
-    routeSkillsAI(userInput, skills),
+    roteamento,
     carregarTurnosAnteriores(supabase, conversaId, userInput),
     jornadaSemTrial(supabase),
   ]);
@@ -147,18 +166,32 @@ export async function prepararRespostaStream(params: {
     }
   }
 
-  const { system, messages } = assemblePrompt({
+  const temaDoTurno = especialista?.tema ?? turno.tema;
+  const { system: systemBase, messages } = assemblePrompt({
     skills: roteadas.map((r) => r.skill),
     ctx,
     userInput,
     modo: { kind: "conversa" },
     intencao: turno.intencao,
-    tema: turno.tema,
+    tema: temaDoTurno,
     aceite: turno.aceite,
     fatosComerciais: semTrial ? FATOS_COMERCIAIS_SEM_TRIAL : FATOS_COMERCIAIS,
   });
+  const system = especialista
+    ? [
+        ...systemBase,
+        { type: "text" as const, text: PROMPT_PILOTO_AYLA_POR_TEMA },
+      ]
+    : systemBase;
 
-  return { system, messages, roteadas, intencao: turno.intencao, tema: turno.tema, ctx };
+  return {
+    system,
+    messages,
+    roteadas,
+    intencao: turno.intencao,
+    tema: temaDoTurno,
+    ctx,
+  };
 }
 
 /**

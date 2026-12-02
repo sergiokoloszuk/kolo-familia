@@ -11,6 +11,7 @@ import { logarUsoApi } from "@/lib/billing/logar";
 import { logEvent } from "@/lib/log";
 import { requireActiveWrite } from "@/lib/auth/require-active-write";
 import { resolveFamily } from "@/lib/auth/current-family";
+import { temaAylaPorKey } from "@/lib/ayla/ayla-por-tema";
 
 /**
  * Resposta da Kolo em STREAMING (texto token a token).
@@ -34,13 +35,31 @@ export async function POST(req: NextRequest) {
       return new Response("conversaId inválido", { status: 400 });
     }
 
-    const { data: conversa } = await supabase
+    const { data: conversa, error: conversaError } = await supabase
       .from("conversas")
-      .select("id, membro_atipico_id")
+      .select("id, membro_atipico_id, contexto_inicial")
       .eq("id", conversaId)
       .eq("family_account_id", family.id)
       .maybeSingle();
+    if (conversaError) return new Response("Erro ao carregar conversa", { status: 500 });
     if (!conversa) return new Response("Conversa não encontrada", { status: 404 });
+
+    const contexto = conversa.contexto_inicial as {
+      origem?: string;
+      tema?: string;
+      skill?: string;
+    } | null;
+    const temaEspecialista = contexto?.tema ? temaAylaPorKey(contexto.tema) : null;
+    const especialista =
+      contexto?.origem === "ayla_por_tema" &&
+      temaEspecialista &&
+      contexto.skill &&
+      temaEspecialista.skillAliases.includes(contexto.skill)
+        ? { skill: contexto.skill, tema: temaEspecialista.key }
+        : null;
+    if (contexto?.origem === "ayla_por_tema" && !especialista) {
+      return new Response("Especialista temático inválido", { status: 409 });
+    }
 
     try {
       await requireActiveWrite(family.id);
@@ -49,11 +68,12 @@ export async function POST(req: NextRequest) {
     }
 
     // Responde a última mensagem do usuário.
-    const { data: msgs } = await supabase
+    const { data: msgs, error: mensagensError } = await supabase
       .from("mensagens_skill")
       .select("papel, conteudo, created_at")
       .eq("conversa_id", conversaId)
       .order("created_at", { ascending: true });
+    if (mensagensError) return new Response("Erro ao carregar mensagens", { status: 500 });
     const all = msgs ?? [];
     const ultima = all[all.length - 1];
     if (!ultima || ultima.papel !== "user") {
@@ -71,6 +91,7 @@ export async function POST(req: NextRequest) {
       membroAtipicoId: conversa.membro_atipico_id as string | null,
       conversaId,
       userInput,
+      especialista,
     });
 
     // O PROVIDER É UMA VARIÁVEL DE AMBIENTE, e o modelo vem dele — nunca uma
@@ -158,7 +179,7 @@ export async function POST(req: NextRequest) {
             // controller já fechado — ignora
           }
 
-          await supabase.from("mensagens_skill").insert({
+          const { error: persistenciaError } = await supabase.from("mensagens_skill").insert({
             conversa_id: conversaId,
             family_account_id: family.id,
             papel: "assistant",
@@ -180,10 +201,16 @@ export async function POST(req: NextRequest) {
               // escreveu o quê — e a avaliação da troca fica sem chão.
               provider: r.provider,
               model: r.model,
+              especialista_tema: especialista?.tema ?? null,
+              especialista_skill: especialista?.skill ?? null,
+              piloto_ayla_por_tema: Boolean(especialista),
             },
             tokens_input: r.tokensIn,
             tokens_output: r.tokensOut,
           });
+          if (persistenciaError) {
+            throw new Error(`Falha ao salvar resposta: ${persistenciaError.message}`);
+          }
 
           // BILLING — esta rota é a conversa da web. Provider e modelo saem do
           // RETORNO da chamada, nunca de uma constante local: é o único jeito
