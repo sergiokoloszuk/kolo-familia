@@ -11899,6 +11899,22 @@ landing pública envia a escolha diretamente. O caminho público com OTP não fo
 reexecutado: não se consumiu número de QA nem se disparou mensagem. O aceite em
 celular real, o envio opcional do resumo e o fechamento continuam pendentes.
 
+**02/12/2026 — auditoria da jornada pública completa:** a landing foi aberta
+em produção e exibiu entrada, consentimento, promessa de uma única Demo,
+confirmação por código e escolha explícita do resumo. O Admin mostrava duas
+demonstrações confirmadas, uma encerrada, um resumo marcado como enviado e um
+clique para assinar; isso comprova uso real do funil, mas não entrega no
+aparelho. A implementação marca `resumo_enviado_em` quando a Z-API aceita a
+chamada, sem recibo de entrega ou leitura, portanto o indicador “Receberam no
+WhatsApp” está mais forte que a evidência disponível. A auditoria encontrou
+também que o resumo exibido por `enviarResumo=false` não é persistido: ao
+escolher o WhatsApp, `enviarResumo=true` chama o modelo novamente e pode enviar
+um texto diferente do que a pessoa viu. A indicação usa somente a home com
+UTM e não leva transcrição; copiar link possui tratamento de falha, mas ainda
+não teve uso humano registrado no Admin. Regressão dirigida atual: **6 arquivos
+e 50 testes passaram**. O teste público de segunda tentativa, o recebimento
+real do resumo no aparelho e a cópia do link em celular seguem sem prova.
+
 **02/12/2026 — próxima missão planejada:** a evolução para uma Demo que parte
 de contexto zero, preserva a voz dos Especialistas, integra questões que
 misturam temas, mede utilidade/cabimento e convida ao pagamento só depois de
