@@ -1775,6 +1775,27 @@ conflito. Esta ficha é o registro de estado; o laudo é a prova.
 Categoria: Produto · Prioridade: **P2** · Estado: **AGUARDANDO VALIDAÇÃO**
 Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
 
+- **“Primeiro e depois” aprovado, publicado e aguardando a prova humana de
+  Karina (02/12/2026).** O commit funcional `1bc18665`, integrado à `main` em
+  `e3a338ec`, entrega a rota canônica `/ludico/primeiro-depois` e a nova entrada
+  no Lúdico sem remover as atividades existentes. A tela segue o visual
+  aprovado de `ludico5.html`, usa a criança ativa, permite trocar os dois
+  cartões, concluir o primeiro (`Depois` vira `Agora`), recomeçar, imprimir e
+  abrir o Timer já preenchido com a atividade seguinte. As escolhas são locais
+  e a própria tela avisa que não ficam salvas ao sair; nenhuma migração foi
+  aplicada. Prova local: 6/6 testes focais, regressão correta a partir de
+  `apps/web` com 4.946 aprovações e sete testes ignorados, TypeScript e build
+  Next 16.2.5/Webpack com 113 páginas aprovados; o lint focal passou nos
+  arquivos da frente, preservando um erro preexistente de hook no Timer fora
+  das duas linhas alteradas. Em produção, o health serviu o descendente
+  `21f76d50` em `main`, ambiente `production`, com banco saudável. Smoke
+  autenticado com Mario confirmou a entrada no hub, a rota, troca
+  Banho→Dormir, Feito→Agora, Recomeçar e o link do Timer com
+  `depois=dormir`; viewport 390 × 844 ficou com `scrollWidth=390`, sem
+  overflow horizontal. A impressão foi coberta por teste automatizado, sem
+  abrir o diálogo do navegador na conta real. **Não baixar:** falta Karina
+  testar e aprovar no app; a frente só passa para a próxima tela depois desse
+  aceite.
 - **Candidata visual aprovada e implementada em 02/12/2026.** A fonte aprovada
   foi `ludico5.html`, SHA-256
   `EE0338A5FEAC8CEE15832F6FA65A36355F7B08DD64ED1C3275877C709AD658E6`;
