@@ -528,7 +528,7 @@ prompt atual para “ganhar tempo”.
 
 | Gate | Estado inicial | Evidência necessária |
 |---|---|---|
-| P · Continuidade e memória | EM EXECUÇÃO | regressão da Manu + Perfil seguro |
+| P · Continuidade e memória | EM PRODUÇÃO · TESTE HUMANO PENDENTE | regressão da Manu + Perfil seguro |
 | 0 · Fronteira e donos | BLOQUEADO | donos + base + rollback |
 | 1 · Baseline | BLOQUEADO | n≥30 + linha do tempo P50/P95 |
 | 2 · Corpus | BLOQUEADO | 48 casos aprovados |

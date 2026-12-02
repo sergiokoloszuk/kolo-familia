@@ -11875,7 +11875,7 @@ STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-0
   [missão com 11 gates](MISSAO-ESPECIALISTAS-QUALIDADE-FEEDBACK-LATENCIA-2026-12-02.md).
   A Demo fica bloqueada até os Gates 0–9 passarem e Produto liberar o Gate 10.
   Em 02/12 Produto aprovou executar antes deles a frente prioritária P.
-- **02/12/2026, frente P candidata local:** a conversa de Aprendizado sobre
+- **02/12/2026, frente P publicada:** a conversa de Aprendizado sobre
   Manu comprovou repetição depois das checagens positivas, desaparecimento
   temporário da resposta no handoff e pouco destaque das próximas portas. A
   candidata passa a registrar checagens em metadata sem chamar a IA quando a
@@ -11886,8 +11886,11 @@ STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-0
   leitura da Ayla ficam fora. Situações marcadas nos chips entram diretamente
   no domínio do tema, sem depender do modelo; a prioridade só orienta a
   conversa. Testes focais: 18 aprovados; typecheck, lint focal
-  e build Webpack com os placeholders do CI passaram. Ainda não há SHA nem
-  prova atual em produção; o status permanece pendente.
+  e build Webpack com os placeholders do CI passaram. O commit `2b112387`
+  recebeu Vercel `success`; `app.kolofamilia.com.br/api/health` serviu o SHA
+  completo em `main`, ambiente `production`, com banco saudável. Ainda falta
+  a prova humana da sequência da Manu e da incorporação no Perfil; o status
+  permanece pendente.
 - **Critério de conclusão:** evidência autenticada de skill e perfil corretos,
   resposta no formato aprovado, checagem sem repetição, handoff sem sumir e
   incorporação proativa de fato confirmado sem gravar hipótese da Ayla.
