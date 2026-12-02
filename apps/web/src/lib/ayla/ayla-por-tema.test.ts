@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import {
   PROMPT_PILOTO_AYLA_POR_TEMA,
   TEMAS_AYLA,
+  checagemEspecialista,
   extrairOpcoesAyla,
   intencaoParaEspecialista,
   resolverSkillDoTema,
+  situacoesComunsDoTema,
   temaAylaPorKey,
 } from "./ayla-por-tema";
 
@@ -66,5 +68,31 @@ describe("Ayla por tema", () => {
     expect(intencaoParaEspecialista("duvida")).toBe("desafio");
     expect(intencaoParaEspecialista("crise")).toBe("crise");
     expect(intencaoParaEspecialista("desabafo")).toBe("desabafo");
+  });
+
+  it("oferece situações curtas para todos os temas e adapta parte delas à idade", () => {
+    for (const tema of TEMAS_AYLA) {
+      const situacoes = situacoesComunsDoTema(tema.key, 7);
+      expect(situacoes.length, tema.key).toBeGreaterThanOrEqual(6);
+      expect(situacoes.length, tema.key).toBeLessThanOrEqual(8);
+      expect(new Set(situacoes).size, tema.key).toBe(situacoes.length);
+    }
+
+    expect(situacoesComunsDoTema("comunicacao", 4)).toContain(
+      "Usa gestos, sons ou poucas palavras para pedir",
+    );
+    expect(situacoesComunsDoTema("comunicacao", 8)).toContain(
+      "Tem dificuldade para contar o que aconteceu",
+    );
+    expect(situacoesComunsDoTema("comunicacao", 14)).toContain(
+      "É difícil falar sobre sentimentos e necessidades",
+    );
+  });
+
+  it("faz só duas checagens leves antes de deixar a conversa seguir", () => {
+    expect(checagemEspecialista(0)).toBeNull();
+    expect(checagemEspecialista(1)?.pergunta).toMatch(/fez sentido/i);
+    expect(checagemEspecialista(2)?.pergunta).toMatch(/cabe na rotina/i);
+    expect(checagemEspecialista(3)).toBeNull();
   });
 });

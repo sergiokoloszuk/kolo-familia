@@ -275,7 +275,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-261](#pend-261) | Duas migrações de branches diferentes disputam o número 0098 | P1 | BLOQUEADO |
 | [PEND-262](#pend-262) | A branch de Admin importa Atribuição em arquivos que não estão no destino certo | P1 | ARQUIVOS NO DESTINO · PREVIEW AINDA SEM PROVA |
 | [PEND-263](#pend-263) | Preview da Vercel falha em commits fora de main e o log não foi lido | P1 | PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE |
-| [PEND-264](#pend-264) | Validar em uso real a Ayla por tema e o registro revisado no Perfil | — | EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE. - |
+| [PEND-264](#pend-264) | Validar em uso real a Ayla por tema e o registro revisado no Perfil | P1 | EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE |
 | [PEND-265](#pend-265) | Teste do menu familiar ainda exige cinco portas depois da inclusão da Ayla por tema | P2 · | PENDENTE. - |
 <!-- PENDENCIAS-INDEX:END -->
 
@@ -11808,7 +11808,9 @@ STATUS: **PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE** · Aberta em: 2
 
 **Validar em uso real a Ayla por tema e o registro revisado no Perfil**
 
-- **Status:** EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE.
+Bloco: **B · Ayla** · Prioridade: **P1**
+STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-01
+
 - **Publicado:** commit `98c4501a`, Vercel `success` em 01/12/2026; a rota
   `/ayla-por-tema` respondeu HTTP 200 em produção.
 - **O que já foi provado:** build Next.js com `--webpack` passou; typecheck
@@ -11820,6 +11822,16 @@ STATUS: **PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE** · Aberta em: 2
   e confirmar que a conversa não cruza entre crianças, e revisar/confirmar uma
   descoberta no fluxo existente de “Guardar no Kolo Vivo”. Não usar família
   real nem concluir só porque a resposta textual parece correta.
+- **02/12/2026, ampliação publicada:** o commit `6b18e4a6` acrescentou
+  situações comuns por tema e faixa etária com seleção múltipla e prioridade,
+  duas checagens leves (“fez sentido?” e “cabe na rotina?”) e microfone com
+  transcrição revisável antes do envio. O áudio não é persistido. O catálogo
+  tem 8 testes passando; typecheck, lint dos arquivos alterados e build Next
+  com os placeholders do CI passaram. A Vercel marcou o deploy como `success`
+  em 02/12/2026 e os healths de `app.kolofamilia.com.br` e do domínio Vercel
+  serviram esse SHA em `main`, com banco e OpenAI disponíveis. Ainda falta a
+  prova humana autenticada da seleção, das checagens e da permissão/transcrição
+  do microfone em navegador real; por isso o status continua pendente.
 - **Critério de conclusão:** evidência autenticada de skill correta, perfil
   correto, resposta no formato aprovado e gravação somente após revisão.
 

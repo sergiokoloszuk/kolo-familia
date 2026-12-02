@@ -6,7 +6,13 @@ import { RespostaMarkdown, limparRespostaKolo } from "@/components/resposta-mark
 import { ofereceuPlano } from "@/lib/ia/marcadores";
 import { pedeUmPlano } from "@/lib/ia/pedido-plano";
 import { RespostaStreamer } from "./resposta-streamer";
-import { extrairOpcoesAyla, temaAylaPorKey } from "@/lib/ayla/ayla-por-tema";
+import {
+  checagemEspecialista,
+  extrairOpcoesAyla,
+  situacoesComunsDoTema,
+  temaAylaPorKey,
+} from "@/lib/ayla/ayla-por-tema";
+import { idadeAnos } from "@/lib/idade";
 
 // "Montar plano completo" roda uma chamada longa do Sonnet (server action
 // criarPlanoDaConversa) nesta rota. Sem isso, a função do Vercel estourava o
@@ -29,7 +35,7 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
   const { data: conversa } = await supabase
     .from("conversas")
     .select(
-      "id, titulo, created_at, encerrada, membro_atipico_id, contexto_inicial, membros_atipicos(nome)",
+      "id, titulo, created_at, encerrada, membro_atipico_id, contexto_inicial, membros_atipicos(nome, data_nascimento)",
     )
     .eq("id", id)
     .eq("family_account_id", familyId)
@@ -61,14 +67,15 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
     pedeUmPlano(ultimaMensagemMae?.conteudo as string | undefined);
 
   const membrosRel = conversa.membros_atipicos as
-    | { nome: string }
-    | { nome: string }[]
+    | { nome: string; data_nascimento: string | null }
+    | { nome: string; data_nascimento: string | null }[]
     | null;
-  const membroNome = membrosRel
+  const membro = membrosRel
     ? Array.isArray(membrosRel)
-      ? membrosRel[0]?.nome
-      : membrosRel.nome
+      ? membrosRel[0]
+      : membrosRel
     : null;
+  const membroNome = membro?.nome ?? null;
   const contexto = conversa.contexto_inicial as {
     origem?: string;
     tema?: string;
@@ -81,6 +88,18 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
     especialista && ultimaResposta?.conteudo
       ? extrairOpcoesAyla(String(ultimaResposta.conteudo))
       : [];
+  const turnosDaFamilia = msgs.filter((m) => m.papel === "user").length;
+  const situacoesIniciais =
+    especialista && !temMensagemUsuario
+      ? situacoesComunsDoTema(
+          especialista.key,
+          idadeAnos(membro?.data_nascimento ?? null),
+        )
+      : [];
+  const checagem =
+    especialista && ultimaResposta && !precisaResposta
+      ? checagemEspecialista(turnosDaFamilia)
+      : null;
 
   return (
     <div className={especialista ? "mx-auto w-full max-w-4xl overflow-hidden rounded-[32px] bg-kolo-lilas-bg-2 shadow-xl" : "flex flex-col gap-10"}>
@@ -145,6 +164,8 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
         assistantLabel={especialista ? "Ayla" : "Kolo"}
         atalhos={especialista && !temMensagemUsuario ? especialista.atalhos : []}
         opcoesResposta={opcoesResposta}
+        situacoesIniciais={situacoesIniciais}
+        checagem={checagem}
         especialistaVisual={Boolean(especialista)}
       />
       </div>
