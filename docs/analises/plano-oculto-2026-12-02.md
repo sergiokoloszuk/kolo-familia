@@ -44,6 +44,17 @@ preserva a possibilidade de reativação sem deixar a funcionalidade pública.
   páginas estáticas;
 - prova de produção ainda pendente.
 
+## Smoke intermediário de produção
+
+O SHA `5d2875ba` foi publicado e confirmado pelo health com banco saudável. Em
+sessão autenticada, o menu exibiu Home, Perfil, Ayla por tema, Evolução e
+Lúdico; `/planos` redirecionou para `/painel`. A mesma inspeção encontrou duas
+referências textuais e alguns atalhos antigos para Estratégias, que agora é
+alias do Plano fechado. A candidata seguinte remove essas menções e leva os
+atalhos válidos para `/ayla-por-tema`. Após a correção, 122/122 controles
+focados, TypeScript e lint direcionado passaram. A prova final depende do novo
+SHA em produção.
+
 ## Reativação
 
 Antes de mudar a flag para `true`, revisar PEND-217 e decidir documentadamente o

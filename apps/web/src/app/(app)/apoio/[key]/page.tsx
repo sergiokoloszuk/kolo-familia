@@ -30,7 +30,7 @@ export default async function ApoioTipoPage(props: PageProps<"/apoio/[key]">) {
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
         <Link
-          href="/estrategias"
+          href="/ayla-por-tema"
           className="flex w-fit items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
         >
           <ChevronLeft aria-hidden="true" className="size-3" />

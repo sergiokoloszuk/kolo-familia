@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 
 /**
  * Marca que o balão "Os primeiros passos" foi visto. Chamado quando a
- * usuária fecha o balão ou clica num dos 2 destinos (Kolo Vivo / Estratégias).
+ * usuária fecha o balão ou clica num dos 2 destinos (Kolo Vivo / Ayla por tema).
  * Não bloqueia: se falhar, o pior caso é o balão reaparecer.
  */
 export async function marcarBalaoPrimeirosPassosVisto(): Promise<void> {

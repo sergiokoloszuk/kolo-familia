@@ -7,7 +7,7 @@ import { marcarBalaoPrimeirosPassosVisto } from "./balao-actions";
 
 /**
  * Balão one-shot que aparece no primeiro acesso ao painel. Convida pra
- * Kolo Vivo (alimentar informações) ou Estratégias (procurar orientação).
+ * Kolo Vivo (alimentar informações) ou Ayla por tema (procurar orientação).
  * Após fechar ou clicar num dos destinos, marca visto e some pra sempre.
  */
 export function BalaoPrimeirosPassos() {
@@ -82,7 +82,7 @@ export function BalaoPrimeirosPassos() {
           </Link>
 
           <Link
-            href="/estrategias"
+            href="/ayla-por-tema"
             onClick={() => marcar()}
             className="group flex items-start gap-3 rounded-2xl border border-kolo-linha bg-white px-4 py-4 transition-all hover:-translate-y-0.5 hover:border-brand-purple/40 hover:shadow-sm"
           >

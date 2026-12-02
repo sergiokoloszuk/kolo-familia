@@ -44,7 +44,7 @@ export function PlayerGuia({ titulo, src }: { titulo: string; src?: string }) {
  */
 export function CardVideoGuia({
   titulo = "Conheça tudo o que você pode fazer na Kolo",
-  descricao = "Em poucos minutos: como conversar com a Ayla, criar planos, rotinas e histórias, registrar o dia e acompanhar a evolução.",
+  descricao = "Em poucos minutos: como conversar com a Ayla, criar rotinas e histórias, registrar o dia e acompanhar a evolução.",
   rotulo = "Assistir ao vídeo",
   evento = "home_video_aberto",
 }: {

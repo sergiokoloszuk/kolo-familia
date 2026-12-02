@@ -1791,6 +1791,11 @@ Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
   `docs/analises/rotina-visual-ludico5-2026-12-02.md`. **Não baixar ainda:**
   publicação, health no SHA e teste humano autenticado continuam pendentes.
   Nenhuma migração foi aplicada.
+- **Smoke autenticado em produção em 02/12/2026.** O health serviu
+  `5d2875ba` em `main`, com banco saudável. A rota `/ludico/rotinas` abriu a
+  entrada aprovada para Mario, com modelos, progresso e 17 rotinas guardadas;
+  o menu já não expôs Plano. Isso prova abertura e leitura autenticadas, não o
+  fluxo humano de criar/gerar/usar. Karina fará essa prova no app.
 - **Preparação isolada do PR #175 em 30/11/2026, sem aplicar a 0102.**
   Branch `cursor/ludico-rotina-kit-974c`; recebida em `a704dd87`, atualizada
   com a integração `b1007e57` no merge local `be6101b8`. O HTML original
@@ -10932,6 +10937,15 @@ erros de lint já existentes no menu/tour não foram ampliados. Relatório:
 4.930 aprovações e sete testes ignorados, sem falhas. **Não considerar
 publicado ainda.** O build final Next 16.2.5 com webpack compilou, tipou e
 gerou 112 páginas estáticas.
+
+**SMOKE AUTENTICADO EM PRODUÇÃO, 02/12/2026.** O SHA `5d2875ba` ficou Ready e
+o health o confirmou com banco saudável. O menu autenticado mostrou as cinco
+portas sem Plano, e abrir `/planos` redirecionou para `/painel` antes de exibir
+o artefato. O smoke encontrou texto e atalhos antigos (“criar planos” e
+“Estratégias”) ainda visíveis na Home/Ajuda/Kolo Vivo; a candidata seguinte os
+substitui por Ayla por tema e passou 122/122 controles focados, TypeScript e
+lint direcionado. **Ainda falta republicar e repetir o smoke; não baixar por
+esta prova intermediária.**
 
 **EVIDÊNCIA LOCAL (2026-09-25).** Os testes focados passaram (`99/99`), o
 typecheck passou e o build de produção concluiu as `106` rotas. A regressão

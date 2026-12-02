@@ -32,7 +32,7 @@ export function desafiosDoOnboarding(extras: unknown): DesafioMarcado[] {
 /**
  * Primeiro passo da Home de boas-vindas: propõe começar pelo que já pesa. Se a
  * mãe marcou desafios no cadastro, mostra-os como caminhos; se não, convida a
- * contar o que está difícil agora. Sempre leva às Estratégias.
+ * contar o que está difícil agora. Sempre leva à Ayla por tema.
  */
 export function PrimeiroPasso({
   nomeCA,
@@ -77,7 +77,7 @@ export function PrimeiroPasso({
             {desafios.map((d) => (
               <Link
                 key={d.key}
-                href="/estrategias"
+                href="/ayla-por-tema"
                 className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/[0.07] px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-brand-yellow hover:bg-brand-yellow hover:text-brand-purple-dark"
               >
                 <span aria-hidden>{d.emoji}</span>
@@ -89,7 +89,7 @@ export function PrimeiroPasso({
 
         <div className="mt-6 flex flex-wrap items-center gap-4">
           <Link
-            href="/estrategias"
+            href="/ayla-por-tema"
             className="inline-flex items-center gap-1.5 rounded-full bg-brand-yellow px-5 py-3 text-sm font-bold text-brand-purple-dark transition-transform hover:scale-[1.02]"
           >
             {temDesafios ? "Trabalhar isso agora" : "Contar um desafio"}

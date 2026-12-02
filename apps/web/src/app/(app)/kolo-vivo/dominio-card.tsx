@@ -325,10 +325,10 @@ export function DominioCard({
         </p>
       )}
 
-      {/* Atalho pra Estratégias com o tema já no contexto. */}
+      {/* Atalho pra Ayla por tema. */}
       {!editing && (
         <Link
-          href={`/estrategias?membro=${membroId}&tema=${encodeURIComponent(dominio.label)}`}
+          href={`/ayla-por-tema?membro=${membroId}&tema=${encodeURIComponent(dominio.label)}`}
           className="mt-3 inline-flex items-center gap-1.5 self-start text-xs font-semibold text-brand-purple underline-offset-4 transition-colors hover:underline"
         >
           <Lightbulb className="size-3.5" aria-hidden /> Quero uma dica sobre isto

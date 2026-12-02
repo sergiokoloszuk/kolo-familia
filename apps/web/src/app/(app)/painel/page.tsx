@@ -491,7 +491,7 @@ export default async function PainelPage({
       tipo: "estrategia" as const,
       texto: (c.titulo as string | null)?.trim()
         ? `Conversaram sobre "${(c.titulo as string).trim()}"`
-        : "Conversa nas Estratégias",
+        : "Conversa com a Ayla",
       quemEstava: null as string | null,
     })),
     ...datasTranquilas.map((d) => ({
@@ -656,8 +656,8 @@ export default async function PainelPage({
               { label: "Conquistas", tone: "social" },
               { label: "O que ajudou", tone: "rotina" },
             ],
-            ctaLabel: "Ver estratégias",
-            ctaHref: "/estrategias?tab=biblioteca",
+            ctaLabel: "Abrir a Ayla",
+            ctaHref: "/ayla-por-tema",
           }
         : totalDesafios > totalConquistas
           ? {
@@ -676,8 +676,8 @@ export default async function PainelPage({
                 { label: "Acolhimento", tone: "emocao" },
                 { label: "Cuidado", tone: "sensorial" },
               ],
-              ctaLabel: "Ver estratégias",
-              ctaHref: "/estrategias",
+              ctaLabel: "Abrir a Ayla",
+              ctaHref: "/ayla-por-tema",
             }
           : {
               manchete: "Cada semana tem de tudo",
@@ -694,8 +694,8 @@ export default async function PainelPage({
                 { label: "Equilíbrio", tone: "rotina" },
                 { label: "Dia a dia", tone: "foco" },
               ],
-              ctaLabel: "Ver estratégias",
-              ctaHref: "/estrategias",
+              ctaLabel: "Abrir a Ayla",
+              ctaHref: "/ayla-por-tema",
             };
 
 
@@ -728,8 +728,8 @@ export default async function PainelPage({
       label: "Última conversa",
       value: ultimaConversaTitulo ? `“${ultimaConversaTitulo}”` : "Nenhuma ainda",
       sub: ultimaConversaAt
-        ? `nas Estratégias · ${diasAtrasLabel(ultimaConversaAt, hoje)}`
-        : "conte um desafio nas Estratégias",
+        ? `com a Ayla · ${diasAtrasLabel(ultimaConversaAt, hoje)}`
+        : "escolha um tema e converse com a Ayla",
     },
   ];
 

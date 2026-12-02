@@ -62,3 +62,11 @@ em produção, o endpoint de health devolver o SHA publicado e Karina concluir n
 app, com sua própria família, ao menos: criar, aguardar cartões, abrir “Usar
 agora”, concluir/recomeçar e reabrir a rotina. O teste humano é a próxima prova,
 não algo presumido pelo build.
+
+## Produção
+
+O health de 02/12/2026 confirmou o SHA `5d2875ba` em `main`, banco saudável e
+ambiente production. Em sessão autenticada, `/ludico/rotinas` abriu a entrada
+aprovada para a criança ativa, mostrou os cinco caminhos de criação e as
+rotinas guardadas. Não foi criada rotina de teste nem alterado dado da família.
+Falta a prova humana de Karina descrita acima.

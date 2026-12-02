@@ -30,4 +30,18 @@ describe("Plano oculto para famílias", () => {
       expect(src(arquivo)).not.toContain("<EntradaPlano");
     }
   });
+
+  it("não deixa atalhos ativos apontarem para a rota antiga do Plano", () => {
+    for (const arquivo of [
+      "../app/(app)/painel/primeiro-passo.tsx",
+      "../app/(app)/painel/balao-primeiros-passos.tsx",
+      "../app/(app)/painel/page.tsx",
+      "../app/(app)/apoio/[key]/page.tsx",
+      "../app/(app)/kolo-vivo/dominio-card.tsx",
+      "../app/(app)/ajuda/actions.ts",
+    ]) {
+      expect(src(arquivo)).not.toContain('href="/estrategias"');
+      expect(src(arquivo)).not.toContain('ctaHref: "/estrategias');
+    }
+  });
 });
