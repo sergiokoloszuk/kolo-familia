@@ -1777,7 +1777,7 @@ Categoria: Produto · Prioridade: **P2** · Estado: **AGUARDANDO VALIDAÇÃO**
 Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
 
 - **Cronômetro com oito cenas — primeira candidata de 02/12/2026 reprovada;
-  correção local pronta, produção intacta.** A candidata em `ff32f552` foi
+  correção publicada somente em Preview, produção intacta.** A candidata em `ff32f552` foi
   publicada somente em Preview e Karina identificou três faltas: o avatar não
   acompanhava a cena, a descrição do avatar não oferecia cor dos olhos e as
   cenas pareciam paradas entre as mudanças do relógio. A correção busca o
@@ -1795,8 +1795,11 @@ Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
   páginas passaram. A experiência anterior de 3/5/10/15 minutos, pausa,
   retomada, reinício, tela cheia, “Depois”, fechamento, avaliação e isolamento
   do histórico por família/criança foi preservada; nenhuma migration foi
-  aplicada. **Não baixar e não publicar em produção:** falta publicar esta nova
-  candidata em Preview e receber a comparação/aprovação específica de Karina.
+  aplicada. A correção foi integrada à `main` vigente e publicada no Preview em
+  `0a11ca38`; o status público da Vercel marcou `success` e “Deployment has
+  completed” às 18h18 (America/Sao_Paulo). **Não baixar e não publicar em
+  produção:** falta a comparação/aprovação específica de Karina e o smoke
+  autenticado da candidata.
 - **Kit de espera implementado e autorizado para publicação por Karina em
   02/12/2026.** A rota `/ludico/kit-espera` segue o visual aprovado de
   `ludico5.html`, aparece no hub e na Ajuda e entrega quatro atalhos reais:
