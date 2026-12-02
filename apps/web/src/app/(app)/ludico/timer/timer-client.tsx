@@ -84,10 +84,10 @@ const TEMAS: Record<TemaKey, Tema> = {
   },
 };
 
-export function TimerClient() {
+export function TimerClient({ depoisInicial = "" }: { depoisInicial?: string }) {
   const [fase, setFase] = useState<Fase>("setup");
   const [duracaoMin, setDuracaoMin] = useState(10);
-  const [depois, setDepois] = useState("");
+  const [depois, setDepois] = useState(depoisInicial);
   const [tema, setTema] = useState<TemaKey>("arco_iris");
 
   const totalMs = duracaoMin * 60 * 1000;

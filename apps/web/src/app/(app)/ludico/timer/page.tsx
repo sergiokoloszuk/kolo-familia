@@ -3,7 +3,13 @@ import { ChevronLeft } from "lucide-react";
 import { TimerClient } from "./timer-client";
 import { Eyebrow } from "@/components/brand/eyebrow";
 
-export default function TimerPage() {
+export default async function TimerPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ depois?: string | string[] }>;
+}) {
+  const params = await searchParams;
+  const depoisInicial = typeof params.depois === "string" ? params.depois.slice(0, 80) : "";
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-8">
       <Link
@@ -25,7 +31,7 @@ export default function TimerPage() {
         </p>
       </header>
 
-      <TimerClient />
+      <TimerClient depoisInicial={depoisInicial} />
     </div>
   );
 }

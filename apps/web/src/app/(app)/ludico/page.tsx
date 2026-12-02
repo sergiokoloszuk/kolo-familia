@@ -2,6 +2,7 @@ import Link from "next/link";
 import { VideoAjuda } from "@/components/video-guia";
 import {
   ArrowRight,
+  ArrowRightLeft,
   BookOpen,
   CalendarDays,
   Palette,
@@ -41,6 +42,15 @@ const CARDS: Card[] = [
     href: "/ludico/rotinas",
     tone: { bar: "bg-cat-foco", chip: "bg-cat-foco-soft text-cat-foco" },
     destaque: "monte ou retome",
+  },
+  {
+    titulo: "Preparar um momento",
+    ferramenta: "Primeiro e depois",
+    desc: "Mostre em dois cartões o que acontece agora e o que vem em seguida.",
+    icone: ArrowRightLeft,
+    href: "/ludico/primeiro-depois",
+    tone: { bar: "bg-brand-yellow", chip: "bg-brand-yellow/15 text-brand-purple" },
+    destaque: "Dois cartões",
   },
   {
     titulo: "Preparar um momento",
