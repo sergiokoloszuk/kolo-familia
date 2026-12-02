@@ -11881,7 +11881,10 @@ checagem de compreensão depois da orientação. “Aprofundar” fica reservado
 portas reais de aprofundamento. O simulador do Admin recebeu o mesmo contrato.
 Prova local: 38 testes dirigidos, TypeScript e lint focal passaram; o build
 Next/Webpack compilou e gerou 114 páginas usando as variáveis fictícias do CI.
-Publicação, SHA/health e repetição humana do percurso ainda faltam.
+O commit `09f061402fb6001c78f783f84a6ffeec9aeffef4` recebeu Vercel
+`success` e foi servido pelo health em `main`, ambiente `production`, com banco
+saudável, em 02/12/2026. A repetição humana do percurso ainda falta; não houve
+novo WhatsApp nem consumo de número durante a prova técnica.
 
 **02/12/2026 — próxima missão planejada:** a evolução para uma Demo que parte
 de contexto zero, preserva a voz dos Especialistas, integra questões que
