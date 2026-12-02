@@ -275,6 +275,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-261](#pend-261) | Duas migrações de branches diferentes disputam o número 0098 | P1 | BLOQUEADO |
 | [PEND-262](#pend-262) | A branch de Admin importa Atribuição em arquivos que não estão no destino certo | P1 | ARQUIVOS NO DESTINO · PREVIEW AINDA SEM PROVA |
 | [PEND-263](#pend-263) | Preview da Vercel falha em commits fora de main e o log não foi lido | P1 | PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE |
+| [PEND-264](#pend-264) | Validar em uso real a Ayla por tema e o registro revisado no Perfil | P1 | EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -11770,7 +11771,26 @@ STATUS: **PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE** · Aberta em: 2
 **Atualização Codex 30/11/2026:** as três vinculações QA foram criadas só no Preview da branch Admin, preservando Production e os vínculos de outras branches. Deployment `KfLK85e1XJNMVQUd1ox2rxRkwqwi` (`9a146a77`) ficou Ready, com o projeto QA `bufljbmabfknzynvgoti` no bundle público. A autenticação revelou falha na transferência inicial das chaves; as duas chaves foram corrigidas na interface, sem valores em saídas ou arquivos. Redeploy e autenticação após essa correção ainda pendentes. Em paralelo, os PRs #173/#177 avançaram a integração para `b1007e57` e main para `3abbf5b9`, contendo o mesmo patch; nenhuma ação de produção foi executada por esta validação. Não fechar a ficha por build ou vínculo de variável.
 
 
-**Proximo ID livre: PEND-264. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+### PEND-264
+
+**Validar em uso real a Ayla por tema e o registro revisado no Perfil**
+
+- **Status:** EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE.
+- **Publicado:** commit `98c4501a`, Vercel `success` em 01/12/2026; a rota
+  `/ayla-por-tema` respondeu HTTP 200 em produção.
+- **O que já foi provado:** build Next.js com `--webpack` passou; typecheck
+  passou; 4 testes do catálogo, aliases, falha fechada e contrato de linguagem
+  passaram. Cada conversa temática fixa a própria skill e o perfil ativo.
+- **O que falta provar:** com uma família de teste, abrir os 12 temas, conferir
+  o formato da referência em pelo menos uma conversa completa (incluindo
+  crenças, o que evitar, brincadeira e escolhas progressivas), trocar de perfil
+  e confirmar que a conversa não cruza entre crianças, e revisar/confirmar uma
+  descoberta no fluxo existente de “Guardar no Kolo Vivo”. Não usar família
+  real nem concluir só porque a resposta textual parece correta.
+- **Critério de conclusão:** evidência autenticada de skill correta, perfil
+  correto, resposta no formato aprovado e gravação somente após revisão.
+
+**Proximo ID livre: PEND-265. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.
