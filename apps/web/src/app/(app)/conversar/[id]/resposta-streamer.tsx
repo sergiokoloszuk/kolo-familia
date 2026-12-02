@@ -20,6 +20,8 @@ export function RespostaStreamer({
   temResposta,
   msgCount,
   planoOferecido,
+  assistantLabel = "Kolo",
+  atalhos = [],
 }: {
   conversaId: string;
   precisaResposta: boolean;
@@ -29,6 +31,8 @@ export function RespostaStreamer({
   msgCount: number;
   /** A Kolo ofereceu o plano na última resposta? Só então mostra o botão. */
   planoOferecido: boolean;
+  assistantLabel?: string;
+  atalhos?: string[];
 }) {
   const router = useRouter();
   const [streaming, setStreaming] = useState(false);
@@ -89,8 +93,8 @@ export function RespostaStreamer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [precisaResposta]);
 
-  async function enviar() {
-    const t = texto.trim();
+  async function enviar(textoDireto?: string) {
+    const t = (textoDireto ?? texto).trim();
     if (!t || streaming) return;
     setErro(null);
     setTexto("");
@@ -128,7 +132,7 @@ export function RespostaStreamer({
       {(streaming || (parcial && !respostaChegou)) && (
         <div>
           <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-brand-purple">
-            Kolo
+            {assistantLabel}
           </span>
           {parcial ? (
             <RespostaMarkdown
@@ -154,6 +158,27 @@ export function RespostaStreamer({
           >
             Tentar de novo
           </button>
+        </div>
+      )}
+
+      {atalhos.length > 0 && !streaming && !pendingUser && (
+        <div className="flex flex-col gap-3">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
+            Por onde você quer começar?
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {atalhos.map((atalho) => (
+              <Button
+                key={atalho}
+                type="button"
+                variant="outline"
+                onClick={() => void enviar(atalho)}
+                className="h-auto rounded-full px-4 py-2 text-left"
+              >
+                {atalho}
+              </Button>
+            ))}
+          </div>
         </div>
       )}
 
