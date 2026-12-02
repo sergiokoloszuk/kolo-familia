@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { TipoTurnoDemo } from "./sugestoes";
 import type { EntradaConversacional, SaidaConversacional } from "@/lib/ia/provider";
 import { MODELO_CONVERSA } from "@/lib/ia/provider";
 import { resolverDocumento, lerRascunho } from "@/lib/ayla/documentos";
@@ -63,7 +64,7 @@ export type Dependencias = {
     admin: SupabaseClient; demoId: string; turno: number;
     nome: string; historico: MensagemHistorico[]; texto: string; segundos: number;
     contexto: ContextoDemo | null;
-  }) => Promise<{ resposta: string; sugestoes: string[] }>;
+  }) => Promise<{ resposta: string; sugestoes: string[]; tipoTurno: TipoTurnoDemo }>;
   agora?: () => number;
 };
 
@@ -295,7 +296,7 @@ export async function confirmarCodigo(
 type MensagemHistorico = { papel: "pessoa" | "ayla"; texto: string };
 
 export type ResultadoConversa =
-  | { ok: true; resposta: string; sugestoes?: string[]; segundosRestantes: number; estado: EstadoSessao }
+  | { ok: true; resposta: string; sugestoes?: string[]; tipoTurno?: TipoTurnoDemo; segundosRestantes: number; estado: EstadoSessao }
   | { ok: false; motivo: "token_invalido" | "mensagem_invalida" | "indisponivel" | "concorrente" | "erro" }
   | { ok: false; motivo: "encerrada" | "tempo_esgotado" | "turnos_esgotados" };
 
@@ -438,9 +439,10 @@ export async function conversar(
     const segundos = segundosRestantes(linha.expira_em, agora);
     let resposta: string;
     let sugestoes: string[] = [];
+    let tipoTurno: TipoTurnoDemo = "outra";
     try {
       if (deps.responder) {
-        ({ resposta, sugestoes } = await deps.responder({
+        ({ resposta, sugestoes, tipoTurno } = await deps.responder({
           admin, demoId: linha.id, turno: turnosAntes + 1, nome: linha.nome,
           historico: (hist ?? []) as MensagemHistorico[], texto, segundos,
           contexto,
@@ -469,7 +471,7 @@ export async function conversar(
     return {
       ok: true,
       resposta,
-      ...(deps.responder ? { sugestoes } : {}),
+      ...(deps.responder ? { sugestoes, tipoTurno } : {}),
       segundosRestantes: segundos,
       estado: estadoDaSessao({ ...linha, turnos: turnosAntes + 1 }, agora),
     };

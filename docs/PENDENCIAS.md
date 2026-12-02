@@ -11868,6 +11868,21 @@ contrato comum nos três canais, o simulador sem consumo, zero WhatsApps antes
 da escolha de resumo, um depois da escolha e inclusão do link. Não foi enviado
 WhatsApp de QA. O aceite humano da conversa e a verificação de que
 `roteixeira3003@gmail.com` aparece ativa em `/admin/admins` continuam pendentes.
+
+**02/12/2026 — defeito encontrado por Rosangela e corrigido localmente:** a
+Ayla perguntava o que a pessoa já havia tentado, mas a tela chamava as três
+respostas possíveis de “O que você quer aprofundar?” e mantinha “Conte o que
+aconteceu” no campo livre. A causa era objetiva: o envelope do modelo já
+classificava o turno como `investigacao` ou `outra`, porém o parser descartava
+essa informação antes de chegar à página. A candidata preserva o tipo pelo
+parser, serviço e API; numa investigação mostra imediatamente “Você pode
+responder por aqui”, permite tocar numa alternativa ou escrever, e só exibe a
+checagem de compreensão depois da orientação. “Aprofundar” fica reservado às
+portas reais de aprofundamento. O simulador do Admin recebeu o mesmo contrato.
+Prova local: 38 testes dirigidos, TypeScript e lint focal passaram; o build
+Next/Webpack compilou e gerou 114 páginas usando as variáveis fictícias do CI.
+Publicação, SHA/health e repetição humana do percurso ainda faltam.
+
 **02/12/2026 — próxima missão planejada:** a evolução para uma Demo que parte
 de contexto zero, preserva a voz dos Especialistas, integra questões que
 misturam temas, mede utilidade/cabimento e convida ao pagamento só depois de

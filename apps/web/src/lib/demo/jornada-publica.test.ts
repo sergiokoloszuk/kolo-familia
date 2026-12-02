@@ -30,6 +30,15 @@ describe("jornada pública da Demo", () => {
     expect(CLIENTE).toContain("Este tipo de orientação personalizada seria útil no dia a dia de vocês?");
   });
 
+  it("não chama uma pergunta de investigação de aprofundamento", () => {
+    expect(CLIENTE).toContain('tipoTurno !== "investigacao"');
+    expect(CLIENTE).toContain('tipoTurno === "investigacao" || Boolean(avaliacaoCompreensao)');
+    expect(CLIENTE).toContain("Você pode responder por aqui");
+    expect(CLIENTE).toContain("Toque em uma opção ou escreva do seu jeito.");
+    expect(CLIENTE).toContain("Prefere responder com suas palavras?");
+    expect(CLIENTE).not.toContain("<span>Conte o que aconteceu</span>");
+  });
+
   it("mostra o resumo antes de oferecer o envio opcional", () => {
     expect(CLIENTE).toContain("finalizar(false)");
     expect(CLIENTE).toContain("Enviar este resumo + link da Kolo no WhatsApp");
