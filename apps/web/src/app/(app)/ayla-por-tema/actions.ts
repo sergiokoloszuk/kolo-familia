@@ -91,10 +91,7 @@ export async function iniciarConversaEspecialista(
       .trim()
       .split(/\s+/)[0];
     const saudacao = primeiroNomeCuidador ? `Oi, ${primeiroNomeCuidador}.` : "Oi!";
-    const opcoes = tema.atalhos
-      .map((atalho, indice) => `${indice + 1}. **${atalho}**`)
-      .join("\n");
-    const abertura = `${saudacao} Aqui a gente olha para **${tema.subtitulo.toLowerCase()} de ${membro.nome}**.\n\nPara começar, você pode:\n\n${opcoes}\n\nO que faz mais sentido agora?`;
+    const abertura = `${saudacao} Aqui a gente olha para **${tema.subtitulo.toLowerCase()} de ${membro.nome}**.\n\nPara eu não começar do zero, marque abaixo as situações que fazem sentido por aí e escolha qual mais precisa de ajuda agora. Se preferir, você também pode contar com suas palavras.`;
     const { error: mensagemError } = await supabase.from("mensagens_skill").insert({
       conversa_id: conversa.id,
       family_account_id: family.id,

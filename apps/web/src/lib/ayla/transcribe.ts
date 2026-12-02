@@ -24,12 +24,6 @@ export async function transcreverAudio(
   tracking?: UsageTracking,
   idioma: "pt" | "es" | "en" = "pt",
 ): Promise<string | null> {
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) {
-    console.warn("[transcribe] OPENAI_API_KEY não configurada");
-    return null;
-  }
-
   try {
     // 1. Baixa o áudio (Z-API expõe URL pública temporária)
     const audioRes = await fetch(audioUrl, { signal: AbortSignal.timeout(30000) });
@@ -39,16 +33,43 @@ export async function transcreverAudio(
     }
     const audioBuffer = await audioRes.arrayBuffer();
     const mime = audioRes.headers.get("content-type") ?? "audio/ogg";
-    const ext = mime.includes("mpeg") || mime.includes("mp3") ? "mp3" : "ogg";
+    return transcreverArquivoAudio(audioBuffer, mime, tracking, idioma);
+  } catch (e) {
+    console.warn(
+      "[transcribe] erro:",
+      e instanceof Error ? e.message : String(e),
+    );
+    return null;
+  }
+}
 
-    // 2. Whisper API (multipart/form-data)
+/**
+ * Mesma transcrição do WhatsApp, mas para um arquivo já recebido pelo servidor
+ * (por exemplo, o microfone da conversa web). O arquivo nunca é persistido.
+ */
+export async function transcreverArquivoAudio(
+  audioBuffer: ArrayBuffer,
+  mime: string,
+  tracking?: UsageTracking,
+  idioma: "pt" | "es" | "en" = "pt",
+): Promise<string | null> {
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) {
+    console.warn("[transcribe] OPENAI_API_KEY não configurada");
+    return null;
+  }
+
+  try {
+    const ext = mime.includes("mpeg") || mime.includes("mp3")
+      ? "mp3"
+      : mime.includes("ogg")
+        ? "ogg"
+        : mime.includes("mp4")
+          ? "mp4"
+          : "webm";
     const form = new FormData();
     form.append("file", new Blob([audioBuffer], { type: mime }), `audio.${ext}`);
     form.append("model", "whisper-1");
-    // Hint de idioma pela LÍNGUA DA FAMÍLIA (pt/es/en). Melhora a qualidade em
-    // áudios curtos e, pra família es/en, transcreve na língua certa SEM
-    // arriscar o português (fixar "pt" fazia áudio em espanhol virar PT; o
-    // auto-detect puro confunde PT curto com ES — por isso usamos o campo).
     form.append("language", idioma);
 
     const transRes = await fetch(OPENAI_TRANSCRIPTIONS_URL, {
@@ -70,19 +91,16 @@ export async function transcreverAudio(
     const json = (await transRes.json()) as { text?: string };
     const texto = (json.text ?? "").trim();
 
-    // Whisper bilha por minuto. Não temos duração precisa aqui — aproximamos
-    // pelo tamanho do buffer (OPUS voice note ~8kbps → 1KB ≈ 1 segundo).
-    // Subestima/superestima por +/-30% em casos extremos; ordem de grandeza
-    // certa pra dashboard agregado.
+    // Voice notes em OPUS ficam perto de 1KB/s; a aproximação é só para o
+    // painel agregado de custo, não para decisão de produto ou cobrança.
     if (tracking) {
       const segundos = Math.max(1, Math.round(audioBuffer.byteLength / 1024));
-      const minutos = segundos / 60;
       await logarUsoApi(tracking.supabase, {
         family_account_id: tracking.family_account_id,
         provider: "openai",
         model: "whisper-1",
         feature: tracking.feature,
-        quantidade: minutos,
+        quantidade: segundos / 60,
         meta: { duracao_aprox_seg: segundos, bytes: audioBuffer.byteLength },
       });
     }

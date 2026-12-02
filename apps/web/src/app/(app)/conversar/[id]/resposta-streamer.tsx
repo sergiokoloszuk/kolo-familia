@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, RefreshCw } from "lucide-react";
+import { ArrowRight, Check, Mic, RefreshCw, Square, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RespostaMarkdown, limparRespostaKolo } from "@/components/resposta-markdown";
+import type { ChecagemEspecialista } from "@/lib/ayla/ayla-por-tema";
 import { adicionarMensagemUsuario } from "../actions";
 import { ConversaAcoes } from "./conversa-acoes";
 
@@ -23,6 +24,8 @@ export function RespostaStreamer({
   assistantLabel = "Kolo",
   atalhos = [],
   opcoesResposta = [],
+  situacoesIniciais = [],
+  checagem = null,
   especialistaVisual = false,
 }: {
   conversaId: string;
@@ -36,6 +39,8 @@ export function RespostaStreamer({
   assistantLabel?: string;
   atalhos?: string[];
   opcoesResposta?: string[];
+  situacoesIniciais?: string[];
+  checagem?: ChecagemEspecialista | null;
   especialistaVisual?: boolean;
 }) {
   const router = useRouter();
@@ -44,8 +49,19 @@ export function RespostaStreamer({
   const [pendingUser, setPendingUser] = useState<string | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [texto, setTexto] = useState("");
+  const [situacoesSelecionadas, setSituacoesSelecionadas] = useState<string[]>([]);
+  const [prioridade, setPrioridade] = useState<string | null>(null);
+  const [gravando, setGravando] = useState(false);
+  const [transcrevendo, setTranscrevendo] = useState(false);
+  const [avisoAudio, setAvisoAudio] = useState<string | null>(null);
   const jaIniciou = useRef(false);
   const streamAtivo = useRef(false);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const audioStreamRef = useRef<MediaStream | null>(null);
+  const audioChunksRef = useRef<Blob[]>([]);
+  const limiteAudioRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const desmontandoRef = useRef(false);
   // Quantas mensagens existiam quando o stream atual começou. A resposta salva
   // "chegou" quando msgCount passa desse valor — só então limpamos o transmitido.
   const baselineRef = useRef(msgCount);
@@ -53,7 +69,21 @@ export function RespostaStreamer({
   // exibição usam isso pra esconder o transmitido sem buraco; o parcial em si
   // é sobrescrito no início do próximo stream (setParcial("")).
   const respostaChegou = msgCount > baselineRef.current;
-  const opcoesDisponiveis = opcoesResposta.length > 0 ? opcoesResposta : atalhos;
+  const opcoesDisponiveis =
+    opcoesResposta.length > 0
+      ? opcoesResposta
+      : situacoesIniciais.length > 0
+        ? []
+        : atalhos;
+
+  useEffect(() => {
+    return () => {
+      desmontandoRef.current = true;
+      if (limiteAudioRef.current) clearTimeout(limiteAudioRef.current);
+      if (recorderRef.current?.state === "recording") recorderRef.current.stop();
+      audioStreamRef.current?.getTracks().forEach((track) => track.stop());
+    };
+  }, []);
 
   async function stream() {
     if (streamAtivo.current) return;
@@ -125,6 +155,100 @@ export function RespostaStreamer({
     void stream();
   }
 
+  function alternarSituacao(situacao: string) {
+    setSituacoesSelecionadas((atuais) => {
+      if (atuais.includes(situacao)) {
+        const proximas = atuais.filter((item) => item !== situacao);
+        if (prioridade === situacao) setPrioridade(proximas[0] ?? null);
+        return proximas;
+      }
+      if (!prioridade) setPrioridade(situacao);
+      return [...atuais, situacao];
+    });
+  }
+
+  function enviarSituacoes() {
+    if (!prioridade || situacoesSelecionadas.length === 0) return;
+    const lista = situacoesSelecionadas.map((item) => `- ${item}`).join("\n");
+    void enviar(
+      `Estas situações fazem sentido por aqui:\n${lista}\n\nA que mais precisa de ajuda agora é: ${prioridade}.`,
+    );
+  }
+
+  async function transcreverGravacao(blob: Blob) {
+    if (blob.size === 0) {
+      setAvisoAudio("Não consegui captar o áudio. Tente novamente.");
+      return;
+    }
+    setTranscrevendo(true);
+    setAvisoAudio("Transcrevendo seu áudio…");
+    try {
+      const form = new FormData();
+      const extensao = blob.type.includes("ogg") ? "ogg" : "webm";
+      form.append("audio", blob, `mensagem.${extensao}`);
+      form.append("conversaId", conversaId);
+      const resposta = await fetch("/api/conversar/transcrever", {
+        method: "POST",
+        body: form,
+      });
+      const resultado = (await resposta.json().catch(() => null)) as
+        | { texto?: string; error?: string }
+        | null;
+      if (!resposta.ok || !resultado?.texto) {
+        setAvisoAudio(resultado?.error ?? "Não consegui transcrever. Tente novamente.");
+        return;
+      }
+      setTexto((atual) => [atual.trim(), resultado.texto!.trim()].filter(Boolean).join(" "));
+      setAvisoAudio("Áudio transcrito. Revise o texto antes de enviar.");
+      requestAnimationFrame(() => textareaRef.current?.focus());
+    } catch {
+      setAvisoAudio("A transcrição falhou. Você pode tentar novamente ou digitar.");
+    } finally {
+      setTranscrevendo(false);
+    }
+  }
+
+  async function iniciarGravacao() {
+    setAvisoAudio(null);
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
+      setAvisoAudio("O microfone não está disponível neste navegador.");
+      return;
+    }
+    try {
+      const mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      audioStreamRef.current = mediaStream;
+      audioChunksRef.current = [];
+      const recorder = new MediaRecorder(mediaStream);
+      recorderRef.current = recorder;
+      recorder.ondataavailable = (evento) => {
+        if (evento.data.size > 0) audioChunksRef.current.push(evento.data);
+      };
+      recorder.onstop = () => {
+        if (limiteAudioRef.current) clearTimeout(limiteAudioRef.current);
+        mediaStream.getTracks().forEach((track) => track.stop());
+        audioStreamRef.current = null;
+        if (desmontandoRef.current) return;
+        setGravando(false);
+        const blob = new Blob(audioChunksRef.current, {
+          type: recorder.mimeType || "audio/webm",
+        });
+        void transcreverGravacao(blob);
+      };
+      recorder.start();
+      setGravando(true);
+      setAvisoAudio("Gravando… toque no quadrado para finalizar.");
+      limiteAudioRef.current = setTimeout(() => {
+        if (recorder.state === "recording") recorder.stop();
+      }, 90_000);
+    } catch {
+      setAvisoAudio("Não consegui acessar o microfone. Confira a permissão do navegador.");
+    }
+  }
+
+  function pararGravacao() {
+    if (recorderRef.current?.state === "recording") recorderRef.current.stop();
+  }
+
 
   return (
     <div className="flex flex-col gap-8">
@@ -173,6 +297,100 @@ export function RespostaStreamer({
         </div>
       )}
 
+      {situacoesIniciais.length > 0 &&
+        !streaming &&
+        (!pendingUser || respostaChegou) && (
+          <section className="rounded-3xl border border-brand-purple/10 bg-white p-5 shadow-sm md:p-6">
+            <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-brand-purple">
+              Para começar
+            </p>
+            <h2 className="mt-2 text-lg font-semibold text-foreground">
+              Quais dessas situações acontecem por aí?
+            </h2>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              Marque todas as que fizerem sentido. Isso ajuda a Ayla a não começar do zero.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {situacoesIniciais.map((situacao) => {
+                const selecionada = situacoesSelecionadas.includes(situacao);
+                return (
+                  <button
+                    key={situacao}
+                    type="button"
+                    aria-pressed={selecionada}
+                    onClick={() => alternarSituacao(situacao)}
+                    className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-left text-sm font-medium transition ${
+                      selecionada
+                        ? "border-brand-purple bg-brand-purple text-white shadow-sm"
+                        : "border-foreground/10 bg-white text-foreground hover:border-brand-purple/35 hover:bg-brand-purple/[0.04]"
+                    }`}
+                  >
+                    {selecionada && <Check className="size-3.5" aria-hidden />}
+                    {situacao}
+                  </button>
+                );
+              })}
+            </div>
+
+            {situacoesSelecionadas.length > 0 && (
+              <div className="mt-6 border-t border-foreground/[0.07] pt-5">
+                <p className="text-sm font-semibold text-foreground">
+                  Qual delas mais precisa de ajuda agora?
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {situacoesSelecionadas.map((situacao) => (
+                    <button
+                      key={situacao}
+                      type="button"
+                      aria-pressed={prioridade === situacao}
+                      onClick={() => setPrioridade(situacao)}
+                      className={`rounded-full border px-4 py-2 text-left text-sm transition ${
+                        prioridade === situacao
+                          ? "border-brand-yellow-dark bg-brand-yellow/15 font-semibold text-foreground"
+                          : "border-foreground/10 bg-white text-foreground"
+                      }`}
+                    >
+                      {situacao}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Button type="button" onClick={enviarSituacoes} disabled={!prioridade}>
+                Conversar sobre isso
+                <ArrowRight className="size-4" aria-hidden />
+              </Button>
+              <button
+                type="button"
+                onClick={() => textareaRef.current?.focus()}
+                className="text-sm font-semibold text-brand-purple underline-offset-4 hover:underline"
+              >
+                Quero contar com minhas palavras
+              </button>
+            </div>
+          </section>
+        )}
+
+      {checagem && !streaming && (!pendingUser || respostaChegou) && (
+        <section className="rounded-2xl border border-brand-purple/10 bg-brand-purple/[0.035] px-5 py-4">
+          <p className="text-sm font-semibold text-foreground">{checagem.pergunta}</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {checagem.opcoes.map((opcao) => (
+              <button
+                key={opcao}
+                type="button"
+                onClick={() => void enviar(opcao)}
+                className="rounded-full border border-brand-purple/15 bg-white px-4 py-2 text-sm text-foreground shadow-sm transition hover:border-brand-purple/35 hover:bg-brand-purple/[0.04]"
+              >
+                {opcao}
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
       {opcoesDisponiveis.length > 0 &&
         !streaming &&
         (!pendingUser || respostaChegou) && (
@@ -207,15 +425,51 @@ export function RespostaStreamer({
         className={especialistaVisual ? "flex flex-col gap-3 rounded-3xl bg-white p-4 shadow-sm" : "flex flex-col gap-3"}
       >
         <textarea
+          ref={textareaRef}
           rows={3}
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
           placeholder="Continuar conversando..."
-          disabled={streaming}
+          disabled={streaming || gravando || transcrevendo}
           className="w-full resize-none rounded-2xl border border-foreground/[0.08] bg-white/70 px-4 py-3 text-base leading-relaxed text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-foreground/10 disabled:opacity-60"
         />
-        <div className="flex items-center justify-end gap-3">
-          <Button type="submit" size="lg" disabled={streaming || !texto.trim()}>
+        <div className={`flex flex-wrap items-center gap-3 ${especialistaVisual ? "justify-between" : "justify-end"}`}>
+          {especialistaVisual && (
+            <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              aria-label={gravando ? "Parar gravação" : "Responder por áudio"}
+              title={gravando ? "Parar gravação" : "Responder por áudio"}
+              onClick={gravando ? pararGravacao : () => void iniciarGravacao()}
+              disabled={streaming || transcrevendo}
+              className={gravando ? "border-destructive text-destructive" : undefined}
+            >
+              {gravando ? <Square className="size-4 fill-current" aria-hidden /> : <Mic className="size-4" aria-hidden />}
+            </Button>
+            {avisoAudio && (
+              <span className="inline-flex items-center gap-1 text-xs text-muted-foreground" role="status">
+                {avisoAudio}
+                {!gravando && !transcrevendo && (
+                  <button
+                    type="button"
+                    onClick={() => setAvisoAudio(null)}
+                    aria-label="Fechar aviso do áudio"
+                    className="rounded-full p-0.5 hover:bg-foreground/5"
+                  >
+                    <X className="size-3" aria-hidden />
+                  </button>
+                )}
+              </span>
+            )}
+            </div>
+          )}
+          <Button
+            type="submit"
+            size="lg"
+            disabled={streaming || gravando || transcrevendo || !texto.trim()}
+          >
             {streaming ? "Pensando..." : "Continuar"}
             {!streaming && <ArrowRight className="size-4" aria-hidden />}
           </Button>

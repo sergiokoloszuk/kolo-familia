@@ -10,6 +10,233 @@ export type TemaAyla = {
   atalhos: string[];
 };
 
+type FaixaEtariaEspecialista = "primeira_infancia" | "infancia" | "adolescencia_ou_mais";
+
+type SituacoesDoTema = {
+  comuns: string[];
+  porFaixa: Record<FaixaEtariaEspecialista, string[]>;
+};
+
+const SITUACOES_POR_TEMA: Record<string, SituacoesDoTema> = {
+  sensorial: {
+    comuns: [
+      "Sons do dia a dia incomodam muito",
+      "Roupas, etiquetas ou texturas incomodam",
+      "Calor, luz ou cheiros pesam",
+      "Ambientes cheios deixam tudo mais difícil",
+      "Busca movimento, pressão ou contato o tempo todo",
+      "Demora para se recuperar depois de uma sobrecarga",
+    ],
+    porFaixa: {
+      primeira_infancia: ["Banho, cabelo ou escovar dentes são difíceis", "Ainda é difícil mostrar o que incomoda"],
+      infancia: ["A escola reúne estímulos demais", "Evita atividades por causa das sensações"],
+      adolescencia_ou_mais: ["Esconde o desconforto até chegar ao limite", "Tem dificuldade para pedir adaptações"],
+    },
+  },
+  comunicacao: {
+    comuns: [
+      "Fica frustrado quando não é compreendido",
+      "Tem dificuldade para pedir ajuda",
+      "Precisa de mais tempo para responder",
+      "Compreende melhor quando mostramos junto",
+      "A comunicação muda quando está cansado ou ansioso",
+      "É difícil sustentar uma conversa de ida e volta",
+    ],
+    porFaixa: {
+      primeira_infancia: ["Usa gestos, sons ou poucas palavras para pedir", "Repete falas sem conseguir explicar o que quer"],
+      infancia: ["Tem dificuldade para contar o que aconteceu", "Responde pouco ou muda para um assunto preferido"],
+      adolescencia_ou_mais: ["É difícil falar sobre sentimentos e necessidades", "Conversas sociais geram mal-entendidos"],
+    },
+  },
+  socializacao: {
+    comuns: [
+      "Quer se aproximar, mas não sabe como",
+      "Prefere brincar ou ficar sozinho",
+      "Conflitos aparecem ao dividir ou esperar",
+      "Tem dificuldade para perceber quando o outro não quer",
+      "Fica muito abalado depois de encontros sociais",
+      "Precisa de ajuda para reparar um conflito",
+    ],
+    porFaixa: {
+      primeira_infancia: ["Brinca mais ao lado do que junto", "É difícil entrar na brincadeira de outra criança"],
+      infancia: ["Recreio, festas ou trabalhos em grupo são difíceis", "Sofre quando as regras da brincadeira mudam"],
+      adolescencia_ou_mais: ["Sente-se excluído ou sem grupo", "Tem dificuldade com ironias e regras sociais implícitas"],
+    },
+  },
+  imitacao: {
+    comuns: [
+      "Observa, mas nem sempre tenta fazer junto",
+      "Imita melhor quando a ação tem interesse",
+      "Gestos novos precisam de muitas demonstrações",
+      "É difícil copiar sequências de ações",
+      "Evita quando sente que está sendo testado",
+      "Participa mais quando o adulto imita primeiro",
+    ],
+    porFaixa: {
+      primeira_infancia: ["Imita poucos sons, gestos ou expressões", "O faz de conta ainda aparece pouco"],
+      infancia: ["Tem dificuldade para aprender observando colegas", "Brincadeiras com papéis ficam repetitivas"],
+      adolescencia_ou_mais: ["Aprender uma tarefa só pela demonstração é difícil", "Copiar movimentos em grupo gera insegurança"],
+    },
+  },
+  motor: {
+    comuns: [
+      "Evita atividades que exigem coordenação",
+      "Cansa ou desiste mais rápido que o esperado",
+      "Precisa de ajuda para organizar os movimentos",
+      "Tarefas com as mãos exigem muito esforço",
+      "Movimento em grupo gera insegurança",
+      "Fica frustrado quando o corpo não acompanha a ideia",
+    ],
+    porFaixa: {
+      primeira_infancia: ["Correr, pular ou subir ainda são difíceis", "Talheres, lápis ou encaixes exigem ajuda"],
+      infancia: ["Escrita, recorte ou educação física pesam", "Evita bicicleta, bola ou parque"],
+      adolescencia_ou_mais: ["Autocuidado e tarefas práticas ainda exigem apoio", "Evita esportes por medo de errar diante dos outros"],
+    },
+  },
+  autonomia: {
+    comuns: [
+      "Espera ajuda mesmo quando sabe começar",
+      "Tem dificuldade para pedir só a ajuda necessária",
+      "Muitos passos de uma vez fazem travar",
+      "Erros pequenos fazem desistir",
+      "É difícil escolher entre opções",
+      "A pressa do dia faz o adulto acabar fazendo por ele",
+    ],
+    porFaixa: {
+      primeira_infancia: ["Vestir, comer ou guardar ainda pedem muita ajuda", "Resiste quando convidado a tentar sozinho"],
+      infancia: ["Mochila, higiene ou tarefas da casa se perdem", "Precisa de lembretes em quase todas as etapas"],
+      adolescencia_ou_mais: ["Organizar compromissos e autocuidado é difícil", "Quer independência, mas recusa alguns apoios"],
+    },
+  },
+  aprendizado: {
+    comuns: [
+      "Mostra que sabe de um jeito diferente do esperado",
+      "Tem dificuldade para começar uma atividade",
+      "Aprende melhor quando vê ou faz junto",
+      "Erros provocam frustração ou desistência",
+      "O interesse muda muito conforme o assunto",
+      "É difícil usar em outro lugar o que já aprendeu",
+    ],
+    porFaixa: {
+      primeira_infancia: ["Brincadeiras de aprender duram pouco", "Precisa de repetição para entender uma proposta"],
+      infancia: ["Tarefas escolares parecem maiores do que são", "Sabe oralmente, mas não consegue mostrar no papel"],
+      adolescencia_ou_mais: ["Provas e trabalhos não mostram o que sabe", "Planejar estudos e prazos é difícil"],
+    },
+  },
+  foco: {
+    comuns: [
+      "Começar é mais difícil do que continuar",
+      "Distrai-se com sons, pessoas ou objetos",
+      "Fica muito focado no que interessa",
+      "Perde etapas de instruções longas",
+      "Trocar de atividade gera resistência",
+      "Precisa de muitos lembretes para terminar",
+    ],
+    porFaixa: {
+      primeira_infancia: ["Muda de brincadeira muito rapidamente", "Esperar uma orientação é difícil"],
+      infancia: ["Tarefas da escola ou de casa se prolongam", "Esquece materiais e combinados"],
+      adolescencia_ou_mais: ["Prazos e prioridades se confundem", "O cansaço aumenta muito a desatenção"],
+    },
+  },
+  rotina: {
+    comuns: [
+      "Mudanças inesperadas desorganizam muito",
+      "Parar uma atividade preferida é difícil",
+      "A rotina depende de muitos lembretes",
+      "A saída de casa costuma gerar conflito",
+      "Dias diferentes exigem muita preparação",
+      "É difícil retomar depois de uma interrupção",
+    ],
+    porFaixa: {
+      primeira_infancia: ["Banho, refeição ou sono viram negociação", "Ainda não entende bem o que vem depois"],
+      infancia: ["Manhã de escola ou dever de casa pesam", "Esquece a sequência mesmo quando já conhece"],
+      adolescencia_ou_mais: ["Organizar horários sem cobrança é difícil", "Imprevistos mudam o humor do restante do dia"],
+    },
+  },
+  sono: {
+    comuns: [
+      "Demora muito para adormecer",
+      "Chama ou levanta várias vezes",
+      "Acorda durante a noite",
+      "Só consegue dormir com um adulto por perto",
+      "A rotina noturna vira conflito",
+      "Acorda cansado ou irritado",
+    ],
+    porFaixa: {
+      primeira_infancia: ["Sonecas atrapalham ou variam muito", "Separar-se do adulto na hora de dormir é difícil"],
+      infancia: ["Medos e pensamentos aparecem ao deitar", "Tela ou brincadeira tornam a desaceleração difícil"],
+      adolescencia_ou_mais: ["O horário de dormir fica cada vez mais tarde", "É difícil desligar a mente à noite"],
+    },
+  },
+  alimentacao: {
+    comuns: [
+      "Aceita poucos alimentos",
+      "Texturas, cheiros ou misturas incomodam",
+      "Recusa experimentar algo novo",
+      "A refeição vira pressão ou negociação",
+      "Come melhor em condições muito específicas",
+      "Mudanças na apresentação fazem recusar",
+    ],
+    porFaixa: {
+      primeira_infancia: ["A transição de consistências foi difícil", "Talheres e sentar à mesa ainda pesam"],
+      infancia: ["Lanche da escola e refeições fora são difíceis", "O cardápio aceito parece estar diminuindo"],
+      adolescencia_ou_mais: ["Evita comer com outras pessoas", "Autonomia alimentar ainda depende de poucos alimentos"],
+    },
+  },
+  emocional: {
+    comuns: [
+      "Frustrações pequenas crescem muito rápido",
+      "É difícil perceber os sinais antes do limite",
+      "Demora para se recuperar depois de um momento difícil",
+      "Não consegue explicar o que sentiu",
+      "Limites ou um não provocam reações intensas",
+      "O adulto não sabe quando acolher ou manter o limite",
+    ],
+    porFaixa: {
+      primeira_infancia: ["Choro, gritos ou corpo são a principal forma de mostrar", "Esperar e perder ainda são muito difíceis"],
+      infancia: ["Escola ou amizades acumulam até explodir em casa", "Erros e mudanças geram muita ansiedade"],
+      adolescencia_ou_mais: ["Guarda tudo e só fala quando já está no limite", "Cobranças e conflitos levam ao isolamento"],
+    },
+  },
+};
+
+function faixaEtariaEspecialista(idade: number | null): FaixaEtariaEspecialista | null {
+  if (idade == null) return null;
+  if (idade <= 5) return "primeira_infancia";
+  if (idade <= 11) return "infancia";
+  return "adolescencia_ou_mais";
+}
+
+/** Situações curtas e não diagnósticas para ajudar a família a começar. */
+export function situacoesComunsDoTema(tema: string, idade: number | null): string[] {
+  const grupo = SITUACOES_POR_TEMA[tema];
+  if (!grupo) return [];
+  const faixa = faixaEtariaEspecialista(idade);
+  return [...(faixa ? grupo.porFaixa[faixa] : []), ...grupo.comuns].slice(0, 8);
+}
+
+export type ChecagemEspecialista = {
+  pergunta: string;
+  opcoes: string[];
+};
+
+/** Duas checagens leves; depois a conversa segue sem virar pesquisa. */
+export function checagemEspecialista(turnosDaFamilia: number): ChecagemEspecialista | null {
+  if (turnosDaFamilia === 1) {
+    return {
+      pergunta: "Isso fez sentido para o que acontece com vocês?",
+      opcoes: ["Fez bastante sentido", "Em parte", "Ainda não é bem isso"],
+    };
+  }
+  if (turnosDaFamilia === 2) {
+    return {
+      pergunta: "Você sente que isso cabe na rotina de vocês?",
+      opcoes: ["Sim, consigo testar", "Preciso de uma versão menor", "Não sei como encaixar"],
+    };
+  }
+  return null;
+}
+
 /**
  * Catálogo visual do piloto "Ayla por tema".
  *
@@ -222,6 +449,10 @@ COMO FALAR
 - Não entregue duas respostas para o mesmo pedido, não repita a orientação anterior e não reinicie a análise. Avance a partir da última escolha da pessoa.
 - “Avançar neste tema”, pedir brincadeiras, frases para usar ou crenças positivas é um pedido PEDAGÓGICO deste especialista. Responda com o perfil, a skill e o repertório disponível. Não trate “avançar” como perda de habilidade, regressão, sintoma ou pedido clínico. Só atravesse para saúde quando a pessoa relatar explicitamente perda de algo que já fazia, sintoma físico, medicação ou risco real.
 - Depois de responder a parte escolhida, ofereça de duas a quatro opções CURTAS e relevantes para avançar, por exemplo: “entender o que pode estar por trás”, “crenças para verificar”, “o que evitar”, “frases para usar” ou “uma brincadeira”. A pessoa escolhe a próxima porta. Não repita opções já exploradas e não ofereça uma porta sem material da skill para sustentá-la.
+- Quando a primeira mensagem trouxer uma lista de situações marcadas e uma prioridade, use todas como contexto, mas comece pela situação indicada como a que mais precisa de ajuda. Não tente responder a lista inteira de uma vez.
+- Se o perfil já trouxer a forma de comunicação ou de compreensão, use isso com naturalidade e não pergunte de novo. Se essa informação estiver ausente e realmente mudar a orientação, faça uma pergunta curta sobre como a criança se comunica ou compreende hoje.
+- Quando a pessoa disser que a orientação fez sentido “em parte” ou “ainda não é bem isso”, não se defenda nem repita. Pergunte ou reconheça qual parte precisa ser ajustada e faça uma versão mais fiel ao cotidiano relatado.
+- Quando a pessoa disser que não sabe encaixar ou precisa de uma versão menor, transforme a proposta em um único passo pequeno para testar hoje, sem retirar a explicação essencial.
 - Quando não houver uma pergunta factual necessária, termine com 2 a 4 próximas portas específicas para o que acabou de ser contado. Grave cada uma em uma linha separada, exatamente como [[OPCAO: Texto curto da opção]]. A interface transforma esses marcadores em botões; por isso, não repita as opções em outro menu no texto. As opções precisam aprofundar caminhos diferentes e ter no máximo 8 palavras cada.
 - Se uma pergunta factual realmente mudar a orientação, faça essa pergunta em vez do menu. Nunca termine com pergunta factual e menu ao mesmo tempo.
 - Se a pessoa disser “quero tudo”, confirme que vai por partes e entregue uma porta por mensagem, mantendo visível o que ainda pode ser explorado.
