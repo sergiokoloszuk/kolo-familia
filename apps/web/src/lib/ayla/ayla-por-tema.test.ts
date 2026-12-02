@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   PROMPT_PILOTO_AYLA_POR_TEMA,
   TEMAS_AYLA,
+  extrairOpcoesAyla,
   resolverSkillDoTema,
   temaAylaPorKey,
 } from "./ayla-por-tema";
@@ -38,5 +39,24 @@ describe("Ayla por tema", () => {
     expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("listas numeradas");
     expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("uma linha em branco");
     expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("quero tudo");
+    expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("[[OPCAO:");
+  });
+
+  it("extrai próximas portas estruturadas e reconhece a frase já publicada", () => {
+    expect(
+      extrairOpcoesAyla(
+        "Texto.\n\n[[OPCAO: Mensagem para a professora]]\n[[OPCAO: Combinado visual de pausa]]",
+      ),
+    ).toEqual(["Mensagem para a professora", "Combinado visual de pausa"]);
+
+    expect(
+      extrairOpcoesAyla(
+        "A próxima porta pode ser: **uma mensagem para a professora**, **um combinado visual** ou **perceber os sinais antes**.",
+      ),
+    ).toEqual([
+      "uma mensagem para a professora",
+      "um combinado visual",
+      "perceber os sinais antes",
+    ]);
   });
 });

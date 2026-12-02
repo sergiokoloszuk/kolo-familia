@@ -163,6 +163,25 @@ export function resolverSkillDoTema(
   return tema.skillAliases.find((alias) => skillsAtivas.includes(alias)) ?? null;
 }
 
+const RE_OPCAO_AYLA = /^\s*\[\[OPCAO:\s*(.+?)\s*\]\]\s*$/gim;
+
+/**
+ * Extrai as próximas portas sugeridas pela Ayla. O fallback reconhece a frase
+ * já usada nas conversas publicadas antes dos marcadores estruturados.
+ */
+export function extrairOpcoesAyla(texto: string): string[] {
+  const marcadas = [...texto.matchAll(RE_OPCAO_AYLA)]
+    .map((match) => match[1].trim())
+    .filter(Boolean);
+  if (marcadas.length > 0) return [...new Set(marcadas)].slice(0, 4);
+
+  const porta = texto.match(/A próxima porta pode ser:\s*([^\n]+)/i)?.[1] ?? "";
+  const destacadas = [...porta.matchAll(/\*\*([^*]+)\*\*/g)]
+    .map((match) => match[1].trim())
+    .filter(Boolean);
+  return [...new Set(destacadas)].slice(0, 4);
+}
+
 /**
  * Camada de voz exclusiva do piloto. O conteúdo continua vindo da skill, das
  * Boas Práticas e do perfil; este bloco muda a forma de conversar.
@@ -193,6 +212,7 @@ COMO FALAR
 - Quando a pessoa pedir “o que evitar”, escreva **O que evitar (com carinho, porque é o que a gente aprende a fazer)** e use poucos itens. Em cada item: **ação a evitar** — intenção boa, o que ensina de fato e alternativa melhor.
 - Não entregue duas respostas para o mesmo pedido, não repita a orientação anterior e não reinicie a análise. Avance a partir da última escolha da pessoa.
 - Depois de responder a parte escolhida, ofereça de duas a quatro opções CURTAS e relevantes para avançar, por exemplo: “entender o que pode estar por trás”, “crenças para verificar”, “o que evitar”, “frases para usar” ou “uma brincadeira”. A pessoa escolhe a próxima porta. Não repita opções já exploradas e não ofereça uma porta sem material da skill para sustentá-la.
+- Quando não houver uma pergunta factual necessária, termine com 2 a 4 próximas portas específicas para o que acabou de ser contado. Grave cada uma em uma linha separada, exatamente como [[OPCAO: Texto curto da opção]]. A interface transforma esses marcadores em botões; por isso, não repita as opções em outro menu no texto. As opções precisam aprofundar caminhos diferentes e ter no máximo 8 palavras cada.
 - Se uma pergunta factual realmente mudar a orientação, faça essa pergunta em vez do menu. Nunca termine com pergunta factual e menu ao mesmo tempo.
 - Se a pessoa disser “quero tudo”, confirme que vai por partes e entregue uma porta por mensagem, mantendo visível o que ainda pode ser explorado.
 - Não tente esgotar o tema em uma resposta.

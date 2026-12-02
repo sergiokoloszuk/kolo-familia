@@ -22,6 +22,7 @@ export function RespostaStreamer({
   planoOferecido,
   assistantLabel = "Kolo",
   atalhos = [],
+  opcoesResposta = [],
   especialistaVisual = false,
 }: {
   conversaId: string;
@@ -34,6 +35,7 @@ export function RespostaStreamer({
   planoOferecido: boolean;
   assistantLabel?: string;
   atalhos?: string[];
+  opcoesResposta?: string[];
   especialistaVisual?: boolean;
 }) {
   const router = useRouter();
@@ -51,6 +53,7 @@ export function RespostaStreamer({
   // exibição usam isso pra esconder o transmitido sem buraco; o parcial em si
   // é sobrescrito no início do próximo stream (setParcial("")).
   const respostaChegou = msgCount > baselineRef.current;
+  const opcoesDisponiveis = opcoesResposta.length > 0 ? opcoesResposta : atalhos;
 
   async function stream() {
     if (streamAtivo.current) return;
@@ -170,13 +173,15 @@ export function RespostaStreamer({
         </div>
       )}
 
-      {atalhos.length > 0 && !streaming && !pendingUser && (
+      {opcoesDisponiveis.length > 0 && !streaming && !pendingUser && (
         <div className="flex flex-col gap-3">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
-            Por onde você quer começar?
+            {opcoesResposta.length > 0
+              ? "O que você quer aprofundar?"
+              : "Por onde você quer começar?"}
           </p>
           <div className="flex flex-wrap gap-2">
-            {atalhos.map((atalho) => (
+            {opcoesDisponiveis.map((atalho) => (
               <Button
                 key={atalho}
                 type="button"

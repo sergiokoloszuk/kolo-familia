@@ -6,7 +6,7 @@ import { RespostaMarkdown, limparRespostaKolo } from "@/components/resposta-mark
 import { ofereceuPlano } from "@/lib/ia/marcadores";
 import { pedeUmPlano } from "@/lib/ia/pedido-plano";
 import { RespostaStreamer } from "./resposta-streamer";
-import { temaAylaPorKey } from "@/lib/ayla/ayla-por-tema";
+import { extrairOpcoesAyla, temaAylaPorKey } from "@/lib/ayla/ayla-por-tema";
 
 // "Montar plano completo" roda uma chamada longa do Sonnet (server action
 // criarPlanoDaConversa) nesta rota. Sem isso, a função do Vercel estourava o
@@ -77,6 +77,10 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
     contexto?.origem === "ayla_por_tema" && contexto.tema
       ? temaAylaPorKey(contexto.tema)
       : null;
+  const opcoesResposta =
+    especialista && ultimaResposta?.conteudo
+      ? extrairOpcoesAyla(String(ultimaResposta.conteudo))
+      : [];
 
   return (
     <div className={especialista ? "mx-auto w-full max-w-4xl overflow-hidden rounded-[32px] bg-kolo-lilas-bg-2 shadow-xl" : "flex flex-col gap-10"}>
@@ -140,6 +144,7 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
         planoOferecido={planoOferecido}
         assistantLabel={especialista ? "Ayla" : "Kolo"}
         atalhos={especialista && !temMensagemUsuario ? especialista.atalhos : []}
+        opcoesResposta={opcoesResposta}
         especialistaVisual={Boolean(especialista)}
       />
       </div>
