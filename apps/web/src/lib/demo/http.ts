@@ -4,6 +4,8 @@ import { enviarTexto } from "@/lib/ayla/whatsappSender";
 import { gerarConversacional } from "@/lib/ia/provider";
 import { appUrlPublica } from "@/lib/auth/acesso-link";
 import type { Dependencias } from "./servico";
+import { responderDemoPublica } from "./candidata-publica";
+import { chaveDoTelefone, whatsappParaE164 } from "./regras";
 
 /**
  * A casca HTTP de `/api/demo/*` (PEND-259).
@@ -20,6 +22,26 @@ import type { Dependencias } from "./servico";
 
 export function demoHabilitada(): boolean {
   return process.env.DEMO_AYLA_HABILITADA === "1";
+}
+
+/**
+ * Período de teste da responsável: enquanto `DEMO_PUBLICO` não for "1", só os
+ * celulares de `DEMO_TELEFONES_TESTE` (separados por vírgula, qualquer
+ * máscara) recebem código. Fail-closed: lista vazia = ninguém. Liberar para
+ * todos é pôr `DEMO_PUBLICO=1`.
+ */
+export function telefoneLiberadoNaDemo(
+  whatsapp: unknown,
+  env: Record<string, string | undefined> = process.env,
+): boolean {
+  if (env.DEMO_PUBLICO === "1") return true;
+  const e164 = whatsappParaE164(String(whatsapp ?? ""));
+  if (!e164) return true; // a validação do serviço devolve "dados_invalidos"
+  const chave = chaveDoTelefone(e164);
+  return (env.DEMO_TELEFONES_TESTE ?? "")
+    .split(",")
+    .map((t) => whatsappParaE164(t.trim()))
+    .some((t) => t !== null && chaveDoTelefone(t) === chave);
 }
 
 function origensPermitidas(): string[] {
@@ -72,6 +94,7 @@ export function dependenciasReais(): Dependencias {
     admin: createServiceRoleClient(),
     enviarWhatsApp: ({ phoneE164, texto }) => enviarTexto({ phoneE164, texto, delaySegundos: 1 }),
     gerar: gerarConversacional,
+    responder: responderDemoPublica,
   };
 }
 
@@ -107,6 +130,8 @@ export function statusDoMotivo(motivo: string | undefined): number {
     case "expirado":
     case "sem_pedido":
       return 410;
+    case "fora_do_teste":
+      return 403;
     case "cooldown":
     case "max_reenvios":
     case "max_tentativas":

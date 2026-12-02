@@ -50,6 +50,15 @@ export type Dependencias = {
   admin: SupabaseClient;
   enviarWhatsApp: (p: { phoneE164: string; texto: string }) => Promise<unknown>;
   gerar: (e: EntradaConversacional) => Promise<SaidaConversacional>;
+  /**
+   * A voz da demonstração pública (`candidata-publica.ts`). Presente, ela
+   * responde o turno e dispensa o documento `demonstracao` do Admin; ausente
+   * (testes, simulação do Admin), vale a montagem antiga com o documento.
+   */
+  responder?: (p: {
+    admin: SupabaseClient; demoId: string; turno: number;
+    nome: string; historico: MensagemHistorico[]; texto: string; segundos: number;
+  }) => Promise<{ resposta: string; sugestoes: string[] }>;
   agora?: () => number;
 };
 
@@ -281,7 +290,7 @@ export async function confirmarCodigo(
 type MensagemHistorico = { papel: "pessoa" | "ayla"; texto: string };
 
 export type ResultadoConversa =
-  | { ok: true; resposta: string; segundosRestantes: number; estado: EstadoSessao }
+  | { ok: true; resposta: string; sugestoes?: string[]; segundosRestantes: number; estado: EstadoSessao }
   | { ok: false; motivo: "token_invalido" | "mensagem_invalida" | "indisponivel" | "concorrente" | "erro" }
   | { ok: false; motivo: "encerrada" | "tempo_esgotado" | "turnos_esgotados" };
 
@@ -342,8 +351,10 @@ export async function conversar(
     const estado = estadoDaSessao(linha, agora);
     if (estado !== "ativa") return { ok: false, motivo: estado };
 
-    const conducao = await resolverDocumento(admin, "demonstracao");
-    if (!conducao.conteudo.trim()) {
+    const conducao = deps.responder
+      ? { conteudo: "", versao: null }
+      : await resolverDocumento(admin, "demonstracao");
+    if (!deps.responder && !conducao.conteudo.trim()) {
       await registrar("demo_sem_documento", "error", "demonstração sem documento `demonstracao` ativo no Admin");
       return { ok: false, motivo: "indisponivel" };
     }
@@ -364,13 +375,20 @@ export async function conversar(
       .from(MENSAGENS)
       .select("papel, texto")
       .eq("demonstracao_id", linha.id)
-      .order("created_at", { ascending: true });
+      // O par é inserido junto: created_at pode empatar; pessoa vem antes de Ayla.
+      .order("created_at", { ascending: true }).order("papel", { ascending: false }).order("id", { ascending: true });
     if (erroHist) throw erroHist;
 
     const segundos = segundosRestantes(linha.expira_em, agora);
     let resposta: string;
+    let sugestoes: string[] = [];
     try {
-      resposta = await gerarResposta(deps, {
+      if (deps.responder) {
+        ({ resposta, sugestoes } = await deps.responder({
+          admin, demoId: linha.id, turno: turnosAntes + 1, nome: linha.nome,
+          historico: (hist ?? []) as MensagemHistorico[], texto, segundos,
+        }));
+      } else resposta = await gerarResposta(deps, {
         conducao: conducao.conteudo,
         nome: linha.nome,
         historico: (hist ?? []) as MensagemHistorico[],
@@ -394,6 +412,7 @@ export async function conversar(
     return {
       ok: true,
       resposta,
+      ...(deps.responder ? { sugestoes } : {}),
       segundosRestantes: segundos,
       estado: estadoDaSessao({ ...linha, turnos: turnosAntes + 1 }, agora),
     };
@@ -408,7 +427,7 @@ export async function conversar(
 // ─── 4. encerrar e mandar o resumo ──────────────────────────────────────
 
 export type ResultadoEncerramento =
-  | { ok: true; resumoEnviado: boolean; linkCadastro: string }
+  | { ok: true; resumoEnviado: boolean; linkCadastro: string; resumo?: string }
   | { ok: false; motivo: "token_invalido" | "envio_falhou" | "erro" };
 
 export async function encerrar(
@@ -447,7 +466,8 @@ export async function encerrar(
       .from(MENSAGENS)
       .select("papel, texto")
       .eq("demonstracao_id", linha.id)
-      .order("created_at", { ascending: true });
+      // O par é inserido junto: created_at pode empatar; pessoa vem antes de Ayla.
+      .order("created_at", { ascending: true }).order("papel", { ascending: false }).order("id", { ascending: true });
     if (erroHist) throw erroHist;
     const mensagens = (hist ?? []) as MensagemHistorico[];
     // Sem conversa não há o que resumir — e nada é enviado.
@@ -456,6 +476,7 @@ export async function encerrar(
     const liberarReserva = () =>
       admin.from(TABELA).update({ resumo_reservado_em: null }).eq("id", linha.id);
 
+    let resumo = "";
     try {
       const transcricao = mensagens
         .map((m) => `${m.papel === "pessoa" ? linha.nome : "Ayla"}: ${m.texto}`)
@@ -468,7 +489,7 @@ export async function encerrar(
         maxTokens: 1500,
         esforcoRaciocinio: "low",
       });
-      const resumo = (saida.texto ?? "").trim();
+      resumo = (saida.texto ?? "").trim();
       if (!resumo) throw new Error("resumo vazio");
       await deps.enviarWhatsApp({
         phoneE164: linha.telefone_e164,
@@ -490,7 +511,7 @@ export async function encerrar(
       .eq("id", linha.id);
     if (erroEnviado) throw erroEnviado;
     await registrar("demo_resumo_enviado", "info", "resumo da demonstração enviado", { demo_id: linha.id });
-    return { ok: true, resumoEnviado: true, linkCadastro };
+    return { ok: true, resumoEnviado: true, linkCadastro, resumo };
   } catch (e) {
     await registrar("demo_encerramento_erro", "error", "falha ao encerrar a demonstração", {
       erro: e instanceof Error ? e.message : "erro",
