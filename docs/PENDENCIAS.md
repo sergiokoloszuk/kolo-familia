@@ -72,7 +72,7 @@ PEND-092 → 017 → 098 → 093 → 094 → 095 → 039 → 042 → 097 → 099
 substitui a prioridade atual de segurança nem a análise de produção.
 
 <!-- PENDENCIAS-INDEX:START -->
-Índice completo gerado de 199 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
+Índice completo gerado de 201 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
 
 | ID | Pendência | Prioridade | Estado da ficha |
 |---|---|---|---|
@@ -275,7 +275,8 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-261](#pend-261) | Duas migrações de branches diferentes disputam o número 0098 | P1 | BLOQUEADO |
 | [PEND-262](#pend-262) | A branch de Admin importa Atribuição em arquivos que não estão no destino certo | P1 | ARQUIVOS NO DESTINO · PREVIEW AINDA SEM PROVA |
 | [PEND-263](#pend-263) | Preview da Vercel falha em commits fora de main e o log não foi lido | P1 | PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE |
-| [PEND-264](#pend-264) | Validar em uso real a Ayla por tema e o registro revisado no Perfil | P1 | EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE |
+| [PEND-264](#pend-264) | Validar em uso real a Ayla por tema e o registro revisado no Perfil | — | EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE. - |
+| [PEND-265](#pend-265) | Teste do menu familiar ainda exige cinco portas depois da inclusão da Ayla por tema | P2 · | PENDENTE. - |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -1774,6 +1775,21 @@ conflito. Esta ficha é o registro de estado; o laudo é a prova.
 Categoria: Produto · Prioridade: **P2** · Estado: **AGUARDANDO VALIDAÇÃO**
 Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
 
+- **Candidata visual aprovada e implementada em 02/12/2026.** A fonte aprovada
+  foi `ludico5.html`, SHA-256
+  `EE0338A5FEAC8CEE15832F6FA65A36355F7B08DD64ED1C3275877C709AD658E6`;
+  Karina autorizou explicitamente implementação e produção. O commit funcional
+  `fccb4d9d` entrega a entrada imersiva, criação guiada, uso com
+  concluído/Agora/Depois, geração por cartão, retry parcial, ajuda e rota
+  canônica `/ludico/rotinas`. A candidata foi inspecionada em desktop e em
+  viewport real 390 × 844, com `scrollWidth=390`; após integração à `main`
+  atual, os controles focados tiveram 76/76 aprovações. TypeScript, lint
+  direcionado, índice de pendências e build Next 16.2.5 com webpack passaram.
+  A regressão completa teve 4.921 aprovações, sete ignorados e duas falhas
+  herdadas da nova entrada “Ayla por tema”, registradas na PEND-265. Relatório:
+  `docs/analises/rotina-visual-ludico5-2026-12-02.md`. **Não baixar ainda:**
+  publicação, health no SHA e teste humano autenticado continuam pendentes.
+  Nenhuma migração foi aplicada.
 - **Preparação isolada do PR #175 em 30/11/2026, sem aplicar a 0102.**
   Branch `cursor/ludico-rotina-kit-974c`; recebida em `a704dd87`, atualizada
   com a integração `b1007e57` no merge local `be6101b8`. O HTML original
@@ -11807,7 +11823,27 @@ STATUS: **PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE** · Aberta em: 2
 - **Critério de conclusão:** evidência autenticada de skill correta, perfil
   correto, resposta no formato aprovado e gravação somente após revisão.
 
-**Proximo ID livre: PEND-265. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+---
+
+### PEND-265
+
+**Teste do menu familiar ainda exige cinco portas depois da inclusão da Ayla por tema**
+
+- **Categoria:** Qualidade · **Prioridade:** P2 · **Estado:** PENDENTE.
+- **Origem:** regressão completa da candidata da Rotina Visual em 02/12/2026,
+  já sobre `origin/main` em `eb41a147`.
+- **Evidência:** `apps/web/src/app/(app)/sidebar.tsx` inclui a sexta entrada
+  “Ayla por tema”, mas `apps/web/src/app/(app)/navegacao-familia.test.tsx`
+  continua exigindo exatamente cinco links. A suíte teve 4.921 aprovações,
+  sete testes ignorados e somente essas duas falhas, uma para cada valor de
+  `temPlanos`.
+- **Limite desta frente:** não foi corrigida porque pertence à entrega da Ayla
+  por tema, não à Rotina Visual. Os 76 controles focados da Rotina passaram.
+- **Critério de conclusão:** decidir se “Ayla por tema” integra a navegação
+  principal definitiva e atualizar implementação e oráculo em conjunto; a
+  suíte completa deve terminar sem essas duas falhas.
+
+**Proximo ID livre: PEND-266. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.

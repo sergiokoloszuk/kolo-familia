@@ -1,8 +1,9 @@
 # SPEC — Rotina / Sequência Visual
 
 **Estado:** DESEJADO consolidado · ATUAL auditado · **decisões D-R1 a D-R5
-tomadas em 2026-08-08** · implementação em fatias · **aguardando validação
-ponta a ponta**. Fechamento técnico mais recente:
+tomadas em 2026-08-08** · direção visual `ludico5.html` aprovada e implementada
+em 2026-12-02 · **aguardando validação humana autenticada ponta a ponta**.
+Fechamento técnico mais recente:
 [Rotina Visual — Etapa 1, 30/09/2026](../analises/rotina-etapa-1-2026-09-30.md).
 Fonte: decisões de produto do Sérgio (2026-08-08) + auditoria do código de
 2026-08-08. Pendência: **PEND-004**.
@@ -10,6 +11,28 @@ Fonte: decisões de produto do Sérgio (2026-08-08) + auditoria do código de
 > A família **não precisa conhecer o nome da funcionalidade**. A pergunta que
 > decide tudo: *este problema pode melhorar se a criança conseguir visualizar o
 > que vai acontecer e o que vem depois?*
+
+## 0 · Entrega visual aprovada em 2026-12-01
+
+A fonte visual aprovada para a página é `ludico5.html`, SHA-256
+`EE0338A5FEAC8CEE15832F6FA65A36355F7B08DD64ED1C3275877C709AD658E6`.
+A aprovação explícita autorizou implementar e publicar somente a Rotina Visual;
+as demais atividades do Lúdico continuam fora desta frente.
+
+Contrato desta entrega:
+
+- entrada imersiva roxa, com cabeçalho “Nova rotina”, progresso e modelos;
+- criação em etapas, mantendo colagem de sequência, personagem e tema;
+- tela de uso que distingue concluído, “Agora” e “Depois”;
+- geração assíncrona honesta, com estado por cartão e retry parcial;
+- rota canônica para a família e para a Ayla:
+  `https://app.kolofamilia.com.br/ludico/rotinas`;
+- responsividade sem rolagem horizontal em 390 × 844 e equivalência visual em
+  desktop; o seletor de criança permanece disponível quando houver mais de uma;
+- nenhuma migração nova e nenhum disparo de WhatsApp, e-mail ou cobrança.
+
+Relatório da candidata e das provas:
+[Rotina Visual — direção ludico5, 02/12/2026](../analises/rotina-visual-ludico5-2026-12-02.md).
 
 ---
 
