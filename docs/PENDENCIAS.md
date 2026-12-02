@@ -1775,6 +1775,22 @@ conflito. Esta ficha é o registro de estado; o laudo é a prova.
 Categoria: Produto · Prioridade: **P2** · Estado: **AGUARDANDO VALIDAÇÃO**
 Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
 
+- **Kit de espera implementado e autorizado para publicação por Karina em
+  02/12/2026.** A rota `/ludico/kit-espera` segue o visual aprovado de
+  `ludico5.html`, aparece no hub e na Ajuda e entrega quatro atalhos reais:
+  Timer preconfigurado com lagarta e cinco minutos; “Eu vejo com meus
+  olhinhos”; quatro cartões para pedir com o limite de CAA visível; e a
+  mini-história “A espera no zoológico” com cinco ilustrações originais do
+  protótipo. O texto usa a criança ativa sem inferir gênero nem afirmar que
+  ela “sabe esperar”; `ConteudoDaCrianca` e a chave do membro limpam o estado
+  local na troca de irmão. Contexto, página e cartão selecionado são efêmeros
+  e a tela avisa que não são guardados ao sair. Nenhuma migração ou escrita
+  de banco foi criada. Prova local: 187/187 testes do Lúdico; regressão com
+  4.965 aprovações e sete ignorados; TypeScript, lint focal e build Next
+  16.2.5/Webpack com 114 páginas passaram. A captura em 390 × 844 mediu
+  `scrollWidth=390`, sem overflow horizontal. Por urgência, Karina autorizou
+  publicar antes de avaliar visualmente. **Não baixar:** faltam health no SHA,
+  smoke autenticado e o aceite posterior de Karina no app.
 - **“Primeiro e depois” aprovado, publicado e aprovado por Karina no app
   (02/12/2026).** O commit funcional `1bc18665`, integrado à `main` em
   `e3a338ec`, entrega a rota canônica `/ludico/primeiro-depois` e a nova entrada

@@ -3,6 +3,7 @@ import { VideoAjuda } from "@/components/video-guia";
 import {
   ArrowRight,
   ArrowRightLeft,
+  Backpack,
   BookOpen,
   CalendarDays,
   Palette,
@@ -51,6 +52,15 @@ const CARDS: Card[] = [
     href: "/ludico/primeiro-depois",
     tone: { bar: "bg-brand-yellow", chip: "bg-brand-yellow/15 text-brand-purple" },
     destaque: "Dois cartões",
+  },
+  {
+    titulo: "Atravessar uma espera",
+    ferramenta: "Kit de espera",
+    desc: "Tenha cronômetro, brincadeira, cartões para pedir e uma mini-história juntos no celular.",
+    icone: Backpack,
+    href: "/ludico/kit-espera",
+    tone: { bar: "bg-brand-purple", chip: "bg-kolo-lilas-bg-2 text-brand-purple" },
+    destaque: "Consultório, fila ou viagem",
   },
   {
     titulo: "Preparar um momento",

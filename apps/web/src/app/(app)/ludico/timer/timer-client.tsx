@@ -11,7 +11,7 @@ const DURACOES = [1, 2, 3, 5, 10, 15, 20, 30];
 const DEPOIS_SUGESTOES = ["jantar", "dormir", "tomar banho", "guardar os brinquedos", "ir pra escola"];
 
 type Fase = "setup" | "antecipacao" | "rodando" | "pausado" | "fim";
-type TemaKey = "arco_iris" | "lagarta" | "piscina";
+export type TemaKey = "arco_iris" | "lagarta" | "piscina";
 
 type Tema = {
   label: string;
@@ -84,11 +84,19 @@ const TEMAS: Record<TemaKey, Tema> = {
   },
 };
 
-export function TimerClient({ depoisInicial = "" }: { depoisInicial?: string }) {
+export function TimerClient({
+  depoisInicial = "",
+  temaInicial = "arco_iris",
+  duracaoInicial = 10,
+}: {
+  depoisInicial?: string;
+  temaInicial?: TemaKey;
+  duracaoInicial?: number;
+}) {
   const [fase, setFase] = useState<Fase>("setup");
-  const [duracaoMin, setDuracaoMin] = useState(10);
+  const [duracaoMin, setDuracaoMin] = useState(duracaoInicial);
   const [depois, setDepois] = useState(depoisInicial);
-  const [tema, setTema] = useState<TemaKey>("arco_iris");
+  const [tema, setTema] = useState<TemaKey>(temaInicial);
 
   const totalMs = duracaoMin * 60 * 1000;
 

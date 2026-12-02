@@ -24,6 +24,7 @@ const ROTAS_AJUDA: { rota: string; label: string }[] = [
   { rota: "/ludico", label: "Lúdico" },
   { rota: "/ludico/rotinas", label: "Rotina Visual" },
   { rota: "/ludico/primeiro-depois", label: "Primeiro e depois" },
+  { rota: "/ludico/kit-espera", label: "Kit de espera" },
   { rota: "/historias/criar", label: "Criar uma história" },
   { rota: "/registrar/diario", label: "Registrar o dia" },
   { rota: "/configuracoes", label: "Configurações" },
@@ -44,6 +45,7 @@ const MAPA = `# Mapa do app Kolo Família (telas reais e o que se faz em cada um
 - /ludico (Lúdico): engloba Histórias ilustradas, Rotinas visuais (cards), Primeiro e depois, "O que o desenho conta" (leitura de desenho), Meditação guiada, Timer lúdico e o Avatar da criança.
 - /ludico/rotinas (Rotina Visual): abre direto a criação. Escolha um modelo ou "Do zero", confira os passos na ordem, escolha quem aparece e o tema e toque em "Criar a rotina". A rotina fica salva; ao reabrir, use um cartão por vez, marque "Feito!", organize, imprima ou tente novamente somente um cartão que falhou.
 - /ludico/primeiro-depois (Primeiro e depois): escolha dois cartões para mostrar o que acontece primeiro e o que vem depois. Marque o primeiro como feito para destacar o próximo; também dá para abrir o cronômetro e imprimir os dois cartões. As escolhas desta atividade não ficam salvas ao sair.
+- /ludico/kit-espera (Kit de espera): reúne quatro apoios para consultório, restaurante, fila ou viagem de carro: cronômetro de lagarta com 5 minutos, a brincadeira "Eu vejo com meus olhinhos", cartões rápidos para pedir e a mini-história "A espera no zoológico". O lugar escolhido e o ponto da atividade não ficam salvos ao sair.
 - /historias/criar (Criar uma história): abre direto a criação de história ilustrada. O avatar é opcional: a pessoa pode protagonizar com seu avatar ou a história pode usar animais, dinossauros, robôs e personagens fictícios. Confira a situação e o objetivo, escolha os personagens, o estilo visual 3D e de 3 a 6 páginas; então toque em "Criar história". A geração pode levar cerca de um minuto.
 - /configuracoes (Configurações): acompanhamento da Ayla no WhatsApp (ligar/desligar, horário, frequência) e categorias de comunicação. Sub-telas:
   - /configuracoes/conta (Minha conta): mudar o nome e "como prefere ser chamada", trocar senha, EXPORTAR seus dados, e EXCLUIR a conta.
