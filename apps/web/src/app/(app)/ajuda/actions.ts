@@ -37,7 +37,7 @@ const MAPA = `# Mapa do app Kolo Família (telas reais e o que se faz em cada um
 
 - /painel (Início / Home): visão da semana — saudação, "tira de sinais" (estado do Perfil, ritmo da semana, última conversa), "foco da semana", pequenas conquistas e o "Registro do dia" inline.
 - /kolo-vivo (Perfil): o retrato vivo de cada criança e da família. Editar as seções (o essencial, o jeito, sensorial, comunicação, alimentação, sono, regulação, etc.; e da família: composição, rotina, recursos). Com 2+ crianças, há um seletor no topo pra trocar de filho. Sugestões novas aparecem num aviso pra aprovar/descartar.
-- /ayla-por-tema (Ayla por tema): escolha o assunto em que quer ajuda hoje e abra ou retome a conversa da criança ativa. Cada tema usa o Perfil e um conhecimento específico.
+- /ayla-por-tema (Ayla por tema): na primeira entrada, complete o Perfil Essencial da criança; depois escolha um assunto e abra ou retome a conversa. Cada card tem “Retrato deste tema” para consultar e atualizar o que a Ayla usa nas orientações.
 - /registrar/diario (Registrar o dia / Registro Diário): check-in (como você está e como a criança está) + conquista, desafio, observação e contexto (quem estava, como reagiu). A IA organiza e guarda na Evolução.
 - /evolucao (Evolução): como a criança está ao longo do tempo, por tema, e o que ajudou. No fim, dá pra gerar um RELATÓRIO pra escola ou terapeuta (a IA escreve, você edita e baixa em PDF).
 - /ludico (Lúdico): engloba Histórias ilustradas, Rotinas visuais (cards), "O que o desenho conta" (leitura de desenho), Meditação guiada, Timer lúdico e o Avatar da criança.

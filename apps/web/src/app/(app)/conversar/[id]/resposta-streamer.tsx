@@ -51,6 +51,7 @@ export function RespostaStreamer({
   const [texto, setTexto] = useState("");
   const [situacoesSelecionadas, setSituacoesSelecionadas] = useState<string[]>([]);
   const [prioridade, setPrioridade] = useState<string | null>(null);
+  const [mostrarTodasSituacoes, setMostrarTodasSituacoes] = useState(false);
   const [gravando, setGravando] = useState(false);
   const [transcrevendo, setTranscrevendo] = useState(false);
   const [avisoAudio, setAvisoAudio] = useState<string | null>(null);
@@ -138,6 +139,7 @@ export function RespostaStreamer({
   async function enviar(
     textoDireto?: string,
     especialistaSituacoes?: { selecionadas: string[]; prioridade: string },
+    especialistaAcao?: "situacoes" | "atalho",
   ) {
     const t = (textoDireto ?? texto).trim();
     if (!t || streaming) return;
@@ -153,6 +155,7 @@ export function RespostaStreamer({
       conversaId,
       texto: t,
       especialistaSituacoes,
+      especialistaAcao,
     });
     if (!r.ok) {
       setErro(r.error);
@@ -209,6 +212,7 @@ export function RespostaStreamer({
     void enviar(
       `Estas situações fazem sentido por aqui:\n${lista}\n\nA que mais precisa de ajuda agora é: ${prioridade}.`,
       { selecionadas: situacoesSelecionadas, prioridade },
+      "situacoes",
     );
   }
 
@@ -348,7 +352,7 @@ export function RespostaStreamer({
               Marque todas as que fizerem sentido. Isso ajuda a Ayla a não começar do zero.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              {situacoesIniciais.map((situacao) => {
+              {(mostrarTodasSituacoes ? situacoesIniciais : situacoesIniciais.slice(0, 6)).map((situacao) => {
                 const selecionada = situacoesSelecionadas.includes(situacao);
                 return (
                   <button
@@ -368,6 +372,15 @@ export function RespostaStreamer({
                 );
               })}
             </div>
+            {situacoesIniciais.length > 6 && (
+              <button
+                type="button"
+                onClick={() => setMostrarTodasSituacoes((valor) => !valor)}
+                className="mt-3 text-sm font-bold text-brand-purple underline-offset-4 hover:underline"
+              >
+                {mostrarTodasSituacoes ? "Mostrar menos" : `Mostrar mais ${situacoesIniciais.length - 6}`}
+              </button>
+            )}
 
             {situacoesSelecionadas.length > 0 && (
               <div className="mt-6 border-t border-foreground/[0.07] pt-5">
@@ -433,7 +446,8 @@ export function RespostaStreamer({
         !checagem &&
         !streaming &&
         (!pendingUser || respostaChegou) && (
-        <section className="rounded-3xl border border-brand-purple/15 bg-gradient-to-br from-white to-brand-purple/[0.055] p-5 shadow-sm md:p-6">
+        <section className="relative overflow-hidden rounded-3xl border border-brand-yellow/55 bg-gradient-to-br from-white via-white to-brand-yellow/[0.12] p-5 shadow-md md:p-6">
+          <span aria-hidden className="absolute inset-x-0 top-0 h-1.5 bg-brand-yellow" />
           <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-brand-purple">
             Sua próxima escolha
           </p>
@@ -451,8 +465,8 @@ export function RespostaStreamer({
                 key={atalho}
                 type="button"
                 variant="outline"
-                onClick={() => void enviar(atalho)}
-                className="h-auto min-h-11 rounded-full border-brand-purple/20 bg-white px-4 py-2.5 text-left font-medium shadow-sm hover:border-brand-purple/45 hover:bg-brand-purple/[0.045]"
+                onClick={() => void enviar(atalho, undefined, "atalho")}
+                className="h-auto min-h-11 rounded-full border-brand-yellow-dark/25 bg-brand-yellow/[0.16] px-4 py-2.5 text-left font-semibold text-brand-purple-dark shadow-sm hover:border-brand-yellow-dark/45 hover:bg-brand-yellow/30"
               >
                 {atalho}
               </Button>

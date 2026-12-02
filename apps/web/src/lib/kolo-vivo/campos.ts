@@ -19,6 +19,7 @@ export const MEMBRO_CAMPOS_TOPLEVEL = [
 
 /** Chaves dentro de categorias_extras (espelham as skills + domínios novos). */
 export const MEMBRO_CAMPOS_EXTRAS = [
+  "especialistas_essencial",
   "comunicacao",
   "socializacao",
   "imitacao",
@@ -48,6 +49,7 @@ export const MEMBRO_CAMPOS_TODOS = [
 /** Rótulo legível de cada campo — fonte única pra UI, relatório e Ayla. */
 export const MEMBRO_CAMPO_LABEL: Record<string, string> = {
   essencial: "O essencial",
+  especialistas_essencial: "Perfil Essencial dos especialistas",
   como_e: "Como é / interesses",
   corpo_rotina: "Corpo e rotina",
   desafios_regulacao: "Desafios",

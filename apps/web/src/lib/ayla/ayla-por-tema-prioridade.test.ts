@@ -18,6 +18,15 @@ const ROUTE = readFileSync(
   "utf8",
 );
 const APRENDER = readFileSync(new URL("./aprender-especialista.ts", import.meta.url), "utf8");
+const HUB = readFileSync(
+  new URL("../../app/(app)/ayla-por-tema/ayla-por-tema-client.tsx", import.meta.url),
+  "utf8",
+);
+const HUB_ACTIONS = readFileSync(
+  new URL("../../app/(app)/ayla-por-tema/actions.ts", import.meta.url),
+  "utf8",
+);
+const CONTEXT = readFileSync(new URL("../ia/context.ts", import.meta.url), "utf8");
 
 describe("frente prioritária dos Especialistas", () => {
   it("feedback positivo avança sem ser enviado como pergunta comum para a IA", () => {
@@ -62,5 +71,32 @@ describe("frente prioritária dos Especialistas", () => {
     expect(APRENDER.indexOf("situacoesUnicas.length > 0")).toBeLessThan(
       APRENDER.indexOf("const proposta = await extrairDoTurno"),
     );
+  });
+
+  it("mostra seis situações, um mostrar mais e o aprofundamento amarelo", () => {
+    expect(STREAMER).toContain("situacoesIniciais.slice(0, 6)");
+    expect(STREAMER).toContain("Mostrar mais");
+    expect(STREAMER).toContain("border-brand-yellow/55");
+    expect(STREAMER).toContain("bg-brand-yellow/[0.16]");
+  });
+
+  it("persiste o Perfil Essencial por criança, confere erro e o injeta em toda skill", () => {
+    expect(HUB_ACTIONS).toContain("salvarPerfilEssencialEspecialistas");
+    expect(HUB_ACTIONS).toContain('.eq("family_account_id", family.id)');
+    expect(HUB_ACTIONS).toContain("if (error) return { ok: false");
+    expect(CONTEXT).toContain('camposMembroAcionados.add("especialistas_essencial")');
+  });
+
+  it("a segunda visita oferece consulta e atualização sem botão de encerramento", () => {
+    expect(HUB).toContain("Retrato deste tema");
+    expect(HUB).toContain("Ver e atualizar");
+    expect(HUB).toContain("Atualizar este tema");
+    expect(HUB).toContain("perfilEssencialCompleto");
+  });
+
+  it("marca cliques estruturados para evitar o classificador sem afetar texto livre", () => {
+    expect(ACTIONS).toContain('especialistaAcao: z.enum(["situacoes", "atalho"])');
+    expect(ROUTE).toContain("turnoEstruturado");
+    expect(ROUTE).toContain("performance");
   });
 });

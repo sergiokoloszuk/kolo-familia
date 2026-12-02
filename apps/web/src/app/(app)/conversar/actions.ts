@@ -155,6 +155,7 @@ export async function criarConversa(
 const adicionarMsgSchema = z.object({
   conversaId: z.string().uuid(),
   texto: z.string().trim().min(1, "Mensagem vazia").max(2000),
+  especialistaAcao: z.enum(["situacoes", "atalho"]).optional(),
   especialistaSituacoes: z
     .object({
       selecionadas: z.array(z.string().trim().min(1).max(140)).min(1).max(8),
@@ -167,7 +168,7 @@ export async function adicionarMensagemUsuario(
   input: z.infer<typeof adicionarMsgSchema>,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   try {
-    const { conversaId, texto, especialistaSituacoes } = adicionarMsgSchema.parse(input);
+    const { conversaId, texto, especialistaSituacoes, especialistaAcao } = adicionarMsgSchema.parse(input);
     const { supabase, family } = await requireFamily();
     await requireActiveWrite(family.id);
 
@@ -179,10 +180,12 @@ export async function adicionarMensagemUsuario(
       .maybeSingle();
     if (!conversa) return { ok: false, error: "Conversa não encontrada." };
     const contexto = conversa.contexto_inicial as { origem?: string } | null;
-    if (especialistaSituacoes) {
+    if (especialistaSituacoes || especialistaAcao) {
       if (contexto?.origem !== "ayla_por_tema") {
         return { ok: false, error: "Seleção temática inválida para esta conversa." };
       }
+    }
+    if (especialistaSituacoes) {
       if (!especialistaSituacoes.selecionadas.includes(especialistaSituacoes.prioridade)) {
         return { ok: false, error: "A prioridade precisa estar entre as situações marcadas." };
       }
@@ -193,13 +196,19 @@ export async function adicionarMensagemUsuario(
       family_account_id: family.id,
       papel: "user",
       conteudo: texto,
-      metadata: especialistaSituacoes
-        ? {
+      metadata:
+        especialistaSituacoes || especialistaAcao
+          ? {
+            especialista_acao: especialistaAcao
+              ? { versao: 1, tipo: especialistaAcao }
+              : { versao: 1, tipo: "situacoes" },
+            ...(especialistaSituacoes ? {
             especialista_situacoes: {
               versao: 1,
               selecionadas: [...new Set(especialistaSituacoes.selecionadas)],
               prioridade: especialistaSituacoes.prioridade,
             },
+            } : {}),
           }
         : undefined,
     });

@@ -5,7 +5,7 @@
 **Risco:** CRÍTICO — IA orienta família, usa dado comportamental de criança e
 registra avaliação associada à conversa
 **Dona de produto:** Karina
-**Estado atual:** EM EXECUÇÃO · correção prioritária P antes do Gate 0
+**Estado atual:** EM EXECUÇÃO · frente P publicada; frente P2 aprovada
 
 ## Objetivo
 
@@ -155,6 +155,69 @@ Aprendizado sobre Manu; não autoriza mudança na Demo nem no WhatsApp.
 **Rollback da frente P:** reverter separadamente o estado de feedback, o
 handoff visual e o aprendizado automático. O Perfil já incorporado não é apagado
 por rollback automático.
+
+## Frente prioritária P2 — Perfil Essencial, Retrato e latência evitável
+
+**Aprovada por Produto em 02/12/2026.** A especificação funcional está em
+[Perfil Essencial e Retrato dos Especialistas](specs/perfil-essencial-especialistas-SPEC.md).
+
+### Baseline congelado antes da implementação
+
+- A entrada de `/ayla-por-tema` carrega membros, skills e conversas, mas não lê
+  o conteúdo do Perfil para decidir se falta contexto essencial.
+- A primeira conversa pergunta somente situações do tema. Forma de
+  comunicação, compreensão, entrada na interação e interesses podem estar
+  ausentes e só aparecem se o modelo resolver perguntar.
+- Não existe uma superfície temática para a família consultar e corrigir o que
+  a Ayla usa. O único editor é o Kolo Vivo geral.
+- O turno Web faz até três leituras do histórico: a rota carrega a conversa
+  inteira; `carregarTurnosAnteriores` busca 12 mensagens; `buildContext` busca
+  outras seis.
+- Mesmo quando a família clica uma situação ou uma próxima porta já definida
+  pela interface, `classificarIntencao` chama um segundo modelo. A skill e o
+  tema fixos eliminam a necessidade dessa classificação nesses turnos, mas
+  texto livre ainda precisa dela para preservar crise e desabafo.
+- `jornadaSemTrial`, leitura independente, começa somente depois de
+  `loadActiveSkills` terminar.
+- A resposta só fica visível depois da geração completa e da inspeção de
+  fronteiras. Essa espera é intencional e permanece. O registro atual guarda
+  apenas `r.ms` da geração em `api_calls`; não decompõe preparação, contexto,
+  classificador e persistência.
+- A evidência histórica disponível em PEND-038 para conversa Web é uma amostra
+  insuficiente de **14,999 s de modelo** e **21.618 tokens de prompt**. Ela
+  prova que não se pode atribuir a demora somente ao banco e não serve como
+  percentil de produção.
+
+### Causa raiz e candidata autorizada
+
+1. **Contexto essencial sem dono estrutural:** será um bloco versionado dentro
+   de `perfil_vivo_membro.categorias_extras`, lido por todos os especialistas.
+2. **Continuidade invisível:** o hub ganha `Retrato deste tema`, com consulta e
+   atualização opcionais; o checklist só interrompe enquanto estiver incompleto.
+3. **Trabalho evitável em cliques estruturados:** esses turnos deixam de chamar
+   o classificador; texto livre não muda.
+4. **Leituras independentes serializadas:** catálogo e jornada comercial
+   começam na mesma onda de leitura.
+5. **Latência sem decomposição:** metadata da resposta e `api_calls.meta`
+   passam a registrar etapas, sem conteúdo adicional.
+
+### Gates P2
+
+- [x] P2.1 · persistência parcial, retomada e atualização conferem erro;
+- [x] P2.2 · segunda visita não repete checklist completo;
+- [x] P2.3 · Perfil Essencial chega a todos os especialistas;
+- [x] P2.4 · retrato respeita família, criança e tema;
+- [x] P2.5 · seis situações iniciais e `Mostrar mais` preservam seleção;
+- [x] P2.6 · clique estruturado não chama classificador; texto livre chama;
+- [x] P2.7 · tempos por etapa ficam observáveis e sem conteúdo sensível;
+- [ ] P2.8 · testes, typecheck, lint, build, deploy e smoke real.
+
+**Prova local P2 (02/12/2026):** 28 testes focais e regressão completa com
+4.914 aprovações e sete testes ignorados; TypeScript sem erros; lint dos
+arquivos tocados sem erros (oito avisos preexistentes em `context.ts` e
+`engine.ts`); índice de 201 pendências sincronizado e cinco controles do índice
+aprovados; build Next 16.2.5 com Webpack compilou, tipou e gerou 112 páginas.
+P2.8 continua aberto até deploy, health, smoke autenticado e teste mobile.
 
 ## Contrato de avaliação
 

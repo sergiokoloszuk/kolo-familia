@@ -27,6 +27,7 @@ import {
 import { validateWithAI } from "./validator-ai";
 import {
   intencaoParaEspecialista,
+  classificadorNecessarioNoTurno,
   PROMPT_PILOTO_AYLA_POR_TEMA,
 } from "@/lib/ayla/ayla-por-tema";
 
@@ -97,6 +98,8 @@ export async function prepararRespostaStream(params: {
   conversaId: string;
   userInput: string;
   especialista?: { skill: string; tema: string } | null;
+  /** Clique numa opção cuja semântica já é conhecida pela interface. */
+  turnoEstruturado?: boolean;
 }) {
   const {
     supabase,
@@ -106,9 +109,31 @@ export async function prepararRespostaStream(params: {
     conversaId,
     userInput,
     especialista = null,
+    turnoEstruturado = false,
   } = params;
 
-  const skills = await loadActiveSkills(supabase);
+  const inicioPreparacao = Date.now();
+  const tempos = {
+    catalogo_ms: 0,
+    jornada_ms: 0,
+    historico_classificador_ms: 0,
+    contexto_ms: 0,
+    classificador_ms: 0,
+  };
+  const medir = async <T>(promessa: Promise<T>, guardar: (ms: number) => void) => {
+    const inicio = Date.now();
+    try {
+      return await promessa;
+    } finally {
+      guardar(Date.now() - inicio);
+    }
+  };
+  // Leituras independentes começam juntas. Antes a jornada comercial só
+  // começava depois de o catálogo inteiro terminar.
+  const [skills, semTrial] = await Promise.all([
+    medir(loadActiveSkills(supabase), (ms) => { tempos.catalogo_ms = ms; }),
+    medir(jornadaSemTrial(supabase), (ms) => { tempos.jornada_ms = ms; }),
+  ]);
   if (skills.length === 0) {
     throw new Error("Nenhuma skill ativa cadastrada.");
   }
@@ -133,31 +158,51 @@ export async function prepararRespostaStream(params: {
   // A VIRADA COMERCIAL vale para a web também (PEND-257): sem ela, a Ayla do
   // app seguia dizendo "o teste grátis é de 7 dias" depois que o teste acabou
   // para quem chega. Mesma decisão do WhatsApp; erro de leitura = o fato de hoje.
-  const [roteadas, anterior, semTrial] = await Promise.all([
+  const classificadorNecessario = classificadorNecessarioNoTurno({
+    especialista: Boolean(especialista),
+    turnoEstruturado,
+  });
+  const [roteadas, anterior] = await Promise.all([
     roteamento,
-    carregarTurnosAnteriores(supabase, conversaId, userInput),
-    jornadaSemTrial(supabase),
+    classificadorNecessario
+      ? medir(
+          carregarTurnosAnteriores(supabase, conversaId, userInput),
+          (ms) => { tempos.historico_classificador_ms = ms; },
+        )
+      : Promise.resolve({ historico: [], tema: especialista?.tema ?? null }),
   ]);
 
   const [ctx, turno] = await Promise.all([
-    buildContext(supabase, {
-      familyId,
-      membroAtipicoId,
-      skills: roteadas.map((r) => r.skill),
-      conversaId,
-      // FASE 4A.1 · só a conversa em streaming (Estratégias) passa o relato.
-      // `respondAsOutputType`, logo abaixo, não passa — artefato não é conversa.
-      relato: userInput,
-    }),
-    classificarIntencao({
-      // A telemetria do classificador vai para `api_calls`, que a sessão da
-      // família não pode escrever. Ver a nota em `telemetria`, acima.
-      supabase: telemetria,
-      familyId,
-      texto: userInput,
-      historico: anterior.historico,
-      temaAnterior: anterior.tema,
-    }),
+    medir(
+      buildContext(supabase, {
+        familyId,
+        membroAtipicoId,
+        skills: roteadas.map((r) => r.skill),
+        conversaId,
+        // FASE 4A.1 · só a conversa em streaming (Estratégias) passa o relato.
+        // `respondAsOutputType`, logo abaixo, não passa — artefato não é conversa.
+        relato: userInput,
+      }),
+      (ms) => { tempos.contexto_ms = ms; },
+    ),
+    classificadorNecessario
+      ? medir(
+          classificarIntencao({
+            // A telemetria do classificador vai para `api_calls`, que a sessão da
+            // família não pode escrever. Ver a nota em `telemetria`, acima.
+            supabase: telemetria,
+            familyId,
+            texto: userInput,
+            historico: anterior.historico,
+            temaAnterior: anterior.tema,
+          }),
+          (ms) => { tempos.classificador_ms = ms; },
+        )
+      : Promise.resolve({
+          intencao: "desafio" as const,
+          tema: especialista?.tema ?? null,
+          aceite: null,
+        }),
   ]);
 
   // O histórico já inclui a última mensagem do usuário (= userInput);
@@ -197,6 +242,11 @@ export async function prepararRespostaStream(params: {
     intencao: turno.intencao,
     tema: temaDoTurno,
     ctx,
+    performance: {
+      ...tempos,
+      preparacao_total_ms: Date.now() - inicioPreparacao,
+      classificador_ignorado: !classificadorNecessario,
+    },
   };
 }
 

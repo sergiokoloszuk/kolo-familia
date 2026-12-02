@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  classificadorNecessarioNoTurno,
   PROMPT_PILOTO_AYLA_POR_TEMA,
   TEMAS_AYLA,
   checagemEspecialista,
@@ -135,5 +136,26 @@ describe("Ayla por tema", () => {
         },
       ]),
     ).toBeNull();
+  });
+
+  it("não gasta classificador em clique estruturado, mas preserva texto livre", () => {
+    expect(
+      classificadorNecessarioNoTurno({
+        especialista: true,
+        turnoEstruturado: true,
+      }),
+    ).toBe(false);
+    expect(
+      classificadorNecessarioNoTurno({
+        especialista: true,
+        turnoEstruturado: false,
+      }),
+    ).toBe(true);
+    expect(
+      classificadorNecessarioNoTurno({
+        especialista: false,
+        turnoEstruturado: true,
+      }),
+    ).toBe(true);
   });
 });
