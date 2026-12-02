@@ -84,9 +84,9 @@ export async function lerCorpo(req: NextRequest): Promise<Record<string, unknown
   }
 }
 
-/** Para onde o resumo e o fim da demonstração levam: cadastro, sem teste. */
+/** Para onde o resumo leva: planos e pagamento, sem oferecer outro teste. */
 export function linkCadastro(): string {
-  return `${appUrlPublica()}/signup?de=demonstracao&utm_source=demo_ayla&utm_medium=whatsapp&utm_campaign=demo_encantamento&utm_content=resumo`;
+  return `${appUrlPublica()}/precos?de=demonstracao&utm_source=demo_ayla&utm_medium=whatsapp&utm_campaign=demo_encantamento&utm_content=resumo`;
 }
 
 export function dependenciasReais(): Dependencias {

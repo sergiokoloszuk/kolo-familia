@@ -27,9 +27,8 @@ function dataLegivel(valor: string | null): string {
 /**
  * SIMULADOR DA DEMONSTRAÇÃO DA LANDING (PEND-259).
  *
- * Mesma Ayla e mesma montagem de prompt que a visitante vai encontrar. A
- * condução é o documento “Demonstração (landing)” de `/admin/documentos`:
- * editar e ativar continua lá; aqui só se experimenta, sem limite e sem gravar.
+ * Mesma Ayla e mesmo responder que a visitante encontra. Aqui se experimenta
+ * sem limite, sem OTP, sem WhatsApp e sem gravar uma demonstração.
  */
 export default async function DemonstracaoAdminPage() {
   await requireAdmin();
@@ -57,11 +56,13 @@ export default async function DemonstracaoAdminPage() {
           nada é gravado, nenhum código é pedido e nenhuma mensagem sai.
         </p>
         <p className="mt-2 text-sm">
-          A condução é editada em{" "}
-          <Link href="/admin/documentos" className="underline">
-            /admin/documentos → Demonstração (landing)
-          </Link>
-          . Salve como rascunho, teste aqui e ative quando estiver bom.
+          O teste ilimitado fica nesta mesma página, abaixo dos indicadores. Para conferir se Rosangela também
+          pode entrar, abra{" "}
+          <Link href="/admin/admins" className="underline">
+            Admin → Admins
+          </Link>{" "}
+          e confirme que <strong>roteixeira3003@gmail.com</strong> aparece como ativa. Se ainda não estiver, use
+          “Adicionar admin” nessa tela; ela precisa ter feito o cadastro antes.
         </p>
       </div>
 

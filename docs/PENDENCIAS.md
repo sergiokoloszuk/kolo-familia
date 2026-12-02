@@ -11833,6 +11833,23 @@ cuidado com a pessoa adulta, interesses confirmados e caminhos visíveis — sem
 herdar relatórios gigantes, números universais ou inferências automáticas pelo
 diagnóstico. Prova local: 33 testes focais e lint focal passaram; TypeScript
 passou depois da inclusão da lista. Publicação e prova no Admin ainda faltam.
+
+**02/12/2026 — acesso público corrigido em produção:** o segundo portão
+mantinha a Demo restrita à allowlist mesmo com `DEMO_AYLA_HABILITADA=1`. O
+hotfix `435f531e` tornou o acesso público por padrão quando a Demo está ligada;
+`DEMO_PUBLICO=0` agora é a escolha explícita para voltar a uma janela interna.
+O health serviu o SHA em `production`, com banco saudável. O código de seis
+dígitos, a confirmação de posse e o limite único por `telefone_chave` foram
+preservados. Não foi enviado WhatsApp de QA.
+
+**02/12/2026 — segunda candidata local:** `CONTRATO_ORIENTACAO_KOLO` passa a
+ser a fonte única do jeito de orientar para Demo, web/Especialistas e Ayla no
+WhatsApp; cada canal conserva seu formato, memória e capacidades. O simulador
+ilimitado do Admin usa `responderDemoPublica`, sem OTP, envio ou consumo de
+celular. O resumo segue sem envio automático: zero WhatsApps antes da escolha e
+um depois; o link escolhido abre `/precos?de=demonstracao` com UTM. Prova
+local: 124 testes focais, TypeScript e lint focal sem erros passaram. Falta
+publicar, confirmar o SHA e validar acesso de Rosangela em `/admin/admins`.
 **02/12/2026 — próxima missão planejada:** a evolução para uma Demo que parte
 de contexto zero, preserva a voz dos Especialistas, integra questões que
 misturam temas, mede utilidade/cabimento e convida ao pagamento só depois de

@@ -10,6 +10,7 @@ import { DIRETRIZES_BRINCADEIRA, REGRA_BRINCADEIRA_SE_SURGIR } from "@/lib/condu
 // identidade + norte, princípios, regra de sequência, exemplos, piso e tom.
 // Ver lib/conducao/diretrizes.ts. A mesma "cabeça" nos dois canais.
 import { nucleoConducao, FRONTEIRA_DIAGNOSTICO } from "@/lib/conducao/diretrizes";
+import { CONTRATO_ORIENTACAO_KOLO } from "@/lib/conducao/contrato-orientacao";
 import { blocoBoasPraticas } from "@/lib/conhecimento/recuperar";
 import {
   ANCORA_PERFIL,
@@ -224,7 +225,7 @@ ${buildIdentityBlock(skills)}
 
 ${VOZ_CONVERSA}\n\n${REGRA_BRINCADEIRA_SE_SURGIR}${intencao ? `\n\n${blocoIntencao(intencao)}` : ""}${
     entrega
-      ? `\n\n${formasDeEntrega({ canal: "web", tema })}\n\n${INTERESSE_COMO_VEICULO}\n\n${A_CRIANCA_ANTES_DO_ROTULO}`
+      ? `\n\n${CONTRATO_ORIENTACAO_KOLO}\n\n${formasDeEntrega({ canal: "web", tema })}\n\n${INTERESSE_COMO_VEICULO}\n\n${A_CRIANCA_ANTES_DO_ROTULO}`
       : ""
   }
 

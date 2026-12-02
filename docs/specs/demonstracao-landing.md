@@ -147,8 +147,8 @@ Depois, somente se a pessoa escolher o WhatsApp:
 `{ "ok": true, "resumoEnviado": false, "resumo": "...", "linkCadastro": "..." }`
 ou `{ "ok": true, "resumoEnviado": true, "linkCadastro": "..." }`.
 
-Pode ser chamada mais de uma vez: o WhatsApp sai **uma** vez. O link de cadastro
-no WhatsApp usa UTM própria da Demo; a indicação a uma amiga usa outra UTM e
+Pode ser chamada mais de uma vez: o WhatsApp sai **uma** vez. O link de planos
+e pagamento abre `/precos?de=demonstracao` com UTM própria da Demo; a indicação a uma amiga usa outra UTM e
 não inclui o resumo nem a transcrição.
 
 Se vier `motivo: "envio_falhou"` (503), a landing pode chamar de novo depois de alguns segundos.
@@ -169,6 +169,24 @@ Se vier `motivo: "envio_falhou"` (503), a landing pode chamar de novo depois de 
 celulares que receberam e confirmaram o código e, portanto, consumiram a única
 Demo. Pedidos de código não confirmados não aparecem como uso. A lista mostra
 os 200 mais recentes e o total confirmado; seu acesso exige Admin.
+
+## Testar sem limite no Admin
+
+`/admin/demonstracao` usa o mesmo `responderDemoPublica` da landing, mas não
+cria uma demonstração, não pede código, não envia WhatsApp e não consome um
+celular. O botão **Recomeçar** permite repetir quantas vezes for necessário.
+Quem testa precisa aparecer como ativo em `/admin/admins`.
+
+## Uma orientação, canais diferentes
+
+`CONTRATO_ORIENTACAO_KOLO`, em `lib/conducao/contrato-orientacao.ts`, é
+consumido pela Demo, pela web (incluindo Especialistas) e pela Ayla no
+WhatsApp. O contrato guarda mecanismo, forças, ação, fala, porquê, interesses
+confirmados, progressão e limites. Cada canal acrescenta somente suas
+particularidades: a Demo não tem Perfil; Especialistas usam skill e Perfil; a
+Ayla autenticada tem memória e continuidade; web e WhatsApp têm formatações
+distintas. Teste de composição falha se um dos três deixar de importar o
+contrato.
 
 ## Dados pessoais
 

@@ -44,6 +44,7 @@ import { mensagemPedeSeguranca, textoSegurancaSemAcesso } from "./estado-seguran
 // (formato e idioma). A identidade agora vive no CÓDIGO (não mais no banco
 // voz_ayla), o que elimina o drift banco×código.
 import { nucleoConducao } from "@/lib/conducao/diretrizes";
+import { CONTRATO_ORIENTACAO_KOLO } from "@/lib/conducao/contrato-orientacao";
 import { DIRETRIZES_BRINCADEIRA, REGRA_BRINCADEIRA_SE_SURGIR } from "@/lib/conducao/brincadeira-diretrizes";
 import { pedidoExplicitoDeBrincadeira } from "./pedido-brincadeira";
 // FASE 4A · as MESMAS constantes que `lib/ia/prompt.ts` injeta na web. Uma
@@ -443,6 +444,7 @@ async function gerarUmaVez(
     FORMATO_WHATSAPP,
     ...(entrega
       ? [
+          CONTRATO_ORIENTACAO_KOLO,
           formasDeEntrega({ canal: "whatsapp", tema: params.temaAtivo }),
           INTERESSE_COMO_VEICULO,
           A_CRIANCA_ANTES_DO_ROTULO,

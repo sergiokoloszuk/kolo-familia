@@ -14,6 +14,10 @@ const REGRAS = readFileSync(
   resolve(process.cwd(), "src/lib/demo/regras.ts"),
   "utf8",
 );
+const CONTRATO = readFileSync(
+  resolve(process.cwd(), "src/lib/conducao/contrato-orientacao.ts"),
+  "utf8",
+);
 
 describe("jornada pública da Demo", () => {
   it("tem começo, meio e fim satisfeito sempre acessível", () => {
@@ -44,9 +48,10 @@ describe("jornada pública da Demo", () => {
   });
 
   it("preserva o que funcionava no app anterior sem transformar diagnóstico em certeza", () => {
-    expect(REGRAS).toContain("o mecanismo por trás do comportamento");
-    expect(REGRAS).toContain("Interesses são pontes valiosas");
-    expect(REGRAS).toContain("Entregue um bloco completo e útil por vez");
-    expect(REGRAS).toContain("não transforme diagnóstico em perfil automático");
+    expect(REGRAS).toContain("CONTRATO_ORIENTACAO_KOLO");
+    expect(CONTRATO).toContain("o mecanismo por trás da cena");
+    expect(CONTRATO).toContain("Interesse é ponte valiosa");
+    expect(CONTRATO).toContain("entregue um bloco completo por vez");
+    expect(CONTRATO).toContain("Não transforme diagnóstico em perfil automático");
   });
 });

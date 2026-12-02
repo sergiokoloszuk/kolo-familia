@@ -18,7 +18,7 @@ vi.mock("@/lib/ia/provider", () => ({
   },
 }));
 
-const { rotaDemo, preflight, statusDoMotivo } = await import("./http");
+const { rotaDemo, preflight, statusDoMotivo, linkCadastro } = await import("./http");
 
 function req(origem: string | null, corpo = "{}"): NextRequest {
   return {
@@ -83,5 +83,12 @@ describe("acesso público e janela interna da Demo", () => {
   it("DEMO_PUBLICO=1 libera todos", async () => {
     const { telefoneLiberadoNaDemo } = await import("./http");
     expect(telefoneLiberadoNaDemo("11912345678", { DEMO_PUBLICO: "1" })).toBe(true);
+  });
+});
+
+describe("destino depois da Demo", () => {
+  it("leva o resumo para os planos com origem rastreável", () => {
+    expect(linkCadastro()).toContain("/precos?de=demonstracao");
+    expect(linkCadastro()).toContain("utm_medium=whatsapp");
   });
 });

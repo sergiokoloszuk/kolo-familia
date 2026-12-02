@@ -2,34 +2,35 @@
 
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { createServiceRoleClient } from "@/lib/supabase/server";
-import { gerarConversacional } from "@/lib/ia/provider";
-import { simularNoAdmin } from "@/lib/demo/servico";
+import { responderDemoPublica } from "@/lib/demo/candidata-publica";
 
 /**
- * Simula a demonstração da landing com a MESMA montagem de prompt das rotas
- * `/api/demo/*`. Não grava linha, não pede código, não manda WhatsApp e não
- * conta como a demonstração de número nenhum — é aqui que a responsável testa
- * a condução livremente.
+ * Simula a conversa pública atual com o mesmo responder da landing. Não cria
+ * demonstração, não pede código, não manda WhatsApp e não consome celular.
  */
 export async function simularDemonstracao(entrada: {
   historico: Array<{ papel: "pessoa" | "ayla"; texto: string }>;
   texto: string;
-  usarRascunho: boolean;
 }) {
-  await requireAdmin();
-  return simularNoAdmin(
-    {
+  const { user } = await requireAdmin();
+  const historico = entrada.historico
+    .filter((m) => m.papel === "pessoa" || m.papel === "ayla")
+    .slice(-40);
+  const texto = String(entrada.texto ?? "").trim().slice(0, 1500);
+  if (!texto) return { ok: false as const, motivo: "mensagem_invalida" as const };
+  try {
+    const turno = await responderDemoPublica({
       admin: createServiceRoleClient(),
-      // A simulação nunca envia WhatsApp: qualquer tentativa é erro de código.
-      enviarWhatsApp: async () => {
-        throw new Error("simulação do Admin não envia WhatsApp");
-      },
-      gerar: gerarConversacional,
-    },
-    {
-      historico: entrada.historico.filter((m) => m.papel === "pessoa" || m.papel === "ayla"),
-      texto: String(entrada.texto ?? ""),
-      usarRascunho: entrada.usarRascunho,
-    },
-  );
+      demoId: `admin:${user.id}`,
+      turno: Math.floor(historico.length / 2) + 1,
+      nome: user.email?.split("@")[0] || "Teste Admin",
+      historico,
+      texto,
+      segundos: 20 * 60,
+      contexto: null,
+    });
+    return { ok: true as const, resposta: turno.resposta, sugestoes: turno.sugestoes };
+  } catch {
+    return { ok: false as const, motivo: "indisponivel" as const };
+  }
 }

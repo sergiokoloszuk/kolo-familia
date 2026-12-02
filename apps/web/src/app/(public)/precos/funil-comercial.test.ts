@@ -77,6 +77,7 @@ describe("2 · a origem no link — sem PII", () => {
     expect(origemValida("d7")).toBe("d7");
     expect(origemValida("d3")).toBe("d3");
     expect(origemValida("pos_trial")).toBe("pos_trial");
+    expect(origemValida("demonstracao")).toBe("demonstracao");
     // qualquer coisa colada na URL não inventa origem nova
     expect(origemValida("campanha_x")).toBeNull();
     expect(origemValida("")).toBeNull();

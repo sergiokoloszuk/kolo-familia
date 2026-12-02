@@ -6,6 +6,14 @@ const PAGINA = readFileSync(
   resolve(process.cwd(), "src/app/admin/demonstracao/page.tsx"),
   "utf8",
 );
+const ACTION = readFileSync(
+  resolve(process.cwd(), "src/app/admin/demonstracao/actions.ts"),
+  "utf8",
+);
+const SIMULADOR = readFileSync(
+  resolve(process.cwd(), "src/app/admin/demonstracao/simulador-demo.tsx"),
+  "utf8",
+);
 
 describe("admin da demonstração", () => {
   it("lista somente celulares que confirmaram o código", () => {
@@ -16,5 +24,14 @@ describe("admin da demonstração", () => {
 
   it("explica que a chave normalizada impede outra tentativa", () => {
     expect(PAGINA).toContain("não liberam uma segunda tentativa");
+  });
+
+  it("oferece teste ilimitado com o mesmo responder público sem OTP nem celular", () => {
+    expect(ACTION).toContain("responderDemoPublica");
+    expect(ACTION).not.toContain("simularNoAdmin");
+    expect(SIMULADOR).toContain("Teste ilimitado do Admin");
+    expect(SIMULADOR).toContain("não envia WhatsApp");
+    expect(PAGINA).toContain("roteixeira3003@gmail.com");
+    expect(PAGINA).toContain('href="/admin/admins"');
   });
 });

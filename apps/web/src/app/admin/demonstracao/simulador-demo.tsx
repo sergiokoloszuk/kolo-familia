@@ -8,7 +8,7 @@ type Mensagem = { papel: "pessoa" | "ayla"; texto: string };
 export function SimuladorDemo() {
   const [historico, setHistorico] = useState<Mensagem[]>([]);
   const [texto, setTexto] = useState("");
-  const [usarRascunho, setUsarRascunho] = useState(true);
+  const [sugestoes, setSugestoes] = useState<string[]>([]);
   const [aviso, setAviso] = useState<string | null>(null);
   const [pendente, iniciar] = useTransition();
 
@@ -17,27 +17,26 @@ export function SimuladorDemo() {
     if (!t || pendente) return;
     setAviso(null);
     iniciar(async () => {
-      const r = await simularDemonstracao({ historico, texto: t, usarRascunho });
+      const r = await simularDemonstracao({ historico, texto: t });
       if (!r.ok) {
         setAviso(
-          r.motivo === "sem_documento"
-            ? "Não há documento “Demonstração (landing)” em /admin/documentos — nem rascunho nem ativo."
-            : "O modelo não respondeu agora. Tente de novo.",
+          "A conversa pública não respondeu agora. Tente de novo.",
         );
         return;
       }
       setHistorico((h) => [...h, { papel: "pessoa", texto: t }, { papel: "ayla", texto: r.resposta }]);
       setTexto("");
-      setAviso(`Condução usada: ${r.origem === "rascunho" ? "rascunho" : "versão ativa"}${r.versao ? ` v${r.versao}` : ""}.`);
+      setSugestoes(r.sugestoes ?? []);
+      setAviso("Mesma voz e mesmo motor da Demo pública. Este teste não envia WhatsApp nem consome celular.");
     });
   }
 
   return (
     <div className="space-y-4">
-      <label className="flex items-center gap-2 text-sm">
-        <input type="checkbox" checked={usarRascunho} onChange={(e) => setUsarRascunho(e.target.checked)} />
-        Usar o rascunho do documento, se houver (desmarque para testar a versão ativa)
-      </label>
+      <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950">
+        <strong>Teste ilimitado do Admin.</strong> Usa a conversa pública atual, mas não pede código,
+        não envia WhatsApp e não marca nenhum celular como usado.
+      </div>
 
       <div className="space-y-3 rounded-2xl border bg-white p-4">
         {historico.length === 0 ? (
@@ -57,6 +56,22 @@ export function SimuladorDemo() {
           ))
         )}
       </div>
+
+      {sugestoes.length > 0 ? (
+        <div className="flex flex-wrap gap-2">
+          {sugestoes.map((sugestao) => (
+            <button
+              key={sugestao}
+              type="button"
+              disabled={pendente}
+              onClick={() => setTexto(sugestao)}
+              className="min-h-11 rounded-full border border-amber-300 bg-amber-50 px-4 text-sm"
+            >
+              {sugestao}
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       <div className="flex flex-col gap-2 sm:flex-row">
         <textarea
@@ -78,6 +93,7 @@ export function SimuladorDemo() {
           <button
             onClick={() => {
               setHistorico([]);
+              setSugestoes([]);
               setAviso(null);
             }}
             className="rounded-full border px-5 py-2 text-sm"
