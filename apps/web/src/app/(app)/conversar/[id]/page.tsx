@@ -9,6 +9,7 @@ import { RespostaStreamer } from "./resposta-streamer";
 import {
   checagemEspecialista,
   extrairOpcoesAyla,
+  lerFeedbackEspecialista,
   situacoesComunsDoTema,
   temaAylaPorKey,
 } from "@/lib/ayla/ayla-por-tema";
@@ -53,7 +54,10 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
   const temResposta = msgs.some((m) => m.papel === "assistant");
   const temMensagemUsuario = msgs.some((m) => m.papel === "user");
   const ultima = msgs[msgs.length - 1];
-  const precisaResposta = ultima?.papel === "user";
+  const feedbackDaUltima = lerFeedbackEspecialista(ultima?.metadata);
+  const precisaResposta =
+    ultima?.papel === "user" &&
+    (!feedbackDaUltima || feedbackDaUltima.requer_resposta);
 
   // O botão "Montar plano" aparece quando a Kolo OFERECEU o plano na última
   // resposta (marcador) OU quando a própria mãe PEDIU o plano na última
@@ -88,7 +92,7 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
     especialista && ultimaResposta?.conteudo
       ? extrairOpcoesAyla(String(ultimaResposta.conteudo))
       : [];
-  const turnosDaFamilia = msgs.filter((m) => m.papel === "user").length;
+  const respostasDaAyla = msgs.filter((m) => m.papel === "assistant").length;
   const situacoesIniciais =
     especialista && !temMensagemUsuario
       ? situacoesComunsDoTema(
@@ -98,7 +102,7 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
       : [];
   const checagem =
     especialista && ultimaResposta && !precisaResposta
-      ? checagemEspecialista(turnosDaFamilia)
+      ? checagemEspecialista(msgs)
       : null;
 
   return (
@@ -159,7 +163,7 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
         conversaId={conversa.id}
         precisaResposta={precisaResposta}
         temResposta={temResposta}
-        msgCount={msgs.length}
+        assistantCount={respostasDaAyla}
         planoOferecido={planoOferecido}
         assistantLabel={especialista ? "Ayla" : "Kolo"}
         atalhos={especialista && !temMensagemUsuario ? especialista.atalhos : []}

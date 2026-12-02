@@ -44,6 +44,8 @@ describe("Ayla por tema", () => {
     expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("quero tudo");
     expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("[[OPCAO:");
     expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("pedido PEDAGÓGICO");
+    expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("nunca escreva “se ela gosta de Lego”");
+    expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("“Sim, ela gosta de Lego”");
   });
 
   it("extrai próximas portas estruturadas e reconhece a frase já publicada", () => {
@@ -89,10 +91,49 @@ describe("Ayla por tema", () => {
     );
   });
 
-  it("faz só duas checagens leves antes de deixar a conversa seguir", () => {
-    expect(checagemEspecialista(0)).toBeNull();
-    expect(checagemEspecialista(1)?.pergunta).toMatch(/fez sentido/i);
-    expect(checagemEspecialista(2)?.pergunta).toMatch(/cabe na rotina/i);
-    expect(checagemEspecialista(3)).toBeNull();
+  it("avança as checagens pela etapa registrada, não pelo número de turnos", () => {
+    const assistant = { papel: "assistant", metadata: {} };
+    const feedback = (etapa: "compreensao" | "viabilidade", escolha: string) => ({
+      papel: "user",
+      metadata: {
+        especialista_feedback: {
+          etapa,
+          escolha,
+          requer_resposta: false,
+        },
+      },
+    });
+
+    expect(checagemEspecialista([])).toBeNull();
+    expect(checagemEspecialista([assistant])?.etapa).toBe("compreensao");
+    expect(
+      checagemEspecialista([assistant, feedback("compreensao", "Fez bastante sentido")])
+        ?.etapa,
+    ).toBe("viabilidade");
+    expect(
+      checagemEspecialista([
+        assistant,
+        feedback("compreensao", "Fez bastante sentido"),
+        feedback("viabilidade", "Sim, consigo testar"),
+      ]),
+    ).toBeNull();
+  });
+
+  it("feedback parcial encerra a pesquisa e deixa a Ayla ajustar a conversa", () => {
+    expect(
+      checagemEspecialista([
+        { papel: "assistant", metadata: {} },
+        {
+          papel: "user",
+          metadata: {
+            especialista_feedback: {
+              etapa: "compreensao",
+              escolha: "Em parte",
+              requer_resposta: true,
+            },
+          },
+        },
+      ]),
+    ).toBeNull();
   });
 });

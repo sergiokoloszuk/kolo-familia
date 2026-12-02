@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { after } from "next/server";
 import { createClient, createServiceRoleClient } from "@/lib/supabase/server";
 import {
   gerarConversacional,
@@ -12,6 +13,7 @@ import { logEvent } from "@/lib/log";
 import { requireActiveWrite } from "@/lib/auth/require-active-write";
 import { resolveFamily } from "@/lib/auth/current-family";
 import { temaAylaPorKey } from "@/lib/ayla/ayla-por-tema";
+import { aprenderComTurnoEspecialista } from "@/lib/ayla/aprender-especialista";
 
 /**
  * Resposta da Kolo em STREAMING (texto token a token).
@@ -70,7 +72,7 @@ export async function POST(req: NextRequest) {
     // Responde a última mensagem do usuário.
     const { data: msgs, error: mensagensError } = await supabase
       .from("mensagens_skill")
-      .select("papel, conteudo, created_at")
+      .select("id, papel, conteudo, metadata, created_at")
       .eq("conversa_id", conversaId)
       .order("created_at", { ascending: true });
     if (mensagensError) return new Response("Erro ao carregar mensagens", { status: 500 });
@@ -80,6 +82,34 @@ export async function POST(req: NextRequest) {
       return new Response("Nada a responder", { status: 409 });
     }
     const userInput = ultima.conteudo as string;
+    const metadataUltima = ultima.metadata as {
+      especialista_situacoes?: { selecionadas?: unknown };
+    } | null;
+    const situacoesConfirmadas = Array.isArray(
+      metadataUltima?.especialista_situacoes?.selecionadas,
+    )
+      ? metadataUltima.especialista_situacoes.selecionadas.filter(
+          (valor): valor is string => typeof valor === "string" && Boolean(valor.trim()),
+        )
+      : [];
+
+    // O Perfil aprende ao longo da conversa, não quando a pessoa resolve
+    // apertar um botão de encerramento. `after` mantém a extração fora do
+    // tempo percebido; o extrator estrito só incorpora afirmação da família.
+    if (especialista) {
+      after(() =>
+        aprenderComTurnoEspecialista({
+          supabase: createServiceRoleClient(),
+          familyId: family.id,
+          conversaId,
+          mensagemId: ultima.id as string,
+          membroId: (conversa.membro_atipico_id as string | null) ?? null,
+          entrada: userInput,
+          tema: especialista.tema,
+          situacoesConfirmadas,
+        }),
+      );
+    }
 
     const { system, messages, roteadas, intencao, tema, ctx } = await prepararRespostaStream({
       supabase,

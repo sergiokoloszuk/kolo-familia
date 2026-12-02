@@ -6,7 +6,7 @@ import { ArrowRight, Check, Mic, RefreshCw, Square, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RespostaMarkdown, limparRespostaKolo } from "@/components/resposta-markdown";
 import type { ChecagemEspecialista } from "@/lib/ayla/ayla-por-tema";
-import { adicionarMensagemUsuario } from "../actions";
+import { adicionarMensagemUsuario, registrarFeedbackEspecialista } from "../actions";
 import { ConversaAcoes } from "./conversa-acoes";
 
 /**
@@ -19,7 +19,7 @@ export function RespostaStreamer({
   conversaId,
   precisaResposta,
   temResposta,
-  msgCount,
+  assistantCount,
   planoOferecido,
   assistantLabel = "Kolo",
   atalhos = [],
@@ -31,9 +31,9 @@ export function RespostaStreamer({
   conversaId: string;
   precisaResposta: boolean;
   temResposta: boolean;
-  /** Nº de mensagens persistidas (vindo do servidor). Cresce quando o refresh
-   *  traz a resposta salva — usamos isso pra fazer o handoff sem piscar. */
-  msgCount: number;
+  /** Nº de respostas persistidas. Mensagem da família não pode encerrar o
+   * handoff do texto temporário para a resposta salva. */
+  assistantCount: number;
   /** A Kolo ofereceu o plano na última resposta? Só então mostra o botão. */
   planoOferecido: boolean;
   assistantLabel?: string;
@@ -54,6 +54,7 @@ export function RespostaStreamer({
   const [gravando, setGravando] = useState(false);
   const [transcrevendo, setTranscrevendo] = useState(false);
   const [avisoAudio, setAvisoAudio] = useState<string | null>(null);
+  const [feedbackEnviando, setFeedbackEnviando] = useState(false);
   const jaIniciou = useRef(false);
   const streamAtivo = useRef(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -62,13 +63,13 @@ export function RespostaStreamer({
   const audioChunksRef = useRef<Blob[]>([]);
   const limiteAudioRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const desmontandoRef = useRef(false);
-  // Quantas mensagens existiam quando o stream atual começou. A resposta salva
-  // "chegou" quando msgCount passa desse valor — só então limpamos o transmitido.
-  const baselineRef = useRef(msgCount);
-  // A resposta salva "chegou" quando msgCount passa do baseline. Os gates de
+  // Quantas respostas da Ayla existiam quando o stream atual começou. A
+  // mensagem recém-salva da família não pode ser confundida com a resposta.
+  const baselineAssistantRef = useRef(assistantCount);
+  // A resposta salva "chegou" quando assistantCount passa do baseline. Os gates de
   // exibição usam isso pra esconder o transmitido sem buraco; o parcial em si
   // é sobrescrito no início do próximo stream (setParcial("")).
-  const respostaChegou = msgCount > baselineRef.current;
+  const respostaChegou = assistantCount > baselineAssistantRef.current;
   const opcoesDisponiveis =
     opcoesResposta.length > 0
       ? opcoesResposta
@@ -91,7 +92,7 @@ export function RespostaStreamer({
     setErro(null);
     setParcial("");
     setStreaming(true);
-    baselineRef.current = msgCount; // baseline = mensagens antes desta resposta
+    baselineAssistantRef.current = assistantCount;
     try {
       const res = await fetch("/api/conversar/stream", {
         method: "POST",
@@ -114,7 +115,7 @@ export function RespostaStreamer({
         setParcial(acc);
       }
       // Mantém o texto transmitido na tela e pede o refresh. O parcial só some
-      // quando a versão salva entra na lista (via msgCount), sem flash.
+      // quando a versão salva entra na lista (via assistantCount), sem flash.
       setStreaming(false);
       streamAtivo.current = false;
       router.refresh();
@@ -134,7 +135,10 @@ export function RespostaStreamer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [precisaResposta]);
 
-  async function enviar(textoDireto?: string) {
+  async function enviar(
+    textoDireto?: string,
+    especialistaSituacoes?: { selecionadas: string[]; prioridade: string },
+  ) {
     const t = (textoDireto ?? texto).trim();
     if (!t || streaming) return;
     setErro(null);
@@ -145,7 +149,11 @@ export function RespostaStreamer({
     // não pisca no intervalo entre salvar a mensagem e começar o streaming.
     setParcial("");
     setStreaming(true);
-    const r = await adicionarMensagemUsuario({ conversaId, texto: t });
+    const r = await adicionarMensagemUsuario({
+      conversaId,
+      texto: t,
+      especialistaSituacoes,
+    });
     if (!r.ok) {
       setErro(r.error);
       setPendingUser(null);
@@ -153,6 +161,34 @@ export function RespostaStreamer({
       return;
     }
     void stream();
+  }
+
+  async function enviarFeedback(opcao: string) {
+    if (!checagem || feedbackEnviando || streaming) return;
+    setFeedbackEnviando(true);
+    setErro(null);
+    const r = await registrarFeedbackEspecialista({
+      conversaId,
+      etapa: checagem.etapa,
+      escolha: opcao,
+    });
+    if (!r.ok) {
+      setErro(r.error);
+      setFeedbackEnviando(false);
+      return;
+    }
+    jaIniciou.current = true;
+    if (r.requerResposta) {
+      setPendingUser(opcao);
+      setFeedbackEnviando(false);
+      void stream();
+      return;
+    }
+    // Confirmação positiva só avança a etapa. Não há nova geração e
+    // portanto não existe orientação repetida.
+    setPendingUser(null);
+    setFeedbackEnviando(false);
+    router.refresh();
   }
 
   function alternarSituacao(situacao: string) {
@@ -172,6 +208,7 @@ export function RespostaStreamer({
     const lista = situacoesSelecionadas.map((item) => `- ${item}`).join("\n");
     void enviar(
       `Estas situações fazem sentido por aqui:\n${lista}\n\nA que mais precisa de ajuda agora é: ${prioridade}.`,
+      { selecionadas: situacoesSelecionadas, prioridade },
     );
   }
 
@@ -381,7 +418,8 @@ export function RespostaStreamer({
               <button
                 key={opcao}
                 type="button"
-                onClick={() => void enviar(opcao)}
+                onClick={() => void enviarFeedback(opcao)}
+                disabled={feedbackEnviando}
                 className="rounded-full border border-brand-purple/15 bg-white px-4 py-2 text-sm text-foreground shadow-sm transition hover:border-brand-purple/35 hover:bg-brand-purple/[0.04]"
               >
                 {opcao}
@@ -392,28 +430,35 @@ export function RespostaStreamer({
       )}
 
       {opcoesDisponiveis.length > 0 &&
+        !checagem &&
         !streaming &&
         (!pendingUser || respostaChegou) && (
-        <div className="flex flex-col gap-3">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted-foreground">
-            {opcoesResposta.length > 0
-              ? "O que você quer aprofundar?"
-              : "Por onde você quer começar?"}
+        <section className="rounded-3xl border border-brand-purple/15 bg-gradient-to-br from-white to-brand-purple/[0.055] p-5 shadow-sm md:p-6">
+          <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-brand-purple">
+            Sua próxima escolha
           </p>
-          <div className="flex flex-wrap gap-2">
+          <h2 className="mt-2 font-heading text-xl font-medium text-foreground">
+            {opcoesResposta.length > 0
+              ? "O que você quer aprofundar agora?"
+              : "Por onde você quer começar?"}
+          </h2>
+          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+            Escolha uma porta e a Ayla continua por ela, sem recomeçar a conversa.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2.5">
             {opcoesDisponiveis.map((atalho) => (
               <Button
                 key={atalho}
                 type="button"
                 variant="outline"
                 onClick={() => void enviar(atalho)}
-                className="h-auto rounded-full px-4 py-2 text-left"
+                className="h-auto min-h-11 rounded-full border-brand-purple/20 bg-white px-4 py-2.5 text-left font-medium shadow-sm hover:border-brand-purple/45 hover:bg-brand-purple/[0.045]"
               >
                 {atalho}
               </Button>
             ))}
           </div>
-        </div>
+        </section>
       )}
 
       {/* Caixa de resposta — logo após a conversa, nunca cortada/empurrada. */}
@@ -430,7 +475,7 @@ export function RespostaStreamer({
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
           placeholder="Continuar conversando..."
-          disabled={streaming || gravando || transcrevendo}
+          disabled={streaming || feedbackEnviando || gravando || transcrevendo}
           className="w-full resize-none rounded-2xl border border-foreground/[0.08] bg-white/70 px-4 py-3 text-base leading-relaxed text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-foreground/10 disabled:opacity-60"
         />
         <div className={`flex flex-wrap items-center gap-3 ${especialistaVisual ? "justify-between" : "justify-end"}`}>
@@ -479,7 +524,7 @@ export function RespostaStreamer({
       {/* Abaixo da caixa: "Guardar no Kolo Vivo" SEMPRE disponível (a mãe pode
           guardar info a qualquer momento) + "Montar plano" só quando a Kolo
           ofereceu. */}
-      {temResposta && !streaming && (
+      {temResposta && !streaming && !especialistaVisual && (
         <ConversaAcoes conversaId={conversaId} planoOferecido={planoOferecido} />
       )}
     </div>

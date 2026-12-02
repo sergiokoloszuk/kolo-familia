@@ -11874,9 +11874,23 @@ STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-0
   no Admin e latência Web foram consolidadas em
   [missão com 11 gates](MISSAO-ESPECIALISTAS-QUALIDADE-FEEDBACK-LATENCIA-2026-12-02.md).
   A Demo fica bloqueada até os Gates 0–9 passarem e Produto liberar o Gate 10.
-  O documento não inicia implementação nem dá baixa nesta ficha.
-- **Critério de conclusão:** evidência autenticada de skill correta, perfil
-  correto, resposta no formato aprovado e gravação somente após revisão.
+  Em 02/12 Produto aprovou executar antes deles a frente prioritária P.
+- **02/12/2026, frente P candidata local:** a conversa de Aprendizado sobre
+  Manu comprovou repetição depois das checagens positivas, desaparecimento
+  temporário da resposta no handoff e pouco destaque das próximas portas. A
+  candidata passa a registrar checagens em metadata sem chamar a IA quando a
+  resposta é positiva, espera crescimento de mensagens `assistant` no handoff,
+  destaca as próximas portas e remove dos Especialistas o botão manual de
+  guardar. Fatos explicitamente afirmados pela família passam pelo extrator
+  estrito e são incorporados fora do caminho crítico; hipótese, exemplo e
+  leitura da Ayla ficam fora. Situações marcadas nos chips entram diretamente
+  no domínio do tema, sem depender do modelo; a prioridade só orienta a
+  conversa. Testes focais: 18 aprovados; typecheck, lint focal
+  e build Webpack com os placeholders do CI passaram. Ainda não há SHA nem
+  prova atual em produção; o status permanece pendente.
+- **Critério de conclusão:** evidência autenticada de skill e perfil corretos,
+  resposta no formato aprovado, checagem sem repetição, handoff sem sumir e
+  incorporação proativa de fato confirmado sem gravar hipótese da Ayla.
 
 ---
 

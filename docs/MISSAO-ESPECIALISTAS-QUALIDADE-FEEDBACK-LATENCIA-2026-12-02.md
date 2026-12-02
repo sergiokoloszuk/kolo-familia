@@ -1,11 +1,11 @@
 # Missão — Especialistas: qualidade, feedback e latência antes da Demo
 
-**Data:** 02/12/2026  
-**Modo:** DESENHAR → APROVAR → EXECUTAR por gates  
+**Data:** 02/12/2026
+**Modo:** APROVADA → EXECUTAR por gates
 **Risco:** CRÍTICO — IA orienta família, usa dado comportamental de criança e
-registra avaliação associada à conversa  
-**Dona de produto:** Karina  
-**Estado inicial:** DESENHADA · execução ainda não iniciada
+registra avaliação associada à conversa
+**Dona de produto:** Karina
+**Estado atual:** EM EXECUÇÃO · correção prioritária P antes do Gate 0
 
 ## Objetivo
 
@@ -40,7 +40,8 @@ A missão termina somente quando:
 - checagem de compreensão, viabilidade e resultado;
 - opção visível de uma ajuda pequena para hoje;
 - pergunta sobre o que já foi tentado, depois da primeira ajuda;
-- confirmação delicada antes de guardar descoberta no Perfil;
+- aprendizado proativo ao longo da conversa, limitado a fatos confirmados pela
+  família e sem depender de um botão de encerramento;
 - captura estruturada das avaliações e visualização no Admin;
 - latência percebida da conversa Web e da transcrição de áudio;
 - validação real em Android e iPhone, com conta de QA;
@@ -80,7 +81,7 @@ Em produção já existem:
 - duas checagens mostradas pelo número de turnos, não pela fase semântica;
 - próximas portas clicáveis;
 - microfone com gravação de até 90 segundos e revisão da transcrição;
-- revisão antes de guardar uma descoberta no Perfil.
+- um botão manual de leitura da conversa para sugerir o que guardar no Perfil.
 
 Ainda não existe prova de:
 
@@ -95,6 +96,65 @@ Ainda não existe prova de:
 O Admin atual recebe feedback livre de `/ajuda`, mas a tabela `feedbacks` não
 tem conversa, mensagem, tema, etapa, alternativa escolhida ou versão da
 experiência. Clique em opção também não prova satisfação.
+
+## Frente prioritária P — continuidade e memória dos Especialistas
+
+**Aprovada por Produto em 02/12/2026. Executar antes do Gate 0 da missão
+maior.** Esta frente corrige defeitos observados numa conversa real de
+Aprendizado sobre Manu; não autoriza mudança na Demo nem no WhatsApp.
+
+### Defeitos comprovados
+
+1. `Fez bastante sentido` e `Sim, consigo testar` entram como mensagens comuns
+   e fazem a Ayla repetir a orientação anterior.
+2. O handoff do texto transmitido para o persistido usa a contagem de todas as
+   mensagens; a mensagem da própria família é confundida com a resposta da
+   Ayla, que desaparece e volta alguns segundos depois.
+3. As próximas portas parecem chips soltos e competem visualmente com a caixa
+   de texto.
+4. O bloco manual `Guardar o que apareceu nesse papo` depende de a pessoa
+   decidir que a conversa acabou e apertar um botão. Se ela fechar a tela, a
+   descoberta se perde.
+5. Interesses aparecem como hipótese (`se ela gosta de Lego`) em vez de serem
+   lidos do Perfil ou confirmados por uma pergunta curta.
+
+### Contrato aprovado
+
+- Feedback positivo avança a etapa sem chamar a IA e sem produzir nova fala.
+- Feedback parcial/negativo é registrado e abre uma resposta de ajuste.
+- A etapa vem de metadata explícita, não do número bruto de turnos.
+- O handoff só considera que a resposta chegou quando cresce a contagem de
+  mensagens `assistant`, nunca apenas a contagem total.
+- As próximas portas ficam num bloco visual próprio e só aparecem depois da
+  checagem aplicável.
+- Nos Especialistas, o botão manual de guardar desaparece. Cada fala
+  substantiva da família pode alimentar, fora do caminho crítico, o extrator
+  compartilhado em modo estrito.
+- Situações marcadas nos chips são confirmações estruturadas: entram
+  diretamente no domínio do tema, sem depender de extração por modelo. A
+  situação priorizada orienta o turno, mas não vira traço permanente.
+- Só fato com âncora verificável na fala da família pode ser incorporado. Fala
+  da Ayla, conselho, hipótese e exemplo não viram Perfil.
+- A incorporação usa as rotinas compartilhadas de resumo, deduplicação,
+  subcampos e escrita verificada. Falha é registrada e nunca derruba a resposta.
+- Interesse já confirmado é usado diretamente. Interesse ausente e relevante
+  é perguntado; nunca se personaliza com um `se gosta` não confirmado.
+
+### Gates da frente P
+
+- **P1 · Reprodução:** testes cobrem a conversa da Manu, o feedback positivo
+  sem nova geração e o falso handoff pela mensagem do usuário.
+- **P2 · Implementação:** estado semântico, handoff por resposta, destaque das
+  portas e aprendizado proativo implementados sem tocar Demo/WhatsApp.
+- **P3 · Guardas:** interesse explícito entra em `como_e`; exemplo/hipótese da
+  Ayla não entra; duas crianças permanecem isoladas; erro de escrita é visível.
+- **P4 · Prova local:** testes focais, typecheck, lint e build Webpack.
+- **P5 · Teste de Produto:** preview/produção com a mesma sequência de Manu;
+  Karina valida continuidade, destaque e memória.
+
+**Rollback da frente P:** reverter separadamente o estado de feedback, o
+handoff visual e o aprendizado automático. O Perfil já incorporado não é apagado
+por rollback automático.
 
 ## Contrato de avaliação
 
@@ -248,7 +308,8 @@ O contrato precisa provar:
 - [ ] `Quero entender melhor` e `Algo pequeno para hoje` visíveis;
 - [ ] checagens na fase correta, nunca por simples contagem de turnos;
 - [ ] pedido de simplificação gera uma ação, não outro texto longo;
-- [ ] descoberta do Perfil é proposta com confirmação e destino claro;
+- [ ] descoberta confirmada pela família é incorporada proativamente, com
+  procedência e sem depender de encerramento;
 - [ ] resposta parcial/negativa produz mudança real;
 - [ ] voz e apresentação permanecem as aprovadas nos Especialistas.
 
@@ -292,7 +353,8 @@ família e criança, e testes de escrita, duplicidade e exclusão.
 - [ ] “O que já tentaram?” aparece depois da primeira ajuda e antes de um plano
   maior.
 - [ ] Avaliação parcial/negativa ajusta a resposta seguinte.
-- [ ] Guardar no Perfil continua revisável e transparente.
+- [ ] Aprendizado do Perfil ocorre ao longo da conversa, sem botão final e sem
+  gravar hipóteses ou sugestões da Ayla.
 - [ ] Acessibilidade: teclado, leitor de tela, foco, contraste e alvo de toque.
 
 **PASS quando:** os 48 casos passam sem nova chamada de modelo por causa da
@@ -466,6 +528,7 @@ prompt atual para “ganhar tempo”.
 
 | Gate | Estado inicial | Evidência necessária |
 |---|---|---|
+| P · Continuidade e memória | EM EXECUÇÃO | regressão da Manu + Perfil seguro |
 | 0 · Fronteira e donos | BLOQUEADO | donos + base + rollback |
 | 1 · Baseline | BLOQUEADO | n≥30 + linha do tempo P50/P95 |
 | 2 · Corpus | BLOQUEADO | 48 casos aprovados |
@@ -481,5 +544,6 @@ prompt atual para “ganhar tempo”.
 ## Veredito da missão de desenho
 
 **PASSOU COM RESSALVAS:** o plano está executável e respeita a ordem
-Especialistas → Demo → WhatsApp. A execução permanece bloqueada até Produto
-aprovar a régua de performance, o contrato de avaliação e designar QA mobile.
+Especialistas → Demo → WhatsApp. Produto aprovou iniciar pela frente P. Os
+Gates 0–10 continuam bloqueados até o fechamento dessa frente e a designação
+de QA mobile.

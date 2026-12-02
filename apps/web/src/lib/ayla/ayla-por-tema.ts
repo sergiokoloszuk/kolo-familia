@@ -216,25 +216,81 @@ export function situacoesComunsDoTema(tema: string, idade: number | null): strin
 }
 
 export type ChecagemEspecialista = {
+  etapa: "compreensao" | "viabilidade";
   pergunta: string;
   opcoes: string[];
 };
 
-/** Duas checagens leves; depois a conversa segue sem virar pesquisa. */
-export function checagemEspecialista(turnosDaFamilia: number): ChecagemEspecialista | null {
-  if (turnosDaFamilia === 1) {
+export const OPCOES_CHECAGEM_ESPECIALISTA = {
+  compreensao: ["Fez bastante sentido", "Em parte", "Ainda não é bem isso"],
+  viabilidade: ["Sim, consigo testar", "Preciso de uma versão menor", "Não sei como encaixar"],
+} as const;
+
+export type EtapaChecagemEspecialista = keyof typeof OPCOES_CHECAGEM_ESPECIALISTA;
+
+export type MensagemChecagemEspecialista = {
+  papel: string;
+  metadata?: unknown;
+};
+
+export function lerFeedbackEspecialista(metadata: unknown): {
+  etapa: EtapaChecagemEspecialista;
+  escolha: string;
+  requer_resposta: boolean;
+} | null {
+  if (!metadata || typeof metadata !== "object") return null;
+  const feedback = (metadata as Record<string, unknown>).especialista_feedback;
+  if (!feedback || typeof feedback !== "object") return null;
+  const valor = feedback as Record<string, unknown>;
+  if (valor.etapa !== "compreensao" && valor.etapa !== "viabilidade") return null;
+  if (typeof valor.escolha !== "string" || typeof valor.requer_resposta !== "boolean") return null;
+  return {
+    etapa: valor.etapa,
+    escolha: valor.escolha,
+    requer_resposta: valor.requer_resposta,
+  };
+}
+
+/**
+ * Duas checagens leves, guiadas pela etapa real da conversa. Feedback positivo
+ * não vira uma nova pergunta para a IA: ele apenas abre a próxima etapa. Isso
+ * evita que "Fez sentido" e "Consigo testar" façam a Ayla repetir a orientação.
+ */
+export function checagemEspecialista(
+  mensagens: readonly MensagemChecagemEspecialista[],
+): ChecagemEspecialista | null {
+  if (!mensagens.some((mensagem) => mensagem.papel === "assistant")) return null;
+  const feedbacks = mensagens
+    .map((mensagem) => lerFeedbackEspecialista(mensagem.metadata))
+    .filter((feedback): feedback is NonNullable<typeof feedback> => feedback !== null);
+  const compreensao = feedbacks.find((feedback) => feedback.etapa === "compreensao");
+  const viabilidade = feedbacks.find((feedback) => feedback.etapa === "viabilidade");
+
+  if (!compreensao) {
     return {
+      etapa: "compreensao",
       pergunta: "Isso fez sentido para o que acontece com vocês?",
-      opcoes: ["Fez bastante sentido", "Em parte", "Ainda não é bem isso"],
+      opcoes: [...OPCOES_CHECAGEM_ESPECIALISTA.compreensao],
     };
   }
-  if (turnosDaFamilia === 2) {
+  if (compreensao.escolha === "Fez bastante sentido" && !viabilidade) {
     return {
+      etapa: "viabilidade",
       pergunta: "Você sente que isso cabe na rotina de vocês?",
-      opcoes: ["Sim, consigo testar", "Preciso de uma versão menor", "Não sei como encaixar"],
+      opcoes: [...OPCOES_CHECAGEM_ESPECIALISTA.viabilidade],
     };
   }
   return null;
+}
+
+export function feedbackEspecialistaRequerResposta(
+  etapa: EtapaChecagemEspecialista,
+  escolha: string,
+): boolean {
+  return !(
+    (etapa === "compreensao" && escolha === "Fez bastante sentido") ||
+    (etapa === "viabilidade" && escolha === "Sim, consigo testar")
+  );
 }
 
 /**
@@ -447,6 +503,8 @@ COMO FALAR
 - Quando a pessoa pedir crenças, use exatamente esta estrutura: uma frase de entrada; lista numerada de 2 a 4 crenças; em cada item, a crença em **negrito**, seguida em novo bloco por **Outra forma de ver:** e, quando houver base, **O que a criança pode estar aprendendo sobre si:**. Nunca transforme as crenças em um parágrafo corrido.
 - Quando a pessoa pedir “o que evitar”, escreva **O que evitar (com carinho, porque é o que a gente aprende a fazer)** e use poucos itens. Em cada item: **ação a evitar** — intenção boa, o que ensina de fato e alternativa melhor.
 - Não entregue duas respostas para o mesmo pedido, não repita a orientação anterior e não reinicie a análise. Avance a partir da última escolha da pessoa.
+- Interesse é conhecimento valioso, não enfeite. Se um interesse estiver confirmado no perfil ou na conversa, use-o de forma direta e pertinente. Se não estiver confirmado, nunca escreva “se ela gosta de Lego” e siga como se gostasse: quando esse dado realmente melhorar a orientação, faça UMA pergunta curta para confirmar primeiro. Quando oferecer respostas clicáveis, preserve o fato na opção (“Sim, ela gosta de Lego”, não apenas “Sim”). Depois da confirmação, reconheça que essa descoberta ajuda a personalizar as próximas orientações.
+- Não invente uma adaptação baseada em interesse. Diferencie claramente o que veio do Perfil, o que a pessoa acabou de confirmar e o que ainda é apenas uma possibilidade.
 - “Avançar neste tema”, pedir brincadeiras, frases para usar ou crenças positivas é um pedido PEDAGÓGICO deste especialista. Responda com o perfil, a skill e o repertório disponível. Não trate “avançar” como perda de habilidade, regressão, sintoma ou pedido clínico. Só atravesse para saúde quando a pessoa relatar explicitamente perda de algo que já fazia, sintoma físico, medicação ou risco real.
 - Depois de responder a parte escolhida, ofereça de duas a quatro opções CURTAS e relevantes para avançar, por exemplo: “entender o que pode estar por trás”, “crenças para verificar”, “o que evitar”, “frases para usar” ou “uma brincadeira”. A pessoa escolhe a próxima porta. Não repita opções já exploradas e não ofereça uma porta sem material da skill para sustentá-la.
 - Quando a primeira mensagem trouxer uma lista de situações marcadas e uma prioridade, use todas como contexto, mas comece pela situação indicada como a que mais precisa de ajuda. Não tente responder a lista inteira de uma vez.

@@ -14,6 +14,11 @@ import { objetivoDaConversa, enquadrarObjetivo } from "@/lib/conducao/objetivo";
 import { ofereceuPlano } from "@/lib/ia/marcadores";
 import { extrairESalvarEventos } from "@/lib/ayla/eventos";
 import {
+  OPCOES_CHECAGEM_ESPECIALISTA,
+  feedbackEspecialistaRequerResposta,
+  type EtapaChecagemEspecialista,
+} from "@/lib/ayla/ayla-por-tema";
+import {
   MEMBRO_CAMPOS_TOPLEVEL,
   MEMBRO_CAMPOS_EXTRAS,
   membroCampoStorage,
@@ -150,29 +155,53 @@ export async function criarConversa(
 const adicionarMsgSchema = z.object({
   conversaId: z.string().uuid(),
   texto: z.string().trim().min(1, "Mensagem vazia").max(2000),
+  especialistaSituacoes: z
+    .object({
+      selecionadas: z.array(z.string().trim().min(1).max(140)).min(1).max(8),
+      prioridade: z.string().trim().min(1).max(140),
+    })
+    .optional(),
 });
 
 export async function adicionarMensagemUsuario(
   input: z.infer<typeof adicionarMsgSchema>,
 ): Promise<{ ok: true } | { ok: false; error: string }> {
   try {
-    const { conversaId, texto } = adicionarMsgSchema.parse(input);
+    const { conversaId, texto, especialistaSituacoes } = adicionarMsgSchema.parse(input);
     const { supabase, family } = await requireFamily();
     await requireActiveWrite(family.id);
 
     const { data: conversa } = await supabase
       .from("conversas")
-      .select("id")
+      .select("id, contexto_inicial")
       .eq("id", conversaId)
       .eq("family_account_id", family.id)
       .maybeSingle();
     if (!conversa) return { ok: false, error: "Conversa não encontrada." };
+    const contexto = conversa.contexto_inicial as { origem?: string } | null;
+    if (especialistaSituacoes) {
+      if (contexto?.origem !== "ayla_por_tema") {
+        return { ok: false, error: "Seleção temática inválida para esta conversa." };
+      }
+      if (!especialistaSituacoes.selecionadas.includes(especialistaSituacoes.prioridade)) {
+        return { ok: false, error: "A prioridade precisa estar entre as situações marcadas." };
+      }
+    }
 
     const { error } = await supabase.from("mensagens_skill").insert({
       conversa_id: conversaId,
       family_account_id: family.id,
       papel: "user",
       conteudo: texto,
+      metadata: especialistaSituacoes
+        ? {
+            especialista_situacoes: {
+              versao: 1,
+              selecionadas: [...new Set(especialistaSituacoes.selecionadas)],
+              prioridade: especialistaSituacoes.prioridade,
+            },
+          }
+        : undefined,
     });
     if (error) return { ok: false, error: `Falha ao enviar: ${error.message}` };
 
@@ -181,6 +210,74 @@ export async function adicionarMensagemUsuario(
     );
     revalidatePath(`/conversar/${conversaId}`);
     return { ok: true };
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : "Erro inesperado" };
+  }
+}
+
+const feedbackEspecialistaSchema = z.object({
+  conversaId: z.string().uuid(),
+  etapa: z.enum(["compreensao", "viabilidade"]),
+  escolha: z.string().trim().min(1).max(80),
+});
+
+/**
+ * Registra uma checagem do especialista sem tratá-la automaticamente como um
+ * novo pedido. Resposta positiva só avança a interface; resposta que pede
+ * ajuste continua a conversa e recebe uma nova fala da Ayla.
+ */
+export async function registrarFeedbackEspecialista(
+  input: z.infer<typeof feedbackEspecialistaSchema>,
+): Promise<{ ok: true; requerResposta: boolean } | { ok: false; error: string }> {
+  try {
+    const { conversaId, etapa, escolha } = feedbackEspecialistaSchema.parse(input);
+    const permitidas = OPCOES_CHECAGEM_ESPECIALISTA[etapa] as readonly string[];
+    if (!permitidas.includes(escolha)) {
+      return { ok: false, error: "Opção de avaliação inválida." };
+    }
+
+    const { supabase, family } = await requireFamily();
+    await requireActiveWrite(family.id);
+    const { data: conversa } = await supabase
+      .from("conversas")
+      .select("id, contexto_inicial")
+      .eq("id", conversaId)
+      .eq("family_account_id", family.id)
+      .maybeSingle();
+    const contexto = conversa?.contexto_inicial as { origem?: string; tema?: string } | null;
+    if (!conversa || contexto?.origem !== "ayla_por_tema") {
+      return { ok: false, error: "Conversa de especialista não encontrada." };
+    }
+
+    const requerResposta = feedbackEspecialistaRequerResposta(
+      etapa as EtapaChecagemEspecialista,
+      escolha,
+    );
+    const { error } = await supabase.from("mensagens_skill").insert({
+      conversa_id: conversaId,
+      family_account_id: family.id,
+      papel: "user",
+      conteudo: escolha,
+      metadata: {
+        especialista_feedback: {
+          versao: 1,
+          etapa,
+          escolha,
+          requer_resposta: requerResposta,
+        },
+      },
+    });
+    if (error) return { ok: false, error: `Falha ao registrar avaliação: ${error.message}` };
+
+    after(() =>
+      trackFeature({
+        familyId: family.id,
+        evento: "especialista_feedback",
+        detalhe: { etapa, escolha, tema: contexto.tema ?? null },
+      }),
+    );
+    revalidatePath(`/conversar/${conversaId}`);
+    return { ok: true, requerResposta };
   } catch (e) {
     return { ok: false, error: e instanceof Error ? e.message : "Erro inesperado" };
   }
