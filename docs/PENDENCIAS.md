@@ -11869,6 +11869,15 @@ celular. O resumo segue sem envio automático: zero WhatsApps antes da escolha e
 um depois; o link escolhido abre `/precos?de=demonstracao` com UTM. Prova
 local: 124 testes focais, TypeScript e lint focal sem erros passaram. Falta
 publicar, confirmar o SHA e validar acesso de Rosangela em `/admin/admins`.
+
+**02/12/2026 — segunda candidata publicada:** o commit `86f3aa4e` foi servido
+pelo health em `main`, ambiente `production`, com banco saudável. Vercel
+concluiu o deploy; `/teste-gratis` e `/precos?de=demonstracao` responderam HTTP
+200, e a página de preços entregou os planos. A prova automatizada confirma o
+contrato comum nos três canais, o simulador sem consumo, zero WhatsApps antes
+da escolha de resumo, um depois da escolha e inclusão do link. Não foi enviado
+WhatsApp de QA. O aceite humano da conversa e a verificação de que
+`roteixeira3003@gmail.com` aparece ativa em `/admin/admins` continuam pendentes.
 **02/12/2026 — próxima missão planejada:** a evolução para uma Demo que parte
 de contexto zero, preserva a voz dos Especialistas, integra questões que
 misturam temas, mede utilidade/cabimento e convida ao pagamento só depois de
@@ -11876,6 +11885,18 @@ entregar valor está descrita em
 [Demo: encantamento com contexto zero](MISSAO-DEMO-ENCANTAMENTO-CONTEXTO-ZERO-2026-12-02.md).
 O documento agora registra a candidata implementada, mas continua sem valer
 como prova de produção ou de validação humana.
+
+**02/12/2026 — terceira candidata local:** o fechamento ganhou uma pergunta
+opcional de utilidade percebida (`sim`, `talvez` ou `não agora`) depois da
+entrega de valor e antes do resumo, sem bloquear a continuação. A indicação
+agora oferece **Copiar link** e **Enviar pelo WhatsApp**, leva à página inicial
+`www.kolofamilia.com.br`, nunca inclui conversa ou resumo e usa UTMs distintas
+para atribuir cadastros/conversões por canal. O Admin mede as três respostas de
+utilidade, cópias e aberturas do WhatsApp por demonstrações únicas. Prova local:
+37 testes focais, TypeScript, lint focal e `git diff --check` passaram. O build
+compilou e concluiu TypeScript, mas **FALHOU** ao pré-renderizar `/boas-vindas`
+porque este worktree não tem URL/chave do Supabase; não é prova de produção.
+Publicação, SHA de produção e aceite humano de Rosangela ainda faltam.
 **Critério:** demonstração completa com número de QA, segunda tentativa
 bloqueada, Admin livre, resumo recebido, e passagem para cadastro sem teste.
 

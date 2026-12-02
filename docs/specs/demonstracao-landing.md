@@ -17,11 +17,14 @@ PEND-259 · 27/11/2026 · código em `apps/web/src/lib/demo/` e `apps/web/src/ap
    depois da orientação, avalia se a ação cabe hoje. Uma resposta negativa
    pede ajuste à Ayla em vez de apenas encerrar.
 7. A qualquer momento pode tocar em **"Já me ajudou · quero meu resumo"**,
-   indicar o que mais ajudou e ver o resumo na tela. O envio ao WhatsApp é uma
-   escolha separada e explícita.
+   indicar o que mais ajudou, dizer opcionalmente se esse tipo de orientação
+   seria útil no cotidiano e ver o resumo na tela. O envio ao WhatsApp é uma
+   escolha separada e explícita; nenhuma avaliação bloqueia o resumo.
 8. Se escolher o WhatsApp, recebe o resumo com um convite sem urgência para
-   conhecer a Kolo. Pode também indicar a Demo a uma amiga; a indicação leva
-   somente o link público, nunca a conversa.
+   conhecer a Kolo. Pode também indicar a Kolo a uma amiga copiando o link ou
+   abrindo o WhatsApp; a indicação leva à página inicial, nunca à conversa.
+   As UTMs distinguem `whatsapp` de `link_copiado` e são preservadas no fluxo
+   de cadastro para atribuir registros e conversões originados da indicação.
 9. O mesmo WhatsApp **não faz outra demonstração**. O número é comparado
    sem o país e sem o 9º dígito, então `+55 11 98888-7777` e
    `11 8888-7777` são o mesmo número.
@@ -127,7 +130,8 @@ turno. O contexto continua no `sessionStorage`; não volta desta rota.
 Aceita somente eventos da jornada previamente permitidos. O servidor resolve
 o `demo_id` pelo token; o cliente não envia identidade nem texto da conversa.
 Os eventos atuais cobrem contexto concluído, leitura correta/ajuste, cabimento
-na rotina/ajuste, abertura do fechamento, indicação e assinatura. Contagens no
+na rotina/ajuste, utilidade percebida (sim/talvez/não agora), abertura do
+fechamento, cópia do link, indicação por WhatsApp e assinatura. Contagens no
 Admin usam `demo_id` único para que cliques repetidos não inflem o resultado.
 
 ### 6. `POST /api/demo/encerrar`
@@ -148,8 +152,9 @@ Depois, somente se a pessoa escolher o WhatsApp:
 ou `{ "ok": true, "resumoEnviado": true, "linkCadastro": "..." }`.
 
 Pode ser chamada mais de uma vez: o WhatsApp sai **uma** vez. O link de planos
-e pagamento abre `/precos?de=demonstracao` com UTM própria da Demo; a indicação a uma amiga usa outra UTM e
-não inclui o resumo nem a transcrição.
+e pagamento abre `/precos?de=demonstracao` com UTM própria da Demo. A indicação
+a uma amiga abre `https://www.kolofamilia.com.br/`, com UTMs próprias para
+copiar ou WhatsApp, e não inclui o resumo nem a transcrição.
 
 Se vier `motivo: "envio_falhou"` (503), a landing pode chamar de novo depois de alguns segundos.
 
@@ -157,9 +162,8 @@ Se vier `motivo: "envio_falhou"` (503), a landing pode chamar de novo depois de 
 
 - **Condução pública:** o caminho atual usa `responderDemoPublica`, as
   regras fixas, a voz dos Especialistas e até duas skills selecionadas pelo
-  contexto e pela mensagem. O simulador em `/admin/demonstracao` ainda usa o
-  documento legado e **não é equivalente** ao caminho público; não usá-lo como
-  prova final até essa divergência ser fechada.
+  contexto e pela mensagem. O simulador em `/admin/demonstracao` chama o mesmo
+  responder, mas sem OTP, envio de WhatsApp ou consumo de celular.
 - **Jeito de pensar** (Core): é o mesmo Core da Ayla das famílias. Ajustar o Core muda as duas.
 - **Fronteiras fixas** (no código, `REGRAS_FIXAS_DEMONSTRACAO`): não promete dias grátis, não diz que conhece a criança, não pede documentos e orienta CVV 188, SAMU 192 ou 190 em caso de risco.
 

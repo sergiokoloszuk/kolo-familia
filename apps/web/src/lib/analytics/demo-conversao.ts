@@ -65,11 +65,15 @@ export async function metricasEncantamentoDemo(db: SupabaseClient, coorte: Coort
     "demo_avaliacao_compreensao_ajuste",
     "demo_avaliacao_rotina_positiva",
     "demo_avaliacao_rotina_ajuste",
+    "demo_avaliacao_utilidade_alta",
+    "demo_avaliacao_utilidade_media",
+    "demo_avaliacao_utilidade_baixa",
     "demo_encerramento_aberto",
     "demo_encerrada_satisfeita",
     "demo_resumo_preparado",
     "demo_resumo_enviado",
     "demo_indicacao_aberta",
+    "demo_link_copiado",
     "demo_assinatura_aberta",
   ] as const;
   const contagens = await Promise.all(eventos.map(async (evento) => {

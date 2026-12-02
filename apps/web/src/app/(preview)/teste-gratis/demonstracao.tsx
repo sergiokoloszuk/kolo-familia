@@ -24,7 +24,9 @@ const BOTAO = "inline-flex min-h-11 items-center justify-center rounded-2xl bg-[
 const CAMPO = "min-h-11 w-full min-w-0 rounded-xl border border-purple-200 bg-white px-3 py-3 text-base outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-100";
 const SUPORTE = "Não recebeu? Fale com a gente: (11) 94037-7337";
 const SESSAO_KEY = "kolo_demo_sessao_v1";
-const INDICAR_HREF = `https://wa.me/?text=${encodeURIComponent("Conheci uma demonstração da Ayla, da Kolo Família, e lembrei de você. Se quiser experimentar: https://www.kolofamilia.com.br/teste-gratis?utm_source=indicacao_demo&utm_medium=whatsapp&utm_campaign=demo_encantamento")}`;
+const LINK_INDICACAO_WHATSAPP = "https://www.kolofamilia.com.br/?utm_source=indicacao_demo&utm_medium=whatsapp&utm_campaign=demo_encantamento&utm_content=convite_de_uma_mae";
+const LINK_INDICACAO_COPIAR = "https://www.kolofamilia.com.br/?utm_source=indicacao_demo&utm_medium=link_copiado&utm_campaign=demo_encantamento&utm_content=convite_de_uma_mae";
+const INDICAR_HREF = `https://wa.me/?text=${encodeURIComponent(`Conheci a Ayla, da Kolo Família, e lembrei de você. Se quiser conhecer: ${LINK_INDICACAO_WHATSAPP}`)}`;
 const ERROS: Record<string, string> = {
   desligada: "O teste grátis está indisponível no momento. Você já pode assinar.",
   fora_do_teste: "O teste grátis ainda está em fase final de ajustes e abre em breve. Enquanto isso, você já pode assinar.",
@@ -92,6 +94,8 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
   const [motivoSatisfacao, setMotivoSatisfacao] = useState("");
   const [avaliacaoCompreensao, setAvaliacaoCompreensao] = useState("");
   const [avaliacaoRotina, setAvaliacaoRotina] = useState("");
+  const [avaliacaoUtilidade, setAvaliacaoUtilidade] = useState("");
+  const [linkCopiado, setLinkCopiado] = useState(false);
   const trava = useRef(false);
   const finalDaConversa = useRef<HTMLDivElement>(null);
   useEffect(() => { const id = window.setInterval(() => setAgora(Date.now()), 1000); return () => window.clearInterval(id); }, []);
@@ -102,7 +106,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
     let ativo = true;
     void (async () => {
       try {
-        const sessao = JSON.parse(salvo) as { token?: string; nome?: string; contexto?: unknown; avaliacaoCompreensao?: string; avaliacaoRotina?: string };
+        const sessao = JSON.parse(salvo) as { token?: string; nome?: string; contexto?: unknown; avaliacaoCompreensao?: string; avaliacaoRotina?: string; avaliacaoUtilidade?: string };
         if (!sessao.token) return;
         setOcupado(true);
         const r = await chamar("sessao", { token: sessao.token });
@@ -118,6 +122,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
         setContexto(contextoSalvo);
         setAvaliacaoCompreensao(sessao.avaliacaoCompreensao ?? "");
         setAvaliacaoRotina(sessao.avaliacaoRotina ?? "");
+        setAvaliacaoUtilidade(sessao.avaliacaoUtilidade ?? "");
         const t = Date.now();
         setAgora(t);
         setExpiraEm(t + (r.segundosRestantes ?? 0) * 1000);
@@ -139,8 +144,9 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
       ...(contexto ? { contexto } : {}),
       avaliacaoCompreensao,
       avaliacaoRotina,
+      avaliacaoUtilidade,
     }));
-  }, [token, nome, contexto, avaliacaoCompreensao, avaliacaoRotina]);
+  }, [token, nome, contexto, avaliacaoCompreensao, avaliacaoRotina, avaliacaoUtilidade]);
   const segundos = Math.max(0, Math.ceil((expiraEm - agora) / 1000));
   const cooldown = Math.max(0, Math.ceil((reenvioEm - agora) / 1000));
   const codigoExpirou = codigoExpiraEm > 0 && agora >= codigoExpiraEm;
@@ -255,8 +261,18 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
     setEtapa("resumo");
   }
 
-  function registrarAcao(evento: "contexto_concluido" | "avaliacao_compreensao_positiva" | "avaliacao_compreensao_ajuste" | "avaliacao_rotina_positiva" | "avaliacao_rotina_ajuste" | "encerramento_aberto" | "indicacao_aberta" | "assinatura_aberta") {
+  function registrarAcao(evento: "contexto_concluido" | "avaliacao_compreensao_positiva" | "avaliacao_compreensao_ajuste" | "avaliacao_rotina_positiva" | "avaliacao_rotina_ajuste" | "avaliacao_utilidade_alta" | "avaliacao_utilidade_media" | "avaliacao_utilidade_baixa" | "encerramento_aberto" | "link_copiado" | "indicacao_aberta" | "assinatura_aberta") {
     void chamar("evento", { token, evento }).catch(() => undefined);
+  }
+
+  async function copiarLinkIndicacao() {
+    try {
+      await navigator.clipboard.writeText(LINK_INDICACAO_COPIAR);
+      setLinkCopiado(true);
+      registrarAcao("link_copiado");
+    } catch {
+      setErro("Não conseguimos copiar automaticamente. Você pode enviar pelo WhatsApp abaixo.");
+    }
   }
 
   function enviarTexto(atual: string) {
@@ -417,6 +433,19 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
           <div className="flex flex-wrap gap-2" role="group" aria-label="O que mais ajudou">
             {["Entendi melhor o que pode estar acontecendo", "Saí com algo concreto para testar", "As frases e exemplos ajudaram", "Senti que a orientação foi feita para nós"].map(opcao => <button key={opcao} type="button" aria-pressed={motivoSatisfacao === opcao} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${motivoSatisfacao === opcao ? "border-[#6B298A] bg-[#6B298A] text-white" : "border-purple-200"}`} onClick={() => setMotivoSatisfacao(opcao)}>{opcao}</button>)}
           </div>
+          <div className="space-y-3 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-5">
+            <div>
+              <h3 className="font-semibold text-[#4F3D00]">Este tipo de orientação personalizada seria útil no dia a dia de vocês?</h3>
+              <p className="mt-1 text-sm text-[#6A5500]">Uma resposta rápida e opcional — ela nos ajuda a construir uma Kolo cada vez mais útil.</p>
+            </div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Utilidade da orientação personalizada">
+              {[
+                ["sim", "Sim, quero continuar", "avaliacao_utilidade_alta"],
+                ["talvez", "Talvez, quero conhecer melhor", "avaliacao_utilidade_media"],
+                ["nao_agora", "Não agora", "avaliacao_utilidade_baixa"],
+              ].map(([valor, rotulo, evento]) => <button key={valor} type="button" aria-pressed={avaliacaoUtilidade === valor} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${avaliacaoUtilidade === valor ? "border-[#F4B400] bg-[#F4B400] font-semibold text-[#342900]" : "border-amber-300 bg-white text-[#4F3D00]"}`} onClick={() => { setAvaliacaoUtilidade(valor); registrarAcao(evento as "avaliacao_utilidade_alta" | "avaliacao_utilidade_media" | "avaliacao_utilidade_baixa"); }}>{rotulo}</button>)}
+            </div>
+          </div>
           <button className={`${BOTAO} w-full bg-[#F4B400] text-[#342900]`} disabled={ocupado || historico.length === 0} onClick={() => void executar(() => finalizar(false))}>{ocupado ? "Preparando seu resumo…" : "Ver meu resumo"}</button>
           {segundos > 0 && <button className="min-h-11 w-full rounded-xl border border-purple-200 px-4 py-3" disabled={ocupado} onClick={() => setEtapa("conversa")}>Quero continuar conversando</button>}
         </div>}
@@ -425,10 +454,15 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
           {fim?.resumo ? <div className="rounded-2xl bg-purple-50 p-5 leading-relaxed"><RespostaMarkdown texto={fim.resumo} className="flex flex-col gap-3" /></div> : <p>{fim?.resumoEnviado ? "O resumo desta conversa foi enviado para o seu WhatsApp." : "Ainda não houve conversa suficiente para gerar um resumo."}</p>}
           {fim?.resumoEnviado ? <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">Resumo e link para conhecer a Kolo enviados para o seu WhatsApp.</p> : fim?.resumo ? <button className={`${BOTAO} w-full`} disabled={ocupado} onClick={() => void executar(() => finalizar(true))}>{ocupado ? "Enviando…" : "Enviar este resumo + link da Kolo no WhatsApp"}</button> : null}
           <Link href={assinarHref} className={`${BOTAO} w-full`} onClick={() => registrarAcao("assinatura_aberta")}>Assinar a Kolo · {preco}/mês</Link>
-          <div className="rounded-2xl border border-purple-100 p-4 text-center">
-            <p className="font-semibold">Conhece alguém que também gostaria dessa orientação?</p>
-            <p className="mt-1 text-sm text-gray-600">A indicação leva apenas o link da Demo — nunca a sua conversa.</p>
-            <a href={INDICAR_HREF} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 items-center justify-center rounded-xl border border-purple-200 px-4 py-2 font-semibold text-[#6B298A]" onClick={() => registrarAcao("indicacao_aberta")}>Indicar para uma amiga pelo WhatsApp</a>
+          <div className="space-y-3 rounded-2xl border border-purple-100 bg-[#FAF8FF] p-5">
+            <div>
+              <h3 className="font-semibold">Quer compartilhar a Kolo com outra mãe?</h3>
+              <p className="mt-1 text-sm leading-relaxed text-gray-600">Ela receberá apenas o link da página inicial da Kolo — nunca a sua conversa.</p>
+            </div>
+            <div className="grid gap-2 sm:grid-cols-2">
+              <button type="button" className="min-h-11 rounded-xl border border-purple-200 bg-white px-4 py-2 font-semibold text-[#6B298A]" onClick={() => void copiarLinkIndicacao()}>{linkCopiado ? "Link copiado ✓" : "Copiar link da Kolo"}</button>
+              <a href={INDICAR_HREF} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#6B298A] px-4 py-2 text-center font-semibold text-white" onClick={() => registrarAcao("indicacao_aberta")}>Enviar pelo WhatsApp</a>
+            </div>
           </div>
           <details className="rounded-xl border border-purple-100 p-4"><summary className="min-h-11 cursor-pointer">Reler a conversa</summary>{historico.map((m, i) => <p key={i} className="mt-3 whitespace-pre-wrap break-words text-sm"><strong>{m.papel === "pessoa" ? "Você" : "Ayla"}:</strong> {m.texto}</p>)}</details>
         </div>}
