@@ -1775,8 +1775,8 @@ conflito. Esta ficha é o registro de estado; o laudo é a prova.
 Categoria: Produto · Prioridade: **P2** · Estado: **AGUARDANDO VALIDAÇÃO**
 Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
 
-- **Cronômetro com oito cenas — candidata local implementada em 02/12/2026,
-  ainda não publicada.** Karina aprovou a proposta visual e pediu acabamento
+- **Cronômetro com oito cenas — candidata publicada somente em Preview em
+  02/12/2026; produção permanece intacta.** Karina aprovou a proposta visual e pediu acabamento
   premium. A rota canônica `/ludico/timer` agora reproduz a experiência
   imersiva de `ludico5.html`, com Sapinho, Hipopótamo, Lagarta/Borboleta, Ovo
   do ninho, Tartaruguinhas, Caleidoscópio, Jardim e Elevador. As cenas são SVGs
@@ -1791,8 +1791,13 @@ Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
   teve 4.987 aprovações, sete ignorados e uma falha **fora desta frente**, já
   presente na `main` recebida: `oficial-x-legacy.test.ts` rejeita o novo
   `@/lib/conducao/contrato-orientacao` adicionado por `86f3aa4e`. QA visual em
-  1440×1000 e 390×844 confirmou a cena inteira e ausência de overflow. **Não
-  baixar e não publicar:** falta comparação humana desta candidata por Karina.
+  1440×1000 e 390×844 confirmou a cena inteira e ausência de overflow. O código
+  está em `bec46b17`, integrado à `main` vigente na candidata `afba3ba6`; o
+  status público do GitHub/Vercel marcou `success` e “Deployment has completed”
+  às 13h07 (America/Sao_Paulo). Ainda não houve smoke autenticado do Preview: o
+  painel Vercel exigiu configuração de 2FA e não foi contornado. **Não baixar e
+  não publicar em produção:** falta comparação humana desta candidata por
+  Karina.
 - **Kit de espera implementado e autorizado para publicação por Karina em
   02/12/2026.** A rota `/ludico/kit-espera` segue o visual aprovado de
   `ludico5.html`, aparece no hub e na Ajuda e entrega quatro atalhos reais:
