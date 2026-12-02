@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Lock, Sprout, Lightbulb, TrendingUp, Shapes, MessageCircle } from "lucide-react";
+import { ArrowRight, Lock, Sprout, TrendingUp, Shapes, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Porta = {
@@ -19,14 +19,6 @@ const PORTAS_BASE: Porta[] = [
     Icon: Sprout,
     bar: "bg-cat-social",
     chip: "bg-cat-social-bg text-cat-social",
-  },
-  {
-    titulo: "Plano",
-    desc: "Retome seu combinado ou converse com a Ayla sobre um novo desafio.",
-    href: "/planos/desenvolvimento",
-    Icon: Lightbulb,
-    bar: "bg-cat-foco",
-    chip: "bg-cat-foco-bg text-cat-foco",
   },
   {
     titulo: "Lúdico",

@@ -20,7 +20,6 @@ const ROTAS_AJUDA: { rota: string; label: string }[] = [
   { rota: "/painel", label: "Início" },
   { rota: "/kolo-vivo", label: "Perfil" },
   { rota: "/estrategias", label: "Estratégias" },
-  { rota: "/planos", label: "Meus Planos" },
   { rota: "/evolucao", label: "Evolução" },
   { rota: "/ludico", label: "Lúdico" },
   { rota: "/ludico/rotinas", label: "Rotina Visual" },
@@ -39,7 +38,6 @@ const MAPA = `# Mapa do app Kolo Família (telas reais e o que se faz em cada um
 - /painel (Início / Home): visão da semana — saudação, "tira de sinais" (estado do Perfil, ritmo da semana, última conversa), "foco da semana", pequenas conquistas e o "Registro do dia" inline.
 - /kolo-vivo (Perfil): o retrato vivo de cada criança e da família. Editar as seções (o essencial, o jeito, sensorial, comunicação, alimentação, sono, regulação, etc.; e da família: composição, rotina, recursos). Com 2+ crianças, há um seletor no topo pra trocar de filho. Sugestões novas aparecem num aviso pra aprovar/descartar.
 - /estrategias (Estratégias): conversar com a Kolo sobre algo que aconteceu (escreve no campo e aperta "Conversar"). Abaixo da resposta há botões de "mais ajuda" (brincadeiras, atividades, frases prontas, etc.) e a opção de montar um PLANO completo. Lista conversas anteriores.
-- /planos (Meus Planos): os planos completos que a Kolo montou nas Estratégias ficam guardados aqui (só aparece no menu quando há ao menos um plano).
 - /registrar/diario (Registrar o dia / Registro Diário): check-in (como você está e como a criança está) + conquista, desafio, observação e contexto (quem estava, como reagiu). A IA organiza e guarda na Evolução.
 - /evolucao (Evolução): como a criança está ao longo do tempo, por tema, e o que ajudou. No fim, dá pra gerar um RELATÓRIO pra escola ou terapeuta (a IA escreve, você edita e baixa em PDF).
 - /ludico (Lúdico): engloba Histórias ilustradas, Rotinas visuais (cards), "O que o desenho conta" (leitura de desenho), Meditação guiada, Timer lúdico e o Avatar da criança.

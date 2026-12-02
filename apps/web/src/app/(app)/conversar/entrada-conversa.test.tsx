@@ -52,6 +52,9 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => { throw Erro
 vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => estado.cookieId ? { value: estado.cookieId } : undefined }) }));
 vi.mock("@/lib/auth/require-user", () => ({ loadFamilyContext: async () => ({ supabase: cliente(), family: { id: estado.familyId } }) }));
 vi.mock("@/components/video-guia", () => ({ VideoAjuda: () => null }));
+// Esta suíte prova o motor preservado atrás da suspensão; a visibilidade
+// pública fechada é coberta por plano-visibilidade.test.ts.
+vi.mock("@/lib/plano-visibilidade", () => ({ PLANO_VISIVEL_PARA_FAMILIAS: true }));
 vi.mock("@/lib/analytics/track", () => ({ trackFeature: () => { throw Error("Analytics externo fora da prova"); } }));
 
 // A listagem JSONB tem suíte própria. Aqui o oráculo é a identidade na porta real do Plano.

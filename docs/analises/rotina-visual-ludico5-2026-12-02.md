@@ -50,9 +50,9 @@ prova conversacional completa da ponte WhatsApp → Lúdico (PEND-218).
 - antes da integração, a bateria ampliada relacionada teve 169 aprovações;
 - TypeScript, lint direcionado, índice de pendências e build de produção Next
   16.2.5 com webpack passaram na candidata integrada;
-- a regressão completa teve 4.921 aprovações, sete testes ignorados e duas
-  falhas fora do escopo: o teste do menu ainda exige cinco links depois de
-  `origin/main` incluir “Ayla por tema”; o achado foi registrado na PEND-265;
+- a regressão completa final teve 4.930 aprovações e sete testes ignorados, sem
+  falhas; a decisão posterior de ocultar o Plano corrigiu também o oráculo de
+  cinco portas registrado na PEND-265;
 - nenhum smoke autenticado foi simulado com família real.
 
 ## Critério de fechamento

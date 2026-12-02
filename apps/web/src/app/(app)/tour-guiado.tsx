@@ -12,7 +12,6 @@ type Passo = { target: string; titulo: string; texto: string };
 const PASSOS: Passo[] = [
   { target: "/painel", titulo: "Home", texto: "Quando voltar, comece por aqui para retomar seu combinado ou escolher o que quer fazer hoje." },
   { target: "/kolo-vivo", titulo: "Perfil", texto: "Guarde o que sua criança gosta, como se comunica e o que já faz. Você pode atualizar só o que mudou." },
-  { target: "/planos/desenvolvimento", titulo: "Plano", texto: "Escolha um desafio e combine o que quer experimentar. É aqui que você volta para contar como foi e reencontrar seus planos." },
   { target: "/evolucao", titulo: "Evolução", texto: "Relembre o caminho da sua família. Seus registros anteriores continuam disponíveis para consulta." },
   { target: "/ludico", titulo: "Lúdico", texto: "Escolha o que ajuda agora: montar uma rotina visual, criar uma história ou usar o timer para avisar que a brincadeira vai terminar." },
 ];

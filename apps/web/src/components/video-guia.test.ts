@@ -78,13 +78,15 @@ describe("na Home, o vídeo é secundário", () => {
   it("entra depois das boas-vindas e antes dos sinais", () => {
     const iVideo = PAINEL.indexOf("<CardVideoGuia />");
     const iSinais = PAINEL.indexOf("TIRA DE SINAIS");
-    // A Home tem variantes: comparar a EntradaPlano da mesma variante que contém o vídeo.
-    const iPlano = PAINEL.indexOf("<EntradaPlano ", iVideo);
+    // A Home tem variantes: comparar os atalhos da mesma variante. O Plano
+    // foi ocultado por decisão de produto em 02/12/2026.
+    const iAtalhos = PAINEL.indexOf("<AtalhosKolo", iVideo);
     expect(iVideo).toBeGreaterThan(0);
     expect(iVideo).toBeLessThan(iSinais);
     expect(iSinais).toBeGreaterThan(0);
-    expect(iPlano).toBeGreaterThan(0);
-    expect(iVideo).toBeLessThan(iPlano);
+    expect(iAtalhos).toBeGreaterThan(0);
+    expect(iVideo).toBeLessThan(iAtalhos);
+    expect(PAINEL).not.toContain("<EntradaPlano ");
   });
 
   it("é card discreto, não hero — abre em modal sem tirar ninguém da plataforma", () => {

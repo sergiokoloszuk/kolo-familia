@@ -6,8 +6,11 @@ import { loadFamilyContext } from "@/lib/auth/require-user";
 import { lerCriancaAtivaId } from "@/lib/crianca-ativa";
 import { capitalizarNome } from "@/lib/nome";
 import { SeletorCrianca } from "../seletor-crianca";
+import { redirect } from "next/navigation";
+import { PLANO_VISIVEL_PARA_FAMILIAS } from "@/lib/plano-visibilidade";
 
 export default async function PlanosPage({ searchParams }: { searchParams?: Promise<{ membro?: string }> }) {
+  if (!PLANO_VISIVEL_PARA_FAMILIAS) redirect("/painel");
   const { supabase, family } = await loadFamilyContext();
   if (!family) return <p>Família não inicializada.</p>;
 

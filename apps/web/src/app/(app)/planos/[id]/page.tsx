@@ -7,6 +7,7 @@ import { loadFamilyContext } from "@/lib/auth/require-user";
 import { PlanoView, type PlanoSecaoView } from "./plano-view";
 import { PlanoMontando } from "./plano-poller";
 import { lerPlanoV51 } from "@/lib/plano-v51/contrato";
+import { PLANO_VISIVEL_PARA_FAMILIAS } from "@/lib/plano-visibilidade";
 
 // A geração do plano roda em segundo plano (after) — pode levar ~1 min.
 export const maxDuration = 300;
@@ -16,6 +17,7 @@ export default async function PlanoPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  if (!PLANO_VISIVEL_PARA_FAMILIAS) redirect("/painel");
   const { id } = await params;
   const { supabase, family } = await loadFamilyContext();
 

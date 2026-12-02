@@ -10,6 +10,7 @@ import { resolverCriancaAtivaId } from "@/lib/crianca-ativa";
 import { AREAS_DIARIO } from "@/lib/ia/classificar-area";
 import { primeiroNome, deNome } from "@/lib/nome";
 import { cn } from "@/lib/utils";
+import { PLANO_VISIVEL_PARA_FAMILIAS } from "@/lib/plano-visibilidade";
 import { SeletorCrianca } from "../seletor-crianca";
 import { DOMINIOS } from "../kolo-vivo/dominios";
 
@@ -314,15 +315,17 @@ export default async function EvolucaoPage() {
   }
 
 
-  for (const p of planos ?? []) {
-    eventos.push({
-      tipo: "plano",
-      data: (p.resultado_em as string | null) ?? (p.created_at as string),
-      id: p.id as string,
-      titulo: p.titulo as string,
-      resultado: p.resultado as string,
-      membro_nome: nomeFromRel(p.membros_atipicos),
-    });
+  if (PLANO_VISIVEL_PARA_FAMILIAS) {
+    for (const p of planos ?? []) {
+      eventos.push({
+        tipo: "plano",
+        data: (p.resultado_em as string | null) ?? (p.created_at as string),
+        id: p.id as string,
+        titulo: p.titulo as string,
+        resultado: p.resultado as string,
+        membro_nome: nomeFromRel(p.membros_atipicos),
+      });
+    }
   }
 
   for (const c of conversas ?? []) {
@@ -416,9 +419,11 @@ export default async function EvolucaoPage() {
   }
 
   // "O que ajudou" — planos que deram certo (highlight curado, além da timeline).
-  const planosAjuda = (planos ?? []).filter(
-    (p) => p.resultado === "funcionou" || p.resultado === "parcial",
-  );
+  const planosAjuda = PLANO_VISIVEL_PARA_FAMILIAS
+    ? (planos ?? []).filter(
+        (p) => p.resultado === "funcionou" || p.resultado === "parcial",
+      )
+    : [];
 
   return (
     <div className="flex flex-col gap-10">

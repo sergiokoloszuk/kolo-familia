@@ -11,7 +11,6 @@ import { loadFamilyContext } from "@/lib/auth/require-user";
 import { lerCriancaAtivaId } from "@/lib/crianca-ativa";
 import { deNome, primeiroNome } from "@/lib/nome";
 import { cn } from "@/lib/utils";
-import { EntradaPlano } from "./entrada-plano";
 import { BalaoPrimeirosPassos } from "./balao-primeiros-passos";
 import { BannerGenero } from "./banner-genero";
 import { AtalhosKolo } from "./atalhos-kolo";
@@ -384,8 +383,6 @@ export default async function PainelPage({
         </div>
 
         <PrimeiroPasso nomeCA={nomeCA} desafios={desafiosMarcados} aylaAtiva={aylaAtiva} />
-
-        <EntradaPlano db={supabase} familyId={familyId} membroId={ativaId} />
 
         {/* Ativar a Ayla — quando ainda não informou o WhatsApp */}
         {mostrarAtivarAyla && <AtivarAylaCard numeroAtual={family!.whatsapp_e164 ?? null} />}
@@ -804,8 +801,6 @@ export default async function PainelPage({
           <SinalTile key={t.label} {...t} />
         ))}
       </section>
-
-      <EntradaPlano db={supabase} familyId={familyId} membroId={ativaId} />
 
       {/* ============================================================
        * ATIVAR A AYLA — fica fixo na Home enquanto a família não informou o

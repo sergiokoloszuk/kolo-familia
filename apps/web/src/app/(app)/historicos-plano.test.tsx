@@ -26,11 +26,11 @@ beforeEach(() => {
   ]);
 });
 afterEach(() => vi.unstubAllEnvs());
-describe("Históricos continuam acessíveis e isolados", () => {
-  it("planos antigos seguem por criança e família, sem migrar legado sem alvo", async () => {
-    const html = renderToStaticMarkup(await Planos({ searchParams: Promise.resolve({ membro: "qa-b" }) }));
-    expect(html).toContain("Plano anterior B"); expect(html).not.toContain("Plano anterior A"); expect(html).not.toContain("Não mostrar família alheia");
-    expect(html).toContain("Legado sem alvo"); expect(m.db!.linhas("planos").find(p => p.id === "qa-legado")?.membro_atipico_id).toBeNull();
+describe("Históricos continuam isolados com o Plano oculto", () => {
+  it("URL de planos redireciona sem apagar nem migrar o histórico", async () => {
+    await expect(Planos({ searchParams: Promise.resolve({ membro: "qa-b" }) })).rejects.toThrow("REDIRECT:/painel");
+    expect(m.db!.linhas("planos")).toHaveLength(4);
+    expect(m.db!.linhas("planos").find(p => p.id === "qa-legado")?.membro_atipico_id).toBeNull();
   });
   it("registros anteriores não misturam irmãos nem outra família", async () => {
     const html = renderToStaticMarkup(await Registros({ searchParams: Promise.resolve({ membro: "qa-b" }) }));
@@ -40,12 +40,11 @@ describe("Históricos continuam acessíveis e isolados", () => {
     const html = renderToStaticMarkup(await Registros({}));
     expect(html).toContain("Escolha a criança"); expect(html).not.toContain("Registro histórico A"); expect(html).not.toContain("Registro histórico B");
   });
-  it("alvo estrangeiro não cai silenciosamente em outro filho", async () => {
-    const html = renderToStaticMarkup(await Planos({ searchParams: Promise.resolve({ membro: "nao-pertence" }) }));
-    expect(html).toContain("Escolha a criança"); expect(html).not.toContain("Plano anterior A"); expect(html).not.toContain("Plano anterior B");
+  it("parâmetro de criança não contorna o bloqueio do Plano", async () => {
+    await expect(Planos({ searchParams: Promise.resolve({ membro: "nao-pertence" }) })).rejects.toThrow("REDIRECT:/painel");
   });
-  it("URL antiga do Diário abre o Plano e não cria registros", async () => {
-    await expect(DiarioAntigo()).rejects.toThrow("REDIRECT:/planos/desenvolvimento");
+  it("URL antiga do Diário volta à Home e não cria registros", async () => {
+    expect(() => DiarioAntigo()).toThrow("REDIRECT:/painel");
     expect(m.db!.linhas("diarios")).toHaveLength(3);
   });
 });

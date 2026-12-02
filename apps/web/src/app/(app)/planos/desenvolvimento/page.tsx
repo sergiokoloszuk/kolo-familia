@@ -2,9 +2,12 @@ import { conferirAcessoAoPlano } from "@/lib/plano-v51/acesso";
 import { listarPlanosV51 } from "@/lib/plano-v51/repositorio";
 import { PlanoConectado } from "./plano-conectado";
 import { lerCriancaAtivaId } from "@/lib/crianca-ativa";
+import { redirect } from "next/navigation";
+import { PLANO_VISIVEL_PARA_FAMILIAS } from "@/lib/plano-visibilidade";
 
 /** Plano da família autenticada, com dados restritos à família da sessão. */
 export default async function DesenvolvimentoPage({ searchParams }: { searchParams: Promise<{ plano?: string; membro?: string; tema?: string }> }) {
+  if (!PLANO_VISIVEL_PARA_FAMILIAS) redirect("/painel");
   const { family, supabase } = await conferirAcessoAoPlano();
   const [{ data: membros, error }, { data: perfil, error: erroPerfil }, planos] = await Promise.all([
     supabase.from("membros_atipicos").select("id,nome,perfil").eq("family_account_id", family.id).eq("ativo", true).order("created_at", { ascending: true }),

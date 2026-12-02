@@ -16,7 +16,6 @@ import {
   Settings,
   Shapes,
   Shield,
-  Sparkles,
   TrendingUp,
   X,
 } from "lucide-react";
@@ -32,8 +31,8 @@ type NavItem = {
 };
 
 /**
- * Menu familiar: Home · Perfil · Ayla por tema · Plano · Evolução · Lúdico.
- * Diário e planos anteriores ficam dentro do Plano; rotas preservadas.
+ * Menu familiar: Home · Perfil · Ayla por tema · Evolução · Lúdico.
+ * O Plano está preservado, mas oculto por decisão de produto de 02/12/2026.
  *
  * Configurações e Assinatura saem do menu principal — viram links
  * discretos no rodapé, ao lado do user.
@@ -46,13 +45,11 @@ const NAV_ITEMS: NavItem[] = [
   { href: "/painel", label: "Home", icon: Home },
   { href: "/kolo-vivo", label: "Perfil", icon: Leaf },
   { href: "/ayla-por-tema", label: "Ayla por tema", icon: Bot },
-  { href: "/planos/desenvolvimento", label: "Plano", icon: Sparkles },
   { href: "/evolucao", label: "Evolução", icon: TrendingUp },
   { href: "/ludico", label: "Lúdico", icon: Shapes },
 ];
 
 function isActive(pathname: string, href: string): boolean {
-  if (href === "/planos/desenvolvimento") return pathname === "/estrategias" || pathname === "/planos" || pathname.startsWith("/planos/");
   return pathname === href || pathname.startsWith(href + "/");
 }
 
@@ -142,7 +139,7 @@ export function Sidebar({
         </Link>
       ) : null}
 
-      {/* Navegação plana — 6 itens. Item ativo segue o protótipo §nav-item.active:
+      {/* Navegação plana — 5 itens. Item ativo segue o protótipo §nav-item.active:
           bg lilás claro + texto roxo escuro + traço amarelo lateral 3px (não bg
           sólido roxo). Ícones com stroke 1.5 pra menos peso visual. */}
       <nav className="flex flex-1 flex-col gap-1" aria-label="Navegação principal">
