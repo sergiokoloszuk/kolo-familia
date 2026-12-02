@@ -23,7 +23,8 @@ import { ASSINAR_HREF, AUTISMO_EM_SINTONIA_SPOTIFY_URL, PRECO_MENSAL_PREVIEW } f
 export const metadata: Metadata = {
   title: "Kolo Família",
   description: "Orientações personalizadas para o dia a dia de famílias atípicas, com a Ayla no WhatsApp.",
-  alternates: { canonical: "/nova-home" },
+  // Endereço oficial: a raiz do domínio principal (ver rewrites no next.config).
+  alternates: { canonical: "https://www.kolofamilia.com.br/" },
 };
 
 const desafios = [
