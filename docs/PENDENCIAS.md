@@ -12069,7 +12069,11 @@ Perfil, WhatsApp ou família real. O protótipo deixa explícito que a progress�
 organiza apenas a Web e que a Ayla aprofunda qualquer tema imediatamente. Isso
 não altera o comportamento em produção das famílias nem fecha esta ficha.
 Prova local: 7 testes focais, TypeScript, lint focal, índice e `diff --check`
-passaram. Publicação Admin, SHA/health e aceite humano ainda faltam.
+passaram. O commit `b81d2c5e17030f845d39eb10a71e124f17ba4ff1`
+foi publicado em `main`: Vercel marcou `success` e o health de produção serviu
+exatamente esse SHA, ambiente `production`, com banco saudável, em 02/12/2026.
+O aceite humano de Karina ainda falta; por isso o protótipo não autoriza
+persistência, liberação progressiva ou uso com família real.
 
 ---
 

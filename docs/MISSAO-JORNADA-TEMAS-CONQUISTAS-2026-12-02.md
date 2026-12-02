@@ -68,12 +68,15 @@ restaurar o Plano como artefato, menu ou promessa.
 - `Ajudou` e `Ajudou em parte` só permitem conquista com descrição da melhoria
   e confirmação explícita.
 
-### P7 · Prova e entrega — EM ANDAMENTO
+### P7 · Prova e entrega — PASSOU COM RESSALVAS
 
 - Teste estrutural de ausência de rede/persistência: passou.
 - Suíte focal: 7 testes passaram.
 - TypeScript e lint focal: passaram.
-- Publicar somente em rota Admin e confirmar SHA/health.
+- Publicado somente na rota Admin pelo commit
+  `b81d2c5e17030f845d39eb10a71e124f17ba4ff1`; Vercel marcou `success` e o
+  health de produção serviu exatamente esse SHA em `main`, ambiente
+  `production`, com banco saudável, em 02/12/2026.
 - Aceite humano: Karina executa o roteiro de cinco passos exibido na própria
   página e avalia linguagem, sequência e utilidade.
 
