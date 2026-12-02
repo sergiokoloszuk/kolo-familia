@@ -217,7 +217,13 @@ por rollback automático.
 arquivos tocados sem erros (oito avisos preexistentes em `context.ts` e
 `engine.ts`); índice de 201 pendências sincronizado e cinco controles do índice
 aprovados; build Next 16.2.5 com Webpack compilou, tipou e gerou 112 páginas.
-P2.8 continua aberto até deploy, health, smoke autenticado e teste mobile.
+P2.8 continua aberto até smoke autenticado, teste mobile e medida real de latência.
+
+**Produção P2 (02/12/2026):** o commit funcional `71cb1925` foi enviado a
+`main`; `https://app.kolofamilia.com.br/api/health` serviu o SHA completo
+`71cb19255099350b3608eacbaa7fc0c5d4b0948f`, ambiente `production`, com banco
+saudável. P2.8 permanece aberto porque health não substitui o smoke autenticado,
+o teste mobile nem a comparação de latência com turnos reais.
 
 ## Contrato de avaliação
 

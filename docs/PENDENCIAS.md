@@ -11903,9 +11903,11 @@ STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-0
   persistência e tempo até exibir. Texto livre e inspeção de segurança foram
   preservados. Prova local: 28 testes focais e regressão completa com 4.914
   aprovações e sete testes ignorados; TypeScript, lint focal sem erros e build
-  Webpack das 112 páginas passaram. Publicação, smoke autenticado, teste
-  mobile e medida real antes/depois ainda pendentes; não declarar ganho global
-  de latência antes dessa amostra.
+  Webpack das 112 páginas passaram. O commit funcional `71cb1925` foi publicado
+  em `main`; o health de produção serviu o SHA completo, ambiente `production`,
+  com banco saudável. Smoke autenticado, teste mobile e medida real
+  antes/depois ainda estão pendentes; não declarar ganho global de latência
+  antes dessa amostra.
 - **Critério de conclusão:** evidência autenticada de skill e perfil corretos,
   resposta no formato aprovado, checagem sem repetição, handoff sem sumir e
   incorporação proativa de fato confirmado sem gravar hipótese da Ayla.
