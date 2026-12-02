@@ -271,7 +271,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-256](#pend-256) | Virada comercial: conta nova sem teste grátis a partir de uma data programada | P0 | PARCIAL — em produção (3b9f53a4), sem efeito até a data ser programada em /admin/virada |
 | [PEND-257](#pend-257) | Chat web da Ayla ainda recebe o fato comercial "teste grátis de 7 dias" depois da virada | P2 | IMPLEMENTADA — o chat da web usa o fato da jornada; vale ao publicar |
 | [PEND-258](#pend-258) | A migração 0084 perdeu a checagem do ledger por e-mail que a 0081 fazia | P2 | ABERTA — medida só por leitura do SQL |
-| [PEND-259](#pend-259) | Demonstração única da Ayla na landing (20 min, código no WhatsApp, resumo, 1 por número) | P1 | PARCIAL — DEMO LIGADA; CANDIDATA DE CONTEXTO ZERO VALIDADA LOCALMENTE, PRODUÇÃO E VALIDAÇÃO HUMANA PENDENTES |
+| [PEND-259](#pend-259) | Demonstração única da Ayla na landing (20 min, código no WhatsApp, resumo, 1 por número) | P1 | PARCIAL — CONTEXTO ZERO EM PRODUÇÃO; VALIDAÇÃO HUMANA, RETENÇÃO E SIMULADOR EXATO PENDENTES |
 | [PEND-261](#pend-261) | Duas migrações de branches diferentes disputam o número 0098 | P1 | BLOQUEADO |
 | [PEND-262](#pend-262) | A branch de Admin importa Atribuição em arquivos que não estão no destino certo | P1 | ARQUIVOS NO DESTINO · PREVIEW AINDA SEM PROVA |
 | [PEND-263](#pend-263) | Preview da Vercel falha em commits fora de main e o log não foi lido | P1 | PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE |
@@ -11760,7 +11760,7 @@ decidir se restaura.
 ### PEND-259
 **Demonstração única da Ayla na landing (20 min, código no WhatsApp, resumo, 1 por número)**
 Bloco: **F · Assinatura, cobrança e fiscal** · Prioridade: **P1**
-STATUS: **PARCIAL — DEMO LIGADA; CANDIDATA DE CONTEXTO ZERO VALIDADA LOCALMENTE, PRODUÇÃO E VALIDAÇÃO HUMANA PENDENTES** · Aberta em: 2026-11-27
+STATUS: **PARCIAL — CONTEXTO ZERO EM PRODUÇÃO; VALIDAÇÃO HUMANA, RETENÇÃO E SIMULADOR EXATO PENDENTES** · Aberta em: 2026-11-27
 
 Backend pronto na branch comercial/virada-2026-12: migração 0101
 (`demonstracoes_ayla`, `demonstracao_mensagens`, 1 por número no índice único,
@@ -11792,6 +11792,15 @@ e a exclusão de nome, e-mail, telefone e transcrição já persistidos; tornar 
 simulador do Admin equivalente ao caminho público; medir latência p50/p95 por
 etapa; testar em celulares de QA; e decidir se uma futura conta pode importar
 o contexto mediante escolha explícita.
+
+**02/12/2026 — prova operacional da publicação:** o commit funcional
+`5fdc7413` foi integrado a `main`; o status da Vercel concluiu com sucesso e o
+health serviu o mesmo SHA em `production`, com banco saudável. A regressão
+completa aprovou 299 arquivos e 4.969 testes (sete ignorados), seguida de
+TypeScript, lint focal e build Next/Webpack com 113 páginas. O smoke público
+confirmou `/teste-gratis` HTTP 200 e as novas rotas `/api/demo/sessao` e
+`/api/demo/evento` falhando fechadas, sem telefone, código ou WhatsApp. Isso
+prova a publicação técnica, não o aceite humano da conversa.
 **02/12/2026 — próxima missão planejada:** a evolução para uma Demo que parte
 de contexto zero, preserva a voz dos Especialistas, integra questões que
 misturam temas, mede utilidade/cabimento e convida ao pagamento só depois de

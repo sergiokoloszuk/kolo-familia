@@ -7,12 +7,16 @@ Vínculos: [PEND-259](PENDENCIAS.md#pend-259) ·
 
 ## Estado desta missão
 
-**EM IMPLEMENTAÇÃO · CANDIDATA LOCAL VALIDADA.** A experiência dos
+**PUBLICADA · VALIDAÇÃO HUMANA PENDENTE.** A experiência dos
 Especialistas é a referência de voz, estrutura e aprofundamento; a Demo tem
 regras próprias por começar sem Perfil e precisar demonstrar valor antes de
-convidar à assinatura. Em 02/12/2026, a candidata descrita abaixo passou em 47
-testes focais, TypeScript e lint focal. Build, Preview humano e prova do SHA em
-produção ainda são gates abertos e não podem ser presumidos por este estado.
+convidar à assinatura. Em 02/12/2026, a versão descrita abaixo passou em 47
+testes focais, 4.969 testes na regressão completa, TypeScript, lint focal e
+build Next/Webpack com 113 páginas. O SHA `5fdc7413` foi servido pelo health em
+`main`, ambiente `production`, com banco saudável; `/teste-gratis` respondeu
+HTTP 200 e as rotas novas de sessão e evento falharam fechadas para corpos sem
+credencial. Não houve envio de WhatsApp no smoke. Preview humano em celular,
+retenção e as melhorias separadas abaixo continuam abertos.
 
 ### Verdade operacional encontrada em 02/12/2026
 
@@ -39,7 +43,7 @@ produção ainda são gates abertos e não podem ser presumidos por este estado.
 | D5 | **PARCIAL** | cliques estruturados reagem no cliente e histórico pode ser retomado; p50/p95 reais ainda faltam |
 | D6 | **PARCIAL** | 47 testes focais passaram; o corpus completo que morde ainda não foi executado |
 | D7 | **PENDENTE** | navegador isolado não alcançou o servidor local; faltam Android e iPhone com identidade de QA |
-| D8 | **PENDENTE** | exige SHA publicado, health, smoke sem disparo indevido e leitura dos eventos reais |
+| D8 | **PARCIAL** | SHA `5fdc7413`, health e smoke sem WhatsApp provados; leitura dos eventos reais e decisão de escala ainda faltam |
 
 ## Resultado que queremos
 
