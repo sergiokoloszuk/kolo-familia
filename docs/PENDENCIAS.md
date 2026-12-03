@@ -1808,6 +1808,25 @@ Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
   da Leila antes de avançar para a próxima tela. **Não baixar:** a validação
   humana independente do Timer e as demais atividades do Lúdico continuam
   pendentes.
+- **Nona cena do Cronômetro, “O macaco das bananas” — candidata publicada
+  somente em Preview em 03/12/2026 e aguardando validação humana.** O commit
+  `530e6bd6` adiciona dez bananas consumidas da esquerda para a direita, quatro
+  mordidas previsíveis por fruta, a casca indo ao cesto apenas ao terminar e
+  microações determinísticas do filhote durante esperas longas. Nesta cena, o
+  galho mostra visualmente o que falta e o cesto o que terminou; a contagem
+  textual e a barra segmentada ficam ocultas, com tempo numérico discreto para
+  o adulto e descrição acessível para leitor de tela. O asset local roda em
+  iframe com `sandbox="allow-scripts"`, sem `allow-same-origin`, recebe somente
+  duração, progresso e preferência de movimento reduzido por `postMessage` e
+  não carrega recursos externos. Prova local: 196/196 testes do Lúdico,
+  TypeScript, lint focal, sintaxe do JavaScript e `git diff --check` passaram;
+  o build Next/webpack compilou e concluiu TypeScript, mas o prerender local de
+  `/boas-vindas` foi bloqueado pela ausência das variáveis Supabase neste
+  checkout. A Vercel concluiu o Preview do SHA com status `success`; o acesso
+  não autenticado à rota do Timer redireciona corretamente para `/login`, por
+  isso a prova visual integrada continua pendente de uma sessão humana. A
+  produção permanece no Timer anterior. **Não baixar:** exige aceite visual e
+  funcional de Karina no Preview antes de qualquer promoção para `main`.
 - **Kit de espera implementado e autorizado para publicação por Karina em
   02/12/2026.** A rota `/ludico/kit-espera` segue o visual aprovado de
   `ludico5.html`, aparece no hub e na Ajuda e entrega quatro atalhos reais:
