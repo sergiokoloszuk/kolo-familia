@@ -72,7 +72,7 @@ PEND-092 → 017 → 098 → 093 → 094 → 095 → 039 → 042 → 097 → 099
 substitui a prioridade atual de segurança nem a análise de produção.
 
 <!-- PENDENCIAS-INDEX:START -->
-Índice completo gerado de 202 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
+Índice completo gerado de 203 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
 
 | ID | Pendência | Prioridade | Estado da ficha |
 |---|---|---|---|
@@ -278,6 +278,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-264](#pend-264) | Validar em uso real a Ayla por tema e o registro revisado no Perfil | P1 | EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE |
 | [PEND-265](#pend-265) | Teste do menu familiar ainda exige cinco portas depois da inclusão da Ayla por tema | P2 · | CONCLUÍDA. - |
 | [PEND-266](#pend-266) | Ampliar o monitor do WhatsApp em relatórios diário, semanal e mensal | P1 | PARCIAL — R10 IMPLEMENTADO LOCALMENTE; PUBLICAÇÃO E TESTE REAL PENDENTES |
+| [PEND-267](#pend-267) | Contrato comum de orientação existe no Legacy do WhatsApp, mas não no caminho Oficial | P1 | PENDENTE — REGRESSÃO GLOBAL MORDE; CORREÇÃO BLOQUEADA PELO ESCOPO ATUAL |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -11856,6 +11857,16 @@ simulador do Admin equivalente ao caminho público; medir latência p50/p95 por
 etapa; testar em celulares de QA; e decidir se uma futura conta pode importar
 o contexto mediante escolha explícita.
 
+**03/12/2026 — candidata local de voz e formato v5:** a Demo passa a investigar
+somente o que muda a orientação e, quando há contexto suficiente, entrega a
+orientação rica no mesmo contrato editorial dos Especialistas. Cansaço não
+reduz a entrega; as próximas portas incluem `Quero tudo`, que recebe resposta
+completa no turno atual. O simulador do Admin usa o mesmo responder. A Ayla do
+WhatsApp foi mantida fora desta mudança e possui teste estrutural de proteção.
+Prova local: 87 testes dirigidos em 11 arquivos, TypeScript, lint focal e build
+Next/Webpack com 114 páginas passaram. Publicação, SHA de produção e aceite
+humano ainda precisam ser registrados nesta ficha; não dar baixa.
+
 **02/12/2026 — prova operacional da publicação:** o commit funcional
 `5fdc7413` foi integrado a `main`; o status da Vercel concluiu com sucesso e o
 health serviu o mesmo SHA em `production`, com banco saudável. A regressão
@@ -12160,6 +12171,16 @@ STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-0
   em `main`; o health serviu o SHA completo em `production`, com banco
   saudável. A repetição autenticada do caso da Manu ainda é necessária antes
   de considerar o defeito fechado.
+- **03/12/2026, candidata local de voz e formato v5:** os Especialistas deixam
+  de reduzir a entrega apenas porque a pessoa está cansada e passam a expor
+  nove portas na primeira orientação útil. Cada porta entrega um bloco rico;
+  `Quero tudo` entrega no turno atual uma página completa, com limite de saída
+  ampliado somente nesse pedido explícito. Parser e interface aceitam as nove
+  portas. A mudança é deliberadamente restrita a Especialistas e Demo; um teste
+  estrutural impede a importação na Ayla do WhatsApp antes do aceite humano.
+  Prova local: 87 testes dirigidos em 11 arquivos, TypeScript, lint focal e
+  build Next/Webpack com 114 páginas passaram. Publicação, SHA de produção e
+  conversa humana ainda precisam ser registrados; não dar baixa.
 - **Critério de conclusão:** evidência autenticada de skill e perfil corretos,
   resposta no formato aprovado, checagem sem repetição, handoff sem sumir e
   incorporação proativa de fato confirmado sem gravar hipótese da Ayla.
@@ -12252,7 +12273,33 @@ Contas internas/QA são excluídas; reembolso e chargeback ficam explicitamente
 ainda precisa de publicação e teste no aparelho; semanal e mensal continuam
 fora desta candidata e mantêm a pendência aberta.
 
-**Proximo ID livre: PEND-267. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+---
+
+### PEND-267
+
+**Contrato comum de orientação existe no Legacy do WhatsApp, mas não no caminho Oficial**
+
+Bloco: **B · Ayla** · Prioridade: **P1**
+STATUS: **PENDENTE — REGRESSÃO GLOBAL MORDE; CORREÇÃO BLOQUEADA PELO ESCOPO ATUAL** · Aberta em: 2026-12-03
+
+- **Achado:** a regressão `oficial-x-legacy.test.ts` acusa
+  `@/lib/conducao/contrato-orientacao` como módulo de decisão novo presente em
+  `responder.ts` (Legacy) e ausente de `experimental.ts` (Oficial). Os três
+  arquivos estão sem diff nesta missão; portanto o achado é anterior à v5.
+- **Prova:** a regressão completa terminou com 5.019 testes aprovados, sete
+  ignorados e uma falha, exatamente no oráculo que proíbe decisão nova somente
+  no Legacy. Os 87 testes dirigidos da v5, TypeScript, lint focal e build
+  Next/Webpack passaram.
+- **Por que não foi corrigido agora:** Produto determinou que a Ayla do
+  WhatsApp só muda depois do aceite da v5 em Temas e Demo. Ligar o contrato no
+  caminho Oficial nesta missão ampliaria o alcance sem autorização; colocar o
+  módulo na lista de dívida conhecida apenas esconderia a regressão.
+- **Critério de conclusão:** na missão futura da Ayla, decidir uma fonte única
+  de orientação para Oficial e Legacy, provar o comportamento no WhatsApp pelo
+  protocolo de teste real e fazer a regressão completa passar sem ampliar a
+  lista `SO_NO_LEGACY_CONHECIDO`.
+
+**Proximo ID livre: PEND-268. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.

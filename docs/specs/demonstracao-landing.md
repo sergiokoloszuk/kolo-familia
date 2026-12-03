@@ -2,6 +2,12 @@
 
 PEND-259 · 27/11/2026 · código em `apps/web/src/lib/demo/` e `apps/web/src/app/api/demo/`
 
+> **Exceção posterior, 03/12/2026:** a Demo adota a
+> [voz e formato v5](voz-formato-v5-temas-demo.md), junto com os Especialistas
+> por tema. Nesse escopo, a regra posterior substitui limites de poucas frases,
+> redução por cansaço e entrega parcelada de `Quero tudo`. A Ayla do WhatsApp
+> permanece no contrato anterior até o aceite humano desta validação.
+
 ## O que a pessoa vive
 
 1. Na landing, a seção de teste avisa que a demonstração precisa de **cerca de 20 minutos de atenção**.

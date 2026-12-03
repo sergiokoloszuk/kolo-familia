@@ -1,0 +1,57 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  CONTRATO_V5_DEMO,
+  CONTRATO_V5_TEMAS,
+  CONTRATO_VOZ_FORMATO_V5,
+  OPCOES_PRIMEIRA_ORIENTACAO_V5,
+  pedidoQueroTudoV5,
+} from "./voz-formato-v5";
+
+const TEMAS = readFileSync(resolve(process.cwd(), "src/lib/ayla/ayla-por-tema.ts"), "utf8");
+const DEMO = readFileSync(resolve(process.cwd(), "src/lib/demo/regras.ts"), "utf8");
+const DEMO_GERADOR = readFileSync(resolve(process.cwd(), "src/lib/demo/candidata-publica.ts"), "utf8");
+const STREAM_WEB = readFileSync(resolve(process.cwd(), "src/app/api/conversar/stream/route.ts"), "utf8");
+const WHATSAPP = readFileSync(resolve(process.cwd(), "src/lib/ayla/responder.ts"), "utf8");
+
+describe("voz e formato v5 em Temas + Demo", () => {
+  it("mantém a v5 restrita às duas superfícies aprovadas", () => {
+    expect(TEMAS).toContain("CONTRATO_V5_TEMAS");
+    expect(DEMO).toContain("CONTRATO_V5_DEMO");
+    expect(WHATSAPP).not.toContain("voz-formato-v5");
+    expect(WHATSAPP).not.toContain("CONTRATO_V5_TEMAS");
+    expect(WHATSAPP).not.toContain("CONTRATO_V5_DEMO");
+  });
+
+  it("cansaço não reduz a entrega e Respiro continua opcional", () => {
+    expect(CONTRATO_VOZ_FORMATO_V5).toContain("CANSAÇO NÃO REDUZ A ENTREGA");
+    expect(CONTRATO_VOZ_FORMATO_V5).toContain("NÃO mudam a profundidade");
+    expect(CONTRATO_VOZ_FORMATO_V5).toContain("não dispare Respiro da Mãe automaticamente");
+    expect(CONTRATO_VOZ_FORMATO_V5).toContain("quando a pessoa escolhe essa porta");
+  });
+
+  it("a primeira orientação dos Temas expõe as nove portas e Quero tudo é completo", () => {
+    expect(OPCOES_PRIMEIRA_ORIENTACAO_V5).toHaveLength(9);
+    for (const opcao of OPCOES_PRIMEIRA_ORIENTACAO_V5) {
+      expect(CONTRATO_V5_TEMAS).toContain(`[[OPCAO: ${opcao}]]`);
+    }
+    expect(CONTRATO_V5_TEMAS).toContain("página única, arejada e completa");
+    expect(CONTRATO_V5_TEMAS).toContain("Não divida a entrega em uma porta por mensagem");
+  });
+
+  it("a Demo investiga antes, mas orienta no formato completo e inclui Quero tudo", () => {
+    expect(CONTRATO_V5_DEMO).toContain("A Demo parte de contexto zero");
+    expect(CONTRATO_V5_DEMO).toContain("primeira orientação completa");
+    expect(CONTRATO_V5_DEMO).toContain("uma delas deve ser “Quero tudo”");
+    expect(DEMO_GERADOR).toContain("2 a 5 portas curtas");
+  });
+
+  it("reserva saída maior somente para o pedido explícito Quero tudo", () => {
+    expect(pedidoQueroTudoV5("Quero tudo")).toBe(true);
+    expect(pedidoQueroTudoV5("  QUERO TUDO ")).toBe(true);
+    expect(pedidoQueroTudoV5("Quero o passo a passo")).toBe(false);
+    expect(DEMO_GERADOR).toContain("pedidoQueroTudoV5(p.texto) ? 6000 : 2048");
+    expect(STREAM_WEB).toContain("especialista && pedidoQueroTudoV5(userInput) ? 6000 : 2048");
+  });
+});

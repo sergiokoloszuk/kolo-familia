@@ -14,6 +14,7 @@ import { requireActiveWrite } from "@/lib/auth/require-active-write";
 import { resolveFamily } from "@/lib/auth/current-family";
 import { temaAylaPorKey } from "@/lib/ayla/ayla-por-tema";
 import { aprenderComTurnoEspecialista } from "@/lib/ayla/aprender-especialista";
+import { pedidoQueroTudoV5 } from "@/lib/conducao/voz-formato-v5";
 
 /**
  * Resposta da Kolo em STREAMING (texto token a token).
@@ -180,7 +181,7 @@ export async function POST(req: NextRequest) {
             // `cacheSystem` preserva o desconto que esta rota já tinha.
             system: system.map((b) => b.text).join("\n\n"),
             messages,
-            maxTokens: 2048,
+            maxTokens: especialista && pedidoQueroTudoV5(userInput) ? 6000 : 2048,
             cacheSystem: true,
           });
           const bruto = r.texto.trim();
