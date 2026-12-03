@@ -24,6 +24,28 @@ describe("contrato das sugestões da Demo", () => {
     })).tipoTurno).toBe("outra");
   });
 
+  it("preserva até cinco portas, inclusive Quero tudo", () => {
+    const turno = lerTurnoDemo(JSON.stringify({
+      resposta: "Escolha por onde quer continuar.",
+      tipo: "outra",
+      sugestoes: [
+        "Entender melhor",
+        "O que evitar",
+        "Brincadeiras",
+        "Frases prontas",
+        "Quero tudo",
+        "Sexta opção indevida",
+      ],
+    }));
+    expect(turno.sugestoes).toEqual([
+      "Entender melhor",
+      "O que evitar",
+      "Brincadeiras",
+      "Frases prontas",
+      "Quero tudo",
+    ]);
+  });
+
   it("mantém o fallback de texto livre sem inventar investigação", () => {
     expect(lerTurnoDemo("Uma resposta simples.")).toEqual({
       resposta: "Uma resposta simples.",

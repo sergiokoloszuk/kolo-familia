@@ -39,7 +39,7 @@ describe("Ayla por tema", () => {
     expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("Por que funciona:");
     expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("crenças comuns PARA VERIFICAR");
     expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("o que evitar");
-    expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("uma brincadeira");
+    expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("Brincadeiras");
     expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("listas numeradas");
     expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("uma linha em branco");
     expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("quero tudo");
@@ -47,6 +47,14 @@ describe("Ayla por tema", () => {
     expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("pedido PEDAGÓGICO");
     expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("nunca escreva “se ela gosta de Lego”");
     expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("“Sim, ela gosta de Lego”");
+    expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("CANSAÇO NÃO REDUZ A ENTREGA");
+    expect(PROMPT_PILOTO_AYLA_POR_TEMA).toContain("entregue AGORA uma página única");
+    expect(PROMPT_PILOTO_AYLA_POR_TEMA).not.toContain(
+      "Se a pessoa estiver cansada, ofereça uma versão menor",
+    );
+    expect(PROMPT_PILOTO_AYLA_POR_TEMA).not.toContain(
+      "Se pedirem “tudo”, entregue em partes",
+    );
   });
 
   it("extrai próximas portas estruturadas e reconhece a frase já publicada", () => {
@@ -65,6 +73,23 @@ describe("Ayla por tema", () => {
       "um combinado visual",
       "perceber os sinais antes",
     ]);
+  });
+
+  it("preserva as nove portas da primeira orientação v5", () => {
+    const opcoes = [
+      "Entender o que está por trás",
+      "O que evitar",
+      "Passo a passo",
+      "Brincadeiras",
+      "Frases prontas",
+      "Crenças e Mindset",
+      "Plano da semana",
+      "Respiro da Mãe",
+      "Quero tudo",
+    ];
+    expect(
+      extrairOpcoesAyla(opcoes.map((opcao) => `[[OPCAO: ${opcao}]]`).join("\n")),
+    ).toEqual(opcoes);
   });
 
   it("mantém dúvida temática no formato organizado sem mudar crise ou desabafo", () => {

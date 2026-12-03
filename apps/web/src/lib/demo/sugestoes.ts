@@ -20,7 +20,7 @@ export const formatoTurnoDemo = {
       properties: {
         resposta: { type: "string" },
         tipo: { type: "string", enum: ["investigacao", "outra"] },
-        sugestoes: { type: "array", items: { type: "string" } },
+        sugestoes: { type: "array", maxItems: 5, items: { type: "string" } },
       },
     },
   },
@@ -42,7 +42,7 @@ export function lerTurnoDemo(texto: string): TurnoDemo {
       const opcao = item.trim();
       if (!opcao || opcao.length > 60 || /[\r\n]/.test(opcao)) continue;
       if (!sugestoes.some(s => s.localeCompare(opcao, "pt-BR", { sensitivity: "base" }) === 0)) sugestoes.push(opcao);
-      if (sugestoes.length === 4) break;
+      if (sugestoes.length === 5) break;
     }
   }
   return { resposta, sugestoes: sugestoes.length >= 2 ? sugestoes : [], tipoTurno };

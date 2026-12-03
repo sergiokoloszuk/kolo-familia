@@ -6,6 +6,12 @@ Risco: CRÍTICO — muda a fala percebida por todas as famílias
 
 Dona: Produto Kolo Família
 
+> **Escopo após 03/12/2026:** esta especificação continua canônica para a Ayla
+> geral e para o WhatsApp. Especialistas por tema e Demo validam a exceção
+> posterior e deliberadamente mais rica descrita em
+> [voz e formato v5](voz-formato-v5-temas-demo.md). A exceção não autoriza
+> alterar o WhatsApp antes do aceite humano de Produto.
+
 ## Problema
 
 A primeira resposta da Ayla pode funcionar como amostra, menu ou convite para
