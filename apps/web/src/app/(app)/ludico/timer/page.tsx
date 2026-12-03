@@ -18,6 +18,7 @@ const TEMAS_VALIDOS = new Set<TimerThemeKey>([
   "caleidoscopio",
   "jardim",
   "elevador",
+  "bananas",
 ]);
 
 function resolverTema(valor: string | string[] | undefined): TimerThemeKey {

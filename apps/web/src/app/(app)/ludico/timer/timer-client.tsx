@@ -250,28 +250,39 @@ export function TimerClient({
           </aside>
         ) : null}
 
-        <section className="mt-3 grid grid-cols-[auto_1fr] items-center gap-x-4 rounded-[26px] bg-white px-5 py-3 text-[#1E1433] shadow-[0_18px_40px_rgba(15,10,35,.2)] sm:px-7 sm:py-4">
-          <strong className="row-span-2 font-heading text-5xl font-medium tabular-nums sm:text-6xl">{faltam}</strong>
-          <span className="self-end text-lg font-extrabold leading-none">{faltam === 1 ? "falta" : "faltam"}</span>
-          <div className="flex flex-wrap items-center gap-x-3 self-start">
-            <span className="text-sm text-[#62586F] sm:text-base">{unidade}</span>
-            {faltaPouco ? <span className="rounded-full bg-[#FFF0BC] px-2.5 py-1 text-xs font-extrabold text-[#6B4C00]">Falta pouquinho</span> : null}
-            {partes > 1 ? <span className="text-xs font-bold text-[#6A1FB0]">Parte {parteAtual + 1} de {partes}</span> : null}
-          </div>
-        </section>
-
-        <div className="mt-3 flex h-11 items-center gap-2 rounded-full bg-black/20 px-3" aria-label={`${Math.round(progresso * 100)}% do tempo concluído`}>
-          {Array.from({ length: itensPorParte }).map((_, indice) => (
-            <span key={indice} className="h-3 flex-1 overflow-hidden rounded-full bg-white/25">
-              <span className={cn("block h-full rounded-full bg-white transition-all duration-500", indice < concluidosNaParte ? "w-full" : indice === concluidosNaParte && fase !== "fim" ? "w-1/3" : "w-0")} />
+        {tema === "bananas" ? (
+          <div className="mt-3 flex justify-end" data-visual-countdown="bananas">
+            <span className="rounded-full bg-black/20 px-3 py-2 text-xs font-bold tabular-nums text-white/90" aria-label={`Tempo restante: ${formatar(restanteMs)}`}>
+              {formatar(restanteMs)}
             </span>
-          ))}
-          <span className="ml-1 min-w-12 text-right text-xs font-bold tabular-nums text-white/90">{formatar(restanteMs)}</span>
-        </div>
+            <span className="sr-only" aria-live="polite">{faltam} {unidade} para terminar</span>
+          </div>
+        ) : (
+          <>
+            <section className="mt-3 grid grid-cols-[auto_1fr] items-center gap-x-4 rounded-[26px] bg-white px-5 py-3 text-[#1E1433] shadow-[0_18px_40px_rgba(15,10,35,.2)] sm:px-7 sm:py-4">
+              <strong className="row-span-2 font-heading text-5xl font-medium tabular-nums sm:text-6xl">{faltam}</strong>
+              <span className="self-end text-lg font-extrabold leading-none">{faltam === 1 ? "falta" : "faltam"}</span>
+              <div className="flex flex-wrap items-center gap-x-3 self-start">
+                <span className="text-sm text-[#62586F] sm:text-base">{unidade}</span>
+                {faltaPouco ? <span className="rounded-full bg-[#FFF0BC] px-2.5 py-1 text-xs font-extrabold text-[#6B4C00]">Falta pouquinho</span> : null}
+                {partes > 1 ? <span className="text-xs font-bold text-[#6A1FB0]">Parte {parteAtual + 1} de {partes}</span> : null}
+              </div>
+            </section>
+
+            <div className="mt-3 flex h-11 items-center gap-2 rounded-full bg-black/20 px-3" aria-label={`${Math.round(progresso * 100)}% do tempo concluído`}>
+              {Array.from({ length: itensPorParte }).map((_, indice) => (
+                <span key={indice} className="h-3 flex-1 overflow-hidden rounded-full bg-white/25">
+                  <span className={cn("block h-full rounded-full bg-white transition-all duration-500", indice < concluidosNaParte ? "w-full" : indice === concluidosNaParte && fase !== "fim" ? "w-1/3" : "w-0")} />
+                </span>
+              ))}
+              <span className="ml-1 min-w-12 text-right text-xs font-bold tabular-nums text-white/90">{formatar(restanteMs)}</span>
+            </div>
+          </>
+        )}
 
         <div className="mt-3 overflow-hidden rounded-[28px] bg-white/10 shadow-[0_24px_70px_rgba(8,5,24,.28)] ring-1 ring-white/15">
           <div className="relative aspect-[800/460] w-full">
-            <TimerScene tema={tema} progresso={progresso} />
+            <TimerScene tema={tema} progresso={progresso} duracaoSegundos={duracaoMin * 60} />
             <div className={cn("absolute left-3 top-3 flex items-center gap-2 rounded-full bg-white/90 p-1.5 pr-3 text-[#1E1433] shadow-lg ring-2 ring-white/70 sm:left-5 sm:top-5", motion.avatarBob)}>
               <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#EEE5F5] sm:size-16">
                 {avatarUrl ? (
@@ -325,7 +336,7 @@ export function TimerClient({
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {TIMER_THEMES.map((opcao) => (
                   <button key={opcao.key} type="button" onClick={() => alterarTema(opcao.key)} className={cn("overflow-hidden rounded-2xl border-2 bg-white text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6A1FB0]", tema === opcao.key ? "border-[#6A1FB0] shadow-[0_0_0_3px_rgba(106,31,176,.12)]" : "border-[#E4D8C8] hover:border-[#B99BD2]")}>
-                    <span className="relative block aspect-[800/300] overflow-hidden bg-[#EEE6F2]"><TimerScene tema={opcao.key} progresso={.36} />{nomeCrianca ? <span className="absolute left-2 top-2 rounded-full bg-[#F5B50E] px-2 py-1 text-[11px] font-black text-[#1E1433]">♥ {nomeCrianca}</span> : null}</span>
+                    <span className="relative block aspect-[800/300] overflow-hidden bg-[#EEE6F2]"><TimerScene tema={opcao.key} progresso={.36} duracaoSegundos={180} />{nomeCrianca ? <span className="absolute left-2 top-2 rounded-full bg-[#F5B50E] px-2 py-1 text-[11px] font-black text-[#1E1433]">♥ {nomeCrianca}</span> : null}</span>
                     <span className="flex items-start justify-between gap-2 px-3 py-2.5"><span><strong className="block text-sm leading-tight">{opcao.label}</strong><small className="mt-1 block text-xs text-[#716879]">{opcao.descricao}</small></span>{tema === opcao.key ? <Check className="mt-1 size-5 shrink-0 text-[#6A1FB0]" aria-label="Selecionado" /> : null}</span>
                   </button>
                 ))}

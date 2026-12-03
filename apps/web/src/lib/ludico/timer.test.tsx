@@ -106,18 +106,34 @@ describe("Cronômetro com bichinhos", () => {
     expect(markup).toContain("Começar");
   });
 
-  it("mostra as oito cenas aprovadas com ilustração e descrição", () => {
+  it("mostra as nove cenas com ilustração e descrição", () => {
     clicar(botao("Ajustar"));
     const markup = html();
-    expect(TIMER_THEMES).toHaveLength(8);
+    expect(TIMER_THEMES).toHaveLength(9);
     for (const tema of TIMER_THEMES) {
       expect(markup).toContain(tema.label);
       expect(markup).toContain(tema.descricao);
-      expect(renderToStaticMarkup(<TimerScene tema={tema.key} progresso={.4} />)).toContain("<svg");
+      expect(renderToStaticMarkup(<TimerScene tema={tema.key} progresso={.4} />)).toMatch(/<(svg|iframe)/);
     }
     expect(markup).toContain("3 min");
     expect(markup).toContain("15 min");
     expect(markup).not.toContain("Velocidade");
+  });
+
+  it("integra as bananas como contagem visual isolada e sem origem privilegiada", () => {
+    const markup = html({ temaInicial: "bananas", duracaoInicial: 5 });
+    const asset = readFileSync(new URL("../../../public/ludico/timer-bananas.html", import.meta.url), "utf8");
+
+    expect(markup).toContain("O macaco das bananas");
+    expect(markup).toContain('src="/ludico/timer-bananas.html"');
+    expect(markup).toContain('sandbox="allow-scripts"');
+    expect(markup).not.toContain("allow-same-origin");
+    expect(markup).toContain('data-visual-countdown="bananas"');
+    expect(asset).toContain("#dur [data-s]");
+    expect(asset).toContain("kolo-timer-render");
+    expect(asset).toContain("window.renderAt");
+    expect(asset).not.toMatch(/<(?:script|img)[^>]+src=["']https?:\/\//i);
+    expect(asset).not.toMatch(/<link[^>]+href=["']https?:\/\//i);
   });
 
   it("mantém a configuração do Kit: lagarta, cinco minutos e volta correta", () => {

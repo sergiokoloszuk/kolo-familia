@@ -15,7 +15,7 @@ Referência visual e funcional: `ludico5.html`, SHA-256
 - O hub Lúdico abre a cena padrão Sapinho, cinco minutos.
 - `?depois=` preenche o próximo passo, limitado a 80 caracteres.
 - `?tema=` aceita `sapinho`, `hipopotamo`, `lagarta`, `ninho`, `tartarugas`,
-  `caleidoscopio`, `jardim` e `elevador`.
+  `caleidoscopio`, `jardim`, `elevador` e `bananas`.
 - Links antigos com `arco_iris` caem em Sapinho; `piscina`, em Tartaruguinhas.
 - O Kit usa `tema=lagarta&duracao=5&origem=kit-espera`; a seta volta ao Kit.
 
@@ -29,9 +29,23 @@ Referência visual e funcional: `ludico5.html`, SHA-256
 6. Caleidoscópio mágico — formas e anéis luminosos.
 7. O jardim do regador — flor por flor.
 8. O elevador — andar por andar.
+9. O macaco das bananas — dez bananas comidas da esquerda para a direita; a
+   casca de cada banana terminada vai para o cesto.
 
 Cada cena é vetorial e seu estado deriva do progresso real do cronômetro. Não
 há vídeo em loop fingindo marcar o tempo nem fallback com emoji.
+
+Na cena das bananas, a própria ilustração é a contagem principal: bananas no
+galho mostram o que falta e cascas no cesto mostram o que já terminou. O bloco
+textual e a barra segmentada das outras cenas ficam ocultos, mantendo apenas o
+tempo numérico discreto para o adulto e uma descrição acessível para leitor de
+tela. Cada banana passa por quatro mordidas previsíveis; o filhote observa,
+imita e brinca em microações determinísticas durante esperas longas.
+
+A cena das bananas roda em um iframe local isolado com `sandbox="allow-scripts"`
+e sem `allow-same-origin`. Ela recebe somente duração, progresso e preferência
+de movimento reduzido por `postMessage`, valida esses valores e não carrega
+recursos externos.
 
 Além da transformação ligada ao relógio, todas as cenas têm movimento ambiente
 contínuo para a experiência não parecer congelada. O caleidoscópio gira durante
@@ -46,7 +60,7 @@ A descrição usada para criar avatares inclui também a cor dos olhos.
 ## Fluxo
 
 1. A cena abre pronta com Sapinho, cinco minutos e “ir para a mesa”.
-2. “Ajustar” permite escolher uma das oito cenas, 3/5/10/15 minutos e o próximo
+2. “Ajustar” permite escolher uma das nove cenas, 3/5/10/15 minutos e o próximo
    passo por sugestão ou texto livre.
 3. Começar, pausar, continuar e recomeçar preservam um único relógio real.
 4. O HUD informa quantos elementos faltam, a parte atual em tempos longos, o
@@ -77,7 +91,10 @@ A descrição usada para criar avatares inclui também a cor dos olhos.
 
 ## Critérios de aceite
 
-- As oito cenas aparecem na galeria e funcionam do início ao fim.
+- As nove cenas aparecem na galeria e funcionam do início ao fim.
+- Nas bananas, a retirada, as quatro mordidas, a casca no cesto e o avanço para
+  a próxima fruta acompanham o relógio real; pausa e retomada congelam e
+  preservam exatamente esse estado.
 - Pausa e retomada não reiniciam nem adiantam o relógio.
 - O final mostra o próximo passo escolhido.
 - O atalho do Kit abre Lagarta/5 minutos e volta ao Kit.

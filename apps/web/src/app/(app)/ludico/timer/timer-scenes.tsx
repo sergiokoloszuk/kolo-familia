@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import motion from "./timer-animations.module.css";
+import { BananaScene } from "./banana-scene";
 
 export type TimerThemeKey =
   | "sapinho"
@@ -9,7 +10,8 @@ export type TimerThemeKey =
   | "tartarugas"
   | "caleidoscopio"
   | "jardim"
-  | "elevador";
+  | "elevador"
+  | "bananas";
 
 export type TimerTheme = {
   key: TimerThemeKey;
@@ -28,6 +30,7 @@ export const TIMER_THEMES: TimerTheme[] = [
   { key: "caleidoscopio", label: "Caleidoscópio mágico", descricao: "Um anel de cada vez", unidade: ["anel", "anéis"], fundo: "#160B2E" },
   { key: "jardim", label: "O jardim do regador", descricao: "Água de verdade, flor por flor", unidade: ["flor", "flores"], fundo: "#5A3A26" },
   { key: "elevador", label: "O elevador", descricao: "Andar por andar", unidade: ["andar", "andares"], fundo: "#22405E" },
+  { key: "bananas", label: "O macaco das bananas", descricao: "Uma banana de cada vez", unidade: ["banana", "bananas"], fundo: "#5B7D3E" },
 ];
 
 export const TIMER_THEME_BY_KEY = Object.fromEntries(
@@ -324,7 +327,7 @@ function ElevatorScene({ progress }: { progress: number }) {
   );
 }
 
-export function TimerScene({ tema, progresso }: { tema: TimerThemeKey; progresso: number }) {
+export function TimerScene({ tema, progresso, duracaoSegundos = 300 }: { tema: TimerThemeKey; progresso: number; duracaoSegundos?: number }) {
   const progress = Math.max(0, Math.min(1, progresso));
   switch (tema) {
     case "sapinho": return <FrogScene progress={progress} />;
@@ -335,5 +338,6 @@ export function TimerScene({ tema, progresso }: { tema: TimerThemeKey; progresso
     case "caleidoscopio": return <KaleidoscopeScene progress={progress} />;
     case "jardim": return <GardenScene progress={progress} />;
     case "elevador": return <ElevatorScene progress={progress} />;
+    case "bananas": return <BananaScene progresso={progress} duracaoSegundos={duracaoSegundos} />;
   }
 }
