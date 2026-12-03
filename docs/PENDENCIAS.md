@@ -11857,15 +11857,18 @@ simulador do Admin equivalente ao caminho público; medir latência p50/p95 por
 etapa; testar em celulares de QA; e decidir se uma futura conta pode importar
 o contexto mediante escolha explícita.
 
-**03/12/2026 — candidata local de voz e formato v5:** a Demo passa a investigar
+**03/12/2026 — voz e formato v5 publicados:** a Demo passa a investigar
 somente o que muda a orientação e, quando há contexto suficiente, entrega a
 orientação rica no mesmo contrato editorial dos Especialistas. Cansaço não
 reduz a entrega; as próximas portas incluem `Quero tudo`, que recebe resposta
 completa no turno atual. O simulador do Admin usa o mesmo responder. A Ayla do
 WhatsApp foi mantida fora desta mudança e possui teste estrutural de proteção.
-Prova local: 87 testes dirigidos em 11 arquivos, TypeScript, lint focal e build
-Next/Webpack com 114 páginas passaram. Publicação, SHA de produção e aceite
-humano ainda precisam ser registrados nesta ficha; não dar baixa.
+Prova: 87 testes dirigidos em 11 arquivos, TypeScript, lint focal e build
+Next/Webpack com 114 páginas passaram. A regressão global aprovou 5.019 testes,
+ignorou sete e revelou uma falha anterior, registrada na PEND-267 sem alterar o
+WhatsApp. O commit `76061353` recebeu Vercel `success`; o health serviu o SHA
+completo em `main`, ambiente `production`, com banco saudável. Aceite humano da
+voz, da riqueza e de `Quero tudo` ainda falta; não dar baixa.
 
 **02/12/2026 — prova operacional da publicação:** o commit funcional
 `5fdc7413` foi integrado a `main`; o status da Vercel concluiu com sucesso e o
@@ -12171,16 +12174,19 @@ STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-0
   em `main`; o health serviu o SHA completo em `production`, com banco
   saudável. A repetição autenticada do caso da Manu ainda é necessária antes
   de considerar o defeito fechado.
-- **03/12/2026, candidata local de voz e formato v5:** os Especialistas deixam
+- **03/12/2026, voz e formato v5 publicados:** os Especialistas deixam
   de reduzir a entrega apenas porque a pessoa está cansada e passam a expor
   nove portas na primeira orientação útil. Cada porta entrega um bloco rico;
   `Quero tudo` entrega no turno atual uma página completa, com limite de saída
   ampliado somente nesse pedido explícito. Parser e interface aceitam as nove
   portas. A mudança é deliberadamente restrita a Especialistas e Demo; um teste
   estrutural impede a importação na Ayla do WhatsApp antes do aceite humano.
-  Prova local: 87 testes dirigidos em 11 arquivos, TypeScript, lint focal e
-  build Next/Webpack com 114 páginas passaram. Publicação, SHA de produção e
-  conversa humana ainda precisam ser registrados; não dar baixa.
+  Prova: 87 testes dirigidos em 11 arquivos, TypeScript, lint focal e build
+  Next/Webpack com 114 páginas passaram. A regressão global aprovou 5.019
+  testes, ignorou sete e revelou uma falha anterior, registrada na PEND-267
+  sem alterar o WhatsApp. O commit `76061353` recebeu Vercel `success`; o
+  health serviu o SHA completo em `main`, ambiente `production`, com banco
+  saudável. A conversa humana de aceite ainda falta; não dar baixa.
 - **Critério de conclusão:** evidência autenticada de skill e perfil corretos,
   resposta no formato aprovado, checagem sem repetição, handoff sem sumir e
   incorporação proativa de fato confirmado sem gravar hipótese da Ayla.
