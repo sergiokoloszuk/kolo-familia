@@ -277,7 +277,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-263](#pend-263) | Preview da Vercel falha em commits fora de main e o log não foi lido | P1 | PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE |
 | [PEND-264](#pend-264) | Validar em uso real a Ayla por tema e o registro revisado no Perfil | P1 | EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE |
 | [PEND-265](#pend-265) | Teste do menu familiar ainda exige cinco portas depois da inclusão da Ayla por tema | P2 · | CONCLUÍDA. - |
-| [PEND-266](#pend-266) | Ampliar o monitor do WhatsApp em relatórios diário, semanal e mensal | P1 | PROPOSTA — RELATÓRIOS NOVOS NÃO ESTÃO EM PRODUÇÃO |
+| [PEND-266](#pend-266) | Ampliar o monitor do WhatsApp em relatórios diário, semanal e mensal | P1 | PARCIAL — R10 IMPLEMENTADO LOCALMENTE; PUBLICAÇÃO E TESTE REAL PENDENTES |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -12202,7 +12202,7 @@ persistência, liberação progressiva ou uso com família real.
 **Ampliar o monitor do WhatsApp em relatórios diário, semanal e mensal**
 
 Bloco: **G · Operação e métricas** · Prioridade: **P1**
-STATUS: **PROPOSTA — RELATÓRIOS NOVOS NÃO ESTÃO EM PRODUÇÃO** · Aberta em: 2026-12-02
+STATUS: **PARCIAL — R10 IMPLEMENTADO LOCALMENTE; PUBLICAÇÃO E TESTE REAL PENDENTES** · Aberta em: 2026-12-02
 
 - **O que já existe em produção:** `runHealthcheck()` em
   `app/api/ayla/cron/route.ts` roda no monitor das 8h e envia ao destinatário
@@ -12228,6 +12228,21 @@ STATUS: **PROPOSTA — RELATÓRIOS NOVOS NÃO ESTÃO EM PRODUÇÃO** · Aberta e
 - **Critério de conclusão:** exemplo aprovado no Preview, consultas e cobertura
   auditadas, disparos diário/semanal/mensal idempotentes, produção servindo o
   SHA, uma entrega real confirmada pelo provedor e aceite humano da destinatária.
+
+**03/12/2026 — causa do terceiro dia sem R10 e candidata local:** o relatório
+das 10h nunca havia sido implementado nem agendado. `apps/web/vercel.json`
+possuía somente o healthcheck das 08h (`0 11 * * *`) e o dispatcher não tinha
+tipo de relatório; portanto não houve chamada à Z-API nem erro de envio do R10
+nos três dias. A candidata cria o cron diário `0 13 * * *`, coleta a janela de
+24h, combina saúde, conversas, avaliações, pagamentos e operação, e envia ao
+mesmo `ADMIN_MONITOR_WHATSAPP` apenas códigos e agregados. A reserva diária usa
+UUID determinístico em `eventos_app`; corrida cai na chave primária, falha
+ambígua não duplica e a resposta do provedor é registrada sem id em claro.
+Contas internas/QA são excluídas; reembolso e chargeback ficam explicitamente
+`PARCIAL`. Há uma tela Admin para o smoke real anonimizado. Contrato e portões:
+[Relatório operacional R10](specs/relatorio-operacional-whatsapp.md). Diário
+ainda precisa de publicação e teste no aparelho; semanal e mensal continuam
+fora desta candidata e mantêm a pendência aberta.
 
 **Proximo ID livre: PEND-267. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 

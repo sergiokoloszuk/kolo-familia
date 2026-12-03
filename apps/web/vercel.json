@@ -37,6 +37,10 @@
       "schedule": "0 11 * * *"
     },
     {
+      "path": "/api/ayla/cron?tipo=relatorio_operacional",
+      "schedule": "0 13 * * *"
+    },
+    {
       "path": "/api/ayla/cron?tipo=fiscal",
       "schedule": "0 12 * * *"
     },
