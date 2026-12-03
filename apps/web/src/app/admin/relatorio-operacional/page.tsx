@@ -38,8 +38,8 @@ export default async function RelatorioOperacionalPage({
         </p>
         <button
           type="submit"
-          accessKey="r"
-          aria-keyshortcuts="Alt+Shift+R"
+          accessKey="y"
+          aria-keyshortcuts="Alt+Y"
           className="mt-4 rounded-full bg-brand-purple px-5 py-3 font-semibold text-white"
         >
           Enviar teste anonimizado agora
