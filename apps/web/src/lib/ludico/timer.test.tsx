@@ -136,6 +136,29 @@ describe("Cronômetro com bichinhos", () => {
     expect(asset).not.toMatch(/<link[^>]+href=["']https?:\/\//i);
   });
 
+  it("substitui o caleidoscópio pelo Jardim de Cristais com avatar e progresso visual", () => {
+    const markup = html({
+      temaInicial: "caleidoscopio",
+      duracaoInicial: 5,
+      avatarUrl: "https://cdn.exemplo.test/avatar-assinado.webp",
+    });
+    const asset = readFileSync(new URL("../../../public/ludico/timer-cristais.html", import.meta.url), "utf8");
+
+    expect(markup).toContain("Jardim de Cristais");
+    expect(markup).toContain('src="/ludico/timer-cristais.html"');
+    expect(markup).toContain('sandbox="allow-scripts"');
+    expect(markup).not.toContain("allow-same-origin");
+    expect(markup).toContain('data-visual-countdown="caleidoscopio"');
+    expect(markup).not.toContain("Esperando junto");
+    expect(asset).toContain('id="avatar-foto"');
+    expect(asset).toContain('id="mapa-avatar-foto"');
+    expect(asset).toContain("tokenScale");
+    expect(asset).toContain("kolo-timer-render");
+    expect(asset).toContain("window.renderAt");
+    expect(asset).not.toMatch(/<(?:script|img)[^>]+src=["']https?:\/\//i);
+    expect(asset).not.toMatch(/<link[^>]+href=["']https?:\/\//i);
+  });
+
   it("mantém a configuração do Kit: lagarta, cinco minutos e volta correta", () => {
     const markup = html({ temaInicial: "lagarta", duracaoInicial: 5, retornoHref: "/ludico/kit-espera", retornoLabel: "Kit de espera" });
     expect(markup).toContain("Da lagarta à borboleta");
@@ -173,10 +196,12 @@ describe("Cronômetro com bichinhos", () => {
   it("mantém movimento contínuo e respeita redução de movimento", () => {
     const css = readFileSync(new URL("../../app/(app)/ludico/timer/timer-animations.module.css", import.meta.url), "utf8");
     const cenas = readFileSync(new URL("../../app/(app)/ludico/timer/timer-scenes.tsx", import.meta.url), "utf8");
+    const cristais = readFileSync(new URL("../../../public/ludico/timer-cristais.html", import.meta.url), "utf8");
     expect(css).toContain("animation: spin 7s linear infinite");
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");
-    expect(cenas).toContain("className={motion.spin}");
     expect(cenas).toContain("className={motion.fly}");
     expect(cenas).toContain("className={motion.swim}");
+    expect(cristais).toContain("const rot=RM?0:(T*3)%360");
+    expect(cristais).toContain("prefers-reduced-motion: reduce");
   });
 });

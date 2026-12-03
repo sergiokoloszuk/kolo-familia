@@ -116,6 +116,7 @@ export function TimerClient({
   const faltam = fase === "fim" ? 0 : Math.max(1, itensPorParte - concluidosNaParte);
   const unidade = faltam === 1 ? metadata.unidade[0] : metadata.unidade[1];
   const faltaPouco = restanteMs > 0 && restanteMs <= Math.min(60_000, totalMs * .2);
+  const contagemNaCena = tema === "bananas" || tema === "caleidoscopio";
 
   const fundo = {
     background: `radial-gradient(110% 75% at 50% 0%, ${metadata.fundo}CC, ${metadata.fundo})`,
@@ -250,12 +251,12 @@ export function TimerClient({
           </aside>
         ) : null}
 
-        {tema === "bananas" ? (
-          <div className="mt-3 flex justify-end" data-visual-countdown="bananas">
+        {contagemNaCena ? (
+          <div className="mt-3 flex justify-end" data-visual-countdown={tema}>
             <span className="rounded-full bg-black/20 px-3 py-2 text-xs font-bold tabular-nums text-white/90" aria-label={`Tempo restante: ${formatar(restanteMs)}`}>
               {formatar(restanteMs)}
             </span>
-            <span className="sr-only" aria-live="polite">{faltam} {unidade} para terminar</span>
+            <span className="sr-only" aria-live="polite">{formatar(restanteMs)} restantes</span>
           </div>
         ) : (
           <>
@@ -282,8 +283,8 @@ export function TimerClient({
 
         <div className="mt-3 overflow-hidden rounded-[28px] bg-white/10 shadow-[0_24px_70px_rgba(8,5,24,.28)] ring-1 ring-white/15">
           <div className="relative aspect-[800/460] w-full">
-            <TimerScene tema={tema} progresso={progresso} duracaoSegundos={duracaoMin * 60} />
-            <div className={cn("absolute left-3 top-3 flex items-center gap-2 rounded-full bg-white/90 p-1.5 pr-3 text-[#1E1433] shadow-lg ring-2 ring-white/70 sm:left-5 sm:top-5", motion.avatarBob)}>
+            <TimerScene tema={tema} progresso={progresso} duracaoSegundos={duracaoMin * 60} avatarUrl={avatarUrl} />
+            {tema !== "caleidoscopio" ? <div className={cn("absolute left-3 top-3 flex items-center gap-2 rounded-full bg-white/90 p-1.5 pr-3 text-[#1E1433] shadow-lg ring-2 ring-white/70 sm:left-5 sm:top-5", motion.avatarBob)}>
               <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#EEE5F5] sm:size-16">
                 {avatarUrl ? (
                   // URL assinada do bucket privado, já autorizada para esta família.
@@ -297,7 +298,7 @@ export function TimerClient({
                 <small className="block text-[10px] font-black uppercase tracking-wide text-[#6A1FB0]">Esperando junto</small>
                 <strong className="block truncate text-sm">{nomeCrianca || "Personagem Kolo"}</strong>
               </span>
-            </div>
+            </div> : null}
           </div>
         </div>
 
@@ -336,7 +337,7 @@ export function TimerClient({
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {TIMER_THEMES.map((opcao) => (
                   <button key={opcao.key} type="button" onClick={() => alterarTema(opcao.key)} className={cn("overflow-hidden rounded-2xl border-2 bg-white text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6A1FB0]", tema === opcao.key ? "border-[#6A1FB0] shadow-[0_0_0_3px_rgba(106,31,176,.12)]" : "border-[#E4D8C8] hover:border-[#B99BD2]")}>
-                    <span className="relative block aspect-[800/300] overflow-hidden bg-[#EEE6F2]"><TimerScene tema={opcao.key} progresso={.36} duracaoSegundos={180} />{nomeCrianca ? <span className="absolute left-2 top-2 rounded-full bg-[#F5B50E] px-2 py-1 text-[11px] font-black text-[#1E1433]">♥ {nomeCrianca}</span> : null}</span>
+                    <span className="relative block aspect-[800/300] overflow-hidden bg-[#EEE6F2]"><TimerScene tema={opcao.key} progresso={.36} duracaoSegundos={180} avatarUrl={opcao.key === "caleidoscopio" ? avatarUrl : null} />{nomeCrianca ? <span className="absolute left-2 top-2 rounded-full bg-[#F5B50E] px-2 py-1 text-[11px] font-black text-[#1E1433]">♥ {nomeCrianca}</span> : null}</span>
                     <span className="flex items-start justify-between gap-2 px-3 py-2.5"><span><strong className="block text-sm leading-tight">{opcao.label}</strong><small className="mt-1 block text-xs text-[#716879]">{opcao.descricao}</small></span>{tema === opcao.key ? <Check className="mt-1 size-5 shrink-0 text-[#6A1FB0]" aria-label="Selecionado" /> : null}</span>
                   </button>
                 ))}

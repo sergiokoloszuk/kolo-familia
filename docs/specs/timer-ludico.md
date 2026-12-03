@@ -26,7 +26,7 @@ Referência visual e funcional: `ludico5.html`, SHA-256
 3. Da lagarta à borboleta — folhas, casulo e voo.
 4. O ovo do ninho — cinco toques até o nascimento.
 5. As tartaruguinhas — travessia da areia até o mar.
-6. Caleidoscópio mágico — formas e anéis luminosos.
+6. Jardim de Cristais — dez cristais por minuto, portais e mundos sucessivos.
 7. O jardim do regador — flor por flor.
 8. O elevador — andar por andar.
 9. O macaco das bananas — dez bananas comidas da esquerda para a direita; a
@@ -47,9 +47,26 @@ e sem `allow-same-origin`. Ela recebe somente duração, progresso e preferênci
 de movimento reduzido por `postMessage`, valida esses valores e não carrega
 recursos externos.
 
+No Jardim de Cristais, a contagem também acontece dentro da ilustração. Dez
+cristais mostram o progresso do minuto atual e símbolos ampliados no alto
+mostram os mundos já visitados, o mundo atual e os que ainda faltam. A cada
+minuto completo, a mandala abre um portal previsível para outro mundo; no
+último, abre-se como uma flor e revela o jardim final. O avatar assinado da
+criança ativa participa da cena, caminha até o portal e percorre o mapa; quando
+ele não existe, o robô neutro da Kolo ocupa esse lugar e o convite de criação
+continua disponível. O avatar externo não é duplicado nessa cena.
+
+O Jardim de Cristais usa o mesmo isolamento local das bananas: iframe com
+`sandbox="allow-scripts"`, sem `allow-same-origin`, e mensagens validadas com
+duração, progresso, preferência de movimento reduzido e, quando houver, URL
+HTTPS assinada do avatar. Não carrega scripts, imagens ou folhas de estilo
+externos.
+
 Além da transformação ligada ao relógio, todas as cenas têm movimento ambiente
-contínuo para a experiência não parecer congelada. O caleidoscópio gira durante
-toda a espera. A preferência do sistema por movimento reduzido é respeitada.
+contínuo para a experiência não parecer congelada. No Jardim de Cristais, a
+mandala gira e pulsa durante toda a espera. A preferência do sistema por
+movimento reduzido é respeitada: rotação, pulsação e brilhos param, enquanto
+cristais, portais, mapa e conclusão permanecem compreensíveis.
 
 O avatar selecionado da criança ativa acompanha a cena. Se ainda não houver um
 avatar, aparece o robô neutro da Kolo — nunca o avatar de outra criança ou
@@ -95,6 +112,9 @@ A descrição usada para criar avatares inclui também a cor dos olhos.
 - Nas bananas, a retirada, as quatro mordidas, a casca no cesto e o avanço para
   a próxima fruta acompanham o relógio real; pausa e retomada congelam e
   preservam exatamente esse estado.
+- No Jardim de Cristais, cada cristal, portal, símbolo de mundo, mapa e jardim
+  final acompanha o relógio real; o avatar correto participa sem atravessar
+  família ou criança.
 - Pausa e retomada não reiniciam nem adiantam o relógio.
 - O final mostra o próximo passo escolhido.
 - O atalho do Kit abre Lagarta/5 minutos e volta ao Kit.

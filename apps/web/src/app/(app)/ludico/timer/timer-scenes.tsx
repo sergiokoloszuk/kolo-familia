@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import motion from "./timer-animations.module.css";
 import { BananaScene } from "./banana-scene";
+import { CrystalScene } from "./crystal-scene";
 
 export type TimerThemeKey =
   | "sapinho"
@@ -27,7 +28,7 @@ export const TIMER_THEMES: TimerTheme[] = [
   { key: "lagarta", label: "Da lagarta à borboleta", descricao: "Folhas, casulo e voo", unidade: ["folha", "folhas"], fundo: "#2E5A38" },
   { key: "ninho", label: "O ovo do ninho", descricao: "Toc-toc até o filhote nascer", unidade: ["toc", "toques"], fundo: "#6A3A4C" },
   { key: "tartarugas", label: "As tartaruguinhas", descricao: "Da areia até o mar", unidade: ["tartaruguinha", "tartaruguinhas"], fundo: "#1C4766" },
-  { key: "caleidoscopio", label: "Caleidoscópio mágico", descricao: "Um anel de cada vez", unidade: ["anel", "anéis"], fundo: "#160B2E" },
+  { key: "caleidoscopio", label: "Jardim de Cristais", descricao: "Cristal por cristal, portal por portal", unidade: ["mundo", "mundos"], fundo: "#191B3A" },
   { key: "jardim", label: "O jardim do regador", descricao: "Água de verdade, flor por flor", unidade: ["flor", "flores"], fundo: "#5A3A26" },
   { key: "elevador", label: "O elevador", descricao: "Andar por andar", unidade: ["andar", "andares"], fundo: "#22405E" },
   { key: "bananas", label: "O macaco das bananas", descricao: "Uma banana de cada vez", unidade: ["banana", "bananas"], fundo: "#5B7D3E" },
@@ -249,31 +250,6 @@ function TurtlesScene({ progress }: { progress: number }) {
   );
 }
 
-function KaleidoscopeScene({ progress }: { progress: number }) {
-  const completed = Math.min(5, Math.floor(progress * 5.001));
-  const colors = ["#FFBE3D", "#FF6F91", "#9A7CFF", "#4ED5C7", "#F9F871", "#FF8A5B"];
-  return (
-    <SceneShell label="O caleidoscópio ganha formas e anéis luminosos">
-      <rect width="800" height="460" fill="#130725" />
-      {[0, 1, 2, 3, 4].map((ring) => <circle key={ring} cx="400" cy="230" r={65 + ring * 42} fill="none" stroke={colors[ring]} strokeWidth="2" strokeDasharray="4 12" opacity={ring < completed ? .85 : .2} />)}
-      <g style={{ transform: `rotate(${progress * 180}deg)`, transformOrigin: "400px 230px", transition: "transform 700ms linear" }}>
-        <g className={motion.spin}>
-          {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => (
-            <g key={i} transform={`rotate(${i * 30} 400 230)`} style={stepStyle(i / 12 <= Math.max(.08, progress))}>
-              <path d="M400 215 C374 162 386 128 400 92 C414 128 426 162 400 215Z" fill={colors[i % colors.length]} opacity=".92" />
-              <circle cx="400" cy="118" r="7" fill="#FFF8D7" />
-            </g>
-          ))}
-        </g>
-      </g>
-      <circle cx="400" cy="230" r="54" fill="#281047" stroke="#FFCF4A" strokeWidth="5" />
-      {[0, 1, 2, 3, 4, 5].map((i) => <ellipse key={i} cx="400" cy="190" rx="14" ry="38" fill={colors[i]} transform={`rotate(${i * 60} 400 230)`} opacity=".9" />)}
-      <circle cx="400" cy="230" r="13" fill="#FFF6CD" />
-      {[0, 1, 2, 3, 4].map((i) => <circle key={i} className={motion.sparkle} style={{ animationDelay: `${i * -.31}s` }} cx={85 + i * 155} cy={65 + (i % 2) * 330} r={3 + i % 3} fill={colors[(i + 2) % colors.length]} opacity=".8" />)}
-    </SceneShell>
-  );
-}
-
 function GardenScene({ progress }: { progress: number }) {
   const completed = Math.min(5, Math.floor(progress * 5.001));
   const waterX = 132 + ease(progress) * 525;
@@ -327,7 +303,7 @@ function ElevatorScene({ progress }: { progress: number }) {
   );
 }
 
-export function TimerScene({ tema, progresso, duracaoSegundos = 300 }: { tema: TimerThemeKey; progresso: number; duracaoSegundos?: number }) {
+export function TimerScene({ tema, progresso, duracaoSegundos = 300, avatarUrl = null }: { tema: TimerThemeKey; progresso: number; duracaoSegundos?: number; avatarUrl?: string | null }) {
   const progress = Math.max(0, Math.min(1, progresso));
   switch (tema) {
     case "sapinho": return <FrogScene progress={progress} />;
@@ -335,7 +311,7 @@ export function TimerScene({ tema, progresso, duracaoSegundos = 300 }: { tema: T
     case "lagarta": return <ButterflyScene progress={progress} />;
     case "ninho": return <NestScene progress={progress} />;
     case "tartarugas": return <TurtlesScene progress={progress} />;
-    case "caleidoscopio": return <KaleidoscopeScene progress={progress} />;
+    case "caleidoscopio": return <CrystalScene progresso={progress} duracaoSegundos={duracaoSegundos} avatarUrl={avatarUrl} />;
     case "jardim": return <GardenScene progress={progress} />;
     case "elevador": return <ElevatorScene progress={progress} />;
     case "bananas": return <BananaScene progresso={progress} duracaoSegundos={duracaoSegundos} />;
