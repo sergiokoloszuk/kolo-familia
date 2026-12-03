@@ -84,6 +84,15 @@ describe("acesso público e janela interna da Demo", () => {
     const { telefoneLiberadoNaDemo } = await import("./http");
     expect(telefoneLiberadoNaDemo("11912345678", { DEMO_PUBLICO: "1" })).toBe(true);
   });
+
+  it("a lista de QA ilimitado compara país, máscara e nono dígito", async () => {
+    const { telefoneQaIlimitado } = await import("./http");
+    const env = { DEMO_TELEFONES_QA_ILIMITADOS: "+55 (11) 98765-4321, 21999990000" };
+    expect(telefoneQaIlimitado("11 98765-4321", env)).toBe(true);
+    expect(telefoneQaIlimitado("5511987654321", env)).toBe(true);
+    expect(telefoneQaIlimitado("11912345678", env)).toBe(false);
+    expect(telefoneQaIlimitado("telefone inválido", env)).toBe(false);
+  });
 });
 
 describe("destino depois da Demo", () => {

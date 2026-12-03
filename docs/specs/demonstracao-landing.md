@@ -29,6 +29,13 @@ PEND-259 · 27/11/2026 · código em `apps/web/src/lib/demo/` e `apps/web/src/ap
    sem o país e sem o 9º dígito, então `+55 11 98888-7777` e
    `11 8888-7777` são o mesmo número.
 
+Exceção exclusivamente interna: os três celulares permanentes de QA podem
+refazer a landing real. Ao novo pedido de código, o servidor identifica o
+celular por hash, apaga a demonstração anterior daquele mesmo número (inclusive
+as mensagens, por cascata, e seus eventos do funil) e só então cria a próxima. Código de seis dígitos,
+confirmação de posse, relógio, cooldown e limite de reenvios continuam iguais.
+Os números de QA não ficam no código nem aparecem para a visitante.
+
 O retrato mínimo não cria Perfil. Ele fica no `sessionStorage` do navegador e
 é reenviado como contexto a cada turno; a tabela de mensagens recebe apenas a
 mensagem inicial escolhida e os turnos da conversa. O servidor trata esse
@@ -172,7 +179,10 @@ Se vier `motivo: "envio_falhou"` (503), a landing pode chamar de novo depois de 
 `/admin/demonstracao` lista somente registros com `verificado_em`: são os
 celulares que receberam e confirmaram o código e, portanto, consumiram a única
 Demo. Pedidos de código não confirmados não aparecem como uso. A lista mostra
-os 200 mais recentes e o total confirmado; seu acesso exige Admin.
+os 200 mais recentes e o total confirmado; seu acesso exige Admin. Os usos dos
+celulares internos de QA são retirados da lista, das bases do funil e de cada
+evento de conversão. Se o servidor não conseguir classificar com segurança, os
+indicadores mostram indisponibilidade em vez de somar QA como família.
 
 ## Testar sem limite no Admin
 

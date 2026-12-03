@@ -208,6 +208,60 @@ describe("2. confirmar e o 1 por número", () => {
     expect(envios).toHaveLength(0);
   });
 
+  it("QA ilimitado apaga somente a sessão anterior e começa outra", async () => {
+    const anterior = await demoConfirmada();
+    expect(db.linhas("demonstracoes_ayla")).toHaveLength(1);
+    db.semear("eventos_app", [{
+      kind: "demo_link_copiado",
+      payload: { demo_id: anterior.demoId },
+      "payload->>demo_id": anterior.demoId,
+    }]);
+
+    envios = [];
+    const r = await pedirCodigo({ ...deps(), qaIlimitado: () => true }, {
+      ...PESSOA,
+      whatsapp: "5511988887777",
+      email: "qa-novo@exemplo.com",
+    });
+
+    expect(r.ok).toBe(true);
+    expect(envios).toHaveLength(1);
+    expect(db.linhas("demonstracoes_ayla")).toHaveLength(1);
+    expect(db.linhas("demonstracoes_ayla")[0].email).toBe("qa-novo@exemplo.com");
+    expect(db.linhas("eventos_app")).toHaveLength(0);
+    expect(logs.some((item) => item.kind === "demo_qa_reiniciada")).toBe(true);
+  });
+
+  it("QA ilimitado não reinicia se não conseguir limpar os eventos anteriores", async () => {
+    const anterior = await demoConfirmada();
+    db.semear("eventos_app", [{
+      kind: "demo_link_copiado",
+      payload: { demo_id: anterior.demoId },
+      "payload->>demo_id": anterior.demoId,
+    }]);
+    db.falhamAoEscrever.add("eventos_app");
+    envios = [];
+
+    const r = await pedirCodigo({ ...deps(), qaIlimitado: () => true }, PESSOA);
+
+    expect(r).toEqual({ ok: false, motivo: "erro" });
+    expect(envios).toHaveLength(0);
+    expect(db.linhas("demonstracoes_ayla")).toHaveLength(1);
+    expect(db.linhas("eventos_app")).toHaveLength(1);
+  });
+
+  it("QA ilimitado não envia outro código se a remoção anterior falhar", async () => {
+    await demoConfirmada();
+    envios = [];
+    db.falhamAoEscrever.add("demonstracoes_ayla");
+
+    const r = await pedirCodigo({ ...deps(), qaIlimitado: () => true }, PESSOA);
+
+    expect(r).toEqual({ ok: false, motivo: "erro" });
+    expect(envios).toHaveLength(0);
+    expect(db.linhas("demonstracoes_ayla")).toHaveLength(1);
+  });
+
   it("corrida: o índice único do banco recusa a segunda confirmação → ja_usou", async () => {
     const p = await pedirCodigo(deps(), PESSOA);
     const cliente = db.cliente() as unknown as { from: (t: string) => unknown };

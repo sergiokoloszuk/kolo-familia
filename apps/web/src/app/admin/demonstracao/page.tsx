@@ -4,7 +4,9 @@ import { createServiceRoleClient } from "@/lib/supabase/server";
 import { metricasDemo, metricasEncantamentoDemo } from "@/lib/analytics/demo-conversao";
 import { DURACAO_MIN, MAX_TURNOS } from "@/lib/demo/regras";
 import { demoHabilitada } from "@/lib/demo/http";
+import { telefoneQaIlimitado } from "@/lib/demo/qa";
 import { SimuladorDemo } from "./simulador-demo";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const dynamic = "force-dynamic";
 
@@ -24,6 +26,39 @@ function dataLegivel(valor: string | null): string {
   }).format(new Date(valor));
 }
 
+type DemoConfirmada = {
+  id: string;
+  nome: string;
+  telefone_e164: string;
+  verificado_em: string | null;
+  encerrada_em: string | null;
+  turnos: number;
+};
+
+/**
+ * A classificação é server-only e percorre todas as demonstrações confirmadas:
+ * os três QA nunca entram no funil, mesmo depois de muitos usos públicos.
+ */
+async function demosConfirmadas(db: SupabaseClient): Promise<{
+  data: DemoConfirmada[];
+  error: unknown;
+}> {
+  const data: DemoConfirmada[] = [];
+  const tamanho = 1_000;
+  for (let inicio = 0; ; inicio += tamanho) {
+    const pagina = await db
+      .from("demonstracoes_ayla")
+      .select("id,nome,telefone_e164,verificado_em,encerrada_em,turnos")
+      .not("verificado_em", "is", null)
+      .order("verificado_em", { ascending: false })
+      .range(inicio, inicio + tamanho - 1);
+    if (pagina.error) return { data: [], error: pagina.error };
+    const linhas = (pagina.data ?? []) as DemoConfirmada[];
+    data.push(...linhas);
+    if (linhas.length < tamanho) return { data, error: null };
+  }
+}
+
 /**
  * SIMULADOR DA DEMONSTRAÇÃO DA LANDING (PEND-259).
  *
@@ -34,16 +69,39 @@ export default async function DemonstracaoAdminPage() {
   await requireAdmin();
   const ligada = demoHabilitada();
   const db = createServiceRoleClient();
-  const [base, encanto, celulares] = await Promise.all([
-    metricasDemo(db, "nova"),
-    metricasEncantamentoDemo(db, "nova"),
-    db
-      .from("demonstracoes_ayla")
-      .select("id,nome,telefone_e164,verificado_em,encerrada_em,turnos", { count: "exact" })
-      .not("verificado_em", "is", null)
-      .order("verificado_em", { ascending: false })
-      .limit(200),
-  ]);
+  const classificacao = await demosConfirmadas(db);
+  const idsQa = new Set(
+    classificacao.data.filter((item) => telefoneQaIlimitado(item.telefone_e164)).map((item) => item.id),
+  );
+  const celularesPublicos = classificacao.data.filter((item) => !idsQa.has(item.id));
+  const metricasIndisponiveis = {
+    iniciadas: "erro" as const,
+    usadas: "erro" as const,
+    cliquesNaAssinatura: "erro" as const,
+  };
+  const encantoIndisponivel = {
+    demo_contexto_concluido: "erro" as const,
+    demo_avaliacao_compreensao_positiva: "erro" as const,
+    demo_avaliacao_compreensao_ajuste: "erro" as const,
+    demo_avaliacao_rotina_positiva: "erro" as const,
+    demo_avaliacao_rotina_ajuste: "erro" as const,
+    demo_avaliacao_utilidade_alta: "erro" as const,
+    demo_avaliacao_utilidade_media: "erro" as const,
+    demo_avaliacao_utilidade_baixa: "erro" as const,
+    demo_encerramento_aberto: "erro" as const,
+    demo_encerrada_satisfeita: "erro" as const,
+    demo_resumo_preparado: "erro" as const,
+    demo_resumo_enviado: "erro" as const,
+    demo_indicacao_aberta: "erro" as const,
+    demo_link_copiado: "erro" as const,
+    demo_assinatura_aberta: "erro" as const,
+  };
+  const [base, encanto] = classificacao.error
+    ? [metricasIndisponiveis, encantoIndisponivel]
+    : await Promise.all([
+      metricasDemo(db, "nova", idsQa),
+      metricasEncantamentoDemo(db, "nova", idsQa),
+    ]);
   const valor = (n: number | "erro") => n === "erro" ? "—" : n.toLocaleString("pt-BR");
   return (
     <div className="space-y-8">
@@ -74,7 +132,7 @@ export default async function DemonstracaoAdminPage() {
       <section className="space-y-3">
         <div>
           <h2 className="font-heading text-2xl">Sinais de encantamento</h2>
-          <p className="text-sm text-muted-foreground">Demonstrações únicas desde 1º/12. O funil separa uso, satisfação, resumo, indicação e intenção de assinatura.</p>
+          <p className="text-sm text-muted-foreground">Demonstrações únicas de famílias desde 1º/12. Os usos internos de QA não entram no funil nem nas conversões.</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {[
@@ -105,14 +163,14 @@ export default async function DemonstracaoAdminPage() {
           <p className="text-sm text-muted-foreground">
             Confirmar o código consome a única demonstração desse celular. A trava usa o número normalizado,
             então variações com +55, máscara ou sem o nono dígito não liberam uma segunda tentativa.
-            {typeof celulares.count === "number" ? ` Total confirmado: ${celulares.count.toLocaleString("pt-BR")}.` : ""}
+            {classificacao.error ? "" : ` Total confirmado: ${celularesPublicos.length.toLocaleString("pt-BR")}.`}
           </p>
         </div>
-        {celulares.error ? (
+        {classificacao.error ? (
           <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
             Não foi possível carregar os celulares agora. A trava da Demo continua ativa.
           </p>
-        ) : celulares.data && celulares.data.length > 0 ? (
+        ) : celularesPublicos.length > 0 ? (
           <div className="overflow-x-auto rounded-2xl border bg-white">
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead className="border-b bg-muted/40 text-muted-foreground">
@@ -124,7 +182,7 @@ export default async function DemonstracaoAdminPage() {
                 </tr>
               </thead>
               <tbody className="divide-y">
-                {celulares.data.map((item) => (
+                {celularesPublicos.slice(0, 200).map((item) => (
                   <tr key={item.id}>
                     <td className="whitespace-nowrap px-4 py-3 font-medium">{telefoneLegivel(item.telefone_e164)}</td>
                     <td className="px-4 py-3">{item.nome}</td>
@@ -142,7 +200,7 @@ export default async function DemonstracaoAdminPage() {
             Nenhum celular confirmou a demonstração ainda.
           </p>
         )}
-        {typeof celulares.count === "number" && celulares.count > 200 && (
+        {celularesPublicos.length > 200 && (
           <p className="text-xs text-muted-foreground">Mostrando os 200 usos confirmados mais recentes.</p>
         )}
       </section>

@@ -26,6 +26,13 @@ describe("admin da demonstração", () => {
     expect(PAGINA).toContain("não liberam uma segunda tentativa");
   });
 
+  it("retira os usos internos de QA da lista, do funil e das conversões", () => {
+    expect(PAGINA).toContain("telefoneQaIlimitado");
+    expect(PAGINA).toContain('metricasDemo(db, "nova", idsQa)');
+    expect(PAGINA).toContain('metricasEncantamentoDemo(db, "nova", idsQa)');
+    expect(PAGINA).toContain("Os usos internos de QA não entram no funil nem nas conversões");
+  });
+
   it("oferece teste ilimitado com o mesmo responder público sem OTP nem celular", () => {
     expect(ACTION).toContain("responderDemoPublica");
     expect(ACTION).not.toContain("simularNoAdmin");

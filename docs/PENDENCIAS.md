@@ -11924,6 +11924,45 @@ landing pública envia a escolha diretamente. O caminho público com OTP não fo
 reexecutado: não se consumiu número de QA nem se disparou mensagem. O aceite em
 celular real, o envio opcional do resumo e o fechamento continuam pendentes.
 
+**02/12/2026 — auditoria da jornada pública completa:** a landing foi aberta
+em produção e exibiu entrada, consentimento, promessa de uma única Demo,
+confirmação por código e escolha explícita do resumo. O Admin mostrava duas
+demonstrações confirmadas, uma encerrada, um resumo marcado como enviado e um
+clique para assinar; isso comprova uso real do funil, mas não entrega no
+aparelho. A implementação marca `resumo_enviado_em` quando a Z-API aceita a
+chamada, sem recibo de entrega ou leitura, portanto o indicador “Receberam no
+WhatsApp” está mais forte que a evidência disponível. A auditoria encontrou
+também que o resumo exibido por `enviarResumo=false` não é persistido: ao
+escolher o WhatsApp, `enviarResumo=true` chama o modelo novamente e pode enviar
+um texto diferente do que a pessoa viu. A indicação usa somente a home com
+UTM e não leva transcrição; copiar link possui tratamento de falha, mas ainda
+não teve uso humano registrado no Admin. Regressão dirigida atual: **6 arquivos
+e 50 testes passaram**. O teste público de segunda tentativa, o recebimento
+real do resumo no aparelho e a cópia do link em celular seguem sem prova.
+
+**02/12/2026 — aceite humano público e exceção de QA em candidata local:** o
+percurso foi executado pela landing real com código recebido e confirmado,
+retrato em três etapas, conversa, relógio e fechamento até a tela do resumo;
+não houve escolha de envio do resumo nem clique de assinatura. O teste humano
+confirmou que a alternativa envia diretamente, Markdown aparece sem asteriscos
+e o encerramento oficial funciona. Também encontrou repetição de “o que já
+tentou”, excesso de investigação seguida, mudança do apoio proposto e respostas
+em parágrafos sem o respiro esperado; esses achados permanecem para a missão de
+qualidade da conversa. A candidata atual permite que somente três celulares
+internos refaçam a landing: no novo pedido, apaga a demonstração anterior do
+mesmo número e inicia outra; OTP, relógio, cooldown e reenvios continuam. A
+identificação fica em hashes server-only, sem números no código ou na tela. O
+Admin exclui esses ids da lista, das bases do funil e dos eventos de conversão;
+se a classificação falhar, mostra “—” em vez de inflar métricas. O teste
+`MORDE: número que já fez a demonstração não recebe outro código` preserva a
+trava pública inclusive com outra formatação do telefone e zero envio. Prova
+local consolidada: **7 arquivos e 63 testes dirigidos**, TypeScript, lint focal,
+índice de pendências e `git diff --check` passaram. O webpack compilou e o
+TypeScript do build passou; a primeira execução parou no pré-render sem as
+variáveis fictícias do Supabase e a repetição encontrou uma falha local do
+loader de Google Fonts no `node_modules` compartilhado. Isso não é prova de
+produção; SHA e health ainda faltam.
+
 **02/12/2026 — próxima missão planejada:** a evolução para uma Demo que parte
 de contexto zero, preserva a voz dos Especialistas, integra questões que
 misturam temas, mede utilidade/cabimento e convida ao pagamento só depois de
