@@ -33,6 +33,7 @@ import { familiasDeStaff } from "@/lib/auth/acesso";
 import { createHash, randomBytes } from "node:crypto";
 import { enviarLinksFiscais } from "@/lib/fiscal/notificacao";
 import { cronAutorizado } from "@/lib/auth/segredo";
+import { enviarRelatorioOperacional } from "@/lib/admin/relatorio-operacional";
 
 /**
  * Cron da Ayla — chamado por scheduler externo (n8n, Vercel Cron, etc.).
@@ -93,6 +94,7 @@ async function handle(request: NextRequest) {
     if (tipo === "cleanup") return await runCleanup(supabase);
     if (tipo === "snapshots") return await runSnapshots(supabase);
     if (tipo === "healthcheck") return await runHealthcheck();
+    if (tipo === "relatorio_operacional") return await runRelatorioOperacional(supabase);
     if (tipo === "fiscal") return await runFiscal(supabase, url.origin);
 
     return NextResponse.json({ error: `tipo inválido: ${tipo}` }, { status: 400 });
@@ -272,6 +274,25 @@ async function runHealthcheck() {
     await logServerError("healthcheck_send", e, {});
   }
   return NextResponse.json({ ok: true, connected: st.connected, enviada });
+}
+
+/** Relatório agregado das 10h BRT. Não inclui identificadores nem falas. */
+async function runRelatorioOperacional(supabase: AdminClient) {
+  const numero = process.env.ADMIN_MONITOR_WHATSAPP;
+  if (!numero) {
+    return NextResponse.json(
+      { ok: false, error: "ADMIN_MONITOR_WHATSAPP não configurado" },
+      { status: 503 },
+    );
+  }
+  const st = await verificarStatusZapi();
+  const resultado = await enviarRelatorioOperacional({
+    admin: supabase,
+    enviar: ({ phoneE164, texto }) => enviarTexto({ phoneE164, texto }),
+    telefone: numero,
+    zapiConectada: st.connected,
+  });
+  return NextResponse.json(resultado, { status: resultado.ok ? 200 : 503 });
 }
 
 type AdminClient = ReturnType<typeof createServiceRoleClient>;
