@@ -6,6 +6,9 @@ import { appUrlPublica } from "@/lib/auth/acesso-link";
 import type { Dependencias } from "./servico";
 import { responderDemoPublica } from "./candidata-publica";
 import { chaveDoTelefone, whatsappParaE164 } from "./regras";
+import { telefoneQaIlimitado } from "./qa";
+
+export { telefoneQaIlimitado } from "./qa";
 
 /**
  * A casca HTTP de `/api/demo/*` (PEND-259).
@@ -95,6 +98,7 @@ export function dependenciasReais(): Dependencias {
     enviarWhatsApp: ({ phoneE164, texto }) => enviarTexto({ phoneE164, texto, delaySegundos: 1 }),
     gerar: gerarConversacional,
     responder: responderDemoPublica,
+    qaIlimitado: (phoneE164) => telefoneQaIlimitado(phoneE164),
   };
 }
 

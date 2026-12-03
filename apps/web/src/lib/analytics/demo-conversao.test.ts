@@ -45,6 +45,12 @@ describe("conversão da demonstração", () => {
     expect(percentual(null, 8)).toBe("—");
     expect(percentual(0, 0)).toBe("—");
   });
+  it("exclui os ids internos das duas contagens da demonstração", async () => {
+    const { db, consultas } = banco([17, 5, 3].map(count => ({ count, error: null })));
+    await metricasDemo(db, "nova", new Set(["qa-1", "qa-2"]));
+    expect(consultas[1]).toContainEqual(["not", "id", "in", "(qa-1,qa-2)"]);
+    expect(consultas[2]).toContainEqual(["not", "id", "in", "(qa-1,qa-2)"]);
+  });
   it("feedback consulta apenas contagens e conserva erros mesmo com contagem retornada", async () => {
     const { db, consultas } = banco([
       { count: 0, error: null }, { count: 3, error: null },
@@ -86,5 +92,28 @@ describe("conversão da demonstração", () => {
     expect(metricas.demo_link_copiado).toBe(1);
     expect(metricas.demo_encerrada_satisfeita).toBe(1);
     expect(consultas.every((q) => q.some((parte) => Array.isArray(parte) && parte[0] === "gte"))).toBe(true);
+  });
+
+  it("não conta eventos do QA no funil de encantamento", async () => {
+    const respostas = Array.from({ length: 15 }, () => ({
+      data: [
+        { payload: { demo_id: "qa-1" } },
+        { payload: { demo_id: "familia-1" } },
+        { payload: { demo_id: "qa-1" } },
+      ],
+      error: null,
+    }));
+    const db = {
+      from() {
+        const resposta = respostas.shift()!;
+        const q = {
+          select() { return q; }, eq() { return q; }, gte() { return q; }, lt() { return q; },
+          then(resolve: (r: typeof resposta) => unknown) { return Promise.resolve(resposta).then(resolve); },
+        };
+        return q;
+      },
+    } as unknown as SupabaseClient;
+    const metricas = await metricasEncantamentoDemo(db, "nova", new Set(["qa-1"]));
+    expect(Object.values(metricas).every((total) => total === 1)).toBe(true);
   });
 });

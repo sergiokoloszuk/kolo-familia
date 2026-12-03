@@ -22,7 +22,19 @@ export function percentual(total: number | "erro" | null, base: number | "erro" 
   return (100 * total / base).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + "%";
 }
 
-export async function metricasDemo(db: SupabaseClient, coorte: Coorte) {
+function excluirIds<T extends { not: (coluna: string, operador: string, valor: string) => T }>(
+  consulta: T,
+  idsExcluidos: ReadonlySet<string>,
+): T {
+  if (idsExcluidos.size === 0) return consulta;
+  return consulta.not("id", "in", `(${[...idsExcluidos].join(",")})`);
+}
+
+export async function metricasDemo(
+  db: SupabaseClient,
+  coorte: Coorte,
+  idsExcluidos: ReadonlySet<string> = new Set(),
+) {
   function demos(comResposta: boolean) {
     const colunas = comResposta ? "id,demonstracao_mensagens!inner(id)" : "id";
     let q = db.from("demonstracoes_ayla").select(colunas, { count: "exact", head: true })
@@ -30,7 +42,7 @@ export async function metricasDemo(db: SupabaseClient, coorte: Coorte) {
     if (comResposta) q = q.eq("demonstracao_mensagens.papel", "ayla");
     if (coorte === "nova") q = q.gte("iniciada_em", VIRADA);
     if (coorte === "historico") q = q.lt("iniciada_em", VIRADA);
-    return contar(q);
+    return contar(excluirIds(q, idsExcluidos));
   }
   let cliques = db.from("user_events").select("id", { count: "exact", head: true })
     .eq("evento", "clicou_assinar").eq("detalhe->>tela", "assinatura");
@@ -43,6 +55,7 @@ export async function metricasDemo(db: SupabaseClient, coorte: Coorte) {
 type LinhaEventoDemo = { payload: unknown };
 async function demosUnicasNoEvento(
   consulta: PromiseLike<{ data: LinhaEventoDemo[] | null; error: unknown }>,
+  idsExcluidos: ReadonlySet<string>,
 ): Promise<number | "erro"> {
   try {
     const { data, error } = await consulta;
@@ -50,7 +63,7 @@ async function demosUnicasNoEvento(
     return new Set(data.flatMap((linha) => {
       if (!linha.payload || typeof linha.payload !== "object") return [];
       const id = (linha.payload as Record<string, unknown>).demo_id;
-      return typeof id === "string" && id ? [id] : [];
+      return typeof id === "string" && id && !idsExcluidos.has(id) ? [id] : [];
     })).size;
   } catch {
     return "erro";
@@ -58,7 +71,11 @@ async function demosUnicasNoEvento(
 }
 
 /** Funil da experiência, sempre contando demos únicas — nunca cliques brutos. */
-export async function metricasEncantamentoDemo(db: SupabaseClient, coorte: Coorte) {
+export async function metricasEncantamentoDemo(
+  db: SupabaseClient,
+  coorte: Coorte,
+  idsExcluidos: ReadonlySet<string> = new Set(),
+) {
   const eventos = [
     "demo_contexto_concluido",
     "demo_avaliacao_compreensao_positiva",
@@ -80,7 +97,7 @@ export async function metricasEncantamentoDemo(db: SupabaseClient, coorte: Coort
     let q = db.from("eventos_app").select("payload").eq("kind", evento);
     if (coorte === "nova") q = q.gte("created_at", VIRADA);
     if (coorte === "historico") q = q.lt("created_at", VIRADA);
-    return [evento, await demosUnicasNoEvento(q)] as const;
+    return [evento, await demosUnicasNoEvento(q, idsExcluidos)] as const;
   }));
   return Object.fromEntries(contagens) as Record<(typeof eventos)[number], number | "erro">;
 }

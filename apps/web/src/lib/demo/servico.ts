@@ -55,6 +55,8 @@ export type Dependencias = {
   admin: SupabaseClient;
   enviarWhatsApp: (p: { phoneE164: string; texto: string }) => Promise<unknown>;
   gerar: (e: EntradaConversacional) => Promise<SaidaConversacional>;
+  /** Celulares internos de QA podem reiniciar a landing real sem limite. */
+  qaIlimitado?: (phoneE164: string) => boolean;
   /**
    * A voz da demonstração pública (`candidata-publica.ts`). Presente, ela
    * responde o turno e dispensa o documento `demonstracao` do Admin; ausente
@@ -132,7 +134,31 @@ export async function pedirCodigo(
       .not("verificado_em", "is", null)
       .maybeSingle();
     if (erroUsada) throw erroUsada;
-    if (usada) return { ok: false, motivo: "ja_usou" };
+    if (usada) {
+      if (!deps.qaIlimitado?.(telefoneE164)) return { ok: false, motivo: "ja_usou" };
+      // Eventos não têm FK para a demo. Removê-los primeiro impede que uma
+      // sessão de QA apagada reapareça no funil sem um id classificável.
+      const { error: erroEventos } = await admin
+        .from("eventos_app")
+        .delete()
+        .eq("payload->>demo_id", usada.id);
+      if (erroEventos) throw erroEventos;
+      // O novo pedido é o reset explícito do QA. A FK das mensagens usa
+      // `on delete cascade`, então não sobra conversa órfã. As escritas
+      // críticas são conferidas antes de qualquer novo código ser enviado.
+      const { data: removidas, error: erroRemocao } = await admin
+        .from(TABELA)
+        .delete()
+        .eq("telefone_chave", chave)
+        .select("id");
+      if (erroRemocao) throw erroRemocao;
+      if (!Array.isArray(removidas) || removidas.length === 0) {
+        throw new Error("reset de QA não removeu a demonstração anterior");
+      }
+      await registrar("demo_qa_reiniciada", "info", "demonstração anterior de QA removida", {
+        quantidade: removidas.length,
+      });
+    }
 
     const { count, error: erroCount } = await admin
       .from(TABELA)
