@@ -11,8 +11,11 @@ PEND-259 · 27/11/2026 · código em `apps/web/src/lib/demo/` e `apps/web/src/ap
 ## O que a pessoa vive
 
 1. Na landing, a seção de teste avisa que a demonstração precisa de **cerca de 20 minutos de atenção**.
-2. Ela informa **nome, e-mail e WhatsApp** e aceita os termos.
-3. Recebe no WhatsApp um **código de 6 dígitos** e o digita na página.
+2. Ela informa **nome e WhatsApp** e aceita termos e privacidade. O e-mail só é
+   pedido se ela decidir assinar. Cada aceite recebe seu próprio carimbo.
+3. Recebe no WhatsApp um **código de 6 dígitos** e o digita na página. O
+   servidor, não o prompt, controla confirmação, etapa atual, 20 minutos de uso
+   ativo e retomada por até 24 horas.
 4. Preenche um retrato mínimo em três passos: temas; nome/idade, situação
    diagnóstica, comunicação, compreensão e entrada na interação; situações
    comuns e prioridade. Pode combinar até três temas ou escolher que não sabe.
@@ -31,9 +34,11 @@ PEND-259 · 27/11/2026 · código em `apps/web/src/lib/demo/` e `apps/web/src/ap
    abrindo o WhatsApp; a indicação leva à página inicial, nunca à conversa.
    As UTMs distinguem `whatsapp` de `link_copiado` e são preservadas no fluxo
    de cadastro para atribuir registros e conversões originados da indicação.
-9. O mesmo WhatsApp **não faz outra demonstração**. O número é comparado
-   sem o país e sem o 9º dígito, então `+55 11 98888-7777` e
-   `11 8888-7777` são o mesmo número.
+9. O mesmo WhatsApp **não faz outra demonstração**. O servidor compara um HMAC
+   estável do número normalizado. O telefone nunca fica em texto puro: para
+   envio, há uma cópia cifrada por AES-GCM, acessível somente no servidor.
+10. Se escolher **Agora não**, a pessoa informa e verifica o WhatsApp antes de
+    confirmar o lembrete. Essa verificação não consome a conversa.
 
 Exceção exclusivamente interna: os três celulares permanentes de QA podem
 refazer a landing real. Ao novo pedido de código, o servidor identifica o
@@ -42,10 +47,13 @@ as mensagens, por cascata, e seus eventos do funil) e só então cria a próxima
 confirmação de posse, relógio, cooldown e limite de reenvios continuam iguais.
 Os números de QA não ficam no código nem aparecem para a visitante.
 
-O retrato mínimo não cria Perfil. Ele fica no `sessionStorage` do navegador e
-é reenviado como contexto a cada turno; a tabela de mensagens recebe apenas a
-mensagem inicial escolhida e os turnos da conversa. O servidor trata esse
-retrato como dado da família, nunca como instrução para o modelo.
+O pacote novo substitui o questionário antigo da Demo. O retrato mínimo não
+cria Perfil. O servidor trata esse retrato como dado da família, nunca como
+instrução para o modelo. O detalhamento das telas é implementado a partir do
+Prompt 2; o Prompt 1 apenas prepara o contrato de dados e estados.
+
+Na voz v5, cansaço não reduz a entrega; `Quero tudo` vem completo no mesmo
+turno, em blocos arejados; **Respiro da Mãe** só aparece se for escolhido.
 
 ## Ligar e desligar
 
@@ -53,6 +61,7 @@ retrato como dado da família, nunca como instrução para o modelo.
 |---|---|
 | `DEMO_AYLA_HABILITADA=1` | Liga as rotas. Sem ela, todas respondem `503 {"motivo":"desligada"}` |
 | `DEMO_ORIGENS_PERMITIDAS` | Domínios da landing, separados por vírgula (ex.: `https://www.kolofamilia.com.br`). O app já é aceito por padrão |
+| `DEMO_DADOS_SECRET` | 32 bytes em base64url, somente no servidor; deriva chaves separadas para HMAC e AES-GCM do telefone |
 
 Pré-requisitos:
 - migração `0101_demonstracao_ayla.sql` aplicada;
@@ -65,13 +74,13 @@ Todas são `POST` com JSON e respondem JSON com `ok`. Quando `ok` é `false`, ve
 ### 1. `POST /api/demo/codigo`
 
 ```json
-{ "nome": "Marina Souza", "email": "marina@exemplo.com", "whatsapp": "(11) 98888-7777", "aceite": true }
+{ "nome": "Marina Souza", "whatsapp": "(11) 98888-7777", "aceite": true }
 ```
 
 | Resposta | HTTP | O que a landing mostra |
 |---|---|---|
 | `{ "ok": true, "demoId": "uuid" }` | 200 | Campo para digitar o código |
-| `motivo: "dados_invalidos", campo: "nome" \| "email" \| "whatsapp" \| "aceite"` | 400 | Erro no campo indicado (o WhatsApp precisa ser celular) |
+| `motivo: "dados_invalidos", campo: "nome" \| "whatsapp" \| "aceite"` | 400 | Erro no campo indicado (o WhatsApp precisa ser celular) |
 | `motivo: "ja_usou"` | 409 | "Este WhatsApp já fez a demonstração" + botão para criar conta |
 | `motivo: "cooldown", segundosRestantes` | 429 | "Aguarde N s para pedir outro código" |
 | `motivo: "max_reenvios"` / `"limite_global"` | 429 | "Tente mais tarde" |
@@ -166,8 +175,8 @@ ou `{ "ok": true, "resumoEnviado": true, "linkCadastro": "..." }`.
 
 Pode ser chamada mais de uma vez: o WhatsApp sai **uma** vez. O link de planos
 e pagamento abre `/precos?de=demonstracao` com UTM própria da Demo. A indicação
-a uma amiga abre `https://www.kolofamilia.com.br/`, com UTMs próprias para
-copiar ou WhatsApp, e não inclui o resumo nem a transcrição.
+a uma amiga abre `https://www.kolofamilia.com.br/?ind={codigo}`, com código e
+UTMs próprias para copiar ou WhatsApp, e não inclui resumo nem transcrição.
 
 Se vier `motivo: "envio_falhou"` (503), a landing pode chamar de novo depois de alguns segundos.
 
@@ -208,12 +217,19 @@ Ayla autenticada tem memória e continuidade; web e WhatsApp têm formatações
 distintas. Teste de composição falha se um dos três deixar de importar o
 contrato.
 
-## Dados pessoais
+## Dados pessoais, retenção e medição
 
-Nome, e-mail, telefone e conversa ficam em `demonstracoes_ayla` e
-`demonstracao_mensagens`. Só o servidor acessa essas tabelas (RLS sem
-políticas). O código e o token ficam guardados apenas como hash. O retrato
-estruturado da criança não é persistido nessas tabelas nesta versão. O prazo
-de retenção e a exclusão de identidade e transcrição ainda precisam ser
-decididos e revisados juridicamente (PEND-259); a existência da Demo em
-produção não resolve essa lacuna.
+Só o servidor acessa as tabelas da Demo (RLS sem políticas). Código e token
+ficam apenas como hash. O telefone usa HMAC para comparação e AES-GCM para
+envio; nunca é gravado em texto puro. O áudio fica em bucket privado. Até a
+decisão jurídica definitiva da PEND-259, áudio e transcrição expiram em 30
+dias e não podem ser reutilizados para Perfil, treinamento ou outra finalidade.
+Um cron protegido migra telefones legados e confirma cada exclusão de mídia.
+
+O futuro painel da Demo usa `demonstracao_eventos`: evento, etapa e valores
+estruturados permitidos pelo servidor, nunca relato livre. Números internos de
+QA recebem `is_qa` e são excluídos de todo funil. O Admin mostra apenas
+agregados; não lista nome, telefone, e-mail ou relato. Comentários e objeções
+só entram já anonimizados. A Etapa 7 acrescentará filtros, CSV, funil,
+origem/campanha, interação, avaliações, indicação, assinatura, aprendizado e
+resumo semanal — sem alterar esta fronteira de privacidade.

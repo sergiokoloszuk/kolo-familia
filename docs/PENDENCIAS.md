@@ -12055,6 +12055,26 @@ utilidade, cópias e aberturas do WhatsApp por demonstrações únicas. Prova lo
 compilou e concluiu TypeScript, mas **FALHOU** ao pré-renderizar `/boas-vindas`
 porque este worktree não tem URL/chave do Supabase; não é prova de produção.
 Publicação, SHA de produção e aceite humano de Rosangela ainda faltam.
+
+**05/12/2026 — Prompt 1 do novo pacote, candidata local sem produção:** o
+contrato de dados v2 foi implementado na migração candidata `0103`: WhatsApp
+comparável por HMAC e recuperável apenas no servidor por AES-256-GCM, aceite
+de termos e privacidade com carimbos separados, posse do WhatsApp confirmada,
+e-mail não persistido na Demo, estado autoritativo no servidor, 20 minutos de
+uso ativo separados da retomada em 24 horas, lembrete de “Agora não” somente
+depois do código e sem consumir a conversa, eventos estruturados sem relato
+livre e `is_qa` para exclusão do funil. Áudio e transcrição têm contrato de
+expiração em 30 dias, bucket privado e cron protegido que também migra
+telefones legados sem apagar linhas; a rota de áudio nasce apenas no Prompt 4.
+O Admin candidato deixou de listar nomes e celulares e mostra somente
+agregado. Prova local atual: **10 arquivos e 68 testes passaram**, TypeScript
+passou e `git diff --check` passou. O build compilou e concluiu TypeScript, mas
+**FALHOU** no pré-render de `/ludico/kit-espera` porque o worktree não possui
+URL/chave do Supabase. A migração não foi aplicada, nenhum cron foi ativado e
+nada foi enviado por WhatsApp. Preview isolada, conversa com modelo real,
+screenshots e aceite humano ainda faltam; sem isso o Prompt 1 não está
+concluído operacionalmente.
+
 **Critério:** demonstração completa com número de QA, segunda tentativa
 bloqueada, Admin livre, resumo recebido, e passagem para cadastro sem teste.
 

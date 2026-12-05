@@ -46,13 +46,13 @@ export function chaveDoTelefone(e164: string): string {
   return chaveTelefoneBR(e164);
 }
 
-export type DadosDaPessoa = { nome: string; email: string; telefoneE164: string };
+export type DadosDaPessoa = { nome: string; email: string | null; telefoneE164: string };
 
 export type ValidacaoDados =
   | { ok: true; dados: DadosDaPessoa }
   | { ok: false; campo: "nome" | "email" | "whatsapp" | "aceite" };
 
-/** Nome, e-mail, WhatsApp e o aceite dos termos — tudo obrigatório. */
+/** Nome, WhatsApp e aceite são obrigatórios. E-mail só existe ao assinar. */
 export function validarDados(entrada: {
   nome?: unknown;
   email?: unknown;
@@ -61,14 +61,14 @@ export function validarDados(entrada: {
 }): ValidacaoDados {
   const nome = String(entrada.nome ?? "").trim().replace(/\s+/g, " ");
   if (nome.length < 2 || nome.length > 120) return { ok: false, campo: "nome" };
-  const email = String(entrada.email ?? "").trim().toLowerCase();
-  if (email.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+  const emailBruto = String(entrada.email ?? "").trim().toLowerCase();
+  if (emailBruto && (emailBruto.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailBruto))) {
     return { ok: false, campo: "email" };
   }
   const telefoneE164 = whatsappParaE164(String(entrada.whatsapp ?? ""));
   if (!telefoneE164) return { ok: false, campo: "whatsapp" };
   if (entrada.aceite !== true) return { ok: false, campo: "aceite" };
-  return { ok: true, dados: { nome, email, telefoneE164 } };
+  return { ok: true, dados: { nome, email: emailBruto || null, telefoneE164 } };
 }
 
 /** sha256 — para o código e para o token. Nenhum dos dois é guardado puro. */
