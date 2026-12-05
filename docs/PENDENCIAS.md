@@ -1809,8 +1809,8 @@ Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
   da Leila antes de avançar para a próxima tela. **Não baixar:** a validação
   humana independente do Timer e as demais atividades do Lúdico continuam
   pendentes.
-- **Nona cena do Cronômetro, “O macaco das bananas” — candidata publicada
-  somente em Preview em 03/12/2026 e aguardando validação humana.** O commit
+- **Nona cena do Cronômetro, “O macaco das bananas” — aprovada por Karina e
+  publicada em produção em 03/12/2026.** O commit
   `530e6bd6` adiciona dez bananas consumidas da esquerda para a direita, quatro
   mordidas previsíveis por fruta, a casca indo ao cesto apenas ao terminar e
   microações determinísticas do filhote durante esperas longas. Nesta cena, o
@@ -1823,11 +1823,30 @@ Aberta em: 2026-08-08 · Origem: decisão de produto (2026-08-08)
   TypeScript, lint focal, sintaxe do JavaScript e `git diff --check` passaram;
   o build Next/webpack compilou e concluiu TypeScript, mas o prerender local de
   `/boas-vindas` foi bloqueado pela ausência das variáveis Supabase neste
-  checkout. A Vercel concluiu o Preview do SHA com status `success`; o acesso
-  não autenticado à rota do Timer redireciona corretamente para `/login`, por
-  isso a prova visual integrada continua pendente de uma sessão humana. A
-  produção permanece no Timer anterior. **Não baixar:** exige aceite visual e
-  funcional de Karina no Preview antes de qualquer promoção para `main`.
+  checkout. A Vercel concluiu o Preview do SHA com status `success`; após o
+  aceite visual de Karina, a cena foi promovida junto com o Jardim de Cristais
+  no SHA `b7ce5441`. O health oficial confirmou esse SHA em `main`, ambiente
+  `production`, com `ok=true` e banco saudável. **Não baixar:** o uso humano no
+  app oficial e as demais atividades do Lúdico continuam pendentes.
+- **Caleidoscópio substituído pelo “Jardim de Cristais” — aprovado por Karina
+  e publicado em produção em 03/12/2026.** O commit `b7ce5441` entrega dez
+  cristais por minuto, um portal previsível a cada minuto, símbolos ampliados
+  dos mundos concluídos/atual/restantes, abertura final em flor e revelação
+  do jardim. O avatar selecionado da criança participa dentro da própria cena,
+  sem o selo externo duplicado; na ausência dele, aparece o robô neutro e o
+  convite de criação permanece disponível. O asset local roda em iframe com
+  `sandbox="allow-scripts"`, sem `allow-same-origin`, valida duração, progresso,
+  movimento reduzido e URL HTTPS assinada do avatar por `postMessage`, e não
+  carrega recursos externos. Prova: 197/197 testes do Lúdico, 10/10 testes
+  focais repetidos, TypeScript, lint focal, sintaxe do asset e `git diff
+  --check` passaram; capturas em 800×460 e 390×844 confirmaram cristais,
+  portal, troca de mundo, flor final, jardim e ausência de corte horizontal. O
+  build local foi limitado por bloqueio `EPERM` do cache `.next` e pela rede de
+  fontes do Windows, sem falha funcional; o build oficial da Vercel concluiu o
+  Preview com `success`. Após autorização explícita, o mesmo SHA foi promovido;
+  o health oficial confirmou `b7ce5441` em `main`, `production`, `ok=true` e
+  banco saudável. **Não baixar:** Karina ainda fará a avaliação humana no app
+  oficial e as demais atividades do Lúdico seguem uma a uma.
 - **Kit de espera implementado e autorizado para publicação por Karina em
   02/12/2026.** A rota `/ludico/kit-espera` segue o visual aprovado de
   `ludico5.html`, aparece no hub e na Ajuda e entrega quatro atalhos reais:
