@@ -465,7 +465,7 @@ export async function conversar(
     const segundos = segundosRestantes(linha.expira_em, agora);
     let resposta: string;
     let sugestoes: string[] = [];
-    let tipoTurno: TipoTurnoDemo = "outra";
+    let tipoTurno: TipoTurnoDemo = "orientacao";
     try {
       if (deps.responder) {
         ({ resposta, sugestoes, tipoTurno } = await deps.responder({

@@ -16,18 +16,22 @@ describe("contrato das sugestões da Demo", () => {
     });
   });
 
-  it("preserva uma porta de aprofundamento como outra", () => {
+  it("classifica orientação e deixa as portas para a interface", () => {
     expect(lerTurnoDemo(JSON.stringify({
-      resposta: "Podemos avançar por um destes caminhos.",
-      tipo: "outra",
+      resposta: "**Um começo possível**\\n\\nVamos preparar a cena.",
+      tipo: "orientacao",
       sugestoes: ["Frases para usar", "Uma brincadeira"],
-    })).tipoTurno).toBe("outra");
+    }))).toEqual({
+      resposta: "**Um começo possível**\n\nVamos preparar a cena.",
+      tipoTurno: "orientacao",
+      sugestoes: [],
+    });
   });
 
-  it("preserva até cinco portas, inclusive Quero tudo", () => {
+  it("limita sugestões a três e apenas em investigação", () => {
     const turno = lerTurnoDemo(JSON.stringify({
       resposta: "Escolha por onde quer continuar.",
-      tipo: "outra",
+      tipo: "investigacao",
       sugestoes: [
         "Entender melhor",
         "O que evitar",
@@ -37,20 +41,14 @@ describe("contrato das sugestões da Demo", () => {
         "Sexta opção indevida",
       ],
     }));
-    expect(turno.sugestoes).toEqual([
-      "Entender melhor",
-      "O que evitar",
-      "Brincadeiras",
-      "Frases prontas",
-      "Quero tudo",
-    ]);
+    expect(turno.sugestoes).toEqual(["Entender melhor", "O que evitar", "Brincadeiras"]);
   });
 
   it("mantém o fallback de texto livre sem inventar investigação", () => {
     expect(lerTurnoDemo("Uma resposta simples.")).toEqual({
       resposta: "Uma resposta simples.",
       sugestoes: [],
-      tipoTurno: "outra",
+      tipoTurno: "orientacao",
     });
   });
 });

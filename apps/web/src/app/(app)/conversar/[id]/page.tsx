@@ -8,7 +8,7 @@ import { pedeUmPlano } from "@/lib/ia/pedido-plano";
 import { RespostaStreamer } from "./resposta-streamer";
 import {
   checagemEspecialista,
-  extrairOpcoesAyla,
+  opcoesEspecialistaParaTurno,
   lerFeedbackEspecialista,
   situacoesComunsDoTema,
   temaAylaPorKey,
@@ -88,11 +88,12 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
     contexto?.origem === "ayla_por_tema" && contexto.tema
       ? temaAylaPorKey(contexto.tema)
       : null;
+  const respostasDaAyla = msgs.filter((m) => m.papel === "assistant").length;
   const opcoesResposta =
     especialista && ultimaResposta?.conteudo
-      ? extrairOpcoesAyla(String(ultimaResposta.conteudo))
+      ? opcoesEspecialistaParaTurno(String(ultimaResposta.conteudo), respostasDaAyla)
       : [];
-  const respostasDaAyla = msgs.filter((m) => m.papel === "assistant").length;
+  const mensagensDaFamilia = msgs.filter((m) => m.papel === "user").length;
   const situacoesIniciais =
     especialista && !temMensagemUsuario
       ? situacoesComunsDoTema(
@@ -164,6 +165,7 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
         precisaResposta={precisaResposta}
         temResposta={temResposta}
         assistantCount={respostasDaAyla}
+        userCount={mensagensDaFamilia}
         planoOferecido={planoOferecido}
         assistantLabel={especialista ? "Ayla" : "Kolo"}
         atalhos={especialista && !temMensagemUsuario ? especialista.atalhos : []}

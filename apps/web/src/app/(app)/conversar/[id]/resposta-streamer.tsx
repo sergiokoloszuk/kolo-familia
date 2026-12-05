@@ -20,6 +20,7 @@ export function RespostaStreamer({
   precisaResposta,
   temResposta,
   assistantCount,
+  userCount,
   planoOferecido,
   assistantLabel = "Kolo",
   atalhos = [],
@@ -34,6 +35,8 @@ export function RespostaStreamer({
   /** Nº de respostas persistidas. Mensagem da família não pode encerrar o
    * handoff do texto temporário para a resposta salva. */
   assistantCount: number;
+  /** Nº de mensagens persistidas da família, para reconciliar a bolha otimista. */
+  userCount: number;
   /** A Kolo ofereceu o plano na última resposta? Só então mostra o botão. */
   planoOferecido: boolean;
   assistantLabel?: string;
@@ -67,10 +70,12 @@ export function RespostaStreamer({
   // Quantas respostas da Ayla existiam quando o stream atual começou. A
   // mensagem recém-salva da família não pode ser confundida com a resposta.
   const baselineAssistantRef = useRef(assistantCount);
+  const baselineUserRef = useRef(userCount);
   // A resposta salva "chegou" quando assistantCount passa do baseline. Os gates de
   // exibição usam isso pra esconder o transmitido sem buraco; o parcial em si
   // é sobrescrito no início do próximo stream (setParcial("")).
   const respostaChegou = assistantCount > baselineAssistantRef.current;
+  const mensagemUsuarioChegou = userCount > baselineUserRef.current;
   const opcoesDisponiveis =
     opcoesResposta.length > 0
       ? opcoesResposta
@@ -147,6 +152,7 @@ export function RespostaStreamer({
     jaIniciou.current = true;
     setTexto("");
     setPendingUser(t);
+    baselineUserRef.current = userCount;
     // Entra em "Pensando..." JÁ — assim o bloco de ações da resposta anterior
     // não pisca no intervalo entre salvar a mensagem e começar o streaming.
     setParcial("");
@@ -294,7 +300,7 @@ export function RespostaStreamer({
   return (
     <div className="flex flex-col gap-8">
       {/* Mensagem do usuário otimista (enquanto persiste/transmite no continuar) */}
-      {pendingUser && !respostaChegou && (
+      {pendingUser && !mensagemUsuarioChegou && !respostaChegou && (
         <div className={especialistaVisual ? "ml-auto max-w-[88%] rounded-3xl bg-brand-purple px-5 py-4 text-white shadow-sm" : undefined}>
           <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
             Você

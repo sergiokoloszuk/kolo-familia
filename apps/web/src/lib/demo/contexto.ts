@@ -197,7 +197,13 @@ export function textoContextoDemo(contexto: ContextoDemo): string {
 }
 
 export function mensagemInicialContextoDemo(contexto: ContextoDemo): string {
-  return contexto.questaoLivre || `Quero ajuda com: ${contexto.prioridade}.`;
+  const diagnostico = rotuloDiagnostico(contexto);
+  const pedido = contexto.questaoLivre || `Quero ajuda com: ${contexto.prioridade}.`;
+  return [
+    pedido,
+    `Retrato que informei agora: ${contexto.nomeCrianca}, ${contexto.idade} ano(s); ${diagnostico}.`,
+    `Hoje se comunica assim: ${contexto.comunicacao}. Compreende melhor assim: ${contexto.compreensao}.`,
+  ].join("\n\n");
 }
 
 export function aliasesDeSkillsDoContexto(contexto: ContextoDemo): string[] {

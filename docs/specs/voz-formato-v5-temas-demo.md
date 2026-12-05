@@ -33,6 +33,9 @@ acima da v5.
   Especialistas aparecem: entender o que está por trás; o que evitar; passo a
   passo; brincadeiras; frases prontas; crenças e mindset; plano da semana;
   Respiro da Mãe; e Quero tudo.
+- A explicação pode falar do cérebro da criança — o que ele talvez esteja
+  tentando organizar, prever, proteger ou comunicar — em linguagem cotidiana,
+  sustentada pela skill e sem virar aula ou certeza diagnóstica.
 - Cada porta entrega um bloco completo. `Quero tudo` entrega no turno atual uma
   página única, arejada e completa, sem repetir blocos e sem incluir Respiro da
   Mãe automaticamente.
@@ -41,11 +44,16 @@ acima da v5.
 
 ## Particularidade da Demo
 
-A Demo começa sem memória nem Perfil. Primeiro pergunta apenas o que muda a
-orientação e oferece duas ou três respostas curtas, mantendo texto livre.
-Quando já há contexto suficiente, entrega a orientação completa da v5 e oferece
-de duas a cinco portas, incluindo `Quero tudo`. Não promete Perfil, memória,
-PDF, lembrete ou salvamento.
+A Demo começa sem memória nem Perfil. O retrato recém-preenchido é sua fonte
+atual e prevalece para nome, idade, diagnóstico relatado, comunicação e
+compreensão; só há nova pergunta quando uma fala posterior traz conflito real.
+Primeiro pergunta apenas o que muda a orientação e oferece duas ou três
+respostas curtas, mantendo texto livre. Quando já há contexto suficiente,
+entrega a orientação completa da v5. A interface — não o modelo — garante as
+nove portas e a validação colaborativa das crenças. A pessoa pode encerrar a
+qualquer momento, mas antes do resumo recebe um convite para abrir mais uma
+porta ou seguir satisfeita. A Demo não promete Perfil, memória, PDF, lembrete
+ou salvamento.
 
 ## Implementação e custo
 
@@ -62,9 +70,10 @@ superfícies.
 3. `Quero tudo` possui saída suficiente para a entrega completa.
 4. Teste prova que WhatsApp não importou a v5.
 5. Testes focais, TypeScript, lint e build passam.
-6. Deploy conclui e o health serve o SHA exato em produção.
+6. Preview isolado recebe conversas reais do modelo e evidência visual.
 7. Produto valida uma conversa completa em Temas e uma na Demo.
-8. Só depois do aceite é desenhada a migração da Ayla no WhatsApp.
+8. Só após autorização explícita há deploy de produção; depois do aceite é
+   desenhada a migração da Ayla no WhatsApp.
 
 ## Aceite humano mínimo
 

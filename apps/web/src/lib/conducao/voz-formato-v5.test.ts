@@ -40,11 +40,13 @@ describe("voz e formato v5 em Temas + Demo", () => {
     expect(CONTRATO_V5_TEMAS).toContain("Não divida a entrega em uma porta por mensagem");
   });
 
-  it("a Demo investiga antes, mas orienta no formato completo e inclui Quero tudo", () => {
+  it("a Demo investiga antes e a interface garante as nove portas", () => {
     expect(CONTRATO_V5_DEMO).toContain("A Demo parte de contexto zero");
     expect(CONTRATO_V5_DEMO).toContain("primeira orientação completa");
-    expect(CONTRATO_V5_DEMO).toContain("uma delas deve ser “Quero tudo”");
-    expect(DEMO_GERADOR).toContain("2 a 5 portas curtas");
+    expect(CONTRATO_V5_DEMO).toContain("interface apresenta as nove portas aprovadas");
+    expect(DEMO_GERADOR).toContain("OPCOES_PRIMEIRA_ORIENTACAO_V5");
+    expect(CONTRATO_V5_DEMO).toContain("retrato preenchido nesta Demo é a fonte atual");
+    expect(CONTRATO_VOZ_FORMATO_V5).toContain("Explique pelo cérebro da criança");
   });
 
   it("reserva saída maior somente para o pedido explícito Quero tudo", () => {

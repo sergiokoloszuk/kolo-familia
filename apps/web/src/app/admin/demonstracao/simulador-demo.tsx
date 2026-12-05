@@ -10,7 +10,7 @@ export function SimuladorDemo() {
   const [historico, setHistorico] = useState<Mensagem[]>([]);
   const [texto, setTexto] = useState("");
   const [sugestoes, setSugestoes] = useState<string[]>([]);
-  const [tipoTurno, setTipoTurno] = useState<TipoTurnoDemo>("outra");
+  const [tipoTurno, setTipoTurno] = useState<TipoTurnoDemo>("orientacao");
   const [aviso, setAviso] = useState<string | null>(null);
   const [pendente, iniciar] = useTransition();
 
@@ -29,7 +29,7 @@ export function SimuladorDemo() {
       setHistorico((h) => [...h, { papel: "pessoa", texto: t }, { papel: "ayla", texto: r.resposta }]);
       setTexto("");
       setSugestoes(r.sugestoes ?? []);
-      setTipoTurno(r.tipoTurno ?? "outra");
+      setTipoTurno(r.tipoTurno ?? "orientacao");
       setAviso("Mesma voz e mesmo motor da Demo pública. Este teste não envia WhatsApp nem consome celular.");
     });
   }
@@ -102,7 +102,7 @@ export function SimuladorDemo() {
             onClick={() => {
               setHistorico([]);
               setSugestoes([]);
-              setTipoTurno("outra");
+              setTipoTurno("orientacao");
               setAviso(null);
             }}
             className="rounded-full border px-5 py-2 text-sm"

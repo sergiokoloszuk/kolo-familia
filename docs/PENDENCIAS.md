@@ -11870,6 +11870,19 @@ WhatsApp. O commit `76061353` recebeu Vercel `success`; o health serviu o SHA
 completo em `main`, ambiente `production`, com banco saudável. Aceite humano da
 voz, da riqueza e de `Quero tudo` ainda falta; não dar baixa.
 
+**03/12/2026 — teste humano reprovou a v5 publicada e abriu candidata de
+correção somente em Preview:** a prova estrutural anterior não verificava a
+saída real do modelo. O teste encontrou voz seca, poucas portas, crenças sem
+validação colaborativa, `Quero tudo` incompleto, quebra literal `\\n`, resumo
+apressado e retrato pouco presente. A candidata torna a fase do turno
+estruturada, limita sugestões do modelo à investigação e faz a interface
+garantir nove portas, validação de crenças e convite antes do resumo. O retrato
+informado nesta Demo passa a prevalecer, inclusive para idade, e entra no
+histórico que sustenta o resumo; explicações breves pelo cérebro da criança
+foram restabelecidas sem aula de neurociência. **Estado operacional:** mudança
+local/Preview, sem deploy de produção e sem alteração do WhatsApp. Falta prova
+com modelo real, screenshots e aceite humano; não subir para produção.
+
 **02/12/2026 — prova operacional da publicação:** o commit funcional
 `5fdc7413` foi integrado a `main`; o status da Vercel concluiu com sucesso e o
 health serviu o mesmo SHA em `production`, com banco saudável. A regressão
@@ -12187,6 +12200,16 @@ STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-0
   sem alterar o WhatsApp. O commit `76061353` recebeu Vercel `success`; o
   health serviu o SHA completo em `main`, ambiente `production`, com banco
   saudável. A conversa humana de aceite ainda falta; não dar baixa.
+- **03/12/2026, teste humano reprovou a voz publicada e iniciou correção em
+  Preview:** os testes anteriores comprovavam presença de instruções, mas não
+  a experiência gerada. A candidata passa a garantir pela interface as nove
+  portas da primeira orientação e as três respostas de validação de crenças,
+  preservando pergunta factual sem menu. O handoff reconcilia a mensagem
+  otimista também pelo crescimento das mensagens da família, evitando a bolha
+  duplicada enquanto a resposta está sendo preparada. A explicação pelo
+  cérebro da criança continua permitida de forma breve e sustentada pela
+  skill. Sem deploy de produção e sem mudança no WhatsApp; falta conversa real
+  em Preview, evidência visual e aceite humano.
 - **Critério de conclusão:** evidência autenticada de skill e perfil corretos,
   resposta no formato aprovado, checagem sem repetição, handoff sem sumir e
   incorporação proativa de fato confirmado sem gravar hipótese da Ayla.

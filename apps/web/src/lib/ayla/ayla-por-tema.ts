@@ -1,4 +1,8 @@
-import { CONTRATO_V5_TEMAS } from "@/lib/conducao/voz-formato-v5";
+import {
+  CONTRATO_V5_TEMAS,
+  OPCOES_PRIMEIRA_ORIENTACAO_V5,
+  OPCOES_VALIDACAO_CRENCAS_V5,
+} from "@/lib/conducao/voz-formato-v5";
 
 export type TemaAyla = {
   key: string;
@@ -465,6 +469,25 @@ export function extrairOpcoesAyla(texto: string): string[] {
     .map((match) => match[1].trim())
     .filter(Boolean);
   return [...new Set(destacadas)].slice(0, 9);
+}
+
+/**
+ * A interface, e não o humor do modelo, garante a navegação aprovada na v5.
+ * Pergunta factual continua sem menu; crenças ganham validação colaborativa;
+ * a primeira orientação útil sempre abre as nove portas.
+ */
+export function opcoesEspecialistaParaTurno(
+  texto: string,
+  numeroDaResposta: number,
+): string[] {
+  if (/isso faz sentido para voc[eê]\s*\?/iu.test(texto)) {
+    return [...OPCOES_VALIDACAO_CRENCAS_V5];
+  }
+  const extraidas = extrairOpcoesAyla(texto);
+  if (numeroDaResposta === 1 && (extraidas.length > 0 || !texto.trim().endsWith("?"))) {
+    return [...OPCOES_PRIMEIRA_ORIENTACAO_V5];
+  }
+  return extraidas;
 }
 
 export type IntencaoEspecialista = "crise" | "desafio" | "duvida" | "desabafo";

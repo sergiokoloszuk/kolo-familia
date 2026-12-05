@@ -5,9 +5,10 @@ import {
   normalizarContextoDemo,
   situacoesParaContextoDemo,
   textoContextoDemo,
+  type ContextoDemo,
 } from "./contexto";
 
-const base = {
+const base: ContextoDemo = {
   versao: 1,
   nomeCrianca: "Manu",
   idade: 6,
@@ -30,7 +31,14 @@ describe("contexto mínimo da Demo", () => {
     expect(contexto?.temas).toEqual(["sensorial", "rotina"]);
     expect(aliasesDeSkillsDoContexto(contexto!)).toEqual(["sensorial", "rotina", "transicoes"]);
     expect(textoContextoDemo(contexto!)).toContain("Situação diagnóstica informada pelo responsável");
-    expect(mensagemInicialContextoDemo(contexto!)).toBe(base.questaoLivre);
+    expect(mensagemInicialContextoDemo(contexto!)).toContain(base.questaoLivre);
+  });
+
+  it("leva o retrato atual para a conversa e para o resumo posterior", () => {
+    const mensagem = mensagemInicialContextoDemo(base);
+    expect(mensagem).toContain("Manu, 6 ano(s)");
+    expect(mensagem).toContain("Retrato que informei agora");
+    expect(mensagem).toContain("Hoje se comunica assim");
   });
 
   it("mistura situações por tema em vez de deixar o primeiro dominar", () => {

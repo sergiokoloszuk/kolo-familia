@@ -5,6 +5,7 @@ import {
   TEMAS_AYLA,
   checagemEspecialista,
   extrairOpcoesAyla,
+  opcoesEspecialistaParaTurno,
   intencaoParaEspecialista,
   resolverSkillDoTema,
   situacoesComunsDoTema,
@@ -90,6 +91,19 @@ describe("Ayla por tema", () => {
     expect(
       extrairOpcoesAyla(opcoes.map((opcao) => `[[OPCAO: ${opcao}]]`).join("\n")),
     ).toEqual(opcoes);
+  });
+
+  it("a interface garante as nove portas mesmo quando o modelo esquece os marcadores", () => {
+    expect(opcoesEspecialistaParaTurno("**Um começo possível**\n\nTente assim.", 1)).toHaveLength(9);
+    expect(opcoesEspecialistaParaTurno("Qual situação acontece primeiro?", 1)).toEqual([]);
+  });
+
+  it("crenças pedem validação colaborativa em vez de abrir outro menu", () => {
+    expect(opcoesEspecialistaParaTurno("**Uma crença para verificar**\n\nIsso faz sentido para você?", 3)).toEqual([
+      "Faz muito sentido",
+      "Faz sentido em parte",
+      "Não é bem assim",
+    ]);
   });
 
   it("mantém dúvida temática no formato organizado sem mudar crise ou desabafo", () => {
