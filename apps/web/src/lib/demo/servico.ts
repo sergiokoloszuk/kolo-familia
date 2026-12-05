@@ -5,6 +5,13 @@ import { MODELO_CONVERSA } from "@/lib/ia/provider";
 import { resolverDocumento, lerRascunho } from "@/lib/ayla/documentos";
 import { logEvent } from "@/lib/log";
 import {
+  consumoAtivoAceitavel,
+  etapaDemoValida,
+  podeAvancarEtapa,
+  tempoRestanteAtivo,
+  type EtapaDemo,
+} from "./estado";
+import {
   normalizarContextoDemo,
   type ContextoDemo,
 } from "./contexto";
@@ -28,6 +35,7 @@ import {
   textoDoResumo,
   validarDados,
   type EstadoSessao,
+  whatsappParaE164,
 } from "./regras";
 
 /**
@@ -57,6 +65,8 @@ export type Dependencias = {
   gerar: (e: EntradaConversacional) => Promise<SaidaConversacional>;
   /** Celulares internos de QA podem reiniciar a landing real sem limite. */
   qaIlimitado?: (phoneE164: string) => boolean;
+  protegerTelefone: (phoneE164: string) => { hash: string; cifrado: string };
+  revelarTelefone: (cifrado: string) => string;
   /**
    * A voz da demonstração pública (`candidata-publica.ts`). Presente, ela
    * responde o turno e dispensa o documento `demonstracao` do Admin; ausente
@@ -77,9 +87,11 @@ const PROVIDER = "openai" as const;
 type LinhaDemo = {
   id: string;
   nome: string;
-  email: string;
+  email: string | null;
   telefone_e164: string;
   telefone_chave: string;
+  telefone_cifrado?: string | null;
+  telefone_hash?: string | null;
   codigo_hash: string | null;
   codigo_expira_em: string | null;
   tentativas: number;
@@ -91,10 +103,15 @@ type LinhaDemo = {
   encerrada_em: string | null;
   resumo_reservado_em: string | null;
   resumo_enviado_em: string | null;
+  etapa_servidor?: string | null;
+  tempo_usado_segundos?: number | null;
+  ultima_atividade_em?: string | null;
+  finalidade_codigo?: "conversa" | "lembrete";
+  lembrete_quando?: string | null;
 };
 
 const COLUNAS =
-  "id, nome, email, telefone_e164, telefone_chave, codigo_hash, codigo_expira_em, tentativas, reenvios, ultimo_envio_em, verificado_em, expira_em, turnos, encerrada_em, resumo_reservado_em, resumo_enviado_em";
+  "id, nome, email, telefone_e164, telefone_chave, telefone_cifrado, telefone_hash, codigo_hash, codigo_expira_em, tentativas, reenvios, ultimo_envio_em, verificado_em, expira_em, turnos, encerrada_em, resumo_reservado_em, resumo_enviado_em, etapa_servidor, tempo_usado_segundos, ultima_atividade_em, finalidade_codigo, lembrete_quando";
 
 const UNIQUE = "23505";
 
@@ -113,24 +130,54 @@ export type ResultadoPedido =
   | { ok: true; demoId: string }
   | { ok: false; motivo: "dados_invalidos"; campo: string }
   | { ok: false; motivo: "cooldown"; segundosRestantes: number }
-  | { ok: false; motivo: "ja_usou" | "max_reenvios" | "limite_global" | "envio_falhou" | "erro" };
+  | { ok: false; motivo: "ja_usou" | "max_reenvios" | "limite_global" | "envio_falhou" | "configuracao_insegura" | "erro" };
 
 export async function pedirCodigo(
   deps: Dependencias,
-  entrada: { nome?: unknown; email?: unknown; whatsapp?: unknown; aceite?: unknown },
+  entrada: { nome?: unknown; email?: unknown; whatsapp?: unknown; aceite?: unknown; finalidade?: unknown; lembreteQuando?: unknown },
 ): Promise<ResultadoPedido> {
   const agora = deps.agora?.() ?? Date.now();
-  const v = validarDados(entrada);
-  if (!v.ok) return { ok: false, motivo: "dados_invalidos", campo: v.campo };
-  const { nome, email, telefoneE164 } = v.dados;
-  const chave = chaveDoTelefone(telefoneE164);
+  const finalidade = entrada.finalidade === "lembrete" ? "lembrete" : "conversa";
+  let nome: string;
+  let email: string | null;
+  let telefoneE164: string;
+  let lembreteQuando: string | null = null;
+  if (finalidade === "lembrete") {
+    const telefone = whatsappParaE164(String(entrada.whatsapp ?? ""));
+    if (!telefone) return { ok: false, motivo: "dados_invalidos", campo: "whatsapp" };
+    if (entrada.aceite !== true) return { ok: false, motivo: "dados_invalidos", campo: "aceite" };
+    const quando = Date.parse(String(entrada.lembreteQuando ?? ""));
+    if (!Number.isFinite(quando) || quando <= agora || quando > agora + 30 * 24 * 60 * 60 * 1000) {
+      return { ok: false, motivo: "dados_invalidos", campo: "lembrete" };
+    }
+    nome = "Visitante";
+    email = null;
+    telefoneE164 = telefone;
+    lembreteQuando = iso(quando);
+  } else {
+    const v = validarDados(entrada);
+    if (!v.ok) return { ok: false, motivo: "dados_invalidos", campo: v.campo };
+    ({ nome, telefoneE164 } = v.dados);
+    // Mesmo que a tela legada ainda envie e-mail, a Demo não o persiste.
+    email = null;
+  }
+  let protegido: { hash: string; cifrado: string };
+  try {
+    protegido = deps.protegerTelefone(telefoneE164);
+  } catch {
+    return { ok: false, motivo: "configuracao_insegura" };
+  }
+  const chave = protegido.hash;
+  const chaveLegada = chaveDoTelefone(telefoneE164);
+  const chavesAceitas = [chave, chaveLegada];
   const { admin } = deps;
 
   try {
     const { data: usada, error: erroUsada } = await admin
       .from(TABELA)
       .select("id")
-      .eq("telefone_chave", chave)
+      .in("telefone_chave", chavesAceitas)
+      .eq("finalidade_codigo", "conversa")
       .not("verificado_em", "is", null)
       .maybeSingle();
     if (erroUsada) throw erroUsada;
@@ -149,7 +196,7 @@ export async function pedirCodigo(
       const { data: removidas, error: erroRemocao } = await admin
         .from(TABELA)
         .delete()
-        .eq("telefone_chave", chave)
+        .in("telefone_chave", chavesAceitas)
         .select("id");
       if (erroRemocao) throw erroRemocao;
       if (!Array.isArray(removidas) || removidas.length === 0) {
@@ -173,7 +220,8 @@ export async function pedirCodigo(
     const { data: pendente, error: erroPendente } = await admin
       .from(TABELA)
       .select(COLUNAS)
-      .eq("telefone_chave", chave)
+      .in("telefone_chave", chavesAceitas)
+      .eq("finalidade_codigo", finalidade)
       .is("verificado_em", null)
       .maybeSingle();
     if (erroPendente) throw erroPendente;
@@ -182,11 +230,24 @@ export async function pedirCodigo(
     const comum = {
       nome,
       email,
-      telefone_e164: telefoneE164,
+      // A coluna histórica continua existindo para migração sem perda, mas
+      // deixa de conter texto puro. Novas leituras usam telefone_cifrado.
+      telefone_e164: protegido.cifrado,
+      telefone_cifrado: protegido.cifrado,
+      telefone_hash: protegido.hash,
+      telefone_chave: protegido.hash,
       codigo_hash: hash(codigo),
       codigo_expira_em: iso(agora + VALIDADE_CODIGO_MIN * 60 * 1000),
       tentativas: 0,
       ultimo_envio_em: iso(agora),
+      aceite_termos_em: iso(agora),
+      aceite_privacidade_em: iso(agora),
+      status: "codigo_pendente",
+      etapa_servidor: "codigo",
+      ultima_atividade_em: iso(agora),
+      is_qa: deps.qaIlimitado?.(telefoneE164) === true,
+      finalidade_codigo: finalidade,
+      lembrete_quando: lembreteQuando,
     };
 
     let demoId: string;
@@ -211,7 +272,6 @@ export async function pedirCodigo(
         .from(TABELA)
         .insert({
           ...comum,
-          telefone_chave: chave,
           reenvios: 0,
           turnos: 0,
           verificado_em: null,
@@ -252,6 +312,7 @@ export async function pedirCodigo(
 
 export type ResultadoConfirmacao =
   | { ok: true; token: string; segundosRestantes: number }
+  | { ok: true; lembreteAgendado: true }
   | { ok: false; motivo: "sem_pedido" | "expirado" | "max_tentativas" | "codigo_errado" | "ja_usou" | "erro" };
 
 export async function confirmarCodigo(
@@ -287,16 +348,45 @@ export async function confirmarCodigo(
       return { ok: false, motivo: tentativas >= MAX_TENTATIVAS ? "max_tentativas" : "codigo_errado" };
     }
 
+    if (linha.finalidade_codigo === "lembrete") {
+      const { data: upd, error: erroUpd } = await admin
+        .from(TABELA)
+        .update({
+          verificado_em: iso(agora),
+          whatsapp_verificado_em: iso(agora),
+          codigo_hash: null,
+          lembrete_aceito_em: iso(agora),
+          status: "lembrete_agendado",
+          etapa_servidor: "lembrete_confirmado",
+          ultima_atividade_em: iso(agora),
+        })
+        .eq("id", linha.id)
+        .is("verificado_em", null)
+        .select("id");
+      if (erroUpd) throw erroUpd;
+      if (!Array.isArray(upd) || upd.length !== 1) return { ok: false, motivo: "sem_pedido" };
+      await registrar("demo_lembrete_agendado", "info", "lembrete confirmado após validar o WhatsApp", {
+        demo_id: linha.id,
+      });
+      return { ok: true, lembreteAgendado: true };
+    }
+
     const token = gerarToken();
     const expiraEm = iso(agora + DURACAO_MIN * 60 * 1000);
     const { data: upd, error: erroUpd } = await admin
       .from(TABELA)
       .update({
         verificado_em: iso(agora),
+        whatsapp_verificado_em: iso(agora),
         codigo_hash: null,
         token_hash: hash(token),
         iniciada_em: iso(agora),
         expira_em: expiraEm,
+        retomar_ate: iso(agora + 24 * 60 * 60 * 1000),
+        tempo_usado_segundos: 0,
+        status: "em_andamento",
+        etapa_servidor: "relato",
+        ultima_atividade_em: iso(agora),
       })
       .eq("id", linha.id)
       .is("verificado_em", null)
@@ -374,6 +464,56 @@ export async function retomar(
       segundosRestantes: segundosRestantes(linha.expira_em, agora),
       estado: estadoDaSessao(linha, agora),
     };
+  } catch {
+    return { ok: false, motivo: "erro" };
+  }
+}
+
+export type ResultadoEtapa =
+  | { ok: true; etapa: EtapaDemo; segundosRestantes: number }
+  | { ok: false; motivo: "token_invalido" | "etapa_invalida" | "transicao_invalida" | "concorrente" | "erro" };
+
+/** O navegador pede; o servidor valida e grava cada avanço da jornada. */
+export async function avancarEtapaDemo(
+  deps: Pick<Dependencias, "admin" | "agora">,
+  entrada: { token?: unknown; proxima?: unknown; segundosAtivos?: unknown },
+): Promise<ResultadoEtapa> {
+  const agora = deps.agora?.() ?? Date.now();
+  if (!etapaDemoValida(entrada.proxima)) return { ok: false, motivo: "etapa_invalida" };
+  try {
+    const linha = await lerSessao(deps.admin, entrada.token);
+    if (!linha || !linha.verificado_em) return { ok: false, motivo: "token_invalido" };
+    const atual = linha.etapa_servidor;
+    if (!etapaDemoValida(atual) || !podeAvancarEtapa(atual, entrada.proxima)) {
+      return { ok: false, motivo: "transicao_invalida" };
+    }
+    const usadoAntes = Math.max(0, linha.tempo_usado_segundos ?? 0);
+    const restanteAntes = tempoRestanteAtivo({
+      tempo_usado_segundos: usadoAntes,
+      retomar_ate: null,
+      encerrada_em: linha.encerrada_em,
+    });
+    const ultima = linha.ultima_atividade_em ? Date.parse(linha.ultima_atividade_em) : agora;
+    const consumido = consumoAtivoAceitavel({
+      informado: Number(entrada.segundosAtivos ?? 0),
+      desdeUltimaAtividadeSegundos: Math.max(0, Math.floor((agora - ultima) / 1000)),
+      restante: restanteAntes,
+    });
+    const usado = usadoAntes + consumido;
+    const { data, error } = await deps.admin
+      .from(TABELA)
+      .update({
+        etapa_servidor: entrada.proxima,
+        tempo_usado_segundos: usado,
+        ultima_atividade_em: iso(agora),
+        ...(entrada.proxima === "encerrada" ? { status: "concluida", encerrada_em: iso(agora) } : {}),
+      })
+      .eq("id", linha.id)
+      .eq("etapa_servidor", atual)
+      .select("id");
+    if (error) throw error;
+    if (!Array.isArray(data) || data.length !== 1) return { ok: false, motivo: "concorrente" };
+    return { ok: true, etapa: entrada.proxima, segundosRestantes: Math.max(0, 1200 - usado) };
   } catch {
     return { ok: false, motivo: "erro" };
   }
@@ -603,8 +743,9 @@ export async function encerrar(
     let resumo = "";
     try {
       resumo = await gerarResumo();
+      const telefone = deps.revelarTelefone(linha.telefone_cifrado ?? linha.telefone_e164);
       await deps.enviarWhatsApp({
-        phoneE164: linha.telefone_e164,
+        phoneE164: telefone,
         texto: textoDoResumo({ nome: linha.nome.split(" ")[0], resumo, linkCadastro }),
       });
     } catch (e) {

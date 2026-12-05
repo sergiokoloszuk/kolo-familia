@@ -30,6 +30,7 @@ const {
   conversar,
   retomar,
   encerrar,
+  avancarEtapaDemo,
   simularNoAdmin,
 } = await import("./servico");
 const { MAX_TURNOS, DURACAO_MIN, hash, whatsappParaE164, validarDados, estadoDaSessao } = await import("./regras");
@@ -65,6 +66,11 @@ function deps(extra: Partial<{ falharEnvio: boolean; falharModelo: boolean }> = 
       };
     },
     agora: () => agora,
+    protegerTelefone: (phoneE164: string) => ({
+      hash: `h:${phoneE164.replace(/\D/g, "")}`,
+      cifrado: `enc:${Buffer.from(phoneE164).toString("base64url")}`,
+    }),
+    revelarTelefone: (cifrado: string) => Buffer.from(cifrado.replace(/^enc:/, ""), "base64url").toString(),
   };
 }
 
@@ -79,7 +85,7 @@ async function demoConfirmada() {
   const p = await pedirCodigo(deps(), PESSOA);
   if (!p.ok) throw new Error(`pedido falhou: ${JSON.stringify(p)}`);
   const c = await confirmarCodigo(deps(), { demoId: p.demoId, codigo: codigoEnviado() });
-  if (!c.ok) throw new Error(`confirmação falhou: ${JSON.stringify(c)}`);
+  if (!c.ok || !("token" in c)) throw new Error(`confirmação falhou: ${JSON.stringify(c)}`);
   return { demoId: p.demoId, token: c.token };
 }
 
@@ -104,12 +110,13 @@ describe("regras puras", () => {
     expect(whatsappParaE164("123")).toBeNull();
   });
 
-  it("os quatro dados são obrigatórios, inclusive o aceite", () => {
+  it("nome, WhatsApp e aceite são obrigatórios; e-mail só é validado se vier", () => {
     expect(validarDados({ ...PESSOA, nome: "a" })).toEqual({ ok: false, campo: "nome" });
     expect(validarDados({ ...PESSOA, email: "sem-arroba" })).toEqual({ ok: false, campo: "email" });
     expect(validarDados({ ...PESSOA, whatsapp: "11 3333-4444" })).toEqual({ ok: false, campo: "whatsapp" });
     expect(validarDados({ ...PESSOA, aceite: false })).toEqual({ ok: false, campo: "aceite" });
     expect(validarDados(PESSOA).ok).toBe(true);
+    expect(validarDados({ ...PESSOA, email: undefined })).toMatchObject({ ok: true, dados: { email: null } });
   });
 
   it("estado da sessão: tempo e teto de mensagens", () => {
@@ -136,6 +143,12 @@ describe("1. pedir o código", () => {
     expect(JSON.stringify(r)).not.toContain(codigo);
     expect(JSON.stringify(logs)).not.toContain(codigo);
     expect(JSON.stringify(logs)).not.toContain("98888");
+    expect(linha.telefone_e164).toMatch(/^enc:/);
+    expect(linha.telefone_cifrado).toBe(linha.telefone_e164);
+    expect(linha.telefone_hash).toMatch(/^h:/);
+    expect(JSON.stringify(linha)).not.toContain("+5511988887777");
+    expect(linha.aceite_termos_em).toBeTruthy();
+    expect(linha.aceite_privacidade_em).toBeTruthy();
   });
 
   it("dados inválidos não gravam nem enviam", async () => {
@@ -168,6 +181,31 @@ describe("1. pedir o código", () => {
 });
 
 describe("2. confirmar e o 1 por número", () => {
+  it("Agora não verifica o WhatsApp antes do lembrete e não consome a conversa", async () => {
+    const pedido = await pedirCodigo(deps(), {
+      whatsapp: PESSOA.whatsapp,
+      aceite: true,
+      finalidade: "lembrete",
+      lembreteQuando: new Date(agora + 2 * 60 * 60 * 1000).toISOString(),
+    });
+    expect(pedido.ok).toBe(true);
+    const confirmado = await confirmarCodigo(deps(), {
+      demoId: (pedido as { demoId: string }).demoId,
+      codigo: codigoEnviado(),
+    });
+    expect(confirmado).toEqual({ ok: true, lembreteAgendado: true });
+    const linha = db.linhas("demonstracoes_ayla")[0];
+    expect(linha).toMatchObject({
+      finalidade_codigo: "lembrete",
+      status: "lembrete_agendado",
+    });
+    expect(linha.token_hash).toBeUndefined();
+    expect(linha.expira_em).toBeUndefined();
+    envios = [];
+    expect((await pedirCodigo(deps(), { ...PESSOA, email: undefined })).ok).toBe(true);
+    expect(envios).toHaveLength(1);
+  });
+
   it("código certo abre 20 minutos e devolve o token (só o hash fica no banco)", async () => {
     const { token } = await demoConfirmada();
     const [linha] = db.linhas("demonstracoes_ayla");
@@ -175,6 +213,8 @@ describe("2. confirmar e o 1 por número", () => {
     expect(linha.codigo_hash).toBeNull();
     expect(linha.token_hash).toBe(hash(token));
     expect(Date.parse(linha.expira_em as string) - agora).toBe(DURACAO_MIN * 60 * 1000);
+    expect(linha.whatsapp_verificado_em).toBeTruthy();
+    expect(Date.parse(linha.retomar_ate as string) - agora).toBe(24 * 60 * 60 * 1000);
   });
 
   it("código errado conta tentativa; na 3ª, bloqueia conforme a regra aprovada", async () => {
@@ -227,7 +267,7 @@ describe("2. confirmar e o 1 por número", () => {
     expect(r.ok).toBe(true);
     expect(envios).toHaveLength(1);
     expect(db.linhas("demonstracoes_ayla")).toHaveLength(1);
-    expect(db.linhas("demonstracoes_ayla")[0].email).toBe("qa-novo@exemplo.com");
+    expect(db.linhas("demonstracoes_ayla")[0].email).toBeNull();
     expect(db.linhas("eventos_app")).toHaveLength(0);
     expect(logs.some((item) => item.kind === "demo_qa_reiniciada")).toBe(true);
   });
@@ -289,6 +329,19 @@ describe("2. confirmar e o 1 por número", () => {
 });
 
 describe("3. conversar", () => {
+  it("o servidor aceita só a próxima etapa prevista e limita o relógio informado pelo cliente", async () => {
+    const { token } = await demoConfirmada();
+    expect(await avancarEtapaDemo(deps(), { token, proxima: "conversa_9", segundosAtivos: 1 }))
+      .toEqual({ ok: false, motivo: "transicao_invalida" });
+    agora += 10_000;
+    expect(await avancarEtapaDemo(deps(), { token, proxima: "lendo", segundosAtivos: 999 }))
+      .toEqual({ ok: true, etapa: "lendo", segundosRestantes: 1190 });
+    expect(db.linhas("demonstracoes_ayla")[0]).toMatchObject({
+      etapa_servidor: "lendo",
+      tempo_usado_segundos: 10,
+    });
+  });
+
   it("a resposta vem do Core + condução do Admin + regras fixas, e a conversa é guardada", async () => {
     const { token } = await demoConfirmada();
     const r = await conversar(deps(), { token, texto: "Meu filho não dorme" });

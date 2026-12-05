@@ -4,32 +4,14 @@ import { createServiceRoleClient } from "@/lib/supabase/server";
 import { metricasDemo, metricasEncantamentoDemo } from "@/lib/analytics/demo-conversao";
 import { DURACAO_MIN, MAX_TURNOS } from "@/lib/demo/regras";
 import { demoHabilitada } from "@/lib/demo/http";
-import { telefoneQaIlimitado } from "@/lib/demo/qa";
 import { SimuladorDemo } from "./simulador-demo";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 export const dynamic = "force-dynamic";
 
-function telefoneLegivel(valor: string): string {
-  const digitos = valor.replace(/\D/g, "");
-  const nacional = digitos.startsWith("55") ? digitos.slice(2) : digitos;
-  if (nacional.length !== 11) return valor;
-  return `+55 (${nacional.slice(0, 2)}) ${nacional.slice(2, 7)}-${nacional.slice(7)}`;
-}
-
-function dataLegivel(valor: string | null): string {
-  if (!valor) return "—";
-  return new Intl.DateTimeFormat("pt-BR", {
-    dateStyle: "short",
-    timeStyle: "short",
-    timeZone: "America/Sao_Paulo",
-  }).format(new Date(valor));
-}
-
 type DemoConfirmada = {
   id: string;
-  nome: string;
-  telefone_e164: string;
+  is_qa: boolean;
   verificado_em: string | null;
   encerrada_em: string | null;
   turnos: number;
@@ -48,7 +30,7 @@ async function demosConfirmadas(db: SupabaseClient): Promise<{
   for (let inicio = 0; ; inicio += tamanho) {
     const pagina = await db
       .from("demonstracoes_ayla")
-      .select("id,nome,telefone_e164,verificado_em,encerrada_em,turnos")
+      .select("id,is_qa,verificado_em,encerrada_em,turnos")
       .not("verificado_em", "is", null)
       .order("verificado_em", { ascending: false })
       .range(inicio, inicio + tamanho - 1);
@@ -70,10 +52,8 @@ export default async function DemonstracaoAdminPage() {
   const ligada = demoHabilitada();
   const db = createServiceRoleClient();
   const classificacao = await demosConfirmadas(db);
-  const idsQa = new Set(
-    classificacao.data.filter((item) => telefoneQaIlimitado(item.telefone_e164)).map((item) => item.id),
-  );
-  const celularesPublicos = classificacao.data.filter((item) => !idsQa.has(item.id));
+  const idsQa = new Set(classificacao.data.filter((item) => item.is_qa).map((item) => item.id));
+  const usosPublicos = classificacao.data.filter((item) => !item.is_qa);
   const metricasIndisponiveis = {
     iniciadas: "erro" as const,
     usadas: "erro" as const,
@@ -159,49 +139,26 @@ export default async function DemonstracaoAdminPage() {
 
       <section className="space-y-3">
         <div>
-          <h2 className="font-heading text-2xl">Celulares que já usaram a Demo</h2>
+          <h2 className="font-heading text-2xl">Usos confirmados da Demo</h2>
           <p className="text-sm text-muted-foreground">
             Confirmar o código consome a única demonstração desse celular. A trava usa o número normalizado,
             então variações com +55, máscara ou sem o nono dígito não liberam uma segunda tentativa.
-            {classificacao.error ? "" : ` Total confirmado: ${celularesPublicos.length.toLocaleString("pt-BR")}.`}
+            {classificacao.error ? "" : ` Total confirmado: ${usosPublicos.length.toLocaleString("pt-BR")}.`}
           </p>
         </div>
         {classificacao.error ? (
           <p role="alert" className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
             Não foi possível carregar os celulares agora. A trava da Demo continua ativa.
           </p>
-        ) : celularesPublicos.length > 0 ? (
-          <div className="overflow-x-auto rounded-2xl border bg-white">
-            <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="border-b bg-muted/40 text-muted-foreground">
-                <tr>
-                  <th className="px-4 py-3 font-medium">Celular</th>
-                  <th className="px-4 py-3 font-medium">Pessoa</th>
-                  <th className="px-4 py-3 font-medium">Confirmou em</th>
-                  <th className="px-4 py-3 font-medium">Conversa</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y">
-                {celularesPublicos.slice(0, 200).map((item) => (
-                  <tr key={item.id}>
-                    <td className="whitespace-nowrap px-4 py-3 font-medium">{telefoneLegivel(item.telefone_e164)}</td>
-                    <td className="px-4 py-3">{item.nome}</td>
-                    <td className="whitespace-nowrap px-4 py-3">{dataLegivel(item.verificado_em)}</td>
-                    <td className="px-4 py-3">
-                      {item.encerrada_em ? "Encerrada" : `${item.turnos} turno${item.turnos === 1 ? "" : "s"}`}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+        ) : usosPublicos.length > 0 ? (
+          <p className="rounded-2xl border bg-white p-4 text-sm">
+            <strong>{usosPublicos.length.toLocaleString("pt-BR")}</strong> demonstrações confirmadas por famílias.
+            Nomes, telefones, e-mails e relatos não aparecem neste painel.
+          </p>
         ) : (
           <p className="rounded-2xl border bg-white p-4 text-sm text-muted-foreground">
             Nenhum celular confirmou a demonstração ainda.
           </p>
-        )}
-        {celularesPublicos.length > 200 && (
-          <p className="text-xs text-muted-foreground">Mostrando os 200 usos confirmados mais recentes.</p>
         )}
       </section>
 

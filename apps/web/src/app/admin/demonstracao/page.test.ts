@@ -16,10 +16,12 @@ const SIMULADOR = readFileSync(
 );
 
 describe("admin da demonstração", () => {
-  it("lista somente celulares que confirmaram o código", () => {
+  it("conta somente usos que confirmaram o código, sem exibir PII", () => {
     expect(PAGINA).toContain('from("demonstracoes_ayla")');
     expect(PAGINA).toContain('.not("verificado_em", "is", null)');
-    expect(PAGINA).toContain("Celulares que já usaram a Demo");
+    expect(PAGINA).toContain("Usos confirmados da Demo");
+    expect(PAGINA).not.toContain("telefone_e164");
+    expect(PAGINA).not.toContain("item.nome");
   });
 
   it("explica que a chave normalizada impede outra tentativa", () => {
@@ -27,7 +29,7 @@ describe("admin da demonstração", () => {
   });
 
   it("retira os usos internos de QA da lista, do funil e das conversões", () => {
-    expect(PAGINA).toContain("telefoneQaIlimitado");
+    expect(PAGINA).toContain("item.is_qa");
     expect(PAGINA).toContain('metricasDemo(db, "nova", idsQa)');
     expect(PAGINA).toContain('metricasEncantamentoDemo(db, "nova", idsQa)');
     expect(PAGINA).toContain("Os usos internos de QA não entram no funil nem nas conversões");

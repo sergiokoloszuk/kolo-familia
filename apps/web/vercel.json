@@ -63,6 +63,10 @@
     {
       "path": "/api/cron/retencao-contas",
       "schedule": "30 10 * * *"
+    },
+    {
+      "path": "/api/cron/retencao-demo",
+      "schedule": "45 10 * * *"
     }
   ]
 }

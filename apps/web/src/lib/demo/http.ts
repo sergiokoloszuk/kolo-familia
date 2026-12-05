@@ -7,6 +7,7 @@ import type { Dependencias } from "./servico";
 import { responderDemoPublica } from "./candidata-publica";
 import { chaveDoTelefone, whatsappParaE164 } from "./regras";
 import { telefoneQaIlimitado } from "./qa";
+import { protegerTelefone, revelarTelefone } from "./dados-protegidos";
 
 export { telefoneQaIlimitado } from "./qa";
 
@@ -99,6 +100,8 @@ export function dependenciasReais(): Dependencias {
     gerar: gerarConversacional,
     responder: responderDemoPublica,
     qaIlimitado: (phoneE164) => telefoneQaIlimitado(phoneE164),
+    protegerTelefone,
+    revelarTelefone,
   };
 }
 
@@ -130,6 +133,7 @@ export function statusDoMotivo(motivo: string | undefined): number {
     case "tempo_esgotado":
     case "turnos_esgotados":
     case "concorrente":
+    case "transicao_invalida":
       return 409;
     case "expirado":
     case "sem_pedido":
@@ -143,7 +147,10 @@ export function statusDoMotivo(motivo: string | undefined): number {
       return 429;
     case "indisponivel":
     case "envio_falhou":
+    case "configuracao_insegura":
       return 503;
+    case "etapa_invalida":
+      return 400;
     default:
       return 500;
   }
