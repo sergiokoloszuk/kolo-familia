@@ -18,6 +18,15 @@ export const OPCOES_PRIMEIRA_ORIENTACAO_V5 = [
   "Quero tudo",
 ] as const;
 
+// A Demo usa estas respostas rápidas para validar as crenças sem criar um
+// segundo menu dentro do texto gerado. Mantemos a lista centralizada para que
+// a interface e a candidata pública usem exatamente os mesmos rótulos.
+export const OPCOES_VALIDACAO_CRENCAS_V5 = [
+  "Faz muito sentido",
+  "Faz sentido em parte",
+  "Não é bem assim",
+] as const;
+
 export const CONTRATO_VOZ_FORMATO_V5 = `<voz_formato_v5_temas_demo>
 ESCOPO E PRECEDÊNCIA
 - Este contrato vale somente nos Especialistas por tema e na Demo. Não vale para a Ayla do WhatsApp.
