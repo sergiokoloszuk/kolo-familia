@@ -12040,9 +12040,13 @@ agregado. Prova local atual: **10 arquivos e 68 testes passaram**, TypeScript
 passou e `git diff --check` passou. O build compilou e concluiu TypeScript, mas
 **FALHOU** no pré-render de `/ludico/kit-espera` porque o worktree não possui
 URL/chave do Supabase. A migração não foi aplicada, nenhum cron foi ativado e
-nada foi enviado por WhatsApp. Preview isolada, conversa com modelo real,
-screenshots e aceite humano ainda faltam; sem isso o Prompt 1 não está
-concluído operacionalmente.
+nada foi enviado por WhatsApp. A candidata `4e9766f9` recebeu Vercel `success`
+em Preview, deployment `rY4FXzCSXqdFhmnrELRbhojeymJ5`, mas a URL exige login
+da Vercel para uma sessão anônima; os screenshots desktop/mobile provam o
+bloqueio. Sem um bypass criado pelo responsável do projeto e sem banco isolado
+para aplicar a 0103, não é seguro executar OTP nem a conversa completa com o
+modelo real. Esses dois critérios e o aceite humano faltam; o Prompt 1 não
+está concluído operacionalmente.
 
 **Critério:** demonstração completa com número de QA, segunda tentativa
 bloqueada, Admin livre, resumo recebido, e passagem para cadastro sem teste.
