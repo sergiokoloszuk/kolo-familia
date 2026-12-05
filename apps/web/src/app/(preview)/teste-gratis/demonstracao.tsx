@@ -36,6 +36,7 @@ const ERROS: Record<string, string> = {
   max_reenvios: SUPORTE,
   limite_global: "Há muitos pedidos agora. Aguarde um pouco antes de tentar novamente.",
   envio_falhou: "O envio pelo WhatsApp não foi confirmado. Tente novamente.",
+  configuracao_insegura: "O teste grátis está indisponível no momento. Nenhum código foi enviado.",
   expirado: "Este código expirou. Peça um novo código.",
   sem_pedido: "Este pedido de código não está mais disponível. Peça outro código.",
   codigo_errado: "O código não confere. Confira os seis números no WhatsApp.",
@@ -59,7 +60,6 @@ async function chamar(rota: string, corpo: Record<string, unknown>): Promise<Res
 export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHref: string }) {
   const [etapa, setEtapa] = useState<Etapa>("entrada");
   const [nome, setNome] = useState("");
-  const [email, setEmail] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [aceite, setAceite] = useState(false);
   const [codigo, setCodigo] = useState("");
@@ -192,7 +192,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
   function pedir(e?: FormEvent<HTMLFormElement>) {
     e?.preventDefault();
     void executar(async () => {
-      const r = await chamar("codigo", { nome, email, whatsapp, aceite });
+      const r = await chamar("codigo", { nome, whatsapp, aceite });
       if (!r.ok || !r.demoId) { explicar(r); return; }
       if (etapa === "codigo") setReenvios(n => n + 1);
       setDemoId(r.demoId); setCodigo(""); setEtapa("codigo");
@@ -332,7 +332,6 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
           </div>
           <p>Para começar, confirme seu WhatsApp. A conversa abre depois do código correto.</p>
           <label className="block space-y-2"><span>Como posso chamar você?</span><input className={CAMPO} autoComplete="given-name" maxLength={120} minLength={2} required value={nome} onChange={e => setNome(e.target.value)} /></label>
-          <label className="block space-y-2"><span>E-mail</span><input className={CAMPO} type="email" autoComplete="email" maxLength={200} required value={email} onChange={e => setEmail(e.target.value)} /></label>
           <label className="block space-y-2"><span>Celular com WhatsApp e DDD</span><input className={CAMPO} type="tel" autoComplete="tel" inputMode="tel" required value={whatsapp} onChange={e => setWhatsapp(e.target.value)} placeholder="DDD e número" /></label>
           <label className="flex min-h-11 items-start gap-3 text-sm leading-relaxed"><input type="checkbox" className="mt-1 size-5 shrink-0" required checked={aceite} onChange={e => setAceite(e.target.checked)} /><span>Declaro que sou responsável pela criança e li os <Link href="/termos" className="underline">Termos</Link> e a <Link href="/privacidade" className="underline">Política de Privacidade</Link>. Autorizo o código pelo WhatsApp; o resumo só será enviado se eu escolher recebê-lo. Este aceite não inclui ofertas.</span></label>
           <button className={`${BOTAO} w-full`} disabled={ocupado}>{ocupado ? "Pedindo código…" : "Receber código"}</button>
