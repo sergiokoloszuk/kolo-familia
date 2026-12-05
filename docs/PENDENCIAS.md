@@ -12048,6 +12048,19 @@ para aplicar a 0103, não é seguro executar OTP nem a conversa completa com o
 modelo real. Esses dois critérios e o aceite humano faltam; o Prompt 1 não
 está concluído operacionalmente.
 
+**05/12/2026 — pedido de código falhou fechado na Preview:** o teste humano
+recebeu HTTP 503 com corpo de **33 bytes**, que corresponde exatamente a
+`{"ok":false,"motivo":"desligada"}`. A rota parou em
+`DEMO_AYLA_HABILITADA` antes de banco, criptografia e Z-API; portanto a falha
+não prova defeito de entrega do WhatsApp. A candidata removeu o e-mail da
+entrada (ele será pedido apenas ao assinar), eliminou a marca duplicada no
+título da aba e passou a distinguir configuração insegura sem afirmar envio.
+Prova local: **3 arquivos e 48 testes dirigidos**, TypeScript e lint focal
+passaram. A Preview continua **BLOQUEADA** até provar, no ambiente Preview e
+sem reaproveitar produção: `DEMO_AYLA_HABILITADA=1`, `DEMO_DADOS_SECRET`
+válida, Supabase de Preview com a `0103`, credenciais Z-API e modelo. Nenhum
+código foi enviado nesta correção e produção permaneceu intocada.
+
 **Critério:** demonstração completa com número de QA, segunda tentativa
 bloqueada, Admin livre, resumo recebido, e passagem para cadastro sem teste.
 

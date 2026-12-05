@@ -5,7 +5,7 @@ import { PRECO_MENSAL_PREVIEW } from "../nova-home/constants";
 import { Demonstracao } from "./demonstracao";
 
 export const metadata: Metadata = {
-  title: "Teste grátis com a Ayla · Kolo Família",
+  title: "Teste grátis com a Ayla",
   description: "Até 20 minutos de conversa com a Ayla sobre um desafio da sua rotina, com resumo no seu WhatsApp.",
   alternates: { canonical: "https://www.kolofamilia.com.br/teste-gratis" },
 };

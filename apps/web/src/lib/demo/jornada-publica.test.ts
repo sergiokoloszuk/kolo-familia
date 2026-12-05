@@ -6,6 +6,10 @@ const CLIENTE = readFileSync(
   resolve(process.cwd(), "src/app/(preview)/teste-gratis/demonstracao.tsx"),
   "utf8",
 );
+const PAGINA = readFileSync(
+  resolve(process.cwd(), "src/app/(preview)/teste-gratis/page.tsx"),
+  "utf8",
+);
 const CANDIDATA = readFileSync(
   resolve(process.cwd(), "src/lib/demo/candidata-publica.ts"),
   "utf8",
@@ -20,6 +24,19 @@ const CONTRATO = readFileSync(
 );
 
 describe("jornada pública da Demo", () => {
+  it("pede e-mail somente na assinatura e não duplica a marca no título", () => {
+    expect(CLIENTE).not.toContain("<span>E-mail</span>");
+    expect(CLIENTE).not.toContain("const [email, setEmail]");
+    expect(CLIENTE).toContain('chamar("codigo", { nome, whatsapp, aceite })');
+    expect(PAGINA).toContain('title: "Teste grátis com a Ayla"');
+    expect(PAGINA).not.toContain('title: "Teste grátis com a Ayla · Kolo Família"');
+  });
+
+  it("distingue falha de configuração antes de afirmar que houve envio", () => {
+    expect(CLIENTE).toContain("configuracao_insegura");
+    expect(CLIENTE).toContain("Nenhum código foi enviado");
+  });
+
   it("tem começo, meio e fim satisfeito sempre acessível", () => {
     expect(CLIENTE).toContain("Só o contexto que muda a ajuda");
     expect(CLIENTE).toContain("Sua conversa com a Ayla");
