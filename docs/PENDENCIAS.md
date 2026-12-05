@@ -11883,6 +11883,13 @@ foram restabelecidas sem aula de neurociência. **Estado operacional:** mudança
 local/Preview, sem deploy de produção e sem alteração do WhatsApp. Falta prova
 com modelo real, screenshots e aceite humano; não subir para produção.
 
+**05/12/2026 — candidata isolada publicada em Preview:** o commit
+`82fbe7ca` recebeu Vercel `success` no ambiente `Preview`, deployment
+`8JTCxutFeDsgusw2Tgm49ris1K2i`. A URL está protegida pelo login da Vercel;
+portanto a conversa com modelo real, os screenshots e o checklist humano
+continuam bloqueados até uma sessão autorizada abrir o Preview. Não houve OTP,
+WhatsApp, dado de família, deploy de produção ou alteração em `main`.
+
 **02/12/2026 — prova operacional da publicação:** o commit funcional
 `5fdc7413` foi integrado a `main`; o status da Vercel concluiu com sucesso e o
 health serviu o mesmo SHA em `production`, com banco saudável. A regressão
@@ -12210,6 +12217,11 @@ STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-0
   cérebro da criança continua permitida de forma breve e sustentada pela
   skill. Sem deploy de produção e sem mudança no WhatsApp; falta conversa real
   em Preview, evidência visual e aceite humano.
+- **05/12/2026, Preview da candidata disponível:** o mesmo commit
+  `82fbe7ca` recebeu Vercel `success` no ambiente `Preview`, deployment
+  `8JTCxutFeDsgusw2Tgm49ris1K2i`. A proteção de login impede a prova humana e
+  com modelo real sem sessão autorizada. Produção, `main` e WhatsApp ficaram
+  intocados; a ficha permanece aberta.
 - **Critério de conclusão:** evidência autenticada de skill e perfil corretos,
   resposta no formato aprovado, checagem sem repetição, handoff sem sumir e
   incorporação proativa de fato confirmado sem gravar hipótese da Ayla.

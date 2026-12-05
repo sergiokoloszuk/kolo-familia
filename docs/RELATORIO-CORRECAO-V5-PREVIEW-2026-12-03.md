@@ -61,3 +61,11 @@ Até os gates 2–5 passarem, o veredito de entrega é **NÃO CONCLUÍDO. NÃO S
   testes de cobrança/Stripe e a divergência preexistente do WhatsApp Oficial x
   Legacy (PEND-267); a execução deixou de progredir e foi interrompida. Os
   testes focais desta mudança permaneceram verdes.
+- Preview Vercel do commit `82fbe7ca`: **PASSOU**. Deployment
+  `8JTCxutFeDsgusw2Tgm49ris1K2i`, ambiente `Preview`, disponível em
+  `https://kolo-familia-5oeawfl6z-kolo-familia.vercel.app`.
+- prova com modelo real: **BLOQUEADA** pela proteção de login da Vercel. A rota
+  pública do deployment devolve a tela `Login – Vercel`; é necessário abrir o
+  Preview numa sessão autorizada antes de executar os cinco temas, a Demo e o
+  checklist humano. Nenhum OTP, WhatsApp ou dado real foi usado para contornar
+  a proteção.
