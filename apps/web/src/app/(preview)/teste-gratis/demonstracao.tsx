@@ -72,7 +72,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
   const [agora, setAgora] = useState(0);
   const [historico, setHistorico] = useState<Mensagem[]>([]);
   const [sugestoes, setSugestoes] = useState<string[]>([]);
-  const [tipoTurno, setTipoTurno] = useState<TipoTurnoDemo>("outra");
+  const [tipoTurno, setTipoTurno] = useState<TipoTurnoDemo>("orientacao");
   const campoResposta = useRef<HTMLTextAreaElement>(null);
   const [texto, setTexto] = useState("");
   const [ocupado, setOcupado] = useState(false);
@@ -98,6 +98,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
   const [avaliacaoRotina, setAvaliacaoRotina] = useState("");
   const [avaliacaoUtilidade, setAvaliacaoUtilidade] = useState("");
   const [linkCopiado, setLinkCopiado] = useState(false);
+  const [mostrarConviteResumo, setMostrarConviteResumo] = useState(false);
   const trava = useRef(false);
   const finalDaConversa = useRef<HTMLDivElement>(null);
   useEffect(() => { const id = window.setInterval(() => setAgora(Date.now()), 1000); return () => window.clearInterval(id); }, []);
@@ -248,7 +249,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
       guardarSessao(token, novoContexto);
       setHistorico([{ papel: "pessoa", texto: atual }, { papel: "ayla", texto: r.resposta }]);
       setSugestoes(r.sugestoes ?? []);
-      setTipoTurno(r.tipoTurno ?? "outra");
+      setTipoTurno(r.tipoTurno ?? "orientacao");
       const t = Date.now();
       setAgora(t);
       setExpiraEm(t + (r.segundosRestantes ?? 0) * 1000);
@@ -262,6 +263,15 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
     if (enviarResumo) window.sessionStorage.removeItem(SESSAO_KEY);
     setFim(r);
     setEtapa("resumo");
+  }
+
+  function pedirResumo() {
+    registrarAcao("encerramento_aberto");
+    if (tipoTurno !== "investigacao" && tipoTurno !== "seguranca" && sugestoes.length > 0) {
+      setMostrarConviteResumo(true);
+      return;
+    }
+    setEtapa("encerramento");
   }
 
   function registrarAcao(evento: "contexto_concluido" | "avaliacao_compreensao_positiva" | "avaliacao_compreensao_ajuste" | "avaliacao_rotina_positiva" | "avaliacao_rotina_ajuste" | "avaliacao_utilidade_alta" | "avaliacao_utilidade_media" | "avaliacao_utilidade_baixa" | "encerramento_aberto" | "link_copiado" | "indicacao_aberta" | "assinatura_aberta") {
@@ -290,7 +300,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
       if (!r.resposta) { setErro("A resposta chegou vazia. Sua mensagem não foi apagada."); return; }
       setHistorico(h => [...h, { papel: "pessoa", texto: mensagem }, { papel: "ayla", texto: r.resposta! }]);
       setSugestoes(r.sugestoes ?? []);
-      setTipoTurno(r.tipoTurno ?? "outra");
+      setTipoTurno(r.tipoTurno ?? "orientacao");
       if (r.aviso) setAviso(r.aviso);
       setTexto(""); const t = Date.now(); setAgora(t); setExpiraEm(t + (r.segundosRestantes ?? 0) * 1000);
       if (r.estado && r.estado !== "ativa") setEtapa("encerramento");
@@ -418,13 +428,19 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
             <button type="button" className="min-h-11 rounded-full border border-amber-300 bg-white px-4 py-2 text-sm" onClick={() => { setAvaliacaoRotina("nao_sei"); registrarAcao("avaliacao_rotina_ajuste"); enviarTexto("Ainda não sei como encaixar isso na nossa rotina."); }}>Não sei como encaixar</button>
           </div></div>}
           {segundos > 0 ? <form onSubmit={enviar} className="space-y-3">
-            {!texto && sugestoes.length > 0 && (tipoTurno === "investigacao" || Boolean(avaliacaoCompreensao)) && <div className="space-y-2 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-4"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#745B00]">{tipoTurno === "investigacao" ? "Você pode responder por aqui" : "O que você quer aprofundar?"}</p><p className="text-sm text-[#6A5500]">Toque em uma opção ou escreva do seu jeito.</p><div role="group" aria-label="Sugestões de resposta" className="flex flex-wrap gap-2">
+            {!texto && sugestoes.length > 0 && (tipoTurno === "investigacao" || Boolean(avaliacaoCompreensao)) && <div className="space-y-2 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-4"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#745B00]">{tipoTurno === "investigacao" ? "Você pode responder por aqui" : tipoTurno === "crencas" ? "Isso faz sentido para você?" : "O que você quer aprofundar?"}</p><p className="text-sm text-[#6A5500]">Toque em uma opção ou escreva do seu jeito.</p><div role="group" aria-label="Sugestões de resposta" className="flex flex-wrap gap-2">
               {sugestoes.map(opcao => <button key={opcao} type="button" disabled={ocupado} className="min-h-11 rounded-full border border-amber-300 bg-white px-4 text-sm font-medium text-[#4F3D00]" onClick={() => enviarTexto(opcao)}>{opcao}</button>)}
             </div></div>}
             <label className="block space-y-2"><span>Prefere responder com suas palavras?</span><textarea ref={campoResposta} disabled={ocupado} className={CAMPO} rows={3} maxLength={1500} required value={texto} onChange={e => setTexto(e.target.value)} placeholder="Escreva sua resposta para a Ayla." /></label><button className={`${BOTAO} w-full`} disabled={ocupado || !texto.trim()}>Enviar para a Ayla</button></form> : <p>Os 20 minutos terminaram. Você pode abrir o resumo abaixo.</p>}
           <div className="sticky bottom-2 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-3 shadow-sm">
-            <button className="min-h-11 w-full rounded-xl bg-[#F4B400] px-4 py-3 font-semibold text-[#342900] disabled:opacity-50" disabled={ocupado} onClick={() => { registrarAcao("encerramento_aberto"); setEtapa("encerramento"); }}>Já me ajudou · quero meu resumo</button>
-            <p className="mt-2 text-center text-xs text-[#6A5500]">Você pode encerrar satisfeita a qualquer momento.</p>
+            {mostrarConviteResumo ? <div className="space-y-3">
+              <div><p className="font-semibold text-[#4F3D00]">Antes do resumo, quer abrir mais uma porta?</p><p className="mt-1 text-sm text-[#6A5500]">Você pode aprofundar o que mais ajudaria agora — ou seguir para o resumo sem perder nada do que já construíram.</p></div>
+              <div className="flex flex-wrap gap-2">{sugestoes.map((opcao) => <button key={opcao} type="button" className="min-h-11 rounded-full border border-amber-300 bg-white px-4 py-2 text-sm font-medium text-[#4F3D00]" onClick={() => { setMostrarConviteResumo(false); enviarTexto(opcao); }}>{opcao}</button>)}</div>
+              <button type="button" className="min-h-11 w-full rounded-xl bg-[#F4B400] px-4 py-3 font-semibold text-[#342900]" onClick={() => setEtapa("encerramento")}>Estou satisfeita · ir para o resumo</button>
+            </div> : <>
+              <button className="min-h-11 w-full rounded-xl bg-[#F4B400] px-4 py-3 font-semibold text-[#342900] disabled:opacity-50" disabled={ocupado} onClick={pedirResumo}>Já me ajudou · quero meu resumo</button>
+              <p className="mt-2 text-center text-xs text-[#6A5500]">Você pode encerrar satisfeita a qualquer momento.</p>
+            </>}
           </div>
           <p className="text-xs text-gray-600">Nesta demonstração, responda por texto. O envio de áudio não está disponível aqui.</p>
         </div>}
@@ -449,6 +465,15 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
                 ["nao_agora", "Não agora", "avaliacao_utilidade_baixa"],
               ].map(([valor, rotulo, evento]) => <button key={valor} type="button" aria-pressed={avaliacaoUtilidade === valor} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${avaliacaoUtilidade === valor ? "border-[#F4B400] bg-[#F4B400] font-semibold text-[#342900]" : "border-amber-300 bg-white text-[#4F3D00]"}`} onClick={() => { setAvaliacaoUtilidade(valor); registrarAcao(evento as "avaliacao_utilidade_alta" | "avaliacao_utilidade_media" | "avaliacao_utilidade_baixa"); }}>{rotulo}</button>)}
             </div>
+          </div>
+          <div className="rounded-2xl border border-purple-200 bg-purple-50 p-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#6B298A]">Como a Kolo continua com você</p>
+            <h3 className="mt-2 font-semibold text-gray-900">A conversa não precisa terminar nesta descoberta.</h3>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-gray-700">
+              <li>A Ayla passa a considerar o Perfil e o que vocês descobrem ao longo do tempo.</li>
+              <li>Você pode aprofundar cada tema com orientações, frases, brincadeiras e planos para a rotina.</li>
+              <li>As conquistas e os ajustes ficam conectados, para a próxima conversa não começar do zero.</li>
+            </ul>
           </div>
           <button className={`${BOTAO} w-full bg-[#F4B400] text-[#342900]`} disabled={ocupado || historico.length === 0} onClick={() => void executar(() => finalizar(false))}>{ocupado ? "Preparando seu resumo…" : "Ver meu resumo"}</button>
           {segundos > 0 && <button className="min-h-11 w-full rounded-xl border border-purple-200 px-4 py-3" disabled={ocupado} onClick={() => setEtapa("conversa")}>Quero continuar conversando</button>}
