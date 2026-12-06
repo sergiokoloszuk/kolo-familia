@@ -11934,6 +11934,30 @@ arquitetural anterior da PEND-267. TypeScript e lint focal passaram. O build
 local não é prova: parou no carregador compartilhado de fontes do Next; o
 deploy Vercel e os healths do SHA exato são a prova operacional deste bloco.
 
+**06/12/2026 — resumo único e fechamento comercial sob pedido publicados
+(rodada B, assunto 3; PASSOU COM RESSALVAS):** a investigação encontrou sete
+causas combinadas. O modelo gerava um resumo para a tela e outro no envio; a
+resposta do segundo substituía silenciosamente a primeira no estado do
+cliente; o WhatsApp acrescentava saudação, convite e link; o prompt já pedia
+um fecho comercial; preço e indicação eram componentes incondicionais; testes
+e especificação prendiam esse desenho; e não havia prova de integridade para
+reutilizar com segurança o texto visto. Agora o resumo é gerado uma vez e
+assinado por HMAC, vinculado à sessão. O servidor recusa texto ausente ou
+alterado e envia byte a byte o mesmo resumo, sem chamar o modelo novamente e
+sem anexar venda. A tela não mostra preço nem indicação por padrão; ambos só
+aparecem depois de `Ver próximos passos`. O commit
+`1ce9320465abace0ba9c66b9e2dcc3a99bfd6ecb` foi servido pelos dois healths em
+`main`, `production`, com banco saudável. O bundle público da landing contém
+`resumoAssinatura` e `Enviar este mesmo resumo no WhatsApp`, e não contém o
+texto antigo `Enviar este resumo + link da Kolo`. A prova focal aprovou 58
+testes; TypeScript e lint passaram; a suíte global aprovou 5.065 testes,
+ignorou sete e manteve só a falha anterior da PEND-267. O build compilou e
+concluiu TypeScript; o pré-render local parou apenas porque este worktree não
+tem as variáveis do Supabase. **Ressalva:** não houve disparo real de WhatsApp:
+a landing não tinha sessão retomável e OTP não pode ser capturado pelo agente.
+Falta uma pessoa de QA confirmar que a mensagem recebida é idêntica à tela;
+até essa prova, o assunto não recebe baixa operacional completa.
+
 **06/12/2026 — piso clínico indevido e fechamento em urgência corrigidos em
 produção:** a investigação encontrou seis causas no fluxo completo: a
 fronteira descartava a primeira resposta sem tentar reformular; o piso fixo
