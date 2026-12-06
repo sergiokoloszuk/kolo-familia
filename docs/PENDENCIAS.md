@@ -12108,6 +12108,19 @@ mas não prova entrega real do código, conversa ponta a ponta, retomada em 24
 horas, envio opcional do resumo nem a trava da segunda tentativa. A pendência
 permanece **PARCIAL** até o teste humano com número de QA e os demais blocos.
 
+**05/12/2026 — correção da chave opaca publicada:** o primeiro pedido humano
+chegou a `configuracao_insegura` porque a variável de produção existia como
+segredo opaco longo, enquanto o servidor aceitava somente 32 bytes já
+codificados em base64url. O commit
+`bfdb75283c97268f30cba3ad1f7ddcc30e716024` preserva o formato preferencial e,
+para segredos opacos com ao menos 32 bytes, deriva a chave fixa com SHA-256 e
+separação de domínio; ausência e segredo curto continuam falhando fechados.
+Prova: **42 testes dirigidos**, lint focal e TypeScript passaram; o build local
+compilou e concluiu TypeScript antes de parar em configuração externa não
+relacionada, e o deploy Vercel do SHA recebeu status **success**. Nenhum pedido
+de código foi disparado na validação automática. A entrega real pela Z-API
+continua aguardando novo teste humano com número de QA.
+
 **Critério:** demonstração completa com número de QA, segunda tentativa
 bloqueada, Admin livre, resumo recebido, e passagem para cadastro sem teste.
 
