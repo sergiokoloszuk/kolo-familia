@@ -164,7 +164,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-115](#pend-115) | A Ayla não sabe o preço — e o caminho novo perdeu o bloco que respondia | P0 | PUBLICADA · AGUARDANDO VALIDAÇÃO EM CONVERSA REAL |
 | [PEND-117](#pend-117) | Stack Supabase: CPU anormal e seis serviços ausentes | P1 ALTA | MEDIDA — CAUSA DESCONHECIDA |
 | [PEND-118](#pend-118) | DUNNING_DELETE_ENABLED não existe — a exclusão prometida não executa | P1 ALTA | CORREÇÃO LOCAL PREPARADA · NÃO PUBLICADA · NÃO ATIVADA |
-| [PEND-119](#pend-119) | Aplicar migração é manual, e o PostgREST não recarrega o schema sozinho | P1 | PROVADA — NÃO CORRIGIDA |
+| [PEND-119](#pend-119) | Aplicar migração é manual, e o PostgREST não recarrega o schema sozinho | P1 | PROVADA — PARCIAL |
 | [PEND-120](#pend-120) | .env.local de desenvolvimento aponta para preços que não valem mais | P3 | ABERTA |
 | [PEND-121](#pend-121) | Migração 0076 espera o branch do Plano Kolo | P2 | AGUARDANDO BRANCH |
 | [PEND-122](#pend-122) | Termos e Privacidade não descrevem a política real de cancelamento e retenção | P1 | REDAÇÃO E FLUXOS PREPARADOS LOCALMENTE · VALIDAÇÃO JURÍDICA/PRODUÇÃO PENDENTE |
@@ -6614,7 +6614,7 @@ STATUS: **CORREÇÃO LOCAL PREPARADA · NÃO PUBLICADA · NÃO ATIVADA** · Aber
 ### PEND-119
 **Aplicar migração é manual, e o PostgREST não recarrega o schema sozinho**
 Bloco: **H · Governança** · Prioridade: **P1**
-STATUS: **PROVADA — NÃO CORRIGIDA** · Aberta em: 2026-08-20
+STATUS: **PROVADA — PARCIAL** · Aberta em: 2026-08-20
 
 > Duas dores que pareciam uma. A segunda só apareceu porque a primeira já
 > tinha sido paga.
@@ -6637,6 +6637,15 @@ STATUS: **PROVADA — NÃO CORRIGIDA** · Aberta em: 2026-08-20
 - **RESOLVIDO NAQUELA OCASIÃO** com `notify pgrst, 'reload schema';` — mas
   **manualmente**. O event trigger que deveria disparar a recarga sozinho não
   está funcionando neste ambiente, ou não existe.
+- **05/12/2026 — RECORRÊNCIA PROVADA NA DEMO:** a migração 0103 existia no
+  Postgres e a leitura das colunas novas funcionava, mas o pedido de código
+  parava antes da Z-API ao tentar criar a linha v2. Os logs mostraram o reset
+  de QA concluído e, logo depois, `demo_pedido_erro`, sem qualquer
+  `demo_codigo_envio_falhou`. A recarga manual com
+  `notify pgrst, 'reload schema';` respondeu **Success** no banco de produção.
+  A 0103 passou a terminar com o mesmo `notify`, evitando o cache antigo em
+  novos ambientes; ainda falta provar o gatilho automático geral ou adotar um
+  executor de migrações que sempre aplique essa etapa.
 - **POR QUE VAI REPETIR:** vale para **qualquer** migração futura que adicione
   coluna que o app escreva. O sintoma é traiçoeiro — o app segue de pé, a
   leitura funciona, e só a escrita falha, em silêncio se ninguém tiver
@@ -12120,6 +12129,18 @@ compilou e concluiu TypeScript antes de parar em configuração externa não
 relacionada, e o deploy Vercel do SHA recebeu status **success**. Nenhum pedido
 de código foi disparado na validação automática. A entrega real pela Z-API
 continua aguardando novo teste humano com número de QA.
+
+**05/12/2026 — segunda causa operacional isolada:** depois da correção da
+chave, dois pedidos humanos chegaram ao banco, reconheceram corretamente o
+número de QA e um deles removeu a demonstração anterior. Ambos falharam antes
+de chamar a Z-API. A causa é compatível com a recorrência já provada na
+PEND-119: cache do PostgREST anterior às colunas da 0103. A recarga manual do
+schema foi executada com sucesso em produção; a migração agora inclui o
+`notify` ao final. A instrumentação candidata também passa a registrar a etapa
+do banco e `code/message` seguros, sem `details`, telefone, e-mail ou conteúdo.
+Prova local: **31 testes dirigidos**, TypeScript, lint focal e
+`git diff --check` passaram. A entrega do código ainda exige novo teste humano;
+portanto a frente permanece **PARCIAL**.
 
 **Critério:** demonstração completa com número de QA, segunda tentativa
 bloqueada, Admin livre, resumo recebido, e passagem para cadastro sem teste.

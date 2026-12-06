@@ -111,3 +111,8 @@ on conflict (id) do update set
   public = false,
   file_size_limit = excluded.file_size_limit,
   allowed_mime_types = excluded.allowed_mime_types;
+
+-- Este ambiente não recarrega de forma confiável o cache do PostgREST após
+-- DDL (PEND-119). Sem o notify, as colunas existem no Postgres, mas escritas
+-- pela API podem falhar com PGRST204 até uma intervenção manual.
+notify pgrst, 'reload schema';

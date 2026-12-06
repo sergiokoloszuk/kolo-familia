@@ -124,6 +124,21 @@ async function registrar(kind: string, severity: "info" | "warn" | "error", mess
   await logEvent({ kind, severity, persistir: true, message, payload });
 }
 
+function erroSeguroParaLog(erro: unknown): Record<string, string> {
+  if (erro instanceof Error) {
+    return { tipo: erro.name, mensagem: erro.message.slice(0, 300) };
+  }
+  if (erro && typeof erro === "object") {
+    const e = erro as Record<string, unknown>;
+    const seguro: Record<string, string> = { tipo: "erro_externo" };
+    // `details` pode conter valores do registro rejeitado. Não entra no log.
+    if (typeof e.code === "string") seguro.codigo = e.code.slice(0, 40);
+    if (typeof e.message === "string") seguro.mensagem = e.message.slice(0, 300);
+    return seguro;
+  }
+  return { tipo: typeof erro };
+}
+
 // ─── 1. pedir o código ──────────────────────────────────────────────────
 
 export type ResultadoPedido =
@@ -171,6 +186,7 @@ export async function pedirCodigo(
   const chaveLegada = chaveDoTelefone(telefoneE164);
   const chavesAceitas = [chave, chaveLegada];
   const { admin } = deps;
+  let etapaBanco = "consultar_consumo";
 
   try {
     const { data: usada, error: erroUsada } = await admin
@@ -185,6 +201,7 @@ export async function pedirCodigo(
       if (!deps.qaIlimitado?.(telefoneE164)) return { ok: false, motivo: "ja_usou" };
       // Eventos não têm FK para a demo. Removê-los primeiro impede que uma
       // sessão de QA apagada reapareça no funil sem um id classificável.
+      etapaBanco = "limpar_eventos_qa";
       const { error: erroEventos } = await admin
         .from("eventos_app")
         .delete()
@@ -193,6 +210,7 @@ export async function pedirCodigo(
       // O novo pedido é o reset explícito do QA. A FK das mensagens usa
       // `on delete cascade`, então não sobra conversa órfã. As escritas
       // críticas são conferidas antes de qualquer novo código ser enviado.
+      etapaBanco = "remover_demo_qa";
       const { data: removidas, error: erroRemocao } = await admin
         .from(TABELA)
         .delete()
@@ -207,6 +225,7 @@ export async function pedirCodigo(
       });
     }
 
+    etapaBanco = "contar_pedidos";
     const { count, error: erroCount } = await admin
       .from(TABELA)
       .select("id", { count: "exact", head: true })
@@ -217,6 +236,7 @@ export async function pedirCodigo(
       return { ok: false, motivo: "limite_global" };
     }
 
+    etapaBanco = "consultar_pendente";
     const { data: pendente, error: erroPendente } = await admin
       .from(TABELA)
       .select(COLUNAS)
@@ -258,6 +278,7 @@ export async function pedirCodigo(
         return { ok: false, motivo: "cooldown", segundosRestantes: Math.ceil(COOLDOWN_REENVIO_SEG - desde) };
       }
       if (linha.reenvios >= MAX_REENVIOS) return { ok: false, motivo: "max_reenvios" };
+      etapaBanco = "atualizar_pendente";
       const { data: upd, error } = await admin
         .from(TABELA)
         .update({ ...comum, reenvios: linha.reenvios + 1 })
@@ -268,6 +289,7 @@ export async function pedirCodigo(
       if (!Array.isArray(upd) || upd.length === 0) return { ok: false, motivo: "ja_usou" };
       demoId = linha.id;
     } else {
+      etapaBanco = "criar_pendente";
       const { data: ins, error } = await admin
         .from(TABELA)
         .insert({
@@ -294,7 +316,7 @@ export async function pedirCodigo(
     } catch (e) {
       await registrar("demo_codigo_envio_falhou", "error", "código da demonstração não saiu pela Z-API", {
         demo_id: demoId,
-        erro: e instanceof Error ? e.message : "erro",
+        ...erroSeguroParaLog(e),
       });
       return { ok: false, motivo: "envio_falhou" };
     }
@@ -302,7 +324,8 @@ export async function pedirCodigo(
     return { ok: true, demoId };
   } catch (e) {
     await registrar("demo_pedido_erro", "error", "falha ao pedir código da demonstração", {
-      erro: e instanceof Error ? e.message : "erro",
+      etapa: etapaBanco,
+      ...erroSeguroParaLog(e),
     });
     return { ok: false, motivo: "erro" };
   }

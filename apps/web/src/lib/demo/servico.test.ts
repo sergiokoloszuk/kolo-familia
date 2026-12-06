@@ -288,6 +288,9 @@ describe("2. confirmar e o 1 por número", () => {
     expect(envios).toHaveLength(0);
     expect(db.linhas("demonstracoes_ayla")).toHaveLength(1);
     expect(db.linhas("eventos_app")).toHaveLength(1);
+    expect(logs.find((item) => item.kind === "demo_pedido_erro")?.payload).toMatchObject({
+      etapa: "limpar_eventos_qa",
+    });
   });
 
   it("QA ilimitado não envia outro código se a remoção anterior falhar", async () => {
