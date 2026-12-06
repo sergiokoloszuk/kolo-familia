@@ -44,7 +44,14 @@ let prompts: EntradaConversacional[];
 let agora: number;
 const SEGREDO_RESUMO = Buffer.alloc(32, 11).toString("base64url");
 
-function deps(extra: Partial<{ falharEnvio: boolean; falharModelo: boolean }> = {}) {
+function deps(extra: Partial<{
+  falharEnvio: boolean;
+  falharModelo: boolean;
+  gerar: (entrada: EntradaConversacional) => Promise<{
+    texto: string; provider: "openai"; model: string; tokensIn: number; tokensOut: number;
+    cacheRead: number; cacheWrite: number; ms: number; motivoDeParada: "stop";
+  }>;
+}> = {}) {
   return {
     admin: db.cliente(),
     enviarWhatsApp: async (p: Envio) => {
@@ -54,6 +61,7 @@ function deps(extra: Partial<{ falharEnvio: boolean; falharModelo: boolean }> = 
     gerar: async (e: EntradaConversacional) => {
       prompts.push(e);
       if (extra.falharModelo) throw new Error("modelo fora");
+      if (extra.gerar) return extra.gerar(e);
       const resumo = e.system.includes("RESUMO");
       return {
         texto: resumo ? "• Vocês falaram da hora de dormir." : `Resposta ${prompts.length}`,
@@ -501,6 +509,46 @@ describe("4. encerrar e o resumo", () => {
     expect(db.linhas("demonstracoes_ayla")[0].resumo_enviado_em).toBeTruthy();
     // Encerrada: não conversa mais.
     expect(await conversar(deps(), { token, texto: "e agora?" })).toEqual({ ok: false, motivo: "encerrada" });
+  });
+
+  it("regenera resumo com absolvição automática antes de exibir ou enviar", async () => {
+    const { token } = await demoConfirmada();
+    await conversar(deps(), { token, texto: "Acho que estraguei o sono dela" });
+    let resumos = 0;
+    const gerar = async (entrada: EntradaConversacional) => {
+      const resumo = entrada.system.includes("RESUMO");
+      if (resumo) resumos += 1;
+      return {
+        texto: resumo && resumos === 1
+          ? "Você não está criando um vício de colo. ****"
+          : resumo
+            ? "**O que ficou**\n\n- O colo ajuda a atravessar o momento; vocês vão observar o que muda ao ajustar a passagem para o sono."
+            : "Resposta da conversa.",
+        provider: "openai" as const,
+        model: "m",
+        tokensIn: 1,
+        tokensOut: 1,
+        cacheRead: 0,
+        cacheWrite: 0,
+        ms: 1,
+        motivoDeParada: "stop" as const,
+      };
+    };
+    const previa = await encerrar(deps({ gerar }), {
+      token,
+      linkCadastro: "https://x",
+      enviarResumo: false,
+    });
+    expect(previa).toMatchObject({ ok: true, resumoEnviado: false });
+    if (!previa.ok) throw new Error("prévia inválida");
+    expect(resumos).toBe(2);
+    expect(previa.resumo).toContain("**O que ficou**");
+    expect(previa.resumo).not.toMatch(/vício de colo|\*{4}/iu);
+    expect(logs.some((item) => item.kind === "demo_resumo_reformulado"
+      && typeof item.payload === "object"
+      && item.payload !== null
+      && Array.isArray((item.payload as { problemas?: unknown }).problemas)
+      && (item.payload as { problemas: string[] }).problemas.includes("absolvicao_automatica"))).toBe(true);
   });
 
   it("sem nenhuma mensagem da pessoa, não manda resumo", async () => {

@@ -141,6 +141,16 @@ describe("jornada pública da Demo", () => {
     expect(CANDIDATA).toContain("portasDepoisDoTurnoDemo");
   });
 
+  it("audita desvios editoriais e deixa avaliação e cabimento para a interface", () => {
+    expect(CANDIDATA).toContain("problemasQualidadeRespostaDemo(turno)");
+    expect(CANDIDATA).toContain("instrucaoReformularQualidadeDemo");
+    expect(CANDIDATA).toContain("normalizarMarcacaoDemo");
+    expect(REGRAS).toContain("A interface verifica se a compreensão se parece com o cotidiano");
+    expect(REGRAS).toContain("A Demo recebe somente TEXTO");
+    expect(REGRAS).toContain("não por absolvição automática");
+    expect(REGRAS).not.toContain("Depois da orientação, perguntar o quanto ajudou");
+  });
+
   it("preserva o que funcionava no app anterior sem transformar diagnóstico em certeza", () => {
     expect(REGRAS).toContain("CONTRATO_ORIENTACAO_KOLO");
     expect(CONTRATO).toContain("o mecanismo por trás da cena");

@@ -38,6 +38,11 @@ import {
   portasDepoisDoTurnoDemo,
   problemasBrincadeiraDemo,
 } from "./brincadeira";
+import {
+  instrucaoReformularQualidadeDemo,
+  normalizarMarcacaoDemo,
+  problemasQualidadeRespostaDemo,
+} from "./qualidade-resposta";
 
 /**
  * A voz da demonstração pública — a mesma montagem que a responsável aprovou
@@ -191,10 +196,40 @@ export async function responderDemoPublica(p: {
       usarRespostaSeguraDoPadrao = true;
     }
   }
+  const problemasQualidade = usarRespostaSeguraDoPadrao || fronteira
+    ? []
+    : problemasQualidadeRespostaDemo(turno);
+  if (problemasQualidade.length) {
+    etapaGeracao = `reformular_qualidade_${problemasQualidade.join("+")}`;
+    pacote = await gerarCandidataWeb({
+      ...payload,
+      maxTokens: pedidoQueroTudoV5(p.texto) ? 6000 : 1200,
+      system: [
+        contexto.system,
+        instrucaoReformularQualidadeDemo(problemasQualidade),
+        problemasFormato.length ? instrucaoReformularFormatoDemo(problemasFormato) : "",
+        pediuBrincadeira
+          ? instrucaoBrincadeiraDemo({ anterior: brincadeiraAnterior, temAtividadeRecuperada })
+          : "",
+      ].filter(Boolean).join("\n\n"),
+    }, contexto, registrarTentativa);
+    turno = lerTurnoDemo(pacote.resultado.texto);
+    fronteira = fronteiraAtravessada(turno.resposta, null);
+    if (casoPadraoAcompanhado && (Boolean(fronteira)
+      || deveReformularEncaminhamentoDemo(p.historico, p.texto, turno.resposta))) {
+      usarRespostaSeguraDoPadrao = true;
+    }
+  }
   if (pediuBrincadeira && temAtividadeRecuperada && !usarRespostaSeguraDoPadrao && !fronteira) {
     const problemasFinais = problemasBrincadeiraDemo(turno.resposta, brincadeiraAnterior);
     if (problemasFinais.length) {
       throw new Error(`A brincadeira precisa ser reformulada: ${problemasFinais.join(",")}`);
+    }
+  }
+  if (!usarRespostaSeguraDoPadrao && !fronteira) {
+    const problemasFinais = problemasQualidadeRespostaDemo(turno);
+    if (problemasFinais.length) {
+      throw new Error(`A resposta ainda contém desvio editorial: ${problemasFinais.join(",")}`);
     }
   }
   if (!usarRespostaSeguraDoPadrao && !validateAntiCopy(turno.resposta, bps).ok) {
@@ -206,7 +241,7 @@ export async function responderDemoPublica(p: {
     ? respostaSeguraPadraoAcompanhado()
     : fronteira
       ? fronteira.fronteira.piso({ nomeCuidador: p.nome, nomeMembro: null, canal: "web" })
-      : arejarRespostaDemo(turno.resposta);
+      : arejarRespostaDemo(normalizarMarcacaoDemo(turno.resposta));
   const tipoTurno = usarRespostaSeguraDoPadrao
     ? "orientacao"
     : tipoConversacionalDemo(turno.tipoTurno, Boolean(fronteira));

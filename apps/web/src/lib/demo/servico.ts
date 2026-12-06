@@ -37,6 +37,11 @@ import {
   type EstadoSessao,
   whatsappParaE164,
 } from "./regras";
+import {
+  instrucaoReformularResumoDemo,
+  normalizarMarcacaoDemo,
+  problemasQualidadeResumoDemo,
+} from "./qualidade-resposta";
 
 /**
  * DEMONSTRAÇÃO DA AYLA — o que grava, envia e conversa (PEND-259).
@@ -738,17 +743,30 @@ export async function encerrar(
       const transcricao = mensagens
         .map((m) => `${m.papel === "pessoa" ? linha.nome : "Ayla"}: ${m.texto}`)
         .join("\n\n");
-      const saida = await deps.gerar({
-        provider: PROVIDER,
-        model: MODELO_CONVERSA[PROVIDER],
-        system: SYSTEM_RESUMO,
-        messages: [{ role: "user", content: `<conversa>\n${transcricao}\n</conversa>` }],
-        maxTokens: 1500,
-        esforcoRaciocinio: "low",
-      });
-      const resumo = (saida.texto ?? "").trim();
-      if (!resumo) throw new Error("resumo vazio");
-      return resumo;
+      let problemas: ReturnType<typeof problemasQualidadeResumoDemo> = [];
+      let resumo = "";
+      for (let tentativa = 0; tentativa < 2; tentativa++) {
+        const saida = await deps.gerar({
+          provider: PROVIDER,
+          model: MODELO_CONVERSA[PROVIDER],
+          system: tentativa === 0
+            ? SYSTEM_RESUMO
+            : `${SYSTEM_RESUMO}\n\n${instrucaoReformularResumoDemo(problemas)}`,
+          messages: [{ role: "user", content: `<conversa>\n${transcricao}\n</conversa>` }],
+          maxTokens: 1500,
+          esforcoRaciocinio: "low",
+        });
+        resumo = normalizarMarcacaoDemo((saida.texto ?? "").trim());
+        if (!resumo) throw new Error("resumo vazio");
+        problemas = problemasQualidadeResumoDemo(resumo);
+        if (problemas.length === 0) return resumo;
+        await registrar("demo_resumo_reformulado", "info", "resumo rejeitado pela auditoria editorial", {
+          demo_id: linha.id,
+          problemas,
+          tentativa: tentativa + 1,
+        });
+      }
+      throw new Error(`resumo com desvio editorial: ${problemas.join(",")}`);
     };
 
     // Primeiro a pessoa vê o resumo na tela; só depois escolhe se quer enviar.
