@@ -11,6 +11,12 @@ import { formatoTurnoDemo, lerTurnoDemo, tipoConversacionalDemo, type TipoTurnoD
 import { montarSystemDemonstracaoQA } from "./regras";
 import { respostaAntesDoModeloDemo } from "./seguranca";
 import {
+  deveReformularEncaminhamentoDemo,
+  instrucaoReformularEncaminhamentoDemo,
+  padraoDeImpactoJaAcompanhadoSemSinalNovo,
+  respostaSeguraPadraoAcompanhado,
+} from "./encaminhamento";
+import {
   OPCOES_PRIMEIRA_ORIENTACAO_V5,
   OPCOES_VALIDACAO_CRENCAS_V5,
   pedidoQueroTudoV5,
@@ -58,6 +64,7 @@ export async function responderDemoPublica(p: {
   const antesDoModelo = respostaAntesDoModeloDemo(p.historico, p.texto);
   if (antesDoModelo) return antesDoModelo;
   const falas = [...p.historico.filter(m => m.papel === "pessoa").map(m => m.texto), p.texto];
+  const casoPadraoAcompanhado = padraoDeImpactoJaAcompanhadoSemSinalNovo(p.historico, p.texto);
   const contextoTexto = p.contexto ? textoContextoDemo(p.contexto) : "";
   const relatoParaConsulta = [contextoTexto, ...falas.slice(-10)].filter(Boolean).join("\n");
   const idade = p.contexto?.idade ?? idadeRelatada(falas);
@@ -76,6 +83,9 @@ export async function responderDemoPublica(p: {
         ? `<contexto_informado_nesta_demo>\n${contextoTexto}\n</contexto_informado_nesta_demo>\nEste retrato atual é dado relatado pelo responsável e prevalece sobre inferências ou menções antigas. Nunca pergunte de novo idade, diagnóstico, comunicação ou compreensão já informados. Só confirme se uma fala posterior trouxer um dado atual realmente incompatível. Use-o sem fingir memória anterior e sem inferir características pelo diagnóstico.`
         : "",
       "<capacidade_demo>O código foi confirmado pelo WhatsApp da pessoa. A pessoa pode encerrar satisfeita a qualquer momento e então escolher se quer receber o resumo nesse WhatsApp. Nunca diga que o resumo foi enviado antes da confirmação do sistema.</capacidade_demo>",
+      casoPadraoAcompanhado
+        ? "<leitura_confirmada_do_turno>O relato atual é um padrão antigo de impacto na cabeça, sem sinal novo agora e já acompanhado por profissional. Aplique encaminhamento_demo: limite sem garantia, direção prática e saúde somente como condição se algo novo aparecer ou o padrão mudar.</leitura_confirmada_do_turno>"
+        : "",
       "Retorne JSON. Use tipo investigacao quando ainda faltar um dado que realmente muda a ajuda e devolva 2 a 3 sugestões curtas. Use orientacao após a primeira ajuda completa e também quando precisar sustentar uma fronteira clínica ou diagnóstica sem abandonar a conversa; use crencas quando a entrega principal for crenças e quero_tudo no pacote completo. Emergência atual é decidida pelo servidor, nunca por este campo. Fora da investigação, devolva sugestoes vazias: a interface apresenta as portas. Não escreva menus, perguntas de utilidade ou convite ao resumo dentro da resposta.",
     ].filter(Boolean).join("\n\n"),
     mensagem: p.texto, historico: p.historico.map(m => ({ papel: m.papel === "pessoa" ? "user" : "assistant", conteudo: m.texto })),
@@ -87,18 +97,21 @@ export async function responderDemoPublica(p: {
   const payload: Parameters<typeof gerarCandidataWeb>[0] = { provider: PROVIDER, model: MODELO_CONVERSA[PROVIDER], system: contexto.system, formatoJson: formatoTurnoDemo,
     messages: [...p.historico.map(m => ({ role: m.papel === "pessoa" ? "user" as const : "assistant" as const, content: m.texto })), { role: "user", content: p.texto }],
     maxTokens: pedidoQueroTudoV5(p.texto) ? 6000 : 2048, cacheSystem: true, esforcoRaciocinio: "low" };
+  let etapaGeracao = "inicial";
   const registrarTentativa: Parameters<typeof gerarCandidataWeb>[2] = async t => {
     const r = t.resultado;
     await logarUsoApi(p.admin, { family_account_id: null, provider: r.provider, model: r.model, feature: "demo_landing_conversa", input_tokens: r.tokensIn, output_tokens: r.tokensOut,
       meta: { canal: "demo", origem: "demo_landing", ambiente: "producao", demonstracao_id: p.demoId, turno: p.turno, chamada_id: chamadaId,
         duracao_ms: r.ms, cache_read: r.cacheRead, referencias: bps.map(b => b.id), erro_na_consulta: erroNaConsulta,
-        fontes: contexto.prova.fontesEnviadas, versao: contexto.prova.versao, script_versao: "voz-formato-v5-20261203", tentativa: t.numero,
+        fontes: contexto.prova.fontesEnviadas, versao: contexto.prova.versao, script_versao: "voz-formato-v5-20261206-b2", tentativa: t.numero,
+        etapa_geracao: etapaGeracao,
         prompt_sha256: t.promptSha256, descartada: t.descartada, motivo: t.motivo } });
   };
   let pacote = await gerarCandidataWeb(payload, contexto, registrarTentativa);
   let turno = lerTurnoDemo(pacote.resultado.texto);
   let fronteira = fronteiraAtravessada(turno.resposta, null);
   if (fronteira) {
+    etapaGeracao = `fronteira_${fronteira.fronteira.nome}`;
     pacote = await gerarCandidataWeb({
       ...payload,
       system: `${contexto.system}\n\n${fronteira.fronteira.instrucao(fronteira.achados)}`,
@@ -106,11 +119,35 @@ export async function responderDemoPublica(p: {
     turno = lerTurnoDemo(pacote.resultado.texto);
     fronteira = fronteiraAtravessada(turno.resposta, null);
   }
-  if (!validateAntiCopy(turno.resposta, bps).ok) throw new Error("A resposta precisa ser reformulada para preservar a fonte.");
+  let usarRespostaSeguraDoPadrao = false;
+  if (casoPadraoAcompanhado && (Boolean(fronteira)
+    || deveReformularEncaminhamentoDemo(p.historico, p.texto, turno.resposta))) {
+    etapaGeracao = "reformular_encaminhamento_automatico";
+    pacote = await gerarCandidataWeb({
+      ...payload,
+      system: `${contexto.system}\n\n${instrucaoReformularEncaminhamentoDemo()}`,
+    }, contexto, registrarTentativa);
+    turno = lerTurnoDemo(pacote.resultado.texto);
+    fronteira = fronteiraAtravessada(turno.resposta, null);
+    usarRespostaSeguraDoPadrao = Boolean(fronteira)
+      || deveReformularEncaminhamentoDemo(p.historico, p.texto, turno.resposta);
+  }
+  if (!usarRespostaSeguraDoPadrao && !validateAntiCopy(turno.resposta, bps).ok) {
+    throw new Error("A resposta precisa ser reformulada para preservar a fonte.");
+  }
   // Fronteira limita o conteúdo, mas não encerra a conversa. Só o detector de
   // urgência atual, antes do modelo, pode devolver o estado terminal.
-  const tipoTurno = tipoConversacionalDemo(turno.tipoTurno, Boolean(fronteira));
-  const sugestoes = fronteira
+  const respostaFinal = usarRespostaSeguraDoPadrao
+    ? respostaSeguraPadraoAcompanhado()
+    : fronteira
+      ? fronteira.fronteira.piso({ nomeCuidador: p.nome, nomeMembro: null, canal: "web" })
+      : turno.resposta;
+  const tipoTurno = usarRespostaSeguraDoPadrao
+    ? "orientacao"
+    : tipoConversacionalDemo(turno.tipoTurno, Boolean(fronteira));
+  const sugestoes = usarRespostaSeguraDoPadrao
+    ? [...OPCOES_PRIMEIRA_ORIENTACAO_V5]
+    : fronteira
     ? []
     : tipoTurno === "investigacao"
       ? turno.sugestoes
@@ -119,7 +156,7 @@ export async function responderDemoPublica(p: {
         : tipoTurno === "orientacao" || tipoTurno === "quero_tudo"
           ? [...OPCOES_PRIMEIRA_ORIENTACAO_V5]
           : [];
-  return { resposta: fronteira ? fronteira.fronteira.piso({ nomeCuidador: p.nome, nomeMembro: null, canal: "web" }) : turno.resposta,
+  return { resposta: respostaFinal,
     sugestoes,
     tipoTurno };
 }
