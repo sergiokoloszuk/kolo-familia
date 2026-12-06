@@ -12492,6 +12492,25 @@ STATUS: **PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE** · Aberta em: 2
 Bloco: **B · Ayla** · Prioridade: **P1**
 STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-01
 
+- **06/12/2026, bancada sintética em produção:** o commit
+  `9b117c6346438d7c4fa0cc24b81558a911623173` criou
+  `/admin/especialistas-teste`, sem conta de família e sem escrita de conversa,
+  Perfil, aprendizado ou integração externa. A rota da família e a bancada
+  agora chamam o mesmo `gerarRespostaTematicaV5`: não há uma cópia do motor no
+  Admin. A prova em produção usou Paula/Lia, ambas fictícias, no especialista
+  de Comunicação. A resposta reenquadrou “ela consegue falar, então não
+  responde porque não quer” antes da técnica, utilizou forma de comunicação,
+  compreensão e interesse do contexto sintético, entregou brincadeira com
+  título/objetivo/regras/falas e exibiu as nove portas v5 em botões. Os dois
+  healths serviram o SHA exato com banco saudável. Prova local: 22/22 testes
+  focais; regressão ampla com 5.107 aprovações, sete ignorados e somente a
+  falha já registrada na PEND-267; TypeScript e lint passaram; build compilou
+  e concluiu TypeScript, parando no pré-render somente porque o worktree não
+  tem as variáveis do Supabase. Isto remove a ressalva técnica do bloco 1 e
+  permite os próximos contrastes sintéticos, mas não substitui a validação
+  humana da experiência pela Karina. **Veredito da bancada: PASSOU COM
+  RESSALVAS.**
+
 - **06/12/2026, unificação v5 iniciada — bloco 1:** a auditoria confirmou que
   Demo e Especialistas compartilhavam o contrato de voz, mas não o portão que
   rejeita e regenera desvios. O portão editorial agora mora em
