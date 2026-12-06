@@ -23,8 +23,16 @@ describe("dados protegidos da Demo", () => {
 
   it("falha fechada sem chave, com chave errada ou conteúdo adulterado", () => {
     const protegido = protegerTelefone(TELEFONE, SEGREDO);
-    expect(() => protegerTelefone(TELEFONE, "curta")).toThrow(/32 bytes/);
+    expect(() => protegerTelefone(TELEFONE, "curta")).toThrow(/ao menos 32 bytes/);
     expect(() => revelarTelefone(protegido.cifrado, OUTRO_SEGREDO)).toThrow(/revelar/);
     expect(() => revelarTelefone(`${protegido.cifrado}x`, SEGREDO)).toThrow(/revelar/);
+  });
+
+  it("deriva com segurança uma chave fixa de segredos opacos longos", () => {
+    const segredoOpaco = "segredo-opaco-da-vercel-com-mais-de-trinta-e-dois-bytes";
+    const protegido = protegerTelefone(TELEFONE, `  ${segredoOpaco}\n`);
+
+    expect(revelarTelefone(protegido.cifrado, segredoOpaco)).toBe(TELEFONE);
+    expect(() => revelarTelefone(protegido.cifrado, `${segredoOpaco}-outro`)).toThrow(/revelar/);
   });
 });

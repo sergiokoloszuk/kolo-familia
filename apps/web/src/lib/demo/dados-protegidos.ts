@@ -21,16 +21,25 @@ export type TelefoneProtegido = {
 
 function chaveRaiz(segredo = process.env[VARIAVEL]): Buffer {
   if (!segredo) throw new Error(`${VARIAVEL} não configurada`);
-  let bytes: Buffer;
-  try {
-    bytes = Buffer.from(segredo, "base64url");
-  } catch {
-    throw new Error(`${VARIAVEL} inválida`);
+  const normalizado = segredo.trim();
+  if (!normalizado) throw new Error(`${VARIAVEL} não configurada`);
+
+  // Formato preferencial: 32 bytes codificados em base64url. A Vercel também
+  // permite cadastrar segredos opacos longos; nesses casos derivamos uma
+  // chave de tamanho fixo com SHA-256, sem reduzir a entropia nem expor o
+  // valor. Segredos curtos continuam falhando fechados.
+  if (/^[A-Za-z0-9_-]+={0,2}$/.test(normalizado)) {
+    const decodificado = Buffer.from(normalizado, "base64url");
+    if (decodificado.length === 32) return decodificado;
   }
-  if (bytes.length !== 32) {
-    throw new Error(`${VARIAVEL} precisa ter 32 bytes em base64url`);
+  if (Buffer.byteLength(normalizado, "utf8") < 32) {
+    throw new Error(`${VARIAVEL} precisa ter ao menos 32 bytes`);
   }
-  return bytes;
+  return crypto
+    .createHash("sha256")
+    .update("kolo-demo:raiz:v1\0", "utf8")
+    .update(normalizado, "utf8")
+    .digest();
 }
 
 function derivar(raiz: Buffer, uso: "hash" | "cifra"): Buffer {
