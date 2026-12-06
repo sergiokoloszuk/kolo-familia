@@ -17,6 +17,11 @@ import {
   respostaSeguraPadraoAcompanhado,
 } from "./encaminhamento";
 import {
+  arejarRespostaDemo,
+  instrucaoReformularFormatoDemo,
+  problemasFormatoRespostaDemo,
+} from "./formato-resposta";
+import {
   OPCOES_PRIMEIRA_ORIENTACAO_V5,
   OPCOES_VALIDACAO_CRENCAS_V5,
   pedidoQueroTudoV5,
@@ -96,7 +101,7 @@ export async function responderDemoPublica(p: {
   const chamadaId = randomUUID();
   const payload: Parameters<typeof gerarCandidataWeb>[0] = { provider: PROVIDER, model: MODELO_CONVERSA[PROVIDER], system: contexto.system, formatoJson: formatoTurnoDemo,
     messages: [...p.historico.map(m => ({ role: m.papel === "pessoa" ? "user" as const : "assistant" as const, content: m.texto })), { role: "user", content: p.texto }],
-    maxTokens: pedidoQueroTudoV5(p.texto) ? 6000 : 2048, cacheSystem: true, esforcoRaciocinio: "low" };
+    maxTokens: pedidoQueroTudoV5(p.texto) ? 6000 : 1400, cacheSystem: true, esforcoRaciocinio: "low" };
   let etapaGeracao = "inicial";
   const registrarTentativa: Parameters<typeof gerarCandidataWeb>[2] = async t => {
     const r = t.resultado;
@@ -132,6 +137,23 @@ export async function responderDemoPublica(p: {
     usarRespostaSeguraDoPadrao = Boolean(fronteira)
       || deveReformularEncaminhamentoDemo(p.historico, p.texto, turno.resposta);
   }
+  const problemasFormato = usarRespostaSeguraDoPadrao || fronteira
+    ? []
+    : problemasFormatoRespostaDemo(turno.resposta, turno.tipoTurno);
+  if (problemasFormato.length) {
+    etapaGeracao = `reformular_formato_${problemasFormato.join("+")}`;
+    pacote = await gerarCandidataWeb({
+      ...payload,
+      maxTokens: 1200,
+      system: `${contexto.system}\n\n${instrucaoReformularFormatoDemo(problemasFormato)}`,
+    }, contexto, registrarTentativa);
+    turno = lerTurnoDemo(pacote.resultado.texto);
+    fronteira = fronteiraAtravessada(turno.resposta, null);
+    if (casoPadraoAcompanhado && (Boolean(fronteira)
+      || deveReformularEncaminhamentoDemo(p.historico, p.texto, turno.resposta))) {
+      usarRespostaSeguraDoPadrao = true;
+    }
+  }
   if (!usarRespostaSeguraDoPadrao && !validateAntiCopy(turno.resposta, bps).ok) {
     throw new Error("A resposta precisa ser reformulada para preservar a fonte.");
   }
@@ -141,7 +163,7 @@ export async function responderDemoPublica(p: {
     ? respostaSeguraPadraoAcompanhado()
     : fronteira
       ? fronteira.fronteira.piso({ nomeCuidador: p.nome, nomeMembro: null, canal: "web" })
-      : turno.resposta;
+      : arejarRespostaDemo(turno.resposta);
   const tipoTurno = usarRespostaSeguraDoPadrao
     ? "orientacao"
     : tipoConversacionalDemo(turno.tipoTurno, Boolean(fronteira));

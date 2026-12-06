@@ -60,7 +60,9 @@ describe("voz e formato v5 em Temas + Demo", () => {
 
   it("a Demo investiga antes, mas orienta no formato completo e inclui Quero tudo", () => {
     expect(CONTRATO_V5_DEMO).toContain("A Demo parte de contexto zero");
-    expect(CONTRATO_V5_DEMO).toContain("primeira orientação completa");
+    expect(CONTRATO_V5_DEMO).toContain("primeira orientação completa para UMA unidade cognitiva");
+    expect(CONTRATO_V5_DEMO).toContain("nunca ultrapasse 300");
+    expect(CONTRATO_V5_DEMO).toContain("não é obrigatória dentro de toda resposta comum");
     expect(CONTRATO_V5_DEMO).toContain("uma delas deve ser “Quero tudo”");
     expect(CONTRATO_V5_DEMO).toContain("2 a 5 portas curtas");
   });
@@ -69,7 +71,9 @@ describe("voz e formato v5 em Temas + Demo", () => {
     expect(pedidoQueroTudoV5("Quero tudo")).toBe(true);
     expect(pedidoQueroTudoV5("  QUERO TUDO ")).toBe(true);
     expect(pedidoQueroTudoV5("Quero o passo a passo")).toBe(false);
-    expect(DEMO_GERADOR).toContain("pedidoQueroTudoV5(p.texto) ? 6000 : 2048");
+    expect(DEMO_GERADOR).toContain("pedidoQueroTudoV5(p.texto) ? 6000 : 1400");
+    expect(DEMO_GERADOR).toContain("problemasFormatoRespostaDemo");
+    expect(DEMO_GERADOR).toContain("reformular_formato_");
     expect(STREAM_WEB).toContain("especialista && pedidoQueroTudoV5(userInput) ? 6000 : 2048");
   });
 
