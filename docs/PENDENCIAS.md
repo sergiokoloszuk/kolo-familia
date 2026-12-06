@@ -12492,6 +12492,27 @@ STATUS: **PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE** · Aberta em: 2
 Bloco: **B · Ayla** · Prioridade: **P1**
 STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-01
 
+- **06/12/2026, unificação v5 iniciada — bloco 1:** a auditoria confirmou que
+  Demo e Especialistas compartilhavam o contrato de voz, mas não o portão que
+  rejeita e regenera desvios. O portão editorial agora mora em
+  `lib/conducao/qualidade-v5.ts` e é consumido pelas duas superfícies. Nos
+  Especialistas ele rejeita absolvição automática, escala numérica, marcação
+  quebrada e pergunta sem pelo menos duas respostas guiadas; preserva o
+  microfone real da Web e não alcança o WhatsApp. O commit funcional
+  `d8bbd59160175fb324084023c74abf2a2ce49f85` foi servido pelos dois healths
+  em `main`, `production`, com banco saudável. Prova local: 160 testes focais;
+  regressão com 5.101 aprovações, sete ignorados e somente a falha anterior da
+  PEND-267; TypeScript e lint passaram; o build compilou e concluiu TypeScript,
+  parando no pré-render apenas pela ausência das variáveis do Supabase neste
+  worktree. A prova humana da saída ainda não foi feita: a conta autenticada
+  disponível contém o Perfil real de Manu, e o protocolo proíbe contaminá-lo
+  com cenário fictício. A bancada Admin existente usa o caminho Oficial da
+  Ayla e contexto real, não o caminho exato dos Especialistas. Antes dos
+  próximos blocos, criar uma bancada sintética, somente leitura e sem extração
+  de aprendizado para testar o motor temático real. **Veredito do bloco 1:
+  PASSOU COM RESSALVAS — código em produção; saída real temática ainda sem
+  prova segura.**
+
 - **06/12/2026, profundidade publicada:** os Especialistas fixavam a
   skill correta, mas fora do piloto 4A escolhiam sempre as mesmas boas práticas
   de maior peso; o relato atual não participava do ranking. Além disso,
