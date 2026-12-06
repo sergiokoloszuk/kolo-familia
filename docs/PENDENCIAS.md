@@ -12139,8 +12139,12 @@ schema foi executada com sucesso em produção; a migração agora inclui o
 `notify` ao final. A instrumentação candidata também passa a registrar a etapa
 do banco e `code/message` seguros, sem `details`, telefone, e-mail ou conteúdo.
 Prova local: **31 testes dirigidos**, TypeScript, lint focal e
-`git diff --check` passaram. A entrega do código ainda exige novo teste humano;
-portanto a frente permanece **PARCIAL**.
+`git diff --check` passaram. O SHA
+`f1b2c7989b89e7cf5012ab21c7b44f7790d56700` recebeu status Vercel
+**success**; `/api/health` confirmou esse mesmo commit em `main/production`,
+banco `ok` e Z-API configurada, e `/teste-gratis` respondeu HTTP 200. A entrega
+do código ainda exige novo teste humano; portanto a frente permanece
+**PARCIAL**.
 
 **Critério:** demonstração completa com número de QA, segunda tentativa
 bloqueada, Admin livre, resumo recebido, e passagem para cadastro sem teste.
