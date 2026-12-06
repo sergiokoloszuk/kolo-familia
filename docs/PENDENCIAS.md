@@ -11902,13 +11902,16 @@ serviram o SHA exato em `main`, `production`, com banco e dependências
 saudáveis. Não houve disparo de WhatsApp nem uso de família real. O reteste
 humano t00, t18 e Respiro continua pendente; por isso a ficha segue parcial.
 
-**06/12/2026 — profundidade v5 em candidata local:** a Demo já ranqueava o
+**06/12/2026 — profundidade v5 publicada em produção:** a Demo já ranqueava o
 repertório pelo relato, mas o contrato não exigia recorte não óbvio,
 reenquadramento da crença explicitamente dita nem brincadeira recuperada da
 skill em toda orientação pedagógica. A candidata acrescenta essas obrigações,
-o formato de cada porta e a checagem de fatos do retrato. Ainda falta publicar,
-provar saída real do modelo e verificar se o formato é obedecido — presença da
-regra no prompt não é aceite de conversa.
+o formato de cada porta e a checagem de fatos do retrato. O commit
+`3483cbbb39dbf2e3ca9ffda61d9a16b89db7c8ed` recebeu Vercel `success`; os
+healths do app e do domínio Vercel serviram o SHA exato em `main`, ambiente
+`production`, com banco saudável. Ainda falta provar a saída real do modelo e
+verificar se o formato é obedecido — presença da regra no prompt não é aceite
+de conversa.
 
 Backend pronto na branch comercial/virada-2026-12: migração 0101
 (`demonstracoes_ayla`, `demonstracao_mensagens`, 1 por número no índice único,
@@ -12340,7 +12343,7 @@ STATUS: **PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE** · Aberta em: 2
 Bloco: **B · Ayla** · Prioridade: **P1**
 STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-01
 
-- **06/12/2026, investigação de profundidade:** os Especialistas fixavam a
+- **06/12/2026, profundidade publicada:** os Especialistas fixavam a
   skill correta, mas fora do piloto 4A escolhiam sempre as mesmas boas práticas
   de maior peso; o relato atual não participava do ranking. Além disso,
   `CRENÇA A DESFAZER` chegava ao modelo apenas como bastidor e o contrato não
@@ -12351,8 +12354,15 @@ STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-0
   brincadeira recuperada e hierarquia visual. O export somente leitura de
   26/11, com 372 BPs ativas, comprovou atividades e crenças em todos os 12
   temas expostos. `meu_bem_estar` tinha zero BP vinculada e não foi exposto
-  artificialmente como 13º tema; a lacuna virou PEND-268. Prova local atual:
-  11 arquivos e 158 testes dirigidos passaram. Publicação, saída real do
+  artificialmente como 13º tema; a lacuna virou PEND-268. Prova: 11 arquivos e
+  158 testes dirigidos, TypeScript e lint focal sem erros passaram. A regressão
+  completa teve 5.043 aprovações e duas falhas: o oráculo antigo de tokens foi
+  atualizado para a soma correta das regenerações e passou no reteste; a única
+  dívida restante é a divergência Oficial × Legacy já registrada na PEND-267
+  e fora deste escopo. O build local encontrou `EPERM` no diretório gerado e
+  DNS indisponível para Google Fonts; o build real da Vercel concluiu com
+  `success`. O commit `3483cbbb39dbf2e3ca9ffda61d9a16b89db7c8ed` é servido
+  pelos dois healths em `main`, `production`, com banco saudável. Saída real do
   modelo e reteste humano de Rotina, Emocional, Sensorial e Sono ainda faltam.
 
 - **Publicado:** commit `98c4501a`, Vercel `success` em 01/12/2026; a rota
