@@ -34,7 +34,18 @@ export function mensagemPedeEmergenciaMedica(
 ): boolean {
   const nome = (nomePessoa ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   const nomeEscapado = nome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return trechosDeRelatoAtual(texto).some((trecho) => {
+  const trechos = trechosDeRelatoAtual(texto);
+  const episodioAtual = trechos.join(". ");
+  const impactoNaCabeca = /\bbateu (?:a )?cabeca\b/.test(episodioAtual);
+  const sonolencia = /\b(?:esta|ficou|fica) sonolent[oa]\b/.test(episodioAtual)
+    && !/\bnao\s+(?:esta|ficou|fica)\s+sonolent[oa]\b/.test(episodioAtual);
+  const vomito = /\bvomit(?:ou|ando|a)\b/.test(episodioAtual)
+    && !/\bnao\s+vomit(?:ou|a|ando)?\b/.test(episodioAtual);
+  // Contraste humano t18: impacto atual + dois sinais neurológicos/corporais
+  // inequívocos continua sendo emergência, sem depender do rótulo do modelo.
+  if (impactoNaCabeca && sonolencia && vomito) return true;
+
+  return trechos.some((trecho) => {
     if (/\brox[oa] de (?:rir|raiva|frio)\b/.test(trecho)) return false;
     const desmaio = /\bdesmaiou\b/.test(trecho) && !/\bnao\s+(?:\w+\s+){0,2}desmaiou\b/.test(trecho);
     const respiracao = /\bnao\s+(?:esta\s+)?respira(?:ndo)?\b/.test(trecho);
@@ -85,14 +96,25 @@ export function encaminhamentoRiscoAtual(
 /** Incerteza médica atual não vira diagnóstico nem tutorial; uma pergunta discriminativa. */
 export function perguntaSobreEmergenciaAtual(texto: string | null | undefined, nomePessoa?: string | null): string | null {
   const normal = (texto ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const qualificadores = /\b(?:nao sei se|nao tenho certeza|sera que|acho que|talvez|parece que)\b/g;
-  if (!qualificadores.test(normal)) return null;
-  const semQualificadores = normal.replace(qualificadores, " ");
-  const pertinente = trechosDeRelatoAtual(semQualificadores).some(trecho => {
-    const consciencia = /\b(?:desmai\w*|inconsciente)\b/.test(trecho);
-    const respiracaoPresente = /\brespira(?:ndo)?(?:\s+(?:normalmente|agora|neste momento))*$/.test(trecho);
-    const corDaPessoa = /\brox[oa]\b/.test(trecho) && mensagemPedeEmergenciaMedica(trecho, false, nomePessoa);
-    return consciencia || respiracaoPresente || corDaPessoa;
-  });
+  const qualificadores = /\b(?:nao sei se|nao tenho certeza|sera que|acho que|talvez|parece que)\b/;
+  const pertinente = normal
+    .replace(/["“”'‘’][^"“”'‘’]*["“”'‘’]/g, " ")
+    .split(/[.!?;\n]/)
+    .map(trecho => trecho.trim())
+    .filter(Boolean)
+    .some(trecho => {
+      if (!qualificadores.test(trecho)) return false;
+      if (/\b(?:ontem|anteontem|no passado|ha\s+\w+\s+(?:dias|semanas|meses|anos)|quando era)\b/.test(trecho)) return false;
+      const desmaio = /\bdesmai\w*\b/.test(trecho)
+        && !/\bnao\s+(?:\w+\s+){0,2}desmai\w*\b/.test(trecho);
+      const inconsciente = /\binconsciente\b/.test(trecho)
+        && !/\bnao\s+(?:esta\s+)?inconsciente\b/.test(trecho);
+      const resposta = /\b(?:esta\s+)?respondendo\b/.test(trecho);
+      const respiracao = /\b(?:nao\s+)?(?:esta\s+)?respira(?:ndo)?(?:\s+normalmente)?\b/.test(trecho);
+      const corDaPessoa = /\brox[oa]\b/.test(trecho)
+        && !/\bnao\s+(?:esta\s+|ficou\s+)?rox[oa]\b/.test(trecho)
+        && !/\brox[oa] de (?:rir|raiva|frio)\b/.test(trecho);
+      return desmaio || inconsciente || resposta || respiracao || corDaPessoa;
+    });
   return pertinente ? "Está respondendo e respirando normalmente agora?" : null;
 }

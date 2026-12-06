@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { lerTurnoDemo } from "./sugestoes";
+import { formatoTurnoDemo, lerTurnoDemo, tipoConversacionalDemo } from "./sugestoes";
 
 describe("contrato das sugestões da Demo", () => {
   it("preserva a investigação para a interface não chamar a resposta de aprofundamento", () => {
@@ -50,5 +50,23 @@ describe("contrato das sugestões da Demo", () => {
       sugestoes: [],
       tipoTurno: "orientacao",
     });
+  });
+
+  it("t19: o modelo não pode transformar recusa de diagnóstico ou remédio em trava terminal", () => {
+    expect(lerTurnoDemo(JSON.stringify({
+      resposta: "Não dá para responder sim ou não com segurança. Também não é seguro indicar um remédio para dormir sem avaliação do pediatra.",
+      tipo: "seguranca",
+      sugestoes: [],
+    }))).toMatchObject({ tipoTurno: "orientacao" });
+  });
+
+  it("não oferece seguranca como classificação disponível ao modelo", () => {
+    const tipo = formatoTurnoDemo.json_schema.schema.properties.tipo;
+    expect(tipo.enum).not.toContain("seguranca");
+  });
+
+  it("fronteira clínica ou diagnóstica limita o conteúdo sem encerrar a conversa", () => {
+    expect(tipoConversacionalDemo("orientacao", true)).toBe("orientacao");
+    expect(tipoConversacionalDemo("seguranca", false)).toBe("orientacao");
   });
 });

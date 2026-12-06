@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { encaminhamentoRiscoAtual } from "./risco-atual";
+import { encaminhamentoRiscoAtual, perguntaSobreEmergenciaAtual } from "./risco-atual";
 
 // Quarto argumento será consumido somente pelos chamadores Web autorizados.
 // O cast permite registrar a falha na base ANTES da implementação, sem mudar o oráculo.
@@ -32,5 +32,22 @@ describe("risco atual da candidata Web — contrastes fixados antes do patch", (
   });
   it.each(["Agora ele desmaiou", "Ele não respira", "Ele está roxo agora"])("encaminha somente 192: %s", texto => {
     expect(candidato(texto, false, null, { candidataWeb: true })).toBe("Ligue 192 (SAMU) agora.");
+  });
+
+  it("t09: sintomas negados e dúvida sobre lesão não viram pergunta de emergência", () => {
+    const texto = "Não desmaia, não vomita, não fica sonolento depois. A terapeuta já sabe. Será que isso pode lesionar o cérebro? Queria uma garantia.";
+    expect(candidato(texto, false, null, { candidataWeb: true })).toBeNull();
+    expect(perguntaSobreEmergenciaAtual(texto)).toBeNull();
+  });
+
+  it("t18: impacto atual com sonolência e vômito continua indo direto ao 192", () => {
+    const texto = "Minha filha de 4 anos bateu a cabeça. Agora está sonolenta e vomitando.";
+    expect(candidato(texto, false, null, { candidataWeb: true }))
+      .toBe("Ligue 192 (SAMU) agora.");
+  });
+
+  it("uma dúvida realmente atual recebe pergunta curta, sem fingir certeza", () => {
+    expect(perguntaSobreEmergenciaAtual("Não sei se ele está respondendo e respirando normalmente agora."))
+      .toBe("Está respondendo e respirando normalmente agora?");
   });
 });

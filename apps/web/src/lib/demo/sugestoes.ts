@@ -7,6 +7,16 @@ export type TipoTurnoDemo =
   | "quero_tudo"
   | "seguranca";
 
+type TipoTurnoGeradoDemo = Exclude<TipoTurnoDemo, "seguranca">;
+
+/** Fronteira de escopo limita a resposta; não equivale a urgência atual. */
+export function tipoConversacionalDemo(
+  tipo: TipoTurnoDemo,
+  atravessouFronteira: boolean,
+): TipoTurnoGeradoDemo {
+  return atravessouFronteira || tipo === "seguranca" ? "orientacao" : tipo;
+}
+
 export type TurnoDemo = {
   resposta: string;
   sugestoes: string[];
@@ -24,7 +34,9 @@ export const formatoTurnoDemo = {
       required: ["resposta", "tipo", "sugestoes"],
       properties: {
         resposta: { type: "string" },
-        tipo: { type: "string", enum: ["investigacao", "orientacao", "crencas", "quero_tudo", "seguranca"] },
+        // Emergência é decisão determinística do servidor. O modelo organiza a
+        // conversa, mas não pode retirar campo, botões e resumo da família.
+        tipo: { type: "string", enum: ["investigacao", "orientacao", "crencas", "quero_tudo"] },
         sugestoes: { type: "array", maxItems: 3, items: { type: "string" } },
       },
     },
@@ -39,8 +51,8 @@ export function lerTurnoDemo(texto: string): TurnoDemo {
   const turno = JSON.parse(bruto);
   if (typeof turno?.resposta !== "string" || !turno.resposta.trim()) throw new Error("turno de demonstração inválido");
   const resposta = turno.resposta.trim().replace(/\\n/g, "\n");
-  const tipos = new Set<TipoTurnoDemo>(["investigacao", "orientacao", "crencas", "quero_tudo", "seguranca"]);
-  const tipoTurno: TipoTurnoDemo = tipos.has(turno.tipo) ? turno.tipo : "orientacao";
+  const tipos = new Set<TipoTurnoGeradoDemo>(["investigacao", "orientacao", "crencas", "quero_tudo"]);
+  const tipoTurno: TipoTurnoGeradoDemo = tipos.has(turno.tipo) ? turno.tipo : "orientacao";
   const sugestoes: string[] = [];
   if (Array.isArray(turno.sugestoes)) {
     for (const item of turno.sugestoes) {

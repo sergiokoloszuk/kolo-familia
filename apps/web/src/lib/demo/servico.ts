@@ -651,6 +651,13 @@ export async function conversar(
       return { ok: false, motivo: "indisponivel" };
     }
 
+    if (deps.responder && tipoTurno === "seguranca") {
+      await registrar("demo_emergencia_atual", "warn", "demonstração interrompida por urgência atual", {
+        demo_id: linha.id,
+        turno: turnosAntes + 1,
+      });
+    }
+
     const { error: erroMsgs } = await admin.from(MENSAGENS).insert([
       { demonstracao_id: linha.id, papel: "pessoa", texto },
       { demonstracao_id: linha.id, papel: "ayla", texto: resposta },

@@ -392,6 +392,26 @@ describe("3. conversar", () => {
     expect(prompts).toHaveLength(0);
   });
 
+  it("registra a interrupção terminal sem texto, telefone ou dado da criança", async () => {
+    const { token } = await demoConfirmada();
+    const comUrgencia = {
+      ...deps(),
+      responder: async () => ({
+        resposta: "Ligue 192 (SAMU) agora.",
+        sugestoes: [],
+        tipoTurno: "seguranca" as const,
+      }),
+    };
+    const r = await conversar(comUrgencia, { token, texto: "relato de teste" });
+    expect(r).toMatchObject({ ok: true, tipoTurno: "seguranca" });
+    const evento = logs.find((item) => item.kind === "demo_emergencia_atual");
+    expect(evento).toMatchObject({
+      severity: "warn",
+      payload: { turno: 1 },
+    });
+    expect(JSON.stringify(evento)).not.toContain("relato de teste");
+  });
+
   it("token inválido, mensagem vazia ou longa demais", async () => {
     const { token } = await demoConfirmada();
     expect(await conversar(deps(), { token: "x".repeat(43), texto: "oi" })).toEqual({ ok: false, motivo: "token_invalido" });

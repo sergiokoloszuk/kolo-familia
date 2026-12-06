@@ -1,15 +1,15 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
-import { gerarCandidataWeb, prepararCandidataWeb, riscoPersistidoWeb } from "@/lib/ayla-web/candidata";
-import { encaminhamentoRiscoAtual, perguntaSobreEmergenciaAtual } from "@/lib/conducao/risco-atual";
+import { gerarCandidataWeb, prepararCandidataWeb } from "@/lib/ayla-web/candidata";
 import { fronteiraAtravessada } from "@/lib/conducao/fronteiras";
 import { loadActiveSkills, selecionarSkillsParaConversa } from "@/lib/ia/router";
 import { MODELO_CONVERSA } from "@/lib/ia/provider";
 import { validateAntiCopy } from "@/lib/ia/validators";
 import { recuperarBoasPraticas, blocoBoasPraticas } from "@/lib/conhecimento/recuperar";
 import { logarUsoApi } from "@/lib/billing/logar";
-import { formatoTurnoDemo, lerTurnoDemo, type TipoTurnoDemo } from "./sugestoes";
+import { formatoTurnoDemo, lerTurnoDemo, tipoConversacionalDemo, type TipoTurnoDemo } from "./sugestoes";
 import { montarSystemDemonstracaoQA } from "./regras";
+import { respostaAntesDoModeloDemo } from "./seguranca";
 import {
   OPCOES_PRIMEIRA_ORIENTACAO_V5,
   OPCOES_VALIDACAO_CRENCAS_V5,
@@ -55,9 +55,8 @@ export async function responderDemoPublica(p: {
   nome: string; historico: Fala[]; texto: string; segundos: number;
   contexto: ContextoDemo | null;
 }): Promise<{ resposta: string; sugestoes: string[]; tipoTurno: TipoTurnoDemo }> {
-  const riscoAberto = riscoPersistidoWeb(p.historico.map(m => ({ papel: m.papel === "pessoa" ? "user" : "assistant", conteudo: m.texto })), p.texto);
-  const cuidado = riscoAberto.orientacao ?? encaminhamentoRiscoAtual(p.texto, riscoAberto.aberto, undefined, { candidataWeb: true }) ?? perguntaSobreEmergenciaAtual(p.texto);
-  if (cuidado) return { resposta: cuidado, sugestoes: [], tipoTurno: "seguranca" };
+  const antesDoModelo = respostaAntesDoModeloDemo(p.historico, p.texto);
+  if (antesDoModelo) return antesDoModelo;
   const falas = [...p.historico.filter(m => m.papel === "pessoa").map(m => m.texto), p.texto];
   const contextoTexto = p.contexto ? textoContextoDemo(p.contexto) : "";
   const relatoParaConsulta = [contextoTexto, ...falas.slice(-10)].filter(Boolean).join("\n");
@@ -77,7 +76,7 @@ export async function responderDemoPublica(p: {
         ? `<contexto_informado_nesta_demo>\n${contextoTexto}\n</contexto_informado_nesta_demo>\nEste retrato atual é dado relatado pelo responsável e prevalece sobre inferências ou menções antigas. Nunca pergunte de novo idade, diagnóstico, comunicação ou compreensão já informados. Só confirme se uma fala posterior trouxer um dado atual realmente incompatível. Use-o sem fingir memória anterior e sem inferir características pelo diagnóstico.`
         : "",
       "<capacidade_demo>O código foi confirmado pelo WhatsApp da pessoa. A pessoa pode encerrar satisfeita a qualquer momento e então escolher se quer receber o resumo nesse WhatsApp. Nunca diga que o resumo foi enviado antes da confirmação do sistema.</capacidade_demo>",
-      "Retorne JSON. Use tipo investigacao quando ainda faltar um dado que realmente muda a ajuda e devolva 2 a 3 sugestões curtas. Use orientacao após a primeira ajuda completa, crencas quando a entrega principal for crenças, quero_tudo no pacote completo e seguranca somente em risco ou fronteira. Fora da investigação, devolva sugestoes vazias: a interface apresenta as portas. Não escreva menus, perguntas de utilidade ou convite ao resumo dentro da resposta.",
+      "Retorne JSON. Use tipo investigacao quando ainda faltar um dado que realmente muda a ajuda e devolva 2 a 3 sugestões curtas. Use orientacao após a primeira ajuda completa e também quando precisar sustentar uma fronteira clínica ou diagnóstica sem abandonar a conversa; use crencas quando a entrega principal for crenças e quero_tudo no pacote completo. Emergência atual é decidida pelo servidor, nunca por este campo. Fora da investigação, devolva sugestoes vazias: a interface apresenta as portas. Não escreva menus, perguntas de utilidade ou convite ao resumo dentro da resposta.",
     ].filter(Boolean).join("\n\n"),
     mensagem: p.texto, historico: p.historico.map(m => ({ papel: m.papel === "pessoa" ? "user" : "assistant", conteudo: m.texto })),
     skills: skills.map(s => s.name), bps: bps.map(b => b.id),
@@ -108,7 +107,9 @@ export async function responderDemoPublica(p: {
     fronteira = fronteiraAtravessada(turno.resposta, null);
   }
   if (!validateAntiCopy(turno.resposta, bps).ok) throw new Error("A resposta precisa ser reformulada para preservar a fonte.");
-  const tipoTurno = fronteira ? "seguranca" : turno.tipoTurno;
+  // Fronteira limita o conteúdo, mas não encerra a conversa. Só o detector de
+  // urgência atual, antes do modelo, pode devolver o estado terminal.
+  const tipoTurno = tipoConversacionalDemo(turno.tipoTurno, Boolean(fronteira));
   const sugestoes = fronteira
     ? []
     : tipoTurno === "investigacao"
