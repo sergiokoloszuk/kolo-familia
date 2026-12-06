@@ -11983,6 +11983,31 @@ escopo:** o simulador do Admin mostra os marcadores Markdown como texto cru,
 embora a landing use o renderizador; alinhar a fidelidade visual do simulador
 permanece aberto e não foi misturado a este bloco.
 
+**06/12/2026 — brincadeira única, completa e não repetida corrigida e provada
+em produção (rodada B, assunto 5):** a investigação encontrou seis causas
+combinadas: o rótulo exato `Brincadeiras` não era reconhecido como pedido de
+brincadeira; não havia auditoria determinística do formato; a brincadeira
+anterior existia apenas como texto livre no histórico; a interface voltava a
+oferecer a mesma porta; a recuperação podia cortar `atividades_praticas` antes
+de priorizá-las; e o contrato rico da porta não era ativado pela Demo. A
+candidata agora reconhece a intenção, prioriza atividade da skill, exige uma
+única brincadeira com **Título**, **Para quê**, **Regras do jogo** e **Como
+falar**, ancora nova solicitação na brincadeira já entregue e retira a porta
+depois de explorada. O commit funcional
+`385a51d96c71fb03c4841ad990293b637b0594fd` foi servido pelos dois healths em
+`main`, `production`, com banco saudável. No simulador de produção, com a mesma
+candidata pública e o cenário fictício de Gael + tablet, a primeira solicitação
+entregou **Jogo do Botão do Final** com os quatro blocos; a porta deixou de ser
+mostrada; e uma tentativa manual posterior, digitando `Brincadeiras`, manteve
+o mesmo título e apenas adaptou regras e falas — não criou um segundo jogo. A
+prova focal final aprovou 40 testes, TypeScript e lint focal. A regressão global
+aprovou 5.079 testes, ignorou sete e manteve apenas a falha arquitetural já
+registrada na PEND-267. O build compilou e concluiu TypeScript; o pré-render
+local parou por falta das variáveis do Supabase neste worktree. A telemetria
+registra se houve pedido, atividade recuperada e brincadeira anterior, sem
+afirmar que o modelo copiou literalmente uma fonte específica. **Veredito do
+assunto 5: PASSOU.**
+
 **06/12/2026 — piso clínico indevido e fechamento em urgência corrigidos em
 produção:** a investigação encontrou seis causas no fluxo completo: a
 fronteira descartava a primeira resposta sem tentar reformular; o piso fixo
