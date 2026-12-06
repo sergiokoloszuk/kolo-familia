@@ -13,6 +13,7 @@ const TEMAS = readFileSync(resolve(process.cwd(), "src/lib/ayla/ayla-por-tema.ts
 const DEMO = readFileSync(resolve(process.cwd(), "src/lib/demo/regras.ts"), "utf8");
 const DEMO_GERADOR = readFileSync(resolve(process.cwd(), "src/lib/demo/candidata-publica.ts"), "utf8");
 const STREAM_WEB = readFileSync(resolve(process.cwd(), "src/app/api/conversar/stream/route.ts"), "utf8");
+const MOTOR_TEMATICO = readFileSync(resolve(process.cwd(), "src/lib/ayla/resposta-tematica-v5.ts"), "utf8");
 const WHATSAPP = readFileSync(resolve(process.cwd(), "src/lib/ayla/responder.ts"), "utf8");
 
 describe("voz e formato v5 em Temas + Demo", () => {
@@ -82,17 +83,19 @@ describe("voz e formato v5 em Temas + Demo", () => {
     expect(DEMO_GERADOR.indexOf("fronteira.fronteira.instrucao")).toBeLessThan(
       DEMO_GERADOR.indexOf("fronteira.fronteira.piso"),
     );
-    expect(STREAM_WEB).toContain("vazamento.fronteira.instrucao(vazamento.achados)");
+    expect(STREAM_WEB).toContain("gerarRespostaTematicaV5");
+    expect(MOTOR_TEMATICO).toContain("vazamento.fronteira.instrucao(vazamento.achados)");
     expect(STREAM_WEB).toContain("regenerada_com_sucesso");
     expect(STREAM_WEB).toContain("tentativas_geracao: geracoes.length");
   });
 
   it("usa o mesmo portão editorial na Demo e nos Temas, sem alcançar o WhatsApp", () => {
     expect(DEMO_GERADOR).toContain("problemasQualidadeRespostaDemo");
-    expect(STREAM_WEB).toContain("problemasQualidadeRespostaV5");
-    expect(STREAM_WEB).toContain('superficie: "temas"');
-    expect(STREAM_WEB).toContain("extrairOpcoesAyla(bruto)");
-    expect(STREAM_WEB).toContain("normalizarMarcacaoV5(bruto)");
+    expect(STREAM_WEB).toContain("gerarRespostaTematicaV5");
+    expect(MOTOR_TEMATICO).toContain("problemasQualidadeRespostaV5");
+    expect(MOTOR_TEMATICO).toContain('superficie: "temas"');
+    expect(MOTOR_TEMATICO).toContain("extrairOpcoesAyla(bruto)");
+    expect(MOTOR_TEMATICO).toContain("normalizarMarcacaoV5(bruto)");
     expect(WHATSAPP).not.toContain("qualidade-v5");
   });
 });

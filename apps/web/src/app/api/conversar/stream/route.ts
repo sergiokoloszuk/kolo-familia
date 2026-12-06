@@ -5,6 +5,7 @@ import {
   gerarConversacional,
   providerConversacionalParaFamilia,
   MODELO_CONVERSA,
+  type SaidaConversacional,
 } from "@/lib/ia/provider";
 import { prepararRespostaStream } from "@/lib/ia/engine";
 import { fronteiraAtravessada } from "@/lib/conducao/fronteiras";
@@ -12,14 +13,10 @@ import { logarUsoApi } from "@/lib/billing/logar";
 import { logEvent } from "@/lib/log";
 import { requireActiveWrite } from "@/lib/auth/require-active-write";
 import { resolveFamily } from "@/lib/auth/current-family";
-import { extrairOpcoesAyla, temaAylaPorKey } from "@/lib/ayla/ayla-por-tema";
+import { temaAylaPorKey } from "@/lib/ayla/ayla-por-tema";
 import { aprenderComTurnoEspecialista } from "@/lib/ayla/aprender-especialista";
+import { gerarRespostaTematicaV5 } from "@/lib/ayla/resposta-tematica-v5";
 import { pedidoQueroTudoV5 } from "@/lib/conducao/voz-formato-v5";
-import {
-  instrucaoReformularQualidadeV5,
-  normalizarMarcacaoV5,
-  problemasQualidadeRespostaV5,
-} from "@/lib/conducao/qualidade-v5";
 
 /**
  * Resposta da Kolo em STREAMING (texto token a token).
@@ -189,88 +186,62 @@ export async function POST(req: NextRequest) {
             maxTokens: especialista && pedidoQueroTudoV5(userInput) ? 6000 : 2048,
             cacheSystem: true,
           } as const;
-          const geracoes = [await gerarConversacional(payloadGeracao)];
-          let r = geracoes[0];
-          let bruto = r.texto.trim();
-
-          // SÓ A REDE DE FRONTEIRAS. Os outros validadores de `engine.ts`
-          // ficaram DE FORA de propósito — a classificação está em
-          // `validators.ts`. Regra de estilo não pode jogar fora uma resposta
-          // boa, e `validateAntiDiagnostico` (a palavra "diagnóstico" derruba
-          // o texto) é o exemplo documentado de filtro que selecionava CONTRA
-          // a segurança: ele punia a ressalva honesta e deixava passar a
-          // conclusão.
-          // Mesmo bloco de diagnóstico que `buildContext` já montou e que foi
-          // pro system — detector e prompt precisam ler a mesma fonte, senão
-          // o código volta a proibir o que o prompt manda fazer.
-          let vazamento = fronteiraAtravessada(
-            bruto,
-            ctx.membroFoco?.diagnosticoRegistrado,
-          );
-          const vazamentoInicial = vazamento;
-          let vazamentoDetectado = vazamentoInicial;
-          if (vazamento) {
-            const regenerada = await gerarConversacional({
-              ...payloadGeracao,
-              system: `${payloadGeracao.system}\n\n${vazamento.fronteira.instrucao(vazamento.achados)}`,
-            });
-            geracoes.push(regenerada);
-            r = regenerada;
-            bruto = r.texto.trim();
-            vazamento = fronteiraAtravessada(
-              bruto,
-              ctx.membroFoco?.diagnosticoRegistrado,
-            );
-          }
-
-          // O portão editorial v5 é o MESMO conceito usado na Demo. O que
-          // varia é só a capacidade real da superfície: aqui o microfone
-          // existe, e uma pergunta pode permanecer quando vier acompanhada de
-          // 2–3 respostas guiadas em [[OPCAO: ...]].
+          let geracoes: SaidaConversacional[];
+          let texto: string;
+          let vazamento: ReturnType<typeof fronteiraAtravessada>;
+          let vazamentoInicial: ReturnType<typeof fronteiraAtravessada>;
+          let vazamentoDetectado: ReturnType<typeof fronteiraAtravessada>;
           let reformuladaPorQualidade = false;
-          let problemasQualidade = especialista && !vazamento
-            ? problemasQualidadeRespostaV5({
-                resposta: bruto,
-                investigacao: false,
-                sugestoes: extrairOpcoesAyla(bruto),
-                audioDisponivel: true,
-                permitirPerguntaComOpcoes: true,
-              })
-            : [];
-          if (problemasQualidade.length) {
-            reformuladaPorQualidade = true;
-            const regenerada = await gerarConversacional({
-              ...payloadGeracao,
-              system: `${payloadGeracao.system}\n\n${instrucaoReformularQualidadeV5({
-                problemas: problemasQualidade,
-                superficie: "temas",
-              })}`,
+
+          if (especialista) {
+            const tematica = await gerarRespostaTematicaV5({
+              entrada: payloadGeracao,
+              diagnosticoRegistrado: ctx.membroFoco?.diagnosticoRegistrado ?? null,
+              nomeCuidador: ctx.cuidador?.nome ?? null,
+              nomeMembro: ctx.membroFoco?.nome ?? null,
+              canalPiso: "web",
             });
-            geracoes.push(regenerada);
-            r = regenerada;
-            bruto = r.texto.trim();
+            geracoes = tematica.geracoes;
+            texto = tematica.texto;
+            vazamento = tematica.vazamentoFinal;
+            vazamentoInicial = tematica.vazamentoInicial;
+            vazamentoDetectado = tematica.vazamentoDetectado;
+            reformuladaPorQualidade = tematica.reformuladaPorQualidade;
+          } else {
+            // O caminho geral da conversa Web mantém exatamente a rede de
+            // fronteiras anterior. Só os Especialistas passam pelo motor
+            // temático compartilhado com a bancada sintética.
+            geracoes = [await gerarConversacional(payloadGeracao)];
+            let rGeral = geracoes[0];
+            texto = rGeral.texto.trim();
             vazamento = fronteiraAtravessada(
-              bruto,
+              texto,
               ctx.membroFoco?.diagnosticoRegistrado,
             );
-            vazamentoDetectado ??= vazamento;
-            problemasQualidade = vazamento
-              ? []
-              : problemasQualidadeRespostaV5({
-                  resposta: bruto,
-                  investigacao: false,
-                  sugestoes: extrairOpcoesAyla(bruto),
-                  audioDisponivel: true,
-                  permitirPerguntaComOpcoes: true,
-                });
-            if (problemasQualidade.length) {
-              throw new Error(`Resposta temática rejeitada pelo portão v5: ${problemasQualidade.join(",")}`);
+            vazamentoInicial = vazamento;
+            vazamentoDetectado = vazamento;
+            if (vazamento) {
+              rGeral = await gerarConversacional({
+                ...payloadGeracao,
+                system: `${payloadGeracao.system}\n\n${vazamento.fronteira.instrucao(vazamento.achados)}`,
+              });
+              geracoes.push(rGeral);
+              texto = rGeral.texto.trim();
+              vazamento = fronteiraAtravessada(
+                texto,
+                ctx.membroFoco?.diagnosticoRegistrado,
+              );
+            }
+            if (vazamento) {
+              texto = vazamento.fronteira.piso({
+                nomeCuidador: ctx.cuidador?.nome ?? null,
+                nomeMembro: ctx.membroFoco?.nome ?? null,
+                canal: "web",
+              });
             }
           }
 
-          let texto = especialista && !vazamento
-            ? normalizarMarcacaoV5(bruto)
-            : bruto;
+          const r = geracoes[geracoes.length - 1];
           if (vazamentoDetectado) {
             await logEvent({
               kind: "fronteira_piso_web_stream",
@@ -284,14 +255,6 @@ export async function POST(req: NextRequest) {
               },
             }).catch(() => {});
           }
-          if (vazamento) {
-            texto = vazamento.fronteira.piso({
-              nomeCuidador: ctx.cuidador?.nome ?? null,
-              nomeMembro: ctx.membroFoco?.nome ?? null,
-              canal: "web",
-            });
-          }
-
           const tokensInput = geracoes.reduce((total, geracao) => total + geracao.tokensIn, 0);
           const tokensOutput = geracoes.reduce((total, geracao) => total + geracao.tokensOut, 0);
           const geracaoMs = geracoes.reduce((total, geracao) => total + geracao.ms, 0);
