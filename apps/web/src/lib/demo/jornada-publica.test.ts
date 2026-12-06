@@ -134,6 +134,13 @@ describe("jornada pública da Demo", () => {
     expect(CANDIDATA).toContain("contexto_informado_nesta_demo");
   });
 
+  it("trata Brincadeiras como porta estruturada, exige fonte e não a reoferece", () => {
+    expect(CANDIDATA).toContain("pedidoBrincadeiraDemo(p.texto)");
+    expect(CANDIDATA).toContain("exigirAtividadePratica: pediuBrincadeira");
+    expect(CANDIDATA).toContain("problemasBrincadeiraDemo(turno.resposta, brincadeiraAnterior)");
+    expect(CANDIDATA).toContain("portasDepoisDoTurnoDemo");
+  });
+
   it("preserva o que funcionava no app anterior sem transformar diagnóstico em certeza", () => {
     expect(REGRAS).toContain("CONTRATO_ORIENTACAO_KOLO");
     expect(CONTRATO).toContain("o mecanismo por trás da cena");

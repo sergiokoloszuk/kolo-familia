@@ -31,6 +31,13 @@ import {
   textoContextoDemo,
   type ContextoDemo,
 } from "./contexto";
+import {
+  brincadeiraAnteriorDemo,
+  instrucaoBrincadeiraDemo,
+  pedidoBrincadeiraDemo,
+  portasDepoisDoTurnoDemo,
+  problemasBrincadeiraDemo,
+} from "./brincadeira";
 
 /**
  * A voz da demonstração pública — a mesma montagem que a responsável aprovou
@@ -72,6 +79,8 @@ export async function responderDemoPublica(p: {
   const casoPadraoAcompanhado = padraoDeImpactoJaAcompanhadoSemSinalNovo(p.historico, p.texto);
   const contextoTexto = p.contexto ? textoContextoDemo(p.contexto) : "";
   const relatoParaConsulta = [contextoTexto, ...falas.slice(-10)].filter(Boolean).join("\n");
+  const pediuBrincadeira = pedidoBrincadeiraDemo(p.texto);
+  const brincadeiraAnterior = brincadeiraAnteriorDemo(p.historico);
   const idade = p.contexto?.idade ?? idadeRelatada(falas);
   const catalogo = await loadActiveSkills(p.admin);
   const skills = selecionarSkillsParaConversa(
@@ -81,7 +90,10 @@ export async function responderDemoPublica(p: {
   ).slice(0, 2);
   let erroNaConsulta = false;
   const bps = await recuperarBoasPraticas({ supabase: p.admin, skills: skills.map(s => s.name), tags: [...new Set(skills.flatMap(s => s.knowledge_tags ?? []))],
-    idade, relato: relatoParaConsulta, limite: 3, aoFalhar: () => { erroNaConsulta = true; } });
+    idade, relato: relatoParaConsulta, limite: 3,
+    exigirAtividadePratica: pediuBrincadeira,
+    aoFalhar: () => { erroNaConsulta = true; } });
+  const temAtividadeRecuperada = bps.some((bp) => bp.atividades_praticas.length > 0);
   const contexto = await prepararCandidataWeb({ db: p.admin, familyId: "", demonstracaoPublica: true,
     baseSystem: [montarSystemDemonstracaoQA({ nomePessoa: p.nome, segundosRestantes: p.segundos, primeiraResposta: !p.historico.some(m => m.papel === "ayla"), repertorio: blocoBoasPraticas(bps) }),
       p.contexto
@@ -90,6 +102,9 @@ export async function responderDemoPublica(p: {
       "<capacidade_demo>O código foi confirmado pelo WhatsApp da pessoa. A pessoa pode encerrar satisfeita a qualquer momento e então escolher se quer receber o resumo nesse WhatsApp. Nunca diga que o resumo foi enviado antes da confirmação do sistema.</capacidade_demo>",
       casoPadraoAcompanhado
         ? "<leitura_confirmada_do_turno>O relato atual é um padrão antigo de impacto na cabeça, sem sinal novo agora e já acompanhado por profissional. Aplique encaminhamento_demo: limite sem garantia, direção prática e saúde somente como condição se algo novo aparecer ou o padrão mudar.</leitura_confirmada_do_turno>"
+        : "",
+      pediuBrincadeira
+        ? instrucaoBrincadeiraDemo({ anterior: brincadeiraAnterior, temAtividadeRecuperada })
         : "",
       "Retorne JSON. Use tipo investigacao quando ainda faltar um dado que realmente muda a ajuda e devolva 2 a 3 sugestões curtas. Use orientacao após a primeira ajuda completa e também quando precisar sustentar uma fronteira clínica ou diagnóstica sem abandonar a conversa; use crencas quando a entrega principal for crenças e quero_tudo no pacote completo. Emergência atual é decidida pelo servidor, nunca por este campo. Fora da investigação, devolva sugestoes vazias: a interface apresenta as portas. Não escreva menus, perguntas de utilidade ou convite ao resumo dentro da resposta.",
     ].filter(Boolean).join("\n\n"),
@@ -108,8 +123,11 @@ export async function responderDemoPublica(p: {
     await logarUsoApi(p.admin, { family_account_id: null, provider: r.provider, model: r.model, feature: "demo_landing_conversa", input_tokens: r.tokensIn, output_tokens: r.tokensOut,
       meta: { canal: "demo", origem: "demo_landing", ambiente: "producao", demonstracao_id: p.demoId, turno: p.turno, chamada_id: chamadaId,
         duracao_ms: r.ms, cache_read: r.cacheRead, referencias: bps.map(b => b.id), erro_na_consulta: erroNaConsulta,
-        fontes: contexto.prova.fontesEnviadas, versao: contexto.prova.versao, script_versao: "voz-formato-v5-20261206-b2", tentativa: t.numero,
+        fontes: contexto.prova.fontesEnviadas, versao: contexto.prova.versao, script_versao: "voz-formato-v5-20261206-b3", tentativa: t.numero,
         etapa_geracao: etapaGeracao,
+        pedido_brincadeira: pediuBrincadeira,
+        atividade_recuperada: temAtividadeRecuperada,
+        brincadeira_anterior: Boolean(brincadeiraAnterior),
         prompt_sha256: t.promptSha256, descartada: t.descartada, motivo: t.motivo } });
   };
   let pacote = await gerarCandidataWeb(payload, contexto, registrarTentativa);
@@ -137,6 +155,23 @@ export async function responderDemoPublica(p: {
     usarRespostaSeguraDoPadrao = Boolean(fronteira)
       || deveReformularEncaminhamentoDemo(p.historico, p.texto, turno.resposta);
   }
+  if (pediuBrincadeira && temAtividadeRecuperada && !usarRespostaSeguraDoPadrao && !fronteira) {
+    const problemas = problemasBrincadeiraDemo(turno.resposta, brincadeiraAnterior);
+    if (problemas.length) {
+      etapaGeracao = `reformular_brincadeira_${problemas.join("+")}`;
+      pacote = await gerarCandidataWeb({
+        ...payload,
+        maxTokens: 1400,
+        system: `${contexto.system}\n\n${instrucaoBrincadeiraDemo({ anterior: brincadeiraAnterior, temAtividadeRecuperada, reformular: problemas })}`,
+      }, contexto, registrarTentativa);
+      turno = lerTurnoDemo(pacote.resultado.texto);
+      fronteira = fronteiraAtravessada(turno.resposta, null);
+      if (casoPadraoAcompanhado && (Boolean(fronteira)
+        || deveReformularEncaminhamentoDemo(p.historico, p.texto, turno.resposta))) {
+        usarRespostaSeguraDoPadrao = true;
+      }
+    }
+  }
   const problemasFormato = usarRespostaSeguraDoPadrao || fronteira
     ? []
     : problemasFormatoRespostaDemo(turno.resposta, turno.tipoTurno);
@@ -145,13 +180,21 @@ export async function responderDemoPublica(p: {
     pacote = await gerarCandidataWeb({
       ...payload,
       maxTokens: 1200,
-      system: `${contexto.system}\n\n${instrucaoReformularFormatoDemo(problemasFormato)}`,
+      system: [contexto.system, instrucaoReformularFormatoDemo(problemasFormato),
+        pediuBrincadeira ? instrucaoBrincadeiraDemo({ anterior: brincadeiraAnterior, temAtividadeRecuperada }) : "",
+      ].filter(Boolean).join("\n\n"),
     }, contexto, registrarTentativa);
     turno = lerTurnoDemo(pacote.resultado.texto);
     fronteira = fronteiraAtravessada(turno.resposta, null);
     if (casoPadraoAcompanhado && (Boolean(fronteira)
       || deveReformularEncaminhamentoDemo(p.historico, p.texto, turno.resposta))) {
       usarRespostaSeguraDoPadrao = true;
+    }
+  }
+  if (pediuBrincadeira && temAtividadeRecuperada && !usarRespostaSeguraDoPadrao && !fronteira) {
+    const problemasFinais = problemasBrincadeiraDemo(turno.resposta, brincadeiraAnterior);
+    if (problemasFinais.length) {
+      throw new Error(`A brincadeira precisa ser reformulada: ${problemasFinais.join(",")}`);
     }
   }
   if (!usarRespostaSeguraDoPadrao && !validateAntiCopy(turno.resposta, bps).ok) {
@@ -167,6 +210,10 @@ export async function responderDemoPublica(p: {
   const tipoTurno = usarRespostaSeguraDoPadrao
     ? "orientacao"
     : tipoConversacionalDemo(turno.tipoTurno, Boolean(fronteira));
+  const portasAprofundamento = portasDepoisDoTurnoDemo(
+    [...p.historico, { papel: "pessoa", texto: p.texto }, { papel: "ayla", texto: respostaFinal }],
+    OPCOES_PRIMEIRA_ORIENTACAO_V5,
+  );
   const sugestoes = usarRespostaSeguraDoPadrao
     ? [...OPCOES_PRIMEIRA_ORIENTACAO_V5]
     : fronteira
@@ -176,7 +223,7 @@ export async function responderDemoPublica(p: {
       : tipoTurno === "crencas"
         ? [...OPCOES_VALIDACAO_CRENCAS_V5]
         : tipoTurno === "orientacao" || tipoTurno === "quero_tudo"
-          ? [...OPCOES_PRIMEIRA_ORIENTACAO_V5]
+          ? portasAprofundamento
           : [];
   return { resposta: respostaFinal,
     sugestoes,

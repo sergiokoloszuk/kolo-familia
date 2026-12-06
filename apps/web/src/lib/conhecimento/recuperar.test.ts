@@ -132,7 +132,7 @@ describe("guardas de estrutura — o que já custou caro uma vez", () => {
     // correção em vez de proteger o dado.
     //
     // Agora ele confere a UNIÃO das duas fases, que é a garantia real.
-    const ranking = FONTE.match(/const COLUNAS_RANKING\s*=\s*\n?\s*"([^"]+)"/)?.[1] ?? "";
+    const ranking = FONTE.match(/const COLUNAS_RANKING_BASE\s*=\s*\n?\s*"([^"]+)"/)?.[1] ?? "";
     const detalhe = FONTE.match(/\.select\("id, erros_comuns[^"]*"\)/)?.[0] ?? "";
     const uniao = `${ranking} ${detalhe}`;
 
@@ -161,6 +161,13 @@ describe("guardas de estrutura — o que já custou caro uma vez", () => {
     ]) {
       expect(ranking).toContain(c);
     }
+  });
+
+  it("a porta de brincadeira pode reservar somente BPs com atividade concreta", () => {
+    expect(FONTE).toContain("exigirAtividadePratica?: boolean");
+    expect(FONTE).toMatch(/p\.exigirAtividadePratica[\s\S]{0,180}atividades_praticas/);
+    expect(FONTE).toMatch(/!p\.exigirAtividadePratica \|\| lista\(bp\.atividades_praticas\)\.length > 0/);
+    expect(FONTE).toMatch(/lista\(d\.atividades_praticas\)\.length[\s\S]{0,140}lista\(bp\.atividades_praticas\)/);
   });
 
   it("MORDE: a fase 2 é só das ESCOLHIDAS, não das 200", () => {

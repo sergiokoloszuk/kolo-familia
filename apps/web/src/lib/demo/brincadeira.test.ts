@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+import {
+  brincadeiraAnteriorDemo,
+  pedidoBrincadeiraDemo,
+  portasDepoisDoTurnoDemo,
+  problemasBrincadeiraDemo,
+} from "./brincadeira";
+
+const jogo = (titulo = "Jogo do fim que continua") => `**${titulo}**
+
+**Para quê:** atravessar o encerramento.
+
+**Regras do jogo**
+1. Feche a tela.
+2. Escolha a ponte.
+
+**Como falar**
+"Missão concluída!"`;
+
+describe("porta Brincadeiras da Demo", () => {
+  it.each(["Brincadeiras", "Uma brincadeira", "Quero uma brincadeira", "Pode me sugerir um jogo?"])(
+    "reconhece o pedido da interface ou da pessoa: %s",
+    (texto) => expect(pedidoBrincadeiraDemo(texto)).toBe(true),
+  );
+
+  it("exige os quatro blocos e exatamente uma brincadeira", () => {
+    expect(problemasBrincadeiraDemo(jogo(), null)).toEqual([]);
+    expect(problemasBrincadeiraDemo("**Jogo**\n\nVamos brincar.", null)).toEqual(expect.arrayContaining([
+      "sem_titulo", "sem_para_que", "sem_regras_do_jogo", "sem_como_falar",
+    ]));
+    expect(problemasBrincadeiraDemo(`${jogo()}\n\n${jogo("Outro jogo")}`, null)).toContain("mais_de_uma_brincadeira");
+    expect(problemasBrincadeiraDemo("**Para quê:** praticar.\n\n**Regras do jogo**\n1. Faça.\n\n**Como falar**\nOi.", null)).toContain("sem_titulo");
+  });
+
+  it("ancora o jogo anterior e recusa uma nova mecânica no mesmo papo", () => {
+    const historico = [{ papel: "pessoa" as const, texto: "Brincadeiras" }, { papel: "ayla" as const, texto: jogo() }];
+    const anterior = brincadeiraAnteriorDemo(historico);
+    expect(anterior?.titulo).toBe("Jogo do fim que continua");
+    expect(problemasBrincadeiraDemo(jogo("Detetive do último minuto"), anterior)).toContain("trocou_a_brincadeira_anterior");
+    expect(problemasBrincadeiraDemo(jogo(), anterior)).toEqual([]);
+  });
+
+  it("não reoferece a porta depois de uma brincadeira completa", () => {
+    const portas = ["O que evitar", "Brincadeiras", "Quero tudo"];
+    expect(portasDepoisDoTurnoDemo([{ papel: "ayla", texto: jogo() }], portas)).toEqual(["O que evitar", "Quero tudo"]);
+    expect(portasDepoisDoTurnoDemo([], portas)).toEqual(portas);
+  });
+});

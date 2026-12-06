@@ -132,6 +132,12 @@ export type ParamsRecuperar = {
   /** Quantas BPs no bloco. 3 é o padrão medido; 4 só com ganho demonstrado. */
   limite?: number;
   /**
+   * A porta de brincadeira não pode depender de uma BP cujo detalhe talvez
+   * venha sem atividade. Neste modo, a coluna viaja já na fase de ranking e
+   * somente candidatas com atividade concreta podem ocupar o corte final.
+   */
+  exigirAtividadePratica?: boolean;
+  /**
    * O RELATO DA FAMÍLIA, quando quem chama quiser o ranking por aderência.
    *
    * **Omitir mantém o comportamento anterior byte a byte** — é assim que o
@@ -218,11 +224,14 @@ export async function recuperarBoasPraticas(
     // ⚠️ NENHUM CONHECIMENTO SAI. As mesmas boas práticas são consideradas, na
     // mesma ordem, com os mesmos campos no bloco final. O que muda é quando cada
     // coluna viaja pela rede.
-    const COLUNAS_RANKING =
-      "id, titulo, versao_curta, versao_conversa, quando_usar, passos_praticos, skills_relacionadas, tags, peso_relevancia, faixa_etaria_min, faixa_etaria_max";
-    const { data, error } = await p.supabase
-      .from("boas_praticas")
-      .select(COLUNAS_RANKING)
+    const COLUNAS_RANKING_BASE =
+      "id, titulo, versao_curta, versao_conversa, quando_usar, passos_praticos, skills_relacionadas, tags, peso_relevancia, faixa_etaria_min, faixa_etaria_max" as const;
+    const consultaRanking = p.exigirAtividadePratica
+      ? p.supabase.from("boas_praticas").select(
+        "id, titulo, versao_curta, versao_conversa, quando_usar, passos_praticos, skills_relacionadas, tags, peso_relevancia, faixa_etaria_min, faixa_etaria_max, atividades_praticas",
+      )
+      : p.supabase.from("boas_praticas").select(COLUNAS_RANKING_BASE);
+    const { data, error } = await consultaRanking
       .in("status", p.statusAceitos ?? ["ativo"])
       .or(clausulas.join(","))
       .order("peso_relevancia", { ascending: false })
@@ -244,7 +253,8 @@ export async function recuperarBoasPraticas(
     // entra, idade ausente não elimina) e expressá-la em SQL custaria mais do
     // que vale sobre 40 linhas.
     const candidatas = ((data ?? []) as Linha[]).filter((bp) =>
-      idadeElegivel(p.idade, bp.faixa_etaria_min, bp.faixa_etaria_max),
+      idadeElegivel(p.idade, bp.faixa_etaria_min, bp.faixa_etaria_max)
+      && (!p.exigirAtividadePratica || lista(bp.atividades_praticas).length > 0),
     );
 
     // A skill PRINCIPAL manda. Sem isto, a complementar competiria de igual pra
@@ -315,7 +325,9 @@ export async function recuperarBoasPraticas(
         quando_usar: (bp.quando_usar ?? "").trim() || null,
         erros_comuns: lista(d.erros_comuns),
         passos_praticos: lista(bp.passos_praticos),
-        atividades_praticas: lista(d.atividades_praticas),
+        atividades_praticas: lista(d.atividades_praticas).length
+          ? lista(d.atividades_praticas)
+          : lista(bp.atividades_praticas),
         crenca_adulto:
           (typeof d.crencas_adulto === "string" ? d.crencas_adulto : "").trim() || null,
       };
