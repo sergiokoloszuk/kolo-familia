@@ -633,6 +633,7 @@ export async function conversar(
     if (erroHist) throw erroHist;
 
     const segundos = segundosRestantes(linha.expira_em, agora);
+    const inicioGeracao = Date.now();
     let resposta: string;
     let sugestoes: string[] = [];
     let tipoTurno: TipoTurnoDemo = "orientacao";
@@ -651,9 +652,23 @@ export async function conversar(
         segundos,
       });
     } catch (e) {
+      // A reserva não pode transformar uma falha técnica/editorial em um
+      // turno consumido. O CAS mantém a proteção contra concorrência e torna
+      // segura uma nova tentativa da mesma mensagem.
+      const { data: liberada, error: erroLiberacao } = await admin
+        .from(TABELA)
+        .update({ turnos: turnosAntes })
+        .eq("id", linha.id)
+        .eq("turnos", turnosAntes + 1)
+        .select("id");
+      const reservaLiberada = !erroLiberacao && Array.isArray(liberada) && liberada.length === 1;
       await registrar("demo_modelo_falhou", "error", "modelo indisponível na demonstração", {
         demo_id: linha.id,
-        erro: e instanceof Error ? e.message : "erro",
+        turno: turnosAntes + 1,
+        duracao_ms: Date.now() - inicioGeracao,
+        reserva_liberada: reservaLiberada,
+        erro: erroSeguroParaLog(e),
+        ...(erroLiberacao ? { erro_liberacao: erroSeguroParaLog(erroLiberacao) } : {}),
       });
       return { ok: false, motivo: "indisponivel" };
     }

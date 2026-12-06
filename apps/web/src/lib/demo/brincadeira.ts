@@ -74,6 +74,27 @@ export function problemasBrincadeiraDemo(
   return [...new Set(falhas)];
 }
 
+/**
+ * O modelo às vezes entrega os três blocos corretos e esquece apenas de
+ * destacar o nome. Isso é apresentação, não indisponibilidade: promovemos a
+ * primeira linha anterior a "Para quê"; sem linha aproveitável, usamos um
+ * título neutro, sem inventar uma segunda atividade.
+ */
+export function garantirTituloBrincadeiraDemo(texto: string): string {
+  const problemas = problemasBrincadeiraDemo(texto, null);
+  if (problemas.length !== 1 || problemas[0] !== "sem_titulo") return texto;
+  const inicio = texto.search(/\*\*Para qu[eê]:?\*\*/iu);
+  if (inicio < 0) return texto;
+  const antes = texto.slice(0, inicio).trim();
+  const linhas = antes.split(/\n+/u).map((linha) => linha.replace(/^#{1,6}\s+/u, "").trim()).filter(Boolean);
+  const candidata = linhas.at(-1)?.replace(/^\*+|\*+$/gu, "").trim();
+  const titulo = candidata && candidata.length >= 3 && candidata.length <= 100
+    ? candidata
+    : "Uma brincadeira para testar juntos";
+  const corpo = texto.slice(inicio).trimStart();
+  return `**${titulo}**\n\n${corpo}`;
+}
+
 export function instrucaoBrincadeiraDemo(params: {
   anterior: AncoraBrincadeiraDemo | null;
   temAtividadeRecuperada: boolean;

@@ -7,6 +7,10 @@ export type ProblemaQualidadeV5 =
   | "pergunta_sem_respostas_guiadas"
   | "investigacao_sem_respostas_guiadas";
 
+const PADRAO_ABSOLVICAO = /\b(?:voce nao (?:esta|ta) (?:criando|estragando|causando|fazendo)|voce nao (?:e|eh) (?:uma )?(?:mae|madrasta|avo|tia|responsavel)|nao (?:e|eh) culpa sua|voce nao tem culpa|voce fez bem em (?:contar|dizer|falar|trazer|admitir)|vicio de colo)\b/gu;
+const PADRAO_AUDIO = /\b(?:(?:pode|prefere|se quiser|manda|mande|envia|envie|responda)[^.?!\n]{0,70}(?:audio|gravacao)|por audio)\b/gu;
+const PADRAO_ESCALA = /\b(?:(?:de )?0 a 10|zero a dez|nota (?:de )?(?:0|zero))\b/u;
+
 const normalizar = (texto: string) => texto
   .normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "")
@@ -48,14 +52,14 @@ export function problemasQualidadeRespostaV5(params: {
   const texto = normalizar(params.resposta);
 
   if (ocorrenciaNaoNegada(texto,
-    /\b(?:voce nao (?:esta|ta) (?:criando|estragando|causando|fazendo)|voce nao (?:e|eh) (?:uma )?(?:mae|madrasta|avo|tia|responsavel)|nao (?:e|eh) culpa sua|voce nao tem culpa|voce fez bem em (?:contar|dizer|falar|trazer|admitir)|vicio de colo)\b/gu)) {
+    PADRAO_ABSOLVICAO)) {
     problemas.push("absolvicao_automatica");
   }
   if (!params.audioDisponivel && ocorrenciaNaoNegada(texto,
-    /\b(?:(?:pode|prefere|se quiser|manda|mande|envia|envie|responda)[^.?!\n]{0,70}(?:audio|gravacao)|por audio)\b/gu)) {
+    PADRAO_AUDIO)) {
     problemas.push("oferta_audio_indisponivel");
   }
-  if (/\b(?:(?:de )?0 a 10|zero a dez|nota (?:de )?(?:0|zero))\b/u.test(texto)) {
+  if (PADRAO_ESCALA.test(texto)) {
     problemas.push("escala_numerica");
   }
   if (/\*{4,}/u.test(params.resposta)) problemas.push("marcador_negrito_vazio");
@@ -68,6 +72,53 @@ export function problemasQualidadeRespostaV5(params: {
     problemas.push("pergunta_sem_respostas_guiadas");
   }
   return [...new Set(problemas)];
+}
+
+function frases(texto: string): string[] {
+  return texto
+    .split(/(?<=[.!?])(?=\s|$)|\n+/u)
+    .map((parte) => parte.trim())
+    .filter(Boolean);
+}
+
+function falaLiteral(frase: string): boolean {
+  return /[“"][^”"]*[?”"]/u.test(frase) || /^\s*>/u.test(frase);
+}
+
+/**
+ * Última rede depois da regeneração editorial. Ela não inventa orientação:
+ * remove somente a frase que o portão já provou ser imprópria e preserva o
+ * restante da resposta. Perguntas da Demo saem porque as portas ficam na UI;
+ * em Temas, as portas reais são anexadas como marcadores estruturados.
+ */
+export function recuperarRespostaQualidadeV5(params: {
+  resposta: string;
+  problemas: readonly ProblemaQualidadeV5[];
+  superficie: "demo" | "temas";
+  portasTemas?: readonly string[];
+}): string {
+  const proibidos = new Set(params.problemas);
+  let partes = frases(normalizarMarcacaoV5(params.resposta)).filter((frase) => {
+    const n = normalizar(frase);
+    if (proibidos.has("absolvicao_automatica") && ocorrenciaNaoNegada(n, PADRAO_ABSOLVICAO)) return false;
+    if (proibidos.has("oferta_audio_indisponivel") && ocorrenciaNaoNegada(n, PADRAO_AUDIO)) return false;
+    if (proibidos.has("escala_numerica") && PADRAO_ESCALA.test(n)) return false;
+    if (proibidos.has("pergunta_sem_respostas_guiadas") && params.superficie === "demo"
+      && frase.includes("?") && !falaLiteral(frase)) return false;
+    return true;
+  });
+
+  if (!partes.length) partes = ["**Vamos por uma parte de cada vez**", "Escolha abaixo o que você quer aprofundar agora."];
+  let resposta = partes.join("\n\n");
+
+  if (params.superficie === "temas"
+    && proibidos.has("pergunta_sem_respostas_guiadas")
+    && !/\[\[OPCAO:\s*[^\]]+\]\]/u.test(resposta)) {
+    const portas = [...new Set(params.portasTemas ?? [])].filter(Boolean).slice(0, 3);
+    if (portas.length) resposta += `\n\n${portas.map((porta) => `[[OPCAO: ${porta}]]`).join("\n")}`;
+  }
+
+  return normalizarMarcacaoV5(resposta);
 }
 
 export function instrucaoReformularQualidadeV5(params: {

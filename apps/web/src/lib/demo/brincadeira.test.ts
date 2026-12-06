@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   brincadeiraAnteriorDemo,
+  garantirTituloBrincadeiraDemo,
   pedidoBrincadeiraDemo,
   portasDepoisDoTurnoDemo,
   problemasBrincadeiraDemo,
@@ -44,5 +45,19 @@ describe("porta Brincadeiras da Demo", () => {
     const portas = ["O que evitar", "Brincadeiras", "Quero tudo"];
     expect(portasDepoisDoTurnoDemo([{ papel: "ayla", texto: jogo() }], portas)).toEqual(["O que evitar", "Quero tudo"]);
     expect(portasDepoisDoTurnoDemo([], portas)).toEqual(portas);
+  });
+
+  it("promove o nome entregue sem negrito em vez de devolver 503", () => {
+    const semDestaque = `Jogo da ponte\n\n**Para quê:** praticar a passagem.\n\n**Regras do jogo**\n1. Faça a ponte.\n\n**Como falar**\n“Agora atravessa.”`;
+    const recuperada = garantirTituloBrincadeiraDemo(semDestaque);
+    expect(recuperada).toContain("**Jogo da ponte**");
+    expect(problemasBrincadeiraDemo(recuperada, null)).toEqual([]);
+  });
+
+  it("usa título neutro quando os blocos vieram completos sem nome", () => {
+    const semNome = `**Para quê:** praticar.\n\n**Regras do jogo**\n1. Faça.\n\n**Como falar**\n“Vamos.”`;
+    const recuperada = garantirTituloBrincadeiraDemo(semNome);
+    expect(recuperada).toMatch(/^\*\*Uma brincadeira para testar juntos\*\*/u);
+    expect(problemasBrincadeiraDemo(recuperada, null)).toEqual([]);
   });
 });

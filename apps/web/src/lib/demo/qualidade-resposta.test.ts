@@ -4,6 +4,7 @@ import {
   problemasQualidadeRespostaDemo,
   problemasQualidadeResumoDemo,
 } from "./qualidade-resposta";
+import { recuperarRespostaQualidadeV5 } from "@/lib/conducao/qualidade-v5";
 
 const auditar = (
   resposta: string,
@@ -60,5 +61,27 @@ describe("qualidade editorial da Demo", () => {
   it("aplica as proteções editoriais também ao resumo", () => {
     expect(problemasQualidadeResumoDemo("Você não está criando um vício de colo. ****"))
       .toEqual(expect.arrayContaining(["absolvicao_automatica", "marcador_negrito_vazio"]));
+  });
+
+  it("recupera a entrega da Demo sem transformar pergunta editorial em 503", () => {
+    const resposta = recuperarRespostaQualidadeV5({
+      resposta: "**Um caminho**\n\nComece pela transição. Isso cabe na rotina de vocês?",
+      problemas: ["pergunta_sem_respostas_guiadas"],
+      superficie: "demo",
+    });
+    expect(resposta).toContain("Comece pela transição.");
+    expect(resposta).not.toContain("?");
+    expect(auditar(resposta)).toEqual([]);
+  });
+
+  it("recupera Temas com portas reais quando a segunda saída ainda pergunta sem opções", () => {
+    const resposta = recuperarRespostaQualidadeV5({
+      resposta: "**Um caminho**\n\nComece pela transição. Isso cabe na rotina?",
+      problemas: ["pergunta_sem_respostas_guiadas"],
+      superficie: "temas",
+      portasTemas: ["Entender o que está por trás", "O que evitar", "Quero tudo"],
+    });
+    expect(resposta).toContain("[[OPCAO: Entender o que está por trás]]");
+    expect(resposta).toContain("[[OPCAO: Quero tudo]]");
   });
 });

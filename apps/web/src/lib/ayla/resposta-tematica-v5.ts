@@ -8,8 +8,11 @@ import {
   instrucaoReformularQualidadeV5,
   normalizarMarcacaoV5,
   problemasQualidadeRespostaV5,
+  recuperarRespostaQualidadeV5,
 } from "@/lib/conducao/qualidade-v5";
 import { extrairOpcoesAyla } from "@/lib/ayla/ayla-por-tema";
+import { comRetentativaCurta } from "@/lib/conducao/retentativa";
+import { OPCOES_PRIMEIRA_ORIENTACAO_V5 } from "@/lib/conducao/voz-formato-v5";
 
 type Gerar = (entrada: EntradaConversacional) => Promise<SaidaConversacional>;
 
@@ -44,7 +47,9 @@ export async function gerarRespostaTematicaV5(params: {
   const gerar = params.gerar ?? gerarConversacional;
   const geracoes: SaidaConversacional[] = [];
 
-  let r = await gerar(params.entrada);
+  const gerarComRede = (entrada: EntradaConversacional) => comRetentativaCurta(() => gerar(entrada));
+
+  let r = await gerarComRede(params.entrada);
   geracoes.push(r);
   let bruto = r.texto.trim();
 
@@ -53,7 +58,7 @@ export async function gerarRespostaTematicaV5(params: {
   let vazamentoDetectado = vazamento;
 
   if (vazamento) {
-    r = await gerar({
+    r = await gerarComRede({
       ...params.entrada,
       system: `${params.entrada.system}\n\n${vazamento.fronteira.instrucao(vazamento.achados)}`,
     });
@@ -75,7 +80,7 @@ export async function gerarRespostaTematicaV5(params: {
 
   if (problemas.length) {
     reformuladaPorQualidade = true;
-    r = await gerar({
+    r = await gerarComRede({
       ...params.entrada,
       system: `${params.entrada.system}\n\n${instrucaoReformularQualidadeV5({
         problemas,
@@ -96,9 +101,22 @@ export async function gerarRespostaTematicaV5(params: {
           permitirPerguntaComOpcoes: true,
         });
     if (problemas.length) {
-      throw new Error(
-        `Resposta temática rejeitada pelo portão v5: ${problemas.join(",")}`,
-      );
+      bruto = recuperarRespostaQualidadeV5({
+        resposta: bruto,
+        problemas,
+        superficie: "temas",
+        portasTemas: OPCOES_PRIMEIRA_ORIENTACAO_V5,
+      });
+      problemas = problemasQualidadeRespostaV5({
+        resposta: bruto,
+        investigacao: false,
+        sugestoes: extrairOpcoesAyla(bruto),
+        audioDisponivel: true,
+        permitirPerguntaComOpcoes: true,
+      });
+      if (problemas.length) {
+        throw new Error(`Resposta temática irrecuperável pelo portão v5: ${problemas.join(",")}`);
+      }
     }
   }
 

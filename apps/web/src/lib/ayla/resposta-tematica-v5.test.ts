@@ -64,16 +64,17 @@ describe("gerarRespostaTematicaV5", () => {
     expect(r.texto).toContain("Outra forma de ver");
   });
 
-  it("falha fechado quando a segunda saída também viola a voz", async () => {
-    await expect(
-      gerarRespostaTematicaV5({
-        entrada,
-        diagnosticoRegistrado: null,
-        nomeCuidador: "Paula",
-        nomeMembro: "Lia",
-        canalPiso: "web",
-        gerar: async () => saida("Você não tem culpa. Isso cabe na rotina?"),
-      }),
-    ).rejects.toThrow("Resposta temática rejeitada pelo portão v5");
+  it("mantém a orientação e acrescenta portas quando a segunda saída ainda viola a voz", async () => {
+    const r = await gerarRespostaTematicaV5({
+      entrada,
+      diagnosticoRegistrado: null,
+      nomeCuidador: "Paula",
+      nomeMembro: "Lia",
+      canalPiso: "web",
+      gerar: async () => saida("**Outra forma de ver**\n\nVocê não tem culpa. O começo pode estar pesado. Isso cabe na rotina?"),
+    });
+    expect(r.texto).toContain("O começo pode estar pesado.");
+    expect(r.texto).not.toContain("não tem culpa");
+    expect(r.texto).toContain("[[OPCAO: Entender o que está por trás]]");
   });
 });

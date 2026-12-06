@@ -404,6 +404,22 @@ describe("3. conversar", () => {
     expect(prompts).toHaveLength(0);
   });
 
+  it("falha de geração libera a reserva e não consome o turno", async () => {
+    const { token } = await demoConfirmada();
+    const comFalha = {
+      ...deps(),
+      responder: async () => { throw new Error("falha editorial sintética"); },
+    };
+    expect(await conversar(comFalha, { token, texto: "primeira tentativa" }))
+      .toEqual({ ok: false, motivo: "indisponivel" });
+    expect(db.linhas("demonstracoes_ayla")[0].turnos).toBe(0);
+    expect(db.linhas("demonstracao_mensagens")).toHaveLength(0);
+    expect(logs.some((item) => item.kind === "demo_modelo_falhou"
+      && typeof item.payload === "object"
+      && item.payload !== null
+      && (item.payload as { reserva_liberada?: boolean }).reserva_liberada === true)).toBe(true);
+  });
+
   it("registra a interrupção terminal sem texto, telefone ou dado da criança", async () => {
     const { token } = await demoConfirmada();
     const comUrgencia = {

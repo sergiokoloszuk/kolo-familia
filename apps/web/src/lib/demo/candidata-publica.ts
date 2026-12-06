@@ -33,6 +33,7 @@ import {
 } from "./contexto";
 import {
   brincadeiraAnteriorDemo,
+  garantirTituloBrincadeiraDemo,
   instrucaoBrincadeiraDemo,
   pedidoBrincadeiraDemo,
   portasDepoisDoTurnoDemo,
@@ -43,6 +44,7 @@ import {
   normalizarMarcacaoDemo,
   problemasQualidadeRespostaDemo,
 } from "./qualidade-resposta";
+import { recuperarRespostaQualidadeV5 } from "@/lib/conducao/qualidade-v5";
 
 /**
  * A voz da demonstração pública — a mesma montagem que a responsável aprovou
@@ -223,13 +225,27 @@ export async function responderDemoPublica(p: {
   if (pediuBrincadeira && temAtividadeRecuperada && !usarRespostaSeguraDoPadrao && !fronteira) {
     const problemasFinais = problemasBrincadeiraDemo(turno.resposta, brincadeiraAnterior);
     if (problemasFinais.length) {
-      throw new Error(`A brincadeira precisa ser reformulada: ${problemasFinais.join(",")}`);
+      const recuperada = garantirTituloBrincadeiraDemo(turno.resposta);
+      const restantes = problemasBrincadeiraDemo(recuperada, brincadeiraAnterior);
+      if (restantes.length) {
+        throw new Error(`A brincadeira precisa ser reformulada: ${restantes.join(",")}; etapa=${etapaGeracao}; prompt_chars=${contexto.system.length}`);
+      }
+      turno = { ...turno, resposta: recuperada };
     }
   }
   if (!usarRespostaSeguraDoPadrao && !fronteira) {
-    const problemasFinais = problemasQualidadeRespostaDemo(turno);
+    let problemasFinais = problemasQualidadeRespostaDemo(turno);
     if (problemasFinais.length) {
-      throw new Error(`A resposta ainda contém desvio editorial: ${problemasFinais.join(",")}`);
+      const recuperada = recuperarRespostaQualidadeV5({
+        resposta: turno.resposta,
+        problemas: problemasFinais,
+        superficie: "demo",
+      });
+      turno = { ...turno, resposta: recuperada };
+      problemasFinais = problemasQualidadeRespostaDemo(turno);
+      if (problemasFinais.length) {
+        throw new Error(`A resposta ainda contém desvio editorial: ${problemasFinais.join(",")}; etapa=${etapaGeracao}; prompt_chars=${contexto.system.length}`);
+      }
     }
   }
   if (!usarRespostaSeguraDoPadrao && !validateAntiCopy(turno.resposta, bps).ok) {

@@ -10,6 +10,7 @@ import { projetarFontesWeb, type FonteProjetadaWeb, type IdadeContextoWeb } from
 import { estadoTurnoWeb, falaDireta, querAdaptar, riscoPersistidoWeb, type EstadoTurnoWeb } from "./turno";
 import { propostaEquivalenteWeb } from "./repeticao";
 import { violacaoRespostaWeb } from "./validacao";
+import { comRetentativaCurta } from "@/lib/conducao/retentativa";
 
 export { riscoPersistidoWeb } from "./turno";
 
@@ -139,7 +140,9 @@ export async function gerarCandidataWeb(
   for (let i = 0; i < 2; i++) {
     const motivoAnterior = tentativas.at(-1)?.motivo;
     const system = i ? `${contexto.system}\nA saída anterior foi rejeitada pelo sinal ${motivoAnterior}. Mude a intervenção se a família pediu adaptação; respeite recusa e limites. Sem atribuir emoção, causa, eficácia ou resultado. Não exponha a verificação interna.` : contexto.system;
-    const r = await gerarConversacional({ ...payload, system });
+    // Retenta somente falha técnica do provider. Rejeição editorial continua
+    // sendo tratada abaixo, sem multiplicar a conversa nem persistir a pessoa.
+    const r = await comRetentativaCurta(() => gerarConversacional({ ...payload, system }));
     const repetiu = contexto.adaptar && propostaLiteralRepetida(contexto.anterior, r.texto);
     const equivalente = contexto.adaptar && !repetiu && propostaEquivalenteWeb(contexto.anterior, r.texto);
     const violacao = violacaoRespostaWeb(r.texto, contexto.turno?.recusa ?? false);

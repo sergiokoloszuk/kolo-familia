@@ -117,10 +117,11 @@ describe("regeneração limitada e contabilidade de cada chamada", () => {
   it("primeira descartada fica contabilizada antes de a segunda falhar", async () => {
     const ordem: string[] = [];
     m.gerar.mockImplementationOnce(async () => { ordem.push("modelo1"); return resultado('Diga “agora guardar, depois banho”.'); })
-      .mockImplementationOnce(async () => { ordem.push("modelo2"); throw new Error("Falha fictícia do provider"); });
+      .mockImplementationOnce(async () => { ordem.push("modelo2"); throw new Error("Falha fictícia do provider"); })
+      .mockImplementationOnce(async () => { ordem.push("modelo2_retry"); throw new Error("Falha fictícia do provider"); });
     const registrar = vi.fn(async (tentativa: TentativaCandidata) => { ordem.push(`uso${tentativa.numero}`); });
     await expect(gerarCandidataWeb(payload, await contexto(), registrar)).rejects.toThrow("Falha fictícia");
-    expect(ordem).toEqual(["modelo1", "uso1", "modelo2"]); expect(registrar).toHaveBeenCalledTimes(1);
+    expect(ordem).toEqual(["modelo1", "uso1", "modelo2", "modelo2_retry"]); expect(registrar).toHaveBeenCalledTimes(1);
     expect(registrar.mock.calls[0][0]).toMatchObject({ descartada: true, numero: 1 });
   });
 });
