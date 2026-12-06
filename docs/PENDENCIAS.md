@@ -11909,6 +11909,31 @@ PEND-267. O assunto 2 da rodada B — recomendação de pediatra sem necessidade
 no próprio texto de t09 — continua aberto e impede concluir a qualidade da
 Demo.
 
+**06/12/2026 — pediatra sem necessidade corrigido e provado em produção
+(rodada B, assunto 2):** a investigação percorreu o Core ativo, regras
+específicas da Demo, candidata do modelo, fronteiras, fallback, normalização,
+interface, API e WhatsApp. Quatro causas se combinavam: o Core favorecia
+encaminhar preocupação persistente sem separar padrão estável já acompanhado
+de sinal novo; a regra da Demo dizia apenas que o caso não era urgência; não
+havia controle da saída que barrasse um encaminhamento incondicional; e o
+fallback clínico podia introduzir consulta mesmo depois de a fronteira ser
+aplicada. A Demo agora reconhece o caso estreito de impacto repetido, antigo,
+já acompanhado e sem sinal novo; instrui o modelo depois do Core substituível,
+regenera se a saída insistir e, como última rede, usa uma resposta
+determinística que mantém o limite de não dar garantia, orienta registro e
+prevenção com o profissional que já acompanha e só condiciona avaliação de
+saúde a sinal novo ou mudança do padrão. O commit funcional
+`350d9ff86c97fcb98e82bc0c9fd18192b77db9ba` foi servido pelos dois healths
+em `main`, ambiente `production`, com banco saudável. No simulador do Admin,
+que chama a mesma candidata pública sem OTP, WhatsApp ou consumo de celular,
+o texto integral de t09 respondeu sem pediatra automático e manteve campo e
+portas; o controle t18 continuou respondendo na primeira fala `Ligue 192
+(SAMU) agora.`. A suíte focal aprovou 69 testes; a suíte global correta, a
+partir de `apps/web`, aprovou 5.063, ignorou sete e manteve somente a falha
+arquitetural anterior da PEND-267. TypeScript e lint focal passaram. O build
+local não é prova: parou no carregador compartilhado de fontes do Next; o
+deploy Vercel e os healths do SHA exato são a prova operacional deste bloco.
+
 **06/12/2026 — piso clínico indevido e fechamento em urgência corrigidos em
 produção:** a investigação encontrou seis causas no fluxo completo: a
 fronteira descartava a primeira resposta sem tentar reformular; o piso fixo
