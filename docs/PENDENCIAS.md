@@ -72,7 +72,7 @@ PEND-092 → 017 → 098 → 093 → 094 → 095 → 039 → 042 → 097 → 099
 substitui a prioridade atual de segurança nem a análise de produção.
 
 <!-- PENDENCIAS-INDEX:START -->
-Índice completo gerado de 203 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
+Índice completo gerado de 204 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
 
 | ID | Pendência | Prioridade | Estado da ficha |
 |---|---|---|---|
@@ -279,6 +279,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-265](#pend-265) | Teste do menu familiar ainda exige cinco portas depois da inclusão da Ayla por tema | P2 · | CONCLUÍDA. - |
 | [PEND-266](#pend-266) | Ampliar o monitor do WhatsApp em relatórios diário, semanal e mensal | P1 | PARCIAL — R10 IMPLEMENTADO LOCALMENTE; PUBLICAÇÃO E TESTE REAL PENDENTES |
 | [PEND-267](#pend-267) | Contrato comum de orientação existe no Legacy do WhatsApp, mas não no caminho Oficial | P1 | PENDENTE — REGRESSÃO GLOBAL MORDE; CORREÇÃO BLOQUEADA PELO ESCOPO ATUAL |
+| [PEND-268](#pend-268) | Meu bem-estar existe como skill, mas não possui repertório curado para virar Especialista por tema | P1 | PENDENTE — NÃO EXPOR UM ESPECIALISTA GENÉRICO |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -11885,6 +11886,30 @@ decidir se restaura.
 Bloco: **F · Assinatura, cobrança e fiscal** · Prioridade: **P1**
 STATUS: **PARCIAL — ENTRADA SEGURA V2 ATIVA EM PRODUÇÃO; JORNADA HUMANA E DEMAIS BLOCOS PENDENTES** · Aberta em: 2026-11-27
 
+**06/12/2026 — piso clínico indevido e fechamento em urgência corrigidos em
+produção:** a investigação encontrou seis causas no fluxo completo: a
+fronteira descartava a primeira resposta sem tentar reformular; o piso fixo
+sempre citava pediatra e SAMU; a Demo continuava mostrando checagens, resumo,
+preço e indicação mesmo em `seguranca`; o tipo do turno sumia ao recarregar; a
+telemetria não distinguia resposta descartada de piso final; e tokens/tempo não
+somavam a regeneração. A candidata agora regenera uma vez, usa piso específico
+da Web sem criar urgência, encerra a jornada comercial em segurança, persiste o
+tipo e registra tentativas. Prova: 158 testes dirigidos, TypeScript, lint focal
+e compilação Next passaram; o pré-render local parou somente pela ausência das
+variáveis do Supabase neste worktree. O commit
+`e6be683f7c0f546f79b64615445f6d08cf2d32a4` recebeu deploy e os dois healths
+serviram o SHA exato em `main`, `production`, com banco e dependências
+saudáveis. Não houve disparo de WhatsApp nem uso de família real. O reteste
+humano t00, t18 e Respiro continua pendente; por isso a ficha segue parcial.
+
+**06/12/2026 — profundidade v5 em candidata local:** a Demo já ranqueava o
+repertório pelo relato, mas o contrato não exigia recorte não óbvio,
+reenquadramento da crença explicitamente dita nem brincadeira recuperada da
+skill em toda orientação pedagógica. A candidata acrescenta essas obrigações,
+o formato de cada porta e a checagem de fatos do retrato. Ainda falta publicar,
+provar saída real do modelo e verificar se o formato é obedecido — presença da
+regra no prompt não é aceite de conversa.
+
 Backend pronto na branch comercial/virada-2026-12: migração 0101
 (`demonstracoes_ayla`, `demonstracao_mensagens`, 1 por número no índice único,
 RLS sem políticas), rotas `/api/demo/{codigo,confirmar,mensagem,encerrar}`
@@ -12315,6 +12340,21 @@ STATUS: **PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE** · Aberta em: 2
 Bloco: **B · Ayla** · Prioridade: **P1**
 STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-01
 
+- **06/12/2026, investigação de profundidade:** os Especialistas fixavam a
+  skill correta, mas fora do piloto 4A escolhiam sempre as mesmas boas práticas
+  de maior peso; o relato atual não participava do ranking. Além disso,
+  `CRENÇA A DESFAZER` chegava ao modelo apenas como bastidor e o contrato não
+  obrigava trabalhar primeiro uma crença que a mãe dissesse explicitamente.
+  A candidata local passa o relato somente aos Especialistas para ordenar BPs
+  **ativas**, sem ligar Perfil/Base 2/rascunhos e sem alcançar o WhatsApp; exige
+  mecanismo específico, estratégia da skill, crença explícita antes da técnica,
+  brincadeira recuperada e hierarquia visual. O export somente leitura de
+  26/11, com 372 BPs ativas, comprovou atividades e crenças em todos os 12
+  temas expostos. `meu_bem_estar` tinha zero BP vinculada e não foi exposto
+  artificialmente como 13º tema; a lacuna virou PEND-268. Prova local atual:
+  11 arquivos e 158 testes dirigidos passaram. Publicação, saída real do
+  modelo e reteste humano de Rotina, Emocional, Sensorial e Sono ainda faltam.
+
 - **Publicado:** commit `98c4501a`, Vercel `success` em 01/12/2026; a rota
   `/ayla-por-tema` respondeu HTTP 200 em produção.
 - **O que já foi provado:** build Next.js com `--webpack` passou; typecheck
@@ -12526,7 +12566,34 @@ STATUS: **PENDENTE — REGRESSÃO GLOBAL MORDE; CORREÇÃO BLOQUEADA PELO ESCOPO
   protocolo de teste real e fazer a regressão completa passar sem ampliar a
   lista `SO_NO_LEGACY_CONHECIDO`.
 
-**Proximo ID livre: PEND-268. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+### PEND-268
+
+**Meu bem-estar existe como skill, mas não possui repertório curado para virar Especialista por tema**
+
+Bloco: **B · Ayla** · Prioridade: **P1**
+STATUS: **PENDENTE — NÃO EXPOR UM ESPECIALISTA GENÉRICO** · Aberta em: 2026-12-06
+
+- **Achado:** o export somente leitura
+  `boas-praticas-ayla-ativas-2026-11-26.json`, com 372 BPs ativas, tem zero
+  registro cujo `skills_relacionadas` contenha `meu_bem_estar`. As outras 12
+  skills expostas na Ayla por tema têm entre 27 e 76 BPs cada; todas possuem
+  material de crenças e atividades. A ficha anterior do acervo já citava
+  `meu_bem_estar` entre as lacunas; a nova contagem confirmou que o problema
+  continua no último export disponível.
+- **Por que importa:** o template curto da skill descreve objetivo, tom, escopo
+  e limites, mas não substitui repertório. Criar o cartão agora produziria o
+  mesmo conselho genérico que esta missão está removendo e não permitiria
+  sustentar crenças, apoio concreto e atividades sem invenção.
+- **Decisão conservadora:** a Ayla por tema continua com 12 temas. `Respiro da
+  Mãe` permanece uma porta opcional da Demo/Temas e não finge ser a skill
+  completa. O WhatsApp não foi alterado.
+- **Critério de conclusão:** curar e aprovar repertório próprio de bem-estar do
+  adulto (incluindo crenças, pedidos de ajuda, apoio concreto e atividades
+  adequadas ao cuidador), publicar com rastreabilidade, provar recuperação por
+  relato e faixa aplicável e validar uma conversa humana antes de expor o 13º
+  cartão.
+
+**Proximo ID livre: PEND-269. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.

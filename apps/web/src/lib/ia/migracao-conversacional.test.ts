@@ -56,8 +56,9 @@ describe("billing: provider e modelo vêm do RETORNO da chamada", () => {
     }
   });
 
-  it("os tokens também saem do retorno normalizado", () => {
-    expect(ROTA_WEB).toMatch(/input_tokens: r\.tokensIn/);
+  it("os tokens também saem do retorno normalizado, somando regenerações", () => {
+    expect(ROTA_WEB).toMatch(/geracoes\.reduce\(\(total, geracao\) => total \+ geracao\.tokensIn/);
+    expect(ROTA_WEB).toMatch(/input_tokens: tokensInput/);
     expect(RESPONDER).toMatch(/output_tokens: r\.tokensOut/);
   });
 });

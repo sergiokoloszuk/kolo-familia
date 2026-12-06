@@ -31,6 +31,24 @@ describe("voz e formato v5 em Temas + Demo", () => {
     expect(CONTRATO_VOZ_FORMATO_V5).toContain("quando a pessoa escolhe essa porta");
   });
 
+  it("exige recorte novo, crença explícita e brincadeira da skill nas duas superfícies", () => {
+    expect(CONTRATO_VOZ_FORMATO_V5).toContain("PROFUNDIDADE — A ENTREGA PRECISA MUDAR O OLHAR");
+    expect(CONTRATO_VOZ_FORMATO_V5).toContain("nunca podem ser o plano inteiro");
+    expect(CONTRATO_VOZ_FORMATO_V5).toContain("EXPLICITAMENTE revelar uma crença");
+    expect(CONTRATO_VOZ_FORMATO_V5).toContain("reenquadre isso ANTES da técnica");
+    expect(CONTRATO_VOZ_FORMATO_V5).toContain("Toda orientação pedagógica inclui pelo menos uma brincadeira");
+    expect(CONTRATO_VOZ_FORMATO_V5).toContain("esteja em “ATIVIDADES”");
+    expect(CONTRATO_VOZ_FORMATO_V5).toContain("título**, **por que isso ajuda**, **como falar** e **o que isso treina**");
+    expect(CONTRATO_VOZ_FORMATO_V5).toContain("Respiro da Mãe, investigação factual e segurança não recebem brincadeira obrigatória");
+  });
+
+  it("abre pela cena e pelo cérebro sem transformar a resposta em aula", () => {
+    expect(CONTRATO_VOZ_FORMATO_V5).toContain("o que parece, o que pode estar acontecendo e o que isso muda na prática");
+    expect(CONTRATO_VOZ_FORMATO_V5).toContain("uma ou duas frases");
+    expect(CONTRATO_VOZ_FORMATO_V5).toContain("no máximo uma metáfora curta por bloco");
+    expect(CONTRATO_VOZ_FORMATO_V5).toContain("não abra com “respira”");
+  });
+
   it("a primeira orientação dos Temas expõe as nove portas e Quero tudo é completo", () => {
     expect(OPCOES_PRIMEIRA_ORIENTACAO_V5).toHaveLength(9);
     for (const opcao of OPCOES_PRIMEIRA_ORIENTACAO_V5) {

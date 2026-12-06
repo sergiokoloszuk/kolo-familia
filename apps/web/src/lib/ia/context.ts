@@ -137,11 +137,16 @@ export async function buildContext(
     /**
      * O que a família acabou de escrever.
      *
-     * Só o piloto de Estratégias passa (FASE 4A.1). Sem ele, tudo abaixo se
-     * comporta como antes — é assim que o WhatsApp e o resto da web ficam
-     * intocados enquanto isto é medido.
+     * O piloto 4A e os Especialistas por tema passam o relato. A flag separada
+     * abaixo permite ao Especialista ranquear apenas BPs ativas sem ligar
+     * Perfil consultável, Base 2 ou rascunhos; o WhatsApp fica intocado.
      */
     relato?: string | null;
+    /**
+     * Especialistas por tema: ranqueia somente as BPs ativas pelo relato atual,
+     * sem ligar os outros recursos do piloto 4A nem alcançar o WhatsApp.
+     */
+    aderenciaAoRelato?: boolean;
   },
 ): Promise<ContextoSkillResposta> {
   const { familyId, membroAtipicoId, skills, conversaId } = params;
@@ -152,6 +157,8 @@ export async function buildContext(
   // argumento — um booleano global que alcançava as 172 famílias de uma vez.
   // O piloto restrito exigiu granularidade por família; ver `conducao/piloto.ts`.
   const piloto = pilotoQuatroA(familyId) && Boolean(params.relato?.trim());
+  const aderenciaAoRelato = Boolean(params.relato?.trim()) &&
+    (piloto || params.aderenciaAoRelato === true);
 
   // União dos campos do Kolo Vivo que essas skills consomem
   const camposMembroAcionados = new Set<string>();
@@ -340,10 +347,10 @@ export async function buildContext(
     skills: skillsNomes,
     tags: [...tagsConhecimento],
     idade: membroFoco?.idade ?? null,
-    // FASE 4A.1 · o ranking por aderência. Fora do piloto isto é `undefined`, e
-    // `recuperarBoasPraticas` volta a escolher as 3 por peso — que é o que ele
-    // sempre fez e o que o WhatsApp continua recebendo.
-    relato: piloto ? params.relato : undefined,
+    // Ranking por aderência no piloto 4A ou no Especialista. Fora desses dois
+    // caminhos isto é `undefined`: o WhatsApp e a web geral continuam com a
+    // seleção anterior por peso.
+    relato: aderenciaAoRelato ? params.relato : undefined,
     // FASE 4A.3 · o repertório novo entra SÓ no piloto, e sem sair do rascunho.
     //
     // Publicar (status = ativo) para poder testar exporia o WhatsApp e toda a

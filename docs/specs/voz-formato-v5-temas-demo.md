@@ -29,6 +29,20 @@ acima da v5.
 - A orientação útil tem acolhimento específico, compreensão, título, passos
   claros, falas literais, porquê e respiro visual. O formato varia; não vira
   checklist inteiro nem paredão de texto.
+- A abertura lê a cena e o cérebro em uma ou duas frases: o que parece, o que
+  pode estar acontecendo e o que isso muda na prática. Usa no máximo uma
+  metáfora por bloco e não vira aula de neurociência.
+- Timer, antecipação, rotina visual e aviso prévio podem complementar a ajuda,
+  mas nunca são o plano inteiro. Cada entrega precisa ligar um mecanismo
+  específico da cena a uma estratégia específica da skill recuperada.
+- Quando a pessoa revela uma crença, medo ou interpretação, a Ayla trabalha
+  exatamente essa fala antes da técnica: o que está pesando, outra forma de
+  ver e o que muda na prática. Crenças não declaradas continuam sendo apenas
+  possibilidades para verificar.
+- Toda orientação pedagógica traz uma brincadeira ou atividade recuperada do
+  repertório da skill, com nome, para quê, regras, fala lúdica, variação, o
+  que treina e quando jogar. Investigação factual, segurança e Respiro da Mãe
+  são exceções. Sem atividade recuperada, o sistema não pode inventar fonte.
 - A pessoa vê portas de aprofundamento. Na primeira orientação dos
   Especialistas aparecem: entender o que está por trás; o que evitar; passo a
   passo; brincadeiras; frases prontas; crenças e mindset; plano da semana;
@@ -70,10 +84,13 @@ superfícies.
 3. `Quero tudo` possui saída suficiente para a entrega completa.
 4. Teste prova que WhatsApp não importou a v5.
 5. Testes focais, TypeScript, lint e build passam.
-6. Preview isolado recebe conversas reais do modelo e evidência visual.
-7. Produto valida uma conversa completa em Temas e uma na Demo.
-8. Só após autorização explícita há deploy de produção; depois do aceite é
-   desenhada a migração da Ayla no WhatsApp.
+6. O rollout é feito em blocos pequenos diretamente em produção, por decisão
+   de Produto em 06/12/2026, sempre com testes locais antes, chave de desligar,
+   prova do SHA servido e validação humana imediatamente depois.
+7. Produto valida uma conversa completa em Temas e uma na Demo após cada
+   bloco; falha interrompe o bloco seguinte e aciona rollback ou correção.
+8. A migração da Ayla no WhatsApp só é desenhada depois do aceite humano nas
+   duas superfícies. O contrato v5 não é importado no WhatsApp nesta fase.
 
 ## Aceite humano mínimo
 

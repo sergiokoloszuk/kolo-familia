@@ -179,9 +179,12 @@ export async function prepararRespostaStream(params: {
         membroAtipicoId,
         skills: roteadas.map((r) => r.skill),
         conversaId,
-        // FASE 4A.1 · só a conversa em streaming (Estratégias) passa o relato.
-        // `respondAsOutputType`, logo abaixo, não passa — artefato não é conversa.
+        // A conversa em streaming passa o relato. O piloto 4A usa-o com suas
+        // camadas experimentais; o Especialista usa-o somente para ordenar as
+        // BPs ativas do tema. `respondAsOutputType`, logo abaixo, não passa —
+        // artefato não é conversa.
         relato: userInput,
+        aderenciaAoRelato: Boolean(especialista),
       }),
       (ms) => { tempos.contexto_ms = ms; },
     ),

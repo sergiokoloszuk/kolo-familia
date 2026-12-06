@@ -12,11 +12,12 @@ import {
 } from "./ayla-por-tema";
 
 describe("Ayla por tema", () => {
-  it("oferece os 12 temas da proposta em dois grupos sem chaves repetidas", () => {
+  it("oferece os 12 temas com acervo comprovado em dois grupos sem chaves repetidas", () => {
     expect(TEMAS_AYLA).toHaveLength(12);
     expect(new Set(TEMAS_AYLA.map((tema) => tema.key)).size).toBe(12);
     expect(TEMAS_AYLA.filter((tema) => tema.grupo === "desenvolvimento")).toHaveLength(8);
     expect(TEMAS_AYLA.filter((tema) => tema.grupo === "bem_estar")).toHaveLength(4);
+    expect(temaAylaPorKey("meu-bem-estar")).toBeNull();
   });
 
   it("não substitui silenciosamente uma skill temática ausente", () => {

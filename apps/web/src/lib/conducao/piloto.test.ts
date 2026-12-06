@@ -126,12 +126,13 @@ describe("FASE 4A.1 · as três leituras estão atrás da flag", () => {
     );
   });
 
-  it("4. MORDE: as três leituras não podem rodar fora do piloto", () => {
-    // Se alguém tirar a guarda de qualquer uma delas, o WhatsApp e o resto da
-    // web passam a receber contexto que ninguém mediu.
-    expect(contexto).toMatch(/relato: piloto \? params\.relato : undefined/);
+  it("4. MORDE: Base 2 e Perfil ficam no piloto; aderência extra é só dos Especialistas", () => {
+    expect(contexto).toMatch(/relato: aderenciaAoRelato \? params\.relato : undefined/);
     expect(contexto).toMatch(/const base2 =\s*\n?\s*piloto &&/);
     expect(contexto).toMatch(/const perfilConsultavel =\s*\n?\s*piloto &&/);
+    expect(src("ia/engine.ts")).toContain("aderenciaAoRelato: Boolean(especialista)");
+    expect(src("ayla/responder.ts")).not.toContain("aderenciaAoRelato");
+    expect(src("ayla/orchestrator.ts")).not.toContain("aderenciaAoRelato");
   });
 
   it("5. MORDE: o ranking entra ANTES do corte — depois não escolheria nada", () => {
