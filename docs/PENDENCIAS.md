@@ -6637,15 +6637,16 @@ STATUS: **PROVADA — PARCIAL** · Aberta em: 2026-08-20
 - **RESOLVIDO NAQUELA OCASIÃO** com `notify pgrst, 'reload schema';` — mas
   **manualmente**. O event trigger que deveria disparar a recarga sozinho não
   está funcionando neste ambiente, ou não existe.
-- **05/12/2026 — RECORRÊNCIA PROVADA NA DEMO:** a migração 0103 existia no
-  Postgres e a leitura das colunas novas funcionava, mas o pedido de código
-  parava antes da Z-API ao tentar criar a linha v2. Os logs mostraram o reset
-  de QA concluído e, logo depois, `demo_pedido_erro`, sem qualquer
-  `demo_codigo_envio_falhou`. A recarga manual com
-  `notify pgrst, 'reload schema';` respondeu **Success** no banco de produção.
-  A 0103 passou a terminar com o mesmo `notify`, evitando o cache antigo em
-  novos ambientes; ainda falta provar o gatilho automático geral ou adotar um
-  executor de migrações que sempre aplique essa etapa.
+- **06/12/2026 — RECORRÊNCIA PROVADA NA DEMO E CAUSA CORRIGIDA:** os logs de
+  produção isolaram `PGRST204` na etapa `criar_pendente`, antes da Z-API, para
+  a coluna `aceite_privacidade_em`. A primeira hipótese de cache antigo estava
+  incompleta: a consulta direta a `information_schema.columns` provou **zero
+  linhas**, portanto a migração 0103 ainda não havia sido aplicada ao branch
+  `main PRODUCTION`; o `notify` anterior tinha sido executado sem a DDL. A
+  0103 foi então aplicada no banco principal, terminou com
+  `notify pgrst, 'reload schema';` e a validação posterior encontrou as **25
+  colunas v2** esperadas. Ainda falta provar o gatilho automático geral ou
+  adotar um executor de migrações que sempre aplique DDL + reload na ordem.
 - **POR QUE VAI REPETIR:** vale para **qualquer** migração futura que adicione
   coluna que o app escreva. O sintoma é traiçoeiro — o app segue de pé, a
   leitura funciona, e só a escrita falha, em silêncio se ninguém tiver
@@ -12145,6 +12146,16 @@ Prova local: **31 testes dirigidos**, TypeScript, lint focal e
 banco `ok` e Z-API configurada, e `/teste-gratis` respondeu HTTP 200. A entrega
 do código ainda exige novo teste humano; portanto a frente permanece
 **PARCIAL**.
+
+**06/12/2026 — correção da causa real em produção:** a observabilidade nova
+mostrou `PGRST204` na etapa `criar_pendente` e nomeou a coluna ausente
+`aceite_privacidade_em`. A consulta direta ao banco principal provou que a
+0103 não estava aplicada (zero linhas para a coluna), e não apenas com cache
+antigo. A migração idempotente completa foi aplicada no branch
+`main PRODUCTION`, incluindo o reload do PostgREST; uma consulta posterior
+confirmou as **25 colunas v2** de `demonstracoes_ayla`. Nenhum WhatsApp foi
+disparado nesta validação operacional. O envio real continua aguardando a
+repetição humana e, por isso, o estado segue **PARCIAL**.
 
 **Critério:** demonstração completa com número de QA, segunda tentativa
 bloqueada, Admin livre, resumo recebido, e passagem para cadastro sem teste.
