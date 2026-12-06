@@ -38,6 +38,7 @@ describe("admin da demonstração", () => {
   it("oferece teste ilimitado com o mesmo responder público sem OTP nem celular", () => {
     expect(ACTION).toContain("responderDemoPublica");
     expect(ACTION).not.toContain("simularNoAdmin");
+    expect(ACTION).toContain("demo_admin_simulacao_falhou");
     expect(SIMULADOR).toContain("Teste ilimitado do Admin");
     expect(SIMULADOR).toContain("não envia WhatsApp");
     expect(PAGINA).toContain("roteixeira3003@gmail.com");

@@ -30,7 +30,16 @@ export async function simularDemonstracao(entrada: {
       contexto: null,
     });
     return { ok: true as const, resposta: turno.resposta, sugestoes: turno.sugestoes, tipoTurno: turno.tipoTurno };
-  } catch {
+  } catch (erro) {
+    console.error(JSON.stringify({
+      t: new Date().toISOString(),
+      sev: "error",
+      kind: "demo_admin_simulacao_falhou",
+      msg: "simulação sintética da Demo falhou",
+      erro: erro instanceof Error
+        ? { nome: erro.name, mensagem: erro.message }
+        : { nome: "ErroDesconhecido", mensagem: "erro não estruturado" },
+    }));
     return { ok: false as const, motivo: "indisponivel" as const };
   }
 }
