@@ -16,9 +16,11 @@ PEND-259 · 27/11/2026 · código em `apps/web/src/lib/demo/` e `apps/web/src/ap
 3. Recebe no WhatsApp um **código de 6 dígitos** e o digita na página. O
    servidor, não o prompt, controla confirmação, etapa atual, 20 minutos de uso
    ativo e retomada por até 24 horas.
-4. Preenche um retrato mínimo em três passos: temas; nome/idade, situação
-   diagnóstica, comunicação, compreensão e entrada na interação; situações
-   comuns e prioridade. Pode combinar até três temas ou escolher que não sabe.
+4. Conta com as próprias palavras **o que está pesando agora**. A Demo não
+   mostra uma escolha de temas: o sistema identifica internamente até três
+   temas a partir do relato, inclusive quando a questão mistura assuntos.
+   Depois, a pessoa preenche um retrato mínimo com nome/idade da criança,
+   situação diagnóstica, comunicação, compreensão e entrada na interação.
 5. Conversa com a Ayla **na própria página**, por até **20 minutos** (no
    máximo 30 mensagens). As respostas usam seções, negritos, listas curtas,
    fala pronta, porquê e portas de aprofundamento, como nos Especialistas.
@@ -47,10 +49,12 @@ as mensagens, por cascata, e seus eventos do funil) e só então cria a próxima
 confirmação de posse, relógio, cooldown e limite de reenvios continuam iguais.
 Os números de QA não ficam no código nem aparecem para a visitante.
 
-O pacote novo substitui o questionário antigo da Demo. O retrato mínimo não
-cria Perfil. O servidor trata esse retrato como dado da família, nunca como
-instrução para o modelo. O detalhamento das telas é implementado a partir do
-Prompt 2; o Prompt 1 apenas prepara o contrato de dados e estados.
+O pacote novo substitui o questionário antigo da Demo. A pessoa não escolhe
+temas nem recebe uma lista de problemas antes de contar sua situação; o relato
+livre alimenta o roteamento interno para as skills pertinentes. O retrato
+mínimo não cria Perfil. O servidor trata esse retrato como dado da família,
+nunca como instrução para o modelo. O detalhamento das telas é implementado a
+partir do Prompt 2; o Prompt 1 apenas prepara o contrato de dados e estados.
 
 Na voz v5, cansaço não reduz a entrega; `Quero tudo` vem completo no mesmo
 turno, em blocos arejados; **Respiro da Mãe** só aparece se for escolhido.

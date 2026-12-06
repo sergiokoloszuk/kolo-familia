@@ -66,5 +66,7 @@ describe("contexto mínimo da Demo", () => {
       prioridade: "",
     });
     expect(contexto?.temas).toEqual(["nao_sei"]);
+    expect(textoContextoDemo(contexto!)).not.toContain("Temas escolhidos");
+    expect(textoContextoDemo(contexto!)).toContain(`Relato livre: ${base.questaoLivre}`);
   });
 });

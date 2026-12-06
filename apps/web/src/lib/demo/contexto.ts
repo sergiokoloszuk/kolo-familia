@@ -174,18 +174,18 @@ function rotuloDiagnostico(contexto: ContextoDemo): string {
 }
 
 export function textoContextoDemo(contexto: ContextoDemo): string {
-  const nomesTemas = contexto.temas.map(
-    (key) => key === "nao_sei"
-      ? "a família quer ajuda para identificar o tema"
-      : CatalogoAyla.temaAylaPorKey(key)?.nome ?? key,
-  );
+  const nomesTemas = contexto.temas
+    .filter((key) => key !== "nao_sei")
+    .map((key) => CatalogoAyla.temaAylaPorKey(key)?.nome ?? key);
   return [
     `Criança: ${contexto.nomeCrianca}, ${contexto.idade} ano(s).`,
     `Situação diagnóstica informada pelo responsável: ${rotuloDiagnostico(contexto)}.`,
     `Como se comunica hoje: ${contexto.comunicacao}.`,
     `Como compreende melhor: ${contexto.compreensao}.`,
     `Como costuma entrar ou responder à interação: ${contexto.interacao}.`,
-    `Temas escolhidos: ${nomesTemas.join("; ")}.`,
+    nomesTemas.length
+      ? `Temas internos já identificados: ${nomesTemas.join("; ")}.`
+      : "",
     contexto.situacoes.length
       ? `Situações reconhecidas: ${contexto.situacoes.join("; ")}.`
       : "",

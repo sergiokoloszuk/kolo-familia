@@ -66,6 +66,15 @@ describe("jornada pública da Demo", () => {
     expect(ESTILO).toContain("prefers-reduced-motion: reduce");
   });
 
+  it("começa pelo relato e identifica os temas sem repetir o onboarding", () => {
+    expect(CLIENTE).toContain("me conta: o que está pesando aí?");
+    expect(CLIENTE).toContain("Conte do seu jeito");
+    expect(CLIENTE).toContain('temas: ["nao_sei"]');
+    expect(CLIENTE).not.toContain("Escolha até três temas");
+    expect(CLIENTE).not.toContain("TEMAS_AYLA.map");
+    expect(CANDIDATA).toContain("selecionarSkillsParaConversa");
+  });
+
   it("não chama uma pergunta de investigação de aprofundamento", () => {
     expect(CLIENTE).toContain('tipoTurno !== "investigacao"');
     expect(CLIENTE).toContain('tipoTurno === "investigacao" || Boolean(avaliacaoCompreensao)');

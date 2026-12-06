@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { RespostaMarkdown } from "@/components/resposta-markdown";
-import { TEMAS_AYLA } from "@/lib/ayla/ayla-por-tema";
 import {
   DIAGNOSTICOS_DEMO,
   OPCOES_COMPREENSAO_DEMO,
@@ -12,7 +11,6 @@ import {
   SITUACOES_DIAGNOSTICAS_DEMO,
   mensagemInicialContextoDemo,
   normalizarContextoDemo,
-  situacoesParaContextoDemo,
   type ContextoDemo,
   type SituacaoDiagnosticaDemo,
 } from "@/lib/demo/contexto";
@@ -118,7 +116,6 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
   const [aviso, setAviso] = useState("");
   const [fim, setFim] = useState<Resposta | null>(null);
   const [passoContexto, setPassoContexto] = useState(0);
-  const [temasSelecionados, setTemasSelecionados] = useState<string[]>([]);
   const [nomeCrianca, setNomeCrianca] = useState("");
   const [idadeCrianca, setIdadeCrianca] = useState("");
   const [situacaoDiagnostica, setSituacaoDiagnostica] = useState<SituacaoDiagnosticaDemo | "">("");
@@ -127,8 +124,6 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
   const [comunicacao, setComunicacao] = useState("");
   const [compreensao, setCompreensao] = useState("");
   const [interacao, setInteracao] = useState("");
-  const [situacoes, setSituacoes] = useState<string[]>([]);
-  const [prioridade, setPrioridade] = useState("");
   const [questaoLivre, setQuestaoLivre] = useState("");
   const [contexto, setContexto] = useState<ContextoDemo | null>(null);
   const [motivoSatisfacao, setMotivoSatisfacao] = useState("");
@@ -191,10 +186,6 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
   const segundos = Math.max(0, Math.ceil((expiraEm - agora) / 1000));
   const cooldown = Math.max(0, Math.ceil((reenvioEm - agora) / 1000));
   const codigoExpirou = codigoExpiraEm > 0 && agora >= codigoExpiraEm;
-  const situacoesSugeridas = situacoesParaContextoDemo(
-    temasSelecionados.filter((tema) => tema !== "nao_sei"),
-    idadeCrianca === "" ? null : Number(idadeCrianca),
-  );
   const respostasAyla = historico.filter((mensagem) => mensagem.papel === "ayla").length;
   const progressoAtual = etapa === "entrada"
     ? passoEntrada
@@ -202,7 +193,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
       ? 4
       : etapa === "contexto"
         ? 5 + passoContexto
-        : 7;
+        : 6;
 
   function voltarEntrada() {
     setErro("");
@@ -288,9 +279,9 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
       comunicacao,
       compreensao,
       interacao,
-      temas: temasSelecionados,
-      situacoes,
-      prioridade,
+      temas: ["nao_sei"],
+      situacoes: [],
+      prioridade: "",
       questaoLivre,
     });
   }
@@ -464,30 +455,26 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
           </div>
         </div>}
         {etapa === "contexto" && <div className={styles.centro}>
-          <AylaOrb pequena feliz={passoContexto === 2} />
+          <AylaOrb pequena feliz={passoContexto === 1} />
           <div className={styles.cabecalhoTela}>
-            <p className={styles.eyebrow}>Antes da primeira orientação · {passoContexto + 1} de 3</p>
-            <h1 className={styles.titulo}>{passoContexto === 0 ? "Por onde você gostaria de começar?" : passoContexto === 1 ? "Um retrato pequeno para orientar melhor" : "O que mais pesa agora?"}</h1>
-            <p className={styles.subtitulo}>Só o contexto que muda a ajuda. Estas respostas valem apenas para a demonstração e não criam um Perfil.</p>
+            <p className={styles.eyebrow}>Antes da primeira orientação · {passoContexto + 1} de 2</p>
+            <h1 className={styles.titulo}>{passoContexto === 0 ? `${nome.trim().split(/\s+/)[0]}, me conta: o que está pesando aí?` : "Um retrato pequeno para orientar melhor"}</h1>
+            <p className={styles.subtitulo}>{passoContexto === 0 ? "Pode ser uma cena que aconteceu, uma dúvida ou algo que tem se repetido. Se a questão misturar assuntos, tudo bem." : "Só o contexto que muda a ajuda. Estas respostas valem apenas para a demonstração e não criam um Perfil."}</p>
           </div>
           <div className={`${styles.cartao} text-left`}>
 
           {passoContexto === 0 && <div className="space-y-4">
-            <div>
-              <h2 className="font-heading text-xl font-semibold">Escolha até três temas</h2>
-              <p className="mt-1 text-sm leading-relaxed text-gray-600">Se a questão mistura assuntos, marque todos os que fizerem sentido.</p>
+            <label className="block space-y-2"><span className="font-semibold">Conte do seu jeito</span><textarea className={CAMPO} rows={5} maxLength={600} value={questaoLivre} onChange={e => setQuestaoLivre(e.target.value)} placeholder="Por exemplo: o que acontece, quando começa e o que vocês já tentaram…" /></label>
+            <div className="space-y-2">
+              <p className={styles.nota}>Se ajudar, comece por uma destas cenas:</p>
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Exemplos de situações para contar">
+                {["A hora do banho vira uma briga", "Não aceita parar de brincar", "Só dorme se eu ficar ao lado"].map((exemplo) => <button key={exemplo} type="button" className={styles.chip} onClick={() => setQuestaoLivre(`${exemplo}. `)}>{exemplo}</button>)}
+              </div>
             </div>
-            <div className={styles.chips} role="group" aria-label="Temas da demonstração">
-              {TEMAS_AYLA.map(tema => {
-                const ativo = temasSelecionados.includes(tema.key);
-                return <button key={tema.key} type="button" aria-pressed={ativo} className={ativo ? styles.chipAtivo : styles.chip} onClick={() => setTemasSelecionados(atual => alternar(atual.filter(item => item !== "nao_sei"), tema.key, 3))}>{tema.nome}</button>;
-              })}
-              <button type="button" aria-pressed={temasSelecionados.includes("nao_sei")} className={temasSelecionados.includes("nao_sei") ? styles.chipAmarelo : styles.chip} onClick={() => setTemasSelecionados(["nao_sei"])}>Não sei qual escolher</button>
-            </div>
-            <button type="button" className={`${styles.botaoAmarelo} w-full`} disabled={temasSelecionados.length === 0} onClick={() => setPassoContexto(1)}>Continuar</button>
+            <button type="button" className={`${styles.botaoAmarelo} w-full`} disabled={questaoLivre.trim().length < 8} onClick={() => setPassoContexto(1)}>Continuar</button>
           </div>}
 
-          {passoContexto === 1 && <div className="space-y-5">
+          {passoContexto === 1 && <form onSubmit={comecarConversa} className="space-y-5">
             <div className="grid gap-4 sm:grid-cols-[1fr_9rem]">
               <label className="block space-y-2"><span className="font-medium">Como podemos chamar a criança?</span><input className={CAMPO} maxLength={60} value={nomeCrianca} onChange={e => setNomeCrianca(e.target.value)} placeholder="Primeiro nome ou apelido" /></label>
               <label className="block space-y-2"><span className="font-medium">Idade</span><input className={CAMPO} type="number" inputMode="numeric" min={0} max={21} value={idadeCrianca} onChange={e => setIdadeCrianca(e.target.value)} /></label>
@@ -506,21 +493,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
               <fieldset className={styles.secaoPergunta}><legend className="font-semibold">Como entende melhor o que acontece?</legend><div className="flex flex-wrap gap-2">{OPCOES_COMPREENSAO_DEMO.map(opcao => <button key={opcao} type="button" aria-pressed={compreensao === opcao} className={compreensao === opcao ? styles.chipAtivo : styles.chip} onClick={() => setCompreensao(opcao)}>{opcao}</button>)}</div></fieldset>
               <fieldset className={styles.secaoPergunta}><legend className="font-semibold">Quando alguém chama, mostra ou propõe algo…</legend><p className="text-sm leading-relaxed text-gray-600">Queremos entender como costuma notar, responder ou entrar na interação — não medir obediência.</p><div className="flex flex-wrap gap-2">{OPCOES_INTERACAO_DEMO.map(opcao => <button key={opcao} type="button" aria-pressed={interacao === opcao} className={interacao === opcao ? styles.chipAtivo : styles.chip} onClick={() => setInteracao(opcao)}>{opcao}</button>)}</div></fieldset>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row"><button type="button" className={styles.botaoSecundario} onClick={() => setPassoContexto(0)}>Voltar</button><button type="button" className={`${styles.botaoAmarelo} flex-1`} disabled={!nomeCrianca.trim() || idadeCrianca === "" || !situacaoDiagnostica || (situacaoDiagnostica === "confirmado" && diagnosticos.length === 0) || !comunicacao || !compreensao || !interacao} onClick={() => setPassoContexto(2)}>Continuar</button></div>
-          </div>}
-
-          {passoContexto === 2 && <form onSubmit={comecarConversa} className="space-y-5">
-            <div>
-              <h3 className="font-semibold">O que mais pesa agora?</h3>
-              <p className="mt-1 text-sm text-gray-600">Marque o que se parece com a rotina. Depois escolha por onde começar.</p>
-            </div>
-            {situacoesSugeridas.length > 0 && <div className="flex flex-wrap gap-2">{situacoesSugeridas.map(item => {
-              const ativo = situacoes.includes(item);
-              return <button key={item} type="button" aria-pressed={ativo} className={ativo ? styles.chipAtivo : styles.chip} onClick={() => { const proxima = alternar(situacoes, item, 6); setSituacoes(proxima); if (!ativo && !prioridade) setPrioridade(item); if (ativo && prioridade === item) setPrioridade(""); }}>{item}</button>;
-            })}</div>}
-            {situacoes.length > 0 && <div className="space-y-2 rounded-2xl border border-[#F5B71F] bg-[#FFF3CF] p-4"><p className="font-semibold text-[#4F3D00]">Qual delas mais precisa de ajuda agora?</p><div className="flex flex-wrap gap-2">{situacoes.map(item => <button key={item} type="button" aria-pressed={prioridade === item} className={prioridade === item ? styles.chipAmarelo : styles.chip} onClick={() => setPrioridade(item)}>{item}</button>)}</div></div>}
-            <label className="block space-y-2"><span className="font-medium">Quer contar com suas palavras?</span><textarea className={CAMPO} rows={3} maxLength={600} value={questaoLivre} onChange={e => setQuestaoLivre(e.target.value)} placeholder="Pode ser uma situação que mistura temas." /></label>
-            <div className="flex flex-col gap-3 sm:flex-row"><button type="button" className={styles.botaoSecundario} onClick={() => setPassoContexto(1)}>Voltar</button><button className={`${styles.botaoAmarelo} flex-1`} disabled={ocupado || (!prioridade && !questaoLivre.trim())}>{ocupado ? "Ayla preparando sua primeira orientação…" : "Conversar sobre isso"}</button></div>
+            <div className="flex flex-col gap-3 sm:flex-row"><button type="button" className={styles.botaoSecundario} onClick={() => setPassoContexto(0)}>Voltar</button><button className={`${styles.botaoAmarelo} flex-1`} disabled={ocupado || !nomeCrianca.trim() || idadeCrianca === "" || !situacaoDiagnostica || (situacaoDiagnostica === "confirmado" && diagnosticos.length === 0) || !comunicacao || !compreensao || !interacao}>{ocupado ? "Ayla lendo com atenção…" : "Começar a conversa"}</button></div>
           </form>}
           </div>
         </div>}
@@ -613,8 +586,8 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
         {erro && <p role="alert" className={styles.alerta}>{erro}</p>}
         {erro && mostrarAssinar && <Link href={assinarHref} className={`${BOTAO} w-full`}>Assinar · {preco}/mês</Link>}
       </div>
-      {(etapa === "entrada" || etapa === "codigo" || etapa === "contexto") && <div className={styles.progresso} aria-label={`Etapa ${progressoAtual + 1} de 8`}>
-        {Array.from({ length: 8 }, (_, indice) => <span key={indice} className={indice < progressoAtual ? styles.feito : indice === progressoAtual ? styles.atual : ""} />)}
+      {(etapa === "entrada" || etapa === "codigo" || etapa === "contexto") && <div className={styles.progresso} aria-label={`Etapa ${progressoAtual + 1} de 7`}>
+        {Array.from({ length: 7 }, (_, indice) => <span key={indice} className={indice < progressoAtual ? styles.feito : indice === progressoAtual ? styles.atual : ""} />)}
       </div>}
     </section>
   );
