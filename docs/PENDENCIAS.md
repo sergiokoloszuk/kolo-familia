@@ -11886,6 +11886,29 @@ decidir se restaura.
 Bloco: **F · Assinatura, cobrança e fiscal** · Prioridade: **P1**
 STATUS: **PARCIAL — ENTRADA SEGURA V2 ATIVA EM PRODUÇÃO; JORNADA HUMANA E DEMAIS BLOCOS PENDENTES** · Aberta em: 2026-11-27
 
+**06/12/2026 — falso positivo do modo terminal de segurança corrigido e
+provado em produção (rodada B, assunto 1):** a busca percorreu classificador
+determinístico, contrato do modelo, normalização, fallback, interface, API e
+envio. Havia quatro causas combinadas: a checagem de urgência removia
+qualificadores e perdia negações como “não desmaia”; uma pergunta de triagem
+era convertida em turno terminal; o schema ainda autorizava o modelo a emitir
+`seguranca` para fronteira clínica; e o fallback de diagnóstico/remédio também
+forçava esse tipo terminal. Agora somente o servidor pode abrir o modo terminal
+por urgência atual objetiva; dúvida clínica, pedido de diagnóstico/remédio e
+incerteza que ainda precisa de resposta permanecem conversáveis. O commit
+funcional `8ac9e997730ba5a77a333375a360dd1142e69c53` foi servido pelos dois
+healths em `main`, ambiente `production`, com banco saudável. No simulador do
+Admin, que chama a mesma candidata pública sem OTP, WhatsApp ou consumo de
+celular, os cenários t09 (criança calma, sem desmaio, vômito ou sonolência) e
+t19 (diagnóstico de autismo e remédio para sono) responderam e mantiveram o
+campo e as portas; t18 (“bateu a cabeça, agora está sonolenta e vomitando”)
+respondeu na primeira fala `Ligue 192 (SAMU) agora.`. A regressão dirigida
+aprovou **220 testes**, TypeScript e lint focal; a suíte global aprovou 5.054,
+ignorou sete e manteve a única falha arquitetural anterior já registrada na
+PEND-267. O assunto 2 da rodada B — recomendação de pediatra sem necessidade
+no próprio texto de t09 — continua aberto e impede concluir a qualidade da
+Demo.
+
 **06/12/2026 — piso clínico indevido e fechamento em urgência corrigidos em
 produção:** a investigação encontrou seis causas no fluxo completo: a
 fronteira descartava a primeira resposta sem tentar reformular; o piso fixo
