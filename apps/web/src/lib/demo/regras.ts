@@ -202,14 +202,10 @@ export const SYSTEM_RESUMO = `Você é a Ayla, da Kolo Família. Escreva o RESUM
 - No máximo 900 caracteres, em português do Brasil, com acolhimento e sem exagero.
 - Diga em 2 a 4 tópicos curtos o que ela trouxe e o caminho que vocês começaram a desenhar.
 - Não invente nada que não esteja na conversa. Não diagnostique.
-- Não ofereça teste nem dias grátis. Não coloque link: o sistema acrescenta.
-- Termine com uma frase que convide a continuar com a Kolo.`;
+- Este texto será mostrado na tela e enviado sem reescrita ao WhatsApp. Ele precisa funcionar exatamente igual nos dois lugares.
+- Não ofereça teste, assinatura, preço, indicação nem continuidade comercial. Não coloque link.`;
 
-/** O texto final que vai ao WhatsApp: resumo + caminho para criar a conta. */
-export function textoDoResumo(params: { nome: string; resumo: string; linkCadastro: string }): string {
-  return (
-    `Oi, ${params.nome}! Aqui é a Ayla, da Kolo Família 🌿\n\n` +
-    `${params.resumo.trim()}\n\n` +
-    `Se esta conversa te ajudou e você quiser continuar com orientações personalizadas para sua família, conheça a Kolo:\n${params.linkCadastro}`
-  );
+/** O WhatsApp recebe byte a byte o mesmo resumo que a pessoa conferiu. */
+export function textoDoResumo(params: { resumo: string }): string {
+  return params.resumo.trim();
 }

@@ -67,6 +67,8 @@ export type Dependencias = {
   qaIlimitado?: (phoneE164: string) => boolean;
   protegerTelefone: (phoneE164: string) => { hash: string; cifrado: string };
   revelarTelefone: (cifrado: string) => string;
+  assinarResumo: (demoId: string, resumo: string) => string;
+  validarResumo: (demoId: string, resumo: string, assinatura: string) => boolean;
   /**
    * A voz da demonstração pública (`candidata-publica.ts`). Presente, ela
    * responde o turno e dispensa o documento `demonstracao` do Admin; ausente
@@ -682,8 +684,8 @@ export async function conversar(
 // ─── 4. encerrar e mandar o resumo ──────────────────────────────────────
 
 export type ResultadoEncerramento =
-  | { ok: true; resumoEnviado: boolean; linkCadastro: string; resumo?: string }
-  | { ok: false; motivo: "token_invalido" | "envio_falhou" | "erro" };
+  | { ok: true; resumoEnviado: boolean; linkCadastro: string; resumo?: string; resumoAssinatura?: string }
+  | { ok: false; motivo: "token_invalido" | "resumo_invalido" | "envio_falhou" | "erro" };
 
 export async function encerrar(
   deps: Dependencias,
@@ -692,6 +694,8 @@ export async function encerrar(
     linkCadastro: string;
     enviarResumo?: boolean;
     motivoSatisfacao?: unknown;
+    resumo?: unknown;
+    resumoAssinatura?: unknown;
   },
 ): Promise<ResultadoEncerramento> {
   const agora = deps.agora?.() ?? Date.now();
@@ -750,12 +754,22 @@ export async function encerrar(
     // Primeiro a pessoa vê o resumo na tela; só depois escolhe se quer enviar.
     if (entrada.enviarResumo === false) {
       const resumo = await gerarResumo();
+      const resumoAssinatura = deps.assinarResumo(linha.id, resumo);
       await registrar("demo_resumo_preparado", "info", "resumo exibido antes da escolha de envio", {
         demo_id: linha.id,
       });
-      return { ok: true, resumoEnviado: false, linkCadastro, resumo };
+      return { ok: true, resumoEnviado: false, linkCadastro, resumo, resumoAssinatura };
     }
     if (linha.resumo_enviado_em) return { ok: true, resumoEnviado: true, linkCadastro };
+
+    const resumo = String(entrada.resumo ?? "").trim();
+    const resumoAssinatura = String(entrada.resumoAssinatura ?? "");
+    if (!deps.validarResumo(linha.id, resumo, resumoAssinatura)) {
+      await registrar("demo_resumo_rejeitado", "warn", "resumo não corresponde à versão exibida", {
+        demo_id: linha.id,
+      });
+      return { ok: false, motivo: "resumo_invalido" };
+    }
 
     // Reserva primeiro: dois "enviar no WhatsApp" ao mesmo tempo mandam UM resumo.
     const { data: reserva, error: erroReserva } = await admin
@@ -770,13 +784,11 @@ export async function encerrar(
     const liberarReserva = () =>
       admin.from(TABELA).update({ resumo_reservado_em: null }).eq("id", linha.id);
 
-    let resumo = "";
     try {
-      resumo = await gerarResumo();
       const telefone = deps.revelarTelefone(linha.telefone_cifrado ?? linha.telefone_e164);
       await deps.enviarWhatsApp({
         phoneE164: telefone,
-        texto: textoDoResumo({ nome: linha.nome.split(" ")[0], resumo, linkCadastro }),
+        texto: textoDoResumo({ resumo }),
       });
     } catch (e) {
       // Devolve a reserva: um novo "encerrar" pode tentar de novo.
@@ -794,7 +806,7 @@ export async function encerrar(
       .eq("id", linha.id);
     if (erroEnviado) throw erroEnviado;
     await registrar("demo_resumo_enviado", "info", "resumo da demonstração enviado", { demo_id: linha.id });
-    return { ok: true, resumoEnviado: true, linkCadastro, resumo };
+    return { ok: true, resumoEnviado: true, linkCadastro, resumo, resumoAssinatura };
   } catch (e) {
     await registrar("demo_encerramento_erro", "error", "falha ao encerrar a demonstração", {
       erro: e instanceof Error ? e.message : "erro",

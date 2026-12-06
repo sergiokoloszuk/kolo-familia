@@ -33,9 +33,12 @@ PEND-259 · 27/11/2026 · código em `apps/web/src/lib/demo/` e `apps/web/src/ap
    indicar o que mais ajudou, dizer opcionalmente se esse tipo de orientação
    seria útil no cotidiano e ver o resumo na tela. O envio ao WhatsApp é uma
    escolha separada e explícita; nenhuma avaliação bloqueia o resumo.
-8. Se escolher o WhatsApp, recebe o resumo com um convite sem urgência para
-   conhecer a Kolo. Pode também indicar a Kolo a uma amiga copiando o link ou
-   abrindo o WhatsApp; a indicação leva à página inicial, nunca à conversa.
+8. Se escolher o WhatsApp, recebe **exatamente o mesmo resumo que conferiu na
+   tela**, sem nova geração, saudação, preço ou convite anexado. Preço e
+   indicação não aparecem no fechamento por padrão. Só depois de a pessoa
+   pedir **"Ver próximos passos"** a página revela assinatura e a opção de
+   indicar a Kolo a uma amiga copiando o link ou abrindo o WhatsApp; a
+   indicação leva à página inicial, nunca à conversa.
    As UTMs distinguem `whatsapp` de `link_copiado` e são preservadas no fluxo
    de cadastro para atribuir registros e conversões originados da indicação.
 9. O mesmo WhatsApp **não faz outra demonstração**. O servidor compara um HMAC
@@ -173,15 +176,25 @@ Primeiro, para ver o resumo sem enviar:
 Depois, somente se a pessoa escolher o WhatsApp:
 
 ```json
-{ "token": "...", "enviarResumo": true }
+{
+  "token": "...",
+  "enviarResumo": true,
+  "resumo": "...",
+  "resumoAssinatura": "..."
+}
 ```
 
-`{ "ok": true, "resumoEnviado": false, "resumo": "...", "linkCadastro": "..." }`
-ou `{ "ok": true, "resumoEnviado": true, "linkCadastro": "..." }`.
+`{ "ok": true, "resumoEnviado": false, "resumo": "...", "resumoAssinatura": "...", "linkCadastro": "..." }`.
+Ao pedir o envio, o cliente devolve `resumo` e `resumoAssinatura`; o servidor
+confere a assinatura vinculada à sessão e envia esse texto byte a byte, sem
+chamar o modelo novamente. Texto ausente ou alterado responde
+`resumo_invalido`. O sucesso devolve `{ "ok": true, "resumoEnviado": true,
+"resumo": "...", "resumoAssinatura": "...", "linkCadastro": "..." }`.
 
-Pode ser chamada mais de uma vez: o WhatsApp sai **uma** vez. O link de planos
-e pagamento abre `/precos?de=demonstracao` com UTM própria da Demo. A indicação
-a uma amiga abre `https://www.kolofamilia.com.br/?ind={codigo}`, com código e
+Pode ser chamada mais de uma vez: o WhatsApp sai **uma** vez. O resumo enviado
+não contém venda. Depois do pedido explícito por próximos passos, o link de
+planos e pagamento abre `/precos?de=demonstracao` com UTM própria da Demo. A
+indicação a uma amiga abre `https://www.kolofamilia.com.br/?ind={codigo}`, com código e
 UTMs próprias para copiar ou WhatsApp, e não inclui resumo nem transcrição.
 
 Se vier `motivo: "envio_falhou"` (503), a landing pode chamar de novo depois de alguns segundos.

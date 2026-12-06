@@ -17,5 +17,7 @@ export async function POST(req: NextRequest) {
     linkCadastro: linkCadastro(),
     enviarResumo: corpo.enviarResumo !== false,
     motivoSatisfacao: corpo.motivoSatisfacao,
+    resumo: corpo.resumo,
+    resumoAssinatura: corpo.resumoAssinatura,
   }));
 }

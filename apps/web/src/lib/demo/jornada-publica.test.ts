@@ -111,11 +111,14 @@ describe("jornada pública da Demo", () => {
 
   it("mostra o resumo antes de oferecer o envio opcional", () => {
     expect(CLIENTE).toContain("finalizar(false)");
-    expect(CLIENTE).toContain("Enviar este resumo + link da Kolo no WhatsApp");
+    expect(CLIENTE).toContain("Enviar este mesmo resumo no WhatsApp");
+    expect(CLIENTE).toContain("resumoAssinatura: fim?.resumoAssinatura");
     expect(CLIENTE).toContain("finalizar(true)");
   });
 
-  it("oferece indicação sem incluir a conversa", () => {
+  it("deixa preço e indicação atrás de um pedido explícito", () => {
+    expect(CLIENTE).toContain("Ver próximos passos");
+    expect(CLIENTE).toContain("mostrarProximosPassos ?");
     expect(CLIENTE).toContain("utm_source=indicacao_demo");
     expect(CLIENTE).toContain("https://www.kolofamilia.com.br/?utm_source=indicacao_demo");
     expect(CLIENTE).toContain("utm_medium=whatsapp");

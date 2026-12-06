@@ -23,7 +23,7 @@ import styles from "./teste-gratis.module.css";
 
 type Etapa = "entrada" | "codigo" | "contexto" | "conversa" | "encerramento" | "resumo";
 type Mensagem = { papel: "pessoa" | "ayla"; texto: string };
-type Resposta = { ok: boolean; motivo?: string; aviso?: string; campo?: string; demoId?: string; token?: string; nome?: string; historico?: Mensagem[]; resposta?: string; sugestoes?: string[]; tipoTurno?: TipoTurnoDemo; segundosRestantes?: number; estado?: string; resumo?: string; resumoEnviado?: boolean; linkCadastro?: string };
+type Resposta = { ok: boolean; motivo?: string; aviso?: string; campo?: string; demoId?: string; token?: string; nome?: string; historico?: Mensagem[]; resposta?: string; sugestoes?: string[]; tipoTurno?: TipoTurnoDemo; segundosRestantes?: number; estado?: string; resumo?: string; resumoAssinatura?: string; resumoEnviado?: boolean; linkCadastro?: string };
 const BOTAO = styles.botaoPrimario;
 const CAMPO = styles.campo;
 const SUPORTE = "Não recebeu? Fale com a gente: (11) 94037-7337";
@@ -45,6 +45,7 @@ const ERROS: Record<string, string> = {
   codigo_errado: "O código não confere. Confira os seis números no WhatsApp.",
   max_tentativas: "Você usou as três tentativas deste código. Peça outro código.",
   token_invalido: "Sua sessão não está disponível. Volte à entrada para conferir o acesso.",
+  resumo_invalido: "Este resumo não está mais disponível para envio. Abra o resumo novamente.",
   concorrente: "Outro pedido ainda está sendo processado. Aguarde antes de tentar novamente.",
   indisponivel: "A Ayla não conseguiu responder agora. Sua mensagem continua aqui para você tentar novamente.",
   erro: "Não foi possível concluir agora. Tente novamente.",
@@ -137,6 +138,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
   const [avaliacaoRotina, setAvaliacaoRotina] = useState("");
   const [avaliacaoUtilidade, setAvaliacaoUtilidade] = useState("");
   const [linkCopiado, setLinkCopiado] = useState(false);
+  const [mostrarProximosPassos, setMostrarProximosPassos] = useState(false);
   const [mostrarConviteResumo, setMostrarConviteResumo] = useState(false);
   const trava = useRef(false);
   const finalDaConversa = useRef<HTMLDivElement>(null);
@@ -321,7 +323,12 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
   }
 
   async function finalizar(enviarResumo: boolean) {
-    const r = await chamar("encerrar", { token, enviarResumo, motivoSatisfacao });
+    const r = await chamar("encerrar", {
+      token,
+      enviarResumo,
+      motivoSatisfacao,
+      ...(enviarResumo ? { resumo: fim?.resumo, resumoAssinatura: fim?.resumoAssinatura } : {}),
+    });
     if (!r.ok) { explicar(r); return; }
     if (enviarResumo) window.sessionStorage.removeItem(SESSAO_KEY);
     setFim(r);
@@ -583,18 +590,22 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
         {etapa === "resumo" && <div className="space-y-4">
           <h2 className="text-xl font-semibold">O que ficou desta conversa</h2>
           {fim?.resumo ? <div className="rounded-2xl bg-purple-50 p-5 leading-relaxed"><RespostaMarkdown texto={fim.resumo} className="flex flex-col gap-3" /></div> : <p>{fim?.resumoEnviado ? "O resumo desta conversa foi enviado para o seu WhatsApp." : "Ainda não houve conversa suficiente para gerar um resumo."}</p>}
-          {fim?.resumoEnviado ? <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">Resumo e link para conhecer a Kolo enviados para o seu WhatsApp.</p> : fim?.resumo ? <button className={`${BOTAO} w-full`} disabled={ocupado} onClick={() => void executar(() => finalizar(true))}>{ocupado ? "Enviando…" : "Enviar este resumo + link da Kolo no WhatsApp"}</button> : null}
-          <Link href={assinarHref} className={`${BOTAO} w-full`} onClick={() => registrarAcao("assinatura_aberta")}>Assinar a Kolo · {preco}/mês</Link>
-          <div className="space-y-3 rounded-2xl border border-purple-100 bg-[#FAF8FF] p-5">
-            <div>
-              <h3 className="font-semibold">Quer compartilhar a Kolo com outra mãe?</h3>
-              <p className="mt-1 text-sm leading-relaxed text-gray-600">Ela receberá apenas o link da página inicial da Kolo — nunca a sua conversa.</p>
+          {fim?.resumoEnviado ? <p className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900">O mesmo resumo que você conferiu foi enviado para o seu WhatsApp.</p> : fim?.resumo ? <button className={`${BOTAO} w-full`} disabled={ocupado || !fim.resumoAssinatura} onClick={() => void executar(() => finalizar(true))}>{ocupado ? "Enviando…" : "Enviar este mesmo resumo no WhatsApp"}</button> : null}
+          {!mostrarProximosPassos ? (
+            <button type="button" className="min-h-11 w-full rounded-xl border border-purple-200 bg-white px-4 py-3 font-semibold text-[#6B298A]" onClick={() => setMostrarProximosPassos(true)}>Ver próximos passos</button>
+          ) : <div className="space-y-4 rounded-2xl border border-purple-100 bg-[#FAF8FF] p-5">
+            <Link href={assinarHref} className={`${BOTAO} w-full`} onClick={() => registrarAcao("assinatura_aberta")}>Assinar a Kolo · {preco}/mês</Link>
+            <div className="space-y-3">
+              <div>
+                <h3 className="font-semibold">Compartilhar a Kolo com outra mãe</h3>
+                <p className="mt-1 text-sm leading-relaxed text-gray-600">Ela receberá apenas o link da página inicial da Kolo — nunca a sua conversa.</p>
+              </div>
+              <div className="grid gap-2 sm:grid-cols-2">
+                <button type="button" className="min-h-11 rounded-xl border border-purple-200 bg-white px-4 py-2 font-semibold text-[#6B298A]" onClick={() => void copiarLinkIndicacao()}>{linkCopiado ? "Link copiado ✓" : "Copiar link da Kolo"}</button>
+                <a href={INDICAR_HREF} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#6B298A] px-4 py-2 text-center font-semibold text-white" onClick={() => registrarAcao("indicacao_aberta")}>Enviar pelo WhatsApp</a>
+              </div>
             </div>
-            <div className="grid gap-2 sm:grid-cols-2">
-              <button type="button" className="min-h-11 rounded-xl border border-purple-200 bg-white px-4 py-2 font-semibold text-[#6B298A]" onClick={() => void copiarLinkIndicacao()}>{linkCopiado ? "Link copiado ✓" : "Copiar link da Kolo"}</button>
-              <a href={INDICAR_HREF} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[#6B298A] px-4 py-2 text-center font-semibold text-white" onClick={() => registrarAcao("indicacao_aberta")}>Enviar pelo WhatsApp</a>
-            </div>
-          </div>
+          </div>}
           <details className="rounded-xl border border-purple-100 p-4"><summary className="min-h-11 cursor-pointer">Reler a conversa</summary>{historico.map((m, i) => <p key={i} className="mt-3 whitespace-pre-wrap break-words text-sm"><strong>{m.papel === "pessoa" ? "Você" : "Ayla"}:</strong> {m.texto}</p>)}</details>
         </div>}
         {aviso && <p role="status" className={styles.aviso}>{aviso}</p>}

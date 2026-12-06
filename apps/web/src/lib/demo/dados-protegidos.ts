@@ -42,8 +42,45 @@ function chaveRaiz(segredo = process.env[VARIAVEL]): Buffer {
     .digest();
 }
 
-function derivar(raiz: Buffer, uso: "hash" | "cifra"): Buffer {
+function derivar(raiz: Buffer, uso: "hash" | "cifra" | "resumo"): Buffer {
   return crypto.createHmac("sha256", raiz).update(`kolo-demo:${uso}:v1`).digest();
+}
+
+function resumoCanonico(demoId: string, resumo: string): string {
+  const id = String(demoId).trim();
+  const texto = String(resumo).trim();
+  if (!id || !texto || Buffer.byteLength(texto, "utf8") > 6_000) {
+    throw new Error("resumo da Demo inválido");
+  }
+  return `${id.length}:${id}:${texto}`;
+}
+
+/**
+ * Vincula o resumo visto na tela à sessão que o gerou. O navegador devolve o
+ * texto e esta assinatura ao pedir o envio; o servidor não aceita texto
+ * alterado e também não precisa gerar um segundo resumo.
+ */
+export function assinarResumoDemo(demoId: string, resumo: string, segredo?: string): string {
+  const chave = derivar(chaveRaiz(segredo), "resumo");
+  const mac = crypto.createHmac("sha256", chave)
+    .update(resumoCanonico(demoId, resumo), "utf8")
+    .digest("base64url");
+  return `${VERSAO}.${mac}`;
+}
+
+export function validarResumoDemo(
+  demoId: string,
+  resumo: string,
+  assinatura: string,
+  segredo?: string,
+): boolean {
+  try {
+    const esperado = Buffer.from(assinarResumoDemo(demoId, resumo, segredo), "utf8");
+    const recebido = Buffer.from(String(assinatura), "utf8");
+    return esperado.length === recebido.length && crypto.timingSafeEqual(esperado, recebido);
+  } catch {
+    return false;
+  }
 }
 
 function telefoneCanonico(valor: string): string {

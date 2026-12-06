@@ -7,7 +7,12 @@ import type { Dependencias } from "./servico";
 import { responderDemoPublica } from "./candidata-publica";
 import { chaveDoTelefone, whatsappParaE164 } from "./regras";
 import { telefoneQaIlimitado } from "./qa";
-import { protegerTelefone, revelarTelefone } from "./dados-protegidos";
+import {
+  assinarResumoDemo,
+  protegerTelefone,
+  revelarTelefone,
+  validarResumoDemo,
+} from "./dados-protegidos";
 
 export { telefoneQaIlimitado } from "./qa";
 
@@ -102,6 +107,8 @@ export function dependenciasReais(): Dependencias {
     qaIlimitado: (phoneE164) => telefoneQaIlimitado(phoneE164),
     protegerTelefone,
     revelarTelefone,
+    assinarResumo: assinarResumoDemo,
+    validarResumo: validarResumoDemo,
   };
 }
 
@@ -125,6 +132,7 @@ export function statusDoMotivo(motivo: string | undefined): number {
     case "dados_invalidos":
     case "mensagem_invalida":
     case "codigo_errado":
+    case "resumo_invalido":
       return 400;
     case "token_invalido":
       return 401;

@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { BancoMemoria } from "@/lib/ayla/__harness/banco-memoria";
 import { esquecerCacheDeDocumentos } from "@/lib/ayla/documentos";
 import type { EntradaConversacional } from "@/lib/ia/provider";
+import { assinarResumoDemo, validarResumoDemo } from "./dados-protegidos";
 
 /**
  * DEMONSTRAÇÃO DA AYLA (PEND-259) — o fluxo inteiro, sem rede.
@@ -12,7 +13,7 @@ import type { EntradaConversacional } from "@/lib/ia/provider";
  *   · confirmação abre 20 minutos; número confirmado não faz outra;
  *   · conversa usa Core + condução do Admin; sem condução ativa não abre;
  *   · teto de mensagens e de tempo;
- *   · resumo sai UMA vez, para o número confirmado, com o link de cadastro;
+ *   · o mesmo resumo visto sai UMA vez para o número confirmado;
  *   · a simulação do Admin não grava nada e não envia nada.
  */
 
@@ -41,6 +42,7 @@ let db: BancoMemoria;
 let envios: Envio[];
 let prompts: EntradaConversacional[];
 let agora: number;
+const SEGREDO_RESUMO = Buffer.alloc(32, 11).toString("base64url");
 
 function deps(extra: Partial<{ falharEnvio: boolean; falharModelo: boolean }> = {}) {
   return {
@@ -71,6 +73,8 @@ function deps(extra: Partial<{ falharEnvio: boolean; falharModelo: boolean }> = 
       cifrado: `enc:${Buffer.from(phoneE164).toString("base64url")}`,
     }),
     revelarTelefone: (cifrado: string) => Buffer.from(cifrado.replace(/^enc:/, ""), "base64url").toString(),
+    assinarResumo: (demoId: string, resumo: string) => assinarResumoDemo(demoId, resumo, SEGREDO_RESUMO),
+    validarResumo: (demoId: string, resumo: string, assinatura: string) => validarResumoDemo(demoId, resumo, assinatura, SEGREDO_RESUMO),
   };
 }
 
@@ -461,31 +465,39 @@ describe("4. encerrar e o resumo", () => {
     expect(previa).toMatchObject({ ok: true, resumoEnviado: false, resumo: expect.any(String) });
     expect(envios).toHaveLength(0);
     expect(logs.some((item) => item.kind === "demo_encerrada_satisfeita")).toBe(true);
+    const geracoesDepoisDaPrevia = prompts.length;
+    if (!previa.ok) throw new Error("prévia deveria funcionar");
 
     const envio = await encerrar(deps(), {
       token,
       linkCadastro: "https://app.exemplo.com/signup?de=demonstracao",
       enviarResumo: true,
+      resumo: previa.resumo,
+      resumoAssinatura: previa.resumoAssinatura,
     });
-    expect(envio).toMatchObject({ ok: true, resumoEnviado: true });
+    expect(envio).toMatchObject({ ok: true, resumoEnviado: true, resumo: previa.resumo });
     expect(envios).toHaveLength(1);
+    expect(envios[0].texto).toBe(previa.resumo);
+    expect(prompts).toHaveLength(geracoesDepoisDaPrevia);
   });
 
-  it("resumo vai UMA vez para o número confirmado, com o link de cadastro e sem teste grátis", async () => {
+  it("resumo vai UMA vez para o número confirmado, sem envelope comercial", async () => {
     const { token } = await demoConfirmada();
     await conversar(deps(), { token, texto: "Hora de dormir é um caos" });
     envios = [];
 
     const link = "https://app.exemplo.com/signup?de=demonstracao";
-    const r1 = await encerrar(deps(), { token, linkCadastro: link });
-    const r2 = await encerrar(deps(), { token, linkCadastro: link });
-    expect(r1).toEqual({ ok: true, resumoEnviado: true, linkCadastro: link, resumo: expect.any(String) });
+    const previa = await encerrar(deps(), { token, linkCadastro: link, enviarResumo: false });
+    if (!previa.ok || !previa.resumo || !previa.resumoAssinatura) throw new Error("prévia inválida");
+    const entrada = { token, linkCadastro: link, resumo: previa.resumo, resumoAssinatura: previa.resumoAssinatura };
+    const r1 = await encerrar(deps(), entrada);
+    const r2 = await encerrar(deps(), entrada);
+    expect(r1).toMatchObject({ ok: true, resumoEnviado: true, linkCadastro: link, resumo: previa.resumo, resumoAssinatura: previa.resumoAssinatura });
     expect(r2.ok).toBe(true);
     expect(envios).toHaveLength(1);
     expect(envios[0].phoneE164).toBe("+5511988887777");
-    expect(envios[0].texto).toContain("Oi, Marina!");
-    expect(envios[0].texto).toContain(link);
-    expect(envios[0].texto).not.toMatch(/grátis|gratuito/i);
+    expect(envios[0].texto).toBe(previa.resumo);
+    expect(envios[0].texto).not.toContain(link);
     expect(db.linhas("demonstracoes_ayla")[0].resumo_enviado_em).toBeTruthy();
     // Encerrada: não conversa mais.
     expect(await conversar(deps(), { token, texto: "e agora?" })).toEqual({ ok: false, motivo: "encerrada" });
@@ -502,14 +514,33 @@ describe("4. encerrar e o resumo", () => {
   it("envio falhou: devolve a reserva para tentar de novo", async () => {
     const { token } = await demoConfirmada();
     await conversar(deps(), { token, texto: "oi" });
-    expect(await encerrar(deps({ falharEnvio: true }), { token, linkCadastro: "https://x" })).toEqual({
+    const previa = await encerrar(deps(), { token, linkCadastro: "https://x", enviarResumo: false });
+    if (!previa.ok) throw new Error("prévia inválida");
+    const entrada = { token, linkCadastro: "https://x", resumo: previa.resumo, resumoAssinatura: previa.resumoAssinatura };
+    expect(await encerrar(deps({ falharEnvio: true }), entrada)).toEqual({
       ok: false,
       motivo: "envio_falhou",
     });
     expect(db.linhas("demonstracoes_ayla")[0].resumo_reservado_em).toBeNull();
     envios = [];
-    expect((await encerrar(deps(), { token, linkCadastro: "https://x" })).ok).toBe(true);
+    expect((await encerrar(deps(), entrada)).ok).toBe(true);
     expect(envios).toHaveLength(1);
+  });
+
+  it("recusa resumo alterado em vez de enviar texto fornecido pelo navegador", async () => {
+    const { token } = await demoConfirmada();
+    await conversar(deps(), { token, texto: "oi" });
+    const previa = await encerrar(deps(), { token, linkCadastro: "https://x", enviarResumo: false });
+    if (!previa.ok) throw new Error("prévia inválida");
+    envios = [];
+
+    expect(await encerrar(deps(), {
+      token,
+      linkCadastro: "https://x",
+      resumo: `${previa.resumo} texto alterado`,
+      resumoAssinatura: previa.resumoAssinatura,
+    })).toEqual({ ok: false, motivo: "resumo_invalido" });
+    expect(envios).toHaveLength(0);
   });
 });
 

@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+  assinarResumoDemo,
   pareceTelefoneCifrado,
   protegerTelefone,
   revelarTelefone,
+  validarResumoDemo,
 } from "./dados-protegidos";
 
 const SEGREDO = Buffer.alloc(32, 7).toString("base64url");
@@ -34,5 +36,13 @@ describe("dados protegidos da Demo", () => {
 
     expect(revelarTelefone(protegido.cifrado, segredoOpaco)).toBe(TELEFONE);
     expect(() => revelarTelefone(protegido.cifrado, `${segredoOpaco}-outro`)).toThrow(/revelar/);
+  });
+
+  it("vincula o resumo exato à sessão sem expor a chave", () => {
+    const assinatura = assinarResumoDemo("demo-1", "**O que ficou**\n\nUm passo.", SEGREDO);
+    expect(validarResumoDemo("demo-1", "**O que ficou**\n\nUm passo.", assinatura, SEGREDO)).toBe(true);
+    expect(validarResumoDemo("demo-1", "**O que ficou**\n\nOutro passo.", assinatura, SEGREDO)).toBe(false);
+    expect(validarResumoDemo("demo-2", "**O que ficou**\n\nUm passo.", assinatura, SEGREDO)).toBe(false);
+    expect(validarResumoDemo("demo-1", "**O que ficou**\n\nUm passo.", `${assinatura}x`, SEGREDO)).toBe(false);
   });
 });
