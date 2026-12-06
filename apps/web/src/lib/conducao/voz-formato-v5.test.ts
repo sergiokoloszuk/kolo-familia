@@ -86,4 +86,13 @@ describe("voz e formato v5 em Temas + Demo", () => {
     expect(STREAM_WEB).toContain("regenerada_com_sucesso");
     expect(STREAM_WEB).toContain("tentativas_geracao: geracoes.length");
   });
+
+  it("usa o mesmo portão editorial na Demo e nos Temas, sem alcançar o WhatsApp", () => {
+    expect(DEMO_GERADOR).toContain("problemasQualidadeRespostaDemo");
+    expect(STREAM_WEB).toContain("problemasQualidadeRespostaV5");
+    expect(STREAM_WEB).toContain('superficie: "temas"');
+    expect(STREAM_WEB).toContain("extrairOpcoesAyla(bruto)");
+    expect(STREAM_WEB).toContain("normalizarMarcacaoV5(bruto)");
+    expect(WHATSAPP).not.toContain("qualidade-v5");
+  });
 });

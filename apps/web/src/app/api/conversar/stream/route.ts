@@ -12,9 +12,14 @@ import { logarUsoApi } from "@/lib/billing/logar";
 import { logEvent } from "@/lib/log";
 import { requireActiveWrite } from "@/lib/auth/require-active-write";
 import { resolveFamily } from "@/lib/auth/current-family";
-import { temaAylaPorKey } from "@/lib/ayla/ayla-por-tema";
+import { extrairOpcoesAyla, temaAylaPorKey } from "@/lib/ayla/ayla-por-tema";
 import { aprenderComTurnoEspecialista } from "@/lib/ayla/aprender-especialista";
 import { pedidoQueroTudoV5 } from "@/lib/conducao/voz-formato-v5";
+import {
+  instrucaoReformularQualidadeV5,
+  normalizarMarcacaoV5,
+  problemasQualidadeRespostaV5,
+} from "@/lib/conducao/qualidade-v5";
 
 /**
  * Resposta da Kolo em STREAMING (texto token a token).
@@ -203,6 +208,7 @@ export async function POST(req: NextRequest) {
             ctx.membroFoco?.diagnosticoRegistrado,
           );
           const vazamentoInicial = vazamento;
+          let vazamentoDetectado = vazamentoInicial;
           if (vazamento) {
             const regenerada = await gerarConversacional({
               ...payloadGeracao,
@@ -216,15 +222,63 @@ export async function POST(req: NextRequest) {
               ctx.membroFoco?.diagnosticoRegistrado,
             );
           }
-          let texto = bruto;
-          if (vazamentoInicial) {
+
+          // O portão editorial v5 é o MESMO conceito usado na Demo. O que
+          // varia é só a capacidade real da superfície: aqui o microfone
+          // existe, e uma pergunta pode permanecer quando vier acompanhada de
+          // 2–3 respostas guiadas em [[OPCAO: ...]].
+          let reformuladaPorQualidade = false;
+          let problemasQualidade = especialista && !vazamento
+            ? problemasQualidadeRespostaV5({
+                resposta: bruto,
+                investigacao: false,
+                sugestoes: extrairOpcoesAyla(bruto),
+                audioDisponivel: true,
+                permitirPerguntaComOpcoes: true,
+              })
+            : [];
+          if (problemasQualidade.length) {
+            reformuladaPorQualidade = true;
+            const regenerada = await gerarConversacional({
+              ...payloadGeracao,
+              system: `${payloadGeracao.system}\n\n${instrucaoReformularQualidadeV5({
+                problemas: problemasQualidade,
+                superficie: "temas",
+              })}`,
+            });
+            geracoes.push(regenerada);
+            r = regenerada;
+            bruto = r.texto.trim();
+            vazamento = fronteiraAtravessada(
+              bruto,
+              ctx.membroFoco?.diagnosticoRegistrado,
+            );
+            vazamentoDetectado ??= vazamento;
+            problemasQualidade = vazamento
+              ? []
+              : problemasQualidadeRespostaV5({
+                  resposta: bruto,
+                  investigacao: false,
+                  sugestoes: extrairOpcoesAyla(bruto),
+                  audioDisponivel: true,
+                  permitirPerguntaComOpcoes: true,
+                });
+            if (problemasQualidade.length) {
+              throw new Error(`Resposta temática rejeitada pelo portão v5: ${problemasQualidade.join(",")}`);
+            }
+          }
+
+          let texto = especialista && !vazamento
+            ? normalizarMarcacaoV5(bruto)
+            : bruto;
+          if (vazamentoDetectado) {
             await logEvent({
               kind: "fronteira_piso_web_stream",
               severity: "error",
               family_account_id: family.id,
               payload: {
-                fronteira: vazamentoInicial.fronteira.nome,
-                codigos: vazamentoInicial.achados.map((v) => v.codigo),
+                fronteira: vazamentoDetectado.fronteira.nome,
+                codigos: vazamentoDetectado.achados.map((v) => v.codigo),
                 conversa_id: conversaId,
                 regenerada_com_sucesso: !vazamento,
               },
@@ -276,6 +330,12 @@ export async function POST(req: NextRequest) {
               especialista_tema: especialista?.tema ?? null,
               especialista_skill: especialista?.skill ?? null,
               piloto_ayla_por_tema: Boolean(especialista),
+              qualidade_v5: especialista
+                ? {
+                    versao: 1,
+                    reformulada: reformuladaPorQualidade,
+                  }
+                : null,
               performance: {
                 versao: 1,
                 antes_preparacao_ms: antesDaPreparacaoMs,
