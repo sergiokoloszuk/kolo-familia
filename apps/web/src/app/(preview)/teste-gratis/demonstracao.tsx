@@ -5,14 +5,18 @@ import Link from "next/link";
 import { RespostaMarkdown } from "@/components/resposta-markdown";
 import {
   DIAGNOSTICOS_DEMO,
+  GENEROS_DEMO,
   OPCOES_COMPREENSAO_DEMO,
   OPCOES_COMUNICACAO_DEMO,
   OPCOES_INTERACAO_DEMO,
   SITUACOES_DIAGNOSTICAS_DEMO,
+  VINCULOS_DEMO,
   mensagemInicialContextoDemo,
   normalizarContextoDemo,
   type ContextoDemo,
+  type GeneroDemo,
   type SituacaoDiagnosticaDemo,
+  type VinculoDemo,
 } from "@/lib/demo/contexto";
 import type { TipoTurnoDemo } from "@/lib/demo/sugestoes";
 import styles from "./teste-gratis.module.css";
@@ -116,8 +120,10 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
   const [aviso, setAviso] = useState("");
   const [fim, setFim] = useState<Resposta | null>(null);
   const [passoContexto, setPassoContexto] = useState(0);
+  const [vinculo, setVinculo] = useState<VinculoDemo | "">("");
   const [nomeCrianca, setNomeCrianca] = useState("");
   const [idadeCrianca, setIdadeCrianca] = useState("");
+  const [genero, setGenero] = useState<GeneroDemo | "">("");
   const [situacaoDiagnostica, setSituacaoDiagnostica] = useState<SituacaoDiagnosticaDemo | "">("");
   const [diagnosticos, setDiagnosticos] = useState<string[]>([]);
   const [outroDiagnostico, setOutroDiagnostico] = useState("");
@@ -271,8 +277,10 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
   function contextoAtual(): ContextoDemo | null {
     return normalizarContextoDemo({
       versao: 1,
+      vinculo,
       nomeCrianca,
       idade: Number(idadeCrianca),
+      genero,
       situacaoDiagnostica,
       diagnosticos,
       outroDiagnostico,
@@ -432,7 +440,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
           </div>
           <form onSubmit={pedir} className={`${styles.cartao} space-y-4 text-left`}>
             <label className="block space-y-2"><span className="font-semibold">Celular com WhatsApp e DDD</span><input className={CAMPO} type="tel" autoComplete="tel" inputMode="tel" required value={whatsapp} onChange={e => setWhatsapp(e.target.value)} placeholder="(11) 98765-4321" /></label>
-            <label className="flex min-h-11 items-start gap-3 text-sm leading-relaxed"><input type="checkbox" className="mt-1 size-5 shrink-0 accent-[#5B1F9A]" required checked={aceite} onChange={e => setAceite(e.target.checked)} /><span>Declaro que sou responsável pela criança e li os <Link href="/termos" className="font-semibold text-[#5B1F9A] underline">Termos</Link> e a <Link href="/privacidade" className="font-semibold text-[#5B1F9A] underline">Política de Privacidade</Link>. Autorizo o código pelo WhatsApp. Este aceite não inclui ofertas.</span></label>
+            <label className="flex min-h-11 items-start gap-3 text-sm leading-relaxed"><input type="checkbox" className="mt-1 size-5 shrink-0 accent-[#5B1F9A]" required checked={aceite} onChange={e => setAceite(e.target.checked)} /><span>Declaro que sou responsável pelas informações que compartilho e li os <Link href="/termos" className="font-semibold text-[#5B1F9A] underline">Termos</Link> e a <Link href="/privacidade" className="font-semibold text-[#5B1F9A] underline">Política de Privacidade</Link>. Autorizo o código pelo WhatsApp. Este aceite não inclui ofertas.</span></label>
             <button className={`${BOTAO} w-full`} disabled={ocupado}>{ocupado ? "Pedindo código…" : "Receber código"}</button>
             <p className={styles.nota}>Um teste por número. A conversa é usada apenas nesta demonstração e no resumo que você pedir.</p>
           </form>
@@ -475,10 +483,12 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
           </div>}
 
           {passoContexto === 1 && <form onSubmit={comecarConversa} className="space-y-5">
+            <fieldset className={styles.secaoPergunta}><legend className="font-semibold">Qual é o seu vínculo com essa pessoa?</legend><div className="flex flex-wrap gap-2">{VINCULOS_DEMO.map(opcao => <button key={opcao.value} type="button" aria-pressed={vinculo === opcao.value} className={vinculo === opcao.value ? styles.chipAtivo : styles.chip} onClick={() => setVinculo(opcao.value)}>{opcao.label}</button>)}</div></fieldset>
             <div className="grid gap-4 sm:grid-cols-[1fr_9rem]">
-              <label className="block space-y-2"><span className="font-medium">Como podemos chamar a criança?</span><input className={CAMPO} maxLength={60} value={nomeCrianca} onChange={e => setNomeCrianca(e.target.value)} placeholder="Primeiro nome ou apelido" /></label>
-              <label className="block space-y-2"><span className="font-medium">Idade</span><input className={CAMPO} type="number" inputMode="numeric" min={0} max={21} value={idadeCrianca} onChange={e => setIdadeCrianca(e.target.value)} /></label>
+              <label className="block space-y-2"><span className="font-medium">Como podemos chamar essa pessoa?</span><input className={CAMPO} maxLength={60} value={nomeCrianca} onChange={e => setNomeCrianca(e.target.value)} placeholder="Primeiro nome ou apelido" /></label>
+              <label className="block space-y-2"><span className="font-medium">Qual é a idade?</span><input className={CAMPO} type="number" inputMode="numeric" min={0} max={120} value={idadeCrianca} onChange={e => setIdadeCrianca(e.target.value)} /></label>
             </div>
+            <fieldset className={styles.secaoPergunta}><legend className="font-semibold">Como devo me referir a essa pessoa?</legend><p className="text-sm leading-relaxed text-gray-600">Assim a Ayla acerta os pronomes durante a conversa.</p><div className="flex flex-wrap gap-2">{GENEROS_DEMO.map(opcao => <button key={opcao.value} type="button" aria-pressed={genero === opcao.value} className={genero === opcao.value ? styles.chipAtivo : styles.chip} onClick={() => setGenero(opcao.value)}>{opcao.label}</button>)}</div></fieldset>
             <div className={styles.secaoPergunta}>
               <p className="font-medium">Sobre diagnóstico hoje</p>
               <div className="flex flex-wrap gap-2">{SITUACOES_DIAGNOSTICAS_DEMO.map(opcao => <button key={opcao.value} type="button" aria-pressed={situacaoDiagnostica === opcao.value} className={situacaoDiagnostica === opcao.value ? styles.chipAtivo : styles.chip} onClick={() => { setSituacaoDiagnostica(opcao.value); if (opcao.value !== "confirmado") setDiagnosticos([]); }}>{opcao.label}</button>)}</div>
@@ -493,7 +503,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
               <fieldset className={styles.secaoPergunta}><legend className="font-semibold">Como entende melhor o que acontece?</legend><div className="flex flex-wrap gap-2">{OPCOES_COMPREENSAO_DEMO.map(opcao => <button key={opcao} type="button" aria-pressed={compreensao === opcao} className={compreensao === opcao ? styles.chipAtivo : styles.chip} onClick={() => setCompreensao(opcao)}>{opcao}</button>)}</div></fieldset>
               <fieldset className={styles.secaoPergunta}><legend className="font-semibold">Quando alguém chama, mostra ou propõe algo…</legend><p className="text-sm leading-relaxed text-gray-600">Queremos entender como costuma notar, responder ou entrar na interação — não medir obediência.</p><div className="flex flex-wrap gap-2">{OPCOES_INTERACAO_DEMO.map(opcao => <button key={opcao} type="button" aria-pressed={interacao === opcao} className={interacao === opcao ? styles.chipAtivo : styles.chip} onClick={() => setInteracao(opcao)}>{opcao}</button>)}</div></fieldset>
             </div>
-            <div className="flex flex-col gap-3 sm:flex-row"><button type="button" className={styles.botaoSecundario} onClick={() => setPassoContexto(0)}>Voltar</button><button className={`${styles.botaoAmarelo} flex-1`} disabled={ocupado || !nomeCrianca.trim() || idadeCrianca === "" || !situacaoDiagnostica || (situacaoDiagnostica === "confirmado" && diagnosticos.length === 0) || !comunicacao || !compreensao || !interacao}>{ocupado ? "Ayla lendo com atenção…" : "Começar a conversa"}</button></div>
+            <div className="flex flex-col gap-3 sm:flex-row"><button type="button" className={styles.botaoSecundario} onClick={() => setPassoContexto(0)}>Voltar</button><button className={`${styles.botaoAmarelo} flex-1`} disabled={ocupado || !vinculo || !nomeCrianca.trim() || idadeCrianca === "" || !genero || !situacaoDiagnostica || (situacaoDiagnostica === "confirmado" && diagnosticos.length === 0) || !comunicacao || !compreensao || !interacao}>{ocupado ? "Ayla lendo com atenção…" : "Começar a conversa"}</button></div>
           </form>}
           </div>
         </div>}

@@ -10,8 +10,10 @@ import {
 
 const base: ContextoDemo = {
   versao: 1,
+  vinculo: "filho",
   nomeCrianca: "Manu",
   idade: 6,
+  genero: "feminino",
   situacaoDiagnostica: "investigacao",
   diagnosticos: [],
   outroDiagnostico: "",
@@ -31,13 +33,14 @@ describe("contexto mínimo da Demo", () => {
     expect(contexto?.temas).toEqual(["sensorial", "rotina"]);
     expect(aliasesDeSkillsDoContexto(contexto!)).toEqual(["sensorial", "rotina", "transicoes"]);
     expect(textoContextoDemo(contexto!)).toContain("Situação diagnóstica informada pelo responsável");
+    expect(textoContextoDemo(contexto!)).toContain("Use pronomes ela/dela");
     expect(mensagemInicialContextoDemo(contexto!)).toContain(base.questaoLivre);
   });
 
   it("leva o retrato atual para a conversa e para o resumo posterior", () => {
     const mensagem = mensagemInicialContextoDemo(base);
     expect(mensagem).toContain("Manu, 6 ano(s)");
-    expect(mensagem).toContain("Retrato que informei agora");
+    expect(mensagem).toContain("Pessoa sobre quem vamos conversar");
     expect(mensagem).toContain("Hoje se comunica assim");
   });
 
@@ -50,7 +53,9 @@ describe("contexto mínimo da Demo", () => {
 
   it("falha fechada quando faltam dados que mudam a orientação", () => {
     expect(normalizarContextoDemo({ ...base, comunicacao: "" })).toBeNull();
-    expect(normalizarContextoDemo({ ...base, idade: 44 })).toBeNull();
+    expect(normalizarContextoDemo({ ...base, idade: 121 })).toBeNull();
+    expect(normalizarContextoDemo({ ...base, vinculo: "" })).toBeNull();
+    expect(normalizarContextoDemo({ ...base, genero: "" })).toBeNull();
     expect(normalizarContextoDemo({
       ...base,
       situacaoDiagnostica: "confirmado",

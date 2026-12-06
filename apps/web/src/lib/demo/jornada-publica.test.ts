@@ -18,6 +18,10 @@ const CANDIDATA = readFileSync(
   resolve(process.cwd(), "src/lib/demo/candidata-publica.ts"),
   "utf8",
 );
+const CONTEXTO = readFileSync(
+  resolve(process.cwd(), "src/lib/demo/contexto.ts"),
+  "utf8",
+);
 const REGRAS = readFileSync(
   resolve(process.cwd(), "src/lib/demo/regras.ts"),
   "utf8",
@@ -73,6 +77,18 @@ describe("jornada pública da Demo", () => {
     expect(CLIENTE).not.toContain("Escolha até três temas");
     expect(CLIENTE).not.toContain("TEMAS_AYLA.map");
     expect(CANDIDATA).toContain("selecionarSkillsParaConversa");
+  });
+
+  it("pergunta vínculo, nome, idade e pronomes sem presumir filho ou criança", () => {
+    expect(CLIENTE).toContain("Qual é o seu vínculo com essa pessoa?");
+    expect(CLIENTE).toContain("Como podemos chamar essa pessoa?");
+    expect(CLIENTE).toContain("Qual é a idade?");
+    expect(CLIENTE).toContain("Como devo me referir a essa pessoa?");
+    expect(CONTEXTO).toContain("Ela · feminino");
+    expect(CONTEXTO).toContain("Ele · masculino");
+    expect(CLIENTE).not.toContain("sou responsável pela criança");
+    expect(REGRAS).toContain("Não presuma que o vínculo é materno/paterno nem que se trata de uma criança");
+    expect(REGRAS).toContain("Use o vínculo, a idade e os pronomes informados");
   });
 
   it("não chama uma pergunta de investigação de aprofundamento", () => {

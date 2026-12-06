@@ -15,6 +15,18 @@ export const DIAGNOSTICOS_DEMO = [
   { value: "outro", label: "Outro" },
 ] as const;
 
+export const VINCULOS_DEMO = [
+  { value: "filho", label: "Filho ou filha" },
+  { value: "neto", label: "Neto ou neta" },
+  { value: "sobrinho", label: "Sobrinho ou sobrinha" },
+  { value: "outro", label: "Outro vínculo" },
+] as const;
+
+export const GENEROS_DEMO = [
+  { value: "feminino", label: "Ela · feminino" },
+  { value: "masculino", label: "Ele · masculino" },
+] as const;
+
 export const OPCOES_COMUNICACAO_DEMO = [
   ...PerfilEssencial.OPCOES_COMUNICACAO_ESSENCIAL,
 ];
@@ -27,11 +39,15 @@ export const OPCOES_INTERACAO_DEMO = [
 
 export type SituacaoDiagnosticaDemo =
   (typeof SITUACOES_DIAGNOSTICAS_DEMO)[number]["value"];
+export type VinculoDemo = (typeof VINCULOS_DEMO)[number]["value"];
+export type GeneroDemo = (typeof GENEROS_DEMO)[number]["value"];
 
 export type ContextoDemo = {
   versao: 1;
+  vinculo: VinculoDemo;
   nomeCrianca: string;
   idade: number;
+  genero: GeneroDemo;
   situacaoDiagnostica: SituacaoDiagnosticaDemo;
   diagnosticos: string[];
   outroDiagnostico: string;
@@ -48,6 +64,8 @@ const situacoesDiagnosticas = new Set(
   SITUACOES_DIAGNOSTICAS_DEMO.map((item) => item.value),
 );
 const diagnosticos = new Set(DIAGNOSTICOS_DEMO.map((item) => item.value));
+const vinculos = new Set(VINCULOS_DEMO.map((item) => item.value));
+const generos = new Set(GENEROS_DEMO.map((item) => item.value));
 const comunicacoes = new Set<string>(OPCOES_COMUNICACAO_DEMO);
 const compreensoes = new Set<string>(OPCOES_COMPREENSAO_DEMO);
 const interacoes = new Set<string>(OPCOES_INTERACAO_DEMO);
@@ -91,8 +109,10 @@ function listaTextos(valor: unknown, maximo: number, maximoItem: number): string
 export function normalizarContextoDemo(valor: unknown): ContextoDemo | null {
   if (!valor || typeof valor !== "object") return null;
   const bruto = valor as Record<string, unknown>;
+  const vinculo = String(bruto.vinculo ?? "");
   const nomeCrianca = texto(bruto.nomeCrianca, 60);
   const idade = Number(bruto.idade);
+  const genero = String(bruto.genero ?? "");
   const situacaoDiagnostica = String(bruto.situacaoDiagnostica ?? "");
   const comunicacao = String(bruto.comunicacao ?? "");
   const compreensao = String(bruto.compreensao ?? "");
@@ -104,10 +124,12 @@ export function normalizarContextoDemo(valor: unknown): ContextoDemo | null {
   const selecionados = listaPermitida(bruto.diagnosticos, diagnosticos, 4);
 
   if (
+    !vinculos.has(vinculo as VinculoDemo) ||
     !nomeCrianca ||
     !Number.isInteger(idade) ||
     idade < 0 ||
-    idade > 21 ||
+    idade > 120 ||
+    !generos.has(genero as GeneroDemo) ||
     !situacoesDiagnosticas.has(situacaoDiagnostica as SituacaoDiagnosticaDemo) ||
     !comunicacoes.has(comunicacao) ||
     !compreensoes.has(compreensao) ||
@@ -123,8 +145,10 @@ export function normalizarContextoDemo(valor: unknown): ContextoDemo | null {
 
   return {
     versao: 1,
+    vinculo: vinculo as VinculoDemo,
     nomeCrianca,
     idade,
+    genero: genero as GeneroDemo,
     situacaoDiagnostica: situacaoDiagnostica as SituacaoDiagnosticaDemo,
     diagnosticos: selecionados,
     outroDiagnostico: texto(bruto.outroDiagnostico, 120),
@@ -178,7 +202,9 @@ export function textoContextoDemo(contexto: ContextoDemo): string {
     .filter((key) => key !== "nao_sei")
     .map((key) => CatalogoAyla.temaAylaPorKey(key)?.nome ?? key);
   return [
-    `Criança: ${contexto.nomeCrianca}, ${contexto.idade} ano(s).`,
+    `Pessoa: ${contexto.nomeCrianca}, ${contexto.idade} ano(s).`,
+    `Vínculo com quem conversa: ${VINCULOS_DEMO.find((item) => item.value === contexto.vinculo)?.label ?? contexto.vinculo}.`,
+    `Use pronomes ${contexto.genero === "feminino" ? "ela/dela" : "ele/dele"}.`,
     `Situação diagnóstica informada pelo responsável: ${rotuloDiagnostico(contexto)}.`,
     `Como se comunica hoje: ${contexto.comunicacao}.`,
     `Como compreende melhor: ${contexto.compreensao}.`,
@@ -201,7 +227,8 @@ export function mensagemInicialContextoDemo(contexto: ContextoDemo): string {
   const pedido = contexto.questaoLivre || `Quero ajuda com: ${contexto.prioridade}.`;
   return [
     pedido,
-    `Retrato que informei agora: ${contexto.nomeCrianca}, ${contexto.idade} ano(s); ${diagnostico}.`,
+    `Pessoa sobre quem vamos conversar: ${contexto.nomeCrianca}, ${contexto.idade} ano(s); ${diagnostico}.`,
+    `Meu vínculo: ${VINCULOS_DEMO.find((item) => item.value === contexto.vinculo)?.label ?? contexto.vinculo}. Use pronomes ${contexto.genero === "feminino" ? "ela/dela" : "ele/dele"}.`,
     `Hoje se comunica assim: ${contexto.comunicacao}. Compreende melhor assim: ${contexto.compreensao}.`,
   ].join("\n\n");
 }

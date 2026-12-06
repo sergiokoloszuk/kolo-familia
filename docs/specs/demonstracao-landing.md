@@ -19,8 +19,10 @@ PEND-259 · 27/11/2026 · código em `apps/web/src/lib/demo/` e `apps/web/src/ap
 4. Conta com as próprias palavras **o que está pesando agora**. A Demo não
    mostra uma escolha de temas: o sistema identifica internamente até três
    temas a partir do relato, inclusive quando a questão mistura assuntos.
-   Depois, a pessoa preenche um retrato mínimo com nome/idade da criança,
-   situação diagnóstica, comunicação, compreensão e entrada na interação.
+   Depois, informa seu vínculo (filho/filha, neto/neta, sobrinho/sobrinha ou
+   outro), nome ou apelido, idade e pronomes da pessoa sobre quem quer
+   conversar, além de situação diagnóstica, comunicação, compreensão e
+   entrada na interação. A Demo não presume que seja filho nem criança.
 5. Conversa com a Ayla **na própria página**, por até **20 minutos** (no
    máximo 30 mensagens). As respostas usam seções, negritos, listas curtas,
    fala pronta, porquê e portas de aprofundamento, como nos Especialistas.
