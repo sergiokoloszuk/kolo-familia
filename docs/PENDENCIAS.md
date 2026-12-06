@@ -6647,6 +6647,17 @@ STATUS: **PROVADA — PARCIAL** · Aberta em: 2026-08-20
   `notify pgrst, 'reload schema';` e a validação posterior encontrou as **25
   colunas v2** esperadas. Ainda falta provar o gatilho automático geral ou
   adotar um executor de migrações que sempre aplique DDL + reload na ordem.
+- **06/12/2026 — PROVA OPERACIONAL ATUAL NO BANCO PRINCIPAL:** antes de nova
+  intervenção foi criado e concluído um snapshot do VPS
+  `srv1114501.hstgr.cloud` (criado às 00:39, expiração em 07/12). Consulta
+  direta no container `n8n_supabase-db-1` confirmou a 0103 completa: 25/25
+  colunas v2, três constraints, quatro índices da demonstração, seis colunas
+  de mensagens, tabela de eventos com RLS e bucket privado de 10 MB. Não se
+  reaplicou DDL já presente. Foi executado somente
+  `notify pgrst, 'reload schema';`; em seguida a API REST de produção aceitou
+  `select=aceite_privacidade_em&limit=0` com HTTP 200. Nenhum WhatsApp foi
+  enviado. A pendência continua parcial porque o processo ainda depende de
+  acesso operacional manual e não há prova do gatilho automático geral.
 - **POR QUE VAI REPETIR:** vale para **qualquer** migração futura que adicione
   coluna que o app escreva. O sintoma é traiçoeiro — o app segue de pé, a
   leitura funciona, e só a escrita falha, em silêncio se ninguém tiver
@@ -12156,6 +12167,31 @@ antigo. A migração idempotente completa foi aplicada no branch
 confirmou as **25 colunas v2** de `demonstracoes_ayla`. Nenhum WhatsApp foi
 disparado nesta validação operacional. O envio real continua aguardando a
 repetição humana e, por isso, o estado segue **PARCIAL**.
+
+**06/12/2026 — revalidação após snapshot do VPS:** o banco principal foi
+auditado diretamente, sem confiar no Studio de Preview. A estrutura da 0103
+estava completa: 25/25 colunas em `demonstracoes_ayla`, constraints e índices
+esperados, seis colunas de mídia em `demonstracao_mensagens`,
+`demonstracao_eventos` com RLS e bucket `demonstracao-audios` privado com
+limite de 10 MB. Por isso a DDL não foi reaplicada. O cache do PostgREST foi
+recarregado e a coluna `aceite_privacidade_em` passou a responder pela REST de
+produção com HTTP 200. O snapshot de segurança foi criado às 00:39 e expira
+em 07/12. Nenhum código ou WhatsApp foi enviado; a prova humana ponta a ponta
+continua sendo o próximo gate.
+
+**06/12/2026 — Bloco 2 visual publicado para aceite humano:** o commit
+`dd4e60ebd6e39e3058734ab9cdd475ed435fe3d7` substituiu o cartão antigo da
+entrada pela linguagem visual do protótipo aprovado: fundo creme com halos
+roxo e amarelo, personagem Ayla, Fraunces e Plus Jakarta Sans, decisões em
+telas separadas, progresso, retorno, chips e destaque amarelo no retrato
+mínimo. Nome e WhatsApp agora aparecem em telas distintas; código e os três
+passos de contexto preservam as mesmas APIs e regras do Bloco 1. Prova
+técnica: **14 testes focais**, TypeScript, lint focal e `git diff --check`
+passaram; o Webpack compilou e concluiu TypeScript, mas o build local completo
+parou depois em `/ludico/kit-espera` por ausência das variáveis Supabase neste
+checkout. A Vercel marcou o SHA como **success** e a rota pública respondeu
+HTTP 200 contendo o novo título e a nova Ayla. O aceite visual e a jornada
+humana completa ainda faltam; a pendência permanece **PARCIAL**.
 
 **Critério:** demonstração completa com número de QA, segunda tentativa
 bloqueada, Admin livre, resumo recebido, e passagem para cadastro sem teste.
