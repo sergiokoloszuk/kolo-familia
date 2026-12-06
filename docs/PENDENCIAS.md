@@ -11958,6 +11958,31 @@ a landing não tinha sessão retomável e OTP não pode ser capturado pelo agent
 Falta uma pessoa de QA confirmar que a mensagem recebida é idêntica à tela;
 até essa prova, o assunto não recebe baixa operacional completa.
 
+**06/12/2026 — resposta longa e densa corrigida e provada em produção
+(rodada B, assunto 4):** a investigação encontrou seis causas combinadas:
+o contrato v5 exigia componentes demais na primeira orientação; contradizia
+a unidade cognitiva do Core; obrigava brincadeira completa em toda orientação;
+permitia 2.048 tokens em qualquer resposta comum; o schema aceitava qualquer
+string; e não havia validação nem regeneração por densidade. A Demo agora
+trabalha uma unidade cognitiva em torno de 200 palavras, com teto de 300,
+parágrafos curtos e brincadeira somente quando pedida ou central. Respostas
+comuns que excedem tamanho, parágrafo, título ou respiro são regeneradas uma
+vez; a última proteção apenas abre espaço entre frases, sem remover palavras.
+`Quero tudo` preserva a entrega completa e o contrato dos Especialistas não
+foi alterado neste bloco. O commit funcional
+`2a3f9bf442b7c8ed8945fd3f4974b9e0e11391cd` foi servido pelos dois healths em
+`main`, `production`, com banco saudável. No simulador de produção, com a
+mesma candidata pública e modelo real, o cenário fictício de madrasta + telas
+que antes chegou a 488 palavras retornou 235 palavras, leitura da cena, título,
+três passos, fala literal, observação e as nove portas. A prova focal aprovou
+25 testes; TypeScript e lint passaram; a regressão global aprovou 5.070,
+ignorou sete e manteve somente a falha anterior da PEND-267. O build compilou
+e concluiu TypeScript; o pré-render local parou por falta das variáveis do
+Supabase neste worktree. **Veredito do assunto 4: PASSOU. Achado fora do
+escopo:** o simulador do Admin mostra os marcadores Markdown como texto cru,
+embora a landing use o renderizador; alinhar a fidelidade visual do simulador
+permanece aberto e não foi misturado a este bloco.
+
 **06/12/2026 — piso clínico indevido e fechamento em urgência corrigidos em
 produção:** a investigação encontrou seis causas no fluxo completo: a
 fronteira descartava a primeira resposta sem tentar reformular; o piso fixo
