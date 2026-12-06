@@ -17,12 +17,13 @@ import {
   type SituacaoDiagnosticaDemo,
 } from "@/lib/demo/contexto";
 import type { TipoTurnoDemo } from "@/lib/demo/sugestoes";
+import styles from "./teste-gratis.module.css";
 
 type Etapa = "entrada" | "codigo" | "contexto" | "conversa" | "encerramento" | "resumo";
 type Mensagem = { papel: "pessoa" | "ayla"; texto: string };
 type Resposta = { ok: boolean; motivo?: string; aviso?: string; campo?: string; demoId?: string; token?: string; nome?: string; historico?: Mensagem[]; resposta?: string; sugestoes?: string[]; tipoTurno?: TipoTurnoDemo; segundosRestantes?: number; estado?: string; resumo?: string; resumoEnviado?: boolean; linkCadastro?: string };
-const BOTAO = "inline-flex min-h-11 items-center justify-center rounded-2xl bg-[#6B298A] px-5 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50";
-const CAMPO = "min-h-11 w-full min-w-0 rounded-xl border border-purple-200 bg-white px-3 py-3 text-base outline-none focus:border-purple-600 focus:ring-2 focus:ring-purple-100";
+const BOTAO = styles.botaoPrimario;
+const CAMPO = styles.campo;
 const SUPORTE = "Não recebeu? Fale com a gente: (11) 94037-7337";
 const SESSAO_KEY = "kolo_demo_sessao_v1";
 const LINK_INDICACAO_WHATSAPP = "https://www.kolofamilia.com.br/?utm_source=indicacao_demo&utm_medium=whatsapp&utm_campaign=demo_encantamento&utm_content=convite_de_uma_mae";
@@ -47,6 +48,40 @@ const ERROS: Record<string, string> = {
   erro: "Não foi possível concluir agora. Tente novamente.",
 };
 
+function AylaOrb({ pequena = false, feliz = false }: { pequena?: boolean; feliz?: boolean }) {
+  return (
+    <svg className={`${styles.ayla} ${pequena ? styles.aylaPequena : ""}`} viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <radialGradient id="demo-ayla-gradient" cx="38%" cy="32%" r="75%">
+          <stop offset="0" stopColor="#B58AF0" />
+          <stop offset="0.6" stopColor="#7A3CC4" />
+          <stop offset="1" stopColor="#4E1A88" />
+        </radialGradient>
+      </defs>
+      <circle cx="60" cy="62" r="50" fill="url(#demo-ayla-gradient)" />
+      <ellipse cx="45" cy="40" rx="18" ry="11" fill="#fff" opacity=".22" transform="rotate(-25 45 40)" />
+      {feliz ? (
+        <g stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round">
+          <path d="M38 61 q7 -8 14 0" />
+          <path d="M68 61 q7 -8 14 0" />
+        </g>
+      ) : (
+        <g fill="#fff">
+          <ellipse cx="45" cy="60" rx="6" ry="7.5" />
+          <ellipse cx="75" cy="60" rx="6" ry="7.5" />
+          <circle cx="47" cy="57" r="2" fill="#4E1A88" />
+          <circle cx="77" cy="57" r="2" fill="#4E1A88" />
+        </g>
+      )}
+      <path d="M48 76 q12 10 24 0" stroke="#fff" strokeWidth="4" fill="none" strokeLinecap="round" />
+      <ellipse cx="35" cy="73" rx="6" ry="3.6" fill="#F5A9C8" opacity=".55" />
+      <ellipse cx="85" cy="73" rx="6" ry="3.6" fill="#F5A9C8" opacity=".55" />
+      <circle cx="96" cy="22" r="9" fill="#F5B71F" />
+      <path d="M96 8 L98 18 L108 22 L98 26 L96 36 L94 26 L84 22 L94 18Z" fill="#FFE29A" opacity=".8" />
+    </svg>
+  );
+}
+
 async function chamar(rota: string, corpo: Record<string, unknown>): Promise<Resposta> {
   const r = await fetch(`/api/demo/${rota}`, {
     method: "POST", headers: { "content-type": "application/json" },
@@ -59,6 +94,9 @@ async function chamar(rota: string, corpo: Record<string, unknown>): Promise<Res
 
 export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHref: string }) {
   const [etapa, setEtapa] = useState<Etapa>("entrada");
+  const [passoEntrada, setPassoEntrada] = useState(0);
+  const [tempoDisponivel, setTempoDisponivel] = useState(false);
+  const [lugarTranquilo, setLugarTranquilo] = useState(false);
   const [nome, setNome] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [aceite, setAceite] = useState(false);
@@ -158,6 +196,30 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
     idadeCrianca === "" ? null : Number(idadeCrianca),
   );
   const respostasAyla = historico.filter((mensagem) => mensagem.papel === "ayla").length;
+  const progressoAtual = etapa === "entrada"
+    ? passoEntrada
+    : etapa === "codigo"
+      ? 4
+      : etapa === "contexto"
+        ? 5 + passoContexto
+        : 7;
+
+  function voltarEntrada() {
+    setErro("");
+    setAviso("");
+    if (etapa === "codigo") {
+      setEtapa("entrada");
+      setPassoEntrada(3);
+      return;
+    }
+    if (etapa === "entrada" && passoEntrada > 0) {
+      setPassoEntrada((atual) => atual - 1);
+      return;
+    }
+    if (etapa === "contexto" && passoContexto > 0) {
+      setPassoContexto((atual) => atual - 1);
+    }
+  }
 
   function guardarSessao(tokenAtual: string, contextoAtual?: ContextoDemo | null) {
     window.sessionStorage.setItem(SESSAO_KEY, JSON.stringify({
@@ -313,64 +375,116 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
   }
 
   return (
-    <section className="overflow-hidden rounded-3xl border border-purple-100 bg-white shadow-sm">
-      <div className="border-b border-purple-100 px-5 py-6 sm:px-8">
-        <p className="mb-2 text-sm font-semibold text-[#6B298A]">Teste grátis · uma conversa com a Ayla</p>
-        <h1 className="text-2xl font-semibold sm:text-3xl">Um desafio da sua rotina. Um novo olhar.</h1>
-        <p className="mt-3 text-sm leading-relaxed text-gray-600">Depois, se fizer sentido para você, assine a Kolo Família por {preco}/mês.</p>
-      </div>
-      <div className="space-y-5 px-5 py-6 sm:px-8">
-        {etapa === "entrada" && <form onSubmit={pedir} className="space-y-4">
-          <div className="space-y-3 rounded-2xl bg-[#FAF8F4] p-4 text-sm leading-relaxed sm:p-5">
-            <p className="font-semibold">Como funciona</p>
-            <ul className="list-disc space-y-1.5 pl-5">
-              <li>São até <strong>20 minutos</strong> de conversa com a Ayla, com calma, sobre um desafio real da sua rotina.</li>
-              <li>O teste é <strong>gratuito e acontece uma vez só</strong> por número de celular.</li>
-              <li>Pedimos o seu WhatsApp para confirmar que o número é seu, com um código.</li>
-              <li>No fim, você escolhe se quer receber o <strong>resumo da conversa no seu WhatsApp</strong>.</li>
-            </ul>
+    <section className={styles.experiencia}>
+      {(etapa === "codigo" || (etapa === "entrada" && passoEntrada > 0) || (etapa === "contexto" && passoContexto > 0)) && (
+        <div className={styles.linhaVoltar}>
+          <button type="button" className={styles.voltar} onClick={voltarEntrada} aria-label="Voltar para a etapa anterior">‹</button>
+        </div>
+      )}
+      <div key={`${etapa}-${passoEntrada}-${passoContexto}`} className={styles.palco}>
+        {etapa === "entrada" && passoEntrada === 0 && <div className={styles.centro}>
+          <AylaOrb feliz />
+          <div className={styles.cabecalhoTela}>
+            <p className={styles.eyebrow}>Uma conversa com a Ayla</p>
+            <h1 className={styles.titulo}>Vamos olhar com calma para um momento da sua rotina?</h1>
+            <p className={styles.subtitulo}>Você traz uma situação real. A Ayla ajuda a compreender o que pode estar acontecendo e a encontrar caminhos possíveis para vocês.</p>
           </div>
-          <p>Para começar, confirme seu WhatsApp. A conversa abre depois do código correto.</p>
-          <label className="block space-y-2"><span>Como posso chamar você?</span><input className={CAMPO} autoComplete="given-name" maxLength={120} minLength={2} required value={nome} onChange={e => setNome(e.target.value)} /></label>
-          <label className="block space-y-2"><span>Celular com WhatsApp e DDD</span><input className={CAMPO} type="tel" autoComplete="tel" inputMode="tel" required value={whatsapp} onChange={e => setWhatsapp(e.target.value)} placeholder="DDD e número" /></label>
-          <label className="flex min-h-11 items-start gap-3 text-sm leading-relaxed"><input type="checkbox" className="mt-1 size-5 shrink-0" required checked={aceite} onChange={e => setAceite(e.target.checked)} /><span>Declaro que sou responsável pela criança e li os <Link href="/termos" className="underline">Termos</Link> e a <Link href="/privacidade" className="underline">Política de Privacidade</Link>. Autorizo o código pelo WhatsApp; o resumo só será enviado se eu escolher recebê-lo. Este aceite não inclui ofertas.</span></label>
-          <button className={`${BOTAO} w-full`} disabled={ocupado}>{ocupado ? "Pedindo código…" : "Receber código"}</button>
-          <p className="text-xs leading-relaxed text-gray-600">Um teste por número. A conversa é usada só para este teste e para o seu resumo.</p>
-        </form>}
-        {etapa === "codigo" && <div className="space-y-4">
-          <h2 className="text-xl font-semibold">Confira seu WhatsApp</h2>
-          <p className="text-sm">O código tem seis números e vale por 10 minutos. Você tem até três tentativas por código.</p>
-          <form onSubmit={confirmar} className="space-y-4">
-            <label className="block space-y-2"><span>Código de verificação</span><input className={CAMPO} autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required value={codigo} onChange={e => setCodigo(e.target.value.replace(/\D/g, ""))} /></label>
-            {codigoExpirou && <p className="text-sm text-amber-800">Este código expirou. Peça um novo.</p>}
-            <button className={`${BOTAO} w-full`} disabled={ocupado || codigo.length !== 6 || codigoExpirou}>{ocupado ? "Conferindo…" : "Confirmar e conversar"}</button>
-          </form>
-          <button className="min-h-11 w-full rounded-xl border border-purple-200 px-4 py-3 disabled:opacity-50" disabled={ocupado || cooldown > 0 || reenvios >= 3} onClick={() => pedir()}>{cooldown > 0 ? `Reenviar em ${cooldown}s` : "Reenviar código"}</button>
-          {reenvios >= 3 && <p className="text-sm">{SUPORTE}</p>}
+          <div className={styles.acoesCartao}>
+            <button type="button" className={styles.botaoPrimario} onClick={() => setPassoEntrada(1)}>Começar</button>
+            <p className={styles.nota}>Uma conversa gratuita de até 20 minutos. Uma vez por número de celular.</p>
+          </div>
         </div>}
-        {etapa === "contexto" && <div className="space-y-5">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#6B298A]">Antes da primeira orientação</p>
-              <h2 className="mt-1 text-xl font-semibold">Só o contexto que muda a ajuda</h2>
-            </div>
-            <span className="rounded-full bg-[#FFF3B8] px-3 py-1 text-xs font-semibold text-[#614B00]">{passoContexto + 1} de 3</span>
+
+        {etapa === "entrada" && passoEntrada === 1 && <div className={styles.centro}>
+          <AylaOrb pequena />
+          <div className={styles.cabecalhoTela}>
+            <h1 className={styles.titulo}>Este é um bom momento para você?</h1>
+            <p className={styles.subtitulo}>A conversa rende mais quando existe um pouco de espaço para pensar com calma.</p>
           </div>
-          <p className="text-sm leading-relaxed text-gray-600">Essas respostas valem apenas para esta demonstração e não criam um Perfil. Você pode escrever do seu jeito quando preferir.</p>
+          <div className={styles.acoesCartao} role="group" aria-label="Condições para começar a conversa">
+            <button type="button" aria-pressed={tempoDisponivel} className={`${styles.opcaoGrande} ${tempoDisponivel ? styles.opcaoGrandeAtiva : ""}`} onClick={() => setTempoDisponivel((atual) => !atual)}>
+              <span className={styles.iconeOpcao} aria-hidden="true">◷</span>
+              <span>Tenho uns 20 minutos para esta conversa</span>
+              <span className={styles.checkOpcao} aria-hidden="true">✓</span>
+            </button>
+            <button type="button" aria-pressed={lugarTranquilo} className={`${styles.opcaoGrande} ${lugarTranquilo ? styles.opcaoGrandeAtiva : ""}`} onClick={() => setLugarTranquilo((atual) => !atual)}>
+              <span className={styles.iconeOpcao} aria-hidden="true">⌂</span>
+              <span>Estou num lugar em que consigo pensar com calma</span>
+              <span className={styles.checkOpcao} aria-hidden="true">✓</span>
+            </button>
+          </div>
+          <div className={styles.acoesCartao}>
+            <button type="button" className={styles.botaoPrimario} disabled={!tempoDisponivel || !lugarTranquilo} onClick={() => setPassoEntrada(2)}>Vamos começar</button>
+            <Link href="/" className="text-sm font-semibold text-[#5B1F9A] underline decoration-[#D9C8F2] underline-offset-4">Agora não é um bom momento</Link>
+          </div>
+        </div>}
+
+        {etapa === "entrada" && passoEntrada === 2 && <div className={styles.centro}>
+          <AylaOrb pequena feliz />
+          <div className={styles.cabecalhoTela}>
+            <div className={styles.falaAyla}>Oi! Eu sou a Ayla. 💜</div>
+            <h1 className={styles.titulo}>Como posso chamar você?</h1>
+            <p className={styles.subtitulo}>Quero conversar com você de um jeito próximo, sem transformar esse momento num formulário.</p>
+          </div>
+          <div className={`${styles.cartao} space-y-4 text-left`}>
+            <label className="block space-y-2"><span className="font-semibold">Seu nome</span><input className={CAMPO} autoComplete="given-name" maxLength={120} minLength={2} required value={nome} onChange={e => setNome(e.target.value)} placeholder="Como prefere ser chamada?" /></label>
+            <button type="button" className={`${BOTAO} w-full`} disabled={nome.trim().length < 2} onClick={() => setPassoEntrada(3)}>Continuar</button>
+          </div>
+        </div>}
+
+        {etapa === "entrada" && passoEntrada === 3 && <div className={styles.centro}>
+          <AylaOrb pequena feliz />
+          <div className={styles.cabecalhoTela}>
+            <div className={styles.falaAyla}>Que bom ter você aqui, {nome.trim().split(/\s+/)[0]}.</div>
+            <h1 className={styles.titulo}>Qual é o seu WhatsApp?</h1>
+            <p className={styles.subtitulo}>Vamos confirmar que o número é seu. O resumo só será enviado se você escolher recebê-lo no final.</p>
+          </div>
+          <form onSubmit={pedir} className={`${styles.cartao} space-y-4 text-left`}>
+            <label className="block space-y-2"><span className="font-semibold">Celular com WhatsApp e DDD</span><input className={CAMPO} type="tel" autoComplete="tel" inputMode="tel" required value={whatsapp} onChange={e => setWhatsapp(e.target.value)} placeholder="(11) 98765-4321" /></label>
+            <label className="flex min-h-11 items-start gap-3 text-sm leading-relaxed"><input type="checkbox" className="mt-1 size-5 shrink-0 accent-[#5B1F9A]" required checked={aceite} onChange={e => setAceite(e.target.checked)} /><span>Declaro que sou responsável pela criança e li os <Link href="/termos" className="font-semibold text-[#5B1F9A] underline">Termos</Link> e a <Link href="/privacidade" className="font-semibold text-[#5B1F9A] underline">Política de Privacidade</Link>. Autorizo o código pelo WhatsApp. Este aceite não inclui ofertas.</span></label>
+            <button className={`${BOTAO} w-full`} disabled={ocupado}>{ocupado ? "Pedindo código…" : "Receber código"}</button>
+            <p className={styles.nota}>Um teste por número. A conversa é usada apenas nesta demonstração e no resumo que você pedir.</p>
+          </form>
+        </div>}
+
+        {etapa === "codigo" && <div className={styles.centro}>
+          <AylaOrb pequena />
+          <div className={styles.cabecalhoTela}>
+            <h1 className={styles.titulo}>Digite o código</h1>
+            <p className={styles.subtitulo}>Enviamos seis números para o seu WhatsApp. O código vale por 10 minutos.</p>
+          </div>
+          <div className={styles.cartao}>
+            <form onSubmit={confirmar} className="space-y-4 text-left">
+              <label className="block space-y-2"><span className="font-semibold">Código de verificação</span><input className={`${CAMPO} ${styles.campoCodigo}`} aria-label="Código de verificação de seis números" autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} required value={codigo} onChange={e => setCodigo(e.target.value.replace(/\D/g, ""))} placeholder="000000" /></label>
+              {codigoExpirou && <p className={styles.alerta}>Este código expirou. Peça um novo.</p>}
+              <button className={`${BOTAO} w-full`} disabled={ocupado || codigo.length !== 6 || codigoExpirou}>{ocupado ? "Conferindo…" : "Confirmar e continuar"}</button>
+            </form>
+            <button type="button" className={`${styles.botaoSecundario} mt-3 w-full`} disabled={ocupado || cooldown > 0 || reenvios >= 3} onClick={() => pedir()}>{cooldown > 0 ? `Reenviar em ${cooldown}s` : "Não chegou? Enviar de novo"}</button>
+            {reenvios >= 3 && <p className={`${styles.nota} mt-3`}>{SUPORTE}</p>}
+          </div>
+        </div>}
+        {etapa === "contexto" && <div className={styles.centro}>
+          <AylaOrb pequena feliz={passoContexto === 2} />
+          <div className={styles.cabecalhoTela}>
+            <p className={styles.eyebrow}>Antes da primeira orientação · {passoContexto + 1} de 3</p>
+            <h1 className={styles.titulo}>{passoContexto === 0 ? "Por onde você gostaria de começar?" : passoContexto === 1 ? "Um retrato pequeno para orientar melhor" : "O que mais pesa agora?"}</h1>
+            <p className={styles.subtitulo}>Só o contexto que muda a ajuda. Estas respostas valem apenas para a demonstração e não criam um Perfil.</p>
+          </div>
+          <div className={`${styles.cartao} text-left`}>
 
           {passoContexto === 0 && <div className="space-y-4">
             <div>
-              <h3 className="font-semibold">Por onde você gostaria de começar?</h3>
-              <p className="mt-1 text-sm text-gray-600">Escolha até três temas. Se a questão mistura assuntos, marque todos os que fizerem sentido.</p>
+              <h2 className="font-heading text-xl font-semibold">Escolha até três temas</h2>
+              <p className="mt-1 text-sm leading-relaxed text-gray-600">Se a questão mistura assuntos, marque todos os que fizerem sentido.</p>
             </div>
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Temas da demonstração">
+            <div className={styles.chips} role="group" aria-label="Temas da demonstração">
               {TEMAS_AYLA.map(tema => {
                 const ativo = temasSelecionados.includes(tema.key);
-                return <button key={tema.key} type="button" aria-pressed={ativo} className={`min-h-11 rounded-full border px-4 py-2 text-sm font-medium transition ${ativo ? "border-[#6B298A] bg-[#6B298A] text-white" : "border-purple-200 bg-white text-[#372044]"}`} onClick={() => setTemasSelecionados(atual => alternar(atual.filter(item => item !== "nao_sei"), tema.key, 3))}>{tema.nome}</button>;
+                return <button key={tema.key} type="button" aria-pressed={ativo} className={ativo ? styles.chipAtivo : styles.chip} onClick={() => setTemasSelecionados(atual => alternar(atual.filter(item => item !== "nao_sei"), tema.key, 3))}>{tema.nome}</button>;
               })}
-              <button type="button" aria-pressed={temasSelecionados.includes("nao_sei")} className={`min-h-11 rounded-full border px-4 py-2 text-sm font-medium ${temasSelecionados.includes("nao_sei") ? "border-[#F4B400] bg-[#FFF3B8] text-[#4E3B00]" : "border-amber-300 bg-white text-[#594500]"}`} onClick={() => setTemasSelecionados(["nao_sei"])}>Não sei qual escolher</button>
+              <button type="button" aria-pressed={temasSelecionados.includes("nao_sei")} className={temasSelecionados.includes("nao_sei") ? styles.chipAmarelo : styles.chip} onClick={() => setTemasSelecionados(["nao_sei"])}>Não sei qual escolher</button>
             </div>
-            <button type="button" className={`${BOTAO} w-full bg-[#F4B400] text-[#342900]`} disabled={temasSelecionados.length === 0} onClick={() => setPassoContexto(1)}>Continuar</button>
+            <button type="button" className={`${styles.botaoAmarelo} w-full`} disabled={temasSelecionados.length === 0} onClick={() => setPassoContexto(1)}>Continuar</button>
           </div>}
 
           {passoContexto === 1 && <div className="space-y-5">
@@ -378,21 +492,21 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
               <label className="block space-y-2"><span className="font-medium">Como podemos chamar a criança?</span><input className={CAMPO} maxLength={60} value={nomeCrianca} onChange={e => setNomeCrianca(e.target.value)} placeholder="Primeiro nome ou apelido" /></label>
               <label className="block space-y-2"><span className="font-medium">Idade</span><input className={CAMPO} type="number" inputMode="numeric" min={0} max={21} value={idadeCrianca} onChange={e => setIdadeCrianca(e.target.value)} /></label>
             </div>
-            <div className="space-y-2">
+            <div className={styles.secaoPergunta}>
               <p className="font-medium">Sobre diagnóstico hoje</p>
-              <div className="flex flex-wrap gap-2">{SITUACOES_DIAGNOSTICAS_DEMO.map(opcao => <button key={opcao.value} type="button" aria-pressed={situacaoDiagnostica === opcao.value} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${situacaoDiagnostica === opcao.value ? "border-[#6B298A] bg-purple-50 font-semibold text-[#51206B]" : "border-gray-200"}`} onClick={() => { setSituacaoDiagnostica(opcao.value); if (opcao.value !== "confirmado") setDiagnosticos([]); }}>{opcao.label}</button>)}</div>
+              <div className="flex flex-wrap gap-2">{SITUACOES_DIAGNOSTICAS_DEMO.map(opcao => <button key={opcao.value} type="button" aria-pressed={situacaoDiagnostica === opcao.value} className={situacaoDiagnostica === opcao.value ? styles.chipAtivo : styles.chip} onClick={() => { setSituacaoDiagnostica(opcao.value); if (opcao.value !== "confirmado") setDiagnosticos([]); }}>{opcao.label}</button>)}</div>
             </div>
-            {situacaoDiagnostica === "confirmado" && <div className="space-y-2 rounded-2xl bg-[#FAF8F4] p-4">
+            {situacaoDiagnostica === "confirmado" && <div className="space-y-2 rounded-2xl bg-[#FAF6EF] p-4">
               <p className="text-sm font-medium">Qual ou quais?</p>
-              <div className="flex flex-wrap gap-2">{DIAGNOSTICOS_DEMO.map(opcao => <button key={opcao.value} type="button" aria-pressed={diagnosticos.includes(opcao.value)} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${diagnosticos.includes(opcao.value) ? "border-[#6B298A] bg-[#6B298A] text-white" : "border-purple-200 bg-white"}`} onClick={() => setDiagnosticos(atual => alternar(atual, opcao.value, 4))}>{opcao.label}</button>)}</div>
+              <div className="flex flex-wrap gap-2">{DIAGNOSTICOS_DEMO.map(opcao => <button key={opcao.value} type="button" aria-pressed={diagnosticos.includes(opcao.value)} className={diagnosticos.includes(opcao.value) ? styles.chipAtivo : styles.chip} onClick={() => setDiagnosticos(atual => alternar(atual, opcao.value, 4))}>{opcao.label}</button>)}</div>
               {diagnosticos.includes("outro") && <input className={CAMPO} maxLength={120} value={outroDiagnostico} onChange={e => setOutroDiagnostico(e.target.value)} placeholder="Se quiser, diga qual" />}
             </div>}
             <div className="space-y-3">
-              <fieldset className="space-y-2"><legend className="font-medium">Como se comunica hoje?</legend><div className="flex flex-wrap gap-2">{OPCOES_COMUNICACAO_DEMO.map(opcao => <button key={opcao} type="button" aria-pressed={comunicacao === opcao} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${comunicacao === opcao ? "border-[#1677D2] bg-blue-50 font-semibold text-blue-900" : "border-gray-200"}`} onClick={() => setComunicacao(opcao)}>{opcao}</button>)}</div></fieldset>
-              <fieldset className="space-y-2"><legend className="font-medium">Como entende melhor o que acontece?</legend><div className="flex flex-wrap gap-2">{OPCOES_COMPREENSAO_DEMO.map(opcao => <button key={opcao} type="button" aria-pressed={compreensao === opcao} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${compreensao === opcao ? "border-[#159C72] bg-emerald-50 font-semibold text-emerald-900" : "border-gray-200"}`} onClick={() => setCompreensao(opcao)}>{opcao}</button>)}</div></fieldset>
-              <fieldset className="space-y-2"><legend className="font-medium">Quando alguém chama, mostra ou propõe algo…</legend><p className="text-sm text-gray-600">Queremos entender como costuma notar, responder ou entrar na interação — não medir obediência.</p><div className="flex flex-wrap gap-2">{OPCOES_INTERACAO_DEMO.map(opcao => <button key={opcao} type="button" aria-pressed={interacao === opcao} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${interacao === opcao ? "border-[#E43D8F] bg-pink-50 font-semibold text-pink-900" : "border-gray-200"}`} onClick={() => setInteracao(opcao)}>{opcao}</button>)}</div></fieldset>
+              <fieldset className={styles.secaoPergunta}><legend className="font-semibold">Como se comunica hoje?</legend><div className="flex flex-wrap gap-2">{OPCOES_COMUNICACAO_DEMO.map(opcao => <button key={opcao} type="button" aria-pressed={comunicacao === opcao} className={comunicacao === opcao ? styles.chipAtivo : styles.chip} onClick={() => setComunicacao(opcao)}>{opcao}</button>)}</div></fieldset>
+              <fieldset className={styles.secaoPergunta}><legend className="font-semibold">Como entende melhor o que acontece?</legend><div className="flex flex-wrap gap-2">{OPCOES_COMPREENSAO_DEMO.map(opcao => <button key={opcao} type="button" aria-pressed={compreensao === opcao} className={compreensao === opcao ? styles.chipAtivo : styles.chip} onClick={() => setCompreensao(opcao)}>{opcao}</button>)}</div></fieldset>
+              <fieldset className={styles.secaoPergunta}><legend className="font-semibold">Quando alguém chama, mostra ou propõe algo…</legend><p className="text-sm leading-relaxed text-gray-600">Queremos entender como costuma notar, responder ou entrar na interação — não medir obediência.</p><div className="flex flex-wrap gap-2">{OPCOES_INTERACAO_DEMO.map(opcao => <button key={opcao} type="button" aria-pressed={interacao === opcao} className={interacao === opcao ? styles.chipAtivo : styles.chip} onClick={() => setInteracao(opcao)}>{opcao}</button>)}</div></fieldset>
             </div>
-            <div className="flex gap-3"><button type="button" className="min-h-11 rounded-2xl border border-purple-200 px-5" onClick={() => setPassoContexto(0)}>Voltar</button><button type="button" className={`${BOTAO} flex-1 bg-[#F4B400] text-[#342900]`} disabled={!nomeCrianca.trim() || idadeCrianca === "" || !situacaoDiagnostica || (situacaoDiagnostica === "confirmado" && diagnosticos.length === 0) || !comunicacao || !compreensao || !interacao} onClick={() => setPassoContexto(2)}>Continuar</button></div>
+            <div className="flex flex-col gap-3 sm:flex-row"><button type="button" className={styles.botaoSecundario} onClick={() => setPassoContexto(0)}>Voltar</button><button type="button" className={`${styles.botaoAmarelo} flex-1`} disabled={!nomeCrianca.trim() || idadeCrianca === "" || !situacaoDiagnostica || (situacaoDiagnostica === "confirmado" && diagnosticos.length === 0) || !comunicacao || !compreensao || !interacao} onClick={() => setPassoContexto(2)}>Continuar</button></div>
           </div>}
 
           {passoContexto === 2 && <form onSubmit={comecarConversa} className="space-y-5">
@@ -402,12 +516,13 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
             </div>
             {situacoesSugeridas.length > 0 && <div className="flex flex-wrap gap-2">{situacoesSugeridas.map(item => {
               const ativo = situacoes.includes(item);
-              return <button key={item} type="button" aria-pressed={ativo} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${ativo ? "border-[#6B298A] bg-[#6B298A] text-white" : "border-purple-200"}`} onClick={() => { const proxima = alternar(situacoes, item, 6); setSituacoes(proxima); if (!ativo && !prioridade) setPrioridade(item); if (ativo && prioridade === item) setPrioridade(""); }}>{item}</button>;
+              return <button key={item} type="button" aria-pressed={ativo} className={ativo ? styles.chipAtivo : styles.chip} onClick={() => { const proxima = alternar(situacoes, item, 6); setSituacoes(proxima); if (!ativo && !prioridade) setPrioridade(item); if (ativo && prioridade === item) setPrioridade(""); }}>{item}</button>;
             })}</div>}
-            {situacoes.length > 0 && <div className="space-y-2 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-4"><p className="font-medium text-[#4F3D00]">Qual delas mais precisa de ajuda agora?</p><div className="flex flex-wrap gap-2">{situacoes.map(item => <button key={item} type="button" aria-pressed={prioridade === item} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${prioridade === item ? "border-[#F4B400] bg-[#F4B400] font-semibold text-[#342900]" : "border-amber-300 bg-white"}`} onClick={() => setPrioridade(item)}>{item}</button>)}</div></div>}
+            {situacoes.length > 0 && <div className="space-y-2 rounded-2xl border border-[#F5B71F] bg-[#FFF3CF] p-4"><p className="font-semibold text-[#4F3D00]">Qual delas mais precisa de ajuda agora?</p><div className="flex flex-wrap gap-2">{situacoes.map(item => <button key={item} type="button" aria-pressed={prioridade === item} className={prioridade === item ? styles.chipAmarelo : styles.chip} onClick={() => setPrioridade(item)}>{item}</button>)}</div></div>}
             <label className="block space-y-2"><span className="font-medium">Quer contar com suas palavras?</span><textarea className={CAMPO} rows={3} maxLength={600} value={questaoLivre} onChange={e => setQuestaoLivre(e.target.value)} placeholder="Pode ser uma situação que mistura temas." /></label>
-            <div className="flex gap-3"><button type="button" className="min-h-11 rounded-2xl border border-purple-200 px-5" onClick={() => setPassoContexto(1)}>Voltar</button><button className={`${BOTAO} flex-1 bg-[#F4B400] text-[#342900]`} disabled={ocupado || (!prioridade && !questaoLivre.trim())}>{ocupado ? "Ayla preparando sua primeira orientação…" : "Conversar sobre isso"}</button></div>
+            <div className="flex flex-col gap-3 sm:flex-row"><button type="button" className={styles.botaoSecundario} onClick={() => setPassoContexto(1)}>Voltar</button><button className={`${styles.botaoAmarelo} flex-1`} disabled={ocupado || (!prioridade && !questaoLivre.trim())}>{ocupado ? "Ayla preparando sua primeira orientação…" : "Conversar sobre isso"}</button></div>
           </form>}
+          </div>
         </div>}
         {etapa === "conversa" && <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-semibold">Sua conversa com a Ayla</h2><span className="text-sm tabular-nums">{Math.floor(segundos / 60)}:{String(segundos % 60).padStart(2, "0")} restantes</span></div>
@@ -494,10 +609,13 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
           </div>
           <details className="rounded-xl border border-purple-100 p-4"><summary className="min-h-11 cursor-pointer">Reler a conversa</summary>{historico.map((m, i) => <p key={i} className="mt-3 whitespace-pre-wrap break-words text-sm"><strong>{m.papel === "pessoa" ? "Você" : "Ayla"}:</strong> {m.texto}</p>)}</details>
         </div>}
-        {aviso && <p role="status" className="rounded-xl bg-purple-50 p-3 text-sm text-purple-900">{aviso}</p>}
-        {erro && <p role="alert" className="rounded-xl bg-amber-50 p-3 text-sm text-amber-950">{erro}</p>}
+        {aviso && <p role="status" className={styles.aviso}>{aviso}</p>}
+        {erro && <p role="alert" className={styles.alerta}>{erro}</p>}
         {erro && mostrarAssinar && <Link href={assinarHref} className={`${BOTAO} w-full`}>Assinar · {preco}/mês</Link>}
       </div>
+      {(etapa === "entrada" || etapa === "codigo" || etapa === "contexto") && <div className={styles.progresso} aria-label={`Etapa ${progressoAtual + 1} de 8`}>
+        {Array.from({ length: 8 }, (_, indice) => <span key={indice} className={indice < progressoAtual ? styles.feito : indice === progressoAtual ? styles.atual : ""} />)}
+      </div>}
     </section>
   );
 }

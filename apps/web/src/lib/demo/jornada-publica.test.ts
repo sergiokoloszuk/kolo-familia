@@ -10,6 +10,10 @@ const PAGINA = readFileSync(
   resolve(process.cwd(), "src/app/(preview)/teste-gratis/page.tsx"),
   "utf8",
 );
+const ESTILO = readFileSync(
+  resolve(process.cwd(), "src/app/(preview)/teste-gratis/teste-gratis.module.css"),
+  "utf8",
+);
 const CANDIDATA = readFileSync(
   resolve(process.cwd(), "src/lib/demo/candidata-publica.ts"),
   "utf8",
@@ -45,6 +49,21 @@ describe("jornada pública da Demo", () => {
     expect(CLIENTE).toContain("Isso se parece com o que acontece por aí?");
     expect(CLIENTE).toContain("Isso cabe na rotina de vocês hoje?");
     expect(CLIENTE).toContain("Este tipo de orientação personalizada seria útil no dia a dia de vocês?");
+  });
+
+  it("leva o visual aprovado para uma jornada em telas leves", () => {
+    expect(CLIENTE).toContain("Vamos olhar com calma para um momento da sua rotina?");
+    expect(CLIENTE).toContain("Este é um bom momento para você?");
+    expect(CLIENTE).toContain("Como posso chamar você?");
+    expect(CLIENTE).toContain("Qual é o seu WhatsApp?");
+    expect(CLIENTE).toContain("Digite o código");
+    expect(CLIENTE).toContain("progressoAtual");
+    expect(PAGINA).toContain("haloRoxo");
+    expect(PAGINA).toContain("haloAmarelo");
+    expect(ESTILO).toContain("--demo-roxo: #5b1f9a");
+    expect(ESTILO).toContain("--demo-amarelo: #f5b71f");
+    expect(ESTILO).toContain("var(--font-fraunces)");
+    expect(ESTILO).toContain("prefers-reduced-motion: reduce");
   });
 
   it("não chama uma pergunta de investigação de aprofundamento", () => {
