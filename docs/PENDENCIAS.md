@@ -12008,6 +12008,33 @@ registra se houve pedido, atividade recuperada e brincadeira anterior, sem
 afirmar que o modelo copiou literalmente uma fonte específica. **Veredito do
 assunto 5: PASSOU.**
 
+**06/12/2026 — desvios editoriais restantes corrigidos e provados em produção
+(rodada B, assunto 6):** a investigação encontrou oito causas combinadas: o
+prompt pedia uma checagem numérica que a própria interface já conduz; a Demo
+não era declarada explicitamente como somente texto; o schema limitava o
+máximo, mas não exigia o mínimo de respostas guiadas; o parser descartava uma
+lista curta e preservava a pergunta solta; não existia auditoria determinística
+para absolvição automática, oferta de áudio, escala numérica, marcadores vazios,
+título colado e pergunta sem opções; respostas curtas podiam escapar da
+validação de formato; o resumo era uma geração separada sem as mesmas
+proteções; e o renderizador apenas expunha ou mascarava o defeito recebido. A
+Demo agora audita a conversa e o resumo, regenera uma vez de forma dirigida,
+exige respostas guiadas quando há pergunta à família, declara que áudio não
+está disponível e normaliza marcadores residuais sem alterar o conteúdo. O
+commit funcional `8d8162b76e93213c7d26373d956ed9fe24c2306c` foi servido pelos
+dois healths em `main`, `production`, com banco saudável. No simulador de
+produção, com a mesma candidata pública e o modelo real, o cenário fictício de
+Ravi + mordida respondeu sem absolvição automática, sem nota, sem oferta de
+áudio e sem `****`; a pergunta final veio acompanhada de três opções. Num
+segundo cenário propositalmente vago, a Ayla perguntou o que ocorreu e ofereceu
+três caminhos guiados, sem deixar a mãe diante de uma pergunta solta. A prova
+focal aprovou 79 testes; TypeScript e lint focal passaram. A regressão global
+aprovou 5.093 testes, ignorou sete e manteve somente a falha arquitetural já
+registrada na PEND-267. O build compilou e concluiu TypeScript; o pré-render
+local parou apenas pela ausência das variáveis do Supabase neste worktree. A
+telemetria registra somente os códigos dos desvios detectados, sem conteúdo da
+família. **Veredito do assunto 6: PASSOU.**
+
 **06/12/2026 — piso clínico indevido e fechamento em urgência corrigidos em
 produção:** a investigação encontrou seis causas no fluxo completo: a
 fronteira descartava a primeira resposta sem tentar reformular; o piso fixo
