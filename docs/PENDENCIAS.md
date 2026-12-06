@@ -12193,6 +12193,28 @@ checkout. A Vercel marcou o SHA como **success** e a rota pública respondeu
 HTTP 200 contendo o novo título e a nova Ayla. O aceite visual e a jornada
 humana completa ainda faltam; a pendência permanece **PARCIAL**.
 
+**06/12/2026 — entrada da conversa corrigida em produção:** a seleção
+visível de até três temas era uma herança indevida do onboarding e
+contradizia o pacote aprovado da Demo. O commit
+`0c56b3f38492c0f1d00db83354b296adcf7578e5` removeu a escolha de temas e a
+lista prévia de problemas. Depois do código, a pessoa conta livremente o que
+está pesando; o roteador identifica por trás as skills pertinentes, inclusive
+em questões mistas, e só depois pede o retrato curto da criança. Prova técnica:
+15 testes dirigidos, TypeScript, lint focal e `git diff --check` passaram; a
+Vercel marcou o SHA como **success** e `/teste-gratis` respondeu HTTP 200. A
+responsável confirmou visualmente que a mudança chegou, mas o percurso completo
+com modelo real ainda está em teste humano; a pendência permanece **PARCIAL**.
+
+**06/12/2026 — vínculo e pronomes publicados:** o retrato
+deixou de pressupor que a pessoa descrita é filho(a) ou criança. Agora pergunta
+o vínculo, nome ou apelido, idade (até 120 anos) e se a Ayla deve usar
+`ela/dela` ou `ele/dele`. A fronteira fixa da Demo manda usar esses dados e,
+antes deles, dizer apenas "a pessoa". A frase de aceite também deixou de
+afirmar responsabilidade por uma criança. Prova: 16 testes dirigidos,
+TypeScript, lint focal e `git diff --check` passaram; a Vercel marcou o commit
+`ccaf9371` como **success**. A aceitação humana do novo retrato e da escolha de
+pronomes ainda precisa ser confirmada.
+
 **Critério:** demonstração completa com número de QA, segunda tentativa
 bloqueada, Admin livre, resumo recebido, e passagem para cadastro sem teste.
 
