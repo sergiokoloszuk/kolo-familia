@@ -85,18 +85,28 @@ export async function responderDemoPublica(p: {
   });
   if (!contexto) throw new Error("Voz da demonstração indisponível.");
   const chamadaId = randomUUID();
-  const pacote = await gerarCandidataWeb({ provider: PROVIDER, model: MODELO_CONVERSA[PROVIDER], system: contexto.system, formatoJson: formatoTurnoDemo,
+  const payload: Parameters<typeof gerarCandidataWeb>[0] = { provider: PROVIDER, model: MODELO_CONVERSA[PROVIDER], system: contexto.system, formatoJson: formatoTurnoDemo,
     messages: [...p.historico.map(m => ({ role: m.papel === "pessoa" ? "user" as const : "assistant" as const, content: m.texto })), { role: "user", content: p.texto }],
-    maxTokens: pedidoQueroTudoV5(p.texto) ? 6000 : 2048, cacheSystem: true, esforcoRaciocinio: "low" }, contexto, async t => {
+    maxTokens: pedidoQueroTudoV5(p.texto) ? 6000 : 2048, cacheSystem: true, esforcoRaciocinio: "low" };
+  const registrarTentativa: Parameters<typeof gerarCandidataWeb>[2] = async t => {
     const r = t.resultado;
     await logarUsoApi(p.admin, { family_account_id: null, provider: r.provider, model: r.model, feature: "demo_landing_conversa", input_tokens: r.tokensIn, output_tokens: r.tokensOut,
       meta: { canal: "demo", origem: "demo_landing", ambiente: "producao", demonstracao_id: p.demoId, turno: p.turno, chamada_id: chamadaId,
         duracao_ms: r.ms, cache_read: r.cacheRead, referencias: bps.map(b => b.id), erro_na_consulta: erroNaConsulta,
         fontes: contexto.prova.fontesEnviadas, versao: contexto.prova.versao, script_versao: "voz-formato-v5-20261203", tentativa: t.numero,
         prompt_sha256: t.promptSha256, descartada: t.descartada, motivo: t.motivo } });
-  });
-  const turno = lerTurnoDemo(pacote.resultado.texto);
-  const fronteira = fronteiraAtravessada(turno.resposta, null);
+  };
+  let pacote = await gerarCandidataWeb(payload, contexto, registrarTentativa);
+  let turno = lerTurnoDemo(pacote.resultado.texto);
+  let fronteira = fronteiraAtravessada(turno.resposta, null);
+  if (fronteira) {
+    pacote = await gerarCandidataWeb({
+      ...payload,
+      system: `${contexto.system}\n\n${fronteira.fronteira.instrucao(fronteira.achados)}`,
+    }, contexto, registrarTentativa);
+    turno = lerTurnoDemo(pacote.resultado.texto);
+    fronteira = fronteiraAtravessada(turno.resposta, null);
+  }
   if (!validateAntiCopy(turno.resposta, bps).ok) throw new Error("A resposta precisa ser reformulada para preservar a fonte.");
   const tipoTurno = fronteira ? "seguranca" : turno.tipoTurno;
   const sugestoes = fronteira
@@ -108,7 +118,7 @@ export async function responderDemoPublica(p: {
         : tipoTurno === "orientacao" || tipoTurno === "quero_tudo"
           ? [...OPCOES_PRIMEIRA_ORIENTACAO_V5]
           : [];
-  return { resposta: fronteira ? fronteira.fronteira.piso({ nomeCuidador: p.nome, nomeMembro: null }) : turno.resposta,
+  return { resposta: fronteira ? fronteira.fronteira.piso({ nomeCuidador: p.nome, nomeMembro: null, canal: "web" }) : turno.resposta,
     sugestoes,
     tipoTurno };
 }

@@ -148,7 +148,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
     let ativo = true;
     void (async () => {
       try {
-        const sessao = JSON.parse(salvo) as { token?: string; nome?: string; contexto?: unknown; avaliacaoCompreensao?: string; avaliacaoRotina?: string; avaliacaoUtilidade?: string };
+        const sessao = JSON.parse(salvo) as { token?: string; nome?: string; contexto?: unknown; avaliacaoCompreensao?: string; avaliacaoRotina?: string; avaliacaoUtilidade?: string; tipoTurno?: TipoTurnoDemo };
         if (!sessao.token) return;
         setOcupado(true);
         const r = await chamar("sessao", { token: sessao.token });
@@ -165,6 +165,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
         setAvaliacaoCompreensao(sessao.avaliacaoCompreensao ?? "");
         setAvaliacaoRotina(sessao.avaliacaoRotina ?? "");
         setAvaliacaoUtilidade(sessao.avaliacaoUtilidade ?? "");
+        setTipoTurno(sessao.tipoTurno ?? "orientacao");
         const t = Date.now();
         setAgora(t);
         setExpiraEm(t + (r.segundosRestantes ?? 0) * 1000);
@@ -187,8 +188,9 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
       avaliacaoCompreensao,
       avaliacaoRotina,
       avaliacaoUtilidade,
+      tipoTurno,
     }));
-  }, [token, nome, contexto, avaliacaoCompreensao, avaliacaoRotina, avaliacaoUtilidade]);
+  }, [token, nome, contexto, avaliacaoCompreensao, avaliacaoRotina, avaliacaoUtilidade, tipoTurno]);
   const segundos = Math.max(0, Math.ceil((expiraEm - agora) / 1000));
   const cooldown = Math.max(0, Math.ceil((reenvioEm - agora) / 1000));
   const codigoExpirou = codigoExpiraEm > 0 && agora >= codigoExpiraEm;
@@ -514,22 +516,25 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
             {historico.map((m, i) => <div key={i} className={`max-w-[95%] break-words rounded-2xl p-4 text-sm leading-relaxed ${m.papel === "pessoa" ? "ml-auto whitespace-pre-wrap bg-purple-100" : "bg-white"}`}><span className="mb-1 block text-xs font-semibold text-purple-900">{m.papel === "pessoa" ? "Você" : "Ayla"}</span>{m.papel === "ayla" ? <RespostaMarkdown texto={m.texto} className="flex flex-col gap-3" /> : m.texto}</div>)}
             {ocupado && <p className="text-sm text-purple-800">Ayla respondendo…</p>}<div ref={finalDaConversa} />
           </div>
-          {!ocupado && respostasAyla >= 1 && !avaliacaoCompreensao && tipoTurno !== "investigacao" && <div className="space-y-3 rounded-2xl border border-purple-200 bg-purple-50 p-4"><p className="font-semibold">Isso se parece com o que acontece por aí?</p><div className="flex flex-wrap gap-2">
+          {!ocupado && respostasAyla >= 1 && !avaliacaoCompreensao && tipoTurno !== "investigacao" && tipoTurno !== "seguranca" && <div className="space-y-3 rounded-2xl border border-purple-200 bg-purple-50 p-4"><p className="font-semibold">Isso se parece com o que acontece por aí?</p><div className="flex flex-wrap gap-2">
             <button type="button" className="min-h-11 rounded-full bg-[#6B298A] px-4 py-2 text-sm font-semibold text-white" onClick={() => { setAvaliacaoCompreensao("sim"); registrarAcao("avaliacao_compreensao_positiva"); }}>Sim, descreveu bem</button>
             <button type="button" className="min-h-11 rounded-full border border-purple-200 bg-white px-4 py-2 text-sm" onClick={() => { setAvaliacaoCompreensao("parcial"); registrarAcao("avaliacao_compreensao_ajuste"); enviarTexto("Fez sentido em parte. Quero ajustar a leitura antes de avançar."); }}>Em parte</button>
             <button type="button" className="min-h-11 rounded-full border border-purple-200 bg-white px-4 py-2 text-sm" onClick={() => { setAvaliacaoCompreensao("nao"); registrarAcao("avaliacao_compreensao_ajuste"); enviarTexto("Ainda não é bem isso. Pode fazer uma pergunta curta para entender melhor?"); }}>Ainda não é isso</button>
           </div></div>}
-          {!ocupado && respostasAyla >= 2 && avaliacaoCompreensao === "sim" && !avaliacaoRotina && <div className="space-y-3 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-4"><p className="font-semibold text-[#4F3D00]">Isso cabe na rotina de vocês hoje?</p><div className="flex flex-wrap gap-2">
+          {!ocupado && respostasAyla >= 2 && avaliacaoCompreensao === "sim" && !avaliacaoRotina && tipoTurno !== "seguranca" && <div className="space-y-3 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-4"><p className="font-semibold text-[#4F3D00]">Isso cabe na rotina de vocês hoje?</p><div className="flex flex-wrap gap-2">
             <button type="button" className="min-h-11 rounded-full bg-[#F4B400] px-4 py-2 text-sm font-semibold text-[#342900]" onClick={() => { setAvaliacaoRotina("sim"); registrarAcao("avaliacao_rotina_positiva"); }}>Sim, consigo testar</button>
             <button type="button" className="min-h-11 rounded-full border border-amber-300 bg-white px-4 py-2 text-sm" onClick={() => { setAvaliacaoRotina("menor"); registrarAcao("avaliacao_rotina_ajuste"); enviarTexto("Preciso de uma versão ainda menor para testar hoje."); }}>Preciso de algo menor</button>
             <button type="button" className="min-h-11 rounded-full border border-amber-300 bg-white px-4 py-2 text-sm" onClick={() => { setAvaliacaoRotina("nao_sei"); registrarAcao("avaliacao_rotina_ajuste"); enviarTexto("Ainda não sei como encaixar isso na nossa rotina."); }}>Não sei como encaixar</button>
           </div></div>}
-          {segundos > 0 ? <form onSubmit={enviar} className="space-y-3">
+          {tipoTurno === "seguranca" ? <div className="rounded-2xl border border-purple-200 bg-purple-50 p-5">
+            <p className="font-semibold text-purple-950">Agora, o cuidado vem primeiro.</p>
+            <p className="mt-2 text-sm leading-relaxed text-purple-900">Fique com essa pessoa e siga o encaminhamento acima. Quando vocês estiverem bem, a Kolo continua aqui.</p>
+          </div> : segundos > 0 ? <form onSubmit={enviar} className="space-y-3">
             {!texto && sugestoes.length > 0 && (tipoTurno === "investigacao" || Boolean(avaliacaoCompreensao)) && <div className="space-y-2 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-4"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#745B00]">{tipoTurno === "investigacao" ? "Você pode responder por aqui" : tipoTurno === "crencas" ? "Isso faz sentido para você?" : "O que você quer aprofundar?"}</p><p className="text-sm text-[#6A5500]">Toque em uma opção ou escreva do seu jeito.</p><div role="group" aria-label="Sugestões de resposta" className="flex flex-wrap gap-2">
               {sugestoes.map(opcao => <button key={opcao} type="button" disabled={ocupado} className="min-h-11 rounded-full border border-amber-300 bg-white px-4 text-sm font-medium text-[#4F3D00]" onClick={() => enviarTexto(opcao)}>{opcao}</button>)}
             </div></div>}
             <label className="block space-y-2"><span>Prefere responder com suas palavras?</span><textarea ref={campoResposta} disabled={ocupado} className={CAMPO} rows={3} maxLength={1500} required value={texto} onChange={e => setTexto(e.target.value)} placeholder="Escreva sua resposta para a Ayla." /></label><button className={`${BOTAO} w-full`} disabled={ocupado || !texto.trim()}>Enviar para a Ayla</button></form> : <p>Os 20 minutos terminaram. Você pode abrir o resumo abaixo.</p>}
-          <div className="sticky bottom-2 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-3 shadow-sm">
+          {tipoTurno !== "seguranca" && <div className="sticky bottom-2 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-3 shadow-sm">
             {mostrarConviteResumo ? <div className="space-y-3">
               <div><p className="font-semibold text-[#4F3D00]">Antes do resumo, quer abrir mais uma porta?</p><p className="mt-1 text-sm text-[#6A5500]">Você pode aprofundar o que mais ajudaria agora — ou seguir para o resumo sem perder nada do que já construíram.</p></div>
               <div className="flex flex-wrap gap-2">{sugestoes.map((opcao) => <button key={opcao} type="button" className="min-h-11 rounded-full border border-amber-300 bg-white px-4 py-2 text-sm font-medium text-[#4F3D00]" onClick={() => { setMostrarConviteResumo(false); enviarTexto(opcao); }}>{opcao}</button>)}</div>
@@ -538,8 +543,8 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
               <button className="min-h-11 w-full rounded-xl bg-[#F4B400] px-4 py-3 font-semibold text-[#342900] disabled:opacity-50" disabled={ocupado} onClick={pedirResumo}>Já me ajudou · quero meu resumo</button>
               <p className="mt-2 text-center text-xs text-[#6A5500]">Você pode encerrar satisfeita a qualquer momento.</p>
             </>}
-          </div>
-          <p className="text-xs text-gray-600">Nesta demonstração, responda por texto. O envio de áudio não está disponível aqui.</p>
+          </div>}
+          {tipoTurno !== "seguranca" && <p className="text-xs text-gray-600">Nesta demonstração, responda por texto. O envio de áudio não está disponível aqui.</p>}
         </div>}
         {etapa === "encerramento" && <div className="space-y-5">
           <div className="rounded-2xl bg-[#FFF9DC] p-5">

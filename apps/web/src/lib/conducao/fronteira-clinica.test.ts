@@ -395,6 +395,17 @@ describe("piso clínico — resposta de verdade, não recusa nem acolhimento vaz
     expect(fronteiraAtravessada(anonimo)).toBeNull();
     expect(anonimo).not.toMatch(/ ,| {2,}|undefined|null/);
   });
+
+  it("na Web não inventa urgência; o SAMU fica reservado ao detector de risco atual", () => {
+    const web = respostaSeguraClinica({
+      nomeCuidador: "Ana",
+      nomeMembro: "Léo",
+      canal: "web",
+    });
+    expect(web).not.toMatch(/SAMU|192|emergência médica/i);
+    expect(web).toMatch(/não há um sinal atual de urgência/i);
+    expect(web).toMatch(/quem acompanha Léo/);
+  });
 });
 
 describe("instrução de regenerar — clínica", () => {

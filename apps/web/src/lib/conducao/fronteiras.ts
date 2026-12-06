@@ -36,6 +36,7 @@ import { instrucaoRegenerarClinica, respostaSeguraClinica } from "./recuperacao-
 export type DadosDoPiso = {
   nomeCuidador?: string | null;
   nomeMembro?: string | null;
+  canal?: "web" | "whatsapp";
 };
 
 export type Fronteira = {

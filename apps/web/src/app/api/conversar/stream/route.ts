@@ -172,7 +172,7 @@ export async function POST(req: NextRequest) {
         // chamada única (`gerarConversacional`) não muda nada do que a mãe vê,
         // e é o que torna esta rota portável entre providers.
         try {
-          const r = await gerarConversacional({
+          const payloadGeracao = {
             provider,
             model,
             // `assemblePrompt` devolve o system em blocos da Anthropic (hoje um
@@ -183,8 +183,10 @@ export async function POST(req: NextRequest) {
             messages,
             maxTokens: especialista && pedidoQueroTudoV5(userInput) ? 6000 : 2048,
             cacheSystem: true,
-          });
-          const bruto = r.texto.trim();
+          } as const;
+          const geracoes = [await gerarConversacional(payloadGeracao)];
+          let r = geracoes[0];
+          let bruto = r.texto.trim();
 
           // SÓ A REDE DE FRONTEIRAS. Os outros validadores de `engine.ts`
           // ficaram DE FORA de propósito — a classificação está em
@@ -196,27 +198,49 @@ export async function POST(req: NextRequest) {
           // Mesmo bloco de diagnóstico que `buildContext` já montou e que foi
           // pro system — detector e prompt precisam ler a mesma fonte, senão
           // o código volta a proibir o que o prompt manda fazer.
-          const vazamento = fronteiraAtravessada(
+          let vazamento = fronteiraAtravessada(
             bruto,
             ctx.membroFoco?.diagnosticoRegistrado,
           );
-          let texto = bruto;
+          const vazamentoInicial = vazamento;
           if (vazamento) {
+            const regenerada = await gerarConversacional({
+              ...payloadGeracao,
+              system: `${payloadGeracao.system}\n\n${vazamento.fronteira.instrucao(vazamento.achados)}`,
+            });
+            geracoes.push(regenerada);
+            r = regenerada;
+            bruto = r.texto.trim();
+            vazamento = fronteiraAtravessada(
+              bruto,
+              ctx.membroFoco?.diagnosticoRegistrado,
+            );
+          }
+          let texto = bruto;
+          if (vazamentoInicial) {
             await logEvent({
               kind: "fronteira_piso_web_stream",
               severity: "error",
               family_account_id: family.id,
               payload: {
-                fronteira: vazamento.fronteira.nome,
-                codigos: vazamento.achados.map((v) => v.codigo),
+                fronteira: vazamentoInicial.fronteira.nome,
+                codigos: vazamentoInicial.achados.map((v) => v.codigo),
                 conversa_id: conversaId,
+                regenerada_com_sucesso: !vazamento,
               },
             }).catch(() => {});
+          }
+          if (vazamento) {
             texto = vazamento.fronteira.piso({
               nomeCuidador: ctx.cuidador?.nome ?? null,
               nomeMembro: ctx.membroFoco?.nome ?? null,
+              canal: "web",
             });
           }
+
+          const tokensInput = geracoes.reduce((total, geracao) => total + geracao.tokensIn, 0);
+          const tokensOutput = geracoes.reduce((total, geracao) => total + geracao.tokensOut, 0);
+          const geracaoMs = geracoes.reduce((total, geracao) => total + geracao.ms, 0);
 
           try {
             controller.enqueue(encoder.encode(texto));
@@ -243,6 +267,7 @@ export async function POST(req: NextRequest) {
               intencao,
               tema,
               fronteira: vazamento?.fronteira.nome ?? null,
+              fronteira_descartada: vazamentoInicial?.fronteira.nome ?? null,
               // Quem respondeu ESTE turno. Sem isto, uma migração com rollback
               // no meio deixa um histórico em que não dá pra saber qual modelo
               // escreveu o quê — e a avaliação da troca fica sem chão.
@@ -255,13 +280,14 @@ export async function POST(req: NextRequest) {
                 versao: 1,
                 antes_preparacao_ms: antesDaPreparacaoMs,
                 ...performance,
-                geracao_ms: r.ms,
+                geracao_ms: geracaoMs,
+                tentativas_geracao: geracoes.length,
                 ate_exibicao_ms: ateExibicaoMs,
                 turno_estruturado: turnoEstruturado,
               },
             },
-            tokens_input: r.tokensIn,
-            tokens_output: r.tokensOut,
+            tokens_input: tokensInput,
+            tokens_output: tokensOutput,
           });
           if (persistenciaError) {
             throw new Error(`Falha ao salvar resposta: ${persistenciaError.message}`);
@@ -287,8 +313,8 @@ export async function POST(req: NextRequest) {
             provider: r.provider,
             model: r.model,
             feature: "conversa_web",
-            input_tokens: r.tokensIn,
-            output_tokens: r.tokensOut,
+            input_tokens: tokensInput,
+            output_tokens: tokensOutput,
             meta: {
               canal: "web",
               conversa_id: conversaId,
@@ -297,14 +323,15 @@ export async function POST(req: NextRequest) {
               // onde entrou; "conversa" diz o que era. Sem o segundo, uma
               // geração de Plano e um turno de conversa ficam indistinguíveis.
               origem: "conversa",
-              ms: r.ms,
-              cache_read: r.cacheRead,
+              ms: geracaoMs,
+              cache_read: geracoes.reduce((total, geracao) => total + geracao.cacheRead, 0),
               especialista_tema: especialista?.tema ?? null,
               performance: {
                 versao: 1,
                 antes_preparacao_ms: antesDaPreparacaoMs,
                 ...performance,
-                geracao_ms: r.ms,
+                geracao_ms: geracaoMs,
+                tentativas_geracao: geracoes.length,
                 ate_exibicao_ms: ateExibicaoMs,
                 persistencia_ms: persistenciaMs,
                 total_rota_ms: Date.now() - inicioRota,

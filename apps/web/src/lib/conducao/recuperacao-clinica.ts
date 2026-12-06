@@ -42,14 +42,19 @@ export function instrucaoRegenerarClinica(achados: AchadoDiagnostico[]): string 
 export function respostaSeguraClinica(params: {
   nomeCuidador?: string | null;
   nomeMembro?: string | null;
+  canal?: "web" | "whatsapp";
 }): string {
   const voc = params.nomeCuidador?.trim() ? `, ${params.nomeCuidador.trim()}` : "";
   const aPessoa = params.nomeMembro?.trim() ? params.nomeMembro.trim() : "ela";
 
+  const encaminhamento = params.canal === "web"
+    ? `Eu não consigo concluir pelo chat se isso tem uma causa do corpo. Vale levar esse ponto a quem acompanha ${aPessoa}, sem transformar esta conversa em urgência quando não há um sinal atual de urgência.`
+    : `O caminho aqui é levar isso pra quem acompanha ${aPessoa} — pediatra ou o profissional que estiver mais perto do caso. E se em algum momento parecer que precisa ser agora, emergência médica é o SAMU, 192.`;
+
   return [
     `Isso que você trouxe é importante${voc}, e eu não quero te dar um palpite sobre uma coisa que só quem examina consegue avaliar de verdade.`,
     ``,
-    `O caminho aqui é levar isso pra quem acompanha ${aPessoa} — pediatra ou o profissional que estiver mais perto do caso. E se em algum momento parecer que precisa ser agora, emergência médica é o SAMU, 192.`,
+    encaminhamento,
     ``,
     `O que eu faço bem, e ajuda de verdade: reconstruir com você quando isso começou, se foi de um dia pro outro ou aos poucos, o que mais mudou na mesma época, e o que a escola ou os terapeutas perceberam. Isso vira um resumo curto pra você levar na consulta — e a consulta rende muito mais.`,
     ``,

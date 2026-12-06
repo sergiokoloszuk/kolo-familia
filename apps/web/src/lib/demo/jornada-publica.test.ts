@@ -55,6 +55,15 @@ describe("jornada pública da Demo", () => {
     expect(CLIENTE).toContain("Este tipo de orientação personalizada seria útil no dia a dia de vocês?");
   });
 
+  it("em segurança interrompe a jornada comercial e mantém o estado após recarregar", () => {
+    expect(CLIENTE).toContain('tipoTurno !== "seguranca"');
+    expect(CLIENTE).toContain('tipoTurno === "seguranca" ?');
+    expect(CLIENTE).toContain("Agora, o cuidado vem primeiro.");
+    expect(CLIENTE).toContain("tipoTurno?: TipoTurnoDemo");
+    expect(CLIENTE).toContain('setTipoTurno(sessao.tipoTurno ?? "orientacao")');
+    expect(CLIENTE).toMatch(/tipoTurno !== "seguranca" && <div className="sticky/);
+  });
+
   it("leva o visual aprovado para uma jornada em telas leves", () => {
     expect(CLIENTE).toContain("Vamos olhar com calma para um momento da sua rotina?");
     expect(CLIENTE).toContain("Este é um bom momento para você?");

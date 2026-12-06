@@ -44,7 +44,7 @@ describe("voz e formato v5 em Temas + Demo", () => {
     expect(CONTRATO_V5_DEMO).toContain("A Demo parte de contexto zero");
     expect(CONTRATO_V5_DEMO).toContain("primeira orientação completa");
     expect(CONTRATO_V5_DEMO).toContain("uma delas deve ser “Quero tudo”");
-    expect(DEMO_GERADOR).toContain("2 a 5 portas curtas");
+    expect(CONTRATO_V5_DEMO).toContain("2 a 5 portas curtas");
   });
 
   it("reserva saída maior somente para o pedido explícito Quero tudo", () => {
@@ -53,5 +53,15 @@ describe("voz e formato v5 em Temas + Demo", () => {
     expect(pedidoQueroTudoV5("Quero o passo a passo")).toBe(false);
     expect(DEMO_GERADOR).toContain("pedidoQueroTudoV5(p.texto) ? 6000 : 2048");
     expect(STREAM_WEB).toContain("especialista && pedidoQueroTudoV5(userInput) ? 6000 : 2048");
+  });
+
+  it("refaz a resposta clínica na Demo e nos Temas antes de usar o piso", () => {
+    expect(DEMO_GERADOR).toContain("fronteira.fronteira.instrucao(fronteira.achados)");
+    expect(DEMO_GERADOR.indexOf("fronteira.fronteira.instrucao")).toBeLessThan(
+      DEMO_GERADOR.indexOf("fronteira.fronteira.piso"),
+    );
+    expect(STREAM_WEB).toContain("vazamento.fronteira.instrucao(vazamento.achados)");
+    expect(STREAM_WEB).toContain("regenerada_com_sucesso");
+    expect(STREAM_WEB).toContain("tentativas_geracao: geracoes.length");
   });
 });
