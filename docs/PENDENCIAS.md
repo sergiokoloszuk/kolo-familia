@@ -271,7 +271,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-256](#pend-256) | Virada comercial: conta nova sem teste grátis a partir de uma data programada | P0 | PARCIAL — em produção (3b9f53a4), sem efeito até a data ser programada em /admin/virada |
 | [PEND-257](#pend-257) | Chat web da Ayla ainda recebe o fato comercial "teste grátis de 7 dias" depois da virada | P2 | IMPLEMENTADA — o chat da web usa o fato da jornada; vale ao publicar |
 | [PEND-258](#pend-258) | A migração 0084 perdeu a checagem do ledger por e-mail que a 0081 fazia | P2 | ABERTA — medida só por leitura do SQL |
-| [PEND-259](#pend-259) | Demonstração única da Ayla na landing (20 min, código no WhatsApp, resumo, 1 por número) | P1 | PARCIAL — CONTEXTO ZERO EM PRODUÇÃO; VALIDAÇÃO HUMANA, RETENÇÃO E SIMULADOR EXATO PENDENTES |
+| [PEND-259](#pend-259) | Demonstração única da Ayla na landing (20 min, código no WhatsApp, resumo, 1 por número) | P1 | PARCIAL — ENTRADA SEGURA V2 ATIVA EM PRODUÇÃO; JORNADA HUMANA E DEMAIS BLOCOS PENDENTES |
 | [PEND-261](#pend-261) | Duas migrações de branches diferentes disputam o número 0098 | P1 | BLOQUEADO |
 | [PEND-262](#pend-262) | A branch de Admin importa Atribuição em arquivos que não estão no destino certo | P1 | ARQUIVOS NO DESTINO · PREVIEW AINDA SEM PROVA |
 | [PEND-263](#pend-263) | Preview da Vercel falha em commits fora de main e o log não foi lido | P1 | PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE |
@@ -11862,7 +11862,7 @@ decidir se restaura.
 ### PEND-259
 **Demonstração única da Ayla na landing (20 min, código no WhatsApp, resumo, 1 por número)**
 Bloco: **F · Assinatura, cobrança e fiscal** · Prioridade: **P1**
-STATUS: **PARCIAL — CONTEXTO ZERO EM PRODUÇÃO; VALIDAÇÃO HUMANA, RETENÇÃO E SIMULADOR EXATO PENDENTES** · Aberta em: 2026-11-27
+STATUS: **PARCIAL — ENTRADA SEGURA V2 ATIVA EM PRODUÇÃO; JORNADA HUMANA E DEMAIS BLOCOS PENDENTES** · Aberta em: 2026-11-27
 
 Backend pronto na branch comercial/virada-2026-12: migração 0101
 (`demonstracoes_ayla`, `demonstracao_mensagens`, 1 por número no índice único,
@@ -12087,6 +12087,26 @@ passaram. A Preview continua **BLOQUEADA** até provar, no ambiente Preview e
 sem reaproveitar produção: `DEMO_AYLA_HABILITADA=1`, `DEMO_DADOS_SECRET`
 válida, Supabase de Preview com a `0103`, credenciais Z-API e modelo. Nenhum
 código foi enviado nesta correção e produção permaneceu intocada.
+
+**05/12/2026 — Bloco 1 ativado em produção com prova operacional:** a
+migração `0103_demonstracao_segura_v2.sql` foi aplicada de forma transacional
+no banco de produção. A contagem permaneceu em **10 demonstrações** antes e
+depois; a estrutura ganhou as **25 colunas** previstas, tabela de eventos com
+RLS, bucket de áudio privado e cinco índices. `DEMO_DADOS_SECRET` foi criada
+como segredo de produção sem exposição do valor e
+`DEMO_AYLA_HABILITADA=1` foi ativada. O primeiro redeploy após a troca das
+variáveis falhou de forma transitória sem substituir a versão estável; o build
+completo local, com a chave ligada e segredo de formato válido, passou em
+Webpack, TypeScript e geração das **115/115** rotas. O retry seguro
+`b4e9290ec87df4d474c29176e21db0f7646e9499` recebeu status de deploy
+**success** na Vercel. Depois dele, `POST /api/demo/codigo` com corpo vazio
+respondeu HTTP **400** e `dados_invalidos/nome` tanto em
+`app.kolofamilia.com.br` quanto no domínio Vercel, sem chegar à Z-API e sem
+enviar código; `/teste-gratis` respondeu HTTP 200 com a nova entrada, sem
+pedir e-mail. Isso prova configuração, publicação e fail-closed do Bloco 1,
+mas não prova entrega real do código, conversa ponta a ponta, retomada em 24
+horas, envio opcional do resumo nem a trava da segunda tentativa. A pendência
+permanece **PARCIAL** até o teste humano com número de QA e os demais blocos.
 
 **Critério:** demonstração completa com número de QA, segunda tentativa
 bloqueada, Admin livre, resumo recebido, e passagem para cadastro sem teste.
