@@ -159,15 +159,12 @@ describe("DETECTOR — acusa o que fica cru NAQUELE canal, não Markdown em gera
 
   it("Web acusa só o que RespostaMarkdown não cobre", () => {
     const s = (t: string) => sintaxeCruaWeb(t).map((x) => x.sintaxe);
-    expect(s("_itálico_")[0]).toContain("_");
-    expect(s("~~tachado~~")[0]).toContain("~~");
     expect(s("| a | b |")[0]).toContain("|");
     expect(s("- [ ] tarefa")[0]).toContain("[ ]");
-    expect(s("**quebra\nde linha**")[0]).toContain("quebra de linha");
   });
 
   it("Web NÃO acusa o que o renderizador cobre", () => {
-    expect(sintaxeCruaWeb("## Título\n\n**forte** e *leve* e `cod`\n\n> cita\n\n- um\n\n1. dois")).toEqual([]);
+    expect(sintaxeCruaWeb("## Título\n\n**forte** e *leve* e _leve_ e __forte__ e ~~riscado~~ e `cod`\n\n> cita\n\n- um\n\n1. dois\n\n**fala\ncontinua**")).toEqual([]);
   });
 
   it("Web não confunde underline de URL com itálico", () => {

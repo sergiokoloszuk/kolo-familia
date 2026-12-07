@@ -77,4 +77,17 @@ describe("portão editorial v5 compartilhado", () => {
       "**Título**\n\nTexto útil.",
     );
   });
+
+  it("repara fala em negrito atravessando parágrafo e preserva todas as palavras", () => {
+    const quebrada = '**“Não vou deixar você me morder.\n\nVou me afastar; conversamos quando estiver seguro.”**';
+    expect(auditarTemas(quebrada)).toContain("negrito_atravessa_paragrafo");
+    expect(normalizarMarcacaoV5(quebrada)).toBe(
+      '**“Não vou deixar você me morder. Vou me afastar; conversamos quando estiver seguro.”**',
+    );
+  });
+
+  it("remove marcador órfão e converte marcações alternativas sem alterar o texto", () => {
+    expect(normalizarMarcacaoV5("**Fala sem fecho\n__forte__ _leve_ ~~riscado~~ \\nFim"))
+      .toBe("Fala sem fecho\n**forte** *leve* riscado \nFim");
+  });
 });

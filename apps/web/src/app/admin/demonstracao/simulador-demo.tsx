@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { simularDemonstracao } from "./actions";
 import type { TipoTurnoDemo } from "@/lib/demo/sugestoes";
+import { RespostaMarkdown } from "@/components/resposta-markdown";
 
 type Mensagem = { papel: "pessoa" | "ayla"; texto: string };
 
@@ -54,7 +55,9 @@ export function SimuladorDemo() {
                   : "max-w-[85%] whitespace-pre-wrap rounded-2xl bg-muted px-4 py-2 text-sm"
               }
             >
-              {m.texto}
+              {m.papel === "ayla" ? (
+                <RespostaMarkdown texto={m.texto} className="flex flex-col gap-3" />
+              ) : m.texto}
             </div>
           ))
         )}

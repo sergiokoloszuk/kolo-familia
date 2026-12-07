@@ -3,6 +3,7 @@ export type ProblemaQualidadeV5 =
   | "oferta_audio_indisponivel"
   | "escala_numerica"
   | "marcador_negrito_vazio"
+  | "negrito_atravessa_paragrafo"
   | "titulo_colado"
   | "pergunta_sem_respostas_guiadas"
   | "investigacao_sem_respostas_guiadas";
@@ -63,6 +64,9 @@ export function problemasQualidadeRespostaV5(params: {
     problemas.push("escala_numerica");
   }
   if (/\*{4,}/u.test(params.resposta)) problemas.push("marcador_negrito_vazio");
+  if (/\*\*[^*]{1,600}\n+[^*]{1,600}\*\*/u.test(params.resposta)) {
+    problemas.push("negrito_atravessa_paragrafo");
+  }
   if (/(?:^|\n)\s*\*\*[^*\n]{3,80}\*\*(?=\S)/u.test(params.resposta)) problemas.push("titulo_colado");
 
   const temPergunta = linhasSemFalasLiterais(params.resposta).some((linha) => linha.includes("?"));
@@ -138,6 +142,7 @@ Reescreva preservando a leitura da cena, o conteúdo útil, a segurança e a hie
 - Acolha pela precisão e pelo reenquadramento. Não absolva com “não é culpa sua”, “você não está criando/estragando” ou “você fez bem em contar”. Se a pessoa revelou uma crença, mostre outra forma de ver e o que isso muda na prática.
 - Não peça nota, escala de 0 a 10 nem avaliação dentro da resposta. A interface faz isso.
 - Não emita marcadores vazios como ****. Título em negrito fica numa linha própria, seguido de uma linha em branco.
+- Uma fala entre **negritos** precisa abrir e fechar no mesmo parágrafo. Nunca atravesse quebra de linha dentro de **...**.
 - ${pergunta}
 ${transporte}
 </reformular_qualidade_v5>`;
@@ -145,9 +150,34 @@ ${transporte}
 
 /** Rede final mecânica para não persistir nem exibir marcação quebrada. */
 export function normalizarMarcacaoV5(texto: string): string {
-  return texto
+  const marcacaoEquivalente = texto
+    // Resíduo literal do JSON/modelo não pode aparecer como os caracteres "\\n".
+    .replace(/\\n/gu, "\n")
     .replace(/\*{4,}/gu, "")
+    // O caso observado abriu ** numa fala e fechou dois parágrafos depois.
+    // Quando há um par delimitado e curto, preserva todas as palavras e traz a
+    // fala para o único parágrafo que Markdown e WhatsApp conseguem renderizar.
+    .replace(/\*\*([^*]{1,600})\*\*/gu, (trecho, conteudo: string) => {
+      if (!conteudo.includes("\n")) return trecho;
+      if (/\n\s*(?:[-*•]|\d+[.)]|#{1,6}\s|>)/u.test(conteudo)) return trecho;
+      return `**${conteudo.replace(/\s*\n+\s*/gu, " ").trim()}**`;
+    })
+    // A Web entende a marcação equivalente; convertemos depois de reparar o
+    // par original para não usar um `__...__` posterior como fecho de `**`
+    // órfão em outra linha.
+    .replace(/__(?!\s)([^_\n]+?)(?<!\s)__/gu, "**$1**")
+    .replace(/~~(?!\s)([^~\n]+?)(?<!\s)~~/gu, "$1")
+    .replace(/(?<![\p{L}\p{N}_])_(?!\s)([^_\n]+?)(?<!\s)_(?![\p{L}\p{N}_])/gu, "*$1*")
     .replace(/(^|\n)(\s*\*\*[^*\n]{3,80}\*\*)(?=\S)/gu, "$1$2\n\n")
     .replace(/\n{3,}/gu, "\n\n")
     .trim();
+
+  // Um marcador sem par não é conteúdo. Remove somente o marcador daquela
+  // linha, preservando integralmente as palavras; pares válidos ficam intactos.
+  return marcacaoEquivalente
+    .split("\n")
+    .map((linha) => ((linha.match(/\*\*/gu) ?? []).length % 2 === 1
+      ? linha.replace(/\*\*/gu, "")
+      : linha))
+    .join("\n");
 }

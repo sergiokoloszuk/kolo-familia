@@ -204,11 +204,7 @@ export function sintaxeCruaWhatsApp(texto: string): SintaxeCrua[] {
  */
 export function sintaxeCruaWeb(texto: string): SintaxeCrua[] {
   return [
-    achar(texto, /(?<![\p{L}\p{N}_])_(?!\s)[^_\n]+?(?<!\s)_(?![\p{L}\p{N}_])/u, "_ (itálico sublinhado)"),
-    achar(texto, /__/, "__ (negrito sublinhado)"),
-    achar(texto, /~~/, "~~ (tachado)"),
     achar(texto, /^\s*\|.*\|\s*$/m, "| (tabela)"),
     achar(texto, /^\s*[-*]\s+\[[ x]\]/m, "- [ ] (checkbox)"),
-    achar(texto, /\*\*[^*]*\n[^*]*\*\*/, "** atravessando quebra de linha"),
   ].filter((x): x is SintaxeCrua => x !== null);
 }

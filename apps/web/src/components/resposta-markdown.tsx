@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from "react";
 import { MARCADOR_PLANO } from "@/lib/ia/marcadores";
+import { normalizarMarcacaoV5 } from "@/lib/conducao/qualidade-v5";
 
 /**
  * Renderizador de markdown leve e on-brand para as respostas das skills.
@@ -25,7 +26,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
   let m: RegExpExecArray | null;
   let i = 0;
   while ((m = re.exec(text)) !== null) {
-    if (m.index > lastIndex) nodes.push(text.slice(lastIndex, m.index));
+    if (m.index > lastIndex) nodes.push(text.slice(lastIndex, m.index).replace(/\*\*/gu, ""));
     if (m[2] !== undefined) {
       nodes.push(
         <strong key={`${keyPrefix}-b-${i}`} className="font-semibold text-foreground">
@@ -51,7 +52,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
     lastIndex = m.index + m[0].length;
     i++;
   }
-  if (lastIndex < text.length) nodes.push(text.slice(lastIndex));
+  if (lastIndex < text.length) nodes.push(text.slice(lastIndex).replace(/\*\*/gu, ""));
   return nodes;
 }
 
@@ -62,7 +63,9 @@ export function RespostaMarkdown({
   texto: string;
   className?: string;
 }) {
-  const linhas = texto.replace(/\r\n/g, "\n").split("\n");
+  // A geração já é normalizada antes de persistir. Esta segunda passagem é a
+  // rede defensiva para histórico antigo, resumo e qualquer nova superfície.
+  const linhas = normalizarMarcacaoV5(texto).replace(/\r\n/g, "\n").split("\n");
   const blocks: ReactNode[] = [];
   let i = 0;
   let key = 0;
