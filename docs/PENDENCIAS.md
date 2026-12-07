@@ -11886,6 +11886,33 @@ decidir se restaura.
 Bloco: **F · Assinatura, cobrança e fiscal** · Prioridade: **P1**
 STATUS: **PARCIAL — ENTRADA SEGURA V2 ATIVA EM PRODUÇÃO; JORNADA HUMANA E DEMAIS BLOCOS PENDENTES** · Aberta em: 2026-11-27
 
+**07/12/2026 — Markdown cru e falas partidas corrigidos de forma compartilhada
+(missão 2, item 3; PASSOU COM RESSALVAS):** a investigação percorreu saída do
+modelo, portão editorial, normalização, persistência, renderizador comum,
+simulador da Demo, resumo e conversão específica do WhatsApp. Quatro causas
+foram confirmadas: o modelo podia abrir `**` num parágrafo e fechar em outro;
+o portão não classificava esse desvio; o renderizador interpretava cada linha
+isoladamente; e o simulador do Admin imprimia texto puro em vez de usar o
+renderizador da família. Não havia evidência de escape HTML ou sanitizador
+removendo o fecho; `RespostaMarkdown` constrói nós React e nunca usa HTML
+bruto. O normalizador compartilhado agora detecta e pede reformulação, reúne
+uma fala curta delimitada em um único parágrafo sem remover palavras, converte
+marcações equivalentes, elimina somente marcadores órfãos e trata `\\n`
+literal. O renderizador aplica a mesma rede também a históricos antigos, e o
+simulador passou a usar esse componente. O WhatsApp não foi alterado: continua
+com sua conversão própria no último ponto antes do envio. O commit
+`d3faa7d51c0d0a4dcf5b771d06fa171cab130d39` recebeu Vercel `success`; os dois
+healths serviram o SHA exato em `main`, `production`, com banco saudável. A
+prova dirigida aprovou 988 testes em 45 arquivos, além de TypeScript e lint;
+os testes reproduzem t08/t10, marcador órfão, `****`, marcações alternativas e
+preservação de asterisco que seja conteúdo. O build local compilou e concluiu
+TypeScript; o pré-render parou somente porque o worktree não tem URL/chave do
+Supabase. **Ressalvas:** a página de produção carregou o novo deploy, mas o
+reteste do cenário com modelo real não foi concluído porque houve uso humano
+simultâneo da mesma janela; também não houve envio de WhatsApp. A rodada humana
+de 21 conversas ainda precisa confirmar ausência visual de marcadores e a
+equivalência renderizada do resumo nos dois canais.
+
 **07/12/2026 — urgência real passou a encerrar a Demo de forma autoritativa
 (missão de reconciliação, item 2; PASSOU):** a investigação percorreu estado
 persistido, retomada, rota de mensagem, geração de resumo, interface pública,
@@ -12549,6 +12576,17 @@ STATUS: **PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE** · Aberta em: 2
 
 Bloco: **B · Ayla** · Prioridade: **P1**
 STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-01
+
+- **07/12/2026, apresentação compartilhada da Demo e dos Especialistas:** o
+  portão v5, a normalização mecânica e `RespostaMarkdown` agora tratam fala em
+  negrito partida entre parágrafos, marcador vazio ou órfão, `\\n` literal e
+  marcações equivalentes. Como a conversa temática já usa o mesmo portão e o
+  mesmo renderizador, a correção vale para Ayla por Tema sem copiar entrada,
+  Perfil ou fechamento da Demo. A bancada Admin dos Especialistas também usa
+  esse componente. O commit `d3faa7d51c0d0a4dcf5b771d06fa171cab130d39`
+  está em produção; 988 testes do bloco passaram. Falta a leitura humana de uma
+  resposta temática gerada pelo modelo em produção, sem contaminar Perfil
+  real. **Veredito deste recorte: PASSOU COM RESSALVAS.**
 
 - **07/12/2026, segurança compartilhada sem copiar a jornada da Demo:** o
   detector comum da Web passou a reconhecer engasgo e convulsão atuais, além
