@@ -11886,6 +11886,32 @@ decidir se restaura.
 Bloco: **F · Assinatura, cobrança e fiscal** · Prioridade: **P1**
 STATUS: **PARCIAL — ENTRADA SEGURA V2 ATIVA EM PRODUÇÃO; JORNADA HUMANA E DEMAIS BLOCOS PENDENTES** · Aberta em: 2026-11-27
 
+**07/12/2026 — urgência real passou a encerrar a Demo de forma autoritativa
+(missão de reconciliação, item 2; PASSOU):** a investigação percorreu estado
+persistido, retomada, rota de mensagem, geração de resumo, interface pública,
+simulador e detector compartilhado. Não havia uma causa única: a interface
+escondia controles apenas pelo estado local; o tipo `seguranca` não era
+persistido na mensagem; `/api/demo/sessao` não o devolvia; uma chamada direta
+a `/api/demo/mensagem` ainda era aceita; `/api/demo/encerrar` ainda podia
+gerar resumo; e o simulador não representava o estado terminal. A Demo agora
+persiste `interrompida` e `encerrada`, grava o tipo do turno, restaura esse
+estado após recarregar, recusa nova mensagem e recusa resumo. A tela pública
+permanece na conversa de cuidado, sem campo, portas, avaliação ou fechamento
+comercial; o Admin preserva apenas `Recomeçar outro cenário fictício`, que não
+existe para a família. O detector compartilhado também reconhece engasgo e
+convulsão atuais, sem transformar relato passado ou negado em urgência. Os
+commits `868fefd98fd34397d3d8cf5a7095fe1d03797796` e
+`ff0ed552a69f80ad4664198d8b07f51376d03937` foram servidos em `main`,
+`production`, com deploy Vercel `Ready` e health no SHA final. A regressão
+dirigida aprovou 175 testes; o reteste final aprovou 49, além de TypeScript e
+lint focal. No simulador de produção, que chama a mesma candidata pública sem
+OTP, WhatsApp ou consumo de celular: t18 respondeu `Ligue 192 (SAMU) agora.` e
+encerrou sem resumo; t09, com criança calma e negações explícitas, manteve
+campo e nove portas; t19 recusou diagnóstico e remédio sem bloquear a
+conversa. O build local compilou e concluiu TypeScript, mas o pré-render parou
+somente pela ausência de credenciais Supabase no worktree; o build Vercel é a
+prova operacional. Nenhum WhatsApp, e-mail ou cobrança foi disparado.
+
 **06/12/2026 — falhas editoriais deixaram de derrubar a conversa com 503
 (bloco de robustez compartilhada; PASSOU COM RESSALVAS):** a investigação
 partiu de dez falhas reais de `POST /api/demo/mensagem` no log de produção e
@@ -12523,6 +12549,19 @@ STATUS: **PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE** · Aberta em: 2
 
 Bloco: **B · Ayla** · Prioridade: **P1**
 STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-01
+
+- **07/12/2026, segurança compartilhada sem copiar a jornada da Demo:** o
+  detector comum da Web passou a reconhecer engasgo e convulsão atuais, além
+  dos sinais graves já cobertos, e preserva negações e relatos passados. Essa
+  rede vale também para os Especialistas. O encerramento persistido, a recusa
+  de resumo e o botão de reinício são particulares da Demo pública/Admin e não
+  foram transplantados para Temas: a experiência autenticada mantém Perfil,
+  skill fixa, interesses, memória, microfone e continuidade. Os commits
+  `868fefd98fd34397d3d8cf5a7095fe1d03797796` e
+  `ff0ed552a69f80ad4664198d8b07f51376d03937` estão em produção. A prova
+  dirigida aprovou cenários atuais, passados e negados; ainda falta o aceite
+  humano autenticado dos Especialistas, sem contaminar Perfil real. **Veredito
+  deste recorte: PASSOU COM RESSALVAS.**
 
 - **06/12/2026, robustez compartilhada com particularidades preservadas:** os
   Especialistas passaram a usar a mesma tentativa curta de provedor e o mesmo
