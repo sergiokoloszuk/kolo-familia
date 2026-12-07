@@ -11886,6 +11886,38 @@ decidir se restaura.
 Bloco: **F · Assinatura, cobrança e fiscal** · Prioridade: **P1**
 STATUS: **PARCIAL — ENTRADA SEGURA V2 ATIVA EM PRODUÇÃO; JORNADA HUMANA E DEMAIS BLOCOS PENDENTES** · Aberta em: 2026-11-27
 
+**06/12/2026 — falhas editoriais deixaram de derrubar a conversa com 503
+(bloco de robustez compartilhada; PASSOU COM RESSALVAS):** a investigação
+partiu de dez falhas reais de `POST /api/demo/mensagem` no log de produção e
+percorreu geração, parâmetros, portões editoriais, reparo, reserva de turno,
+interface e caminho temático. As dez falhas eram determinísticas, não timeout:
+oito respostas foram rejeitadas por pergunta sem respostas guiadas e duas
+brincadeiras por título ausente; algumas também continham absolvição
+automática. Havia ainda três causas de amplificação: nenhuma tentativa curta
+no provedor, regeneração de brincadeira com um prompt de 52.608 caracteres e
+consumo do turno reservado mesmo quando a geração falhava. Os commits
+`eb6374900428ef5d4929091b640ccc62c6d90307`,
+`49bad271c80cff99f70858c90165ebe2156ba333` e
+`03e00d50196eda2b1730d243a4e7d69aa0920b8a` foram publicados em `main`; o
+último SHA foi servido pelos healths em `production`, com deploy Vercel
+`Ready`. A Demo agora tenta novamente uma vez, repara somente o desvio
+comprovado, devolve a reserva do turno se a geração realmente falhar e, se uma
+brincadeira ainda vier incompleta, mantém a conversa aberta com escolhas
+guiadas em vez de responder 503. O reteste sintético no simulador que chama a
+mesma candidata pública reproduziu a frase “Quero uma brincadeira para ajudar
+meu filho a esperar a vez sem virar uma cobrança”: a conversa permaneceu
+aberta; ao escolher `Água e objetos`, a resposta seguinte trouxe título,
+**Para quê**, **Regras do jogo**, **Como falar** e **O que treina**. Não houve
+OTP, WhatsApp, cobrança, gravação em Perfil nem uso de família real. A prova
+local aprovou 87 testes no bloco e 25 testes no ajuste final, além de
+TypeScript e lint focal. A regressão ampla anterior ao último ajuste aprovou
+5.112 testes, ignorou sete e manteve somente a divergência arquitetural já
+registrada na PEND-267. **Ressalvas:** falta executar e medir o corpus de 40
+conversas exigido pela missão, inclusive p50/p95; portanto não há prova para
+afirmar a meta de latência nem baixa integral do item. O Markdown cru no
+simulador do Admin é uma diferença visual já destinada ao bloco editorial e
+não foi corrigida silenciosamente aqui.
+
 **06/12/2026 — falso positivo do modo terminal de segurança corrigido e
 provado em produção (rodada B, assunto 1):** a busca percorreu classificador
 determinístico, contrato do modelo, normalização, fallback, interface, API e
@@ -12491,6 +12523,24 @@ STATUS: **PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE** · Aberta em: 2
 
 Bloco: **B · Ayla** · Prioridade: **P1**
 STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-01
+
+- **06/12/2026, robustez compartilhada com particularidades preservadas:** os
+  Especialistas passaram a usar a mesma tentativa curta de provedor e o mesmo
+  portão de recuperação editorial da Demo, sem copiar a jornada pública. Em
+  Temas, pergunta sem respostas guiadas recebe portas temáticas reais; Perfil,
+  skill fixa, interesses, memória, microfone e registro continuam exclusivos
+  da experiência autenticada. Na Demo, que não cria Perfil, a última proteção
+  apenas mantém a conversa aberta com escolhas guiadas. A bancada sintética de
+  produção usou Paula/Lia fictícias em Comunicação: leu comunicação,
+  compreensão e interesse do contexto sintético, recuperou a skill correta,
+  entregou brincadeira completa e mostrou portas temáticas, sem escrita de
+  conversa, Perfil ou aprendizado. O mesmo conjunto funcional foi publicado
+  nos commits `eb6374900428ef5d4929091b640ccc62c6d90307` e
+  `03e00d50196eda2b1730d243a4e7d69aa0920b8a`; o último SHA foi servido em
+  produção. O WhatsApp não foi alcançado por esta mudança. **Veredito:
+  PASSOU COM RESSALVAS** — a recuperação e uma conversa temática sintética
+  passaram em produção; continuam pendentes o corpus comparativo de 40
+  conversas e o aceite humano autenticado sem contaminar Perfil real.
 
 - **06/12/2026, bancada sintética em produção:** o commit
   `9b117c6346438d7c4fa0cc24b81558a911623173` criou
