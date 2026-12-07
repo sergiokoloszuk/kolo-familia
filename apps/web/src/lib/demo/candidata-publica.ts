@@ -33,7 +33,9 @@ import {
 } from "./contexto";
 import {
   brincadeiraAnteriorDemo,
+  continuidadeBrincadeiraDemo,
   garantirTituloBrincadeiraDemo,
+  instrucaoBrincadeiraCompactaDemo,
   instrucaoBrincadeiraDemo,
   pedidoBrincadeiraDemo,
   portasDepoisDoTurnoDemo,
@@ -101,6 +103,7 @@ export async function responderDemoPublica(p: {
     exigirAtividadePratica: pediuBrincadeira,
     aoFalhar: () => { erroNaConsulta = true; } });
   const temAtividadeRecuperada = bps.some((bp) => bp.atividades_praticas.length > 0);
+  const atividadeBrincadeiraFonte = bps.flatMap((bp) => bp.atividades_praticas)[0] ?? "";
   const contexto = await prepararCandidataWeb({ db: p.admin, familyId: "", demonstracaoPublica: true,
     baseSystem: [montarSystemDemonstracaoQA({ nomePessoa: p.nome, segundosRestantes: p.segundos, primeiraResposta: !p.historico.some(m => m.papel === "ayla"), repertorio: blocoBoasPraticas(bps) }),
       p.contexto
@@ -166,10 +169,15 @@ export async function responderDemoPublica(p: {
     const problemas = problemasBrincadeiraDemo(turno.resposta, brincadeiraAnterior);
     if (problemas.length) {
       etapaGeracao = `reformular_brincadeira_${problemas.join("+")}`;
+      const systemCompacto = instrucaoBrincadeiraCompactaDemo({
+        atividadeFonte: atividadeBrincadeiraFonte,
+        anterior: brincadeiraAnterior,
+        problemas,
+      });
       pacote = await gerarCandidataWeb({
         ...payload,
         maxTokens: 1400,
-        system: `${contexto.system}\n\n${instrucaoBrincadeiraDemo({ anterior: brincadeiraAnterior, temAtividadeRecuperada, reformular: problemas })}`,
+        system: systemCompacto,
       }, contexto, registrarTentativa);
       turno = lerTurnoDemo(pacote.resultado.texto);
       fronteira = fronteiraAtravessada(turno.resposta, null);
@@ -228,9 +236,18 @@ export async function responderDemoPublica(p: {
       const recuperada = garantirTituloBrincadeiraDemo(turno.resposta);
       const restantes = problemasBrincadeiraDemo(recuperada, brincadeiraAnterior);
       if (restantes.length) {
-        throw new Error(`A brincadeira precisa ser reformulada: ${restantes.join(",")}; etapa=${etapaGeracao}; prompt_chars=${contexto.system.length}`);
+        console.warn(JSON.stringify({
+          t: new Date().toISOString(),
+          sev: "warning",
+          kind: "demo_brincadeira_continuidade",
+          msg: "provider não entregou a estrutura da brincadeira; conversa preservada",
+          problemas: restantes,
+          etapa: etapaGeracao,
+        }));
+        turno = continuidadeBrincadeiraDemo();
+      } else {
+        turno = { ...turno, resposta: recuperada };
       }
-      turno = { ...turno, resposta: recuperada };
     }
   }
   if (!usarRespostaSeguraDoPadrao && !fronteira) {

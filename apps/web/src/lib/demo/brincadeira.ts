@@ -117,6 +117,48 @@ Quando houver atividade recuperada, entregue exatamente um jogo com esta hierarq
 </brincadeira_demo>`;
 }
 
+/**
+ * Na segunda tentativa, o prompt completo da Demo chegou a 52 mil caracteres
+ * e enterrou justamente a hierarquia que precisava corrigir. Este reparo usa
+ * só a atividade recuperada da skill e as regras indispensáveis do canal.
+ */
+export function instrucaoBrincadeiraCompactaDemo(params: {
+  atividadeFonte: string;
+  anterior: AncoraBrincadeiraDemo | null;
+  problemas: readonly ProblemaBrincadeiraDemo[];
+}): string {
+  const atividade = params.atividadeFonte.trim().slice(0, 1200);
+  return `<reparo_brincadeira_demo>
+Você é a Ayla da Kolo Família. Repare somente a entrega da brincadeira pedida na última mensagem. Responda em português do Brasil, sem diagnóstico, promessa, culpa, aula ou oferta de áudio.
+
+ATIVIDADE-FONTE DA SKILL, para adaptar sem citar nem copiar literalmente:
+${atividade}
+
+Problemas da saída anterior: ${params.problemas.join(", ")}.
+${params.anterior
+    ? `Mantenha a mesma brincadeira já entregue, chamada ${JSON.stringify(params.anterior.titulo)}.`
+    : "Entregue exatamente UMA brincadeira, fora do momento difícil."}
+
+A resposta precisa ter, nesta ordem: título curto em negrito; **Para quê:**; **Regras do jogo** com 2 a 4 passos; **Como falar** com fala literal. Inclua como adaptar se a criança não quiser e o que isso treina dentro desses quatro blocos. Não faça pergunta. Retorne o JSON exigido pelo schema, com tipo orientacao e sugestoes vazias.
+</reparo_brincadeira_demo>`;
+}
+
+/**
+ * Rede de continuidade: se o provider ainda ignorar toda a estrutura, a mãe
+ * recebe um caminho guiado para personalizar a atividade, nunca um 503.
+ */
+export function continuidadeBrincadeiraDemo(): {
+  resposta: string;
+  sugestoes: string[];
+  tipoTurno: "investigacao";
+} {
+  return {
+    resposta: "**Para a brincadeira caber de verdade**\n\nEncontrei uma atividade para adaptar sem transformar a participação em teste. Que tipo de interesse mais ajuda essa pessoa a se envolver hoje?",
+    sugestoes: ["Movimento e música", "Água e objetos", "Histórias e personagens"],
+    tipoTurno: "investigacao",
+  };
+}
+
 export function portasDepoisDoTurnoDemo(
   historico: readonly FalaBrincadeiraDemo[],
   portas: readonly string[],

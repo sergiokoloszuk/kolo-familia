@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   brincadeiraAnteriorDemo,
+  continuidadeBrincadeiraDemo,
   garantirTituloBrincadeiraDemo,
+  instrucaoBrincadeiraCompactaDemo,
   pedidoBrincadeiraDemo,
   portasDepoisDoTurnoDemo,
   problemasBrincadeiraDemo,
@@ -59,5 +61,24 @@ describe("porta Brincadeiras da Demo", () => {
     const recuperada = garantirTituloBrincadeiraDemo(semNome);
     expect(recuperada).toMatch(/^\*\*Uma brincadeira para testar juntos\*\*/u);
     expect(problemasBrincadeiraDemo(recuperada, null)).toEqual([]);
+  });
+
+  it("reformula com um prompt curto ancorado na atividade da skill", () => {
+    const prompt = instrucaoBrincadeiraCompactaDemo({
+      atividadeFonte: "Jogo de passar a bola e esperar o sinal.",
+      anterior: null,
+      problemas: ["sem_titulo", "sem_regras_do_jogo"],
+    });
+    expect(prompt).toContain("ATIVIDADE-FONTE DA SKILL");
+    expect(prompt).toContain("Jogo de passar a bola");
+    expect(prompt).toContain("**Regras do jogo**");
+    expect(prompt.length).toBeLessThan(3_000);
+  });
+
+  it("mantém a conversa aberta com respostas guiadas se a estrutura falhar de novo", () => {
+    const turno = continuidadeBrincadeiraDemo();
+    expect(turno.tipoTurno).toBe("investigacao");
+    expect(turno.resposta).toContain("?");
+    expect(turno.sugestoes).toHaveLength(3);
   });
 });
