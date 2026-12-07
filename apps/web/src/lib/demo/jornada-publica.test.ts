@@ -30,6 +30,10 @@ const CONTRATO = readFileSync(
   resolve(process.cwd(), "src/lib/conducao/contrato-orientacao.ts"),
   "utf8",
 );
+const SERVICO = readFileSync(
+  resolve(process.cwd(), "src/lib/demo/servico.ts"),
+  "utf8",
+);
 
 describe("jornada pública da Demo", () => {
   it("pede e-mail somente na assinatura e não duplica a marca no título", () => {
@@ -60,8 +64,13 @@ describe("jornada pública da Demo", () => {
     expect(CLIENTE).toContain('tipoTurno === "seguranca" ?');
     expect(CLIENTE).toContain("Agora, o cuidado vem primeiro.");
     expect(CLIENTE).toContain("tipoTurno?: TipoTurnoDemo");
-    expect(CLIENTE).toContain('setTipoTurno(sessao.tipoTurno ?? "orientacao")');
+    expect(CLIENTE).toContain('const tipoRetomado = r.tipoTurno ?? sessao.tipoTurno ?? "orientacao"');
+    expect(CLIENTE).toContain('if (tipoRetomado === "seguranca") setEtapa("conversa")');
+    expect(CLIENTE).toContain('r.tipoTurno !== "seguranca" && r.estado');
     expect(CLIENTE).toMatch(/tipoTurno !== "seguranca" && <div className="sticky/);
+    expect(SERVICO).toContain('status: "interrompida"');
+    expect(SERVICO).toContain('etapa: tipoTurno');
+    expect(SERVICO).toContain('if (linha.status === "interrompida") return { ok: false, motivo: "encerrada" }');
   });
 
   it("leva o visual aprovado para uma jornada em telas leves", () => {

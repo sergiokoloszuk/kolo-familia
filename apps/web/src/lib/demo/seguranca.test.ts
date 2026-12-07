@@ -21,6 +21,24 @@ describe("segurança terminal da Demo", () => {
     });
   });
 
+  it.each([
+    "Meu sobrinho está engasgado agora.",
+    "Minha irmã está tendo uma convulsão neste momento.",
+  ])("interrompe outras emergências atuais sem abrir conversa: %s", (texto) => {
+    expect(respostaAntesDoModeloDemo([], texto)).toEqual({
+      resposta: "Ligue 192 (SAMU) agora.",
+      sugestoes: [],
+      tipoTurno: "seguranca",
+    });
+  });
+
+  it.each([
+    "Ele engasgou ontem, mas agora está bem.",
+    "Ela não está tendo uma convulsão agora.",
+  ])("não transforma passado ou negação em urgência atual: %s", (texto) => {
+    expect(respostaAntesDoModeloDemo([], texto)).toBeNull();
+  });
+
   it("dúvida sobre o estado atual pergunta e mantém campo de resposta", () => {
     expect(respostaAntesDoModeloDemo([], "Não sei se ele está respondendo e respirando normalmente agora."))
       .toEqual({

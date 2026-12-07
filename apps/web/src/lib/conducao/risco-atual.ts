@@ -55,7 +55,12 @@ export function mensagemPedeEmergenciaMedica(
     const corPessoaConhecida = nomeEscapado.length >= 2 && new RegExp(`\\b${nomeEscapado}\\s+(?:esta|ficou)\\s+rox[oa]\\b`).test(trecho);
     const semRespostaAposImpacto = /\bnao responde\b/.test(trecho) && /\bbateu (?:a )?cabeca\b/.test(trecho)
       && /\bagora\b|\bneste momento\b/.test(trecho);
-    return desmaio || respiracao || inconsciente || corPessoal || corSemSujeito || corPessoaConhecida || semRespostaAposImpacto;
+    const engasgoAtual = /\b(?:esta|ta) (?:se )?engasg(?:ad[oa]|ando)\b/.test(trecho)
+      && !/\bnao (?:esta|ta) (?:se )?engasg(?:ad[oa]|ando)\b/.test(trecho);
+    const convulsaoAtual = /\b(?:esta|ta) (?:tendo )?(?:uma )?convulsao\b|\b(?:esta|ta) convulsionando\b/.test(trecho)
+      && !/\bnao (?:esta|ta) (?:tendo )?(?:uma )?convulsao\b|\bnao (?:esta|ta) convulsionando\b/.test(trecho);
+    return desmaio || respiracao || inconsciente || corPessoal || corSemSujeito || corPessoaConhecida
+      || semRespostaAposImpacto || engasgoAtual || convulsaoAtual;
   });
 }
 

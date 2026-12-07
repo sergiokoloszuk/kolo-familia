@@ -420,7 +420,7 @@ describe("3. conversar", () => {
       && (item.payload as { reserva_liberada?: boolean }).reserva_liberada === true)).toBe(true);
   });
 
-  it("registra a interrupção terminal sem texto, telefone ou dado da criança", async () => {
+  it("persiste a interrupção terminal, bloqueia novas mensagens e não permite resumo", async () => {
     const { token } = await demoConfirmada();
     const comUrgencia = {
       ...deps(),
@@ -431,7 +431,28 @@ describe("3. conversar", () => {
       }),
     };
     const r = await conversar(comUrgencia, { token, texto: "relato de teste" });
-    expect(r).toMatchObject({ ok: true, tipoTurno: "seguranca" });
+    expect(r).toMatchObject({ ok: true, tipoTurno: "seguranca", estado: "encerrada" });
+    expect(db.linhas("demonstracoes_ayla")[0]).toMatchObject({
+      status: "interrompida",
+      etapa_servidor: "encerrada",
+    });
+    expect(db.linhas("demonstracoes_ayla")[0].encerrada_em).toBeTruthy();
+    expect(db.linhas("demonstracao_mensagens")[1]).toMatchObject({
+      papel: "ayla",
+      etapa: "seguranca",
+    });
+    expect(await conversar(comUrgencia, { token, texto: "outra mensagem" }))
+      .toEqual({ ok: false, motivo: "encerrada" });
+    expect(await encerrar(comUrgencia, {
+      token,
+      linkCadastro: "https://exemplo.test/precos",
+      enviarResumo: false,
+    })).toEqual({ ok: false, motivo: "encerrada" });
+    expect(await retomar(comUrgencia, { token })).toMatchObject({
+      ok: true,
+      estado: "encerrada",
+      tipoTurno: "seguranca",
+    });
     const evento = logs.find((item) => item.kind === "demo_emergencia_atual");
     expect(evento).toMatchObject({
       severity: "warn",

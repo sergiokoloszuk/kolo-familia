@@ -167,11 +167,13 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
         setAvaliacaoCompreensao(sessao.avaliacaoCompreensao ?? "");
         setAvaliacaoRotina(sessao.avaliacaoRotina ?? "");
         setAvaliacaoUtilidade(sessao.avaliacaoUtilidade ?? "");
-        setTipoTurno(sessao.tipoTurno ?? "orientacao");
+        const tipoRetomado = r.tipoTurno ?? sessao.tipoTurno ?? "orientacao";
+        setTipoTurno(tipoRetomado);
         const t = Date.now();
         setAgora(t);
         setExpiraEm(t + (r.segundosRestantes ?? 0) * 1000);
-        if (r.estado === "ativa") setEtapa(contextoSalvo ? "conversa" : "contexto");
+        if (tipoRetomado === "seguranca") setEtapa("conversa");
+        else if (r.estado === "ativa") setEtapa(contextoSalvo ? "conversa" : "contexto");
         else setEtapa("encerramento");
       } catch {
         window.sessionStorage.removeItem(SESSAO_KEY);
@@ -373,7 +375,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
       setTipoTurno(r.tipoTurno ?? "orientacao");
       if (r.aviso) setAviso(r.aviso);
       setTexto(""); const t = Date.now(); setAgora(t); setExpiraEm(t + (r.segundosRestantes ?? 0) * 1000);
-      if (r.estado && r.estado !== "ativa") setEtapa("encerramento");
+      if (r.tipoTurno !== "seguranca" && r.estado && r.estado !== "ativa") setEtapa("encerramento");
     });
   }
 

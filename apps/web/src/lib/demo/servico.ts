@@ -115,10 +115,11 @@ type LinhaDemo = {
   ultima_atividade_em?: string | null;
   finalidade_codigo?: "conversa" | "lembrete";
   lembrete_quando?: string | null;
+  status?: "codigo_pendente" | "lembrete_agendado" | "em_andamento" | "interrompida" | "concluida";
 };
 
 const COLUNAS =
-  "id, nome, email, telefone_e164, telefone_chave, telefone_cifrado, telefone_hash, codigo_hash, codigo_expira_em, tentativas, reenvios, ultimo_envio_em, verificado_em, expira_em, turnos, encerrada_em, resumo_reservado_em, resumo_enviado_em, etapa_servidor, tempo_usado_segundos, ultima_atividade_em, finalidade_codigo, lembrete_quando";
+  "id, nome, email, telefone_e164, telefone_chave, telefone_cifrado, telefone_hash, codigo_hash, codigo_expira_em, tentativas, reenvios, ultimo_envio_em, verificado_em, expira_em, turnos, encerrada_em, resumo_reservado_em, resumo_enviado_em, etapa_servidor, tempo_usado_segundos, ultima_atividade_em, finalidade_codigo, lembrete_quando, status";
 
 const UNIQUE = "23505";
 
@@ -461,6 +462,7 @@ export type ResultadoRetomada =
       historico: MensagemHistorico[];
       segundosRestantes: number;
       estado: EstadoSessao;
+      tipoTurno?: TipoTurnoDemo;
     }
   | { ok: false; motivo: "token_invalido" | "erro" };
 
@@ -481,18 +483,22 @@ export async function retomar(
     }
     const { data, error } = await deps.admin
       .from(MENSAGENS)
-      .select("papel, texto")
+      .select("papel, texto, etapa")
       .eq("demonstracao_id", linha.id)
       .order("created_at", { ascending: true })
       .order("papel", { ascending: false })
       .order("id", { ascending: true });
     if (error) throw error;
+    const historico = (data ?? []) as Array<MensagemHistorico & { etapa?: string | null }>;
+    const ultimoTurnoAyla = [...historico].reverse().find((mensagem) => mensagem.papel === "ayla");
+    const interrompidaPorUrgencia = linha.status === "interrompida" || ultimoTurnoAyla?.etapa === "seguranca";
     return {
       ok: true,
       nome: linha.nome,
-      historico: (data ?? []) as MensagemHistorico[],
+      historico: historico.map(({ papel, texto }) => ({ papel, texto })),
       segundosRestantes: segundosRestantes(linha.expira_em, agora),
       estado: estadoDaSessao(linha, agora),
+      ...(interrompidaPorUrgencia ? { tipoTurno: "seguranca" as const } : {}),
     };
   } catch {
     return { ok: false, motivo: "erro" };
@@ -601,6 +607,7 @@ export async function conversar(
   try {
     const linha = await lerSessao(admin, entrada.token);
     if (!linha || !linha.verificado_em) return { ok: false, motivo: "token_invalido" };
+    if (linha.status === "interrompida") return { ok: false, motivo: "encerrada" };
     const estado = estadoDaSessao(linha, agora);
     if (estado !== "ativa") return { ok: false, motivo: estado };
 
@@ -682,16 +689,38 @@ export async function conversar(
 
     const { error: erroMsgs } = await admin.from(MENSAGENS).insert([
       { demonstracao_id: linha.id, papel: "pessoa", texto },
-      { demonstracao_id: linha.id, papel: "ayla", texto: resposta },
+      { demonstracao_id: linha.id, papel: "ayla", texto: resposta, etapa: tipoTurno },
     ]);
     if (erroMsgs) throw erroMsgs;
+
+    if (deps.responder && tipoTurno === "seguranca") {
+      const { data: interrompida, error: erroInterrupcao } = await admin
+        .from(TABELA)
+        .update({
+          status: "interrompida",
+          etapa_servidor: "encerrada",
+          encerrada_em: iso(agora),
+          ultima_atividade_em: iso(agora),
+        })
+        .eq("id", linha.id)
+        .eq("status", "em_andamento")
+        .select("id");
+      if (erroInterrupcao) throw erroInterrupcao;
+      if (!Array.isArray(interrompida) || interrompida.length !== 1) {
+        throw new Error("estado terminal de segurança não foi persistido");
+      }
+    }
 
     return {
       ok: true,
       resposta,
       ...(deps.responder ? { sugestoes, tipoTurno } : {}),
       segundosRestantes: segundos,
-      estado: estadoDaSessao({ ...linha, turnos: turnosAntes + 1 }, agora),
+      estado: estadoDaSessao({
+        ...linha,
+        turnos: turnosAntes + 1,
+        encerrada_em: tipoTurno === "seguranca" ? iso(agora) : linha.encerrada_em,
+      }, agora),
     };
   } catch (e) {
     await registrar("demo_conversa_erro", "error", "falha no turno da demonstração", {
@@ -705,7 +734,7 @@ export async function conversar(
 
 export type ResultadoEncerramento =
   | { ok: true; resumoEnviado: boolean; linkCadastro: string; resumo?: string; resumoAssinatura?: string }
-  | { ok: false; motivo: "token_invalido" | "resumo_invalido" | "envio_falhou" | "erro" };
+  | { ok: false; motivo: "token_invalido" | "encerrada" | "resumo_invalido" | "envio_falhou" | "erro" };
 
 export async function encerrar(
   deps: Dependencias,
@@ -725,6 +754,7 @@ export async function encerrar(
   try {
     const linha = await lerSessao(admin, entrada.token);
     if (!linha || !linha.verificado_em) return { ok: false, motivo: "token_invalido" };
+    if (linha.status === "interrompida") return { ok: false, motivo: "encerrada" };
 
     const encerradaAntes = Boolean(linha.encerrada_em);
     if (!encerradaAntes) {

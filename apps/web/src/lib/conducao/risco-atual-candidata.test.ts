@@ -46,6 +46,13 @@ describe("risco atual da candidata Web — contrastes fixados antes do patch", (
       .toBe("Ligue 192 (SAMU) agora.");
   });
 
+  it.each([
+    "Ele está engasgado agora.",
+    "Ela está convulsionando neste momento.",
+  ])("cobre emergência atual geral na candidata Web: %s", (texto) => {
+    expect(candidato(texto, false, null, { candidataWeb: true })).toBe("Ligue 192 (SAMU) agora.");
+  });
+
   it("uma dúvida realmente atual recebe pergunta curta, sem fingir certeza", () => {
     expect(perguntaSobreEmergenciaAtual("Não sei se ele está respondendo e respirando normalmente agora."))
       .toBe("Está respondendo e respirando normalmente agora?");

@@ -60,7 +60,7 @@ export function SimuladorDemo() {
         )}
       </div>
 
-      {sugestoes.length > 0 ? (
+      {tipoTurno !== "seguranca" && sugestoes.length > 0 ? (
         <div className="space-y-2 rounded-2xl border border-amber-300 bg-amber-50 p-4">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-900">
             {tipoTurno === "investigacao" ? "Você pode responder por aqui" : "O que você quer aprofundar?"}
@@ -80,7 +80,11 @@ export function SimuladorDemo() {
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-2 sm:flex-row">
+      {tipoTurno === "seguranca" ? (
+        <div className="rounded-2xl border border-purple-200 bg-purple-50 p-4 text-sm text-purple-950">
+          A conversa para aqui para o cuidado imediato. Use <strong>Recomeçar</strong> somente para iniciar outro cenário fictício.
+        </div>
+      ) : <div className="flex flex-col gap-2 sm:flex-row">
         <textarea
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
@@ -110,7 +114,7 @@ export function SimuladorDemo() {
             Recomeçar
           </button>
         </div>
-      </div>
+      </div>}
       {aviso ? <p className="text-xs text-muted-foreground">{aviso}</p> : null}
     </div>
   );
