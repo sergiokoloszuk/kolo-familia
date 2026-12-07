@@ -34,6 +34,10 @@ const SERVICO = readFileSync(
   resolve(process.cwd(), "src/lib/demo/servico.ts"),
   "utf8",
 );
+const SIMULADOR_ADMIN = readFileSync(
+  resolve(process.cwd(), "src/app/admin/demonstracao/simulador-demo.tsx"),
+  "utf8",
+);
 
 describe("jornada pública da Demo", () => {
   it("pede e-mail somente na assinatura e não duplica a marca no título", () => {
@@ -71,6 +75,7 @@ describe("jornada pública da Demo", () => {
     expect(SERVICO).toContain('status: "interrompida"');
     expect(SERVICO).toContain('etapa: tipoTurno');
     expect(SERVICO).toContain('if (linha.status === "interrompida") return { ok: false, motivo: "encerrada" }');
+    expect(SIMULADOR_ADMIN).toContain("Recomeçar outro cenário fictício");
   });
 
   it("leva o visual aprovado para uma jornada em telas leves", () => {

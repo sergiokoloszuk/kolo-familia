@@ -81,8 +81,20 @@ export function SimuladorDemo() {
       ) : null}
 
       {tipoTurno === "seguranca" ? (
-        <div className="rounded-2xl border border-purple-200 bg-purple-50 p-4 text-sm text-purple-950">
-          A conversa para aqui para o cuidado imediato. Use <strong>Recomeçar</strong> somente para iniciar outro cenário fictício.
+        <div className="space-y-3 rounded-2xl border border-purple-200 bg-purple-50 p-4 text-sm text-purple-950">
+          <p>A conversa para aqui para o cuidado imediato.</p>
+          <button
+            type="button"
+            onClick={() => {
+              setHistorico([]);
+              setSugestoes([]);
+              setTipoTurno("orientacao");
+              setAviso(null);
+            }}
+            className="rounded-full border border-purple-300 bg-white px-5 py-2 text-sm font-semibold"
+          >
+            Recomeçar outro cenário fictício
+          </button>
         </div>
       ) : <div className="flex flex-col gap-2 sm:flex-row">
         <textarea
