@@ -123,6 +123,18 @@ describe("jornada pública da Demo", () => {
     expect(CLIENTE).not.toContain("<span>Conte o que aconteceu</span>");
   });
 
+  it("mostra cada conjunto de portas uma única vez", () => {
+    expect(CLIENTE).toContain("!mostrarConviteResumo && !texto && sugestoes.length > 0");
+    expect(CLIENTE.match(/aria-label="Sugestões de resposta"/g)).toHaveLength(1);
+  });
+
+  it("retoma a sessão sem rolar automaticamente a página para o fim", () => {
+    expect(CLIENTE).toContain('const SESSAO_KEY = "kolo_demo_sessao_v1"');
+    expect(CLIENTE).toContain("if (!rolagemPendente.current) return");
+    expect(CLIENTE).toContain("rolagemPendente.current = false");
+    expect(CLIENTE).not.toMatch(/scrollIntoView[\s\S]{0,120}\[historico, ocupado\]/);
+  });
+
   it("mostra o resumo antes de oferecer o envio opcional", () => {
     expect(CLIENTE).toContain("finalizar(false)");
     expect(CLIENTE).toContain("Enviar este mesmo resumo no WhatsApp");
@@ -163,6 +175,17 @@ describe("jornada pública da Demo", () => {
     expect(REGRAS).toContain("A Demo recebe somente TEXTO");
     expect(REGRAS).toContain("não por absolvição automática");
     expect(REGRAS).not.toContain("Depois da orientação, perguntar o quanto ajudou");
+  });
+
+  it("reformula anti-cópia antes de devolver erro e registra quantas saídas rejeitou", () => {
+    expect(CANDIDATA).toContain("reformular_anticopia_sem_repertorio");
+    expect(CANDIDATA).toContain("demo_anticopia_descartou");
+    expect(CANDIDATA).toContain("respostas_descartadas");
+    expect(CANDIDATA).toContain("descarte_no_turno: 1");
+    expect(CANDIDATA).toContain("descarte_no_turno: 2");
+    expect(CANDIDATA).toContain("{ ...contexto, system }");
+    expect(CANDIDATA).toContain("RESPOSTA_SEGURA_ANTICOPIA");
+    expect(CANDIDATA).not.toContain('throw new Error("A resposta precisa ser reformulada para preservar a fonte.")');
   });
 
   it("preserva o que funcionava no app anterior sem transformar diagnóstico em certeza", () => {

@@ -11943,6 +11943,78 @@ funcionar com ou sem a tabela e não criou a elegibilidade ausente.
 Bloco: **F · Assinatura, cobrança e fiscal** · Prioridade: **P1**
 STATUS: **PARCIAL — ENTRADA SEGURA V2 ATIVA EM PRODUÇÃO; JORNADA HUMANA E DEMAIS BLOCOS PENDENTES** · Aberta em: 2026-11-27
 
+**09/12/2026 — sete regressões pré-deploy reparadas na branch, ainda sem
+deploy (PASSOU COM RESSALVAS):** a lista numerada na mesma linha agora é
+separada pelo renderizador somente quando há pelo menos dois marcadores; as
+portas principais somem enquanto o convite de resumo usa o mesmo conjunto; e
+a restauração de `kolo_demo_sessao_v1` não rola mais a página, mantendo a
+rolagem automática apenas para uma nova resposta. A fronteira de medicação
+passou a exigir que a Ayla mostre que entendeu a preocupação concreta antes do
+limite, sem acolher a decisão farmacológica. O resumo identifica a fala da
+pessoa como `Você`, reescreve construções como “Eliane trouxe” e remove frase
+longa exatamente repetida sem apagar os demais tópicos.
+
+O bloqueio anti-cópia descartava a saída e lançava erro sem nova tentativa. A
+causa incluía uma falha de encadeamento: reformulações alteravam o `system` do
+payload, mas o gerador ainda recebia o `system` antigo pelo contexto. Cada
+reformulação agora recebe o contexto correto. Se a saída final ainda coincidir
+com a fonte, a Demo descarta no máximo **duas respostas internas por turno**:
+a primeira abre uma nova geração sem o bloco de repertório; a segunda aciona
+uma resposta determinística segura, sem devolver 503 à família. Cada descarte
+passa a persistir `demo_anticopia_descartou`, com `respostas_descartadas: 1` e
+`descarte_no_turno: 1|2`, sem texto ou outro dado pessoal. A consulta histórica
+desde 01/12 encontrou zero eventos desse tipo, mas isso não prova zero
+descartes anteriores: o reset de QA apagava o rastro técnico antes da correção
+da missão anterior. A medição confiável começa com este deploy.
+
+Prova: os quatro arquivos focais aprovaram 44 testes; o bloco da Demo aprovou
+138; a proteção da migração 0104 e do encerramento de Trial aprovou 46; os
+testes de geração, composição, teto do núcleo e medicação aprovaram 109.
+TypeScript, lint focal e build Next/Webpack passaram. A regressão completa
+aprovou 5.166 testes, ignorou sete e manteve somente a falha anterior da
+PEND-267. O diff não altera `0104_encerrar_novos_trials.sql` nem os módulos de
+Trial. Não houve OTP, WhatsApp, e-mail, cobrança ou conta de família real.
+**Ressalvas:** falta publicar, conferir o SHA nos healths e fazer o smoke da
+rota de produção; o corpus humano completo da Demo continua pendente.
+
+**09/12/2026 — falha recorrente da conversa corrigida na branch, ainda sem
+deploy (PASSOU COM RESSALVAS):** cinco sessões de QA em produção, entre
+16h32 e 16h50 BRT, produziram 26 envios da pessoa e 48 chamadas ao modelo.
+Houve 13 ativações do portão `negrito_atravessa_paragrafo` e pelo menos nove
+descartes são comprovados pela repetição do mesmo número de turno. A hipótese
+de corte pelo teto foi descartada: a maior saída teve 490 tokens, contra
+limites de 1.200/1.400. A causa raiz era o detector de Markdown: ele podia
+interpretar o fechamento de um bloco `**...**` como abertura e o início do
+bloco seguinte como fechamento, rejeitando justamente respostas v5 válidas,
+com títulos e passos separados por parágrafo. A reformulação repetia o mesmo
+formato; a rede final voltava a acusar o falso desvio e lançava erro. O reset
+dos celulares de QA agravava a investigação ao apagar também os eventos
+`demo_modelo_falhou`, embora devesse retirar apenas eventos do funil.
+
+A correção acompanha pares reais de `**`, mantém a detecção do caso que de
+fato atravessa parágrafo, limita a resposta a uma pergunta factual e remove
+perguntas extras de forma determinística se a única reformulação ainda falhar.
+Investigação sem duas respostas guiadas deixa de virar 503: a pergunta órfã é
+retirada e o conteúdo útil volta às portas determinísticas da interface. O
+reset de QA agora apaga somente os eventos de conversão e preserva o rastro
+técnico. Não houve aumento de tokens, porque a medição não sustentou essa
+mudança. A prova dirigida aprovou 65 testes no portão, Demo e persistência; o
+bloco inteiro da Demo aprovou 143 testes. TypeScript e lint focal passaram. A suíte global
+aprovou 5.156 testes, ignorou sete; dois testes ambientais passaram ao serem
+reexecutados com permissão de escrita e a única falha restante é a divergência
+Oficial × Legacy já registrada na PEND-267. O build local chegou ao webpack e
+parou no carregador de Google Fonts do Next, inclusive com certificados do
+sistema; não é prova de deploy. No reteste controlado com o modelo real, duas
+conversas fictícias chegaram ao quarto turno: 8 de 8 respostas foram
+entregues, sem desvio editorial final, com orientação concreta até o terceiro
+turno nos dois cenários. Não houve OTP, WhatsApp, cobrança, conta ou dado de
+família real. O commit `d951982b` foi aceito pelo build remoto da Vercel e a
+prévia servida abriu `/teste-gratis`, exibiu a entrada da Demo e avançou da
+etapa 1 para a etapa 2; a proteção da Preview foi atravessada apenas pela
+sessão Vercel já autenticada no navegador. **Ressalvas:** a correção ainda
+precisa de merge/deploy em produção e smoke da versão de produção; a prova
+humana do resumo no WhatsApp continua fora desta correção.
+
 **07/12/2026 — Markdown cru e falas partidas corrigidos de forma compartilhada
 (missão 2, item 3; PASSOU COM RESSALVAS):** a investigação percorreu saída do
 modelo, portão editorial, normalização, persistência, renderizador comum,

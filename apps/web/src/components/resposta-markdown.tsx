@@ -19,6 +19,34 @@ const RE_CITACAO = /^>\s?/;
 const RE_BULLET = /^([-*•])\s+/;
 const RE_ORDENADA = /^(\d+)\.\s+/;
 
+/**
+ * O modelo às vezes entrega uma enumeração inteira na mesma linha. Converte
+ * somente quando há pelo menos dois marcadores, para não confundir uma data,
+ * um decimal ou uma frase isolada com uma lista.
+ */
+function separarListaInline(texto: string): string {
+  return texto
+    .split("\n")
+    .flatMap((linha) => {
+      const marcadores = [
+        ...linha.matchAll(/(^|\s)(?:\d+\.\s+|[-•]\s+)/gu),
+      ].map((match) => (match.index ?? 0) + match[1].length);
+      if (marcadores.length < 2) return [linha];
+
+      const partes: string[] = [];
+      const introducao = linha.slice(0, marcadores[0]).trimEnd();
+      if (introducao) partes.push(introducao);
+      for (let indice = 0; indice < marcadores.length; indice++) {
+        const item = linha
+          .slice(marcadores[indice], marcadores[indice + 1] ?? linha.length)
+          .trim();
+        if (item) partes.push(item);
+      }
+      return partes;
+    })
+    .join("\n");
+}
+
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
   const nodes: ReactNode[] = [];
   const re = /(\*\*([^*]+)\*\*|\*([^*]+)\*|`([^`]+)`)/g;
@@ -65,7 +93,7 @@ export function RespostaMarkdown({
 }) {
   // A geração já é normalizada antes de persistir. Esta segunda passagem é a
   // rede defensiva para histórico antigo, resumo e qualquer nova superfície.
-  const linhas = normalizarMarcacaoV5(texto).replace(/\r\n/g, "\n").split("\n");
+  const linhas = separarListaInline(normalizarMarcacaoV5(texto).replace(/\r\n/g, "\n")).split("\n");
   const blocks: ReactNode[] = [];
   let i = 0;
   let key = 0;

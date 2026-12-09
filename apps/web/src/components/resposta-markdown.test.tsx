@@ -22,4 +22,13 @@ describe("RespostaMarkdown", () => {
     const html = renderToStaticMarkup(<RespostaMarkdown texto="A conta é 2 * 3." />);
     expect(html).toContain("2 * 3");
   });
+
+  it("separa opções numeradas que chegaram grudadas na mesma linha", () => {
+    const html = renderToStaticMarkup(
+      <RespostaMarkdown texto="Você pode tentar: 1. Avisar antes da troca. 2. Mostrar o que vem depois. 3. Dar uma escolha curta." />,
+    );
+    expect(html).toContain("<ol");
+    expect(html.match(/<li/g)).toHaveLength(3);
+    expect(html).toContain("Você pode tentar:");
+  });
 });

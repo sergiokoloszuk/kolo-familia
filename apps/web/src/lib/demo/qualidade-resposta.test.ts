@@ -3,6 +3,8 @@ import {
   normalizarMarcacaoDemo,
   problemasQualidadeRespostaDemo,
   problemasQualidadeResumoDemo,
+  normalizarResumoFinalDemo,
+  recuperarTurnoQualidadeDemo,
 } from "./qualidade-resposta";
 import { recuperarRespostaQualidadeV5 } from "@/lib/conducao/qualidade-v5";
 
@@ -45,11 +47,67 @@ describe("qualidade editorial da Demo", () => {
     expect(normalizarMarcacaoDemo("****\n\n**Um caminho**Comece aqui.")).toBe("**Um caminho**\n\nComece aqui.");
   });
 
+  it("não confunde dois blocos válidos de negrito com negrito atravessando parágrafo", () => {
+    const resposta = `A transição parece pesar no instante de parar.\n\n**Um começo previsível**\n\n1. **Mostre o fim.** Diga o que termina e o que vem depois.\n\n2. **Dê uma fala curta.** “Mais uma vez e guardamos.”`;
+    expect(auditar(resposta)).not.toContain("negrito_atravessa_paragrafo");
+  });
+
+  it("continua rejeitando negrito que realmente atravessa a quebra de parágrafo", () => {
+    expect(auditar("**Uma fala que abriu\n\ne só fechou depois**"))
+      .toContain("negrito_atravessa_paragrafo");
+  });
+
   it("exige 2 ou 3 respostas quando o turno é investigação", () => {
     expect(auditar("Quando costuma acontecer?", "investigacao", ["À noite"]))
       .toContain("investigacao_sem_respostas_guiadas");
     expect(auditar("Quando costuma acontecer?", "investigacao", ["À noite", "De manhã"]))
       .not.toContain("investigacao_sem_respostas_guiadas");
+  });
+
+  it("exige somente uma pergunta factual por resposta de investigação", () => {
+    expect(auditar("Quando isso acontece? O que ela faz logo depois?", "investigacao", ["Antes", "Durante"]))
+      .toContain("multiplas_perguntas");
+  });
+
+  it("a rede final mantém só a primeira pergunta quando a reformulação ainda devolve duas", () => {
+    const resposta = recuperarRespostaQualidadeV5({
+      resposta: "**Para entender a cena**\n\nQuando isso acontece? O que ela faz logo depois?",
+      problemas: ["multiplas_perguntas"],
+      superficie: "demo",
+    });
+    expect(resposta.match(/\?/gu)).toHaveLength(1);
+  });
+
+  it("a rede final remove a pergunta que ficou sem respostas guiadas", () => {
+    const resposta = recuperarRespostaQualidadeV5({
+      resposta: "**Um começo**\n\nObserve a passagem. Quando isso acontece?",
+      problemas: ["investigacao_sem_respostas_guiadas"],
+      superficie: "demo",
+    });
+    expect(resposta).toContain("Observe a passagem.");
+    expect(resposta).not.toContain("?");
+  });
+
+  it("devolve investigação sem botões para as portas determinísticas sem lançar erro", () => {
+    const turno = recuperarTurnoQualidadeDemo({
+      resposta: "**Um começo**\n\nObserve a passagem. Quando isso acontece?",
+      tipoTurno: "investigacao",
+      sugestoes: [],
+    }, ["investigacao_sem_respostas_guiadas"]);
+    expect(turno).toMatchObject({ tipoTurno: "orientacao", sugestoes: [] });
+    expect(auditar(turno.resposta, "orientacao", turno.sugestoes)).toEqual([]);
+  });
+
+  it("reescreve o nome da responsável em segunda pessoa no resumo", () => {
+    expect(normalizarResumoFinalDemo("Eliane trouxe a dificuldade da transição.", "Eliane Souza"))
+      .toBe("Você trouxe a dificuldade da transição.");
+  });
+
+  it("remove uma frase longa repetida do resumo sem apagar as demais", () => {
+    const frase = "A música escolhida por Sofia ajuda a tornar a transição previsível.";
+    const resumo = normalizarResumoFinalDemo(`${frase} ${frase}\n\n- Testar o aviso antes da troca.`, "Eliane");
+    expect(resumo.match(/A música escolhida por Sofia/gu)).toHaveLength(1);
+    expect(resumo).toContain("Testar o aviso antes da troca.");
   });
 
   it("rejeita pergunta à pessoa fora da investigação, mas preserva fala literal", () => {
