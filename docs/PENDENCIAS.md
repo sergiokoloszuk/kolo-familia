@@ -11943,8 +11943,8 @@ funcionar com ou sem a tabela e não criou a elegibilidade ausente.
 Bloco: **F · Assinatura, cobrança e fiscal** · Prioridade: **P1**
 STATUS: **PARCIAL — ENTRADA SEGURA V2 ATIVA EM PRODUÇÃO; JORNADA HUMANA E DEMAIS BLOCOS PENDENTES** · Aberta em: 2026-11-27
 
-**09/12/2026 — sete regressões pré-deploy reparadas na branch, ainda sem
-deploy (PASSOU COM RESSALVAS):** a lista numerada na mesma linha agora é
+**09/12/2026 — sete regressões pré-deploy reparadas e publicadas em produção
+(PASSOU COM RESSALVAS):** a lista numerada na mesma linha agora é
 separada pelo renderizador somente quando há pelo menos dois marcadores; as
 portas principais somem enquanto o convite de resumo usa o mesmo conjunto; e
 a restauração de `kolo_demo_sessao_v1` não rola mais a página, mantendo a
@@ -11974,8 +11974,15 @@ TypeScript, lint focal e build Next/Webpack passaram. A regressão completa
 aprovou 5.166 testes, ignorou sete e manteve somente a falha anterior da
 PEND-267. O diff não altera `0104_encerrar_novos_trials.sql` nem os módulos de
 Trial. Não houve OTP, WhatsApp, e-mail, cobrança ou conta de família real.
-**Ressalvas:** falta publicar, conferir o SHA nos healths e fazer o smoke da
-rota de produção; o corpus humano completo da Demo continua pendente.
+A PR #185 foi integrada por squash; a Vercel concluiu o deploy e os healths de
+`app.kolofamilia.com.br` e do domínio Vercel serviram o SHA
+`c85a677602d582acbdeddd1ecf4cb6f097508230` em `main`, ambiente `production`,
+com banco saudável. `/teste-gratis` respondeu HTTP 200 com a entrada da Demo.
+Desde o merge, a nova telemetria registrou zero eventos
+`demo_anticopia_descartou`: zero primeira e zero segunda saída descartada até
+a consulta de fechamento. **Ressalvas:** o corpus humano completo da Demo e a
+prova do resumo no WhatsApp continuam pendentes; a única falha da suíte global
+é a PEND-267, anterior e fora desta frente.
 
 **09/12/2026 — falha recorrente da conversa corrigida na branch, ainda sem
 deploy (PASSOU COM RESSALVAS):** cinco sessões de QA em produção, entre
