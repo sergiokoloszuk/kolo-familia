@@ -277,7 +277,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-263](#pend-263) | Preview da Vercel falha em commits fora de main e o log não foi lido | P1 | PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE |
 | [PEND-264](#pend-264) | Validar em uso real a Ayla por tema e o registro revisado no Perfil | P1 | EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE |
 | [PEND-265](#pend-265) | Teste do menu familiar ainda exige cinco portas depois da inclusão da Ayla por tema | P2 · | CONCLUÍDA. - |
-| [PEND-266](#pend-266) | Ampliar o monitor do WhatsApp em relatórios diário, semanal e mensal | P1 | PARCIAL — R10 IMPLEMENTADO LOCALMENTE; PUBLICAÇÃO E TESTE REAL PENDENTES |
+| [PEND-266](#pend-266) | Ampliar o monitor do WhatsApp em relatórios diário, semanal e mensal | P1 | PARCIAL — R08/R10 PROVADOS EM PRODUÇÃO; SEMANAL E MENSAL PENDENTES |
 | [PEND-267](#pend-267) | Contrato comum de orientação existe no Legacy do WhatsApp, mas não no caminho Oficial | P1 | PENDENTE — REGRESSÃO GLOBAL MORDE; CORREÇÃO BLOQUEADA PELO ESCOPO ATUAL |
 | [PEND-268](#pend-268) | Meu bem-estar existe como skill, mas não possui repertório curado para virar Especialista por tema | P1 | PENDENTE — NÃO EXPOR UM ESPECIALISTA GENÉRICO |
 <!-- PENDENCIAS-INDEX:END -->
@@ -12824,7 +12824,7 @@ persistência, liberação progressiva ou uso com família real.
 **Ampliar o monitor do WhatsApp em relatórios diário, semanal e mensal**
 
 Bloco: **G · Operação e métricas** · Prioridade: **P1**
-STATUS: **PARCIAL — R10 IMPLEMENTADO LOCALMENTE; PUBLICAÇÃO E TESTE REAL PENDENTES** · Aberta em: 2026-12-02
+STATUS: **PARCIAL — R08/R10 PROVADOS EM PRODUÇÃO; SEMANAL E MENSAL PENDENTES** · Aberta em: 2026-12-02
 
 - **O que já existe em produção:** `runHealthcheck()` em
   `app/api/ayla/cron/route.ts` roda no monitor das 8h e envia ao destinatário
@@ -12865,6 +12865,21 @@ Contas internas/QA são excluídas; reembolso e chargeback ficam explicitamente
 [Relatório operacional R10](specs/relatorio-operacional-whatsapp.md). Diário
 ainda precisa de publicação e teste no aparelho; semanal e mensal continuam
 fora desta candidata e mantêm a pendência aberta.
+
+**09/12/2026 — R08/R10 publicados e entrega confirmada no aparelho:** a
+investigação encontrou quatro causas independentes. O destino
+`ADMIN_MONITOR_WHATSAPP` não existia em Production; o valor aceito não era
+normalizado para E.164; a instância da Z-API estava desconectada desde
+08/12/2026 04:24; e o painel chamava HTTP 200 + `messageId` de sucesso mesmo
+quando a própria consulta de saúde dizia `connected=false`. O SHA `210b6c2e`
+publicou os dois crons com segunda tentativa idempotente e observabilidade. O
+SHA `7c0adc2a` passou a normalizar o destino, expor um código operacional seguro
+para a desconexão e impedir `send-text`/falso aceite quando a sessão não está
+conectada. A instância foi reconectada em 09/12/2026 15:42 BRT; o painel da
+aplicação passou a mostrar `Z-API: conectada`; Karina confirmou no aparelho o
+recebimento dos testes de 8h e 10h. Testes focados: 16 aprovados; TypeScript,
+lint focal e `git diff --check` aprovados. A pendência permanece PARCIAL porque
+os disparos semanal e mensal ainda não existem.
 
 ---
 
