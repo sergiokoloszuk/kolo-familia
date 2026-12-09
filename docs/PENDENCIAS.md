@@ -11974,9 +11974,12 @@ sistema; não é prova de deploy. No reteste controlado com o modelo real, duas
 conversas fictícias chegaram ao quarto turno: 8 de 8 respostas foram
 entregues, sem desvio editorial final, com orientação concreta até o terceiro
 turno nos dois cenários. Não houve OTP, WhatsApp, cobrança, conta ou dado de
-família real. **Ressalvas:** a correção ainda precisa de CI/deploy Vercel
-e smoke da versão servida; a prova humana do resumo no WhatsApp continua fora
-desta correção.
+família real. O commit `d951982b` foi aceito pelo build remoto da Vercel e a
+prévia servida abriu `/teste-gratis`, exibiu a entrada da Demo e avançou da
+etapa 1 para a etapa 2; a proteção da Preview foi atravessada apenas pela
+sessão Vercel já autenticada no navegador. **Ressalvas:** a correção ainda
+precisa de merge/deploy em produção e smoke da versão de produção; a prova
+humana do resumo no WhatsApp continua fora desta correção.
 
 **07/12/2026 — Markdown cru e falas partidas corrigidos de forma compartilhada
 (missão 2, item 3; PASSOU COM RESSALVAS):** a investigação percorreu saída do
