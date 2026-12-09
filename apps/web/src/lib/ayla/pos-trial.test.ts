@@ -233,55 +233,34 @@ const pos = (s: string) => {
   return i === -1 ? Number.POSITIVE_INFINITY : i;
 };
 
-describe("6. O orquestrador — ordem e ausência de vazamento", () => {
+describe("6. O orquestrador — sem conversa para quem não tem acesso", () => {
   const GATE = "// 2b. ASSINATURA (GATE)";
   const SEGURANCA = "const emRisco =";
-  const POS_TRIAL = "if (posTrialAtivo() && ctxA) {";
+  const SEM_CONVERSA = "// SEM ASSINATURA, SEM CONVERSA";
   const CONVITE_FIXO = "// COOLDOWN REAL: um convite por família a cada 12h.";
 
-  it("o modo pós-Trial existe UMA vez só", () => {
-    expect(ORQ.split(POS_TRIAL).length - 1).toBe(1);
+  it("o modo pós-Trial não é alcançável pelo inbound", () => {
+    expect(ORQ).not.toContain("if (posTrialAtivo() && ctxA)");
+    expect(ORQ).not.toContain('modo: "pos_trial"');
   });
 
-  it("vem DEPOIS da segurança — crise nunca vira conversa comercial", () => {
-    expect(pos(SEGURANCA)).toBeLessThan(pos(POS_TRIAL));
+  it("a exceção de segurança continua antes do bloqueio comercial", () => {
+    expect(pos(SEGURANCA)).toBeLessThan(pos(SEM_CONVERSA));
   });
 
-  it("vem DENTRO do gate de assinatura — quem tem acesso não entra", () => {
-    expect(pos(GATE)).toBeLessThan(pos(POS_TRIAL));
+  it("o bloqueio fica dentro do gate de assinatura", () => {
+    expect(pos(GATE)).toBeLessThan(pos(SEM_CONVERSA));
   });
 
-  it("vem ANTES do convite fixo, que continua sendo o caminho de flag desligada", () => {
-    expect(pos(POS_TRIAL)).toBeLessThan(pos(CONVITE_FIXO));
+  it("sem acesso, o único caminho normal é o convite fixo", () => {
+    expect(pos(SEM_CONVERSA)).toBeLessThan(pos(CONVITE_FIXO));
   });
 
-  it("NÃO chama a ponte do Plano — o artefato não vaza", () => {
-    const bloco = ORQ.slice(pos(POS_TRIAL), pos(CONVITE_FIXO));
+  it("o bloco sem acesso não chama modelo nem gera artefato", () => {
+    const bloco = ORQ.slice(pos(SEM_CONVERSA), pos(CONVITE_FIXO));
+    expect(bloco).not.toContain("responderExperimental");
     expect(bloco).not.toContain("ponteDePlano");
     expect(bloco).not.toContain("montarPonteWhatsApp");
-  });
-
-  it("passa `modo: \"pos_trial\"` — sem isso o turno viria com o contexto inteiro", () => {
-    const bloco = ORQ.slice(pos(POS_TRIAL), pos(CONVITE_FIXO));
-    expect(bloco).toContain('modo: "pos_trial"');
-  });
-
-  it("o cooldown governa o LINK, não a resposta", () => {
-    const bloco = ORQ.slice(pos(POS_TRIAL), pos(CONVITE_FIXO));
-    // A reserva decide `link`, e o texto da Ayla é enviado com ou sem ele.
-    expect(bloco).toContain("const podeLink = await reservarConviteAssinatura");
-    // O texto da Ayla existe com OU sem link: o ternário escolhe o sufixo,
-    // nunca se responde.
-    expect(bloco).toContain("const texto = link");
-    expect(bloco).toContain(": exp.texto;");
-    // E não existe um `return` mudo entre a reserva e o envio.
-    const antesDoEnvio = bloco.slice(0, bloco.indexOf("enviarEPersistir("));
-    expect(antesDoEnvio).not.toContain("return { tratada: true, familia: family.id };");
-  });
-
-  it("turno sem link NÃO é marcado como assinatura_nudge — senão consome a janela", () => {
-    const bloco = ORQ.slice(pos(POS_TRIAL), pos(CONVITE_FIXO));
-    expect(bloco).toContain('tipo: link ? "assinatura_nudge" : "pos_trial"');
   });
 });
 
@@ -351,7 +330,23 @@ describe("9. Turno sem link proíbe repetir o que está no histórico", () => {
     expect(b).not.toContain("LINK DE ASSINATURA JÁ FOI ENVIADO");
   });
 
-  it("o orquestrador informa o bloco sobre o link deste turno", () => {
-    expect(ORQ).toContain("linkDisponivel: Boolean(link)");
+  it("o orquestrador não injeta mais o bloco pós-Trial", () => {
+    expect(ORQ).not.toContain("linkDisponivel: Boolean(link)");
+  });
+});
+
+describe("10. O cadastro sem pagamento não abre a Ayla", () => {
+  const RULES = readFileSync(join(process.cwd(), "src/lib/ayla/rules.ts"), "utf8");
+  const ADMIN = readFileSync(join(process.cwd(), "src/lib/admin/notificacoes.ts"), "utf8");
+
+  it("boas-vindas exige o mesmo acesso da conversa", () => {
+    const inicio = RULES.indexOf("const REQUER_ACESSO");
+    const fim = RULES.indexOf("] as const;", inicio);
+    expect(RULES.slice(inicio, fim)).toContain('"boas_vindas"');
+  });
+
+  it("o aviso administrativo não inventa teste de 7 dias", () => {
+    expect(ADMIN).not.toContain("Novo no teste de 7 dias");
+    expect(ADMIN).toContain("Novo cadastro concluído");
   });
 });

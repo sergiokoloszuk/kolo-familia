@@ -111,7 +111,7 @@ import { dividirEmBolhas, ritmoDasBolhas, TETO_ESPERA_SEGUNDOS } from "./bolhas"
 import { paraWhatsApp, residuoDeEscrita } from "./apresentacao";
 import { decidirConfirmacaoCurta, ehFechamentoSocial, textoFechamentoCurto } from "./confirmacao-curta";
 import { semOutrosMembros } from "./membro-escopo";
-import { ehFamiliaExperimental, responderExperimental, posTrialAtivo } from "./experimental";
+import { ehFamiliaExperimental, responderExperimental } from "./experimental";
 import { atenderDesconhecido } from "./desconhecido";
 import { classificarFeedbackRotina } from "./rotina-feedback";
 import { apontaParaPendente } from "./rotina-retomada";
@@ -3001,96 +3001,19 @@ async function processInboundInterno(
       return { tratada: true, familia: family.id, resposta: resp };
     }
 
-    // ── MODO PÓS-TRIAL — ONDA 1, 18/08/2026 ────────────────────────────────
+    // SEM ASSINATURA, SEM CONVERSA (09/12/2026).
     //
-    // ⚠️ O DEFEITO QUE ISTO CORRIGE. Abaixo, `reservarConviteAssinatura` decidia
-    // se a família RECEBIA RESPOSTA. Fora da janela de 12h ela recebia um texto
-    // fixo; dentro dela, NADA — silêncio total. MEDI: de 179 famílias que
-    // chegaram ao fim do teste, 21 receberam qualquer coisa. Convidar a
-    // responder e emudecer é o pior resultado possível, e é o que acontece hoje
-    // com quem responde a uma campanha cinco minutos depois de recebê-la.
-    //
-    // ⚠️ O QUE MUDA: o cooldown passa a governar SÓ O LINK, nunca a resposta.
-    // Quem escreve sempre recebe conversa; o link entra no máximo 1×/12h.
-    //
-    // ⚠️ ORDEM PRESERVADA: isto vem DEPOIS do ramo de segurança acima (crise
-    // continua tendo precedência sobre o comercial) e ANTES do convite fixo, que
-    // continua existindo como comportamento de flag desligada.
-    //
-    // ⚠️ VIRADA COMERCIAL, 27/11/2026. Depois dela, quem está aqui sem acesso
-    // pode ser uma família que NUNCA teve teste (cadastrou e ainda não
-    // assinou). "Seu período grátis acabou" seria falso para ela — então o
-    // bloco do modo e o convite fixo trocam só essa verdade. Quem já teve
-    // teste recebe exatamente o texto de sempre.
+    // O antigo modo `AYLA_POS_TRIAL` chamava o modelo mesmo depois de este gate
+    // confirmar que a família não tinha acesso. Isso abriu uma segunda Ayla de
+    // graça para quem apenas concluía o cadastro ou tinha o teste vencido.
+    // A regra comercial agora é única: fora de segurança real, quem não tem
+    // acesso recebe somente o caminho de assinatura abaixo. A demonstração
+    // pública é outro fluxo e não passa por este orquestrador.
     const semTesteAnterior = await familiaSemTesteAnterior(supabase, family.id);
     const conviteFixo = (nomeMae: string, link: string | null) =>
       semTesteAnterior
         ? `Oi, ${nomeMae}! Que bom ter você aqui 🌿 Pra a gente começar — estratégias, rotina, tudo o que a Kolo faz com você — é só escolher seu plano aqui:\n${link}\n\nO que você já me contou fica guardado. 💛`
         : `Oi, ${nomeMae}! Eu adoraria seguir te ajudando 🌿 Mas seu período grátis acabou. Pra a gente continuar — estratégias, rotina, tudo o que você já conhece — é só assinar aqui:\n${link}\n\nO que você me contou fica tudo guardado. 💛`;
-    if (posTrialAtivo() && ctxA) {
-      const podeLink = await reservarConviteAssinatura(supabase, family.id);
-      const link = podeLink
-        ? await gerarMagicLink(supabase, { familyId: family.id, next: "/assinatura" })
-        : null;
-      const exp = await responderExperimental(supabase, {
-        familyId: family.id,
-        mensagem: inbound.texto,
-        modo: "pos_trial",
-        // Sem link neste turno, o bloco proíbe repetir o que está no histórico.
-        linkDisponivel: Boolean(link),
-        semTesteAnterior,
-      }).catch((e) => {
-        console.warn(
-          "[ayla:pos-trial] falhou, caindo pro convite fixo:",
-          e instanceof Error ? e.message : e,
-        );
-        return null;
-      });
-      if (exp) {
-        // O link entra como última linha, e só quando o cooldown permitiu. O
-        // texto da Ayla nunca depende dele: sem link, a conversa acontece igual.
-        const texto = link
-          ? `${exp.texto}\n\nOs planos estão aqui, se fizer sentido:\n${link}`
-          : exp.texto;
-        const resp = await enviarEPersistir(supabase, {
-          family_account_id: family.id,
-          membro_atipico_id: exp.membroId,
-          phone: ctxA.whatsapp_e164,
-          texto,
-          category: "reativa",
-          // ⚠️ `assinatura_nudge` de propósito: é o mesmo tipo que
-          // `reservarConviteAssinatura` procura, então o cooldown do LINK
-          // continua funcionando sem uma segunda regra.
-          tipo: link ? "assinatura_nudge" : "pos_trial",
-          meta: { ayla_path: "pos_trial", ...exp.metrica },
-          controleTurno,
-        });
-        return { tratada: true, familia: family.id, resposta: resp };
-      }
-      // ⚠️ MODELO INDISPONÍVEL, E A RESERVA JÁ FOI CONSUMIDA. Cair para o bloco
-      // abaixo pediria a reserva de novo, receberia `false` (ela é minha) e o
-      // `return` de lá produziria SILÊNCIO — o defeito desta onda voltando por
-      // dentro da própria correção. Então o convite fixo sai daqui mesmo.
-      if (link) {
-        const resp = await enviarEPersistir(supabase, {
-          family_account_id: family.id,
-          membro_atipico_id: null,
-          phone: ctxA.whatsapp_e164,
-          texto: conviteFixo(ctxA.nomeMae, link),
-          category: "reativa",
-          tipo: "assinatura_nudge",
-          controleTurno,
-        });
-        return { tratada: true, familia: family.id, resposta: resp };
-      }
-      // Sem reserva e sem modelo: o comportamento antigo (silêncio dentro das
-      // 12h) é o que resta. Registrado para não passar por acidente.
-      console.warn(
-        `[ayla:pos-trial] sem resposta neste turno — modelo indisponível e cooldown ativo — família ${family.id}`,
-      );
-      return { tratada: true, familia: family.id };
-    }
-
     if (ctxA) {
       // COOLDOWN REAL: um convite por família a cada 12h. O gate de acesso
       // continua valendo (a conversa não segue sem assinatura) — o que para de

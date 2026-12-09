@@ -294,35 +294,29 @@ describe("o fechamento do teste diz a verdade sobre o prazo", () => {
 // A REATIVA — quem volta depois do fim
 // ============================================================
 
-describe("quem volta depois do fim recebe uma conversa coerente", () => {
-  it("CASO 4: 'oi' de família vencida → instrução de nomear o fim, sem pergunta social", async () => {
+describe("quem não tem acesso recebe caminho de assinatura, nunca conversa", () => {
+  it("CASO 4: 'oi' de família vencida → convite fixo, sem chamar o modelo", async () => {
     const mundo = familiaComFim(-9.5, "+5541999997005");
     const sys = await turno(mundo, "Oi");
-    expect(
-      passouPeloPosTrial(mundo),
-      "o turno não chegou ao ramo pós-Trial — nada aqui foi medido",
-    ).toBe(true);
-    expect(sys, "o bloco pós-Trial não entrou").toContain("<pos_trial>");
-    expect(sys, "a abertura sem conteúdo continua sem dono").toContain("ABERTURA SEM CONTEÚDO");
-    expect(sys, "a proibição da pergunta social não chegou").toMatch(/NÃO faça pergunta social/);
-    expect(sys, "o caminho da assinatura sumiu do bloco").toMatch(/link de assinatura/i);
+    expect(sys, "não pagante chegou ao modelo").toBe("");
+    expect(passouPeloPosTrial(mundo), "o modo pós-Trial voltou").toBe(false);
+    expect(recebido(mundo)).toMatch(/período grátis acabou|assinar/i);
   }, 30000);
 
-  it("CASO 5: 'quero assinar' → instrução de parar de argumentar e entregar o link", async () => {
+  it("CASO 5: 'quero assinar' → entrega o link sem conversa", async () => {
     const mundo = familiaComFim(-30, "+5541999997006");
     const sys = await turno(mundo, "quero assinar, como faço?");
-    expect(passouPeloPosTrial(mundo)).toBe(true);
-    expect(sys).toMatch(/quer assinar, PARE de argumentar e entregue o link/);
+    expect(sys).toBe("");
+    expect(passouPeloPosTrial(mundo)).toBe(false);
+    expect(recebido(mundo)).toMatch(/https?:\/\//);
   }, 30000);
 
-  it("CASO 6: 'me ajuda com meu filho' → proibição de orientar, sem fingir acesso", async () => {
+  it("CASO 6: pedido de orientação → não orienta e não chama o modelo", async () => {
     const mundo = familiaComFim(-30, "+5541999997007");
     const sys = await turno(mundo, "me ajuda com meu filho, ele não dorme");
-    expect(passouPeloPosTrial(mundo)).toBe(true);
-    expect(sys, "a proibição de orientar sumiu").toMatch(
-      /NÃO PODE, em nenhuma hipótese: dar orientação individual nova/,
-    );
-    expect(sys, "o acolhimento do desafio sumiu").toMatch(/QUANDO A FAMÍLIA TRAZ UM DESAFIO/);
+    expect(sys).toBe("");
+    expect(passouPeloPosTrial(mundo)).toBe(false);
+    expect(recebido(mundo)).toMatch(/assinar/i);
     expect(mundo.db.linhas("planos"), "gerou plano sem acesso").toHaveLength(0);
     expect(mundo.db.linhas("rotinas"), "gerou rotina sem acesso").toHaveLength(0);
   }, 30000);
@@ -350,14 +344,13 @@ describe("o convite não se duplica", () => {
 
     // 11h24 — ela responde "Oi".
     const sys = await turno(mundo, "Oi");
-    expect(passouPeloPosTrial(mundo)).toBe(true);
+    expect(sys).toBe("");
+    expect(passouPeloPosTrial(mundo)).toBe(false);
     expect(
       mundo.db.linhas("acessos_app").length,
       "um SEGUNDO token foi mintado 23 minutos depois do primeiro — o defeito do caso Nicole",
     ).toBe(tokensDepoisDoCron);
-    expect(sys, "sem link novo, a Ayla precisa apontar o que já está acima — não calar").toMatch(
-      /O LINK DE ASSINATURA JÁ FOI ENVIADO/,
-    );
+    expect(recebido(mundo)).not.toMatch(/\[resposta da Ayla\]/);
   }, 30000);
 
   it("MORDE: sem convite anterior, o primeiro 'oi' recebe link — o cooldown não pode emudecer", async () => {
@@ -372,31 +365,26 @@ describe("o convite não se duplica", () => {
 });
 
 // ============================================================
-// UM DONO SÓ PARA O LINK (PEND-156)
+// UM DONO SÓ PARA O LINK
 // ============================================================
 
 describe("o link do turno tem um dono só", () => {
-  it("MORDE: pedido comercial no pós-Trial cria UM token, não dois", async () => {
-    // ⚠️ O DEFEITO (28/08/2026, smoke com modelo real). `ehPerguntaComercial`
-    // é verdade para "quero assinar", e o bloco `comercial` de
-    // `experimental.ts` mintava o SEU link enquanto o orquestrador mintava o
-    // dele. Dois links diferentes, dois tokens, num único turno.
+  it("MORDE: pedido comercial sem acesso cria UM token e não chama o modelo", async () => {
     const mundo = familiaComFim(-30, "+5541999997012");
-    await turno(mundo, "quero assinar, como faço?");
-    expect(passouPeloPosTrial(mundo)).toBe(true);
+    const sys = await turno(mundo, "quero assinar, como faço?");
+    expect(sys).toBe("");
+    expect(passouPeloPosTrial(mundo)).toBe(false);
     expect(
       mundo.db.linhas("acessos_app").length,
-      "dois tokens no mesmo turno — o bloco comercial voltou a mintar o seu",
+      "o convite criou mais de um token",
     ).toBe(1);
   }, 30000);
 
-  it("MORDE: o bloco manda NÃO escrever URL nem marcador de posição", async () => {
+  it("MORDE: um 'oi' sem acesso não produz prompt de IA", async () => {
     const mundo = familiaComFim(-30, "+5541999997013");
     const sys = await turno(mundo, "Oi");
-    expect(sys, "a instrução do dono do link sumiu").toMatch(
-      /acrescentado AUTOMATICAMENTE ao final da sua mensagem/,
-    );
-    expect(sys, "a proibição de marcador de posição sumiu").toContain("[link de Planos]");
+    expect(sys).toBe("");
+    expect(recebido(mundo)).toMatch(/https?:\/\//);
   }, 30000);
 
   it("MORDE: o link aparece no máximo UMA vez no texto final", async () => {

@@ -158,7 +158,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-109](#pend-109) | Central de Avisos no Admin — Trial · Pós-Trial · Todos | P1 | A INVESTIGAR |
 | [PEND-110](#pend-110) | Satisfação no D3 — perguntar, guardar e usar | P2 | DEFINIDA — NÃO CONSTRUÍDA |
 | [PEND-111](#pend-111) | Indicação — não existe, e o D3 pressupõe que exista | P2 | DECISÃO DE PRODUTO PENDENTE |
-| [PEND-112](#pend-112) | Recuperação dos Trials expirados | P1 | POPULAÇÃO MEDIDA — CAMPANHA NÃO DISPARADA |
+| [PEND-112](#pend-112) | Recuperação dos Trials expirados | P1 | CANCELADA POR DECISÃO DE PRODUTO — AGUARDA PROVA EM PRODUÇÃO |
 | [PEND-113](#pend-113) | Métricas completas do funil | P1 | A INVESTIGAR |
 | [PEND-114](#pend-114) | WhatsApp obrigatório antes de iniciar o Trial | P1 | AGUARDANDO DECISÃO COM A AGÊNCIA |
 | [PEND-115](#pend-115) | A Ayla não sabe o preço — e o caminho novo perdeu o bloco que respondia | P0 | PUBLICADA · AGUARDANDO VALIDAÇÃO EM CONVERSA REAL |
@@ -5926,19 +5926,35 @@ STATUS: **DECISÃO DE PRODUTO PENDENTE** · Aberta em: 2026-08-19
 ### PEND-112
 **Recuperação dos Trials expirados**
 Bloco: **G · Comercial** · Prioridade: **P1** · **ORDEM DA FRENTE: —**
-STATUS: **POPULAÇÃO MEDIDA — CAMPANHA NÃO DISPARADA** · Aberta em: 2026-08-19
+STATUS: **CANCELADA POR DECISÃO DE PRODUTO — AGUARDA PROVA EM PRODUÇÃO** · Aberta em: 2026-08-19
+
+- **DECISÃO EM 09/12/2026:** sem pagamento não existe conversa com a Ayla. O
+  modo reativo `AYLA_POS_TRIAL`, que chamava o modelo depois de o gate confirmar
+  ausência de acesso, foi retirado do orquestrador. Quem não tem assinatura,
+  cortesia, staff ou Trial legado válido recebe somente o caminho de assinatura;
+  a demonstração pública permanece um fluxo separado.
+- **INCIDENTE QUE MUDOU A DECISÃO:** após a reconexão do WhatsApp, mensagens
+  represadas alcançaram famílias sem acesso; as respostas delas entraram no modo
+  pós-Trial e produziram conversa aberta. A mesma auditoria encontrou
+  `boas_vindas` fora de `REQUER_ACESSO` e o aviso administrativo fixo "Novo no
+  teste de 7 dias" mesmo quando nenhum Trial era criado.
+- **CORREÇÃO IMPLEMENTADA, AINDA SEM BAIXA:** o inbound sem acesso não chama IA;
+  `boas_vindas` exige acesso; o aviso passa a dizer "Novo cadastro concluído".
+  Teste local: 58/58 verdes e typecheck verde. Falta SHA publicado + health +
+  prova operacional em produção para concluir.
 
 - **MEDIDO em 18/08:** **80 famílias elegíveis** (teste vencido, sem
   assinatura, com WhatsApp utilizável). As duas contas de QA (`5874a49e` e
   `ef325d25`, números não roteáveis `+550000000001/2`) estão auto-excluídas.
-- **O que já está no ar e muda o cenário:** o pós-Trial (`AYLA_POS_TRIAL`)
-  responde de verdade desde 18/08, e o link de assinatura deixou de se repetir
-  a cada turno (`5d6715e`). Uma família recuperada hoje encontra uma Ayla que
-  conversa — antes encontrava silêncio ou texto fixo.
+- **O que estava no ar e foi revogado:** o pós-Trial (`AYLA_POS_TRIAL`)
+  respondia de verdade desde 18/08. Essa experiência deixou de ser compatível
+  com a regra comercial atual e não deve ser reativada por variável de ambiente.
 - **Bloqueio:** depende de PEND-109 (Central de Avisos). **Não disparar por
   script solto.** Canário de 5 antes do lote, e autorização explícita.
-- **CRITÉRIO DE BAIXA:** campanha enviada pela Central, com taxa de resposta e
-  de conversão medidas contra o baseline de quem não recebeu.
+- **CRITÉRIO DE BAIXA:** SHA/health e prova atual em produção de que (a) pessoa
+  sem acesso não chega ao modelo nem recebe boas-vindas; (b) assinante continua
+  conversando; (c) demo permanece isolada; (d) nenhuma campanha de recuperação
+  pós-Trial está ativa.
 
 ---
 

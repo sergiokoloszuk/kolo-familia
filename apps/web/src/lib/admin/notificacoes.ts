@@ -90,7 +90,7 @@ export async function notificarNovoCadastro(
     const marca = internas.has(familyAccountId) ? "🧪 [teste interno]\n" : "";
 
     const texto =
-      `${marca}🎉 Novo no teste de 7 dias\n` +
+      `${marca}🎉 Novo cadastro concluído\n` +
       `${nome}${filhos ? ` · ${filhos}` : ""}\n` +
       `Origem: ${origem} · ${quando}`;
 

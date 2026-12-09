@@ -42,6 +42,7 @@ const COMERCIAL: ReadonlyArray<AylaTipoProativa> = [
 // bug: a Ayla voltava a mandar "Sexta chegou / como tá?" pra quem já perdeu o
 // acesso). O COMERCIAL (assine) segue podendo — é justamente o convite a voltar.
 const REQUER_ACESSO: ReadonlyArray<AylaTipoProativa> = [
+  "boas_vindas",
   "rotina",
   "engajamento_2dias",
   "engajamento_5dias",
