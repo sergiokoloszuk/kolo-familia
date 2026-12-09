@@ -11943,6 +11943,41 @@ funcionar com ou sem a tabela e não criou a elegibilidade ausente.
 Bloco: **F · Assinatura, cobrança e fiscal** · Prioridade: **P1**
 STATUS: **PARCIAL — ENTRADA SEGURA V2 ATIVA EM PRODUÇÃO; JORNADA HUMANA E DEMAIS BLOCOS PENDENTES** · Aberta em: 2026-11-27
 
+**09/12/2026 — falha recorrente da conversa corrigida na branch, ainda sem
+deploy (PASSOU COM RESSALVAS):** cinco sessões de QA em produção, entre
+16h32 e 16h50 BRT, produziram 26 envios da pessoa e 48 chamadas ao modelo.
+Houve 13 ativações do portão `negrito_atravessa_paragrafo` e pelo menos nove
+descartes são comprovados pela repetição do mesmo número de turno. A hipótese
+de corte pelo teto foi descartada: a maior saída teve 490 tokens, contra
+limites de 1.200/1.400. A causa raiz era o detector de Markdown: ele podia
+interpretar o fechamento de um bloco `**...**` como abertura e o início do
+bloco seguinte como fechamento, rejeitando justamente respostas v5 válidas,
+com títulos e passos separados por parágrafo. A reformulação repetia o mesmo
+formato; a rede final voltava a acusar o falso desvio e lançava erro. O reset
+dos celulares de QA agravava a investigação ao apagar também os eventos
+`demo_modelo_falhou`, embora devesse retirar apenas eventos do funil.
+
+A correção acompanha pares reais de `**`, mantém a detecção do caso que de
+fato atravessa parágrafo, limita a resposta a uma pergunta factual e remove
+perguntas extras de forma determinística se a única reformulação ainda falhar.
+Investigação sem duas respostas guiadas deixa de virar 503: a pergunta órfã é
+retirada e o conteúdo útil volta às portas determinísticas da interface. O
+reset de QA agora apaga somente os eventos de conversão e preserva o rastro
+técnico. Não houve aumento de tokens, porque a medição não sustentou essa
+mudança. A prova dirigida aprovou 65 testes no portão, Demo e persistência; o
+bloco inteiro da Demo aprovou 143 testes. TypeScript e lint focal passaram. A suíte global
+aprovou 5.156 testes, ignorou sete; dois testes ambientais passaram ao serem
+reexecutados com permissão de escrita e a única falha restante é a divergência
+Oficial × Legacy já registrada na PEND-267. O build local chegou ao webpack e
+parou no carregador de Google Fonts do Next, inclusive com certificados do
+sistema; não é prova de deploy. No reteste controlado com o modelo real, duas
+conversas fictícias chegaram ao quarto turno: 8 de 8 respostas foram
+entregues, sem desvio editorial final, com orientação concreta até o terceiro
+turno nos dois cenários. Não houve OTP, WhatsApp, cobrança, conta ou dado de
+família real. **Ressalvas:** a correção ainda precisa de CI/deploy Vercel
+e smoke da versão servida; a prova humana do resumo no WhatsApp continua fora
+desta correção.
+
 **07/12/2026 — Markdown cru e falas partidas corrigidos de forma compartilhada
 (missão 2, item 3; PASSOU COM RESSALVAS):** a investigação percorreu saída do
 modelo, portão editorial, normalização, persistência, renderizador comum,

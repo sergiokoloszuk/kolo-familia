@@ -1,8 +1,9 @@
-import type { TipoTurnoDemo } from "./sugestoes";
+import type { TipoTurnoDemo, TurnoDemo } from "./sugestoes";
 import {
   instrucaoReformularQualidadeV5,
   normalizarMarcacaoV5,
   problemasQualidadeRespostaV5,
+  recuperarRespostaQualidadeV5,
   type ProblemaQualidadeV5,
 } from "@/lib/conducao/qualidade-v5";
 
@@ -26,6 +27,28 @@ export function instrucaoReformularQualidadeDemo(
   problemas: readonly ProblemaQualidadeDemo[],
 ): string {
   return instrucaoReformularQualidadeV5({ problemas, superficie: "demo" });
+}
+
+/**
+ * Última rede após a única reformulação do modelo. Desvio editorial não pode
+ * virar indisponibilidade: preserva o conteúdo útil e, se uma investigação
+ * ficou sem botões válidos, remove a pergunta órfã e devolve o turno às portas
+ * determinísticas da interface.
+ */
+export function recuperarTurnoQualidadeDemo(
+  turno: TurnoDemo,
+  problemas: readonly ProblemaQualidadeDemo[],
+): TurnoDemo {
+  const investigacaoSemGuias = problemas.includes("investigacao_sem_respostas_guiadas");
+  return {
+    ...turno,
+    resposta: recuperarRespostaQualidadeV5({
+      resposta: turno.resposta,
+      problemas,
+      superficie: "demo",
+    }),
+    ...(investigacaoSemGuias ? { tipoTurno: "orientacao" as const, sugestoes: [] } : {}),
+  };
 }
 
 /** Rede final mecânica para não persistir nem enviar marcação quebrada. */

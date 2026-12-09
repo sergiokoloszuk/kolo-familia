@@ -3,6 +3,7 @@ import {
   instrucaoReformularQualidadeV5,
   normalizarMarcacaoV5,
   problemasQualidadeRespostaV5,
+  recuperarRespostaQualidadeV5,
 } from "./qualidade-v5";
 
 const auditarTemas = (resposta: string, sugestoes: string[] = []) =>
@@ -38,6 +39,18 @@ describe("portão editorial v5 compartilhado", () => {
     );
     expect(auditarTemas("O que aconteceu antes da crise?", ["Mudou a atividade", "Recebeu um não"]))
       .not.toContain("pergunta_sem_respostas_guiadas");
+  });
+
+  it("limita Temas a uma pergunta sem remover as portas estruturadas", () => {
+    const resposta = recuperarRespostaQualidadeV5({
+      resposta: "O que aconteceu antes? O que veio logo depois?\n\n[[OPCAO: Mudou a atividade]]\n[[OPCAO: Recebeu um não]]",
+      problemas: ["multiplas_perguntas"],
+      superficie: "temas",
+      portasTemas: ["Mudou a atividade", "Recebeu um não"],
+    });
+    expect(resposta.match(/\?/gu)).toHaveLength(1);
+    expect(resposta).toContain("[[OPCAO: Mudou a atividade]]");
+    expect(resposta).toContain("[[OPCAO: Recebeu um não]]");
   });
 
   it("ignora perguntas que são falas literais para a família usar", () => {

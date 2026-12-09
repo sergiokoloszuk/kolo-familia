@@ -45,8 +45,8 @@ import {
   instrucaoReformularQualidadeDemo,
   normalizarMarcacaoDemo,
   problemasQualidadeRespostaDemo,
+  recuperarTurnoQualidadeDemo,
 } from "./qualidade-resposta";
-import { recuperarRespostaQualidadeV5 } from "@/lib/conducao/qualidade-v5";
 
 /**
  * A voz da demonstração pública — a mesma montagem que a responsável aprovou
@@ -253,12 +253,7 @@ export async function responderDemoPublica(p: {
   if (!usarRespostaSeguraDoPadrao && !fronteira) {
     let problemasFinais = problemasQualidadeRespostaDemo(turno);
     if (problemasFinais.length) {
-      const recuperada = recuperarRespostaQualidadeV5({
-        resposta: turno.resposta,
-        problemas: problemasFinais,
-        superficie: "demo",
-      });
-      turno = { ...turno, resposta: recuperada };
+      turno = recuperarTurnoQualidadeDemo(turno, problemasFinais);
       problemasFinais = problemasQualidadeRespostaDemo(turno);
       if (problemasFinais.length) {
         throw new Error(`A resposta ainda contém desvio editorial: ${problemasFinais.join(",")}; etapa=${etapaGeracao}; prompt_chars=${contexto.system.length}`);

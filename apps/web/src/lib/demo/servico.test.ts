@@ -267,6 +267,10 @@ describe("2. confirmar e o 1 por número", () => {
       kind: "demo_link_copiado",
       payload: { demo_id: anterior.demoId },
       "payload->>demo_id": anterior.demoId,
+    }, {
+      kind: "demo_modelo_falhou",
+      payload: { demo_id: anterior.demoId, erro: { mensagem: "falha editorial sintética" } },
+      "payload->>demo_id": anterior.demoId,
     }]);
 
     envios = [];
@@ -280,7 +284,9 @@ describe("2. confirmar e o 1 por número", () => {
     expect(envios).toHaveLength(1);
     expect(db.linhas("demonstracoes_ayla")).toHaveLength(1);
     expect(db.linhas("demonstracoes_ayla")[0].email).toBeNull();
-    expect(db.linhas("eventos_app")).toHaveLength(0);
+    expect(db.linhas("eventos_app")).toEqual([
+      expect.objectContaining({ kind: "demo_modelo_falhou" }),
+    ]);
     expect(logs.some((item) => item.kind === "demo_qa_reiniciada")).toBe(true);
   });
 

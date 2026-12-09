@@ -207,13 +207,15 @@ export async function pedirCodigo(
     if (erroUsada) throw erroUsada;
     if (usada) {
       if (!deps.qaIlimitado?.(telefoneE164)) return { ok: false, motivo: "ja_usou" };
-      // Eventos não têm FK para a demo. Removê-los primeiro impede que uma
-      // sessão de QA apagada reapareça no funil sem um id classificável.
+      // Eventos não têm FK para a demo. Remover somente os eventos de funil
+      // impede que a sessão apagada reapareça nas métricas sem destruir o
+      // diagnóstico técnico que explica uma falha observada no QA.
       etapaBanco = "limpar_eventos_qa";
       const { error: erroEventos } = await admin
         .from("eventos_app")
         .delete()
-        .eq("payload->>demo_id", usada.id);
+        .eq("payload->>demo_id", usada.id)
+        .in("kind", [...EVENTOS_DEMO].map((evento) => `demo_${evento}`));
       if (erroEventos) throw erroEventos;
       // O novo pedido é o reset explícito do QA. A FK das mensagens usa
       // `on delete cascade`, então não sobra conversa órfã. As escritas

@@ -5,6 +5,7 @@ export type ProblemaQualidadeV5 =
   | "marcador_negrito_vazio"
   | "negrito_atravessa_paragrafo"
   | "titulo_colado"
+  | "multiplas_perguntas"
   | "pergunta_sem_respostas_guiadas"
   | "investigacao_sem_respostas_guiadas";
 
@@ -64,18 +65,34 @@ export function problemasQualidadeRespostaV5(params: {
     problemas.push("escala_numerica");
   }
   if (/\*{4,}/u.test(params.resposta)) problemas.push("marcador_negrito_vazio");
-  if (/\*\*[^*]{1,600}\n+[^*]{1,600}\*\*/u.test(params.resposta)) {
+  if (negritoAtravessaParagrafo(params.resposta)) {
     problemas.push("negrito_atravessa_paragrafo");
   }
   if (/(?:^|\n)\s*\*\*[^*\n]{3,80}\*\*(?=\S)/u.test(params.resposta)) problemas.push("titulo_colado");
 
-  const temPergunta = linhasSemFalasLiterais(params.resposta).some((linha) => linha.includes("?"));
+  const quantidadePerguntas = linhasSemFalasLiterais(params.resposta)
+    .reduce((total, linha) => total + (linha.match(/\?/gu) ?? []).length, 0);
+  const temPergunta = quantidadePerguntas > 0;
+  if (quantidadePerguntas > 1) problemas.push("multiplas_perguntas");
   if (params.investigacao) {
     if (params.sugestoes.length < 2) problemas.push("investigacao_sem_respostas_guiadas");
   } else if (temPergunta && (!params.permitirPerguntaComOpcoes || params.sugestoes.length < 2)) {
     problemas.push("pergunta_sem_respostas_guiadas");
   }
   return [...new Set(problemas)];
+}
+
+function negritoAtravessaParagrafo(texto: string): boolean {
+  const marcadores = [...texto.matchAll(/(?<!\\)\*\*/gu)];
+  let aberto = false;
+  let fimAnterior = 0;
+  for (const marcador of marcadores) {
+    const inicio = marcador.index ?? 0;
+    if (aberto && /\n/u.test(texto.slice(fimAnterior, inicio))) return true;
+    aberto = !aberto;
+    fimAnterior = inicio + marcador[0].length;
+  }
+  return false;
 }
 
 function frases(texto: string): string[] {
@@ -102,6 +119,7 @@ export function recuperarRespostaQualidadeV5(params: {
   portasTemas?: readonly string[];
 }): string {
   const proibidos = new Set(params.problemas);
+  let perguntasMantidas = 0;
   let partes = frases(normalizarMarcacaoV5(params.resposta)).filter((frase) => {
     const n = normalizar(frase);
     if (proibidos.has("absolvicao_automatica") && ocorrenciaNaoNegada(n, PADRAO_ABSOLVICAO)) return false;
@@ -109,6 +127,13 @@ export function recuperarRespostaQualidadeV5(params: {
     if (proibidos.has("escala_numerica") && PADRAO_ESCALA.test(n)) return false;
     if (proibidos.has("pergunta_sem_respostas_guiadas") && params.superficie === "demo"
       && frase.includes("?") && !falaLiteral(frase)) return false;
+    if (proibidos.has("investigacao_sem_respostas_guiadas") && params.superficie === "demo"
+      && frase.includes("?") && !falaLiteral(frase)) return false;
+    if (proibidos.has("multiplas_perguntas")
+      && frase.includes("?") && !falaLiteral(frase)) {
+      perguntasMantidas += 1;
+      if (perguntasMantidas > 1) return false;
+    }
     return true;
   });
 
@@ -143,6 +168,7 @@ Reescreva preservando a leitura da cena, o conteúdo útil, a segurança e a hie
 - Não peça nota, escala de 0 a 10 nem avaliação dentro da resposta. A interface faz isso.
 - Não emita marcadores vazios como ****. Título em negrito fica numa linha própria, seguido de uma linha em branco.
 - Uma fala entre **negritos** precisa abrir e fechar no mesmo parágrafo. Nunca atravesse quebra de linha dentro de **...**.
+- Faça no máximo uma pergunta factual por resposta. Não junte duas perguntas no mesmo turno.
 - ${pergunta}
 ${transporte}
 </reformular_qualidade_v5>`;
