@@ -5947,13 +5947,28 @@ STATUS: **CANCELADA POR DECISÃO DE PRODUTO — AGUARDA PROVA EM PRODUÇÃO** ·
   comercial não reabre Trial; cortesia nova nasce `canceled` + `cortesia=true`;
   `trialing` genérico do Stripe é evidência neutra; checkout
   `no_payment_required` fora da BF não ativa; a flag pós-Trial fica desligada;
-  e a migração `0104_encerrar_novos_trials.sql` remove o default, consome os 96
-  direitos legados ainda não resgatados, substitui a RPC e instala trigger que
+  e a migração `0104_encerrar_novos_trials.sql` remove o default, encerra
+  direitos legados ainda não resgatados quando a tabela 0084 existir,
+  substitui a RPC e instala trigger que
   recusa novo/estendido Trial (preservando somente prazo BF individual já
   registrado). Testes locais direcionados: 207/207 verdes; suíte completa:
   5.152 aprovados, sete ignorados e uma falha preexistente da PEND-267;
   typecheck e `git diff --check` verdes. Ainda falta publicar, aplicar 0104 com backup e
   executar a prova operacional/banco solicitada pela responsável.
+
+- **BLOCO 2 PUBLICADO E 0104 PROVADA EM PRODUÇÃO (09/12/2026):** snapshot do
+  VPS concluído antes da mudança; a auditoria encontrou a 0084 ausente, então
+  não havia 96 direitos legados armazenados para consumir. A 0104 foi aplicada
+  em transação e o health serviu o SHA `9da0bdea`, `main`, banco saudável e BF
+  `pausada`. Acesso ativo não-cortesia permaneceu 1 → 1, cortesias válidas
+  3 → 3 e Trials vigentes 0 → 0. Duas cortesias deixaram o rótulo técnico
+  `trialing` vencido e passaram a `canceled`, preservando `cortesia=true`.
+  RPC para família sem linha retornou `sem_trial_jornada_nova` sem inserir;
+  insert direto e extensão de Trial foram rejeitados pelo trigger; a função
+  antiga da BF retornou `campanha_inativa`. O PostgREST recebeu reload de
+  schema. A pendência continua parcial até os quatro smokes do critério de
+  baixa (sem acesso, pagante, demo e ausência de campanha) serem provados em
+  canais reais sem usar família como QA.
 
 - **MEDIDO em 18/08:** **80 famílias elegíveis** (teste vencido, sem
   assinatura, com WhatsApp utilizável). As duas contas de QA (`5874a49e` e
@@ -6691,6 +6706,14 @@ STATUS: **PROVADA — PARCIAL** · Aberta em: 2026-08-20
   coluna que o app escreva. O sintoma é traiçoeiro — o app segue de pé, a
   leitura funciona, e só a escrita falha, em silêncio se ninguém tiver
   instrumentado o caminho.
+- **09/12/2026 — INVENTÁRIO COMPLETO E NOVA RECORRÊNCIA:** produção não possui
+  ledger das migrações da aplicação; apenas os controles internos de `auth` e
+  `storage`. Conferência de 98 arquivos por objetos reais encontrou 0084 e
+  0086 ausentes mesmo com 0088–0103 presentes. A 0104 voltou a exigir snapshot,
+  terminal e aplicação manual. Foi proposta, mas não aplicada, uma tabela
+  `infra.migrations_aplicadas` com checksum, commit, ambiente e snapshot, mais
+  executor transacional com lock, detecção de lacunas e reload do PostgREST.
+  A causa permanece aberta: o processo ainda é manual.
 - **CRITÉRIO DE CONCLUSÃO:** ou o event trigger de reload funcionando e provado
   com uma migração de teste, ou o `notify` incorporado a um procedimento escrito
   de aplicação — e o procedimento existindo por escrito.
@@ -11908,6 +11931,12 @@ comentário diga "idêntico à 0081". O ledger por telefone (0069) continua.
 Depois da virada o caminho quase não é usado, mas volta se a virada for
 cancelada. **Critério:** conferir em produção com `pg_get_functiondef` e
 decidir se restaura.
+
+**Produção em 09/12/2026:** a 0084 nunca foi aplicada. A tabela
+`trial_legado_elegivel` não existe e a função em produção ainda era a 0081.
+Logo, esse defeito não estava ativo, mas continua bloqueando qualquer aplicação
+futura da 0084 sem correção e nova decisão de produto. A 0104 foi escrita para
+funcionar com ou sem a tabela e não criou a elegibilidade ausente.
 
 ### PEND-259
 **Demonstração única da Ayla na landing (20 min, código no WhatsApp, resumo, 1 por número)**
