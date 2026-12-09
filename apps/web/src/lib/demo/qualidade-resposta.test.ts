@@ -3,6 +3,7 @@ import {
   normalizarMarcacaoDemo,
   problemasQualidadeRespostaDemo,
   problemasQualidadeResumoDemo,
+  normalizarResumoFinalDemo,
   recuperarTurnoQualidadeDemo,
 } from "./qualidade-resposta";
 import { recuperarRespostaQualidadeV5 } from "@/lib/conducao/qualidade-v5";
@@ -95,6 +96,18 @@ describe("qualidade editorial da Demo", () => {
     }, ["investigacao_sem_respostas_guiadas"]);
     expect(turno).toMatchObject({ tipoTurno: "orientacao", sugestoes: [] });
     expect(auditar(turno.resposta, "orientacao", turno.sugestoes)).toEqual([]);
+  });
+
+  it("reescreve o nome da responsável em segunda pessoa no resumo", () => {
+    expect(normalizarResumoFinalDemo("Eliane trouxe a dificuldade da transição.", "Eliane Souza"))
+      .toBe("Você trouxe a dificuldade da transição.");
+  });
+
+  it("remove uma frase longa repetida do resumo sem apagar as demais", () => {
+    const frase = "A música escolhida por Sofia ajuda a tornar a transição previsível.";
+    const resumo = normalizarResumoFinalDemo(`${frase} ${frase}\n\n- Testar o aviso antes da troca.`, "Eliane");
+    expect(resumo.match(/A música escolhida por Sofia/gu)).toHaveLength(1);
+    expect(resumo).toContain("Testar o aviso antes da troca.");
   });
 
   it("rejeita pergunta à pessoa fora da investigação, mas preserva fala literal", () => {

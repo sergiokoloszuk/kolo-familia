@@ -7,6 +7,7 @@ import { MODELO_CONVERSA } from "@/lib/ia/provider";
 import { validateAntiCopy } from "@/lib/ia/validators";
 import { recuperarBoasPraticas, blocoBoasPraticas } from "@/lib/conhecimento/recuperar";
 import { logarUsoApi } from "@/lib/billing/logar";
+import { logEvent } from "@/lib/log";
 import { formatoTurnoDemo, lerTurnoDemo, tipoConversacionalDemo, type TipoTurnoDemo } from "./sugestoes";
 import { montarSystemDemonstracaoQA } from "./regras";
 import { respostaAntesDoModeloDemo } from "./seguranca";
@@ -57,6 +58,12 @@ import {
  */
 
 const PROVIDER = "openai" as const;
+
+const RESPOSTA_SEGURA_ANTICOPIA = `**Vamos por uma parte de cada vez**
+
+Pelo que você contou, vale observar uma situação concreta antes de mudar muitas coisas ao mesmo tempo.
+
+Hoje, escolha apenas um momento da rotina. Registre o que aconteceu logo antes, qual foi a resposta e o que mudou quando você reduziu uma instrução ou ofereceu uma pausa curta. Assim, o próximo passo parte do que realmente aconteceu, sem transformar hipótese em certeza.`;
 
 type Fala = { papel: "pessoa" | "ayla"; texto: string };
 
@@ -140,15 +147,22 @@ export async function responderDemoPublica(p: {
         brincadeira_anterior: Boolean(brincadeiraAnterior),
         prompt_sha256: t.promptSha256, descartada: t.descartada, motivo: t.motivo } });
   };
+  const gerarComSystem = (
+    system: string,
+    maxTokens = payload.maxTokens,
+  ) => gerarCandidataWeb(
+    { ...payload, system, maxTokens },
+    { ...contexto, system },
+    registrarTentativa,
+  );
   let pacote = await gerarCandidataWeb(payload, contexto, registrarTentativa);
   let turno = lerTurnoDemo(pacote.resultado.texto);
   let fronteira = fronteiraAtravessada(turno.resposta, null);
   if (fronteira) {
     etapaGeracao = `fronteira_${fronteira.fronteira.nome}`;
-    pacote = await gerarCandidataWeb({
-      ...payload,
-      system: `${contexto.system}\n\n${fronteira.fronteira.instrucao(fronteira.achados)}`,
-    }, contexto, registrarTentativa);
+    pacote = await gerarComSystem(
+      `${contexto.system}\n\n${fronteira.fronteira.instrucao(fronteira.achados)}`,
+    );
     turno = lerTurnoDemo(pacote.resultado.texto);
     fronteira = fronteiraAtravessada(turno.resposta, null);
   }
@@ -156,10 +170,9 @@ export async function responderDemoPublica(p: {
   if (casoPadraoAcompanhado && (Boolean(fronteira)
     || deveReformularEncaminhamentoDemo(p.historico, p.texto, turno.resposta))) {
     etapaGeracao = "reformular_encaminhamento_automatico";
-    pacote = await gerarCandidataWeb({
-      ...payload,
-      system: `${contexto.system}\n\n${instrucaoReformularEncaminhamentoDemo()}`,
-    }, contexto, registrarTentativa);
+    pacote = await gerarComSystem(
+      `${contexto.system}\n\n${instrucaoReformularEncaminhamentoDemo()}`,
+    );
     turno = lerTurnoDemo(pacote.resultado.texto);
     fronteira = fronteiraAtravessada(turno.resposta, null);
     usarRespostaSeguraDoPadrao = Boolean(fronteira)
@@ -174,11 +187,7 @@ export async function responderDemoPublica(p: {
         anterior: brincadeiraAnterior,
         problemas,
       });
-      pacote = await gerarCandidataWeb({
-        ...payload,
-        maxTokens: 1400,
-        system: systemCompacto,
-      }, contexto, registrarTentativa);
+      pacote = await gerarComSystem(systemCompacto, 1400);
       turno = lerTurnoDemo(pacote.resultado.texto);
       fronteira = fronteiraAtravessada(turno.resposta, null);
       if (casoPadraoAcompanhado && (Boolean(fronteira)
@@ -192,13 +201,12 @@ export async function responderDemoPublica(p: {
     : problemasFormatoRespostaDemo(turno.resposta, turno.tipoTurno);
   if (problemasFormato.length) {
     etapaGeracao = `reformular_formato_${problemasFormato.join("+")}`;
-    pacote = await gerarCandidataWeb({
-      ...payload,
-      maxTokens: 1200,
-      system: [contexto.system, instrucaoReformularFormatoDemo(problemasFormato),
+    pacote = await gerarComSystem(
+      [contexto.system, instrucaoReformularFormatoDemo(problemasFormato),
         pediuBrincadeira ? instrucaoBrincadeiraDemo({ anterior: brincadeiraAnterior, temAtividadeRecuperada }) : "",
       ].filter(Boolean).join("\n\n"),
-    }, contexto, registrarTentativa);
+      1200,
+    );
     turno = lerTurnoDemo(pacote.resultado.texto);
     fronteira = fronteiraAtravessada(turno.resposta, null);
     if (casoPadraoAcompanhado && (Boolean(fronteira)
@@ -211,10 +219,8 @@ export async function responderDemoPublica(p: {
     : problemasQualidadeRespostaDemo(turno);
   if (problemasQualidade.length) {
     etapaGeracao = `reformular_qualidade_${problemasQualidade.join("+")}`;
-    pacote = await gerarCandidataWeb({
-      ...payload,
-      maxTokens: pedidoQueroTudoV5(p.texto) ? 6000 : 1200,
-      system: [
+    pacote = await gerarComSystem(
+      [
         contexto.system,
         instrucaoReformularQualidadeDemo(problemasQualidade),
         problemasFormato.length ? instrucaoReformularFormatoDemo(problemasFormato) : "",
@@ -222,7 +228,8 @@ export async function responderDemoPublica(p: {
           ? instrucaoBrincadeiraDemo({ anterior: brincadeiraAnterior, temAtividadeRecuperada })
           : "",
       ].filter(Boolean).join("\n\n"),
-    }, contexto, registrarTentativa);
+      pedidoQueroTudoV5(p.texto) ? 6000 : 1200,
+    );
     turno = lerTurnoDemo(pacote.resultado.texto);
     fronteira = fronteiraAtravessada(turno.resposta, null);
     if (casoPadraoAcompanhado && (Boolean(fronteira)
@@ -260,8 +267,43 @@ export async function responderDemoPublica(p: {
       }
     }
   }
-  if (!usarRespostaSeguraDoPadrao && !validateAntiCopy(turno.resposta, bps).ok) {
-    throw new Error("A resposta precisa ser reformulada para preservar a fonte.");
+  if (!usarRespostaSeguraDoPadrao && !fronteira && !validateAntiCopy(turno.resposta, bps).ok) {
+    await logEvent({
+      kind: "demo_anticopia_descartou",
+      severity: "info",
+      persistir: true,
+      message: "resposta da Demo descartada pelo bloqueio anti-cópia",
+      payload: { demo_id: p.demoId, turno: p.turno, respostas_descartadas: 1, descarte_no_turno: 1 },
+    });
+    etapaGeracao = "reformular_anticopia_sem_repertorio";
+    const systemSemRepertorio = contexto.system
+      .replace(/<repertorio_kolo>[\s\S]*?<\/repertorio_kolo>/gu, "")
+      .trim();
+    pacote = await gerarComSystem(
+      `${systemSemRepertorio}\n\n<reformular_anticopia_sem_repertorio>A resposta anterior ficou próxima demais do repertório recuperado. Responda novamente sem reproduzir frases, sequências ou exemplos da fonte. Preserve somente a ideia útil, em formulação original, concreta e breve. Não mencione esta revisão.</reformular_anticopia_sem_repertorio>`,
+      pedidoQueroTudoV5(p.texto) ? 6000 : 1200,
+    );
+    turno = lerTurnoDemo(pacote.resultado.texto);
+    fronteira = fronteiraAtravessada(turno.resposta, null);
+    if (!fronteira) {
+      const problemasRetry = problemasQualidadeRespostaDemo(turno);
+      if (problemasRetry.length) turno = recuperarTurnoQualidadeDemo(turno, problemasRetry);
+      const formatoRetry = problemasFormatoRespostaDemo(turno.resposta, turno.tipoTurno);
+      const qualidadeRetry = problemasQualidadeRespostaDemo(turno);
+      const anticopiaRetry = !validateAntiCopy(turno.resposta, bps).ok;
+      if (anticopiaRetry) {
+        await logEvent({
+          kind: "demo_anticopia_descartou",
+          severity: "info",
+          persistir: true,
+          message: "segunda resposta da Demo descartada após reformulação anti-cópia",
+          payload: { demo_id: p.demoId, turno: p.turno, respostas_descartadas: 1, descarte_no_turno: 2 },
+        });
+      }
+      if (formatoRetry.length || qualidadeRetry.length || anticopiaRetry) {
+        turno = { resposta: RESPOSTA_SEGURA_ANTICOPIA, tipoTurno: "orientacao", sugestoes: [] };
+      }
+    }
   }
   // Fronteira limita o conteúdo, mas não encerra a conversa. Só o detector de
   // urgência atual, antes do modelo, pode devolver o estado terminal.

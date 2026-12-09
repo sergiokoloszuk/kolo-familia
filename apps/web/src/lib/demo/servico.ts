@@ -39,7 +39,7 @@ import {
 } from "./regras";
 import {
   instrucaoReformularResumoDemo,
-  normalizarMarcacaoDemo,
+  normalizarResumoFinalDemo,
   problemasQualidadeResumoDemo,
 } from "./qualidade-resposta";
 
@@ -788,7 +788,7 @@ export async function encerrar(
 
     const gerarResumo = async () => {
       const transcricao = mensagens
-        .map((m) => `${m.papel === "pessoa" ? linha.nome : "Ayla"}: ${m.texto}`)
+        .map((m) => `${m.papel === "pessoa" ? "Você" : "Ayla"}: ${m.texto}`)
         .join("\n\n");
       let problemas: ReturnType<typeof problemasQualidadeResumoDemo> = [];
       let resumo = "";
@@ -803,7 +803,7 @@ export async function encerrar(
           maxTokens: 1500,
           esforcoRaciocinio: "low",
         });
-        resumo = normalizarMarcacaoDemo((saida.texto ?? "").trim());
+        resumo = normalizarResumoFinalDemo((saida.texto ?? "").trim(), linha.nome);
         if (!resumo) throw new Error("resumo vazio");
         problemas = problemasQualidadeResumoDemo(resumo);
         if (problemas.length === 0) return resumo;

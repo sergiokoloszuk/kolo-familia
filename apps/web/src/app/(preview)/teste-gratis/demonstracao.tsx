@@ -142,8 +142,13 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
   const [mostrarConviteResumo, setMostrarConviteResumo] = useState(false);
   const trava = useRef(false);
   const finalDaConversa = useRef<HTMLDivElement>(null);
+  const rolagemPendente = useRef(false);
   useEffect(() => { const id = window.setInterval(() => setAgora(Date.now()), 1000); return () => window.clearInterval(id); }, []);
-  useEffect(() => { finalDaConversa.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [historico, ocupado]);
+  useEffect(() => {
+    if (!rolagemPendente.current) return;
+    rolagemPendente.current = false;
+    finalDaConversa.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, [historico]);
   useEffect(() => {
     const salvo = window.sessionStorage.getItem(SESSAO_KEY);
     if (!salvo) return;
@@ -314,6 +319,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
       if (!r.ok || !r.resposta) { explicar(r); return; }
       setContexto(novoContexto);
       guardarSessao(token, novoContexto);
+      rolagemPendente.current = true;
       setHistorico([{ papel: "pessoa", texto: atual }, { papel: "ayla", texto: r.resposta }]);
       setSugestoes(r.sugestoes ?? []);
       setTipoTurno(r.tipoTurno ?? "orientacao");
@@ -370,6 +376,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
         explicar(r); return;
       }
       if (!r.resposta) { setErro("A resposta chegou vazia. Sua mensagem não foi apagada."); return; }
+      rolagemPendente.current = true;
       setHistorico(h => [...h, { papel: "pessoa", texto: mensagem }, { papel: "ayla", texto: r.resposta! }]);
       setSugestoes(r.sugestoes ?? []);
       setTipoTurno(r.tipoTurno ?? "orientacao");
@@ -539,7 +546,7 @@ export function Demonstracao({ preco, assinarHref }: { preco: string; assinarHre
             <p className="font-semibold text-purple-950">Agora, o cuidado vem primeiro.</p>
             <p className="mt-2 text-sm leading-relaxed text-purple-900">Fique com essa pessoa e siga o encaminhamento acima. Quando vocês estiverem bem, a Kolo continua aqui.</p>
           </div> : segundos > 0 ? <form onSubmit={enviar} className="space-y-3">
-            {!texto && sugestoes.length > 0 && (tipoTurno === "investigacao" || Boolean(avaliacaoCompreensao)) && <div className="space-y-2 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-4"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#745B00]">{tipoTurno === "investigacao" ? "Você pode responder por aqui" : tipoTurno === "crencas" ? "Isso faz sentido para você?" : "O que você quer aprofundar?"}</p><p className="text-sm text-[#6A5500]">Toque em uma opção ou escreva do seu jeito.</p><div role="group" aria-label="Sugestões de resposta" className="flex flex-wrap gap-2">
+            {!mostrarConviteResumo && !texto && sugestoes.length > 0 && (tipoTurno === "investigacao" || Boolean(avaliacaoCompreensao)) && <div className="space-y-2 rounded-2xl border border-amber-300 bg-[#FFF9DC] p-4"><p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#745B00]">{tipoTurno === "investigacao" ? "Você pode responder por aqui" : tipoTurno === "crencas" ? "Isso faz sentido para você?" : "O que você quer aprofundar?"}</p><p className="text-sm text-[#6A5500]">Toque em uma opção ou escreva do seu jeito.</p><div role="group" aria-label="Sugestões de resposta" className="flex flex-wrap gap-2">
               {sugestoes.map(opcao => <button key={opcao} type="button" disabled={ocupado} className="min-h-11 rounded-full border border-amber-300 bg-white px-4 text-sm font-medium text-[#4F3D00]" onClick={() => enviarTexto(opcao)}>{opcao}</button>)}
             </div></div>}
             <label className="block space-y-2"><span>Prefere responder com suas palavras?</span><textarea ref={campoResposta} disabled={ocupado} className={CAMPO} rows={3} maxLength={1500} required value={texto} onChange={e => setTexto(e.target.value)} placeholder="Escreva sua resposta para a Ayla." /></label><button className={`${BOTAO} w-full`} disabled={ocupado || !texto.trim()}>Enviar para a Ayla</button></form> : <p>Os 20 minutos terminaram. Você pode abrir o resumo abaixo.</p>}
