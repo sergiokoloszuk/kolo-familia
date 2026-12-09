@@ -53,6 +53,11 @@ function codigoSeguroDoErro(erro: unknown): string {
   return "provider_error";
 }
 
+function podeRepetirFalhaDefinitiva(kind: unknown, payload: unknown): boolean {
+  if (kind !== "relatorio_operacional_falhou" || !payload || typeof payload !== "object") return false;
+  return /^zapi_http_\d{3}$/.test(String((payload as Linha).erro ?? ""));
+}
+
 async function ler<T extends Linha>(consulta: PromiseLike<{ data: T[] | null; error: { message?: string } | null }>): Promise<T[]> {
   const { data, error } = await consulta;
   if (error) throw new Error("consulta operacional falhou");
@@ -295,17 +300,25 @@ export async function enviarRelatorioOperacional(params: {
   const periodo = params.teste ? `${dataBRT(agora)}T${horaBRT(agora)}` : dataBRT(agora);
   const id = uuidDeterministico(`relatorio-operacional:${params.teste ? "teste" : "diario"}:${periodo}`);
   const { data: existente, error: erroLeitura } = await params.admin
-    .from("eventos_app").select("id").eq("id", id).maybeSingle();
+    .from("eventos_app").select("id,kind,payload").eq("id", id).maybeSingle();
   if (erroLeitura) return { ok: false, observabilidade: false };
-  if (existente) return { ok: true, pulado: true };
-  const { error: erroReserva } = await params.admin.from("eventos_app").insert({
-    id, kind: "relatorio_operacional_reservado", severity: "info",
+  if (existente && !podeRepetirFalhaDefinitiva(existente.kind, existente.payload)) {
+    return { ok: true, pulado: true };
+  }
+  const reserva = {
+    kind: "relatorio_operacional_reservado", severity: "info",
     message: params.teste ? "R10 teste reservado" : "R10 diário reservado",
     payload: { periodo, teste: Boolean(params.teste) },
-  });
-  if (erroReserva) {
-    if ((erroReserva as { code?: string }).code === "23505") return { ok: true, pulado: true };
-    return { ok: false, observabilidade: false };
+  };
+  if (existente) {
+    const { data, error } = await params.admin.from("eventos_app").update(reserva).eq("id", id).select("id");
+    if (error || !Array.isArray(data) || data.length !== 1) return { ok: false, observabilidade: false };
+  } else {
+    const { error: erroReserva } = await params.admin.from("eventos_app").insert({ id, ...reserva });
+    if (erroReserva) {
+      if ((erroReserva as { code?: string }).code === "23505") return { ok: true, pulado: true };
+      return { ok: false, observabilidade: false };
+    }
   }
 
   const snapshot = await coletarSnapshotRelatorioOperacional(params.admin, agora);

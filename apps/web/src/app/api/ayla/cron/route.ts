@@ -34,6 +34,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { enviarLinksFiscais } from "@/lib/fiscal/notificacao";
 import { cronAutorizado } from "@/lib/auth/segredo";
 import { enviarRelatorioOperacional } from "@/lib/admin/relatorio-operacional";
+import { executarMonitorOitoHoras } from "@/lib/admin/monitor-oito-horas";
 
 /**
  * Cron da Ayla — chamado por scheduler externo (n8n, Vercel Cron, etc.).
@@ -93,7 +94,7 @@ async function handle(request: NextRequest) {
     if (tipo === "artefatos_orfaos") return await runArtefatosOrfaos(supabase);
     if (tipo === "cleanup") return await runCleanup(supabase);
     if (tipo === "snapshots") return await runSnapshots(supabase);
-    if (tipo === "healthcheck") return await runHealthcheck();
+    if (tipo === "healthcheck") return await runHealthcheck(supabase);
     if (tipo === "relatorio_operacional") return await runRelatorioOperacional(supabase);
     if (tipo === "fiscal") return await runFiscal(supabase, url.origin);
 
@@ -200,80 +201,18 @@ async function runFiscal(supabase: AdminClient, origin: string) {
 /**
  * Monitor diário (8h): checa o Z-API e manda "no ar" pro WhatsApp do admin. Se
  * a mensagem NÃO chegar, é sinal de que algo caiu (servidor/cron/Z-API).
- * Número configurável por ADMIN_MONITOR_WHATSAPP (default: o da Karina).
+ * Destino obrigatório e único em ADMIN_MONITOR_WHATSAPP.
  */
-async function runHealthcheck() {
-  const numero = process.env.ADMIN_MONITOR_WHATSAPP || "+5511994770067";
-  const st = await verificarStatusZapi();
-  const quando = new Date().toLocaleString("pt-BR", {
-    timeZone: "America/Sao_Paulo",
-    day: "2-digit",
-    month: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-
-  // Resumo de cadastros (ontem/semana/mês) — best-effort, não derruba o monitor.
-  let resumoLinha = "";
-  try {
-    const admin = createServiceRoleClient();
-    const { resumoCadastros } = await import("@/lib/admin/notificacoes");
-    const r = await resumoCadastros(admin);
-    resumoLinha = `\n📊 Cadastros: ontem ${r.ontem} · semana ${r.semana} · mês ${r.mes}`;
-  } catch (e) {
-    await logServerError("healthcheck_resumo", e, {});
-  }
-
-  /**
-   * O PREÇO PASSA PELOS OLHOS DE UM HUMANO TODO DIA — 20/08/2026.
-   *
-   * Sincroniza o espelho `configuracao_precos` com o Stripe (o dono) e coloca
-   * o valor vigente na mensagem diária. Reusa este monitor em vez de criar um
-   * cron novo: ele já roda todo dia e já fala com uma pessoa.
-   *
-   * Por que o valor aparece mesmo quando está tudo certo: o defeito do plano
-   * anual (R$ 603,90 cobrados por MÊS) sobreviveu meses porque ninguém olhava.
-   * Um número visível todo dia é a defesa mais barata que existe contra texto
-   * comercial que defasa — a mesma lição do prazo defasado do `trial_d3`.
-   *
-   * Best-effort: falhar aqui não pode derrubar o monitor do Z-API, que é o
-   * motivo original deste cron existir.
-   */
-  let planosLinha = "";
-  try {
-    const admin = createServiceRoleClient();
-    const { sincronizarPlanos, lerPlanosParaExibir, formatarBRL } = await import(
-      "@/lib/billing/planos"
+async function runHealthcheck(supabase: AdminClient) {
+  const numero = process.env.ADMIN_MONITOR_WHATSAPP;
+  if (!numero) {
+    return NextResponse.json(
+      { ok: false, error: "ADMIN_MONITOR_WHATSAPP não configurado" },
+      { status: 503 },
     );
-    const r = await sincronizarPlanos(admin);
-    const planos = await lerPlanosParaExibir(admin);
-    const m = formatarBRL(planos.mensal.centavos) ?? "?";
-    const a = formatarBRL(planos.anual.centavos) ?? "?";
-    planosLinha = `\n💳 Planos: ${m}/mês · ${a}/ano`;
-    if (r.problemas.length > 0) {
-      planosLinha += `\n🚨 PREÇO COM PROBLEMA: ${r.problemas.join(" | ")}`;
-      await logEvent({
-        kind: "planos_divergentes",
-        severity: "error",
-        message: r.problemas.join(" | "),
-      });
-    }
-  } catch (e) {
-    await logServerError("healthcheck_planos", e, {});
   }
-
-  const statusLinha = st.connected
-    ? `✅ Kolo no ar — Z-API conectado, a Ayla está respondendo. (${quando})`
-    : `⚠️ ATENÇÃO: o Z-API parece DESCONECTADO — a Ayla pode não estar respondendo. Confira o painel do Z-API. (${quando})`;
-  const texto = statusLinha + resumoLinha + planosLinha;
-  let enviada = true;
-  try {
-    await enviarTexto({ phoneE164: numero, texto });
-  } catch (e) {
-    enviada = false;
-    await logServerError("healthcheck_send", e, {});
-  }
-  return NextResponse.json({ ok: true, connected: st.connected, enviada });
+  const resultado = await executarMonitorOitoHoras({ admin: supabase, telefone: numero });
+  return NextResponse.json(resultado, { status: resultado.ok && (resultado.enviada || resultado.pulado) ? 200 : 503 });
 }
 
 /** Relatório agregado das 10h BRT. Não inclui identificadores nem falas. */

@@ -27,7 +27,7 @@ describe("relatório operacional R10", () => {
     const rota = readFileSync(resolve(process.cwd(), "src/app/api/ayla/cron/route.ts"), "utf8");
     const vercel = JSON.parse(readFileSync(resolve(process.cwd(), "vercel.json"), "utf8")) as { crons: Array<{ path: string; schedule: string }> };
     expect(rota).toContain('tipo === "relatorio_operacional"');
-    expect(vercel.crons).toContainEqual({ path: "/api/ayla/cron?tipo=relatorio_operacional", schedule: "0 13 * * *" });
+    expect(vercel.crons).toContainEqual({ path: "/api/ayla/cron?tipo=relatorio_operacional", schedule: "0,10 13 * * *" });
   });
 
   it("combina todas as seções apenas com agregados e códigos", () => {
@@ -81,6 +81,26 @@ describe("relatório operacional R10", () => {
     expect(await enviarRelatorioOperacional(params)).toMatchObject({ ok: true, pulado: true });
     expect(tentativas).toBe(1);
     expect(JSON.stringify(banco.linhas("eventos_app"))).not.toContain("conteúdo sensível");
+  });
+
+  it("repete uma rejeição HTTP definitiva e conclui sem duplicar depois do sucesso", async () => {
+    const banco = new BancoMemoria();
+    let tentativas = 0;
+    const params = {
+      admin: banco.cliente() as unknown as SupabaseClient,
+      enviar: async () => {
+        tentativas++;
+        if (tentativas === 1) throw new Error("Z-API 503: indisponível");
+        return { messageId: "provider-2" };
+      },
+      telefone: "+5511999999999",
+      zapiConectada: true,
+      agora: AGORA,
+    };
+    expect(await enviarRelatorioOperacional(params)).toMatchObject({ ok: false, aceitoPeloProvedor: false });
+    expect(await enviarRelatorioOperacional(params)).toMatchObject({ ok: true, aceitoPeloProvedor: true });
+    expect(await enviarRelatorioOperacional(params)).toMatchObject({ ok: true, pulado: true });
+    expect(tentativas).toBe(2);
   });
 
   it("a coleta ignora conteúdo identificável e devolve somente números", async () => {
