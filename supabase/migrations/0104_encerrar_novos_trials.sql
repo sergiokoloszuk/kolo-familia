@@ -17,10 +17,21 @@ update public.subscription_accesses
    and status = 'trialing';
 
 -- Direitos antigos ainda não resgatados deixam de poder ser consumidos.
-update public.trial_legado_elegivel
-   set redeemed_at = now(),
-       motivo = motivo || '_encerrado_20261209'
- where redeemed_at is null;
+-- A 0084 não existe em todos os bancos históricos. Não criamos a tabela aqui:
+-- se ela nunca foi aplicada, não há direito legado a consumir. O SQL dinâmico
+-- evita que o parser resolva uma relação ausente antes de avaliar a condição.
+do $$
+begin
+  if to_regclass('public.trial_legado_elegivel') is not null then
+    execute $sql$
+      update public.trial_legado_elegivel
+         set redeemed_at = now(),
+             motivo = motivo || '_encerrado_20261209'
+       where redeemed_at is null
+    $sql$;
+  end if;
+end;
+$$;
 
 -- Defesa no banco: mesmo uma chamada direta à RPC não concede mais dias.
 create or replace function public.iniciar_trial_se_apto(p_family_id uuid)
@@ -111,5 +122,8 @@ commit;
 -- PROVAS READ-ONLY APÓS APLICAÇÃO:
 -- select column_default from information_schema.columns
 --  where table_schema='public' and table_name='subscription_accesses' and column_name='status';
--- select count(*) from public.trial_legado_elegivel where redeemed_at is null;
+-- select case
+--          when to_regclass('public.trial_legado_elegivel') is null then 0
+--          else (select count(*) from public.trial_legado_elegivel where redeemed_at is null)
+--        end as direitos_legados_abertos;
 -- select public.iniciar_trial_se_apto(null);

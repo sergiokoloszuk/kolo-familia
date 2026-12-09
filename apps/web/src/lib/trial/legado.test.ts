@@ -148,8 +148,9 @@ describe("0104 encerra todas as concessões futuras sem cortar direitos iniciado
     expect(NOVA).toMatch(/alter column status drop default/);
   });
 
-  it("consome direitos legados ainda não resgatados", () => {
-    expect(NOVA).toMatch(/update public\.trial_legado_elegivel[\s\S]+where redeemed_at is null/);
+  it("consome direitos legados quando a 0084 existe, sem exigir a tabela ausente", () => {
+    expect(NOVA).toContain("to_regclass('public.trial_legado_elegivel') is not null");
+    expect(NOVA).toMatch(/execute \$sql\$[\s\S]+update public\.trial_legado_elegivel[\s\S]+where redeemed_at is null[\s\S]+\$sql\$/);
   });
 
   it("a RPC substituta não insere nem atualiza assinatura", () => {
