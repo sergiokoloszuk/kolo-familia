@@ -1,11 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { logEvent, logServerError } from "@/lib/log";
-import { jornadaSemTrial } from "@/lib/billing/virada-comercial";
 
 /**
- * O ÚNICO LUGAR DO APP QUE INICIA O TESTE DE 7 DIAS — e, depois da virada
- * comercial (`lib/billing/virada-comercial`), o lugar que deixa de iniciá-lo
- * para família nova.
+ * CASCA HISTÓRICA DO INÍCIO DO TESTE. Desde 09/12/2026 ela não inicia Trial
+ * para ninguém; foi mantida para que os dois fluxos de onboarding antigos não
+ * quebrem enquanto a decisão comercial fica protegida também no banco.
  *
  * ── por que isto existe ───────────────────────────────────────────────────
  *
@@ -15,16 +14,14 @@ import { jornadaSemTrial } from "@/lib/billing/virada-comercial";
  * **84 delas nunca trocaram uma mensagem com a Kolo**. O relógio corria para
  * quem nunca chegou.
  *
- * Agora o teste começa em um evento único e inequívoco: a conclusão do
- * onboarding — e só quando a família está apta.
+ * A conclusão do onboarding ainda chama esta função, mas a resposta é sempre
+ * `ja_existia` ou `sem_trial_jornada_nova`, sem escrita e sem RPC.
  *
- * ── a decisão mora no BANCO, não aqui ─────────────────────────────────────
+ * ── defesa em profundidade ─────────────────────────────────────────────────
  *
- * Quem confere "WhatsApp verificado + consentimento" é
- * `iniciar_trial_se_apto` (migração 0081), e a conferência acontece na MESMA
- * instrução que grava. Não existe janela entre checar e escrever, e não existe
- * caminho no app capaz de furar a regra — nem um chamador novo que alguém
- * esqueça de proteger.
+ * O runtime não chama `iniciar_trial_se_apto`; a migração 0104 substitui a RPC
+ * por uma versão sem concessão e remove o default `trialing` da tabela. Assim,
+ * regressão no app e inserção incompleta no banco também falham fechadas.
  *
  * Esta função é a casca: chama, registra e devolve. Nunca lança — concluir o
  * onboarding não pode falhar porque o teste não pôde começar; mas a recusa
@@ -70,73 +67,35 @@ export async function iniciarTrial(
   familyId: string,
 ): Promise<ResultadoTrial> {
   try {
-    // ⚠️ A VIRADA NÃO CORTA DIREITO ANTIGO. Depois dela, só deixa de nascer
-    // teste para quem ainda NÃO tem linha em `subscription_accesses` — que é
-    // exatamente o caminho "iniciado" da RPC. Quem já tem linha continua
-    // passando pela RPC, porque é lá que mora o direito de legado (0084): ela
-    // devolve `legado_iniciado` ou `ja_existia`, e nunca cria teste novo.
-    if (await jornadaSemTrial(admin)) {
-      const { data: linha, error: erroLinha } = await admin
-        .from("subscription_accesses")
-        .select("family_account_id")
-        .eq("family_account_id", familyId)
-        .maybeSingle();
-      if (erroLinha) {
-        // Na dúvida, NÃO concede: depois da virada, teste indevido é o erro
-        // que não se desfaz (a família já viu os dias grátis).
-        await logServerError("iniciar_trial_virada_leitura_falhou", erroLinha, {
-          family_account_id: familyId,
-        });
-        return { iniciado: false, motivo: "erro" };
-      }
-      if (!linha) {
-        await logEvent({
-          kind: "trial_inicio",
-          severity: "info",
-          persistir: true,
-          family_account_id: familyId,
-          message: "trial: sem_trial_jornada_nova",
-          payload: { motivo: "sem_trial_jornada_nova", em: new Date().toISOString() },
-        });
-        return { iniciado: false, motivo: "sem_trial_jornada_nova" };
-      }
-    }
-
-    const { data, error } = await admin.rpc("iniciar_trial_se_apto", {
-      p_family_id: familyId,
-    });
-
+    // DECISÃO COMERCIAL DE 09/12/2026: nenhum Trial novo. A leitura existe
+    // apenas para distinguir "já tem uma linha" de "chegou pela jornada nova";
+    // nenhuma das duas situações escreve ou chama a antiga RPC de concessão.
+    // Assim, apagar ou corromper a configuração da virada não reabre sete dias.
+    const { data: linha, error } = await admin
+      .from("subscription_accesses")
+      .select("family_account_id")
+      .eq("family_account_id", familyId)
+      .maybeSingle();
     if (error) {
-      // ⚠️ Escrita crítica que falha NÃO vira sucesso mudo (§7). Sem isto, uma
-      // família concluiria o onboarding e ficaria sem teste, sem ninguém saber.
-      await logServerError("iniciar_trial_falhou", error, {
+      await logServerError("iniciar_trial_leitura_falhou", error, {
         family_account_id: familyId,
       });
       return { iniciado: false, motivo: "erro" };
     }
-
-    const motivo = (data as MotivoTrial) ?? "erro";
+    const motivo: MotivoTrial = linha ? "ja_existia" : "sem_trial_jornada_nova";
 
     await logEvent({
       kind: "trial_inicio",
-      // `iniciado` e `ja_existia` são o caminho feliz e precisam sobreviver à
-      // retenção da Vercel — daí `persistir`, sem envenenar a severidade.
-      severity:
-        motivo === "iniciado" || motivo === "legado_iniciado" || motivo === "ja_existia"
-          ? "info"
-          : "warn",
+      // `ja_existia` é o caminho feliz de quem já tem linha; a jornada nova
+      // sem Trial fica visível como decisão comercial, não como falha.
+      severity: motivo === "ja_existia" ? "info" : "warn",
       persistir: true,
       family_account_id: familyId,
       message: `trial: ${motivo}`,
       payload: { motivo, em: new Date().toISOString() },
     });
 
-    if (
-      !RECUSAS_LEGITIMAS.has(motivo) &&
-      motivo !== "iniciado" &&
-      motivo !== "legado_iniciado" &&
-      motivo !== "ja_existia"
-    ) {
+    if (!RECUSAS_LEGITIMAS.has(motivo) && motivo !== "ja_existia") {
       await logServerError(
         "iniciar_trial_inesperado",
         new Error(`motivo inesperado: ${motivo}`),
@@ -144,7 +103,7 @@ export async function iniciarTrial(
       );
     }
 
-    return { iniciado: motivo === "iniciado" || motivo === "legado_iniciado", motivo };
+    return { iniciado: false, motivo };
   } catch (e) {
     await logServerError("iniciar_trial_excecao", e, { family_account_id: familyId });
     return { iniciado: false, motivo: "erro" };

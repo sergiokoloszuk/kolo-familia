@@ -126,19 +126,61 @@ describe("o caminho normal ficou intacto", () => {
   });
 });
 
-describe("o TypeScript conhece o novo motivo", () => {
+describe("o runtime atual não resgata mais o direito legado", () => {
   const TS = readFileSync(join(process.cwd(), "src/lib/trial/iniciar.ts"), "utf8");
 
-  it("`legado_iniciado` está no tipo", () => {
-    expect(TS).toMatch(/\|\s*"legado_iniciado"/);
+  it("não chama mais a RPC de concessão", () => {
+    expect(TS).not.toMatch(/\.rpc\(\s*["']iniciar_trial_se_apto["']/);
   });
 
-  it("MORDE: conta como trial INICIADO, não como recusa", () => {
-    expect(TS).toMatch(/iniciado: motivo === "iniciado" \|\| motivo === "legado_iniciado"/);
+  it("sempre devolve iniciado falso", () => {
+    expect(TS).toContain("return { iniciado: false, motivo }");
+  });
+});
+
+describe("0104 encerra todas as concessões futuras sem cortar direitos iniciados", () => {
+  const NOVA = readFileSync(
+    join(process.cwd(), "../../supabase/migrations/0104_encerrar_novos_trials.sql"),
+    "utf8",
+  ).replace(/--[^\n]*/g, "");
+
+  it("remove o default legado da coluna de status", () => {
+    expect(NOVA).toMatch(/alter column status drop default/);
   });
 
-  it("MORDE: não vira alerta de motivo inesperado", () => {
-    const i = TS.indexOf("RECUSAS_LEGITIMAS.has(motivo)");
-    expect(TS.slice(i, i + 220)).toContain('motivo !== "legado_iniciado"');
+  it("consome direitos legados ainda não resgatados", () => {
+    expect(NOVA).toMatch(/update public\.trial_legado_elegivel[\s\S]+where redeemed_at is null/);
+  });
+
+  it("a RPC substituta não insere nem atualiza assinatura", () => {
+    const i = NOVA.indexOf("create or replace function public.iniciar_trial_se_apto");
+    const fim = NOVA.indexOf("$$;", i);
+    const rpc = NOVA.slice(i, fim);
+    expect(rpc).not.toMatch(/insert into public\.subscription_accesses/);
+    expect(rpc).not.toMatch(/update public\.subscription_accesses/);
+    expect(rpc).toContain("return 'sem_trial_jornada_nova'");
+  });
+
+  it("o banco rejeita insert de trialing e extensão de Trial comum", () => {
+    expect(NOVA).toContain("NOVO_TRIAL_ENCERRADO_20261209");
+    expect(NOVA).toMatch(/if tg_op = 'INSERT' then[\s\S]+raise exception 'NOVO_TRIAL_ENCERRADO_20261209'/);
+    expect(NOVA).toMatch(/before insert or update of status, trial_ends_at/);
+  });
+
+  it("o gatilho deixa assinatura paga e cortesia passarem", () => {
+    expect(NOVA).toMatch(/if new\.status <> 'trialing' then\s+return new;/);
+  });
+
+  it("o gatilho deixa o Trial já em curso intacto", () => {
+    expect(NOVA).toMatch(/old\.status = 'trialing'[\s\S]+new\.trial_ends_at is not distinct from old\.trial_ends_at[\s\S]+return new;/);
+  });
+
+  it("a única exceção é o prazo BF individual já registrado", () => {
+    expect(NOVA).toMatch(/from public\.black_friday_2026_participacoes/);
+    expect(NOVA).toMatch(/v_bf_fim is not null and new\.trial_ends_at = v_bf_fim/);
+  });
+
+  it("não altera trial_ends_at de direitos já iniciados", () => {
+    expect(NOVA).not.toMatch(/where\s+status\s*=\s*'trialing'[\s\S]{0,200}trial_ends_at\s*=/);
   });
 });

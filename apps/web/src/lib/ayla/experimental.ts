@@ -214,12 +214,10 @@ export function experimentalParaTodas(): boolean {
  * disparada: convidar a responder e devolver silêncio é pior que não convidar.
  */
 export function posTrialAtivo(): boolean {
-  try {
-    const v = (process.env.AYLA_POS_TRIAL ?? "").trim().toLowerCase();
-    return v === "1" || v === "true";
-  } catch {
-    return false;
-  }
+  // Encerrado por decisão de produto em 09/12/2026: sem pagamento, a pessoa
+  // não conversa com a Ayla. A variável pode ainda existir no provedor durante
+  // a transição, mas não tem poder para reabrir o serviço.
+  return false;
 }
 
 /**

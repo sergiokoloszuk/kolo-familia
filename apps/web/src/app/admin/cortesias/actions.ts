@@ -67,7 +67,13 @@ export async function grantCortesia(input: z.infer<typeof grantSchema>): Promise
     } else {
       const { error } = await admin
         .from("subscription_accesses")
-        .insert({ family_account_id: fam.id, status: "trialing", cortesia: true, cortesia_ate: ate });
+        .insert({
+          family_account_id: fam.id,
+          status: "canceled",
+          trial_ends_at: null,
+          cortesia: true,
+          cortesia_ate: ate,
+        });
       if (error) return { ok: false, error: error.message };
     }
 

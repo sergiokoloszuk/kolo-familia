@@ -5,9 +5,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
  * VIRADA COMERCIAL — 27/11/2026.
  *
  * O que estes testes prendem:
- *   · sem data programada, NADA muda (a jornada de 7 dias, byte a byte);
- *   · com a virada valendo, família nova não ganha teste — e quem já tem
- *     linha (direito de legado da 0084) continua passando pela RPC;
+ *   · nenhum estado de configuração reabre a jornada de 7 dias;
+ *   · família nova não ganha teste e nenhuma família passa pela antiga RPC;
  *   · ninguém promete dias grátis a quem nunca teve teste: Ayla, /precos,
  *     /ajuda, número desconhecido;
  *   · quem já teve teste recebe exatamente o texto de sempre.
@@ -28,7 +27,6 @@ import {
   viradaAtivaEm,
 } from "./virada-comercial";
 import {
-  FATOS_COMERCIAIS,
   FATOS_COMERCIAIS_SEM_TRIAL,
   fatosComerciaisParaFamilia,
 } from "./fatos-comerciais";
@@ -112,22 +110,22 @@ describe("a data da virada", () => {
     expect(paraCampoDeBrasilia(null)).toBe("");
   });
 
-  it("lê do banco e falha fechada para a jornada antiga", async () => {
+  it("lê a data histórica, mas a regra permanente falha fechada sem Trial", async () => {
     expect(await lerVirada(banco({ virada: ONTEM }).cliente)).toEqual({ programadaPara: ONTEM, ativa: true });
     expect(await lerVirada(banco({ virada: AMANHA }).cliente)).toEqual({ programadaPara: AMANHA, ativa: false });
     expect(await lerVirada(banco({ virada: "lixo" }).cliente)).toEqual({ programadaPara: null, ativa: false });
-    expect(await jornadaSemTrial(banco().cliente)).toBe(false);
+    expect(await jornadaSemTrial(banco().cliente)).toBe(true);
     const quebrado = { from: () => { throw new Error("sem tabela"); } } as unknown as SupabaseClient;
-    expect(await jornadaSemTrial(quebrado)).toBe(false);
+    expect(await jornadaSemTrial(quebrado)).toBe(true);
   });
 });
 
-describe("o teste deixa de nascer — e só para família nova", () => {
-  it("sem virada: chama a RPC como sempre (caso legítimo intacto)", async () => {
+describe("o teste deixa de nascer em qualquer configuração", () => {
+  it("sem configuração: NÃO chama a RPC e não concede", async () => {
     const { cliente, rpcs } = banco();
     const r = await iniciarTrial(cliente, FAMILIA);
-    expect(rpcs).toEqual(["iniciar_trial_se_apto"]);
-    expect(r).toEqual({ iniciado: true, motivo: "iniciado" });
+    expect(rpcs).toEqual([]);
+    expect(r).toEqual({ iniciado: false, motivo: "sem_trial_jornada_nova" });
   });
 
   it("virada valendo, família sem linha: NÃO chama a RPC e não concede", async () => {
@@ -137,10 +135,11 @@ describe("o teste deixa de nascer — e só para família nova", () => {
     expect(r).toEqual({ iniciado: false, motivo: "sem_trial_jornada_nova" });
   });
 
-  it("virada valendo, família com linha: a RPC decide (direito de legado preservado)", async () => {
+  it("família com direito já registrado é preservada, sem RPC nem novo prazo", async () => {
     const { cliente, rpcs } = banco({ virada: ONTEM, acesso: { status: "trialing", trial_ends_at: ONTEM } });
-    await iniciarTrial(cliente, FAMILIA);
-    expect(rpcs).toEqual(["iniciar_trial_se_apto"]);
+    const r = await iniciarTrial(cliente, FAMILIA);
+    expect(rpcs).toEqual([]);
+    expect(r).toEqual({ iniciado: false, motivo: "ja_existia" });
   });
 
   it("virada valendo e leitura falha: na dúvida, não concede", async () => {
@@ -152,8 +151,8 @@ describe("o teste deixa de nascer — e só para família nova", () => {
 });
 
 describe("a Ayla não promete dias grátis depois da virada", () => {
-  it("sem virada, o fato é o de sempre", async () => {
-    expect(await fatosComerciaisParaFamilia(banco().cliente, FAMILIA)).toBe(FATOS_COMERCIAIS);
+  it("sem configuração, também não promete teste", async () => {
+    expect(await fatosComerciaisParaFamilia(banco().cliente, FAMILIA)).toBe(FATOS_COMERCIAIS_SEM_TRIAL);
   });
 
   it("com virada, o fato diz que não há teste — sem número de dias", async () => {
@@ -216,8 +215,8 @@ describe("quem nunca teve teste — e quem teve", () => {
     expect(nuncaTeveTeste({ status: "active" })).toBe(false);
   });
 
-  it("familiaSemTesteAnterior só diz sim com a virada valendo", async () => {
-    expect(await familiaSemTesteAnterior(banco().cliente, FAMILIA)).toBe(false);
+  it("familiaSemTesteAnterior independe da configuração antiga", async () => {
+    expect(await familiaSemTesteAnterior(banco().cliente, FAMILIA)).toBe(true);
     expect(await familiaSemTesteAnterior(banco({ virada: ONTEM }).cliente, FAMILIA)).toBe(true);
     expect(
       await familiaSemTesteAnterior(

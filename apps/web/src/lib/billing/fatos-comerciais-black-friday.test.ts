@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FATOS_COMERCIAIS, fatosComerciaisParaFamilia } from "./fatos-comerciais";
+import { FATOS_COMERCIAIS_SEM_TRIAL, fatosComerciaisParaFamilia } from "./fatos-comerciais";
 
 function banco(resultado: { data: unknown; error: unknown }) {
   const builder = {
@@ -11,10 +11,10 @@ function banco(resultado: { data: unknown; error: unknown }) {
 }
 
 describe("fato comercial individual da Black Friday", () => {
-  it("mantém 7 dias como regra normal quando não há prova individual", async () => {
+  it("sem prova individual, não promete nenhum Trial", async () => {
     const texto = await fatosComerciaisParaFamilia(banco({ data: null, error: null }), "familia");
-    expect(texto).toBe(FATOS_COMERCIAIS);
-    expect(texto).toMatch(/7 dias/);
+    expect(texto).toBe(FATOS_COMERCIAIS_SEM_TRIAL);
+    expect(texto).not.toMatch(/7 dias/);
   });
 
   it("informa 15 dias e R$ 39,90 apenas para uma participação registrada", async () => {
@@ -29,6 +29,6 @@ describe("fato comercial individual da Black Friday", () => {
 
   it("erro de banco não inventa campanha", async () => {
     await expect(fatosComerciaisParaFamilia(banco({ data: null, error: { message: "sem tabela" } }), "familia"))
-      .resolves.toBe(FATOS_COMERCIAIS);
+      .resolves.toBe(FATOS_COMERCIAIS_SEM_TRIAL);
   });
 });

@@ -5938,10 +5938,22 @@ STATUS: **CANCELADA POR DECISÃO DE PRODUTO — AGUARDA PROVA EM PRODUÇÃO** ·
   pós-Trial e produziram conversa aberta. A mesma auditoria encontrou
   `boas_vindas` fora de `REQUER_ACESSO` e o aviso administrativo fixo "Novo no
   teste de 7 dias" mesmo quando nenhum Trial era criado.
-- **CORREÇÃO IMPLEMENTADA, AINDA SEM BAIXA:** o inbound sem acesso não chama IA;
+- **BLOCO 1 PUBLICADO (`0d486993`):** o inbound sem acesso não chama IA;
   `boas_vindas` exige acesso; o aviso passa a dizer "Novo cadastro concluído".
-  Teste local: 58/58 verdes e typecheck verde. Falta SHA publicado + health +
-  prova operacional em produção para concluir.
+  Health de produção serviu esse SHA. Teste local: 58/58 verdes e typecheck
+  verde.
+- **BLOCO 2 IMPLEMENTADO LOCALMENTE EM 09/12, AINDA SEM PROVA DE PRODUÇÃO:**
+  nenhum onboarding chama mais a RPC de concessão; ausência/erro da configuração
+  comercial não reabre Trial; cortesia nova nasce `canceled` + `cortesia=true`;
+  `trialing` genérico do Stripe é evidência neutra; checkout
+  `no_payment_required` fora da BF não ativa; a flag pós-Trial fica desligada;
+  e a migração `0104_encerrar_novos_trials.sql` remove o default, consome os 96
+  direitos legados ainda não resgatados, substitui a RPC e instala trigger que
+  recusa novo/estendido Trial (preservando somente prazo BF individual já
+  registrado). Testes locais direcionados: 207/207 verdes; suíte completa:
+  5.152 aprovados, sete ignorados e uma falha preexistente da PEND-267;
+  typecheck e `git diff --check` verdes. Ainda falta publicar, aplicar 0104 com backup e
+  executar a prova operacional/banco solicitada pela responsável.
 
 - **MEDIDO em 18/08:** **80 famílias elegíveis** (teste vencido, sem
   assinatura, com WhatsApp utilizável). As duas contas de QA (`5874a49e` e
@@ -12914,6 +12926,13 @@ STATUS: **PENDENTE — REGRESSÃO GLOBAL MORDE; CORREÇÃO BLOQUEADA PELO ESCOPO
   ignorados e uma falha, exatamente no oráculo que proíbe decisão nova somente
   no Legacy. Os 87 testes dirigidos da v5, TypeScript, lint focal e build
   Next/Webpack passaram.
+- **Reprova atual em 09/12/2026:** no SHA de produção `0d486993`,
+  `responder.ts` importa `@/lib/conducao/contrato-orientacao`, enquanto
+  `experimental.ts` não importa esse contrato. A suíte desta frente repetiu a
+  mesma falha, com 5.152 testes aprovados, sete ignorados e uma falha. O diff da
+  frente altera em `experimental.ts` somente a função que desliga o pós-Trial;
+  não toca imports nem o contrato. A divergência segue, portanto, confirmada e
+  não foi causada pela blindagem de acesso.
 - **Por que não foi corrigido agora:** Produto determinou que a Ayla do
   WhatsApp só muda depois do aceite da v5 em Temas e Demo. Ligar o contrato no
   caminho Oficial nesta missão ampliaria o alcance sem autorização; colocar o

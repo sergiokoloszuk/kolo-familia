@@ -32,7 +32,7 @@ export function mapStripeStatus(s: Stripe.Subscription.Status): string {
  * significa?". Ela não responde "este evento tem autoridade para decidir?" —
  * e era essa a pergunta que faltava.
  *
- *   paga     o Stripe afirma que há direito de uso (active/trialing)
+ *   paga     o Stripe afirma que houve pagamento (active)
  *   neutra   checkout EM CURSO: `incomplete` não afirma nada sobre direito.
  *            Status desconhecido também não decide — antes caía em past_due
  *            por `default`, ou seja, um status novo do Stripe tirava acesso.
@@ -50,8 +50,13 @@ export type ForcaEvidencia = "paga" | "neutra" | "negativa";
 export function forcaDaEvidencia(s: Stripe.Subscription.Status): ForcaEvidencia {
   switch (s) {
     case "active":
-    case "trialing":
       return "paga";
+    case "trialing":
+      // Trial não é pagamento. A única exceção histórica (Black Friday 2026)
+      // é concedida no checkout registrado da campanha, não por um evento
+      // genérico de ciclo de vida. Tratar como neutro preserva um direito já
+      // gravado, mas nunca cria acesso novo.
+      return "neutra";
     case "incomplete":
       return "neutra";
     case "past_due":

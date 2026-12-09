@@ -70,13 +70,13 @@ describe("1. A flag — default seguro", () => {
     expect(posTrialAtivo()).toBe(false);
   });
 
-  it("só `1` e `true` ligam — erro de digitação nunca liga", () => {
+  it("nem a variável antiga consegue reabrir conversa sem pagamento", () => {
     for (const v of ["", " ", "0", "sim", "yes", "on", "TRUE ", "falso"]) {
       process.env.AYLA_POS_TRIAL = v;
-      expect(posTrialAtivo()).toBe(v.trim().toLowerCase() === "true");
+      expect(posTrialAtivo()).toBe(false);
     }
     process.env.AYLA_POS_TRIAL = "1";
-    expect(posTrialAtivo()).toBe(true);
+    expect(posTrialAtivo()).toBe(false);
     delete process.env.AYLA_POS_TRIAL;
   });
 });

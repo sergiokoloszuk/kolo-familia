@@ -631,6 +631,23 @@ describe("jornada sem teste: quem paga sem nunca ter tido linha ganha acesso", (
     expect(acessoLiberado()).toBe(false);
   });
 
+  it("no_payment_required fora da Black Friday não ativa nem cria Trial", async () => {
+    banco = criarBanco([]);
+    registrarNoStripe("trialing", FAMILIA, Math.floor((AGORA + 10 * DIA) / 1000));
+
+    const r = await entregar(eventoCheckout({ paymentStatus: "no_payment_required" }));
+
+    expect(r.status).toBe(200);
+    expect(banco.linha(FAMILIA)).toMatchObject({
+      status: "canceled",
+      stripe_customer_id: CLIENTE,
+      stripe_subscription_id: ASSINATURA,
+    });
+    expect(banco.linha(FAMILIA)?.trial_ends_at).toBeUndefined();
+    expect(acessoLiberado()).toBe(false);
+    expect(banco.tabelas.user_events.some((e) => e.evento === "acesso_liberado")).toBe(false);
+  });
+
   it("fatura paga para família sem linha libera o acesso", async () => {
     banco = criarBanco([]);
     registrarNoStripe("active");

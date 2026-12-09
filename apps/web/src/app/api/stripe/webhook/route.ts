@@ -168,8 +168,9 @@ async function onCheckoutSessionCompleted(
   // Sessão concluída SEM pagamento (fluxo assíncrono ainda pendente) não
   // concede acesso — quem concede é o `async_payment_succeeded` ou o
   // `invoice.payment_succeeded` que vêm depois. Grava só o vínculo.
-  const pago =
-    session.payment_status === "paid" || session.payment_status === "no_payment_required";
+  // `no_payment_required` NÃO é dinheiro: é o status normal de checkout com
+  // Trial. Só a campanha BF registrada abaixo pode transformar isso em acesso.
+  const pago = session.payment_status === "paid";
   const emTrialPromocional = blackFriday && subscription?.status === "trialing";
 
   const patch: Record<string, unknown> = {

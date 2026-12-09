@@ -87,10 +87,13 @@ export async function lerVirada(
 
 /** Atalho para quem só precisa saber se a jornada nova vale agora. */
 export async function jornadaSemTrial(
-  supabase: SupabaseClient,
-  agora: Date | number = Date.now(),
+  _supabase: SupabaseClient,
+  _agora: Date | number = Date.now(),
 ): Promise<boolean> {
-  return (await lerVirada(supabase, agora)).ativa;
+  // Decisão permanente desde 09/12/2026. Antes, ausência/erro da configuração
+  // reabria silenciosamente a jornada de sete dias. Agora a falha segura é a
+  // jornada SEM Trial; a configuração fica apenas como memória administrativa.
+  return true;
 }
 
 /**
