@@ -323,6 +323,14 @@ export async function enviarRelatorioOperacional(params: {
 
   const snapshot = await coletarSnapshotRelatorioOperacional(params.admin, agora);
   const texto = formatarRelatorioOperacional({ snapshot, agora, zapiConectada: params.zapiConectada, teste: params.teste });
+  if (!params.zapiConectada) {
+    const { error } = await params.admin.from("eventos_app").update({
+      kind: "relatorio_operacional_falhou", severity: "error",
+      message: "R10 não enviado: Z-API desconectada",
+      payload: { periodo, teste: Boolean(params.teste), erro: "zapi_desconectada" },
+    }).eq("id", id).select("id");
+    return { ok: false, aceitoPeloProvedor: false, observabilidade: !error };
+  }
   let retorno: { messageId: string | null };
   try {
     retorno = await params.enviar({ phoneE164: params.telefone, texto });

@@ -86,4 +86,23 @@ describe("monitor operacional R08", () => {
     expect(await executarMonitorOitoHoras(params)).toMatchObject({ ok: true, pulado: true });
     expect(tentativas).toBe(1);
   });
+
+  it("não chama send-text quando a própria Z-API informa desconexão", async () => {
+    const banco = new BancoMemoria();
+    let envios = 0;
+    const deps = dependencias(async () => {
+      envios++;
+      return { messageId: "não-deveria-existir" };
+    });
+    deps.verificarStatus = async () => ({ connected: false });
+    const resultado = await executarMonitorOitoHoras({
+      admin: banco.cliente() as unknown as SupabaseClient,
+      telefone: "+5511999999999",
+      agora: AGORA,
+      dependencias: deps,
+    });
+    expect(resultado).toMatchObject({ ok: false, connected: false, enviada: false, aceitoPeloProvedor: false });
+    expect(envios).toBe(0);
+    expect(banco.linhas("eventos_app")[0]).toMatchObject({ kind: "monitor_8h_falhou" });
+  });
 });

@@ -2,6 +2,7 @@ import { requireAdmin } from "@/lib/auth/require-admin";
 import { createServiceRoleClient } from "@/lib/supabase/server";
 import { verificarStatusZapi } from "@/lib/ayla/whatsappSender";
 import { enviarTesteMonitorOitoHoras, enviarTesteRelatorioOperacional } from "./actions";
+import { destinoOperacionalValido } from "@/lib/admin/destino-operacional";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +23,7 @@ export default async function RelatorioOperacionalPage({
       .order("created_at", { ascending: false })
       .limit(20),
   ]);
-  const destinoConfigurado = Boolean(process.env.ADMIN_MONITOR_WHATSAPP);
+  const destinoConfigurado = destinoOperacionalValido(process.env.ADMIN_MONITOR_WHATSAPP);
   const ultimo = (prefixo: string) => eventos.data?.find((evento) => String(evento.kind).startsWith(prefixo));
   const ultimoR08 = ultimo("monitor_8h_");
   const ultimoR10 = ultimo("relatorio_operacional_");
@@ -38,6 +39,8 @@ export default async function RelatorioOperacionalPage({
             ? "O teste das 10h já foi reservado neste minuto."
             : resultado === "config"
               ? "O WhatsApp operacional não está configurado."
+              : resultado === "destino-invalido"
+                ? "O WhatsApp operacional está em formato inválido."
               : resultado
                 ? "O teste das 10h falhou; consulte o estado abaixo."
                 : null;
@@ -55,7 +58,7 @@ export default async function RelatorioOperacionalPage({
         <div className="rounded-2xl border bg-white p-4">
           <p className="text-sm font-semibold">Configuração</p>
           <p className="mt-1 text-sm">Destino: {destinoConfigurado ? "configurado" : "ausente"}</p>
-          <p className="text-sm">Z-API: {zapi.connected ? "conectada" : "desconectada"}</p>
+          <p className="text-sm">Z-API: {zapi.connected ? "conectada" : `desconectada (${zapi.code})`}</p>
         </div>
         <div className="rounded-2xl border bg-white p-4">
           <p className="text-sm font-semibold">Últimos eventos registrados</p>

@@ -188,16 +188,39 @@ export async function enviarDocumento(params: {
  * Checa se o Z-API está CONECTADO (monitor de saúde). Retorna connected=false
  * em qualquer falha (HTTP, sessão caída) — nunca lança.
  */
-export async function verificarStatusZapi(): Promise<{ connected: boolean; raw: unknown }> {
+export type ZapiStatus = {
+  connected: boolean;
+  smartphoneConnected: boolean | null;
+  code: "ok" | "config_missing" | "provider_error" | "session_disconnected" | "smartphone_offline" | `http_${number}`;
+  raw: unknown;
+};
+
+export async function verificarStatusZapi(): Promise<ZapiStatus> {
   try {
     const { instanceId, token, clientToken } = getZapiConfig();
     const url = `${ZAPI_BASE}/instances/${instanceId}/token/${token}/status`;
     const res = await fetch(url, { headers: { "Client-Token": clientToken } });
-    if (!res.ok) return { connected: false, raw: `HTTP ${res.status}` };
-    const json = (await res.json()) as { connected?: boolean; error?: unknown };
-    return { connected: json.connected === true, raw: json };
+    if (!res.ok) {
+      return { connected: false, smartphoneConnected: null, code: `http_${res.status}`, raw: `HTTP ${res.status}` };
+    }
+    const json = (await res.json()) as { connected?: boolean; smartphoneConnected?: boolean; error?: unknown };
+    const smartphoneConnected = typeof json.smartphoneConnected === "boolean" ? json.smartphoneConnected : null;
+    const sessaoConectada = json.connected === true;
+    const connected = sessaoConectada && smartphoneConnected !== false;
+    const code = connected
+      ? "ok"
+      : sessaoConectada && smartphoneConnected === false
+        ? "smartphone_offline"
+        : "session_disconnected";
+    return { connected, smartphoneConnected, code, raw: json };
   } catch (e) {
-    return { connected: false, raw: e instanceof Error ? e.message : "erro" };
+    const configMissing = e instanceof Error && /devem estar configurados/.test(e.message);
+    return {
+      connected: false,
+      smartphoneConnected: null,
+      code: configMissing ? "config_missing" : "provider_error",
+      raw: e instanceof Error ? e.message : "erro",
+    };
   }
 }
 

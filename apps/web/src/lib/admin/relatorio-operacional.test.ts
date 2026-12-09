@@ -103,6 +103,24 @@ describe("relatório operacional R10", () => {
     expect(tentativas).toBe(2);
   });
 
+  it("não registra aceite nem chama send-text quando a Z-API está desconectada", async () => {
+    const banco = new BancoMemoria();
+    let envios = 0;
+    const resultado = await enviarRelatorioOperacional({
+      admin: banco.cliente() as unknown as SupabaseClient,
+      enviar: async () => {
+        envios++;
+        return { messageId: "não-deveria-existir" };
+      },
+      telefone: "+5511999999999",
+      zapiConectada: false,
+      agora: AGORA,
+    });
+    expect(resultado).toMatchObject({ ok: false, aceitoPeloProvedor: false });
+    expect(envios).toBe(0);
+    expect(banco.linhas("eventos_app")[0]).toMatchObject({ kind: "relatorio_operacional_falhou" });
+  });
+
   it("a coleta ignora conteúdo identificável e devolve somente números", async () => {
     const banco = new BancoMemoria();
     banco.semear("family_accounts", [{ id: "fam-externa", user_id: "u", utm_source: null, utm_campaign: null }]);

@@ -6,11 +6,16 @@ import { createServiceRoleClient } from "@/lib/supabase/server";
 import { enviarRelatorioOperacional } from "@/lib/admin/relatorio-operacional";
 import { enviarTexto, verificarStatusZapi } from "@/lib/ayla/whatsappSender";
 import { executarMonitorOitoHoras } from "@/lib/admin/monitor-oito-horas";
+import { normalizarDestinoOperacional } from "@/lib/admin/destino-operacional";
 
 function destinoOperacionalOuRedireciona(): string {
   const telefone = process.env.ADMIN_MONITOR_WHATSAPP;
   if (!telefone) redirect("/admin/relatorio-operacional?resultado=config");
-  return telefone;
+  try {
+    return normalizarDestinoOperacional(telefone);
+  } catch {
+    redirect("/admin/relatorio-operacional?resultado=destino-invalido");
+  }
 }
 
 export async function enviarTesteMonitorOitoHoras(): Promise<void> {

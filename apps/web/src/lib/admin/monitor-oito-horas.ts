@@ -153,6 +153,16 @@ export async function executarMonitorOitoHoras(params: {
     : `⚠️ ATENÇÃO: o Z-API parece DESCONECTADO — a Ayla pode não estar respondendo. Confira o painel do Z-API. (${quando})`;
   const texto = prefixo + statusLinha + resumoLinha + planosLinha;
 
+  if (!status.connected) {
+    const { error } = await params.admin.from("eventos_app").update({
+      kind: "monitor_8h_falhou",
+      severity: "error",
+      message: "R08 não enviado: Z-API desconectada",
+      payload: { periodo, teste: Boolean(params.teste), erro: "zapi_desconectada" },
+    }).eq("id", id).select("id");
+    return { ok: false, connected: false, enviada: false, aceitoPeloProvedor: false, observabilidade: !error };
+  }
+
   let retorno: { messageId: string | null };
   try {
     retorno = await deps.enviar({ phoneE164: params.telefone, texto });

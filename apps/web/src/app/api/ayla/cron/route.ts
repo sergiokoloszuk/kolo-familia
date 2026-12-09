@@ -23,6 +23,7 @@ import {
 import { detectAndPersist } from "@/lib/ayla/insightEngine";
 import { runRegrasParaFamilia } from "@/lib/regras/engine";
 import { enviarTexto, verificarStatusZapi } from "@/lib/ayla/whatsappSender";
+import { normalizarDestinoOperacional } from "@/lib/admin/destino-operacional";
 import {
   reconciliarDivergencias,
   alertaOperacionalRecente,
@@ -204,12 +205,18 @@ async function runFiscal(supabase: AdminClient, origin: string) {
  * Destino obrigatório e único em ADMIN_MONITOR_WHATSAPP.
  */
 async function runHealthcheck(supabase: AdminClient) {
-  const numero = process.env.ADMIN_MONITOR_WHATSAPP;
-  if (!numero) {
+  const numeroConfigurado = process.env.ADMIN_MONITOR_WHATSAPP;
+  if (!numeroConfigurado) {
     return NextResponse.json(
       { ok: false, error: "ADMIN_MONITOR_WHATSAPP não configurado" },
       { status: 503 },
     );
+  }
+  let numero: string;
+  try {
+    numero = normalizarDestinoOperacional(numeroConfigurado);
+  } catch {
+    return NextResponse.json({ ok: false, error: "ADMIN_MONITOR_WHATSAPP inválido" }, { status: 503 });
   }
   const resultado = await executarMonitorOitoHoras({ admin: supabase, telefone: numero });
   return NextResponse.json(resultado, { status: resultado.ok && (resultado.enviada || resultado.pulado) ? 200 : 503 });
@@ -217,12 +224,18 @@ async function runHealthcheck(supabase: AdminClient) {
 
 /** Relatório agregado das 10h BRT. Não inclui identificadores nem falas. */
 async function runRelatorioOperacional(supabase: AdminClient) {
-  const numero = process.env.ADMIN_MONITOR_WHATSAPP;
-  if (!numero) {
+  const numeroConfigurado = process.env.ADMIN_MONITOR_WHATSAPP;
+  if (!numeroConfigurado) {
     return NextResponse.json(
       { ok: false, error: "ADMIN_MONITOR_WHATSAPP não configurado" },
       { status: 503 },
     );
+  }
+  let numero: string;
+  try {
+    numero = normalizarDestinoOperacional(numeroConfigurado);
+  } catch {
+    return NextResponse.json({ ok: false, error: "ADMIN_MONITOR_WHATSAPP inválido" }, { status: 503 });
   }
   const st = await verificarStatusZapi();
   const resultado = await enviarRelatorioOperacional({
