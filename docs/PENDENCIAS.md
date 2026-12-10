@@ -11977,8 +11977,10 @@ Prova local: 222 testes focais aprovaram medicação, fronteira clínica, aspas,
 resumo, formato e teto do Core; TypeScript, lint focal, `git diff --check` e o
 build Next/Webpack completo com 116 páginas passaram. A regressão global teve
 5.170 aprovações, sete testes ignorados e somente a falha anterior da PEND-267.
-Quatro arquivos de proteção da 0104 e do bloqueio de Trial aprovaram 97 testes;
-o diff não toca a migração nem os módulos de Trial. Não houve OTP, WhatsApp,
+Quatro arquivos ligados à 0104 e ao estado atual de Trial aprovaram 97 testes;
+o diff não toca a migração nem os módulos de Trial e, portanto, não desfaz essa
+frente. Isto **não** prova que o bloqueio de Trial esteja integralmente correto:
+há uma correção separada em andamento em outro chat. Não houve OTP, WhatsApp,
 e-mail, cobrança ou uso de conta de família real nesta validação.
 
 **09/12/2026 — sete regressões pré-deploy reparadas e publicadas em produção
