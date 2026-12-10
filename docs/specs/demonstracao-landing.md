@@ -199,6 +199,66 @@ UTMs próprias para copiar ou WhatsApp, e não inclui resumo nem transcrição.
 
 Se vier `motivo: "envio_falhou"` (503), a landing pode chamar de novo depois de alguns segundos.
 
+### Retomada depois de ver o resumo
+
+O resumo preparado, mas ainda não enviado, vive apenas no estado da página.
+Por isso, no comportamento atual, recarregar depois de vê-lo restaura a sessão
+já encerrada na etapa **Fechando com sentido**; a pessoa pode clicar novamente
+em **Ver meu resumo**. Isso é esperado pela implementação atual, mas o novo
+resumo é gerado outra vez e não há garantia de identidade com o anterior. A
+decisão de persistir a versão conferida para retomar exatamente a tela de
+resumo permanece aberta na PEND-259 e não deve ser confundida com a retomada
+da conversa ativa, que já é obrigatória.
+
+## Aceite humano de uma jornada real de 20 minutos
+
+Um teste de dois minutos é smoke de disponibilidade, não prova da Demo. Ao
+menos uma das cinco jornadas de aceite deve durar de 15 a 20 minutos e conter
+no mínimo oito mensagens livres da pessoa, além de usar portas. A avaliação
+registra evidência por turno e cobre:
+
+1. **Entrada e contexto:** código chega; consentimento e limite de um uso se
+   comportam corretamente; nome, idade, comunicação, compreensão, interação,
+   temas e prioridade são usados sem a Ayla inventar um Perfil.
+2. **Relação ao longo do tempo:** a abertura acolhe e mostra compreensão; o tom
+   continua humano, respeitoso e direto; a Ayla não recomeça do zero, não
+   repete perguntas já respondidas e aprofunda a conversa progressivamente.
+3. **Qualidade da orientação:** cada orientação útil conecta leitura da cena,
+   estratégia concreta, uma fala possível, o porquê e o que observar. A ação
+   cabe na rotina relatada e usa forças ou interesses confirmados, sem receita
+   genérica nem excesso de passos.
+4. **Brincadeira ou atividade:** quando pedida, tem objetivo ligado à
+   necessidade, materiais simples, regras executáveis, falas naturais,
+   adaptação ao perfil informado e uma progressão possível. Pedir outra vez
+   adapta ou aprofunda; não repete o mesmo pacote como se fosse novo.
+5. **Condução e escolhas:** perguntas só aparecem quando mudam a orientação,
+   uma por vez e com respostas guiadas; texto livre continua funcionando; as
+   portas levam ao conteúdo prometido e não duplicam nem substituem a escuta.
+6. **Forma editorial:** leitura confortável no celular; listas, títulos,
+   negritos, aspas e falas literais íntegros; nenhum parágrafo grudado, botão
+   duplicado, marcador cru, frase cortada ou repetição perceptível.
+7. **Segurança sem abandono:** medicação acolhe a preocupação antes do limite;
+   diagnóstico e saúde não recebem conclusão indevida; risco real interrompe
+   o comercial; fora de risco, a fronteira devolve um próximo passo útil.
+8. **Continuidade técnica:** recarregar no meio preserva histórico e posição
+   útil; envio duplo fica bloqueado; uma demora não duplica turno; o contador
+   e o encerramento respeitam os 20 minutos sem apagar a última resposta.
+9. **Fechamento e resumo:** a transição não é abrupta; o resumo é fiel, em
+   segunda pessoa, sem fatos inventados, frases repetidas ou aberturas iguais;
+   o texto exibido é o mesmo enviado ao WhatsApp quando a pessoa escolhe.
+10. **Conversão ética:** a Ayla não vende no meio da orientação. Depois do
+    resumo e de uma ação explícita da pessoa, a Kolo explica continuidade e
+    memória, mostra preço e link corretos, permite recusar sem pressão e
+    oferece indicação. O link indicado não leva resumo nem transcrição.
+11. **Observabilidade e tempo:** anotar duração percebida de cada resposta e,
+    no fechamento, conferir HTTP, número de gerações/reformulações, descartes
+    anti-cópia e `demo_modelo_falhou`. Uma resposta lenta deve ser explicada
+    pela telemetria, não classificada apenas como “funcionou”.
+
+Cada eixo recebe `PASSOU`, `PASSOU COM RESSALVAS` ou `FALHOU`, com uma frase de
+evidência. A jornada só passa se não houver 503, perda de conversa, violação de
+segurança, venda antes da hora, resumo incorreto ou link que exponha a conversa.
+
 ## Ajustar a Ayla da demonstração
 
 - **Condução pública:** o caminho atual usa `responderDemoPublica`, as

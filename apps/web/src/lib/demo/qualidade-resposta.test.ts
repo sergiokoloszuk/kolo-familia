@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  garantirAcolhimentoMedicacaoDemo,
   normalizarMarcacaoDemo,
   problemasQualidadeRespostaDemo,
   problemasQualidadeResumoDemo,
@@ -50,6 +51,29 @@ describe("qualidade editorial da Demo", () => {
   it("não confunde dois blocos válidos de negrito com negrito atravessando parágrafo", () => {
     const resposta = `A transição parece pesar no instante de parar.\n\n**Um começo previsível**\n\n1. **Mostre o fim.** Diga o que termina e o que vem depois.\n\n2. **Dê uma fala curta.** “Mais uma vez e guardamos.”`;
     expect(auditar(resposta)).not.toContain("negrito_atravessa_paragrafo");
+  });
+
+  it("mantém uma fala entre aspas no mesmo parágrafo", () => {
+    const quebrada = `Diga: “Eu não vou comprar isso hoje.\n\nPode escolher: ficar perto de mim ou segurar o carrinho.”`;
+    expect(normalizarMarcacaoDemo(quebrada)).toBe(
+      "Diga: “Eu não vou comprar isso hoje. Pode escolher: ficar perto de mim ou segurar o carrinho.”",
+    );
+  });
+
+  it("acolhe antes do limite quando a Demo fala de medicação", () => {
+    const resposta = garantirAcolhimentoMedicacaoDemo({
+      relato: "O médico aumentou a dose e ele ficou agitado.",
+      resposta: "Não aumente a dose por conta própria. Fale com quem prescreveu.",
+    });
+    expect(resposta).toMatch(/^Entendo como é delicado/iu);
+    expect(resposta.indexOf("Entendo")).toBeLessThan(resposta.indexOf("Não aumente"));
+  });
+
+  it("não altera limite fora de tema de medicação", () => {
+    expect(garantirAcolhimentoMedicacaoDemo({
+      relato: "Ele não quer guardar o tablet.",
+      resposta: "Não aumente o tom de voz. Mostre o próximo passo.",
+    })).toBe("Não aumente o tom de voz. Mostre o próximo passo.");
   });
 
   it("continua rejeitando negrito que realmente atravessa a quebra de parágrafo", () => {
@@ -108,6 +132,17 @@ describe("qualidade editorial da Demo", () => {
     const resumo = normalizarResumoFinalDemo(`${frase} ${frase}\n\n- Testar o aviso antes da troca.`, "Eliane");
     expect(resumo.match(/A música escolhida por Sofia/gu)).toHaveLength(1);
     expect(resumo).toContain("Testar o aviso antes da troca.");
+  });
+
+  it("varia a abertura de tópicos consecutivos no resumo", () => {
+    const resumo = normalizarResumoFinalDemo(
+      "- Você trouxe que Bia demora a desacelerar.\n\n- Você trouxe que a música ajuda na transição.\n\n- Você trouxe que ela aceita melhor um aviso curto.\n\n- Ficou como caminho testar esse aviso.",
+      "Eliane",
+    );
+    expect(resumo).toContain("- Você trouxe que Bia demora a desacelerar.");
+    expect(resumo).toContain("- Também apareceu que a música ajuda na transição.");
+    expect(resumo).toContain("- Você também contou que ela aceita melhor um aviso curto.");
+    expect(resumo.match(/Você trouxe que/gu)).toHaveLength(1);
   });
 
   it("rejeita pergunta à pessoa fora da investigação, mas preserva fala literal", () => {
