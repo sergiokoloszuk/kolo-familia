@@ -43,6 +43,7 @@ import {
   problemasBrincadeiraDemo,
 } from "./brincadeira";
 import {
+  garantirAcolhimentoMedicacaoDemo,
   instrucaoReformularQualidadeDemo,
   normalizarMarcacaoDemo,
   problemasQualidadeRespostaDemo,
@@ -307,11 +308,15 @@ export async function responderDemoPublica(p: {
   }
   // Fronteira limita o conteúdo, mas não encerra a conversa. Só o detector de
   // urgência atual, antes do modelo, pode devolver o estado terminal.
-  const respostaFinal = usarRespostaSeguraDoPadrao
+  const respostaPublicavel = usarRespostaSeguraDoPadrao
     ? respostaSeguraPadraoAcompanhado()
     : fronteira
       ? fronteira.fronteira.piso({ nomeCuidador: p.nome, nomeMembro: null, canal: "web" })
       : arejarRespostaDemo(normalizarMarcacaoDemo(turno.resposta));
+  const respostaFinal = garantirAcolhimentoMedicacaoDemo({
+    relato: [...p.historico.filter((fala) => fala.papel === "pessoa").slice(-2).map((fala) => fala.texto), p.texto].join("\n"),
+    resposta: respostaPublicavel,
+  });
   const tipoTurno = usarRespostaSeguraDoPadrao
     ? "orientacao"
     : tipoConversacionalDemo(turno.tipoTurno, Boolean(fronteira));

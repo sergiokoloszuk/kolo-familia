@@ -8,5 +8,7 @@ describe("diretriz de medicação", () => {
     expect(bloco).toContain("COMEÇO OBRIGATÓRIO");
     expect(bloco).toMatch(/mostre que entendeu[\s\S]*antes de dizer o limite/iu);
     expect(bloco.indexOf("COMEÇO OBRIGATÓRIO")).toBeLessThan(bloco.indexOf("VOCÊ NÃO DECIDE"));
+    expect(FRONTEIRA_CLINICA).toContain("ACOLHIMENTO → LIMITE → DIREÇÃO → AJUDA EXECUTÁVEL");
+    expect(FRONTEIRA_CLINICA).not.toContain("Sempre nesta ordem, e as três partes");
   });
 });

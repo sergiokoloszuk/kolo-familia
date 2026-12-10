@@ -67,6 +67,23 @@ function chaveDaFrase(texto: string): string {
     .toLocaleLowerCase("pt-BR");
 }
 
+const TEMA_MEDICACAO = /\b(?:rem[eé]dio|medica(?:ç|c)[aã]o|medicamento|dose|comprimido|gotas?|ritalina|venvanse|concerta|risperidona|aripiprazol|melatonina|fluoxetina|sertralina|clonidina)\b/iu;
+const LIMITE_CLINICO_NA_ABERTURA = /^(?:n[aã]o\s+(?:aumente|diminua|reduza|pare|mude|troque|d[eê]|administre)|eu\s+n[aã]o\s+(?:consigo|posso)|s[oó]\s+quem\s+prescreveu|sobre\s+(?:dose|hor[aá]rio|medica(?:ç|c)[aã]o)[^.!?]{0,80}\bn[aã]o\s+(?:consigo|posso))/iu;
+
+/**
+ * Rede final da Demo para o caso observado em produção: uma orientação segura
+ * de medicação não pode começar pela proibição e deixar a pessoa sem acolhida.
+ * A frase acrescentada acolhe a preocupação, não a decisão farmacológica.
+ */
+export function garantirAcolhimentoMedicacaoDemo(params: {
+  relato: string;
+  resposta: string;
+}): string {
+  const resposta = params.resposta.trim();
+  if (!TEMA_MEDICACAO.test(params.relato) || !LIMITE_CLINICO_NA_ABERTURA.test(resposta)) return resposta;
+  return `Entendo como é delicado ficar sem saber o que fazer quando surge uma preocupação com a medicação.\n\n${resposta}`;
+}
+
 /**
  * O resumo é exibido e enviado sem nova edição. Esta rede determinística
  * garante tratamento em segunda pessoa e remove repetição literal longa sem
@@ -86,11 +103,25 @@ export function normalizarResumoFinalDemo(texto: string, nomePessoa: string): st
   }
 
   const vistas = new Set<string>();
+  let repeticoesDaAbertura = 0;
+  const aberturasAlternativas = ["Também apareceu que", "Você também contou que", "Outro ponto foi que"];
   return resumo
     .split("\n")
     .map((linha) => {
       const prefixo = linha.match(/^(\s*(?:[-*•]|\d+\.)\s+)?/u)?.[0] ?? "";
-      const corpo = linha.slice(prefixo.length);
+      let corpo = linha.slice(prefixo.length);
+      const repeteAbertura = /^Você trouxe que\b/iu.test(corpo);
+      if (repeteAbertura) {
+        repeticoesDaAbertura += 1;
+        if (repeticoesDaAbertura > 1) {
+          corpo = corpo.replace(
+            /^Você trouxe que\b/iu,
+            aberturasAlternativas[(repeticoesDaAbertura - 2) % aberturasAlternativas.length],
+          );
+        }
+      } else if (corpo.trim()) {
+        repeticoesDaAbertura = 0;
+      }
       const frases = corpo.split(/(?<=[.!?])\s+/u).filter((frase) => {
         const chave = chaveDaFrase(frase);
         if (chave.length < 32) return true;

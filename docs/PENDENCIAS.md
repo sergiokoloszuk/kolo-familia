@@ -11943,6 +11943,44 @@ funcionar com ou sem a tabela e não criou a elegibilidade ausente.
 Bloco: **F · Assinatura, cobrança e fiscal** · Prioridade: **P1**
 STATUS: **PARCIAL — ENTRADA SEGURA V2 ATIVA EM PRODUÇÃO; JORNADA HUMANA E DEMAIS BLOCOS PENDENTES** · Aberta em: 2026-11-27
 
+**10/12/2026 — segundo reteste humano, três desvios editoriais e régua real de
+20 minutos (CORRIGIDA NA BRANCH; AGUARDA DEPLOY):** cinco sessões em produção no SHA
+`e5692414`, entre
+10h17 e 10h30 BRT, tiveram 21 envios com HTTP 200, nenhum 503, pelo menos
+quatro trocas por cenário, listas e portas sem duplicação e retomada correta
+no meio da conversa. Na janela exata, `eventos_app` registrou **zero**
+`demo_anticopia_descartou` e **zero** `demo_modelo_falhou`. A telemetria de
+`api_calls` explica as duas demoras percebidas: o teste de supermercado teve
+uma reformulação editorial adicional; o de sono teve duas no mesmo turno,
+somando três gerações. Não foi indisponibilidade do modelo.
+
+Persistiram três defeitos: medicação abriu pelo limite sem acolhimento; uma
+fala entre aspas atravessou parágrafo; e dois tópicos consecutivos do resumo
+começaram com “Você trouxe que”. A causa da medicação incluía conflito no
+próprio Core: a seção específica exigia acolher antes, mas a seção geral ainda
+mandava começar por `LIMITE`. A correção da branch remove o conflito e acrescenta
+uma rede final restrita a tema de medicação. O normalizador passa a reunir uma
+fala delimitada por aspas curvas sem remover palavras; o resumo varia a segunda
+abertura de forma determinística e o prompt deixa de exigir a mesma fórmula.
+
+O recarregamento depois de ver o resumo voltar para **Fechando com sentido** é
+o comportamento atual: a sessão encerrada é persistida, mas o resumo ainda
+não enviado vive apenas no estado React. Clicar de novo gera outro resumo; a
+decisão de persistir e retomar a versão exata segue aberta nesta PEND e não foi
+misturada às três correções pedidas. A régua de aceite foi ampliada na spec:
+ao menos uma jornada de 15–20 minutos e oito mensagens livres, cobrindo tom,
+progressão, qualidade e adaptação da brincadeira, continuidade, segurança,
+resumo, envio, venda ética, link de assinatura, indicação e telemetria. Teste
+curto continua sendo somente smoke.
+
+Prova local: 222 testes focais aprovaram medicação, fronteira clínica, aspas,
+resumo, formato e teto do Core; TypeScript, lint focal, `git diff --check` e o
+build Next/Webpack completo com 116 páginas passaram. A regressão global teve
+5.170 aprovações, sete testes ignorados e somente a falha anterior da PEND-267.
+Quatro arquivos de proteção da 0104 e do bloqueio de Trial aprovaram 97 testes;
+o diff não toca a migração nem os módulos de Trial. Não houve OTP, WhatsApp,
+e-mail, cobrança ou uso de conta de família real nesta validação.
+
 **09/12/2026 — sete regressões pré-deploy reparadas e publicadas em produção
 (PASSOU COM RESSALVAS):** a lista numerada na mesma linha agora é
 separada pelo renderizador somente quando há pelo menos dois marcadores; as

@@ -180,6 +180,14 @@ export function normalizarMarcacaoV5(texto: string): string {
     // Resíduo literal do JSON/modelo não pode aparecer como os caracteres "\\n".
     .replace(/\\n/gu, "\n")
     .replace(/\*{4,}/gu, "")
+    // Uma fala literal é uma unidade: o modelo às vezes abre aspas curvas,
+    // insere um parágrafo entre duas frases da mesma fala e só então fecha.
+    // Preserva todas as palavras e remove somente a quebra editorial interna.
+    .replace(/“([^”]{1,800})”/gu, (trecho, conteudo: string) => {
+      if (!conteudo.includes("\n")) return trecho;
+      if (/\n\s*(?:[-*•]|\d+[.)]|#{1,6}\s|>)/u.test(conteudo)) return trecho;
+      return `“${conteudo.replace(/\s*\n+\s*/gu, " ").trim()}”`;
+    })
     // O caso observado abriu ** numa fala e fechou dois parágrafos depois.
     // Quando há um par delimitado e curto, preserva todas as palavras e traz a
     // fala para o único parágrafo que Markdown e WhatsApp conseguem renderizar.
