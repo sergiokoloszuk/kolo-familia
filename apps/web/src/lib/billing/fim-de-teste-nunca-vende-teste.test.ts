@@ -160,22 +160,19 @@ describe("4. /precos não vende o teste a quem já tem conta", () => {
     expect(cta.rotulo).not.toMatch(/assinar|assine|contratar/i);
   });
 
-  it("o visitante continua vendo a página pública, byte a byte", () => {
-    // ⚠️ O caso legítimo que não pode ser bloqueado (§12, caso I). Quase todo o
-    // tráfego de `/precos` é de quem ainda não é cliente, e para essa pessoa a
-    // oferta do teste está CERTA. Suprimir demais aqui custaria aquisição.
+  it("o visitante cria a conta para assinar, sem receber Trial", () => {
     const cta = ctaDoEstado("visitante");
-    expect(cta.rotulo).toBe("Começar 7 dias grátis");
+    expect(cta.rotulo).toBe("Criar minha conta");
     expect(cta.destino).toBe("/signup");
     expect(cta.nota).toBeNull();
-    expect(cta.hero.titulo).toBe("7 dias grátis");
-    expect(cta.hero.destaque).toBe("pra sentir se vale");
-    expect(cta.hero.sub).toBe("Sem cartão pra começar. Depois você decide.");
+    expect(cta.hero.titulo).toBe("A Kolo do seu lado");
+    expect(cta.hero.destaque).toBe("todos os dias");
+    expect(cta.hero.sub).toMatch(/Cancele quando quiser/);
   });
 
   it("MORDE: estado desconhecido cai em visitante, não em tela vazia", () => {
     const cta = ctaDoEstado("qualquer_coisa" as EstadoComercial);
     expect(cta.estado).toBe("visitante");
-    expect(cta.hero.titulo).toBe("7 dias grátis");
+    expect(cta.hero.titulo).toBe("A Kolo do seu lado");
   });
 });

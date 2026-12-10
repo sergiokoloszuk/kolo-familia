@@ -28,11 +28,11 @@ const linha = (status: string, extra: Record<string, unknown> = {}) => ({
   ...extra,
 });
 
-describe("funil de assinatura: trial vencido sai do balde de teste", () => {
-  it("trial dentro do prazo conta como em teste", () => {
+describe("funil de assinatura: todo Trial é apenas registro histórico", () => {
+  it("nem uma data futura conta como acesso ou pessoa em teste", () => {
     const c = contarStatusAssinatura([linha("trialing", { trial_ends_at: DAQUI_A_3_DIAS })]);
-    expect(c.trialing).toBe(1);
-    expect(c[TRIAL_VENCIDO]).toBeUndefined();
+    expect(c.trialing).toBeUndefined();
+    expect(c[TRIAL_VENCIDO]).toBe(1);
   });
 
   it("trial vencido NÃO conta como em teste", () => {
@@ -51,9 +51,9 @@ describe("funil de assinatura: trial vencido sai do balde de teste", () => {
 
     const c = contarStatusAssinatura(linhas);
 
-    // ANTES a tela dizia 161 "trialing". DEPOIS:
-    expect(c.trialing).toBe(43);
-    expect(c[TRIAL_VENCIDO]).toBe(118);
+    // Nenhuma dessas 161 linhas concede acesso, inclusive as 43 com data futura.
+    expect(c.trialing).toBeUndefined();
+    expect(c[TRIAL_VENCIDO]).toBe(161);
     expect(c.active).toBe(2);
     // Nada some no caminho: os baldes somam o total de linhas.
     expect(Object.values(c).reduce((a, b) => a + b, 0)).toBe(linhas.length);

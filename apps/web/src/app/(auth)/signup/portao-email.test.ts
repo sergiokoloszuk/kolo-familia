@@ -123,10 +123,11 @@ describe("I. o caso legítimo que não pode ser bloqueado", () => {
     expect(semComentarios).toContain("verifyOtp");
   });
 
-  it("o sucesso da confirmação leva pro onboarding, não pra tela de código", () => {
+  it("o sucesso da confirmação leva para a assinatura antes do onboarding", () => {
     const trecho = semComentarios.slice(semComentarios.indexOf("confirmarEmailAutomatico("));
     expect(trecho).toContain("signInWithPassword");
-    expect(trecho.indexOf("/onboarding")).toBeGreaterThan(0);
+    expect(trecho.indexOf("/assinatura?de=novo_cadastro")).toBeGreaterThan(0);
+    expect(trecho.indexOf("/onboarding")).toBe(-1);
   });
 
   it("a entrada só acontece depois de a confirmação dar ok", () => {

@@ -1,7 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   checkoutExpiraEm,
-  janelaPublicaAberta,
   ofertaDisponivelParaFamilia,
   type EstadoBlackFriday,
 } from "./black-friday-2026";
@@ -52,24 +51,10 @@ export function podeSolicitarTrialBlackFriday(args: {
   estado: EstadoBlackFriday;
   agora?: Date;
 }): boolean {
-  const agora = args.agora ?? new Date();
-  if (!args.consultaConfiavel || args.jaParticipa || args.estado !== "ativa" ||
-    !janelaPublicaAberta(agora)) {
-    return false;
-  }
-
-  const assinatura = args.assinatura;
-  const cortesiaVigente = assinatura?.cortesia === true &&
-    (!assinatura.cortesia_ate ||
-      new Date(assinatura.cortesia_ate).getTime() > agora.getTime());
-  if (cortesiaVigente) return false;
-
-  const trialVencido = assinatura?.status === "trialing" &&
-    Boolean(assinatura.trial_ends_at) &&
-    new Date(assinatura!.trial_ends_at as string).getTime() <= agora.getTime();
-
-  return trialVencido || assinatura?.status === "canceled" ||
-    (assinatura?.status === "past_due" && !assinatura.pagamento_falhou_em);
+  // A campanha de 2026 é histórico comercial. Nenhum estado, data ou falha de
+  // consulta pode reabrir a concessão de 15 dias.
+  void args;
+  return false;
 }
 
 /**

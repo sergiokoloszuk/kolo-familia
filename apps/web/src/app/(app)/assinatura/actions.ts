@@ -1,7 +1,6 @@
 "use server";
 
 import { headers } from "next/headers";
-import { revalidatePath } from "next/cache";
 import { createClient, createServiceRoleClient } from "@/lib/supabase/server";
 import { getStripeClient } from "@/lib/stripe/client";
 import { trackFeature } from "@/lib/analytics/track";
@@ -126,23 +125,10 @@ export type PortalResult =
   | { ok: false; error: string };
 
 export async function ativarMeuTrialBlackFriday(): Promise<void> {
-  // Autentica e resolve a família novamente dentro da própria Server Action.
+  // Mantida temporariamente apenas para URLs/caches de versões antigas. A ação
+  // autentica, mas nunca grava nem chama a RPC histórica.
   await requireFamilyAndOrigin();
-  const supabase = await createClient();
-  const { data, error } = await supabase.rpc("ativar_meu_trial_black_friday_2026");
-  if (error) throw new Error(`Não foi possível ativar o teste: ${error.message}`);
-  if (data !== "ativado") {
-    const mensagens: Record<string, string> = {
-      campanha_inativa: "A campanha não está aberta.",
-      fora_da_janela: "O período para ativar este teste terminou.",
-      ja_utilizou: "Este benefício já foi usado nesta conta.",
-      acesso_atual_nao_elegivel: "Sua conta já possui acesso ou pagamento em tratamento.",
-      trial_ja_em_curso: "Seu teste já está em andamento.",
-    };
-    throw new Error(mensagens[String(data)] ?? "Esta conta não está elegível para o novo teste.");
-  }
-  revalidatePath("/assinatura");
-  revalidatePath("/painel");
+  throw new Error("Não existe mais período de teste. Conheça a Ayla pela demonstração ou escolha um plano.");
 }
 
 export async function abrirPortal(): Promise<PortalResult> {

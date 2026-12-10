@@ -17,14 +17,14 @@ describe("fato comercial individual da Black Friday", () => {
     expect(texto).not.toMatch(/7 dias/);
   });
 
-  it("informa 15 dias e R$ 39,90 apenas para uma participação registrada", async () => {
+  it("preserva apenas a condição histórica de preço, sem liberar dias", async () => {
     const texto = await fatosComerciaisParaFamilia(banco({ data: {
       trial_fim_em: "2026-12-10T12:00:00Z",
       oferta_fim_exclusivo: "2026-12-11T03:00:00Z",
     }, error: null }), "familia");
-    expect(texto).toMatch(/esta família recebeu 15 dias completos/);
-    expect(texto).toMatch(/R\$ 39,90/);
-    expect(texto).toMatch(/primeira cobrança ocorre depois/);
+    expect(texto).toMatch(/condição de preço Black Friday registrada/);
+    expect(texto).toMatch(/não concede dias grátis nem acesso antes do pagamento/);
+    expect(texto).not.toMatch(/15 dias|primeira cobrança ocorre depois/);
   });
 
   it("erro de banco não inventa campanha", async () => {

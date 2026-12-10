@@ -90,6 +90,8 @@ export async function jornadaSemTrial(
   _supabase: SupabaseClient,
   _agora: Date | number = Date.now(),
 ): Promise<boolean> {
+  void _supabase;
+  void _agora;
   // Decisão permanente desde 09/12/2026. Antes, ausência/erro da configuração
   // reabria silenciosamente a jornada de sete dias. Agora a falha segura é a
   // jornada SEM Trial; a configuração fica apenas como memória administrativa.

@@ -14,13 +14,15 @@ os dados necessários para emitir a nota fiscal.
    logradouro, número, bairro, cidade e UF; complemento é opcional.
 3. O servidor valida todos os campos. Dado ausente ou inválido não abre o
    Checkout.
-4. Nome, CPF e endereço são gravados somente no Customer Stripe. Não entram no
+4. O Checkout nunca envia `trial_end`: a cobrança começa na contratação e o
+   acesso só abre após confirmação do pagamento.
+5. Nome, CPF e endereço são gravados somente no Customer Stripe. Não entram no
    Perfil Vivo, nas conversas da Ayla nem em telemetria comportamental.
-5. O webhook de `invoice.payment_succeeded` cria uma pendência fiscal
+6. O webhook de `invoice.payment_succeeded` cria uma pendência fiscal
    idempotente por Invoice.
-6. O cron fiscal envia ao número configurado em
+7. O cron fiscal envia ao número configurado em
    `ROSANGELA_FISCAL_WHATSAPP_E164` um link opaco, sem PII na mensagem.
-7. O link expira em 36 horas, pode ser consumido uma vez e mostra nome, CPF,
+8. O link expira em 36 horas, pode ser consumido uma vez e mostra nome, CPF,
    e-mail, logradouro/número, bairro/complemento, cidade/UF, CEP, valor e Invoice.
 
 ## Segurança e falhas
@@ -40,6 +42,7 @@ os dados necessários para emitir a nota fiscal.
 - [ ] Produção tem `ROSANGELA_FISCAL_WHATSAPP_E164` com o número confirmado por Rosangela.
 - [x] Nome e sobrenome, CPF e endereço completo são obrigatórios antes do pagamento.
 - [x] Os dois caminhos de Checkout usam a mesma validação.
+- [x] Nenhum Checkout cria Trial ou adia a primeira cobrança por `trial_end`.
 - [x] Fatura paga gera no máximo uma pendência fiscal por Invoice.
 - [x] A mensagem contém o link e não contém os dados fiscais.
 - [x] A página do link mostra todos os campos necessários.

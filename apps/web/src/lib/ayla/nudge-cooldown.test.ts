@@ -163,8 +163,7 @@ describe("A–G · comportamento do cooldown", () => {
     expect(await reservarConviteAssinatura(c2, FAM)).toBe(true);
   });
 
-  it("G. família ativa nunca chega aqui — o gate de acesso não foi tocado", () => {
-    // 9/9 corretos no incidente. Esta fase não mexe em QUEM recebe.
+  it("G. nenhum registro de Trial libera acesso; assinatura ativa continua liberada", () => {
     const agora = Date.now();
     expect(
       assinaturaLiberada({
@@ -177,7 +176,7 @@ describe("A–G · comportamento do cooldown", () => {
         status: "trialing",
         trial_ends_at: new Date(agora + 86_400_000).toISOString(),
       } as never),
-    ).toBe(true);
+    ).toBe(false);
     expect(assinaturaLiberada({ status: "active" } as never)).toBe(true);
     expect(assinaturaLiberada(null)).toBe(false);
   });

@@ -1,5 +1,7 @@
 import { redirect } from "next/navigation";
 import { loadFamilyContext } from "@/lib/auth/require-user";
+import { createServiceRoleClient } from "@/lib/supabase/server";
+import { onboardingLiberado } from "@/lib/auth/onboarding-access";
 import { BoasVindasForm } from "./form";
 
 export const metadata = { title: "Boas-vindas — Kolo Família" };
@@ -17,6 +19,9 @@ export const metadata = { title: "Boas-vindas — Kolo Família" };
 export default async function BoasVindasPage() {
   const { supabase, family } = await loadFamilyContext();
   if (!family) redirect("/onboarding");
+  if (!(await onboardingLiberado(createServiceRoleClient(), family.id))) {
+    redirect("/assinatura?de=boas_vindas");
+  }
   if (!family.onboarding_completed) redirect("/onboarding");
   if (family.boas_vindas_vista_at) redirect("/painel");
 
@@ -38,23 +43,6 @@ export default async function BoasVindasPage() {
     .eq("ativo", true)
     .order("created_at", { ascending: true });
 
-  /**
-   * A DURAÇÃO REAL DO PERÍODO — nunca "7 dias" no braço. Quem tem cortesia de
-   * 30 dias não pode ler que ganhou 7, e a fonte é a mesma que o banner da Home
-   * usa: `subscription_accesses.trial_ends_at`.
-   */
-  const { data: sub } = await supabase
-    .from("subscription_accesses")
-    .select("status, trial_ends_at, created_at, cortesia")
-    .eq("family_account_id", family.id)
-    .maybeSingle();
-  const periodo = (() => {
-    const fim = sub?.trial_ends_at ? new Date(sub.trial_ends_at as string) : null;
-    if (!fim || sub?.status === "active") return null;
-    const dias = Math.max(1, Math.round((fim.getTime() - Date.now()) / 86400000));
-    return { dias, cortesia: sub?.cortesia === true };
-  })();
-
   const primeiraCrianca = criancas?.[0]
     ? { id: criancas[0].id as string, nome: criancas[0].nome as string }
     : null;
@@ -63,7 +51,7 @@ export default async function BoasVindasPage() {
     <BoasVindasForm
       nome={nome}
       primeiraCrianca={primeiraCrianca}
-      periodo={periodo}
+      periodo={null}
     />
   );
 }

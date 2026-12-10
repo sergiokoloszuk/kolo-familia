@@ -1,6 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { AREAS_DIARIO } from "@/lib/ia/classificar-area";
-import { trialValido, type AcessoAssinatura } from "@/lib/auth/assinatura";
 import { familiasInternas } from "./internos";
 import { emailsPorFamilia } from "./emails";
 
@@ -14,8 +13,8 @@ export const TRIAL_VENCIDO = "trialing_vencido";
  * admin por não ter isso escrito na tela.
  */
 export const FUNIL_ASSINATURA = [
-  { chave: "trialing", rotulo: "em teste", definicao: "dentro do prazo do trial" },
-  { chave: TRIAL_VENCIDO, rotulo: "trial vencido", definicao: "passou da data (ou sem data), sem assinar" },
+  { chave: "trialing", rotulo: "em teste", definicao: "balde desativado; deve permanecer zero" },
+  { chave: TRIAL_VENCIDO, rotulo: "registro histórico de Trial", definicao: "não concede acesso, com ou sem data futura" },
   { chave: "active", rotulo: "assinante", definicao: "assinatura em dia" },
   { chave: "past_due", rotulo: "pagamento falhou", definicao: "cobrança recusada" },
   { chave: "paused", rotulo: "pausada", definicao: "assinatura suspensa" },
@@ -47,8 +46,7 @@ export function contarStatusAssinatura(
   const contagem: Record<string, number> = {};
   for (const s of subs) {
     const st = (s.status as string) ?? "—";
-    const balde =
-      st === "trialing" && !trialValido(s as unknown as AcessoAssinatura) ? TRIAL_VENCIDO : st;
+    const balde = st === "trialing" ? TRIAL_VENCIDO : st;
     contagem[balde] = (contagem[balde] ?? 0) + 1;
   }
   return contagem;

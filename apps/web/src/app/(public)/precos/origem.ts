@@ -28,7 +28,15 @@
  * fora daqui vira `null` e NÃO emite evento — senão um link colado com um
  * parâmetro qualquer viraria uma origem inventada dentro da métrica.
  */
-const ORIGENS = new Set(["d7", "d3", "pos_trial", "demonstracao"]);
+const ORIGENS = new Set([
+  "d7",
+  "d3",
+  "pos_trial",
+  "demonstracao",
+  "novo_cadastro",
+  "onboarding",
+  "boas_vindas",
+]);
 
 export function origemValida(bruta: string | string[] | undefined): string | null {
   const v = typeof bruta === "string" ? bruta.trim().toLowerCase() : "";

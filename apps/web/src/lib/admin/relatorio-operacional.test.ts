@@ -12,16 +12,43 @@ import {
 
 const AGORA = new Date("2026-12-03T13:00:00.000Z");
 
+function entradas(overrides: Partial<Extract<SnapshotRelatorioOperacional["entradas"], { ok: true }>["valor"]> = {}) {
+  return {
+    loginsCriados: 2,
+    demonstracoesIniciadas: 3,
+    vindosNovaLanding: 1,
+    outrasOrigens: 0,
+    origemNaoIdentificada: 1,
+    aguardandoPagamento: 1,
+    checkoutIniciado: 0,
+    pagaramAguardandoOnboarding: 1,
+    onboardingEmAndamento: 0,
+    onboardingConcluido: 0,
+    onboardingSemPagamento: 0,
+    onboardingConcluidoSemPagamento: 0,
+    paradasOnboardingSemPagamento: {},
+    boasVindasSemPagamento: 0,
+    respostasAylaSemPagamento: 0,
+    ...overrides,
+  };
+}
+
 function snapshot(): SnapshotRelatorioOperacional {
   return {
     janelaInicio: "2026-12-02T13:00:00.000Z",
-    entradas: { ok: true, valor: { contasKolo: 2, demonstracoesIniciadas: 3 } },
+    entradas: { ok: true, valor: entradas() },
     conversas: { ok: true, valor: { demo: 1, demoConcluidas: 1, web: 2, whatsapp: 3, falhasRegra: 4, avaliacoesNegativas: 5 } },
     avaliacoes: { ok: true, valor: { especialistaTotal: 6, especialistaPositivas: 4, especialistaAjuste: 2, demoAlta: 3, demoMedia: 1, demoBaixa: 1, reclamacoes: 2 } },
     pagamentos: { ok: true, valor: {
       novosPagantes: 1, ativas: 8, ativasOitoDias: 7, cancelamentos: 2,
       falhasPagamento: 1, reembolsosRegistrados: 0, chargebacksRegistrados: 0,
       pessoasComPagamento: 1, receitaCentavos: 5490, receitaCompleta: true,
+    } },
+    trial: { ok: true, valor: {
+      politicaDefinitivaConfirmada: true,
+      blackFridayEncerrada: true,
+      novosTrials24h: 0,
+      trialsVigentes: 0,
     } },
     operacao: { ok: true, valor: { erros: 3, alertas: 2 } },
   };
@@ -39,11 +66,15 @@ describe("relatório operacional R10", () => {
     const texto = formatarRelatorioOperacional({ snapshot: snapshot(), agora: AGORA, zapiConectada: true, teste: true });
     expect(texto).toContain("RELATÓRIO DE TESTE");
     expect(texto).toContain("WhatsApp conectado, Ayla disponível");
-    expect(texto).toContain("2 contas novas foram criadas na Kolo Família (site/app)");
+    expect(texto).toContain("2 pessoas criaram login. Isso ainda não significa pagamento");
+    expect(texto).toContain("1 pela nova landing");
+    expect(texto).toContain("Pagaram e ainda não começaram o onboarding: 1");
     expect(texto).toContain("Demonstração: 1 conversa; 1 demonstração concluída");
     expect(texto).toContain("Especialistas: 6 avaliações — 4 positivas e 2 pedindo ajuste");
     expect(texto).toContain("1 nova assinatura paga foi confirmada");
     expect(texto).toContain("Valor recebido registrado: R$ 54,90");
+    expect(texto).toContain("As portas de Trial estão marcadas como definitivamente fechadas no banco");
+    expect(texto).toContain("Nenhum novo registro de Trial apareceu nas últimas 24 horas");
     expect(texto).toContain("⚠️ Atenção:");
     expect(texto).toContain("Resumo do dia:");
     expect(texto).not.toMatch(/\b(?:S0[12]|C0[123]|V0[123]|P0[1-7]|O0[12])\b/);
@@ -59,9 +90,31 @@ describe("relatório operacional R10", () => {
     expect(texto).not.toContain("stack");
   });
 
+  it("MORDE: denuncia no relatório quando uma porta de Trial pode estar aberta", () => {
+    const s = snapshot();
+    s.trial = { ok: true, valor: {
+      politicaDefinitivaConfirmada: false,
+      blackFridayEncerrada: false,
+      novosTrials24h: 2,
+      trialsVigentes: 1,
+    } };
+    const texto = formatarRelatorioOperacional({ snapshot: s, agora: AGORA, zapiConectada: true });
+    expect(texto).toContain("🚨 RISCO: o banco não confirmou todas as travas definitivas");
+    expect(texto).toContain("2 novos registros de Trial apareceram nas últimas 24 horas");
+    expect(texto).toContain("1 registro de Trial com prazo futuro");
+    expect(texto).toContain("as travas definitivas de Trial não foram confirmadas no banco");
+  });
+
   it("escreve zeros de forma natural e não os transforma em códigos", () => {
     const s = snapshot();
-    s.entradas = { ok: true, valor: { contasKolo: 0, demonstracoesIniciadas: 0 } };
+    s.entradas = { ok: true, valor: entradas({
+      loginsCriados: 0,
+      demonstracoesIniciadas: 0,
+      vindosNovaLanding: 0,
+      origemNaoIdentificada: 0,
+      aguardandoPagamento: 0,
+      pagaramAguardandoOnboarding: 0,
+    }) };
     s.conversas = { ok: true, valor: { demo: 0, demoConcluidas: 0, web: 0, whatsapp: 0, falhasRegra: 0, avaliacoesNegativas: 0 } };
     s.avaliacoes = { ok: true, valor: { especialistaTotal: 0, especialistaPositivas: 0, especialistaAjuste: 0, demoAlta: 0, demoMedia: 0, demoBaixa: 0, reclamacoes: 0 } };
     s.pagamentos = { ok: true, valor: {
@@ -71,10 +124,10 @@ describe("relatório operacional R10", () => {
     } };
     s.operacao = { ok: true, valor: { erros: 0, alertas: 0 } };
     const texto = formatarRelatorioOperacional({ snapshot: s, agora: AGORA, zapiConectada: true });
-    expect(texto).toContain("Nenhuma conta nova foi criada");
+    expect(texto).toContain("Ninguém criou login");
     expect(texto).toContain("Ninguém iniciou a demonstração");
     expect(texto).toContain("Nenhuma nova assinatura paga foi confirmada");
-    expect(texto).toContain("Resumo do dia: nenhuma conta nova, nenhuma conversa no total dos três canais, nenhuma nova assinatura paga");
+    expect(texto).toContain("Resumo do dia: nenhum novo login, nenhuma conversa no total dos três canais, nenhuma nova assinatura paga");
     expect(texto).toContain("Nenhuma falha operacional exige atenção");
   });
 
@@ -163,7 +216,7 @@ describe("relatório operacional R10", () => {
     }]);
     const s = await coletarSnapshotRelatorioOperacional(banco.cliente() as unknown as SupabaseClient, AGORA);
     expect(s.conversas).toMatchObject({ ok: true, valor: { web: 1 } });
-    expect(s.entradas).toMatchObject({ ok: true, valor: { contasKolo: 1, demonstracoesIniciadas: 0 } });
+    expect(s.entradas).toMatchObject({ ok: true, valor: { loginsCriados: 1, demonstracoesIniciadas: 0 } });
     expect(s.avaliacoes).toMatchObject({ ok: true, valor: { especialistaTotal: 1, especialistaAjuste: 1 } });
     expect(JSON.stringify(s)).not.toMatch(/NOME-QA|TELEFONE-QA|CRIANCA-QA/);
   });
@@ -190,5 +243,38 @@ describe("relatório operacional R10", () => {
       receitaCentavos: 5490,
       receitaCompleta: true,
     } });
+  });
+
+  it("MORDE: mostra onde pararam e denuncia onboarding/Ayla antes do pagamento", async () => {
+    const banco = new BancoMemoria();
+    banco.semear("family_accounts", [
+      { id: "f1", user_id: "u1", created_at: AGORA.toISOString(), onboarding_step: 7, onboarding_completed: true, utm_source: null, utm_campaign: null },
+      { id: "f2", user_id: "u2", created_at: AGORA.toISOString(), onboarding_step: 7, onboarding_completed: true, utm_source: null, utm_campaign: null },
+      { id: "f3", user_id: "u3", created_at: AGORA.toISOString(), onboarding_step: 2, onboarding_completed: false, utm_source: null, utm_campaign: null },
+    ]);
+    banco.semear("ayla_messages", [
+      { family_account_id: "f1", direcao: "outbound", tipo: "boas_vindas", created_at: AGORA.toISOString() },
+      { family_account_id: "f1", direcao: "outbound", tipo: "pos_trial", created_at: AGORA.toISOString() },
+      { family_account_id: "f2", direcao: "outbound", tipo: "boas_vindas", created_at: AGORA.toISOString() },
+    ]);
+
+    const s = await coletarSnapshotRelatorioOperacional(
+      banco.cliente() as unknown as SupabaseClient,
+      AGORA,
+    );
+    expect(s.entradas).toMatchObject({ ok: true, valor: {
+      loginsCriados: 3,
+      origemNaoIdentificada: 3,
+      onboardingSemPagamento: 3,
+      onboardingConcluidoSemPagamento: 2,
+      paradasOnboardingSemPagamento: { concluido: 2, passo_2: 1 },
+      boasVindasSemPagamento: 2,
+      respostasAylaSemPagamento: 1,
+    } });
+
+    const texto = formatarRelatorioOperacional({ snapshot: s, agora: AGORA, zapiConectada: true });
+    expect(texto).toContain("Falha do fluxo: 3 pessoas entraram no onboarding sem pagamento");
+    expect(texto).toContain("2 em onboarding concluído; 1 em passo 2");
+    expect(texto).toContain("2 receberam boas-vindas e 1 receberam resposta da Ayla");
   });
 });

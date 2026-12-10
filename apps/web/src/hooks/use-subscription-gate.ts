@@ -24,10 +24,11 @@ export type SubscriptionGate = {
 /**
  * Hook que materializa as regras de bloqueio do PRD §5.3 / §5.4.
  *
- * - trialing/active/past_due: tudo liberado.
+ * - active e cortesia válida: tudo liberado.
+ * - trialing: registro histórico, sem acesso.
  * - paused: leitura sim, escrita não. Banner de reativação.
  * - canceled: leitura sim, escrita não. Ayla desligada (decisão server-side).
- * - sem assinatura: tudo bloqueado (cadastro novo deveria ter criado trialing).
+ * - sem assinatura: tudo bloqueado até o pagamento.
  */
 export function useSubscriptionGate(): SubscriptionGate {
   const { user, loading: authLoading } = useAuth();
@@ -40,6 +41,8 @@ export function useSubscriptionGate(): SubscriptionGate {
   useEffect(() => {
     if (authLoading) return;
     if (!user) {
+      // O logout é o evento externo que precisa limpar o snapshot local.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setStatus(null);
       setTrialEndsAt(null);
       setCortesia(false);
@@ -76,11 +79,14 @@ export function useSubscriptionGate(): SubscriptionGate {
     };
   }, [user, authLoading]);
 
+  // Snapshot suficiente para renderizar o gate; o servidor continua sendo a
+  // autoridade e revalida cada acesso/escrita.
+  // eslint-disable-next-line react-hooks/purity
+  const agora = Date.now();
   const cortesiaValida =
-    cortesia && (!cortesiaAte || new Date(cortesiaAte).getTime() > Date.now());
+    cortesia && (!cortesiaAte || new Date(cortesiaAte).getTime() > agora);
   const liberada =
     cortesiaValida ||
-    status === "trialing" ||
     status === "active" ||
     status === "past_due";
   const bloqueada = (status === "paused" || status === "canceled") && !cortesiaValida;

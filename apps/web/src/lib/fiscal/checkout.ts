@@ -82,9 +82,6 @@ export async function criarCheckoutFiscal({
   const agoraMs = ofertaBlackFriday
     ? instanteValido(ofertaBlackFriday.checkoutIniciadoEm)
     : null;
-  const trialFimMs = ofertaBlackFriday
-    ? instanteValido(ofertaBlackFriday.trialFimEm)
-    : null;
   const subscriptionData: Stripe.Checkout.SessionCreateParams.SubscriptionData = {
     metadata: {
       family_account_id: familyId,
@@ -92,11 +89,8 @@ export async function criarCheckoutFiscal({
       ...(ofertaBlackFriday ? { campanha: BLACK_FRIDAY_2026.chave } : {}),
     },
   };
-  // Se a família assina durante o teste, a Stripe só cobra depois dos 15 dias.
-  // Se o teste já acabou, a assinatura começa normalmente e cobra no checkout.
-  if (trialFimMs !== null && agoraMs !== null && trialFimMs > agoraMs) {
-    subscriptionData.trial_end = Math.floor(trialFimMs / 1000);
-  }
+  // Política definitiva: checkout nunca cria `trial_end`. Condições históricas
+  // de preço podem continuar existindo, mas a cobrança começa no checkout.
 
   const params: Stripe.Checkout.SessionCreateParams = {
     mode: "subscription",

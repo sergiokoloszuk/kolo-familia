@@ -12,6 +12,7 @@ import {
   type ResponsavelInput,
   type SalvarResultado,
 } from "@/lib/onboarding/salvar-conversacional";
+import { requireOnboardingAccess } from "@/lib/auth/onboarding-access";
 
 /** Resolve a família da SESSÃO (nunca confia no cliente). */
 async function resolverFamilia(): Promise<{ admin: ReturnType<typeof createServiceRoleClient>; familyId: string } | null> {
@@ -26,7 +27,9 @@ async function resolverFamilia(): Promise<{ admin: ReturnType<typeof createServi
     .eq("user_id", user.id)
     .single();
   if (!family) return null;
-  return { admin: createServiceRoleClient(), familyId: family.id as string };
+  const admin = createServiceRoleClient();
+  await requireOnboardingAccess(admin, family.id as string);
+  return { admin, familyId: family.id as string };
 }
 
 /**

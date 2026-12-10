@@ -14,11 +14,7 @@ import {
 import { ctaDoEstado, estadoComercialDoVisitante } from "./cta-por-estado";
 import { MarcoOrigem } from "./marco-origem";
 import { origemValida } from "./origem";
-import { BLACK_FRIDAY_2026, janelaPublicaAberta } from "@/lib/billing/black-friday-2026";
-import { lerEstadoBlackFriday } from "@/lib/billing/estado-black-friday";
-import { lerOfertaBlackFridayNoStripe } from "@/lib/billing/oferta-black-friday";
 import { resolverOfertaDaFamilia } from "@/lib/billing/oferta-familia";
-import { jornadaSemTrial } from "@/lib/billing/virada-comercial";
 
 // ⚠️ Sem promessa de teste: a descrição vale antes e depois da virada
 // comercial, e é lida por buscadores que não sabem a data.
@@ -42,22 +38,16 @@ export default async function PrecosPage({
   const auth = await createClient();
   // ⚠️ O CTA depende de quem está olhando — ver `cta-por-estado.ts`. Quem chega
   // pelo convite de fim de teste não pode receber "comece um teste".
-  // ⚠️ VIRADA COMERCIAL: sem dias grátis para quem chega depois da data
-  // programada no Admin. Sem data, a página é a de sempre.
-  const semTrial = await jornadaSemTrial(admin);
-  const [planos, estado, estadoCampanha, ofertaIndividual] = await Promise.all([
+  const [planos, estado, ofertaIndividual] = await Promise.all([
     lerPlanosParaExibir(admin),
-    estadoComercialDoVisitante(semTrial),
-    lerEstadoBlackFriday(admin),
+    estadoComercialDoVisitante(),
     resolverOfertaDaFamilia(auth),
   ]);
-  const campanhaPublica = estadoCampanha === "ativa" && janelaPublicaAberta(new Date())
-    ? await lerOfertaBlackFridayNoStripe()
-    : null;
-  const promocionalCentavos = ofertaIndividual?.valorCentavos
-    ?? (campanhaPublica?.ok ? campanhaPublica.valorCentavos : null);
+  // Condição histórica individual pode preservar preço, mas nunca concede
+  // dias grátis. A campanha pública não pode ser reaberta por configuração.
+  const promocionalCentavos = ofertaIndividual?.valorCentavos ?? null;
   const blackFriday = promocionalCentavos != null;
-  const cta = ctaDoEstado(estado, blackFriday ? BLACK_FRIDAY_2026.diasTrial : 7, semTrial);
+  const cta = ctaDoEstado(estado);
   const mensalCent = promocionalCentavos ?? planos.mensal.centavos;
   const anualCent = planos.anual.centavos;
   const mensalLabel = formatarBRL(mensalCent);
@@ -138,9 +128,9 @@ export default async function PrecosPage({
 
           {blackFriday ? (
             <div className="mx-auto mb-8 max-w-2xl rounded-2xl border-l-4 border-brand-yellow bg-brand-yellow/10 px-6 py-4 text-center">
-              <p className="font-semibold text-brand-purple-dark">Black Friday Kolo Família</p>
+              <p className="font-semibold text-brand-purple-dark">Sua condição de preço está disponível</p>
               <p className="mt-1 text-sm text-foreground/80">
-                15 dias completos sem cartão. Depois, {mensalLabel} por mês se você decidir continuar.
+                {mensalLabel} por mês. O acesso começa depois da confirmação do pagamento.
               </p>
             </div>
           ) : null}
@@ -244,27 +234,13 @@ export default async function PrecosPage({
           {/* Reassurance card. Depois da virada comercial não há trial: a
               garantia passa a ser o cancelamento simples. */}
           <div className="mx-auto mt-12 max-w-3xl rounded-2xl bg-kolo-lilas-bg-2 p-6 text-center md:p-8">
-            {semTrial ? (
-              <>
-                <p className="font-heading text-xl font-semibold text-foreground">
-                  Sem fidelidade
-                </p>
-                <p className="mt-2 text-muted-foreground">
-                  Você cancela quando quiser, em um clique. O que você registrou
-                  sobre a sua família continua com você.
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="font-heading text-xl font-semibold text-foreground">
-                  Sem cartão pra começar
-                </p>
-                <p className="mt-2 text-muted-foreground">
-                  O trial não pede cartão. Você decide se gosta antes de pagar — não
-                  existe risco de cobrança automática que você esqueceu.
-                </p>
-              </>
-            )}
+            <p className="font-heading text-xl font-semibold text-foreground">
+              Sem fidelidade
+            </p>
+            <p className="mt-2 text-muted-foreground">
+              Você cancela quando quiser, em um clique. O que você registrou
+              sobre a sua família continua com você.
+            </p>
           </div>
         </div>
       </section>

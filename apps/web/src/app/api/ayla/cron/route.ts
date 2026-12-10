@@ -8,8 +8,6 @@ import { dispararGeracao } from "@/lib/ayla/rotina-guiada";
 import {
   sendRotinaDiaria,
   sendEngajamento,
-  sendTrial,
-  sendVideoGuia,
   sendEmocionalStreak,
   sendProximoInsight,
   sendRepertorioSugestao,
@@ -450,78 +448,16 @@ async function runSnapshots(supabase: AdminClient) {
   return NextResponse.json({ ok: true, tipo: "snapshots", periodo, gerados, pulados });
 }
 
-/**
- * CAMPANHA ÚNICA DO VÍDEO INSTITUCIONAL — 06/08/2026.
- *
- * Reusa a MESMA seleção por janela da rotina diária, de propósito: o cron já
- * roda às 11, 15, 18 e 22 UTC, que em Brasília é 08h, 12h, 15h e 19h — as
- * quatro janelas que as famílias escolhem. Assim cada uma recebe dentro da
- * janela DELA, sem cron novo e sem horário fixo.
- *
- * Isso resolve a contradição do pedido: "amanhã cedo" valeria para 5 das 17
- * famílias elegíveis; as outras 12 escolheram 12h, 15h ou 19h. A janela ganha.
- *
- * A dedup NÃO mora aqui — mora em `sendVideoGuia`, verificada imediatamente
- * antes do envio. Este runner pode rodar quantas vezes quiser.
- */
-async function runVideoGuia(supabase: AdminClient) {
-  const agora = new Date();
-  const horaAtualLocal = horaLocalHHMM(agora);
-
-  const { data: candidatas } = await supabase
-    .from("ayla_preferences")
-    .select(
-      "family_account_id, horario_preferido_inicio, horario_preferido_fim, desativada, pausada_ate, consentimento_em",
-    )
-    .not("consentimento_em", "is", null)
-    .eq("desativada", false);
-
-  const naJanela: string[] = [];
-  for (const p of candidatas ?? []) {
-    if (p.pausada_ate && new Date(p.pausada_ate) > agora) continue;
-    const inicio = (p.horario_preferido_inicio as string)?.slice(0, 5);
-    const fim = (p.horario_preferido_fim as string)?.slice(0, 5);
-    if (inicio && fim && horaAtualLocal >= inicio && horaAtualLocal <= fim) {
-      naJanela.push(p.family_account_id);
-    }
-  }
-
-  // Só TRIAL ATIVO. `filtrarComAcesso` deixaria passar assinante e past_due —
-  // esta campanha é de ativação de quem está testando, e a coorte real é bem
-  // menor que o `status` sugere: 114 famílias estão como `trialing` com o
-  // trial já vencido (pendência separada, registrada, não tratada aqui).
-  const { data: acessos } = await supabase
-    .from("subscription_accesses")
-    .select("family_account_id, status, trial_ends_at")
-    .eq("status", "trialing")
-    .in("family_account_id", naJanela);
-
-  const elegiveis = (acessos ?? [])
-    .filter((a) => !a.trial_ends_at || new Date(a.trial_ends_at as string) >= agora)
-    .map((a) => a.family_account_id as string);
-
-  const resultados: Array<{ familyId: string; enviada: boolean; motivo?: string }> = [];
-  for (const familyId of elegiveis) {
-    try {
-      const r = await sendVideoGuia(supabase, familyId, agora);
-      resultados.push({ familyId, enviada: r.enviada, motivo: r.enviada ? undefined : r.motivo });
-    } catch (e) {
-      resultados.push({
-        familyId,
-        enviada: false,
-        motivo: e instanceof Error ? e.message : "erro",
-      });
-    }
-  }
-
+/** Campanha histórica exclusiva de Trial: endpoint compatível, sem envios. */
+async function runVideoGuia(_supabase: AdminClient) {
+  void _supabase;
   return NextResponse.json({
     ok: true,
     tipo: "video_guia",
-    hora_local: horaAtualLocal,
-    na_janela: naJanela.length,
-    elegiveis: elegiveis.length,
-    enviadas: resultados.filter((r) => r.enviada).length,
-    resultados,
+    elegiveis: 0,
+    enviadas: 0,
+    resultados: [],
+    politica: "sem_trial_definitivo",
   });
 }
 
@@ -667,119 +603,14 @@ async function runInatividade(supabase: AdminClient) {
   });
 }
 
-/**
- * Comercial: trial D-3, D-1 e D-0. O cron bate nas quatro janelas preferidas.
- */
-async function runComercial(supabase: AdminClient) {
-  const agora = new Date();
-  const hoje = startOfDay(agora);
-  const em3 = new Date(hoje.getTime() + 3 * 24 * 60 * 60 * 1000);
-  const em3Fim = new Date(em3.getTime() + 24 * 60 * 60 * 1000);
-  const amanha = new Date(hoje.getTime() + 24 * 60 * 60 * 1000);
-  const amanhaFim = new Date(amanha.getTime() + 24 * 60 * 60 * 1000);
-  const hojeFim = new Date(hoje.getTime() + 24 * 60 * 60 * 1000);
-
-  const [{ data: d3 }, { data: d1 }, { data: d0 }] = await Promise.all([
-    supabase
-      .from("subscription_accesses")
-      .select("family_account_id, trial_ends_at")
-      .eq("status", "trialing")
-      .gte("trial_ends_at", em3.toISOString())
-      .lt("trial_ends_at", em3Fim.toISOString()),
-    supabase
-      .from("subscription_accesses")
-      .select("family_account_id, trial_ends_at")
-      .eq("status", "trialing")
-      .is("stripe_subscription_id", null)
-      .gte("trial_ends_at", amanha.toISOString())
-      .lt("trial_ends_at", amanhaFim.toISOString()),
-    supabase
-      .from("subscription_accesses")
-      .select("family_account_id, trial_ends_at")
-      .eq("status", "trialing")
-      .is("stripe_subscription_id", null)
-      .gte("trial_ends_at", hoje.toISOString())
-      .lt("trial_ends_at", hojeFim.toISOString()),
-  ]);
-
-  const resultados: Array<{ familyId: string; tipo: string; enviada: boolean; motivo?: string }> = [];
-
-  for (const r of d3 ?? []) {
-    try {
-      const res = await sendTrial(supabase, r.family_account_id as string, 3, agora);
-      resultados.push({
-        familyId: r.family_account_id as string,
-        tipo: "trial_d3",
-        enviada: res.enviada,
-        motivo: res.enviada ? undefined : res.motivo,
-      });
-    } catch (e) {
-      resultados.push({
-        familyId: r.family_account_id as string,
-        tipo: "trial_d3",
-        enviada: false,
-        motivo: e instanceof Error ? e.message : "erro",
-      });
-    }
-  }
-
-  for (const r of d1 ?? []) {
-    try {
-      const res = await sendTrial(
-        supabase,
-        r.family_account_id as string,
-        1,
-        agora,
-        r.trial_ends_at as string | null,
-      );
-      resultados.push({
-        familyId: r.family_account_id as string,
-        tipo: "trial_d1",
-        enviada: res.enviada,
-        motivo: res.enviada ? undefined : res.motivo,
-      });
-    } catch (e) {
-      resultados.push({
-        familyId: r.family_account_id as string,
-        tipo: "trial_d1",
-        enviada: false,
-        motivo: e instanceof Error ? e.message : "erro",
-      });
-    }
-  }
-
-  for (const r of d0 ?? []) {
-    try {
-      // ⚠️ `trial_ends_at` VIAJA JUNTO. A seleção acima é por dia de calendário
-      // e inclui quem já venceu horas atrás; é `sendTrial` que compara o
-      // instante e escolhe entre "hoje é o último dia" e "terminou".
-      const res = await sendTrial(
-        supabase,
-        r.family_account_id as string,
-        0,
-        agora,
-        r.trial_ends_at as string | null,
-      );
-      resultados.push({
-        familyId: r.family_account_id as string,
-        tipo: "trial_d0",
-        enviada: res.enviada,
-        motivo: res.enviada ? undefined : res.motivo,
-      });
-    } catch (e) {
-      resultados.push({
-        familyId: r.family_account_id as string,
-        tipo: "trial_d0",
-        enviada: false,
-        motivo: e instanceof Error ? e.message : "erro",
-      });
-    }
-  }
-
+/** Comercial histórico: mantido como endpoint compatível, sem envios. */
+async function runComercial(_supabase: AdminClient) {
+  void _supabase;
   return NextResponse.json({
-    processadas: resultados.length,
-    enviadas: resultados.filter((r) => r.enviada).length,
-    detalhes: resultados,
+    processadas: 0,
+    enviadas: 0,
+    detalhes: [],
+    politica: "sem_trial_definitivo",
   });
 }
 
@@ -1379,7 +1210,7 @@ async function runRegras(supabase: AdminClient) {
   const { data: ativas } = await supabase
     .from("subscription_accesses")
     .select("family_account_id, status")
-    .in("status", ["trialing", "active", "past_due"]);
+    .in("status", ["active", "past_due"]);
 
   const agora = new Date();
   const resultados: Array<{

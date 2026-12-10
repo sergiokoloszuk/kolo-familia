@@ -6,9 +6,8 @@ import { createClient } from "@/lib/supabase/server";
  *
  * Supabase redireciona pra cá com `?code=...&next=/destino`.
  * Trocamos o code por sessão e:
- *  - se o user NÃO tem `family_account` (primeiro login, geralmente via Google
- *    OAuth que auto-cria a conta no Supabase), manda direto pro /onboarding
- *    pra não deixar a pessoa perdida na landing sem entender o que aconteceu.
+ *  - cadastro novo segue para /assinatura; onboarding só abre depois de o
+ *    pagamento ser confirmado.
  *  - se já tem família, segue pro `next` (default `/`).
  */
 export async function GET(request: NextRequest) {
@@ -33,7 +32,7 @@ export async function GET(request: NextRequest) {
 
   // Conta nova via OAuth (Google) → passa pela página-relâmpago /cadastro-ok
   // (no grupo (auth), onde o GTM carrega) pra disparar a conversão form_submit;
-  // ela encaminha pro /onboarding (que NÃO tem GTM, por LGPD).
+  // ela encaminha pra /assinatura. O onboarding só vem depois do pagamento.
   //
   // NÃO dá pra detectar "novo" por "não tem family_account": o gatilho
   // handle_new_user cria a família já no insert do usuário, então ela SEMPRE

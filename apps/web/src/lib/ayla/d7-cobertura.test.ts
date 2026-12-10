@@ -225,15 +225,16 @@ describe("5 · o que NÃO mudou", () => {
   });
 });
 
-describe("6 · a jornada funciona para testes de 7 e de 15 dias", () => {
-  it("MORDE: o cron seleciona também quem termina amanhã", () => {
+describe("6 · a jornada automática de Trial está definitivamente desligada", () => {
+  it("MORDE: o cron não seleciona nem envia mensagens de Trial", () => {
     const CRON = fs.readFileSync(
       path.join(__dirname, "..", "..", "app", "api", "ayla", "cron", "route.ts"),
       "utf8",
     );
-    expect(CRON).toContain("const amanha =");
-    expect(CRON).toMatch(/sendTrial\([\s\S]*?1,[\s\S]*?r\.trial_ends_at/);
-    expect(CRON).toContain('tipo: "trial_d1"');
+    const runner = CRON.slice(CRON.indexOf("async function runComercial"), CRON.indexOf("async function runRegras"));
+    expect(runner).toContain('politica: "sem_trial_definitivo"');
+    expect(runner).not.toMatch(/sendTrial\(/);
+    expect(runner).not.toMatch(/\.eq\("status", "trialing"\)/);
   });
 
   it("D-3 escuta valor; D-1 avisa sem vender; D-0 esclarece a cobrança", () => {

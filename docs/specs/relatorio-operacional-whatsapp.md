@@ -43,6 +43,13 @@ PEND-266 · 03/12/2026 · nível **CRÍTICA** (mensagem proativa e métricas de 
   correspondente, a própria linha avisa **dado incompleto**.
 - Primeiro contato pelo WhatsApp ainda não é separado com segurança; essa
   limitação aparece literalmente no relatório.
+- O bloco “Risco de Trial de 7 ou 15 dias” confere a política definitiva, o
+  encerramento da Black Friday, novos registros `trialing` em 24h e qualquer
+  prazo futuro. Leitura incompleta ou divergência aparece como `🚨 RISCO`.
+- O relatório mostra onde cada novo login parou: antes do checkout, checkout
+  sem confirmação, pago aguardando onboarding, onboarding em curso ou
+  concluído. Também denuncia onboarding, boas-vindas e atendimento da Ayla
+  antes do pagamento.
 
 ## Fontes das métricas (nomes internos não aparecem na mensagem)
 
@@ -75,6 +82,9 @@ Além das métricas históricas acima, a versão clara inclui:
 | Demonstrações concluídas | `status='concluida'` e `encerrada_em` na janela |
 | Pessoas com pagamento confirmado | famílias distintas em `user_events.evento='pagamento_confirmado'` |
 | Valor recebido registrado | soma de `user_events.detalhe.valor_centavos` na janela |
+| Política sem Trial | `configuracao_geral.politica_trial='encerrado_definitivo_v1'` |
+| Black Friday encerrada | `configuracao_geral.black_friday_2026_estado='encerrada'` |
+| Novos Trials / prazos futuros | registros externos `subscription_accesses.status='trialing'` |
 
 ## Estados e recuperação
 

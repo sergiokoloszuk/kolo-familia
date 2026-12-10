@@ -136,7 +136,7 @@ describe("porta única do checkout fiscal", () => {
     expect(mocks.createTaxId).not.toHaveBeenCalled();
   });
 
-  it("na Black Friday usa só o mensal, preserva o trial e expira em 30 minutos", async () => {
+  it("na Black Friday usa só o mensal, cobra no checkout e expira em 30 minutos", async () => {
     mocks.sessionsCreate.mockResolvedValue({ id: "cs_bf", url: "https://checkout.stripe.test/bf" });
     const registrar = vi.fn().mockResolvedValue(true);
 
@@ -164,12 +164,12 @@ describe("porta única do checkout fiscal", () => {
         allow_promotion_codes: false,
         expires_at: Date.parse("2026-11-10T12:30:00.000Z") / 1000,
         subscription_data: expect.objectContaining({
-          trial_end: Date.parse("2026-11-20T12:00:00.000Z") / 1000,
           metadata: expect.objectContaining({ campanha: "black_friday_2026" }),
         }),
       }),
       expect.objectContaining({ idempotencyKey: expect.stringMatching(/^bf2026:familia-1:/) }),
     );
+    expect(mocks.sessionsCreate.mock.calls[0][0].subscription_data).not.toHaveProperty("trial_end");
     expect(registrar).toHaveBeenCalledWith("cs_bf");
   });
 

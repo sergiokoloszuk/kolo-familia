@@ -348,13 +348,13 @@ beforeEach(() => {
 });
 
 // ============================================================
-// 1-2. O CAMINHO FELIZ, com trial válido e com trial vencido
+// 1-2. O CAMINHO FELIZ, com registros históricos de Trial
 // ============================================================
 
 describe("pagamento confirmado libera o acesso", () => {
-  it("trial ainda válido → pagamento mantém o acesso e vira active", async () => {
+  it("data futura de Trial não libera; pagamento concede e vira active", async () => {
     banco = criarBanco([linhaTrial({ vencido: false })]);
-    expect(acessoLiberado()).toBe(true);
+    expect(acessoLiberado()).toBe(false);
 
     const r = await entregar(eventoCheckout());
 
@@ -375,8 +375,8 @@ describe("pagamento confirmado libera o acesso", () => {
   });
 });
 
-describe("checkout Black Friday preserva o teste", () => {
-  it("cartão cadastrado durante os 15 dias não vira pagamento antecipado", async () => {
+describe("checkout Black Friday antigo não reabre Trial", () => {
+  it("sessão sem pagamento grava o vínculo, mas não concede acesso nem estende prazo", async () => {
     const trialFim = Math.floor((AGORA + 10 * DIA) / 1000);
     banco = criarBanco([linhaTrial({ vencido: false })], [{
       family_account_id: FAMILIA,
@@ -393,7 +393,8 @@ describe("checkout Black Friday preserva o teste", () => {
 
     expect(r.status).toBe(200);
     expect(banco.linha(FAMILIA)?.status).toBe("trialing");
-    expect(banco.linha(FAMILIA)?.trial_ends_at).toBe(new Date(trialFim * 1000).toISOString());
+    expect(banco.linha(FAMILIA)?.trial_ends_at).toBe(DAQUI_A_5_DIAS);
+    expect(acessoLiberado()).toBe(false);
     expect(banco.tabelas.black_friday_2026_participacoes[0]?.checkout_concluido_em).toBeTruthy();
   });
 
@@ -830,7 +831,7 @@ describe("evidência negativa real continua funcionando", () => {
     expect(acessoLiberado()).toBe(false);
   });
 
-  it("cancelar a assinatura promocional antes da cobrança preserva os dias gratuitos", async () => {
+  it("cancelar assinatura promocional antiga não restaura acesso gratuito", async () => {
     const trialFim = new Date(AGORA + 5 * DIA).toISOString();
     banco = criarBanco(
       [{ ...linhaTrial({ vencido: false }), stripe_subscription_id: ASSINATURA }],
@@ -843,13 +844,8 @@ describe("evidência negativa real continua funcionando", () => {
     }));
 
     expect(r.status).toBe(200);
-    expect(banco.linha(FAMILIA)).toMatchObject({
-      status: "trialing",
-      trial_ends_at: trialFim,
-      stripe_subscription_id: null,
-      current_period_end: null,
-    });
-    expect(acessoLiberado()).toBe(true);
+    expect(banco.linha(FAMILIA)).toMatchObject({ status: "canceled" });
+    expect(acessoLiberado()).toBe(false);
   });
 
   it("quem nunca pagou é rebaixado normalmente por evidência negativa", async () => {

@@ -52,20 +52,18 @@ describe("aparece uma vez só, com o que já existia", () => {
   });
 });
 
-describe("a duração do período é a real, nunca 7 no braço", () => {
-  it("lê trial_ends_at — a mesma fonte do banner da Home", () => {
-    expect(PAGE_BV).toMatch(/\.from\("subscription_accesses"\)/);
-    expect(PAGE_BV).toMatch(/trial_ends_at/);
-    expect(PAGE_BV).toMatch(/nunca "7 dias" no braço/i);
+describe("boas-vindas só existem depois do pagamento", () => {
+  it("a página fecha sem acesso e manda a pessoa para a assinatura", () => {
+    expect(PAGE_BV).toMatch(/onboardingLiberado/);
+    expect(PAGE_BV).toMatch(/redirect\("\/assinatura\?de=boas_vindas"\)/);
   });
 
-  it("cortesia não vira 'gratuito'", () => {
-    expect(PAGE_BV).toMatch(/cortesia: sub\?\.cortesia === true/);
-    expect(FORM_BV).toMatch(/periodo\.cortesia \? "de cortesia" : "gratuito"/);
+  it("a página nunca entrega período gratuito ao formulário", () => {
+    expect(PAGE_BV).toMatch(/periodo=\{null\}/);
+    expect(PAGE_BV).not.toMatch(/trial_ends_at/);
   });
 
-  it("assinante não vê aviso de período", () => {
-    expect(PAGE_BV).toMatch(/if \(!fim \|\| sub\?\.status === "active"\) return null/);
+  it("o formulário mantém a renderização opcional apenas como compatibilidade visual", () => {
     expect(FORM_BV).toMatch(/\{periodo && \(/);
   });
 

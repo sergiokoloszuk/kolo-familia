@@ -159,7 +159,7 @@ describe("a Ayla não promete dias grátis depois da virada", () => {
     const texto = await fatosComerciaisParaFamilia(banco({ virada: ONTEM }).cliente, FAMILIA);
     expect(texto).toBe(FATOS_COMERCIAIS_SEM_TRIAL);
     expect(texto).not.toMatch(/\d+\s*dias/);
-    expect(texto).toMatch(/não oferece teste grátis/);
+    expect(texto).toMatch(/não oferece período grátis/);
   });
 
   it("com virada, a participante da Black Friday mantém o fato individual", async () => {
@@ -171,8 +171,8 @@ describe("a Ayla não promete dias grátis depois da virada", () => {
       FAMILIA,
     );
     expect(texto.startsWith(FATOS_COMERCIAIS_SEM_TRIAL)).toBe(true);
-    expect(texto).toMatch(/FATO INDIVIDUAL BLACK FRIDAY 2026/);
-    expect(texto).toMatch(/2026-12-10/);
+    expect(texto).toMatch(/FATO INDIVIDUAL HISTÓRICO/);
+    expect(texto).toMatch(/não concede dias grátis nem acesso antes do pagamento/);
   });
 
   it("modo pós-Trial: quem nunca teve teste não ouve que o teste terminou", () => {
@@ -247,7 +247,8 @@ describe("/precos depois da virada", () => {
     }
   });
 
-  it("sem virada, o visitante vê o de sempre", () => {
-    expect(ctaDoEstado("visitante").rotulo).toBe("Começar 7 dias grátis");
+  it("nem a ausência da configuração reabre 7 dias para o visitante", () => {
+    expect(ctaDoEstado("visitante").rotulo).toBe("Criar minha conta");
+    expect(ctaDoEstado("visitante").hero.titulo).not.toContain("dias grátis");
   });
 });

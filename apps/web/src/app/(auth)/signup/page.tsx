@@ -91,7 +91,7 @@ export default function SignupPage() {
       email: values.email,
       password: values.password,
       options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback?next=/onboarding`,
+        emailRedirectTo: `${window.location.origin}/auth/callback?next=/assinatura`,
       },
     });
     setSubmitting(false);
@@ -185,7 +185,7 @@ export default function SignupPage() {
       } catch {
         /* consumer cuida */
       }
-      router.replace("/onboarding");
+      router.replace("/assinatura?de=novo_cadastro");
     } else {
       // Tenta persistir agora (best-effort; consumer também tenta)
       try {
@@ -197,7 +197,7 @@ export default function SignupPage() {
       } catch {
         /* consumer cuida */
       }
-      router.replace("/onboarding");
+      router.replace("/assinatura?de=novo_cadastro");
     }
   }
 
@@ -234,7 +234,7 @@ export default function SignupPage() {
                 setVerifyError(traduzirErro(error.message));
                 return;
               }
-              window.location.href = "/onboarding";
+              window.location.href = "/assinatura?de=novo_cadastro";
             }}
             className="flex flex-col gap-2"
           >
