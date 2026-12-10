@@ -11944,7 +11944,7 @@ Bloco: **F · Assinatura, cobrança e fiscal** · Prioridade: **P1**
 STATUS: **PARCIAL — ENTRADA SEGURA V2 ATIVA EM PRODUÇÃO; JORNADA HUMANA E DEMAIS BLOCOS PENDENTES** · Aberta em: 2026-11-27
 
 **10/12/2026 — segundo reteste humano, três desvios editoriais e régua real de
-20 minutos (CORRIGIDA NA BRANCH; AGUARDA DEPLOY):** cinco sessões em produção no SHA
+20 minutos (PUBLICADA; PASSOU COM RESSALVAS):** cinco sessões em produção no SHA
 `e5692414`, entre
 10h17 e 10h30 BRT, tiveram 21 envios com HTTP 200, nenhum 503, pelo menos
 quatro trocas por cenário, listas e portas sem duplicação e retomada correta
@@ -11982,6 +11982,15 @@ o diff não toca a migração nem os módulos de Trial e, portanto, não desfaz 
 frente. Isto **não** prova que o bloqueio de Trial esteja integralmente correto:
 há uma correção separada em andamento em outro chat. Não houve OTP, WhatsApp,
 e-mail, cobrança ou uso de conta de família real nesta validação.
+
+A PR #186 foi integrada por squash. A Vercel concluiu o deploy funcional e os
+dois healths serviram `f18c5724ddaba2bf5b323269d5214c858fc319f1` em `main`,
+ambiente `production`, com banco saudável; `/teste-gratis` respondeu HTTP 200.
+O check de CI manteve uma única falha, exatamente a divergência
+`oficial-x-legacy.test.ts` da PEND-267; o log não mostrou falha nova da Demo ou
+de Trial. **Ressalvas:** falta o reteste humano das três saídas no modelo real e
+uma jornada de 15–20 minutos seguindo a régua nova; o bloqueio de Trial continua
+em correção na frente separada informada pela responsável.
 
 **09/12/2026 — sete regressões pré-deploy reparadas e publicadas em produção
 (PASSOU COM RESSALVAS):** a lista numerada na mesma linha agora é
