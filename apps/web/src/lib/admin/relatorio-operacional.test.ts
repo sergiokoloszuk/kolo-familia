@@ -15,9 +15,14 @@ const AGORA = new Date("2026-12-03T13:00:00.000Z");
 function snapshot(): SnapshotRelatorioOperacional {
   return {
     janelaInicio: "2026-12-02T13:00:00.000Z",
-    conversas: { ok: true, valor: { demo: 1, web: 2, whatsapp: 3, falhasRegra: 4, avaliacoesNegativas: 5 } },
+    entradas: { ok: true, valor: { contasKolo: 2, demonstracoesIniciadas: 3 } },
+    conversas: { ok: true, valor: { demo: 1, demoConcluidas: 1, web: 2, whatsapp: 3, falhasRegra: 4, avaliacoesNegativas: 5 } },
     avaliacoes: { ok: true, valor: { especialistaTotal: 6, especialistaPositivas: 4, especialistaAjuste: 2, demoAlta: 3, demoMedia: 1, demoBaixa: 1, reclamacoes: 2 } },
-    pagamentos: { ok: true, valor: { novosPagantes: 1, ativas: 8, ativasOitoDias: 7, cancelamentos: 2, falhasPagamento: 1, reembolsosRegistrados: 0, chargebacksRegistrados: 0 } },
+    pagamentos: { ok: true, valor: {
+      novosPagantes: 1, ativas: 8, ativasOitoDias: 7, cancelamentos: 2,
+      falhasPagamento: 1, reembolsosRegistrados: 0, chargebacksRegistrados: 0,
+      pessoasComPagamento: 1, receitaCentavos: 5490, receitaCompleta: true,
+    } },
     operacao: { ok: true, valor: { erros: 3, alertas: 2 } },
   };
 }
@@ -30,14 +35,18 @@ describe("relatório operacional R10", () => {
     expect(vercel.crons).toContainEqual({ path: "/api/ayla/cron?tipo=relatorio_operacional", schedule: "0,10 13 * * *" });
   });
 
-  it("combina todas as seções apenas com agregados e códigos", () => {
+  it("traduz todas as seções para português claro, sem códigos", () => {
     const texto = formatarRelatorioOperacional({ snapshot: snapshot(), agora: AGORA, zapiConectada: true, teste: true });
-    expect(texto).toContain("R10-TESTE");
-    expect(texto).toContain("S01 ZAPI OK");
-    expect(texto).toContain("C01 D1 W2 A3");
-    expect(texto).toContain("V01 T6 P4 J2");
-    expect(texto).toContain("P03 7");
-    expect(texto).toContain("O01 3");
+    expect(texto).toContain("RELATÓRIO DE TESTE");
+    expect(texto).toContain("WhatsApp conectado, Ayla disponível");
+    expect(texto).toContain("2 contas novas foram criadas na Kolo Família (site/app)");
+    expect(texto).toContain("Demonstração: 1 conversa; 1 demonstração concluída");
+    expect(texto).toContain("Especialistas: 6 avaliações — 4 positivas e 2 pedindo ajuste");
+    expect(texto).toContain("1 nova assinatura paga foi confirmada");
+    expect(texto).toContain("Valor recebido registrado: R$ 54,90");
+    expect(texto).toContain("⚠️ Atenção:");
+    expect(texto).toContain("Resumo do dia:");
+    expect(texto).not.toMatch(/\b(?:S0[12]|C0[123]|V0[123]|P0[1-7]|O0[12])\b/);
     expect(texto).not.toMatch(/nome|telefone|e-mail|crian[çc]a/i);
   });
 
@@ -45,9 +54,28 @@ describe("relatório operacional R10", () => {
     const s = snapshot();
     s.pagamentos = { ok: false };
     const texto = formatarRelatorioOperacional({ snapshot: s, agora: AGORA, zapiConectada: false });
-    expect(texto).toContain("S01 ZAPI ERRO");
-    expect(texto).toContain("P01 ERRO");
+    expect(texto).toContain("WhatsApp desconectado");
+    expect(texto).toContain("Dado incompleto: não foi possível ler assinaturas e pagamentos");
     expect(texto).not.toContain("stack");
+  });
+
+  it("escreve zeros de forma natural e não os transforma em códigos", () => {
+    const s = snapshot();
+    s.entradas = { ok: true, valor: { contasKolo: 0, demonstracoesIniciadas: 0 } };
+    s.conversas = { ok: true, valor: { demo: 0, demoConcluidas: 0, web: 0, whatsapp: 0, falhasRegra: 0, avaliacoesNegativas: 0 } };
+    s.avaliacoes = { ok: true, valor: { especialistaTotal: 0, especialistaPositivas: 0, especialistaAjuste: 0, demoAlta: 0, demoMedia: 0, demoBaixa: 0, reclamacoes: 0 } };
+    s.pagamentos = { ok: true, valor: {
+      novosPagantes: 0, ativas: 0, ativasOitoDias: 0, cancelamentos: 0,
+      falhasPagamento: 0, reembolsosRegistrados: 0, chargebacksRegistrados: 0,
+      pessoasComPagamento: 0, receitaCentavos: 0, receitaCompleta: true,
+    } };
+    s.operacao = { ok: true, valor: { erros: 0, alertas: 0 } };
+    const texto = formatarRelatorioOperacional({ snapshot: s, agora: AGORA, zapiConectada: true });
+    expect(texto).toContain("Nenhuma conta nova foi criada");
+    expect(texto).toContain("Ninguém iniciou a demonstração");
+    expect(texto).toContain("Nenhuma nova assinatura paga foi confirmada");
+    expect(texto).toContain("Resumo do dia: nenhuma conta nova, nenhuma conversa no total dos três canais, nenhuma nova assinatura paga");
+    expect(texto).toContain("Nenhuma falha operacional exige atenção");
   });
 
   it("MORDE: duas execuções do mesmo dia enviam uma única mensagem", async () => {
@@ -123,7 +151,11 @@ describe("relatório operacional R10", () => {
 
   it("a coleta ignora conteúdo identificável e devolve somente números", async () => {
     const banco = new BancoMemoria();
-    banco.semear("family_accounts", [{ id: "fam-externa", user_id: "u", utm_source: null, utm_campaign: null }]);
+    banco.semear("family_accounts", [{
+      id: "fam-externa", user_id: "u", utm_source: null, utm_campaign: null,
+      created_at: AGORA.toISOString(),
+    }]);
+    banco.semear("demonstracoes_ayla", []);
     banco.semear("mensagens_skill", [{
       conversa_id: "conv-1", family_account_id: "fam-externa", papel: "user",
       conteudo: "NOME-QA TELEFONE-QA CRIANCA-QA", metadata: { especialista_feedback: { etapa: "compreensao", escolha: "Em parte", requer_resposta: true } },
@@ -131,7 +163,32 @@ describe("relatório operacional R10", () => {
     }]);
     const s = await coletarSnapshotRelatorioOperacional(banco.cliente() as unknown as SupabaseClient, AGORA);
     expect(s.conversas).toMatchObject({ ok: true, valor: { web: 1 } });
+    expect(s.entradas).toMatchObject({ ok: true, valor: { contasKolo: 1, demonstracoesIniciadas: 0 } });
     expect(s.avaliacoes).toMatchObject({ ok: true, valor: { especialistaTotal: 1, especialistaAjuste: 1 } });
     expect(JSON.stringify(s)).not.toMatch(/NOME-QA|TELEFONE-QA|CRIANCA-QA/);
+  });
+
+  it("soma somente valores de pagamentos confirmados e informa cobertura completa", async () => {
+    const banco = new BancoMemoria();
+    banco.semear("family_accounts", [{ id: "fam-pagante", user_id: "u", created_at: AGORA.toISOString() }]);
+    banco.semear("user_events", [{
+      family_account_id: "fam-pagante", evento: "pagamento_confirmado",
+      detalhe: { valor_centavos: 5490 }, created_at: AGORA.toISOString(),
+    }]);
+    banco.semear("subscription_accesses", [{
+      family_account_id: "fam-pagante", status: "active", cortesia: false,
+      stripe_subscription_id: "sub_qa",
+    }]);
+    banco.semear("assinaturas", [{
+      family_account_id: "fam-pagante", evento: "invoice.payment_succeeded",
+      created_at: AGORA.toISOString(),
+    }]);
+    const s = await coletarSnapshotRelatorioOperacional(banco.cliente() as unknown as SupabaseClient, AGORA);
+    expect(s.pagamentos).toMatchObject({ ok: true, valor: {
+      novosPagantes: 1,
+      pessoasComPagamento: 1,
+      receitaCentavos: 5490,
+      receitaCompleta: true,
+    } });
   });
 });

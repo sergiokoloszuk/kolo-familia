@@ -9,8 +9,12 @@ type EstadoSecao<T> = { ok: true; valor: T } | { ok: false };
 
 export type SnapshotRelatorioOperacional = {
   janelaInicio: string;
+  entradas: EstadoSecao<{
+    contasKolo: number; demonstracoesIniciadas: number;
+  }>;
   conversas: EstadoSecao<{
-    demo: number; web: number; whatsapp: number; falhasRegra: number; avaliacoesNegativas: number;
+    demo: number; demoConcluidas: number; web: number; whatsapp: number;
+    falhasRegra: number; avaliacoesNegativas: number;
   }>;
   avaliacoes: EstadoSecao<{
     especialistaTotal: number; especialistaPositivas: number; especialistaAjuste: number;
@@ -19,6 +23,7 @@ export type SnapshotRelatorioOperacional = {
   pagamentos: EstadoSecao<{
     novosPagantes: number; ativas: number; ativasOitoDias: number; cancelamentos: number;
     falhasPagamento: number; reembolsosRegistrados: number; chargebacksRegistrados: number;
+    pessoasComPagamento: number; receitaCentavos: number; receitaCompleta: boolean;
   }>;
   operacao: EstadoSecao<{ erros: number; alertas: number }>;
 };
@@ -89,15 +94,30 @@ function idsSkills(raw: unknown): string[] | null {
   });
 }
 
+async function coletarEntradas(admin: SupabaseClient, desde: string, internas: Set<string>) {
+  try {
+    const [contas, demos] = await Promise.all([
+      ler(admin.from("family_accounts").select("id,created_at").gte("created_at", desde)),
+      ler(admin.from("demonstracoes_ayla").select("id,is_qa,iniciada_em").gte("iniciada_em", desde)),
+    ]);
+    return { ok: true, valor: {
+      contasKolo: contas.filter((c) => !internas.has(String(c.id))).length,
+      demonstracoesIniciadas: demos.filter((d) => d.is_qa !== true && Boolean(d.iniciada_em)).length,
+    } } as const;
+  } catch {
+    return { ok: false } as const;
+  }
+}
+
 async function coletarConversas(admin: SupabaseClient, desde: string, internas: Set<string>) {
   try {
     const [demos, demoMsgs, webMsgs, waMsgs] = await Promise.all([
-      ler(admin.from("demonstracoes_ayla").select("id,telefone_e164").not("verificado_em", "is", null)),
+      ler(admin.from("demonstracoes_ayla").select("id,telefone_e164,is_qa,status,encerrada_em").not("verificado_em", "is", null)),
       ler(admin.from("demonstracao_mensagens").select("demonstracao_id,papel,texto,created_at").gte("created_at", desde).order("created_at")),
       ler(admin.from("mensagens_skill").select("conversa_id,family_account_id,papel,conteudo,skills_acionadas,created_at").gte("created_at", desde).order("created_at")),
       ler(admin.from("ayla_messages").select("family_account_id,membro_atipico_id,direcao,texto,created_at").gte("created_at", desde).order("created_at")),
     ]);
-    const qaIds = new Set(demos.filter((d) => telefoneQaIlimitado(d.telefone_e164)).map((d) => String(d.id)));
+    const qaIds = new Set(demos.filter((d) => d.is_qa === true || telefoneQaIlimitado(d.telefone_e164)).map((d) => String(d.id)));
     const conversas = [
       ...gruposQualidade(demoMsgs.filter((m) => !qaIds.has(String(m.demonstracao_id))), {
         canal: "demonstracao", id: (l) => String(l.demonstracao_id),
@@ -122,6 +142,9 @@ async function coletarConversas(admin: SupabaseClient, desde: string, internas: 
     }
     return { ok: true, valor: {
       demo: new Set(demoMsgs.filter((m) => !qaIds.has(String(m.demonstracao_id))).map((m) => String(m.demonstracao_id))).size,
+      demoConcluidas: demos.filter((d) =>
+        !qaIds.has(String(d.id)) && d.status === "concluida" && String(d.encerrada_em ?? "") >= desde,
+      ).length,
       web: new Set(webMsgs.filter((m) => !internas.has(String(m.family_account_id))).map((m) => String(m.conversa_id))).size,
       whatsapp: new Set(waMsgs.filter((m) => !internas.has(String(m.family_account_id))).map((m) => String(m.family_account_id))).size,
       falhasRegra, avaliacoesNegativas,
@@ -172,7 +195,7 @@ async function coletarAvaliacoes(admin: SupabaseClient, desde: string, internas:
 async function coletarPagamentos(admin: SupabaseClient, desde: string, agora: Date, internas: Set<string>) {
   try {
     const [pagamentos, acessos, eventosStripe] = await Promise.all([
-      ler(admin.from("user_events").select("family_account_id,created_at").eq("evento", "pagamento_confirmado").order("created_at")),
+      ler(admin.from("user_events").select("family_account_id,created_at,detalhe").eq("evento", "pagamento_confirmado").order("created_at")),
       ler(admin.from("subscription_accesses").select("family_account_id,status,cortesia,stripe_subscription_id")),
       ler(admin.from("assinaturas").select("family_account_id,evento,created_at").order("created_at")),
     ]);
@@ -197,6 +220,14 @@ async function coletarPagamentos(admin: SupabaseClient, desde: string, agora: Da
     const reaisStripe = eventosStripe.filter((e) =>
       String(e.created_at) >= desde && !internas.has(String(e.family_account_id)),
     );
+    const pagamentos24h = pagamentos.filter((p) =>
+      String(p.created_at) >= desde && !internas.has(String(p.family_account_id)),
+    );
+    const valores = pagamentos24h.map((p) => {
+      const detalhe = p.detalhe && typeof p.detalhe === "object" ? p.detalhe as Linha : null;
+      return typeof detalhe?.valor_centavos === "number" ? detalhe.valor_centavos : null;
+    });
+    const faturasPagas24h = reaisStripe.filter((e) => e.evento === "invoice.payment_succeeded");
     return { ok: true, valor: {
       novosPagantes: [...primeiro.values()].filter((d) => d >= desde).length,
       ativas: pagantesAtivos.length,
@@ -208,6 +239,9 @@ async function coletarPagamentos(admin: SupabaseClient, desde: string, agora: Da
       falhasPagamento: reaisStripe.filter((e) => e.evento === "invoice.payment_failed").length,
       reembolsosRegistrados: reaisStripe.filter((e) => ["charge.refunded", "refund.created"].includes(String(e.evento))).length,
       chargebacksRegistrados: reaisStripe.filter((e) => String(e.evento).includes("dispute")).length,
+      pessoasComPagamento: new Set(pagamentos24h.map((p) => String(p.family_account_id))).size,
+      receitaCentavos: valores.reduce<number>((total, valor) => total + (valor ?? 0), 0),
+      receitaCompleta: valores.every((v) => v !== null) && pagamentos24h.length === faturasPagas24h.length,
     } } as const;
   } catch {
     return { ok: false } as const;
@@ -235,57 +269,142 @@ export async function coletarSnapshotRelatorioOperacional(
   try {
     internas = await familiasInternas(admin);
   } catch {
-    return { janelaInicio: desde, conversas: { ok: false }, avaliacoes: { ok: false }, pagamentos: { ok: false }, operacao: { ok: false } };
+    return {
+      janelaInicio: desde, entradas: { ok: false }, conversas: { ok: false },
+      avaliacoes: { ok: false }, pagamentos: { ok: false }, operacao: { ok: false },
+    };
   }
-  const [conversas, avaliacoes, pagamentos, operacao] = await Promise.all([
-    coletarConversas(admin, desde, internas), coletarAvaliacoes(admin, desde, internas),
+  const [entradas, conversas, avaliacoes, pagamentos, operacao] = await Promise.all([
+    coletarEntradas(admin, desde, internas), coletarConversas(admin, desde, internas), coletarAvaliacoes(admin, desde, internas),
     coletarPagamentos(admin, desde, agora, internas), coletarOperacao(admin, desde),
   ]);
-  return { janelaInicio: desde, conversas, avaliacoes, pagamentos, operacao };
+  return { janelaInicio: desde, entradas, conversas, avaliacoes, pagamentos, operacao };
 }
 
-function linha<T>(secao: EstadoSecao<T>, montar: (v: T) => string): string {
-  return secao.ok ? montar(secao.valor) : "ERRO";
+function quantidade(valor: number, singular: string, plural: string): string {
+  return `${valor} ${valor === 1 ? singular : plural}`;
+}
+
+function quantidadeResumo(valor: number, singular: string, plural: string, zero: string): string {
+  return valor === 0 ? zero : quantidade(valor, singular, plural);
+}
+
+function dinheiro(centavos: number): string {
+  return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(centavos / 100);
 }
 
 export function formatarRelatorioOperacional(params: {
   snapshot: SnapshotRelatorioOperacional; agora: Date; zapiConectada: boolean; teste?: boolean;
 }): string {
   const { snapshot: s } = params;
-  const cabecalho = params.teste ? "🧪 Kolo · R10-TESTE" : "📋 Kolo · R10";
-  return [
-    `${cabecalho} · ${dataBRT(params.agora)} ${horaBRT(params.agora)}`,
-    "Janela móvel: 24h · somente agregados",
+  const linhas = [
+    `${params.teste ? "🧪 Kolo · RELATÓRIO DE TESTE" : "📋 Kolo · resumo das últimas 24 horas"}`,
+    `${dataBRT(params.agora)} às ${horaBRT(params.agora)} · somente números totais`,
     "",
-    "SAÚDE",
-    `S01 ZAPI ${params.zapiConectada ? "OK" : "ERRO"}`,
-    "S02 CRON10 OK",
+    "🤖 Funcionamento",
+    params.zapiConectada
+      ? "✅ WhatsApp conectado, Ayla disponível e relatório automático executado."
+      : "⚠️ WhatsApp desconectado; a Ayla pode não estar respondendo.",
     "",
-    "CONVERSAS",
-    `C01 ${linha(s.conversas, (v) => `D${v.demo} W${v.web} A${v.whatsapp}`)}`,
-    `C02 ${linha(s.conversas, (v) => String(v.falhasRegra))}`,
-    `C03 ${linha(s.conversas, (v) => String(v.avaliacoesNegativas))}`,
-    "",
-    "AVALIAÇÕES",
-    `V01 ${linha(s.avaliacoes, (v) => `T${v.especialistaTotal} P${v.especialistaPositivas} J${v.especialistaAjuste}`)}`,
-    `V02 ${linha(s.avaliacoes, (v) => `A${v.demoAlta} M${v.demoMedia} B${v.demoBaixa}`)}`,
-    `V03 ${linha(s.avaliacoes, (v) => String(v.reclamacoes))}`,
-    "",
-    "ASSINATURAS",
-    `P01 ${linha(s.pagamentos, (v) => String(v.novosPagantes))}`,
-    `P02 ${linha(s.pagamentos, (v) => String(v.ativas))}`,
-    `P03 ${linha(s.pagamentos, (v) => String(v.ativasOitoDias))}`,
-    `P04 ${linha(s.pagamentos, (v) => String(v.cancelamentos))}`,
-    `P05 ${linha(s.pagamentos, (v) => String(v.falhasPagamento))}`,
-    `P06 ${linha(s.pagamentos, (v) => `${v.reembolsosRegistrados} PARCIAL`)}`,
-    `P07 ${linha(s.pagamentos, (v) => `${v.chargebacksRegistrados} PARCIAL`)}`,
-    "",
-    "OPERAÇÃO",
-    `O01 ${linha(s.operacao, (v) => String(v.erros))}`,
-    `O02 ${linha(s.operacao, (v) => String(v.alertas))}`,
-    "",
-    "Códigos: C02 regra · C03 avaliação negativa · V01 especialista (T/P/J) · V02 demo (A/M/B) · P03 ativas ≥8d · P06/P07 cobertura parcial.",
-  ].join("\n");
+    "👥 Pessoas que chegaram",
+  ];
+
+  if (s.entradas.ok) {
+    const e = s.entradas.valor;
+    linhas.push(
+      e.contasKolo === 0
+        ? "• Nenhuma conta nova foi criada na Kolo Família (site/app)."
+        : `• ${quantidade(e.contasKolo, "conta nova foi criada", "contas novas foram criadas")} na Kolo Família (site/app).`,
+      e.demonstracoesIniciadas === 0
+        ? "• Ninguém iniciou a demonstração pública da Ayla."
+        : `• ${quantidade(e.demonstracoesIniciadas, "pessoa iniciou", "pessoas iniciaram")} a demonstração pública da Ayla.`,
+      "• Primeiros contatos pelo WhatsApp: este dado ainda não é separado pelo sistema.",
+    );
+  } else {
+    linhas.push("• Dado incompleto: não foi possível contar novas contas e demonstrações.");
+  }
+
+  linhas.push("", "💬 Conversas com a Ayla");
+  if (s.conversas.ok) {
+    const c = s.conversas.valor;
+    linhas.push(
+      `• Demonstração: ${quantidade(c.demo, "conversa", "conversas")}; ${quantidade(c.demoConcluidas, "demonstração concluída", "demonstrações concluídas")}.`,
+      `• Site/app: ${quantidade(c.web, "conversa", "conversas")}.`,
+      `• WhatsApp: ${quantidade(c.whatsapp, "família conversou", "famílias conversaram")} com a Ayla.`,
+      c.avaliacoesNegativas === 0
+        ? "• Nenhuma conversa teve sinal de resposta negativa."
+        : `• ${quantidade(c.avaliacoesNegativas, "conversa teve", "conversas tiveram")} sinal de resposta negativa.`,
+    );
+  } else {
+    linhas.push("• Dado incompleto: não foi possível contar as conversas.");
+  }
+
+  linhas.push("", "⭐ Avaliações");
+  if (s.avaliacoes.ok) {
+    const a = s.avaliacoes.valor;
+    linhas.push(
+      `• Especialistas: ${quantidade(a.especialistaTotal, "avaliação", "avaliações")} — ${a.especialistaPositivas} positivas e ${a.especialistaAjuste} pedindo ajuste.`,
+      `• Demonstração: ${a.demoAlta} boas, ${a.demoMedia} médias e ${a.demoBaixa} ruins.`,
+      a.reclamacoes === 0
+        ? "• Nenhuma reclamação foi registrada."
+        : `• ${quantidade(a.reclamacoes, "reclamação foi registrada", "reclamações foram registradas")}.`,
+    );
+  } else {
+    linhas.push("• Dado incompleto: não foi possível ler as avaliações.");
+  }
+
+  linhas.push("", "💳 Assinaturas e pagamentos");
+  if (s.pagamentos.ok) {
+    const p = s.pagamentos.valor;
+    linhas.push(
+      p.novosPagantes === 0
+        ? "• Nenhuma nova assinatura paga foi confirmada."
+        : `• ${quantidade(p.novosPagantes, "nova assinatura paga foi confirmada", "novas assinaturas pagas foram confirmadas")}.`,
+      p.pessoasComPagamento === 0
+        ? "• Nenhuma pessoa teve pagamento confirmado nas últimas 24 horas."
+        : `• ${quantidade(p.pessoasComPagamento, "pessoa teve", "pessoas tiveram")} pagamento confirmado nas últimas 24 horas.`,
+      `• Valor recebido registrado: ${dinheiro(p.receitaCentavos)}${p.receitaCompleta ? "." : " — dado incompleto: há pagamento sem valor ou sem vínculo completo."}`,
+      `• Hoje existem ${quantidade(p.ativas, "assinatura paga ativa", "assinaturas pagas ativas")}; ${p.ativasOitoDias} estão ativas há pelo menos 8 dias.`,
+      p.cancelamentos === 0 ? "• Nenhum cancelamento foi registrado." : `• ${quantidade(p.cancelamentos, "cancelamento foi registrado", "cancelamentos foram registrados")}.`,
+      p.falhasPagamento === 0 ? "• Nenhuma falha de pagamento foi registrada." : `• ${quantidade(p.falhasPagamento, "falha de pagamento foi registrada", "falhas de pagamento foram registradas")}.`,
+      `• Reembolsos registrados: ${p.reembolsosRegistrados}; contestações registradas: ${p.chargebacksRegistrados}. Dado incompleto: depende dos eventos do Stripe vinculados à família.`,
+    );
+  } else {
+    linhas.push("• Dado incompleto: não foi possível ler assinaturas e pagamentos.");
+  }
+
+  const atencoes: string[] = [];
+  if (!params.zapiConectada) atencoes.push("WhatsApp desconectado");
+  if (!s.entradas.ok || !s.conversas.ok || !s.avaliacoes.ok || !s.pagamentos.ok || !s.operacao.ok) {
+    atencoes.push("uma ou mais partes do relatório ficaram incompletas");
+  }
+  if (s.conversas.ok && s.conversas.valor.falhasRegra > 0) {
+    atencoes.push(`${s.conversas.valor.falhasRegra} conversa(s) com possível falha de linguagem ou segurança`);
+  }
+  if (s.avaliacoes.ok && s.avaliacoes.valor.reclamacoes > 0) {
+    atencoes.push(`${s.avaliacoes.valor.reclamacoes} reclamação(ões)`);
+  }
+  if (s.pagamentos.ok && s.pagamentos.valor.falhasPagamento > 0) {
+    atencoes.push(`${s.pagamentos.valor.falhasPagamento} falha(s) de pagamento`);
+  }
+  if (s.operacao.ok && (s.operacao.valor.erros > 0 || s.operacao.valor.alertas > 0)) {
+    atencoes.push(`${s.operacao.valor.erros} erro(s) e ${s.operacao.valor.alertas} alerta(s) operacionais`);
+  }
+  linhas.push("", atencoes.length > 0
+    ? `⚠️ Atenção: ${atencoes.join("; ")}.`
+    : "✅ Nenhuma falha operacional exige atenção agora.");
+
+  if (s.entradas.ok && s.conversas.ok && s.pagamentos.ok) {
+    const totalConversas = s.conversas.valor.demo + s.conversas.valor.web + s.conversas.valor.whatsapp;
+    linhas.push(
+      "",
+      `Resumo do dia: ${quantidadeResumo(s.entradas.valor.contasKolo, "conta nova", "contas novas", "nenhuma conta nova")}, ${quantidadeResumo(totalConversas, "conversa", "conversas", "nenhuma conversa")} no total dos três canais, ${quantidadeResumo(s.pagamentos.valor.novosPagantes, "nova assinatura paga", "novas assinaturas pagas", "nenhuma nova assinatura paga")} e ${dinheiro(s.pagamentos.valor.receitaCentavos)} registrados.`,
+    );
+  } else {
+    linhas.push("", "Resumo do dia: alguns dados ficaram incompletos e precisam de conferência.");
+  }
+
+  return linhas.join("\n");
 }
 
 export async function enviarRelatorioOperacional(params: {

@@ -13057,6 +13057,20 @@ recebimento dos testes de 8h e 10h. Testes focados: 16 aprovados; TypeScript,
 lint focal e `git diff --check` aprovados. A pendência permanece PARCIAL porque
 os disparos semanal e mensal ainda não existem.
 
+**10/12/2026 — leitura humana preparada localmente:** Karina recebeu o R10 em
+produção e não conseguiu interpretar os códigos (`S01`, `C01`, `P01`, `O02`).
+A investigação confirmou que “Cadastros” do R08 era `family_accounts.created_at`:
+contas criadas na Kolo Família, não Demo, WhatsApp ou assinatura. A candidata
+local remove os códigos da mensagem, nomeia cada canal, escreve zeros como
+“ninguém/nenhuma”, informa limites de cobertura, acrescenta demonstrações
+iniciadas/concluídas, pessoas com pagamento confirmado e valor recebido
+registrado, e termina com atenção + resumo do dia. Primeiro contato pelo
+WhatsApp continua explicitamente “não separado pelo sistema”; conclusão só é
+afirmada para a Demo. Horário, destino, Z-API, reserva e idempotência não foram
+alterados. **16 testes focados e lint focal passaram; nenhum WhatsApp real foi
+enviado.** Publicação e aceite no aparelho ainda pendentes; semanal e mensal
+permanecem fora desta fatia.
+
 ---
 
 ### PEND-267

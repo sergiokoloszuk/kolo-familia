@@ -44,10 +44,29 @@ describe("monitor operacional R08", () => {
     expect(await executarMonitorOitoHoras(params)).toMatchObject({ ok: true, enviada: true, aceitoPeloProvedor: true });
     expect(await executarMonitorOitoHoras(params)).toMatchObject({ ok: true, pulado: true, enviada: false });
     expect(textos).toHaveLength(1);
-    expect(textos[0]).toContain("Cadastros: ontem 1 · semana 2 · mês 3");
-    expect(textos[0]).toContain("Planos: R$ 54,90/mês · R$ 549,00/ano");
+    expect(textos[0]).toContain("Kolo funcionando — WhatsApp conectado e Ayla disponível");
+    expect(textos[0]).toContain("Contas criadas na Kolo Família: ontem 1 · nesta semana 2 · neste mês 3");
+    expect(textos[0]).toContain("Valores atuais dos planos: R$ 54,90/mês · R$ 549,00/ano");
     expect(JSON.stringify(banco.linhas("eventos_app"))).not.toContain("+5511999999999");
     expect(banco.linhas("eventos_app")[0]).toMatchObject({ kind: "monitor_8h_enviado" });
+  });
+
+  it("explica cadastro como conta criada e escreve zero de forma natural", async () => {
+    const banco = new BancoMemoria();
+    const textos: string[] = [];
+    const deps = dependencias(async ({ texto }) => {
+      textos.push(texto);
+      return { messageId: "provider-r08-zero" };
+    });
+    deps.resumoCadastros = async () => ({ ontem: 0, semana: 0, mes: 0 });
+    await executarMonitorOitoHoras({
+      admin: banco.cliente() as unknown as SupabaseClient,
+      telefone: "+5511999999999",
+      agora: AGORA,
+      dependencias: deps,
+    });
+    expect(textos[0]).toContain("Contas criadas na Kolo Família: ontem nenhuma · nesta semana nenhuma · neste mês nenhuma");
+    expect(textos[0]).not.toContain("Cadastros:");
   });
 
   it("devolve falha ao cron e permite repetir somente uma rejeição HTTP definitiva", async () => {

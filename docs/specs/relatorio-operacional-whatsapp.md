@@ -1,4 +1,4 @@
-# Relatório operacional R10 no WhatsApp
+# Relatórios operacionais claros no WhatsApp
 
 PEND-266 · 03/12/2026 · nível **CRÍTICA** (mensagem proativa e métricas de pagamento)
 
@@ -7,7 +7,7 @@ PEND-266 · 03/12/2026 · nível **CRÍTICA** (mensagem proativa e métricas de 
 - O relatório diário é executado às **10:00 de Brasília** (`13:00 UTC`) pelo
   Vercel Cron em `/api/ayla/cron?tipo=relatorio_operacional`.
 - O destino é exclusivamente `ADMIN_MONITOR_WHATSAPP`, o mesmo monitor das 08h.
-- A mensagem contém somente títulos, códigos e números agregados. Não contém
+- A mensagem contém títulos em português simples e números agregados. Não contém
   nome, telefone, e-mail, texto de conversa, identificador de família ou dado
   de criança.
 - A janela móvel é de 24 horas. Contas internas e QA são excluídas das
@@ -19,13 +19,34 @@ PEND-266 · 03/12/2026 · nível **CRÍTICA** (mensagem proativa e métricas de 
   entrega ou leitura no aparelho. O id do provedor é guardado somente como
   hash curto. Erro é reduzido a código (`zapi_http_NNN`, `provider_timeout` ou
   `provider_error`), sem payload do provedor.
-- Cada seção falha fechada como `ERRO`; nenhuma exceção ou dado bruto vai ao
-  WhatsApp. `P06` e `P07` dizem `PARCIAL`, pois reembolso e chargeback dependem
-  de eventos Stripe que tenham vínculo de família registrado.
+- Cada seção que falha aparece como **dado incompleto**; nenhuma exceção ou dado
+  bruto vai ao WhatsApp. Reembolso e contestação são explicitamente descritos
+  como incompletos, pois dependem de eventos Stripe com vínculo de família.
 
-## Códigos da mensagem
+## Linguagem aprovada em 10/12/2026
 
-| Código | Definição |
+- O relatório das 8h chama `family_accounts.created_at` de **contas criadas na
+  Kolo Família (site/app)**. Não chama esse número de demonstração, conversa no
+  WhatsApp ou assinatura.
+- O relatório das 10h não mostra `S01`, `C01`, `P01` ou outras siglas internas.
+- Demonstração, conversa no site/app e conversa no WhatsApp aparecem separadas.
+  Esses números são conversas/atendimentos, não necessariamente pessoas únicas
+  entre todos os canais.
+- “Chegou ao fim” é mostrado apenas para a demonstração, que possui estado
+  `concluida` e `encerrada_em`. Site/app e WhatsApp não possuem um fim único
+  equivalente; o relatório não inventa esse dado.
+- “Nova assinatura paga” é a primeira confirmação de pagamento da família.
+  “Pessoa com pagamento confirmado” inclui primeira cobrança ou renovação nas
+  últimas 24 horas.
+- “Valor recebido registrado” soma `detalhe.valor_centavos` dos eventos
+  `pagamento_confirmado`. Se alguma fatura paga não tiver o valor/vínculo
+  correspondente, a própria linha avisa **dado incompleto**.
+- Primeiro contato pelo WhatsApp ainda não é separado com segurança; essa
+  limitação aparece literalmente no relatório.
+
+## Fontes das métricas (nomes internos não aparecem na mensagem)
+
+| Métrica interna | Definição mostrada em linguagem simples |
 |---|---|
 | `S01` | status da conexão Z-API no instante do relatório |
 | `S02` | execução do cron R10 |
@@ -44,6 +65,16 @@ PEND-266 · 03/12/2026 · nível **CRÍTICA** (mensagem proativa e métricas de 
 | `P07` | chargebacks/disputas registrados; cobertura parcial |
 | `O01` | eventos operacionais `error`/`fatal` nas últimas 24h |
 | `O02` | eventos operacionais `warn` nas últimas 24h |
+
+Além das métricas históricas acima, a versão clara inclui:
+
+| Métrica | Fonte |
+|---|---|
+| Contas criadas na Kolo | `family_accounts.created_at`, sem contas internas |
+| Demonstrações iniciadas | `demonstracoes_ayla.iniciada_em`, sem QA |
+| Demonstrações concluídas | `status='concluida'` e `encerrada_em` na janela |
+| Pessoas com pagamento confirmado | famílias distintas em `user_events.evento='pagamento_confirmado'` |
+| Valor recebido registrado | soma de `user_events.detalhe.valor_centavos` na janela |
 
 ## Estados e recuperação
 

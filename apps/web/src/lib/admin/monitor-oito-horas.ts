@@ -127,7 +127,8 @@ export async function executarMonitorOitoHoras(params: {
   let resumoLinha = "";
   try {
     const resumo = await deps.resumoCadastros(params.admin);
-    resumoLinha = `\n📊 Cadastros: ontem ${resumo.ontem} · semana ${resumo.semana} · mês ${resumo.mes}`;
+    const exibir = (valor: number) => valor === 0 ? "nenhuma" : String(valor);
+    resumoLinha = `\n👥 Contas criadas na Kolo Família: ontem ${exibir(resumo.ontem)} · nesta semana ${exibir(resumo.semana)} · neste mês ${exibir(resumo.mes)}`;
   } catch (erro) {
     await deps.logErro("healthcheck_resumo", erro);
   }
@@ -135,7 +136,7 @@ export async function executarMonitorOitoHoras(params: {
   let planosLinha = "";
   try {
     const planos = await deps.planos(params.admin);
-    planosLinha = `\n💳 Planos: ${planos.mensal}/mês · ${planos.anual}/ano`;
+    planosLinha = `\n💳 Valores atuais dos planos: ${planos.mensal}/mês · ${planos.anual}/ano`;
     if (planos.problemas.length > 0) {
       planosLinha += `\n🚨 PREÇO COM PROBLEMA: ${planos.problemas.join(" | ")}`;
       await deps.logEvento({ kind: "planos_divergentes", severity: "error", message: planos.problemas.join(" | ") });
@@ -149,8 +150,8 @@ export async function executarMonitorOitoHoras(params: {
   });
   const prefixo = params.teste ? "🧪 Kolo · R08-TESTE\n" : "";
   const statusLinha = status.connected
-    ? `✅ Kolo no ar — Z-API conectado, a Ayla está respondendo. (${quando})`
-    : `⚠️ ATENÇÃO: o Z-API parece DESCONECTADO — a Ayla pode não estar respondendo. Confira o painel do Z-API. (${quando})`;
+    ? `✅ Kolo funcionando — WhatsApp conectado e Ayla disponível. (${quando})`
+    : `⚠️ Atenção: WhatsApp desconectado — a Ayla pode não estar respondendo. Confira o painel da Z-API. (${quando})`;
   const texto = prefixo + statusLinha + resumoLinha + planosLinha;
 
   if (!status.connected) {
