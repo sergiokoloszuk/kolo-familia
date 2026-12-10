@@ -1,12 +1,12 @@
 import { createServiceRoleClient } from "@/lib/supabase/server";
 import { requireAdmin } from "@/lib/auth/require-admin";
-import { BLACK_FRIDAY_2026, janelaPublicaAberta } from "@/lib/billing/black-friday-2026";
+import { janelaPublicaAberta } from "@/lib/billing/black-friday-2026";
 import { lerOfertaBlackFridayNoStripe } from "@/lib/billing/oferta-black-friday";
 import {
   lerEstadoBlackFriday,
   lerProvaBackupBlackFriday,
 } from "@/lib/billing/estado-black-friday";
-import { ativarBlackFriday, pausarBlackFriday, registrarProvaBackup } from "./actions";
+import { registrarProvaBackup } from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -30,7 +30,6 @@ export default async function BlackFridayAdminPage() {
   ]);
   const migracaoPronta = !migrationError;
   const janelaAberta = janelaPublicaAberta(new Date());
-  const podeAtivar = migracaoPronta && Boolean(provaBackup) && preco.ok && janelaAberta && estado !== "encerrada";
 
   return (
     <div className="space-y-8">
@@ -39,7 +38,7 @@ export default async function BlackFridayAdminPage() {
         <h1 className="mt-2 font-heading text-3xl">Black Friday 2026</h1>
         <p className="mt-2 max-w-3xl text-muted-foreground">
           Esta tela não envia mensagens. Ela só mostra as travas e, quando todas estiverem verdes,
-          permite ligar ou pausar novas entradas.
+          mantém apenas o histórico da campanha. Ela não permite novas entradas.
         </p>
       </div>
 
@@ -70,28 +69,14 @@ export default async function BlackFridayAdminPage() {
       </section>
 
       <section className="rounded-3xl border bg-white p-6">
-        <h2 className="font-heading text-xl">Virar a chave</h2>
+        <h2 className="font-heading text-xl">Campanha encerrada</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Ao ativar, testes em curso passam de 7 para 15 dias totais. Nenhuma mensagem e nenhuma cobrança são feitas.
+          Os controles de ativação foram removidos. Registros antigos servem apenas para auditoria e eventual preservação de preço; não concedem acesso gratuito.
         </p>
-        <div className="mt-4 flex gap-3">
-          {estado === "ativa" ? (
-            <form action={pausarBlackFriday}>
-              <button className="rounded-full border border-red-300 px-5 py-2 font-semibold text-red-700">Pausar novas entradas</button>
-            </form>
-          ) : (
-            <form action={ativarBlackFriday}>
-              <button disabled={!podeAtivar}
-                className="rounded-full bg-brand-purple px-5 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-40">
-                Ativar campanha
-              </button>
-            </form>
-          )}
-        </div>
       </section>
 
       <p className="text-xs text-muted-foreground">
-        Contrato: {BLACK_FRIDAY_2026.diasTrial} dias · R$ 39,90/mês · checkout por 30 minutos · anual oculto.
+        Histórico: campanha Black Friday 2026 · R$ 39,90/mês para condições já registradas.
       </p>
     </div>
   );

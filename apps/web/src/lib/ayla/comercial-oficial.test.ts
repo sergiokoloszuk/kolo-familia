@@ -156,7 +156,8 @@ describe("C · o destino é UM, e é o canônico", () => {
   });
 
   it("10. os fatos comerciais dizem a duração do teste, que a Ayla chutava", () => {
-    expect(FATOS_COMERCIAIS).toMatch(/7 dias/);
+    expect(FATOS_COMERCIAIS).toMatch(/não oferece período grátis/);
+    expect(FATOS_COMERCIAIS).not.toMatch(/7 dias|15 dias/);
     expect(FATOS_COMERCIAIS).toMatch(/nunca invente/i);
   });
 });

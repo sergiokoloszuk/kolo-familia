@@ -35,9 +35,9 @@ const MARCO = MARCO_BRUTO.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g
 process.env.NEXT_PUBLIC_APP_URL ||= "https://exemplo.test";
 
 describe("1 · o CTA por estado", () => {
-  it("visitante continua vendo o teste grátis — o público não mudou", () => {
+  it("visitante cria a conta para assinar, sem oferta de Trial", () => {
     const c = ctaDoEstado("visitante");
-    expect(c.rotulo).toBe("Começar 7 dias grátis");
+    expect(c.rotulo).toBe("Criar minha conta");
     expect(c.destino).toBe("/signup");
     expect(c.nota).toBeNull();
   });

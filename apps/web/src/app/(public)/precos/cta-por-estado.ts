@@ -1,8 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import {
   nuncaTeveTeste,
-  trialValido,
-  trialVencido,
   type AcessoAssinatura,
 } from "@/lib/auth/assinatura";
 
@@ -35,7 +33,7 @@ import {
 export type EstadoComercial =
   /** Sem sessão — ou sessão que não resolve família. O público de sempre. */
   | "visitante"
-  /** Autenticada, teste em curso. Veio para assinar, não para começar. */
+  /** Autenticada, com registro histórico de Trial. Não possui acesso. */
   | "em_trial"
   /** Autenticada, teste acabou e não assinou. Também veio para assinar. */
   | "trial_vencido"
@@ -70,13 +68,6 @@ export type CtaPrecos = {
   hero: { titulo: string; destaque: string; sub: string };
 };
 
-/** A manchete de quem ainda não é cliente — a página pública de sempre. */
-const HERO_VISITANTE = {
-  titulo: "7 dias grátis",
-  destaque: "pra sentir se vale",
-  sub: "Sem cartão pra começar. Depois você decide.",
-} as const;
-
 /**
  * A manchete do visitante DEPOIS da virada comercial: não há dias grátis — a
  * pessoa conhece a Ayla pela demonstração e assina direto.
@@ -96,9 +87,11 @@ const HERO_VISITANTE_SEM_TRIAL = {
  */
 export function ctaDoEstado(
   estado: EstadoComercial,
-  diasTrialVisitante = 7,
-  semTrial = false,
+  _diasTrialVisitante = 7,
+  _semTrial = true,
 ): CtaPrecos {
+  void _diasTrialVisitante;
+  void _semTrial;
   switch (estado) {
     case "cadastrada_sem_plano":
       return {
@@ -115,26 +108,26 @@ export function ctaDoEstado(
     case "em_trial":
       return {
         estado,
-        rotulo: "Continuar com a Kolo",
+        rotulo: "Escolher meu plano",
         // `/assinatura` é a tela que JÁ tem o checkout, com o preço conferido.
         destino: "/assinatura",
-        nota: "Você já está no seu período de teste — aqui você escolhe como continuar.",
+        nota: "Seu cadastro está feito — o acesso começa depois da confirmação do pagamento.",
         hero: {
-          titulo: "Escolha como",
-          destaque: "continuar com a Kolo",
-          sub: "Seu teste está em curso. Tudo que você registrou continua com você.",
+          titulo: "Escolha seu plano",
+          destaque: "e comece com a Kolo",
+          sub: "A demonstração pública é separada e não libera acesso à sua conta.",
         },
       };
     case "trial_vencido":
       return {
         estado,
-        rotulo: "Continuar com a Kolo",
+        rotulo: "Escolher meu plano",
         destino: "/assinatura",
-        nota: "Seu período de teste terminou. Tudo que você registrou continua salvo.",
+        nota: "Esse registro antigo não libera acesso. Escolha um plano para começar.",
         hero: {
-          titulo: "Seu teste terminou.",
-          destaque: "Continue de onde parou",
-          sub: "Nada do que você registrou se perdeu.",
+          titulo: "Escolha seu plano",
+          destaque: "e comece com a Kolo",
+          sub: "O acesso começa depois da confirmação do pagamento.",
         },
       };
     case "assinante":
@@ -153,25 +146,12 @@ export function ctaDoEstado(
       };
     case "visitante":
     default:
-      if (semTrial) {
-        return {
-          estado: "visitante",
-          rotulo: "Criar minha conta",
-          destino: "/signup",
-          nota: null,
-          hero: HERO_VISITANTE_SEM_TRIAL,
-        };
-      }
       return {
         estado: "visitante",
-        rotulo: `Começar ${diasTrialVisitante} dias grátis`,
+        rotulo: "Criar minha conta",
         destino: "/signup",
         nota: null,
-        hero: diasTrialVisitante === 7 ? HERO_VISITANTE : {
-          titulo: `${diasTrialVisitante} dias grátis`,
-          destaque: "pra sentir se vale",
-          sub: "Sem cartão pra começar. Depois você decide.",
-        },
+        hero: HERO_VISITANTE_SEM_TRIAL,
       };
   }
 }
@@ -182,7 +162,8 @@ export function ctaDoEstado(
  * Uma consulta, e só quando há sessão. Visitante — que é a maioria do tráfego
  * de uma página pública — não paga nada.
  */
-export async function estadoComercialDoVisitante(semTrial = false): Promise<EstadoComercial> {
+export async function estadoComercialDoVisitante(_semTrial = true): Promise<EstadoComercial> {
+  void _semTrial;
   try {
     const supabase = await createClient();
     const {
@@ -205,11 +186,11 @@ export async function estadoComercialDoVisitante(semTrial = false): Promise<Esta
 
     const acesso = (sub ?? null) as AcessoAssinatura | null;
     if (acesso?.status === "active") return "assinante";
-    if (trialValido(acesso)) return "em_trial";
-    if (trialVencido(acesso)) return "trial_vencido";
-    // Só existe depois da virada: antes dela, toda família com cadastro
-    // concluído tem linha de teste. Sem a virada, segue o caminho de sempre.
-    if (semTrial && nuncaTeveTeste(acesso)) return "cadastrada_sem_plano";
+    // Qualquer conta sem pagamento vai para a assinatura. Registros históricos
+    // de Trial não mudam o CTA e não concedem acesso.
+    if (nuncaTeveTeste(acesso) || acesso?.status === "trialing" || acesso?.status === "canceled") {
+      return "cadastrada_sem_plano";
+    }
     // `past_due`, `paused`, `canceled` e o resto continuam vendo a página
     // pública. Eles têm tratamento próprio dentro do app, e inventar copy nova
     // para eles aqui seria mexer no que não foi medido.

@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Eyebrow } from "@/components/brand/eyebrow";
-import { createServiceRoleClient } from "@/lib/supabase/server";
-import { jornadaSemTrial } from "@/lib/billing/virada-comercial";
 
 export const metadata: Metadata = {
   title: "Termos de Uso · Kolo Família",
@@ -9,13 +7,7 @@ export const metadata: Metadata = {
     "Termos de uso do Kolo Família — natureza e limites do serviço, uso de IA, dados de crianças, assinatura e cancelamento.",
 };
 
-// A seção 6 depende da virada comercial, que muda pelo Admin sem deploy.
-export const dynamic = "force-dynamic";
-
 export default async function TermosPage() {
-  // ⚠️ TEXTO LEGAL: a versão "sem teste" da seção 6 precisa do aval da
-  // responsável/jurídico antes de a virada ser programada.
-  const semTrial = await jornadaSemTrial(createServiceRoleClient());
   return (
     <article className="mx-auto w-full max-w-3xl px-6 py-16">
       <header className="mb-10 border-b border-kolo-linha pb-8">
@@ -25,7 +17,7 @@ export default async function TermosPage() {
           <em className="not-italic text-brand-purple">Uso</em>
         </h1>
         <p className="mt-3 text-sm text-muted-foreground">
-          Versão de 23 de outubro de 2026
+          Versão de 10 de dezembro de 2026
         </p>
       </header>
 
@@ -129,28 +121,19 @@ export default async function TermosPage() {
 
         <section>
           <h2 className="text-lg font-semibold">
-            {semTrial ? "6. Demonstração e Assinaturas" : "6. Teste Gratuito e Assinaturas"}
+            6. Demonstração e Assinaturas
           </h2>
-          {semTrial ? (
-            <p>
-              Novas contas não têm período de teste gratuito: é possível
-              conhecer a Ayla por uma demonstração e, para continuar, contratar
-              um plano. Testes, cortesias e condições promocionais concedidos
-              antes dessa mudança são mantidos até o fim do prazo de cada um.
-            </p>
-          ) : (
-            <p>
-              O teste normal é de 7 dias. Não é necessário cadastrar cartão para
-              começar e o término do teste não gera cobrança automática.
-            </p>
-          )}
-          <p>{semTrial ? "Para quem participou da Black Friday 2026:" : "Na Black Friday 2026:"}</p>
-          <ul className="ml-5 list-disc space-y-1">
-            <li>o teste é de 15 dias completos;</li>
-            <li>o plano promocional é mensal, por R$ 39,90;</li>
-            <li>assinar durante o teste preserva os dias restantes e adia a primeira cobrança para o fim do teste;</li>
-            <li>as demais condições constam no <a href="/black-friday-2026/regulamento" className="underline">Regulamento da Black Friday 2026</a>.</li>
-          </ul>
+          <p>
+            Não existe período de Trial de 7 ou 15 dias. É possível conhecer a
+            Ayla por uma demonstração pública gratuita de até 20 minutos. A
+            demonstração é separada da conta e não libera onboarding, app ou
+            atendimento continuado.
+          </p>
+          <p>
+            Para acessar o produto, a pessoa cria o login, escolhe um plano e
+            conclui o pagamento. O onboarding só é liberado depois da confirmação.
+            Cortesias concedidas pela Kolo são acessos próprios, não Trials.
+          </p>
           <p>
             A assinatura renova mensalmente até o cancelamento. O checkout
             apresenta preço, periodicidade e data da primeira cobrança antes da

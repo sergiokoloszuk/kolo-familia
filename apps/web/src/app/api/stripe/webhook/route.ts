@@ -168,10 +168,8 @@ async function onCheckoutSessionCompleted(
   // Sessão concluída SEM pagamento (fluxo assíncrono ainda pendente) não
   // concede acesso — quem concede é o `async_payment_succeeded` ou o
   // `invoice.payment_succeeded` que vêm depois. Grava só o vínculo.
-  // `no_payment_required` NÃO é dinheiro: é o status normal de checkout com
-  // Trial. Só a campanha BF registrada abaixo pode transformar isso em acesso.
+  // `no_payment_required` NÃO é dinheiro e nunca concede acesso.
   const pago = session.payment_status === "paid";
-  const emTrialPromocional = blackFriday && subscription?.status === "trialing";
 
   const patch: Record<string, unknown> = {
     stripe_customer_id: customerId,
@@ -179,10 +177,7 @@ async function onCheckoutSessionCompleted(
     current_period_end: currentPeriodEnd,
     cancel_at_period_end: false,
   };
-  if (emTrialPromocional) {
-    patch.status = "trialing";
-    patch.trial_ends_at = isoFromUnix(subscription?.trial_end ?? null);
-  } else if (pago) {
+  if (pago) {
     patch.status = "active";
     // Regularizou pagando de novo → limpa o carimbo de dunning, senão a linha
     // fica active com carimbo antigo e o cron de exclusão pode encontrá-la
@@ -221,7 +216,7 @@ async function onCheckoutSessionCompleted(
         familyId,
         eventId: event.id,
         eventType: event.type,
-        decisao: emTrialPromocional ? "preserva_trial" : "converte",
+        decisao: "converte",
         campos: ["checkout_concluido_em", "convertido_em"],
       },
     );
@@ -230,13 +225,13 @@ async function onCheckoutSessionCompleted(
   // FUNIL (29/11/2026): "acesso liberado" para o dashboard, ao lado do
   // `checkout_iniciado`. Só depois da escrita conferida. O Stripe reenvia
   // eventos: conte por `stripe_event_id` ou por família, nunca por linha.
-  if (pago || emTrialPromocional) {
+  if (pago) {
     await trackEventServer(admin, {
       familyId,
       evento: "acesso_liberado",
       detalhe: {
         stripe_event_id: event.id,
-        status: emTrialPromocional ? "trialing" : "active",
+        status: "active",
         black_friday_2026: blackFriday,
       },
     });
@@ -249,7 +244,7 @@ async function onCheckoutSessionCompleted(
   // A função é segura de chamar sempre: ela mesma confere se está `active` e
   // se a família já foi recebida alguma vez. Não existe regra aqui — a regra
   // mora num lugar só, e o reconciliador chama a MESMA.
-  if (pago && !emTrialPromocional) await talvezReceberComoAssinante(admin, familyId);
+  if (pago) await talvezReceberComoAssinante(admin, familyId);
 }
 
 async function onSubscriptionChanged(
@@ -339,47 +334,6 @@ async function onSubscriptionDeleted(
       eventType: event.type,
     });
     return;
-  }
-
-  // Na Black Friday a assinatura pode ser criada ainda durante os 15 dias
-  // gratuitos. Se a família cancelar antes da primeira cobrança, o Stripe
-  // apaga a assinatura — mas isso não pode apagar os dias gratuitos que ela
-  // já ganhou. A participação registrada no banco é a fonte dessa data.
-  if (sub.metadata?.campanha === BLACK_FRIDAY_2026.chave) {
-    const { data: participacao, error: participacaoError } = await admin
-      .from("black_friday_2026_participacoes")
-      .select("trial_fim_em")
-      .eq("family_account_id", familyId)
-      .maybeSingle();
-    if (participacaoError) throw participacaoError;
-
-    const trialFim = participacao?.trial_fim_em as string | null | undefined;
-    if (trialFim && new Date(trialFim).getTime() > Date.now()) {
-      const patch = {
-        status: "trialing",
-        trial_ends_at: trialFim,
-        stripe_subscription_id: null,
-        current_period_end: null,
-        cancel_at_period_end: false,
-      };
-      await conferirEscrita(
-        admin
-          .from("subscription_accesses")
-          .update(patch)
-          .eq("family_account_id", familyId)
-          .select("family_account_id"),
-        {
-          kind: "stripe_subscription_deleted_trial_black_friday_preservado",
-          familyId,
-          eventId: event.id,
-          eventType: event.type,
-          decisao: "preserva_trial",
-          campos: Object.keys(patch),
-          stripeStatus: sub.status,
-        },
-      );
-      return;
-    }
   }
 
   // Cancelamento real: autoridade total, rebaixa inclusive quem está active.

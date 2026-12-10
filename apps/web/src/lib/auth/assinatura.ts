@@ -2,16 +2,17 @@
  * Regra ÚNICA de "a assinatura libera o uso?". Usada no guarda de escrita
  * (requireActiveWrite) e no bloqueio de acesso do app (layout).
  *
- * Pega o bug do trial: antes o status ficava "trialing" pra sempre e liberava
- * acesso grátis infinito. Aqui o trial só vale ATÉ trial_ends_at.
+ * Desde 10/12/2026, `trialing` é apenas um registro histórico e NÃO libera
+ * produto. A demonstração pública de 20 minutos é outra jornada e não cria
+ * assinatura nem acesso ao app.
  *
  * Falha de pagamento (dunning): `past_due` dá GRACA_DIAS de graça a partir da
  * falha (carimbada em `pagamento_falhou_em`); depois BLOQUEIA. Os dados ficam
  * guardados até RETENCAO_DIAS da falha — depois um cron apaga (ver o cron de
  * exclusão). Recuperou o pagamento → status volta a active + carimbo limpo.
  *
- * Libera em: cortesia válida, active, trialing dentro do prazo, past_due dentro
- * da graça (com carimbo). Bloqueia em: trial vencido, trialing sem data,
+ * Libera em: cortesia válida, active e past_due dentro
+ * da graça (com carimbo). Bloqueia em: qualquer trialing,
  * past_due SEM carimbo (trial encerrado sem cartão), paused, canceled, past_due
  * fora da graça, ou sem row.
  */
@@ -70,7 +71,10 @@ export function assinaturaLiberada(
     return dias < GRACA_DIAS;
   }
 
-  if (sub.status === "trialing") return trialValido(sub, agora);
+  // Política definitiva: não existe mais Trial de 7 ou 15 dias. Mesmo uma
+  // linha legada com data futura não concede acesso. Ela permanece consultável
+  // somente para histórico e auditoria.
+  if (sub.status === "trialing") return false;
 
   return false;
 }

@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, createServiceRoleClient } from "@/lib/supabase/server";
+import { requireOnboardingAccess } from "@/lib/auth/onboarding-access";
 
 /**
  * Boas-vindas (Sprint A): mãe escolhe a janela de WhatsApp e marca que viu a
@@ -46,6 +47,7 @@ export async function salvarBoasVindas(
       .eq("user_id", user.id)
       .single();
     if (!family) return { ok: false, error: "Família não inicializada." };
+    await requireOnboardingAccess(createServiceRoleClient(), family.id);
 
     const janela = JANELAS[data.janela];
 
@@ -94,6 +96,7 @@ export async function pularBoasVindas(): Promise<void> {
     .eq("user_id", user.id)
     .single();
   if (!family) return;
+  await requireOnboardingAccess(createServiceRoleClient(), family.id);
 
   await supabase
     .from("family_accounts")

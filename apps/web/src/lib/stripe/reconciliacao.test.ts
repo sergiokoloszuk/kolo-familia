@@ -199,7 +199,7 @@ describe("população: divergência, não lista de status", () => {
     expect(sync.chamadas).toHaveLength(0);
   });
 
-  it("família COM acesso fica fora da população — zero chamada ao Stripe", async () => {
+  it("pagamento, cortesia e graça ficam fora; Trial com vínculo é sempre conferido", async () => {
     const banco = criarBanco([
       familia("ativa", { ...COM_VINCULO, status: "active" }),
       familia("trial_valido", { ...COM_VINCULO, trial_ends_at: DAQUI_A_5_DIAS }),
@@ -210,12 +210,16 @@ describe("população: divergência, não lista de status", () => {
         pagamento_falhou_em: new Date(AGORA - 1 * DIA).toISOString(),
       }),
     ]);
-    const sync = sincronizadorQueEscreve(banco, {});
+    const sync = sincronizadorQueEscreve(banco, {
+      trial_valido: { status: "trialing", stripeStatus: "trialing" },
+    });
 
     const r = await reconciliarDivergencias(comoAdmin(banco), { sincronizar: sync.fn });
 
-    expect(r.candidatas).toBe(0);
-    expect(r.chamadasStripe).toBe(0);
+    expect(r.candidatas).toBe(1);
+    expect(r.chamadasStripe).toBe(1);
+    expect(r.verificadasSemAcesso).toBe(1);
+    expect(sync.chamadas).toEqual(["trial_valido"]);
     // E ninguém foi tocado.
     expect(banco.linha("ativa")?.status).toBe("active");
     expect(banco.linha("graca")?.status).toBe("past_due");

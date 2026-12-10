@@ -3,25 +3,20 @@ import type { ReactNode } from "react";
 import { differenceInCalendarDays } from "date-fns";
 import { loadFamilyContext } from "@/lib/auth/require-user";
 import { createServiceRoleClient } from "@/lib/supabase/server";
-import { assinaturaLiberada, pagamentoEmFalha, diasAteExclusao, acessoEncerradoSemPagar, testeJaUsadoAntes } from "@/lib/auth/assinatura";
+import { assinaturaLiberada, pagamentoEmFalha, diasAteExclusao } from "@/lib/auth/assinatura";
 import { economiaAnual, formatarBRL, lerPlanosParaExibir } from "@/lib/billing/planos";
 import { Sidebar } from "./sidebar";
-import { TrialGate } from "./trial-gate";
+import { AssinaturaGate } from "./assinatura-gate";
 import { PagamentoGate } from "./pagamento-gate";
 import { PageViewTracker } from "./page-view-tracker";
 import { idadeAnos } from "@/lib/idade";
 import { lerCriancaAtivaId, resolverCriancaAtiva } from "@/lib/crianca-ativa";
-import {
-  podeSolicitarTrialBlackFriday,
-  resolverSituacaoBlackFridayDaFamilia,
-} from "@/lib/billing/oferta-familia";
+import { resolverSituacaoBlackFridayDaFamilia } from "@/lib/billing/oferta-familia";
 import { BLACK_FRIDAY_2026 } from "@/lib/billing/black-friday-2026";
 
 export default async function AppLayout({ children }: { children: ReactNode }) {
   const { user, supabase, family } = await loadFamilyContext();
   if (!family) redirect("/onboarding");
-  if (!family.onboarding_completed) redirect("/onboarding");
-  if (!family.boas_vindas_vista_at) redirect("/boas-vindas");
 
   // Co-acesso (analista de tráfego) casa por user_id OU e-mail: o admin pode
   // ter cadastrado o e-mail ANTES de a pessoa criar a conta (aí user_id ficou
@@ -89,9 +84,11 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
   const isAdmin = Boolean(acesso?.ativo);
   const isAnalista = (coAcesso?.length ?? 0) > 0;
 
-  // Bloqueio de acesso: trial vencido / assinatura inativa (e não é admin,
-  // analista de tráfego ou cortesia) → tela "assine pra continuar". Sem isso,
-  // o status ficava "trialing" pra sempre e o acesso vazava de graça.
+  // PAGAMENTO VEM ANTES DO ONBOARDING. Antes, os redirects do onboarding
+  // ficavam acima deste gate: uma conta recém-criada preenchia toda a família,
+  // recebia boas-vindas e só depois descobria que precisava pagar. Agora a
+  // pessoa sem acesso vê o checkout primeiro; após a confirmação do webhook,
+  // este mesmo layout a encaminha ao onboarding logo abaixo.
   if (!isAdmin && !isAnalista && !assinaturaLiberada(sub)) {
     if (pagamentoEmFalha(sub)) {
       return <PagamentoGate diasRestantes={diasAteExclusao(sub)} />;
@@ -106,12 +103,6 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     const ofertaBlackFriday = situacaoBlackFriday.oferta;
     const ofertaBlackFridayIndisponivel = !situacaoBlackFriday.consultaConfiavel ||
       (situacaoBlackFriday.direitoAoPreco && !ofertaBlackFriday);
-    const podePedirTrialBlackFriday = podeSolicitarTrialBlackFriday({
-      assinatura: sub,
-      consultaConfiavel: situacaoBlackFriday.consultaConfiavel,
-      jaParticipa: situacaoBlackFriday.participa,
-      estado: situacaoBlackFriday.estado,
-    });
     const mensalCent = ofertaBlackFriday
       ? BLACK_FRIDAY_2026.valorCentavos
       : planos.mensal.centavos;
@@ -119,10 +110,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
     const economiaCalculada = economiaAnual(mensalCent, anualCent);
     const economia = economiaCalculada ? formatarBRL(economiaCalculada.centavos) : null;
     return (
-      <TrialGate
-        vencido={acessoEncerradoSemPagar(sub)}
-        jaUsouAntes={testeJaUsadoAntes(sub)}
-        podePedirTrialBlackFriday={podePedirTrialBlackFriday}
+      <AssinaturaGate
         ofertaBlackFriday={Boolean(ofertaBlackFriday)}
         ofertaBlackFridayIndisponivel={ofertaBlackFridayIndisponivel}
         precoMensal={ofertaBlackFridayIndisponivel ? null : formatarBRL(mensalCent)}
@@ -131,6 +119,9 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       />
     );
   }
+
+  if (!family.onboarding_completed) redirect("/onboarding");
+  if (!family.boas_vindas_vista_at) redirect("/boas-vindas");
   const nomeUsuario =
     profile?.como_chamar?.trim() ||
     profile?.nome_mae?.trim() ||

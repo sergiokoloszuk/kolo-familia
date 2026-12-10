@@ -10,6 +10,7 @@ import { familiasInternas } from "@/lib/analytics/internos";
 import type { RascunhoOnboarding } from "@/lib/onboarding/salvar-conversacional";
 import { whatsappDaAyla } from "@/lib/config/geral";
 import { jornadaSemTrial } from "@/lib/billing/virada-comercial";
+import { onboardingLiberado } from "@/lib/auth/onboarding-access";
 import { OnboardingWizard, type InitialState, type Membro } from "./wizard";
 import { OnboardingConversacional } from "./conversacional";
 
@@ -30,6 +31,11 @@ export default async function OnboardingPage() {
     );
   }
 
+  const admin = createServiceRoleClient();
+  if (!(await onboardingLiberado(admin, family.id))) {
+    redirect("/assinatura?de=onboarding");
+  }
+
   if (family.onboarding_completed) {
     redirect(family.boas_vindas_vista_at ? "/painel" : "/boas-vindas");
   }
@@ -37,7 +43,6 @@ export default async function OnboardingPage() {
   // Chave de troca (Fatia 3): fluxo NOVO conversacional vs wizard antigo.
   // "todos" = todos; "teste" = contas internas OU quem tem o cookie kolo_onb=novo
   // (pra testar num cadastro novo sem expor os leads); "antigo" = o wizard.
-  const admin = createServiceRoleClient();
   const modo = await lerModo(admin);
   let usarNovo = modo === "todos";
   if (modo === "teste") {

@@ -7,8 +7,8 @@ const fonte = (caminho: string) => readFileSync(join(process.cwd(), caminho), "u
 
 describe("inventário de criação de Trial", () => {
   it("os dois onboardings chegam apenas à casca que não concede", () => {
-    expect(fonte("src/app/onboarding/actions.ts")).toContain("await iniciarTrial(admin, family.id)");
-    expect(fonte("src/lib/onboarding/salvar-conversacional.ts")).toContain("await iniciarTrial(admin, familyId)");
+    expect(fonte("src/app/onboarding/actions.ts")).not.toContain("iniciarTrial");
+    expect(fonte("src/lib/onboarding/salvar-conversacional.ts")).not.toContain("iniciarTrial");
     expect(fonte("src/lib/trial/iniciar.ts")).not.toMatch(/\.rpc\(\s*["']iniciar_trial_se_apto["']/);
   });
 
@@ -18,12 +18,12 @@ describe("inventário de criação de Trial", () => {
     expect(cortesia).toMatch(/trial_ends_at:\s*null/);
   });
 
-  it("a ferramenta que cria trialing é exclusiva do Preview e de contas QA", () => {
+  it("nem a ferramenta de QA cria trialing", () => {
     const qa = fonte("src/app/admin/teste/actions.ts");
     expect(qa).toContain('process.env.VERCEL_ENV !== "preview"');
     expect(qa).toContain('NEXT_PUBLIC_SUPABASE_URL');
     expect(qa).toContain("CONTAS_QA");
-    expect(qa).toContain('status: "trialing"');
+    expect(qa).not.toContain('status: "trialing"');
   });
 
   it("a antiga flag pós-Trial não consegue reabrir a Ayla", () => {
@@ -52,14 +52,22 @@ describe("direitos que a mudança precisa preservar", () => {
     }, agora)).toBe(true);
   });
 
-  it("Trial já em curso continua liberado até a sua data final", () => {
+  it("registro histórico de Trial não libera acesso, mesmo com data futura", () => {
     expect(assinaturaLiberada({
       status: "trialing",
       trial_ends_at: "2026-12-10T00:00:00Z",
-    }, agora)).toBe(true);
+    }, agora)).toBe(false);
     expect(assinaturaLiberada({
       status: "trialing",
       trial_ends_at: "2026-12-09T17:59:59Z",
     }, agora)).toBe(false);
+  });
+
+  it("a migração definitiva fecha RPCs, gatilho e estado auditável", () => {
+    const sql = fonte("../../supabase/migrations/0105_sem_trial_definitivo.sql");
+    expect(sql).toContain("TRIAL_ENCERRADO_DEFINITIVAMENTE");
+    expect(sql).toContain("sem_trial_politica_definitiva");
+    expect(sql).toContain("encerrado_definitivo_v1");
+    expect(sql).toContain("black_friday_2026_estado', 'encerrada");
   });
 });

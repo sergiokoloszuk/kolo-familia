@@ -5,8 +5,6 @@ import { getAnthropicClient, MODELS } from "@/lib/ia/anthropic";
 import { createClient, createServiceRoleClient } from "@/lib/supabase/server";
 import { logServerError } from "@/lib/log";
 import { notificarFeedback } from "@/lib/admin/notificacoes";
-import { TRIAL_DIAS } from "@/lib/billing/fatos-comerciais";
-import { jornadaSemTrial } from "@/lib/billing/virada-comercial";
 import { formatarBRL, lerPlanosParaExibir } from "@/lib/billing/planos";
 
 /**
@@ -52,7 +50,7 @@ const MAPA = `# Mapa do app Kolo Família (telas reais e o que se faz em cada um
   - /configuracoes/familia (Mapa familiar): quem cuida junto (pai, avós, babá, professora, terapeuta).
   - /configuracoes/avatar (Avatar): criar/editar o avatar ilustrado de cada criança, em vários estilos.
   - /configuracoes/regras (Alertas e adaptações): alertas automáticos e adaptações sugeridas.
-- /assinatura (Assinatura): ver o plano e o período de teste, assinar (mensal ou anual), gerenciar pagamento/cartão e CANCELAR.
+- /assinatura (Assinatura): ver e assinar o plano mensal ou anual, gerenciar pagamento/cartão e CANCELAR. Não existe Trial. A demonstração pública de 20 minutos é separada e não libera o app.
 
 Para SAIR DA CONTA (logout): use "Sair da conta" no rodapé do menu lateral (à esquerda), que pede confirmação.`;
 
@@ -62,7 +60,7 @@ Regras:
 - Responda em passos curtos e claros, em português simples e acolhedor.
 - Use SOMENTE as telas reais do mapa abaixo. Nunca invente telas ou caminhos.
 - Indique a tela principal pra ir e, se útil, o caminho (ex.: Configurações > Minha conta).
-- PODE informar o valor do plano, o período de teste e como cancelar — use os "Fatos atuais" abaixo e NUNCA invente valores.
+- PODE informar o valor do plano, explicar a demonstração e como cancelar — use os "Fatos atuais" abaixo e NUNCA invente valores.
 - Se a pessoa pedir algo que o app não faz, diga isso com gentileza e sugira o mais próximo.
 
 # Classifique a mensagem (campo "tipo")
@@ -83,17 +81,12 @@ Regras:
 /** System prompt com fatos AO VIVO (preço vem da tabela; não fica velho). */
 function montarSystem(
   precos: { mensal: string | null; anual: string | null },
-  semTrial = false,
 ): string {
-  // Virada comercial (`lib/billing/virada-comercial`): quem chega não ganha
-  // dias grátis; quem já tem teste vê o prazo na tela de Assinatura.
-  const teste = semTrial
-    ? "- Teste grátis: não existe para novas contas. Quem já tem um teste em andamento vê o prazo na tela de Assinatura."
-    : `- Teste grátis: ${TRIAL_DIAS} dias, sem precisar de cartão.`;
   const fatos = `# Fatos atuais (use estes valores; NÃO invente)
 - Plano mensal: ${precos.mensal ?? "ver na tela de Assinatura"}.
 - Plano anual: ${precos.anual ?? "ver na tela de Assinatura"}.
-${teste}
+- Trial de 7 ou 15 dias: não existe mais e não pode ser oferecido.
+- Demonstração: conversa pública gratuita de até 20 minutos, separada da conta e da assinatura; não libera onboarding, app ou atendimento continuado.
 - Cancelar: na tela de Assinatura, use "Gerenciar assinatura" para cancelar a renovação. Cancelar a assinatura NÃO apaga a conta nem os registros. Para apagar definitivamente os dados, use Configurações > Minha conta.`;
   return `${SYSTEM_BASE}\n\n${fatos}\n\n${MAPA}`;
 }
@@ -137,10 +130,7 @@ export async function perguntarAjuda(
       return { ok: false, error: "A ajuda inteligente não está configurada no servidor." };
     }
 
-    const system = montarSystem(
-      await lerPrecos(),
-      await jornadaSemTrial(createServiceRoleClient()),
-    );
+    const system = montarSystem(await lerPrecos());
 
     let raw = "";
     for (const model of [MODELS.leve, MODELS.principal]) {

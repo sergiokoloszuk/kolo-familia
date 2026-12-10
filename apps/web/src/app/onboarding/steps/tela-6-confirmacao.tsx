@@ -35,6 +35,7 @@ export function Tela6Confirmacao({
   onComplete: (destino: "/kolo-vivo" | "/estrategias", janela: JanelaKey | null) => void;
   onPrevious: () => void;
 }) {
+  void semTrial;
   const [janela, setJanela] = useState<JanelaKey | null>(null);
 
   // Quantas famílias novas chegam a ver o guia. NÃO prova que assistiu — prova
@@ -75,9 +76,7 @@ export function Tela6Confirmacao({
           <div>
             <p className="font-medium">Tudo pronto, {apelido}.</p>
             <p className="mt-1 text-sm text-muted-foreground">
-              {semTrial
-                ? "Seu cadastro está feito. No próximo passo você escolhe o seu plano e a gente começa."
-                : "Seu período gratuito começa agora. Sem cartão e sem cobrança automática."}
+              Pagamento confirmado e cadastro concluído. Agora a gente começa.
             </p>
           </div>
         </div>

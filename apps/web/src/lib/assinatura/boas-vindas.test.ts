@@ -242,12 +242,10 @@ describe("a fiação — uma regra, dois chamadores", () => {
     expect(iMsg).toBeGreaterThan(iEscrita);
   });
 
-  it("MORDE: só manda se o pagamento foi reconhecido e o trial promocional terminou", () => {
+  it("MORDE: só manda se o pagamento foi reconhecido", () => {
     const src = semComentarios(ler("app/api/stripe/webhook/route.ts"));
     const i = src.indexOf("talvezReceberComoAssinante(");
-    expect(src.slice(Math.max(0, i - 80), i)).toMatch(
-      /if \(pago && !emTrialPromocional\)/,
-    );
+    expect(src.slice(Math.max(0, i - 80), i)).toMatch(/if \(pago\)/);
   });
 
   it("MORDE: a função confere o estado antes de mandar", () => {

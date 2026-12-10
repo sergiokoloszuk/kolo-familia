@@ -93,7 +93,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-018](#pend-018) | Memória e retrato da criança | P1 | ABERTA |
 | [PEND-019](#pend-019) | Estratégias que a família consegue usar | P2 | ABERTA |
 | [PEND-020](#pend-020) | Relatórios para escola, terapeuta e médico | P2 | ABERTA |
-| [PEND-021](#pend-021) | Jornada dos 7 dias de teste e conversão | P1 | ABERTA |
+| [PEND-021](#pend-021) | Jornada dos 7 dias de teste e conversão | P1 | CANCELADA — TRIAL NÃO EXISTE MAIS |
 | [PEND-022](#pend-022) | Fontes Oficiais/Vivas — camada separada da BIA (guarda-chuva) | P2 | INVESTIGADA · DECISÃO PENDENTE |
 | [PEND-023](#pend-023) | Feedback da família e aprendizado | P2 | ABERTA |
 | [PEND-026](#pend-026) | Impacto das funcionalidades no Admin — o que a equipe precisa enxergar | a definir | ABERTA |
@@ -121,7 +121,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-071](#pend-071) | Segurança está ABAIXO do gate de assinatura — trial vencido em crise recebe convite comercial, ou silêncio | P0 | CORRIGIDA, NÃO PUBLICADA |
 | [PEND-072](#pend-072) | Teste do caminho novo cai para o Legacy sem mock do provider | P1 | PARCIALMENTE CORRIGIDA |
 | [PEND-073](#pend-073) | Caminho novo não encurta a resposta em pedido explícito de plano | P2 | ABERTA |
-| [PEND-074](#pend-074) | Condução D0–D7 do Trial não existe em runtime | P1 | IMPLEMENTADA, NÃO PUBLICADA |
+| [PEND-074](#pend-074) | Condução D0–D7 do Trial não existe em runtime | P1 | CANCELADA — AUTOMAÇÃO DESLIGADA |
 | [PEND-075](#pend-075) | Allowlist do caminho novo (AYLA_EXPERIMENTAL_FAMILY_IDS): quem é, e por quê | P3 | RESOLVIDA |
 | [PEND-076](#pend-076) | Teste vencido recebendo servico — FALSO POSITIVO | — | BAIXADA — falso positivo |
 | [PEND-077](#pend-077) | ayla_daily_checkins nunca gravou uma linha — 400 em toda execução desde 0001 | P1 | CORRIGIDA, NÃO PUBLICADA |
@@ -158,9 +158,9 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-109](#pend-109) | Central de Avisos no Admin — Trial · Pós-Trial · Todos | P1 | A INVESTIGAR |
 | [PEND-110](#pend-110) | Satisfação no D3 — perguntar, guardar e usar | P2 | DEFINIDA — NÃO CONSTRUÍDA |
 | [PEND-111](#pend-111) | Indicação — não existe, e o D3 pressupõe que exista | P2 | DECISÃO DE PRODUTO PENDENTE |
-| [PEND-112](#pend-112) | Recuperação dos Trials expirados | P1 | CANCELADA POR DECISÃO DE PRODUTO — AGUARDA PROVA EM PRODUÇÃO |
+| [PEND-112](#pend-112) | Recuperação dos Trials expirados | P1 | CANCELADA — FECHAMENTO DEFINITIVO LOCAL; AGUARDA DEPLOY E PROVA |
 | [PEND-113](#pend-113) | Métricas completas do funil | P1 | A INVESTIGAR |
-| [PEND-114](#pend-114) | WhatsApp obrigatório antes de iniciar o Trial | P1 | AGUARDANDO DECISÃO COM A AGÊNCIA |
+| [PEND-114](#pend-114) | WhatsApp obrigatório antes de iniciar o Trial | P1 | CANCELADA — TRIAL NÃO EXISTE MAIS |
 | [PEND-115](#pend-115) | A Ayla não sabe o preço — e o caminho novo perdeu o bloco que respondia | P0 | PUBLICADA · AGUARDANDO VALIDAÇÃO EM CONVERSA REAL |
 | [PEND-117](#pend-117) | Stack Supabase: CPU anormal e seis serviços ausentes | P1 ALTA | MEDIDA — CAUSA DESCONHECIDA |
 | [PEND-118](#pend-118) | DUNNING_DELETE_ENABLED não existe — a exclusão prometida não executa | P1 ALTA | CORREÇÃO LOCAL PREPARADA · NÃO PUBLICADA · NÃO ATIVADA |
@@ -171,7 +171,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-123](#pend-123) | Assinatura anômala: active com cancel_at_period_end e período vencido | P2 | MEDIDA — NÃO DIAGNOSTICADA |
 | [PEND-124](#pend-124) | configuracao_geral não existe em produção — migração 0068 nunca aplicada | P2 | MEDIDA — IMPACTO NÃO PROVADO |
 | [PEND-125](#pend-125) | 31% dos cadastros nunca confirmam o e-mail e nunca entram | P0 | MEDIDA — CAUSA NÃO ISOLADA |
-| [PEND-126](#pend-126) | A jornada D0–D7 do Trial não acontece: 2 dias de 8, e 94% nunca são contactadas | P0 | MEDIDA — NÃO CORRIGIDA |
+| [PEND-126](#pend-126) | A jornada D0–D7 do Trial não acontece: 2 dias de 8, e 94% nunca são contactadas | P0 | CANCELADA — TRIAL NÃO EXISTE MAIS |
 | [PEND-127](#pend-127) | Atribuição e funil do dashboard misturam landing, canal, testes e janelas | P1 | PUBLICADA · CTA BASE44 E PROVA DE NOVOS CADASTROS PENDENTES |
 | [PEND-128](#pend-128) | O contato do suporte ainda está duplicado no documento trial v4 | P2 | PARCIALMENTE CORRIGIDA |
 | [PEND-129](#pend-129) | O HMAC do código de ativação tem valor padrão público no código | P0 | MEDIDA — IMPACTO EM PRODUÇÃO NÃO CONFIRMADO |
@@ -192,9 +192,9 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-151](#pend-151) | Se os dois contextos falharem, a família não recebe nada | P1 | IMPLEMENTADA/PUBLICADA · AGUARDANDO PROVA REAL |
 | [PEND-152](#pend-152) | 27 famílias que chegaram ao D2+ nunca receberam convite de assinatura | P1 ALTA | MEDIDA · NÃO INVESTIGADA |
 | [PEND-153](#pend-153) | Onde o onboarding realmente quebra — e a correção de uma leitura errada | P1 ALTA | MEDIDA 26/08 · INSTRUMENTADA · AGUARDANDO VOLUME |
-| [PEND-155](#pend-155) | O teste de 7 dias começa na criação da conta, não na entrada real | P0 | DIAGNOSTICADA · FASE 1 VERSIONADA, NÃO PUBLICADA |
+| [PEND-155](#pend-155) | O teste de 7 dias começa na criação da conta, não na entrada real | P0 | RESOLVIDA LOCALMENTE — LOGIN NÃO INICIA TRIAL |
 | [PEND-156](#pend-156) | A resposta pós-Trial tem duas vozes | P1 | CORRIGIDA · SMOKE REAL VERDE · PRONTA PARA BAIXA |
-| [PEND-157](#pend-157) | Quem cancelou uma assinatura recebe copy de "período grátis" | P2 | REGISTRADA · NÃO CORRIGIDA |
+| [PEND-157](#pend-157) | Quem cancelou uma assinatura recebe copy de "período grátis" | P2 | RESOLVIDA LOCALMENTE — RAMO REMOVIDO |
 | [PEND-158](#pend-158) | Testes que leem o fonte com janela de N bytes quebram por comentário | P2 | 2 CORRIGIDOS · RESTO NÃO VARRIDO |
 | [PEND-159](#pend-159) | O portão do e-mail está desligado no app, não no lugar certo (Easypanel) | P2 | CONTORNO NO AR · VIRAR A ENV ESTÁ EM DÚVIDA (ver revisão abaixo) |
 | [PEND-160](#pend-160) | Ligar o Google agora abre tomada de conta — a confirmação de e-mail era o que segurava | — | CANCELADA POR DECISÃO (31/08/2026) |
@@ -252,7 +252,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-220](#pend-220) | Ayla precisa conhecer e navegar toda a plataforma sem inventar caminhos | P1 | ABERTA — depende da fundação da PEND-218 |
 | [PEND-221](#pend-221) | Avatar original assistido por foto, com roupa e privacidade | P1 | ABERTA — depende de PEND-218 e revisão de privacidade |
 | [PEND-222](#pend-222) | Círculo de personagens para histórias e rotinas | P2 | ABERTA — depende de PEND-221 |
-| [PEND-223](#pend-223) | Jornada conduzida do trial para história e rotina visual | P1 | ABERTA — executar depois de PEND-218 e PEND-220 |
+| [PEND-223](#pend-223) | Jornada conduzida do trial para história e rotina visual | P1 | CANCELADA COMO TRIAL — REDEFINIR SE VOLTAR COMO JORNADA PAGA |
 | [PEND-224](#pend-224) | Explicar a escolha antes dos botões e ampliar brincadeiras como ensaio social | P1 | ABERTA — evidência de incompreensão real |
 | [PEND-227](#pend-227) | Rotina perde a proposta quando a família corrige em dois balões rápidos | P0 | EM PRODUÇÃO — recuperação concluída; uso natural dos cartões em monitoramento |
 | [PEND-229](#pend-229) | Qualidade, profundidade e concisão da conversa da Ayla no WhatsApp | P1 | EM PRODUÇÃO — prova conversacional e latência ponta a ponta pendentes |
@@ -4143,9 +4143,13 @@ Aberta em: 2026-08-08 · Origem: consolidação da PEND-010
 
 ### PEND-021
 **Jornada dos 7 dias de teste e conversão**
-Bloco: **G · Comercial** · Prioridade: **P1** · Estado: **ABERTA**
+Bloco: **G · Comercial** · Prioridade: **P1** · Estado: **CANCELADA — TRIAL NÃO EXISTE MAIS**
 Aberta em: 2026-08-08 · Origem: consolidação da PEND-010 (itens 23, 24, 25) +
 `docs/plano-trial-encantamento.md`
+
+- **Decisão definitiva em 10/12/2026:** esta jornada não deve ser publicada nem
+  retomada. A demonstração pública é separada; login segue para pagamento e só
+  depois para onboarding. O histórico abaixo permanece como evidência.
 
 - **Impacto:** é a frente comercial. Medido em 2026-08-08: **42 famílias em
   teste válido e 121 que já saíram dele**. A conversão acontece ou não acontece
@@ -4602,10 +4606,13 @@ Aberta em: 2026-08-15 · Origem: 3 erros de assinatura vistos na Vercel
 
 ### PEND-074
 **Condução D0–D7 do Trial não existe em runtime**
-Bloco: **G · Comercial** · Prioridade: **P1** · Estado: **IMPLEMENTADA, NÃO PUBLICADA**
+Bloco: **G · Comercial** · Prioridade: **P1** · Estado: **CANCELADA — AUTOMAÇÃO DESLIGADA**
 Aberta em: 2026-08-15 · Origem: Bloqueador 4
 Implementada em: 2026-08-15, `lib/trial/jornada.ts` — **atrás da allowlist do
 caminho novo, que continua vazia**. Nenhuma família recebe isto hoje.
+
+- **Decisão definitiva em 10/12/2026:** `runComercial` é no-op e não seleciona
+  nem envia D0/D1/D3. A implementação histórica não deve ser publicada.
 
 - **Impacto:** o Trial de 7 dias não tem condução nenhuma no caminho novo. A
   família entra, conversa e sai sem que a jornada aconteça — e o fechamento
@@ -5926,12 +5933,12 @@ STATUS: **DECISÃO DE PRODUTO PENDENTE** · Aberta em: 2026-08-19
 ### PEND-112
 **Recuperação dos Trials expirados**
 Bloco: **G · Comercial** · Prioridade: **P1** · **ORDEM DA FRENTE: —**
-STATUS: **CANCELADA POR DECISÃO DE PRODUTO — AGUARDA PROVA EM PRODUÇÃO** · Aberta em: 2026-08-19
+STATUS: **CANCELADA — FECHAMENTO DEFINITIVO LOCAL; AGUARDA DEPLOY E PROVA** · Aberta em: 2026-08-19
 
 - **DECISÃO EM 09/12/2026:** sem pagamento não existe conversa com a Ayla. O
   modo reativo `AYLA_POS_TRIAL`, que chamava o modelo depois de o gate confirmar
   ausência de acesso, foi retirado do orquestrador. Quem não tem assinatura,
-  cortesia, staff ou Trial legado válido recebe somente o caminho de assinatura;
+  cortesia ou staff recebe somente o caminho de assinatura;
   a demonstração pública permanece um fluxo separado.
 - **INCIDENTE QUE MUDOU A DECISÃO:** após a reconexão do WhatsApp, mensagens
   represadas alcançaram famílias sem acesso; as respostas delas entraram no modo
@@ -5969,6 +5976,26 @@ STATUS: **CANCELADA POR DECISÃO DE PRODUTO — AGUARDA PROVA EM PRODUÇÃO** ·
   schema. A pendência continua parcial até os quatro smokes do critério de
   baixa (sem acesso, pagante, demo e ausência de campanha) serem provados em
   canais reais sem usar família como QA.
+
+- **DECISÃO FINAL E CANDIDATA LOCAL EM 10/12/2026:** não há mais preservação
+  de Trial legado como acesso. `trialing`, mesmo com data futura, é registro
+  histórico e fica bloqueado. Cadastro por senha/OTP/OAuth vai para
+  `/assinatura`; layout, onboarding e boas-vindas exigem pagamento/cortesia ou
+  staff antes de qualquer escrita; checkouts não enviam `trial_end`; as ações
+  da Black Friday e de cancelamento da virada não reabrem 15/7 dias; QA usa
+  acesso de staff sem criar Trial. A migração 0105 encerra a BF, revoga as RPCs
+  de ativação, cancela todo Trial interno, preserva apenas os ids para
+  reconciliação de pagamento e endurece o trigger.
+  O R10 passa a denunciar política não confirmada, BF não encerrada, novo
+  `trialing`, prazo futuro, onboarding ou Ayla antes do pagamento. Contrato:
+  [Sem Trial e pagamento antes do onboarding](specs/sem-trial-pagamento-antes-onboarding.md).
+  Ainda não é produção: exige migração 0105, deploy, health e prova do próximo
+  relatório no aparelho sem criar cobrança nem disparar para família real.
+  Validação local final: build de produção completo, TypeScript, lint focal e
+  `git diff --check` passaram; suíte global ficou em **5.159 aprovados, 7
+  ignorados e 3 falhas**, sendo a PEND-267 conhecida e duas limitações de
+  infraestrutura do worktree Windows (`base2` sem escrita e `git grep ... ||
+  true`). Nenhuma falha pertence a Trial, pagamento, onboarding ou R10.
 
 - **MEDIDO em 18/08:** **80 famílias elegíveis** (teste vencido, sem
   assinatura, com WhatsApp utilizável). As duas contas de QA (`5874a49e` e
@@ -6008,7 +6035,13 @@ STATUS: **A INVESTIGAR** · Aberta em: 2026-08-19
 ### PEND-114
 **WhatsApp obrigatório antes de iniciar o Trial**
 Bloco: **G · Comercial** · Prioridade: **P1** · **ORDEM DA FRENTE: —**
-STATUS: **AGUARDANDO DECISÃO COM A AGÊNCIA** · Aberta em: 2026-08-19
+STATUS: **CANCELADA — TRIAL NÃO EXISTE MAIS** · Aberta em: 2026-08-19
+
+- **Decisão de 10/12/2026:** a pergunta deixou de existir: nenhuma conta inicia
+  Trial, com ou sem WhatsApp. A demonstração de 20 minutos verifica o telefone
+  no próprio fluxo e não cria login/acesso. O produto pago só entra no
+  onboarding depois da confirmação do pagamento. O histórico abaixo é mantido
+  como evidência da causa anterior, não como regra vigente.
 
 - **CAUSA RAIZ, investigada em 18/08:** o relógio do teste começa no cadastro —
   o gatilho `handle_new_user` grava o início da assinatura no `signup`, antes de
@@ -6189,7 +6222,11 @@ Publicada em: 2026-08-24 · `41a1054` · produção servindo às 11:24Z (health 
 ### PEND-155
 **O teste de 7 dias começa na criação da conta, não na entrada real**
 Bloco: **H · Governança** · Prioridade: **P0**
-STATUS: **DIAGNOSTICADA · FASE 1 VERSIONADA, NÃO PUBLICADA** · Aberta em: 2026-08-27
+STATUS: **RESOLVIDA LOCALMENTE — LOGIN NÃO INICIA TRIAL** · Aberta em: 2026-08-27
+
+> Decisão definitiva em 10/12/2026: cadastro cria login para seguir à
+> assinatura; não inicia relógio nem acesso. A prova de produção depende do
+> deploy da candidata e da migração 0105.
 
 > Não é bug de código: é o relógio comercial contando para quem ainda não
 > chegou. Contamina toda métrica de conversão e queima dias de teste de quem
@@ -6905,7 +6942,10 @@ STATUS: **MEDIDA — CAUSA NÃO ISOLADA** · Aberta em: 2026-08-21
 ### PEND-126
 **A jornada D0–D7 do Trial não acontece: 2 dias de 8, e 94% nunca são contactadas**
 Bloco: **A · Condução** · Prioridade: **P0**
-STATUS: **MEDIDA — NÃO CORRIGIDA** · Aberta em: 2026-08-21
+STATUS: **CANCELADA — TRIAL NÃO EXISTE MAIS** · Aberta em: 2026-08-21
+
+> Decisão definitiva em 10/12/2026: não se corrige cobertura de uma jornada
+> descontinuada. O cron comercial foi desligado e o R10 denuncia reabertura.
 
 > Documento ativo ≠ jornada funcionando. O `trial` v4 está publicado e correto;
 > ele simplesmente não alcança quase ninguém.
@@ -7892,7 +7932,11 @@ STATUS: **CORRIGIDA · SMOKE REAL VERDE · PRONTA PARA BAIXA** · Aberta em: 202
 ### PEND-157
 **Quem cancelou uma assinatura recebe copy de "período grátis"**
 Bloco: **G · Comercial** · Prioridade: **P2**
-STATUS: **REGISTRADA · NÃO CORRIGIDA** · Aberta em: 2026-08-28
+STATUS: **RESOLVIDA LOCALMENTE — RAMO REMOVIDO** · Aberta em: 2026-08-28
+
+- **10/12/2026:** o `TrialGate` e a copy de fim de período foram removidos.
+  Cancelado e registro `trialing` histórico seguem à assinatura sem promessa de
+  dias ou acesso. Produção ainda depende do deploy desta candidata.
 
 - **VI NO CÓDIGO:** os textos do ramo pós-Trial e do `TrialGate` dizem "seu
   período grátis acabou" / "terminou". Quem já foi assinante e cancelou não
@@ -11290,7 +11334,11 @@ nenhuma foto original aparece no artefato ou no WhatsApp.
 ### PEND-223
 **Jornada conduzida do trial para história e rotina visual**
 Bloco: **C · Trial / Conversão** · Prioridade: **P1**
-STATUS: **ABERTA — executar depois de PEND-218 e PEND-220** · Aberta em: 2026-09-29
+STATUS: **CANCELADA COMO TRIAL — REDEFINIR SE VOLTAR COMO JORNADA PAGA** · Aberta em: 2026-09-29
+
+Decisão definitiva em 10/12/2026: não existe jornada de Trial a conduzir. Uma
+futura oferta de história/rotina para assinantes deve nascer como outra missão,
+sem reutilizar este gatilho.
 
 Durante o trial, partir dos temas escolhidos e de uma necessidade real para
 oferecer história ou rotina. Se a família aceitar, oferecer avatar como
@@ -13065,6 +13113,32 @@ aplicação passou a mostrar `Z-API: conectada`; Karina confirmou no aparelho o
 recebimento dos testes de 8h e 10h. Testes focados: 16 aprovados; TypeScript,
 lint focal e `git diff --check` aprovados. A pendência permanece PARCIAL porque
 os disparos semanal e mensal ainda não existem.
+
+**10/12/2026 — leitura humana preparada localmente:** Karina recebeu o R10 em
+produção e não conseguiu interpretar os códigos (`S01`, `C01`, `P01`, `O02`).
+A investigação confirmou que “Cadastros” do R08 era `family_accounts.created_at`:
+contas criadas na Kolo Família, não Demo, WhatsApp ou assinatura. A candidata
+local remove os códigos da mensagem, nomeia cada canal, escreve zeros como
+“ninguém/nenhuma”, informa limites de cobertura, acrescenta demonstrações
+iniciadas/concluídas, pessoas com pagamento confirmado e valor recebido
+registrado, e termina com atenção + resumo do dia. Primeiro contato pelo
+WhatsApp continua explicitamente “não separado pelo sistema”; conclusão só é
+afirmada para a Demo. Horário, destino, Z-API, reserva e idempotência não foram
+alterados. **16 testes focados e lint focal passaram; nenhum WhatsApp real foi
+enviado.** Publicação e aceite no aparelho ainda pendentes; semanal e mensal
+permanecem fora desta fatia.
+
+**10/12/2026 — risco de Trial e estágio do pagamento preparados localmente:**
+o R10 ganhou um bloco fixo que confirma a política definitiva sem Trial, exige
+Black Friday encerrada, conta novos `trialing` em 24h e prazos futuros e marca
+qualquer divergência como `🚨 RISCO`. O mesmo relatório separa login de
+pagamento, mostra onde cada login parou e acusa onboarding, boas-vindas ou
+resposta da Ayla antes do pagamento. A demonstração é descrita como jornada
+pública de 20 minutos, nunca como Trial. Publicação, migração 0105 e aceite do
+novo texto no aparelho ainda pendentes; semanal e mensal continuam fora desta
+fatia. Validação local: build, TypeScript, lint focal e `git diff --check`
+verdes; 5.159 testes globais aprovados, com somente a PEND-267 conhecida e duas
+falhas de infraestrutura do worktree Windows fora desta frente.
 
 ---
 

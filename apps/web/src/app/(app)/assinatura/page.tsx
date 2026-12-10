@@ -1,4 +1,4 @@
-import { differenceInCalendarDays, format } from "date-fns";
+import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Check, CreditCard, Info } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,16 +11,12 @@ import { formatarBRL, lerPlanosParaExibir } from "@/lib/billing/planos";
 import { AssinaturaActions } from "./assinatura-actions";
 import { origemValida } from "@/app/(public)/precos/origem";
 import { MarcoOrigem } from "@/app/(public)/precos/marco-origem";
-import {
-  podeSolicitarTrialBlackFriday,
-  resolverSituacaoBlackFridayDaFamilia,
-} from "@/lib/billing/oferta-familia";
+import { resolverSituacaoBlackFridayDaFamilia } from "@/lib/billing/oferta-familia";
 import { BLACK_FRIDAY_2026 } from "@/lib/billing/black-friday-2026";
-import { ativarMeuTrialBlackFriday } from "./actions";
 import { jaPossuiAssinaturaOuCheckoutConcluido } from "@/lib/fiscal/elegibilidade-checkout";
 
 const STATUS_LABEL: Record<string, string> = {
-  trialing: "Em trial",
+  trialing: "Registro antigo sem acesso",
   active: "Ativa",
   past_due: "Pagamento pendente",
   paused: "Pausada",
@@ -77,23 +73,10 @@ export default async function AssinaturaPage(props: PageProps<"/assinatura">) {
   const flash = typeof sp.status === "string" ? sp.status : null;
   const checkoutBlackFriday = sp.campanha === "black-friday-2026";
 
-  const trialDaysLeft =
-    sub?.status === "trialing" && sub.trial_ends_at
-      ? Math.max(0, differenceInCalendarDays(new Date(sub.trial_ends_at), new Date()))
-      : null;
-
   const proximaCobranca =
     sub?.current_period_end ? new Date(sub.current_period_end) : null;
 
-  const statusKey = sub?.status ?? "trialing";
-  const agora = new Date();
-  const podePedirTrialBlackFriday = podeSolicitarTrialBlackFriday({
-    assinatura: sub,
-    consultaConfiavel: situacaoBlackFriday.consultaConfiavel,
-    jaParticipa: situacaoBlackFriday.participa,
-    estado: situacaoBlackFriday.estado,
-    agora,
-  });
+  const statusKey = sub?.status ?? "canceled";
 
   return (
     <div className="flex flex-col gap-8">
@@ -131,11 +114,9 @@ export default async function AssinaturaPage(props: PageProps<"/assinatura">) {
           <Check className="mt-0.5 size-5 shrink-0 text-brand-purple-dark" aria-hidden />
           <p className="text-sm text-brand-purple-dark">
             <strong className="font-semibold">
-              {checkoutBlackFriday ? "Forma de pagamento salva." : "Pagamento confirmado."}
+              {checkoutBlackFriday ? "Pagamento confirmado com sua condição de preço." : "Pagamento confirmado."}
             </strong>{" "}
-            {checkoutBlackFriday
-              ? `Seus ${BLACK_FRIDAY_2026.diasTrial} dias gratuitos continuam completos; a primeira cobrança será feita depois que o teste terminar.`
-              : "Sua assinatura está sendo ativada — recarregue se ainda aparecer como trial em alguns segundos."}
+            {" Sua assinatura está sendo ativada — recarregue a página se necessário."}
           </p>
         </div>
       )}
@@ -151,7 +132,7 @@ export default async function AssinaturaPage(props: PageProps<"/assinatura">) {
       {ofertaBlackFriday && (
         <div className="rounded-2xl border-l-4 border-brand-yellow bg-brand-yellow/10 px-5 py-4">
           <p className="font-semibold text-brand-purple-dark">Sua oferta Black Friday está disponível.</p>
-          <p className="mt-1 text-sm text-foreground/80">R$ 39,90 por mês. Se assinar durante o teste, seus {BLACK_FRIDAY_2026.diasTrial} dias gratuitos continuam completos.</p>
+          <p className="mt-1 text-sm text-foreground/80">R$ 39,90 por mês. O acesso começa após a confirmação do pagamento.</p>
         </div>
       )}
 
@@ -166,23 +147,12 @@ export default async function AssinaturaPage(props: PageProps<"/assinatura">) {
         </div>
       )}
 
-      {podePedirTrialBlackFriday && (
-        <div className="rounded-2xl border-l-4 border-brand-yellow bg-brand-yellow/10 px-5 py-4">
-          <p className="font-semibold text-brand-purple-dark">Você pode experimentar de novo por {BLACK_FRIDAY_2026.diasTrial} dias.</p>
-          <p className="mt-1 text-sm text-foreground/80">É opcional, começa quando você apertar e não pede cartão.</p>
-          <form action={ativarMeuTrialBlackFriday} className="mt-3">
-            <button className="rounded-full bg-brand-purple px-5 py-2 font-semibold text-white">Ativar meus {BLACK_FRIDAY_2026.diasTrial} dias</button>
-          </form>
-        </div>
-      )}
-
       <Card className="rounded-3xl bg-white">
         <CardHeader>
           <CardTitle className="text-base">Estado atual</CardTitle>
           <CardDescription>
             <StatusDescription
               status={statusKey}
-              trialDaysLeft={trialDaysLeft}
               proximaCobranca={proximaCobranca}
               cancelAtPeriodEnd={sub?.cancel_at_period_end ?? false}
             />
@@ -246,19 +216,15 @@ export default async function AssinaturaPage(props: PageProps<"/assinatura">) {
 
 function StatusDescription({
   status,
-  trialDaysLeft,
   proximaCobranca,
   cancelAtPeriodEnd,
 }: {
   status: string;
-  trialDaysLeft: number | null;
   proximaCobranca: Date | null;
   cancelAtPeriodEnd: boolean;
 }) {
   if (status === "trialing") {
-    if (trialDaysLeft === null) return "Trial em andamento.";
-    if (trialDaysLeft === 0) return "Seu trial termina hoje.";
-    return `Faltam ${trialDaysLeft} dia${trialDaysLeft === 1 ? "" : "s"} do seu período grátis.`;
+    return "Registro antigo de teste, sem acesso. Escolha um plano para continuar.";
   }
   if (status === "active") {
     if (cancelAtPeriodEnd && proximaCobranca) {

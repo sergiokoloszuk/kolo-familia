@@ -4,7 +4,6 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth/require-admin";
 import { createServiceRoleClient } from "@/lib/supabase/server";
-import { TRIAL_DIAS } from "@/lib/billing/fatos-comerciais";
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
 
@@ -59,8 +58,9 @@ export async function permissaoTestesQA(): Promise<PermissaoTestesQA> {
  * Recria a família do usuário do zero: apaga a linha de family_accounts
  * (o ON DELETE CASCADE leva TODOS os descendentes — membros, perfil vivo,
  * diários, conversas, mensagens da Ayla, relatórios, etc.) e recria o stub
- * espelhando o trigger handle_new_user (0004): family_accounts +
- * subscription_accesses (trial interno) + ayla_preferences (desativada).
+ * espelhando a jornada atual: family_accounts sem assinatura +
+ * ayla_preferences (desativada). O acesso de QA vem do papel de staff, nunca
+ * de um Trial artificial.
  *
  * O usuário de auth e o controle_acessos NÃO são tocados — só os dados da
  * família. Só é chamado após conferir ambiente, projeto, ator e alvo QA.
@@ -86,12 +86,6 @@ async function recriarFamiliaStub(admin: Admin, userId: string): Promise<ActionR
   if (errNew || !nova) {
     return { ok: false, error: `Falha ao recriar família: ${errNew?.message ?? "sem retorno"}` };
   }
-
-  const trialEnds = new Date(Date.now() + TRIAL_DIAS * 24 * 60 * 60 * 1000).toISOString();
-  const { error: errSub } = await admin
-    .from("subscription_accesses")
-    .insert({ family_account_id: nova.id, status: "trialing", trial_ends_at: trialEnds });
-  if (errSub) return { ok: false, error: `Falha ao recriar assinatura: ${errSub.message}` };
 
   const { error: errAyla } = await admin
     .from("ayla_preferences")

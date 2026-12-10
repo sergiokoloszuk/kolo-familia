@@ -7,8 +7,8 @@ import { useRouter } from "next/navigation";
  * Página-relâmpago pós-cadastro. Existe pra contas criadas via OAuth (Google),
  * que pulam o formulário de cadastro e não disparariam o `form_submit`. Como
  * está no grupo (auth), o GTM carrega aqui → dispara a conversão e encaminha
- * pro onboarding. (O cadastro por e-mail dispara no próprio /signup, então não
- * passa por aqui — sem contagem dupla.) GTM NÃO vai pro /onboarding (privacidade).
+ * pra assinatura. (O cadastro por e-mail dispara no próprio /signup, então não
+ * passa por aqui — sem contagem dupla.) O onboarding só abre após pagamento.
  */
 export default function CadastroOkPage() {
   const router = useRouter();
@@ -22,7 +22,7 @@ export default function CadastroOkPage() {
       // tracking nunca pode segurar o fluxo
     }
     // Pequena espera pra a tag de conversão disparar antes de navegar.
-    const t = setTimeout(() => router.replace("/onboarding"), 700);
+    const t = setTimeout(() => router.replace("/assinatura?de=novo_cadastro"), 700);
     return () => clearTimeout(t);
   }, [router]);
 

@@ -2,7 +2,6 @@
 
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/auth/require-admin";
-import { lerOfertaBlackFridayNoStripe } from "@/lib/billing/oferta-black-friday";
 import { CHAVE_PROVA_BACKUP_BLACK_FRIDAY } from "@/lib/billing/estado-black-friday";
 
 export type AcaoBlackFriday = { ok: true; mensagem: string } | { ok: false; erro: string };
@@ -24,16 +23,8 @@ export async function registrarProvaBackup(formData: FormData): Promise<void> {
 }
 
 export async function ativarBlackFriday(): Promise<void> {
-  const { supabase } = await requireAdmin();
-  const preco = await lerOfertaBlackFridayNoStripe();
-  if (!preco.ok) throw new Error(preco.problema ?? "Preço promocional não validado.");
-
-  const { data, error } = await supabase.rpc("ativar_black_friday_2026");
-  if (error) throw new Error(`A campanha permaneceu desligada: ${error.message}`);
-  if (!data) throw new Error("A campanha não confirmou a ativação.");
-  revalidatePath("/admin/black-friday");
-  revalidatePath("/precos");
-  revalidatePath("/assinatura");
+  await requireAdmin();
+  throw new Error("A campanha de Trial foi encerrada definitivamente e não pode ser reativada.");
 }
 
 export async function pausarBlackFriday(): Promise<void> {

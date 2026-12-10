@@ -71,6 +71,7 @@ function chromeDoPasso(
   nomeCrianca: string | null,
   semTrial = false,
 ): { titulo: string; linha: string } {
+  void semTrial;
   const N = capitalizarNome(nomeCrianca) || "seu filho ou sua filha";
   switch (step) {
     case 1:
@@ -96,7 +97,7 @@ function chromeDoPasso(
       return {
         titulo: "Termos e WhatsApp",
         linha:
-          `Por último, dois aceites: um pros termos de uso e outro pra Ayla poder te mandar mensagem no WhatsApp — a lei pede essa permissão separada, e você pode tirar quando quiser. ${semTrial ? "Depois disso, é só escolher o seu plano." : "Depois disso, seu período gratuito começa."}`,
+          "Por último, dois aceites: um pros termos de uso e outro pra Ayla poder te mandar mensagem no WhatsApp — a lei pede essa permissão separada, e você pode tirar quando quiser. Depois disso, você entra na Kolo.",
       };
     default:
       return { titulo: "Tudo pronto", linha: "" };

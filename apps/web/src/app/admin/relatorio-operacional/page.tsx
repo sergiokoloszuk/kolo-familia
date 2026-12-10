@@ -50,7 +50,7 @@ export default async function RelatorioOperacionalPage({
         <p className="text-sm font-semibold uppercase tracking-wider text-brand-purple">Operação</p>
         <h1 className="mt-2 font-heading text-3xl">Relatórios operacionais das 8h e 10h</h1>
         <p className="mt-2 text-muted-foreground">
-          O cron diário envia ao WhatsApp operacional somente números agregados e códigos técnicos.
+          O cron diário envia ao WhatsApp operacional números agregados em português claro.
           Não inclui nomes, telefones, e-mails, falas nem dados de crianças.
         </p>
       </div>
@@ -74,7 +74,7 @@ export default async function RelatorioOperacionalPage({
       <form action={enviarTesteMonitorOitoHoras} className="rounded-2xl border bg-white p-5">
         <h2 className="font-heading text-xl">Relatório das 8h</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          Testa conexão, cadastros e preços, usando o mesmo destino e a mesma observabilidade do cron.
+          Testa conexão, contas criadas na Kolo e preços, usando o mesmo destino e a mesma observabilidade do cron.
         </p>
         <button type="submit" className="mt-4 rounded-full bg-brand-purple px-5 py-3 font-semibold text-white">
           Enviar teste das 8h agora

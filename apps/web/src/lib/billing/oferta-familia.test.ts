@@ -99,21 +99,21 @@ describe("oferta individual no checkout", () => {
   });
 });
 
-describe("reentrada voluntária no trial da Black Friday", () => {
+describe("Trial da Black Friday encerrado", () => {
   const agora = new Date("2026-11-15T12:00:00Z");
 
   it.each([
     { status: "trialing", trial_ends_at: "2026-11-14T12:00:00Z" },
     { status: "canceled" },
     { status: "past_due", pagamento_falhou_em: null },
-  ])("deixa conta elegível alcançar a ativação mesmo sem acesso: $status", (assinatura) => {
+  ])("não reabre a ativação para estado legado: $status", (assinatura) => {
     expect(podeSolicitarTrialBlackFriday({
       assinatura,
       consultaConfiavel: true,
       jaParticipa: false,
       estado: "ativa",
       agora,
-    })).toBe(true);
+    })).toBe(false);
   });
 
   it.each([
@@ -144,9 +144,9 @@ describe("reentrada voluntária no trial da Black Friday", () => {
     })).toBe(false);
   });
 
-  it("expõe a ativação também no bloqueio global que intercepta a assinatura", () => {
+  it("não expõe ativação no bloqueio global nem na assinatura", () => {
     const gate = readFileSync(
-      join(import.meta.dirname, "../../app/(app)/trial-gate.tsx"),
+      join(import.meta.dirname, "../../app/(app)/assinatura-gate.tsx"),
       "utf8",
     );
     const layout = readFileSync(
@@ -157,12 +157,11 @@ describe("reentrada voluntária no trial da Black Friday", () => {
       join(import.meta.dirname, "../../app/(app)/assinatura/page.tsx"),
       "utf8",
     );
-    expect(gate).toMatch(/form action=\{ativarMeuTrialBlackFriday\}/);
-    expect(gate).toMatch(/Ativar meus \{BLACK_FRIDAY_2026\.diasTrial\} dias/);
-    expect(layout).toMatch(/podePedirTrialBlackFriday=\{podePedirTrialBlackFriday\}/);
+    expect(gate).not.toMatch(/ativarMeuTrialBlackFriday|Ativar meus|diasTrial/);
+    expect(layout).not.toMatch(/podePedirTrialBlackFriday|ativarMeuTrialBlackFriday/);
     expect(layout).toMatch(/ofertaBlackFriday=\{Boolean\(ofertaBlackFriday\)\}/);
     expect(layout).toMatch(/ofertaBlackFridayIndisponivel=\{ofertaBlackFridayIndisponivel\}/);
-    expect(gate).toMatch(/Não vamos trocar sua oferta pelo preço normal/);
+    expect(gate).toMatch(/não concedem? Trial|não cria Trial/i);
     expect(assinatura).toMatch(/situacaoBlackFriday\.direitoAoPreco\s*\? BLACK_FRIDAY_2026\.valorCentavos/);
   });
 });

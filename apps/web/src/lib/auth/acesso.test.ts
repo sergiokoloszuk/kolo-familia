@@ -108,7 +108,7 @@ describe("o caso da Rosangela, em memória", () => {
     expect(await ehStaffPorUserId(fakeSupabase(dados), undefined)).toBe(false);
   });
 
-  it("6. trial VÁLIDO libera sem precisar ser staff", async () => {
+  it("6. Trial com data futura continua bloqueado para família comum", async () => {
     const valido = {
       family_account_id: FAM_COMUM,
       status: "trialing",
@@ -118,7 +118,7 @@ describe("o caso da Rosangela, em memória", () => {
       pagamento_falhou_em: null,
     };
     const dados = { ...base, staff: [], subs: [valido] };
-    expect(await acessoLiberado(fakeSupabase(dados), FAM_COMUM)).toBe(true);
+    expect(await acessoLiberado(fakeSupabase(dados), FAM_COMUM)).toBe(false);
   });
 });
 

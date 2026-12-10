@@ -55,19 +55,6 @@ export async function programarVirada(formData: FormData): Promise<void> {
 }
 
 export async function cancelarVirada(): Promise<void> {
-  const { supabase, user } = await requireAdmin();
-  const { error } = await supabase
-    .from("configuracao_geral")
-    .delete()
-    .eq("chave", CHAVE_VIRADA_COMERCIAL);
-  if (error) throw new Error(`A virada não foi cancelada: ${error.message}`);
-
-  await logEvent({
-    kind: "virada_comercial_cancelada",
-    severity: "info",
-    persistir: true,
-    message: "virada cancelada — volta a jornada com teste de 7 dias",
-    payload: { por: user.id },
-  });
-  revalidar();
+  await requireAdmin();
+  throw new Error("A política sem Trial é definitiva e não pode ser cancelada pelo Admin.");
 }

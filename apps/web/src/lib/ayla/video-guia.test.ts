@@ -103,10 +103,11 @@ describe("uma vez é uma vez", () => {
 });
 
 describe("janela preferida — cada família na dela", () => {
-  it("o runner filtra pela janela, como a rotina diária faz", () => {
+  it("o runner foi mantido como no-op explícito", () => {
     const r = CRON.slice(CRON.indexOf("async function runVideoGuia"), CRON.indexOf("Roda rotina diária"));
-    expect(r).toMatch(/horaAtualLocal >= inicio && horaAtualLocal <= fim/);
-    expect(r).toMatch(/horaLocalHHMM\(agora\)/);
+    expect(r).toContain('politica: "sem_trial_definitivo"');
+    expect(r).toContain("elegiveis: 0");
+    expect(r).not.toMatch(/sendVideoGuia\(/);
   });
 
   it("o cron cobre as QUATRO janelas do produto", () => {
@@ -114,13 +115,10 @@ describe("janela preferida — cada família na dela", () => {
     expect(VERCEL).toMatch(/"\/api\/ayla\/cron\?tipo=video_guia",\s*"schedule": "0 11,15,18,22 \* \* \*"/);
   });
 
-  it("só TRIAL ATIVO — assinante e trial vencido ficam de fora", () => {
+  it("não consulta Trial nem tenta entregar vídeo por automação", () => {
     const r = CRON.slice(CRON.indexOf("async function runVideoGuia"), CRON.indexOf("Roda rotina diária"));
-    expect(r).toMatch(/\.eq\("status", "trialing"\)/);
-    expect(r).toMatch(/new Date\(a\.trial_ends_at as string\) >= agora/);
-    // `filtrarComAcesso` deixaria passar active e past_due — por isso não é
-    // CHAMADO aqui (o nome aparece só no comentário que explica a escolha).
-    expect(r).not.toMatch(/await filtrarComAcesso\(/);
+    expect(r).not.toMatch(/\.eq\("status", "trialing"\)/);
+    expect(r).not.toMatch(/trial_ends_at/);
   });
 
   it("o tipo está registrado na rota", () => {
