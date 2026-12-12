@@ -53,6 +53,10 @@ Já dentro da conversa, a família encontra dois acessos secundários:
 `Atualizar informações` reabre o checklist preenchido. `Atualizar este tema`
 permite corrigir o texto temático. Nenhuma atualização depende de encerrar uma
 conversa. A apresentação resumida não altera nem apaga os dados originais.
+Cada item de `Conversas anteriores` usa a primeira fala da família como
+assunto curto e a data como apoio. Conversa aberta sem fala aparece como
+`Ainda sem assunto`; o resumo é calculado na leitura, sem modelo e sem
+reescrever a mensagem original.
 
 ### Uso pela Ayla
 

@@ -12810,6 +12810,17 @@ STATUS: **PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE** · Aberta em: 2
 Bloco: **B · Ayla** · Prioridade: **P1**
 STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-01
 
+- **12/12/2026, validação humana encontrou histórico indistinguível:** as
+  conversas anteriores de Comunicação exibiam apenas o título fixo `Ayla ·
+  Comunicação` e a data. A candidata local usa a primeira fala da família
+  como assunto curto, inclusive retroativamente, e mostra `Ainda sem assunto`
+  quando a conversa não teve fala; faz isso sem modelo, escrita ou alteração
+  do histórico. A mesma revisão remove `Isso fez sentido?` da conversa
+  recém-aberta: a checagem agora exige ao menos uma mensagem da família.
+  Prova local: 42 testes dirigidos, TypeScript, lint focal e build Next
+  16.2.5/Webpack das 117 páginas passaram. Publicação e nova validação humana
+  ainda pendentes; **veredito deste recorte: PASSOU COM RESSALVAS**.
+
 - **12/12/2026, nova conversa em todos os temas publicada:** a
   tela `/ayla-por-tema` deixou de procurar uma conversa aberta para decidir o
   clique. Os 12 cards agora são um único botão e sempre chamam a action que

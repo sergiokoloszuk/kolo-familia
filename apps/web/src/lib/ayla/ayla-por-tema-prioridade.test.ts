@@ -105,9 +105,17 @@ describe("frente prioritária dos Especialistas", () => {
     expect(HUB_ACTIONS).toContain(".insert({");
     expect(PAGE).toContain("Conversas anteriores");
     expect(PAGE).toContain("O que a Ayla sabe sobre");
+    expect(PAGE).toContain('eq("papel", "user")');
+    expect(PAGE).toContain("resumoConversaAnterior");
     expect(PAGE).toContain('.eq("family_account_id", familyId)');
     expect(PAGE).toContain('.eq("membro_atipico_id", conversa.membro_atipico_id)');
     expect(PAGE).toContain("contextoCandidata.tema === especialista.key");
+  });
+
+  it("não pede avaliação antes da primeira fala da família", () => {
+    expect(PAGE).toMatch(
+      /especialista && temMensagemUsuario && ultimaResposta && !precisaResposta/,
+    );
   });
 
   it("marca cliques estruturados para evitar o classificador sem afetar texto livre", () => {

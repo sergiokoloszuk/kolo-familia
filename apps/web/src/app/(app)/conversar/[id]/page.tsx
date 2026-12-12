@@ -14,6 +14,7 @@ import {
   temaAylaPorKey,
 } from "@/lib/ayla/ayla-por-tema";
 import { idadeAnos } from "@/lib/idade";
+import { resumoConversaAnterior } from "@/lib/ayla/resumo-conversa";
 
 // "Montar plano completo" roda uma chamada longa do Sonnet (server action
 // criarPlanoDaConversa) nesta rota. Sem isso, a função do Vercel estourava o
@@ -103,25 +104,25 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
         )
       : [];
   const checagem =
-    especialista && ultimaResposta && !precisaResposta
+    especialista && temMensagemUsuario && ultimaResposta && !precisaResposta
       ? checagemEspecialista(msgs)
       : null;
   let conversasAnteriores: Array<{
     id: string;
-    titulo: string | null;
+    resumo: string;
     created_at: string;
   }> = [];
 
   if (especialista && conversa.membro_atipico_id) {
     const { data: candidatas } = await supabase
       .from("conversas")
-      .select("id, titulo, created_at, contexto_inicial")
+      .select("id, created_at, contexto_inicial")
       .eq("family_account_id", familyId)
       .eq("membro_atipico_id", conversa.membro_atipico_id)
       .order("created_at", { ascending: false })
       .limit(50);
 
-    conversasAnteriores = (candidatas ?? [])
+    const conversasDoTema = (candidatas ?? [])
       .filter((candidata) => {
         if (candidata.id === conversa.id) return false;
         const contextoCandidata =
@@ -130,10 +131,32 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
           contextoCandidata?.origem === "ayla_por_tema" &&
           contextoCandidata.tema === especialista.key
         );
-      })
-      .map((candidata) => ({
+      });
+    const idsAnteriores = conversasDoTema.map((candidata) => candidata.id as string);
+    const primeiraFalaPorConversa = new Map<string, string>();
+
+    if (idsAnteriores.length > 0) {
+      const { data: falas } = await supabase
+        .from("mensagens_skill")
+        .select("conversa_id, conteudo, created_at")
+        .eq("family_account_id", familyId)
+        .eq("papel", "user")
+        .in("conversa_id", idsAnteriores)
+        .order("created_at", { ascending: true });
+
+      for (const fala of falas ?? []) {
+        const conversaId = fala.conversa_id as string;
+        if (!primeiraFalaPorConversa.has(conversaId)) {
+          primeiraFalaPorConversa.set(conversaId, String(fala.conteudo ?? ""));
+        }
+      }
+    }
+
+    conversasAnteriores = conversasDoTema.map((candidata) => ({
         id: candidata.id as string,
-        titulo: candidata.titulo as string | null,
+        resumo: resumoConversaAnterior(
+          primeiraFalaPorConversa.get(candidata.id as string),
+        ),
         created_at: candidata.created_at as string,
       }));
   }
@@ -184,8 +207,8 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
                           className="flex min-h-11 items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm transition hover:bg-kolo-lilas-bg-2"
                         >
                           <span>
-                            <span className="block font-semibold text-foreground">
-                              {anterior.titulo ?? `Ayla · ${especialista.nome}`}
+                            <span className="line-clamp-2 block font-semibold leading-snug text-foreground">
+                              {anterior.resumo}
                             </span>
                             <span className="block text-xs text-muted-foreground">
                               {formatarDataConversa(anterior.created_at)}
