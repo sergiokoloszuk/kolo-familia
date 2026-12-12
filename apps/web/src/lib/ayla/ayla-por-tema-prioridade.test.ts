@@ -94,11 +94,20 @@ describe("frente prioritária dos Especialistas", () => {
     expect(HUB_ACTIONS).toContain("Revise as opções marcadas e tente novamente.");
   });
 
-  it("a segunda visita oferece consulta e atualização sem botão de encerramento", () => {
-    expect(HUB).toContain("Retrato deste tema");
+  it("cada entrada cria conversa nova e move histórico e memória para dentro dela", () => {
+    expect(HUB).toContain("Iniciar nova conversa");
+    expect(HUB).not.toContain("Continuar conversa");
+    expect(HUB).not.toContain("card.conversaId");
     expect(HUB).toContain("Ver e atualizar");
     expect(HUB).toContain("Atualizar este tema");
     expect(HUB).toContain("perfilEssencialCompleto");
+    expect(HUB_ACTIONS).toContain('.from("conversas")');
+    expect(HUB_ACTIONS).toContain(".insert({");
+    expect(PAGE).toContain("Conversas anteriores");
+    expect(PAGE).toContain("O que a Ayla sabe sobre");
+    expect(PAGE).toContain('.eq("family_account_id", familyId)');
+    expect(PAGE).toContain('.eq("membro_atipico_id", conversa.membro_atipico_id)');
+    expect(PAGE).toContain("contextoCandidata.tema === especialista.key");
   });
 
   it("marca cliques estruturados para evitar o classificador sem afetar texto livre", () => {

@@ -19,8 +19,11 @@ Frase que deve desaparecer:
 
 ### Primeira entrada na seção
 
-Antes dos temas, a família encontra um checklist curto, preenchido uma única
-vez por criança:
+A família encontra os temas imediatamente. Um convite curto e opcional permite
+completar o Perfil Essencial da criança, mas não bloqueia nenhum especialista e
+não precisa ser lido antes de conversar.
+
+Quando a família escolhe completar o Perfil, encontra um checklist curto:
 
 1. como se comunica;
 2. como compreende melhor;
@@ -28,13 +31,20 @@ vez por criança:
 4. interesses atuais, qual ajuda mais e como ajuda.
 
 Cada etapa confirmada é persistida imediatamente. `Ainda estou descobrindo` é
-uma resposta válida. Abandono preserva as etapas já confirmadas; na volta, o
-fluxo reabre na primeira lacuna.
+uma resposta válida. Abandono preserva as etapas já confirmadas; a família pode
+cancelar, conversar e retomar depois na primeira lacuna.
 
 ### Entradas seguintes
 
-O checklist não interrompe novamente. A família entra direto nos temas e pode
-abrir `Retrato deste tema` para consultar:
+O checklist não interrompe novamente. A família entra direto nos temas. Tocar
+em qualquer parte de um card sempre cria uma conversa nova, limpa e focada no
+tema escolhido; uma conversa anterior nunca é carregada automaticamente.
+
+Já dentro da conversa, a família encontra dois acessos secundários:
+
+- `Conversas anteriores`, limitado à mesma família, criança e tema;
+- `O que a Ayla sabe sobre [criança]`, que abre a memória sob demanda para
+  consultar:
 
 - o Perfil Essencial usado em qualquer orientação;
 - o que já está registrado naquele tema;
@@ -42,7 +52,7 @@ abrir `Retrato deste tema` para consultar:
 
 `Atualizar informações` reabre o checklist preenchido. `Atualizar este tema`
 permite corrigir o texto temático. Nenhuma atualização depende de encerrar uma
-conversa.
+conversa. A apresentação resumida não altera nem apaga os dados originais.
 
 ### Uso pela Ayla
 
@@ -56,6 +66,8 @@ camadas: o que a criança gosta e como isso ajuda a participar.
 - escopo por `family_account_id` e `membro_atipico_id` em toda leitura/escrita;
 - troca de criança mostra checklist e retratos da nova criança;
 - a segunda visita reencontra os dados sem depender da conversa anterior;
+- cada entrada por um tema cria uma conversa nova e preserva todas as antigas;
+- o histórico dentro da conversa lista somente o mesmo tema e a mesma criança;
 - atualização substitui o valor confirmado daquela dimensão e não cria cópia;
 - situações confirmadas e fatos explícitos continuam alimentando o tema ao
   longo da conversa pelo mecanismo já publicado.
@@ -85,11 +97,11 @@ sem guardar conteúdo adicional da família.
 | Portão | Critério |
 |---|---|
 | P1 | checklist resolve lacuna real e tem dona |
-| P2 | primeira entrada descobre o fluxo sem palavra mágica |
+| P2 | primeira entrada mostra todos os temas; Perfil opcional não bloqueia conversa |
 | P3 | quatro etapas, sem repetir o que já está preenchido |
-| P4 | abandono retoma da primeira lacuna; segunda visita vai aos temas |
+| P4 | abandono do Perfil não bloqueia; cada escolha de tema abre conversa nova |
 | P5 | duas crianças e duas famílias isoladas |
-| P6 | retrato é reencontrável e editável no dia seguinte |
+| P6 | conversa nova oferece histórico antigo e memória reencontrável/editável |
 | P7 | falha de escrita e tempos por etapa observáveis |
 | P8 | testes focais, build, mobile e produção comprovados |
 

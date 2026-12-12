@@ -12810,6 +12810,22 @@ STATUS: **PREVIEW READY · VALIDAÇÃO AUTENTICADA QA PENDENTE** · Aberta em: 2
 Bloco: **B · Ayla** · Prioridade: **P1**
 STATUS: **EM PRODUÇÃO · VALIDAÇÃO HUMANA PENDENTE** · Aberta em: 2026-12-01
 
+- **12/12/2026, candidata local para nova conversa em todos os temas:** a
+  tela `/ayla-por-tema` deixou de procurar uma conversa aberta para decidir o
+  clique. Os 12 cards agora são um único botão e sempre chamam a action que
+  insere uma conversa nova; nenhuma conversa ou memória anterior é apagada.
+  Dentro da conversa temática, `Conversas anteriores` lista apenas registros
+  da mesma `family_account_id`, `membro_atipico_id` e chave de tema, e `O que a
+  Ayla sabe sobre [criança]` abre o Perfil/retrato já existente. O resumo da
+  memória passou a bullets e suprime somente repetição visual idêntica; os
+  dados originais e as actions de atualização foram preservados. O Perfil
+  Essencial virou convite opcional e deixou de bloquear os cards. Prova local:
+  38 testes dirigidos passaram, incluindo todos os 12 temas; TypeScript e lint
+  focal passaram; build Next 16.2.5/Webpack gerou as 117 páginas. Não houve
+  deploy nem escrita em produção. Ainda faltam smoke autenticado com família
+  de teste, conferência responsiva real e aceite humano; **veredito deste
+  recorte: PASSOU COM RESSALVAS**.
+
 - **07/12/2026, apresentação compartilhada da Demo e dos Especialistas:** o
   portão v5, a normalização mecânica e `RespostaMarkdown` agora tratam fala em
   negrito partida entre parágrafos, marcador vazio ou órfão, `\\n` literal e

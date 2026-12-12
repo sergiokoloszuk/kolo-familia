@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
+import { BookOpen, ChevronLeft, ChevronRight, History } from "lucide-react";
 import { loadFamilyContext } from "@/lib/auth/require-user";
 import { RespostaMarkdown, limparRespostaKolo } from "@/components/resposta-markdown";
 import { ofereceuPlano } from "@/lib/ia/marcadores";
@@ -19,6 +19,11 @@ import { idadeAnos } from "@/lib/idade";
 // criarPlanoDaConversa) nesta rota. Sem isso, a função do Vercel estourava o
 // timeout padrão e o plano "quebrava" no meio. 300s = mesmo teto da história.
 export const maxDuration = 300;
+
+type ContextoInicial = {
+  origem?: string;
+  tema?: string;
+};
 
 /**
  * Conversa individual (P-EST-5 + P-EST-6):
@@ -80,10 +85,7 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
       : membrosRel
     : null;
   const membroNome = membro?.nome ?? null;
-  const contexto = conversa.contexto_inicial as {
-    origem?: string;
-    tema?: string;
-  } | null;
+  const contexto = conversa.contexto_inicial as ContextoInicial | null;
   const especialista =
     contexto?.origem === "ayla_por_tema" && contexto.tema
       ? temaAylaPorKey(contexto.tema)
@@ -104,6 +106,37 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
     especialista && ultimaResposta && !precisaResposta
       ? checagemEspecialista(msgs)
       : null;
+  let conversasAnteriores: Array<{
+    id: string;
+    titulo: string | null;
+    created_at: string;
+  }> = [];
+
+  if (especialista && conversa.membro_atipico_id) {
+    const { data: candidatas } = await supabase
+      .from("conversas")
+      .select("id, titulo, created_at, contexto_inicial")
+      .eq("family_account_id", familyId)
+      .eq("membro_atipico_id", conversa.membro_atipico_id)
+      .order("created_at", { ascending: false })
+      .limit(50);
+
+    conversasAnteriores = (candidatas ?? [])
+      .filter((candidata) => {
+        if (candidata.id === conversa.id) return false;
+        const contextoCandidata =
+          candidata.contexto_inicial as ContextoInicial | null;
+        return (
+          contextoCandidata?.origem === "ayla_por_tema" &&
+          contextoCandidata.tema === especialista.key
+        );
+      })
+      .map((candidata) => ({
+        id: candidata.id as string,
+        titulo: candidata.titulo as string | null,
+        created_at: candidata.created_at as string,
+      }));
+  }
 
   return (
     <div className={especialista ? "mx-auto w-full max-w-4xl overflow-hidden rounded-[32px] bg-kolo-lilas-bg-2 shadow-xl" : "flex flex-col gap-10"}>
@@ -126,6 +159,51 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
             {especialista ? especialista.subtitulo : `Sobre ${membroNome}`}
             {especialista && membroNome ? ` · Sobre ${membroNome}` : null}
           </p>
+        )}
+        {especialista && membroNome && (
+          <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-start">
+            <Link
+              href={`/ayla-por-tema?retrato=${especialista.key}`}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-brand-purple-dark shadow-sm transition hover:bg-brand-yellow"
+            >
+              <BookOpen className="size-4" aria-hidden />
+              O que a Ayla sabe sobre {membroNome}
+            </Link>
+            <details className="group w-full sm:w-auto">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-2 rounded-full bg-white/15 px-4 py-2.5 text-sm font-bold text-white ring-1 ring-white/30 transition hover:bg-white/25 [&::-webkit-details-marker]:hidden">
+                <History className="size-4" aria-hidden />
+                Conversas anteriores ({conversasAnteriores.length})
+              </summary>
+              <div className="mt-2 max-h-72 overflow-y-auto rounded-2xl bg-white p-2 text-foreground shadow-xl sm:min-w-80">
+                {conversasAnteriores.length > 0 ? (
+                  <ul className="flex flex-col gap-1">
+                    {conversasAnteriores.map((anterior) => (
+                      <li key={anterior.id}>
+                        <Link
+                          href={`/conversar/${anterior.id}`}
+                          className="flex min-h-11 items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm transition hover:bg-kolo-lilas-bg-2"
+                        >
+                          <span>
+                            <span className="block font-semibold text-foreground">
+                              {anterior.titulo ?? `Ayla · ${especialista.nome}`}
+                            </span>
+                            <span className="block text-xs text-muted-foreground">
+                              {formatarDataConversa(anterior.created_at)}
+                            </span>
+                          </span>
+                          <ChevronRight className="size-4 shrink-0 text-brand-purple" aria-hidden />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="px-3 py-2 text-sm text-muted-foreground">
+                    Esta é a primeira conversa deste tema.
+                  </p>
+                )}
+              </div>
+            </details>
+          </div>
         )}
       </header>
 
@@ -175,4 +253,17 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
       </div>
     </div>
   );
+}
+
+function formatarDataConversa(iso: string): string {
+  const data = new Date(iso);
+  if (Number.isNaN(data.getTime())) return "Data não informada";
+  return new Intl.DateTimeFormat("pt-BR", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "America/Sao_Paulo",
+  }).format(data);
 }

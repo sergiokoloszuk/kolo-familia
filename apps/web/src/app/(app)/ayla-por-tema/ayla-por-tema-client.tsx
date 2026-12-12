@@ -57,7 +57,6 @@ const ICONES: Record<string, LucideIcon> = {
 type CardInfo = {
   tema: TemaAyla;
   disponivel: boolean;
-  conversaId: string | null;
   retrato: { texto: string; atualizadoEm: string | null };
 };
 
@@ -66,30 +65,28 @@ export function AylaPorTemaClient({
   membroNome,
   perfilEssencial: perfilInicial,
   cards,
+  retratoInicialKey = null,
 }: {
   membroId: string | null;
   membroNome: string | null;
   perfilEssencial: import("@/lib/ayla/perfil-essencial-especialistas").PerfilEssencialEspecialistas;
   cards: CardInfo[];
+  retratoInicialKey?: string | null;
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [temaPendente, setTemaPendente] = useState<string | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [perfilEssencial, setPerfilEssencial] = useState(perfilInicial);
-  const [editandoPerfil, setEditandoPerfil] = useState(
-    !perfilEssencialCompleto(perfilInicial),
-  );
+  const [editandoPerfil, setEditandoPerfil] = useState(false);
   const [cardsAtuais, setCardsAtuais] = useState(cards);
-  const [retratoAberto, setRetratoAberto] = useState<CardInfo | null>(null);
+  const [retratoAberto, setRetratoAberto] = useState<CardInfo | null>(
+    () => cards.find((card) => card.tema.key === retratoInicialKey) ?? null,
+  );
   const perfilCompleto = perfilEssencialCompleto(perfilEssencial);
 
   function abrir(card: CardInfo) {
-    if (!membroId || pending || !card.disponivel || !perfilCompleto) return;
-    if (card.conversaId) {
-      router.push(`/conversar/${card.conversaId}`);
-      return;
-    }
+    if (!membroId || pending || !card.disponivel) return;
     setErro(null);
     setTemaPendente(card.tema.key);
     startTransition(async () => {
@@ -129,7 +126,7 @@ export function AylaPorTemaClient({
           membroId={membroId}
           membroNome={membroNome ?? "seu filho"}
           inicial={perfilEssencial}
-          podeCancelar={perfilCompleto}
+          podeCancelar
           onCancelar={() => setEditandoPerfil(false)}
           onAtualizar={setPerfilEssencial}
           onConcluir={(perfil) => {
@@ -162,15 +159,33 @@ export function AylaPorTemaClient({
             </button>
           </div>
         </section>
+      ) : membroId ? (
+        <section className="flex flex-col gap-3 rounded-2xl border border-brand-purple/10 bg-white px-5 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold text-foreground">
+              Quer deixar as orientações mais pessoais?
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Adicione informações ao Perfil quando quiser. Isso não impede a conversa.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setEditandoPerfil(true)}
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-brand-yellow px-5 py-2.5 text-sm font-bold text-brand-purple-dark"
+          >
+            <Pencil className="size-4" aria-hidden />
+            Completar Perfil (opcional)
+          </button>
+        </section>
       ) : null}
 
-      {perfilCompleto ? (
+      {membroId ? (
         <>
           <GrupoCards
             titulo="Desenvolvimento e habilidades"
             cards={desenvolvimento}
             abrir={abrir}
-            abrirRetrato={setRetratoAberto}
             membroId={membroId}
             pending={pending}
             temaPendente={temaPendente}
@@ -179,20 +194,11 @@ export function AylaPorTemaClient({
             titulo="Regulação e bem-estar"
             cards={bemEstar}
             abrir={abrir}
-            abrirRetrato={setRetratoAberto}
             membroId={membroId}
             pending={pending}
             temaPendente={temaPendente}
           />
         </>
-      ) : membroId && !editandoPerfil ? (
-        <button
-          type="button"
-          onClick={() => setEditandoPerfil(true)}
-          className="rounded-3xl border border-brand-yellow/40 bg-brand-yellow/10 p-6 text-left text-brand-purple-dark"
-        >
-          Complete o Perfil Essencial para abrir os especialistas.
-        </button>
       ) : null}
 
       {retratoAberto && membroId && (
@@ -526,7 +532,6 @@ function GrupoCards({
   titulo,
   cards,
   abrir,
-  abrirRetrato,
   membroId,
   pending,
   temaPendente,
@@ -534,7 +539,6 @@ function GrupoCards({
   titulo: string;
   cards: CardInfo[];
   abrir: (card: CardInfo) => void;
-  abrirRetrato: (card: CardInfo) => void;
   membroId: string | null;
   pending: boolean;
   temaPendente: string | null;
@@ -554,44 +558,31 @@ function GrupoCards({
           const disabled = !membroId || !card.disponivel || pending;
           return (
             <li key={card.tema.key}>
-              <article
-                className="group relative flex min-h-60 w-full flex-col overflow-hidden rounded-[28px] text-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl"
+              <button
+                type="button"
+                onClick={() => abrir(card)}
+                disabled={disabled}
+                aria-label={`${carregando ? "Abrindo" : "Iniciar nova conversa sobre"} ${card.tema.nome}`}
+                className="group relative flex min-h-60 w-full flex-col overflow-hidden rounded-[28px] p-6 text-left text-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:translate-y-0 disabled:hover:shadow-sm"
                 style={{ backgroundColor: card.tema.cor }}
               >
-                <button
-                  type="button"
-                  onClick={() => abrir(card)}
-                  disabled={disabled}
-                  className="flex flex-1 flex-col p-6 text-left disabled:cursor-not-allowed disabled:opacity-55"
-                >
-                  <span className="flex size-11 items-center justify-center rounded-2xl bg-white/18 ring-1 ring-white/25">
-                    <Icon className="size-6" strokeWidth={1.8} aria-hidden />
+                <span className="flex size-11 items-center justify-center rounded-2xl bg-white/18 ring-1 ring-white/25">
+                  <Icon className="size-6" strokeWidth={1.8} aria-hidden />
+                </span>
+                <span className="mt-5 font-heading text-2xl leading-none">{card.tema.nome}</span>
+                <span className="mt-1 text-sm font-semibold text-white/90">{card.tema.subtitulo}</span>
+                <span className="mt-3 max-w-[28ch] text-sm leading-relaxed text-white/82">{card.tema.ajuda}</span>
+                <span className="mt-auto flex items-center justify-between gap-3 pt-5 text-xs font-bold uppercase tracking-[0.11em]">
+                  <span>
+                    {!card.disponivel
+                      ? "Skill ainda não ativa"
+                      : carregando
+                        ? "Abrindo…"
+                        : "Iniciar nova conversa"}
                   </span>
-                  <span className="mt-5 font-heading text-2xl leading-none">{card.tema.nome}</span>
-                  <span className="mt-1 text-sm font-semibold text-white/90">{card.tema.subtitulo}</span>
-                  <span className="mt-3 max-w-[28ch] text-sm leading-relaxed text-white/82">{card.tema.ajuda}</span>
-                  <span className="mt-auto flex items-center justify-between gap-3 pt-5 text-xs font-bold uppercase tracking-[0.11em]">
-                    <span>
-                      {!card.disponivel
-                        ? "Skill ainda não ativa"
-                        : card.conversaId
-                          ? "Continuar conversa"
-                          : carregando
-                            ? "Abrindo…"
-                            : "Conversar"}
-                    </span>
-                    {card.disponivel && <ArrowRight className="size-4" aria-hidden />}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => abrirRetrato(card)}
-                  className="mx-4 mb-4 flex min-h-10 items-center justify-between rounded-2xl bg-white/16 px-4 py-2 text-left text-xs font-bold uppercase tracking-[0.09em] ring-1 ring-white/25 transition hover:bg-brand-yellow hover:text-brand-purple-dark hover:ring-brand-yellow"
-                >
-                  Retrato deste tema
-                  <span aria-hidden className={`size-2 rounded-full ${card.retrato.texto ? "bg-brand-yellow" : "bg-white/45"}`} />
-                </button>
-              </article>
+                  {card.disponivel && <ArrowRight className="size-4" aria-hidden />}
+                </span>
+              </button>
             </li>
           );
         })}
@@ -621,7 +612,18 @@ function RetratoDialog({
   const [texto, setTexto] = useState(card.retrato.texto);
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState<string | null>(null);
-  const resumo = useMemo(() => textoDoPerfilEssencial(perfil), [perfil]);
+  const resumo = useMemo(
+    () => textoDoPerfilEssencial(perfil).split("\n").filter(Boolean),
+    [perfil],
+  );
+  const observacoesTema = useMemo(() => {
+    const compartilhadas = new Set(resumo.map(normalizarBullet));
+    return texto
+      .split(/\r?\n/)
+      .map((item) => item.trim())
+      .filter(Boolean)
+      .filter((item) => !compartilhadas.has(normalizarBullet(item)));
+  }, [resumo, texto]);
 
   async function salvarTema() {
     setSalvando(true);
@@ -651,11 +653,12 @@ function RetratoDialog({
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.17em] text-brand-purple">
-              Retrato deste tema
+              Memória deste tema
             </p>
             <h2 id="retrato-titulo" className="mt-1 font-heading text-3xl text-foreground">
-              {card.tema.nome} de {membroNome}
+              O que a Ayla sabe sobre {membroNome}
             </h2>
+            <p className="mt-1 text-sm text-muted-foreground">{card.tema.nome}</p>
           </div>
           <button
             type="button"
@@ -672,9 +675,18 @@ function RetratoDialog({
             <span className="grid size-7 place-items-center rounded-full bg-brand-yellow text-brand-purple-dark">
               <Check className="size-4" aria-hidden />
             </span>
-            <h3 className="font-semibold text-foreground">O que orienta todos os especialistas</h3>
+            <h3 className="font-semibold text-foreground">
+              Informações compartilhadas entre especialistas
+            </h3>
           </div>
-          <p className="mt-3 whitespace-pre-line text-sm leading-6 text-foreground/80">{resumo}</p>
+          <ul className="mt-3 space-y-2 text-sm leading-6 text-foreground/80">
+            {resumo.map((item) => (
+              <li key={item} className="flex gap-2">
+                <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-yellow-dark" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
           <button
             type="button"
             onClick={onEditarPerfil}
@@ -687,7 +699,9 @@ function RetratoDialog({
 
         <div className="mt-4 rounded-3xl bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between gap-3">
-            <h3 className="font-semibold text-foreground">O que a Ayla sabe neste tema</h3>
+            <h3 className="font-semibold text-foreground">
+              Observações de {card.tema.nome}
+            </h3>
             {card.retrato.atualizadoEm && (
               <span className="rounded-full bg-brand-yellow/20 px-3 py-1 text-xs font-semibold text-brand-purple-dark">
                 Atualizado {formatarData(card.retrato.atualizadoEm)}
@@ -720,10 +734,22 @@ function RetratoDialog({
             </>
           ) : (
             <>
-              <p className="mt-3 whitespace-pre-line text-sm leading-6 text-foreground/80">
-                {card.retrato.texto ||
-                  "Ainda não há observações registradas neste tema. As situações que você confirmar e as descobertas das conversas vão construir este retrato."}
-              </p>
+              {observacoesTema.length > 0 ? (
+                <ul className="mt-3 space-y-2 text-sm leading-6 text-foreground/80">
+                  {observacoesTema.map((item) => (
+                    <li key={item} className="flex gap-2">
+                      <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-brand-purple" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-3 text-sm leading-6 text-foreground/80">
+                  {texto.trim()
+                    ? "As observações deste tema já aparecem nas informações compartilhadas acima."
+                    : "Ainda não há observações registradas neste tema. As situações que você confirmar e as descobertas das conversas vão construir este retrato."}
+                </p>
+              )}
               <button
                 type="button"
                 onClick={() => setEditando(true)}
@@ -746,11 +772,19 @@ function formatarData(iso: string): string {
   return new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short" }).format(data);
 }
 
+function normalizarBullet(texto: string): string {
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("pt-BR")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
 export function cardsAylaPorTemaVazios(): CardInfo[] {
   return TEMAS_AYLA.map((tema) => ({
     tema,
     disponivel: false,
-    conversaId: null,
     retrato: { texto: "", atualizadoEm: null },
   }));
 }

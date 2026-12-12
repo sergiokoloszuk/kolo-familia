@@ -8,16 +8,18 @@ import {
 } from "@/lib/ayla/perfil-essencial-especialistas";
 import { AylaPorTemaClient } from "./ayla-por-tema-client";
 
-type ContextoInicial = {
-  origem?: string;
-  tema?: string;
-};
-
-export default async function AylaPorTemaPage() {
+export default async function AylaPorTemaPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ retrato?: string | string[] }>;
+}) {
   const { supabase, family } = await loadFamilyContext();
   const familyId = family!.id;
+  const params = await searchParams;
+  const retratoInicialKey =
+    typeof params.retrato === "string" ? params.retrato : null;
 
-  const [membrosResult, skillsResult, conversasResult, perfisResult] = await Promise.all([
+  const [membrosResult, skillsResult, perfisResult] = await Promise.all([
     supabase
       .from("membros_atipicos")
       .select("id, nome, data_nascimento")
@@ -29,13 +31,6 @@ export default async function AylaPorTemaPage() {
       .select("name")
       .eq("ativo", true),
     supabase
-      .from("conversas")
-      .select("id, membro_atipico_id, contexto_inicial, created_at")
-      .eq("family_account_id", familyId)
-      .eq("encerrada", false)
-      .order("created_at", { ascending: false })
-      .limit(50),
-    supabase
       .from("perfil_vivo_membro")
       .select("membro_atipico_id, sensorial, categorias_extras")
       .eq("family_account_id", familyId),
@@ -44,15 +39,12 @@ export default async function AylaPorTemaPage() {
   if (
     membrosResult.error ||
     skillsResult.error ||
-    conversasResult.error ||
     perfisResult.error
   ) {
     throw new Error("Não foi possível carregar os especialistas agora.");
   }
   const membros = membrosResult.data;
   const skills = skillsResult.data;
-  const conversas = conversasResult.data;
-
   const ativa = resolverCriancaAtiva(membros ?? [], await lerCriancaAtivaId());
   const perfilAtivo =
     ((perfisResult.data ?? []).find(
@@ -64,23 +56,9 @@ export default async function AylaPorTemaPage() {
       : null;
   const perfilEssencial = lerPerfilEssencialEspecialistas(categoriasExtras);
   const skillsAtivas = (skills ?? []).map((row) => String(row.name));
-  const conversaPorTema = new Map<string, string>();
-  for (const conversa of conversas ?? []) {
-    if (!ativa || conversa.membro_atipico_id !== ativa.id) continue;
-    const contexto = conversa.contexto_inicial as ContextoInicial | null;
-    if (
-      contexto?.origem === "ayla_por_tema" &&
-      contexto.tema &&
-      !conversaPorTema.has(contexto.tema)
-    ) {
-      conversaPorTema.set(contexto.tema, conversa.id as string);
-    }
-  }
-
   const cards = TEMAS_AYLA.map((tema) => ({
     tema,
     disponivel: Boolean(resolverSkillDoTema(tema, skillsAtivas)),
-    conversaId: conversaPorTema.get(tema.key) ?? null,
     retrato: retratoDoTema(tema.key, perfilAtivo),
   }));
 
@@ -124,6 +102,7 @@ export default async function AylaPorTemaPage() {
         membroNome={ativa?.nome ?? null}
         perfilEssencial={perfilEssencial}
         cards={cards}
+        retratoInicialKey={retratoInicialKey}
       />
     </div>
   );
