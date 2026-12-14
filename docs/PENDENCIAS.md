@@ -11991,8 +11991,8 @@ funcionar com ou sem a tabela e não criou a elegibilidade ausente.
 Bloco: **F · Assinatura, cobrança e fiscal** · Prioridade: **P1**
 STATUS: **PARCIAL — ENTRADA SEGURA V2 ATIVA EM PRODUÇÃO; JORNADA HUMANA E DEMAIS BLOCOS PENDENTES** · Aberta em: 2026-11-27
 
-**14/12/2026 — cinco defeitos do teste longo corrigidos localmente; publicação
-e novo aceite humano pendentes (PASSOU COM RESSALVAS):** a telemetria da janela
+**14/12/2026 — cinco defeitos do teste longo corrigidos e publicados; novo
+aceite humano pendente (PASSOU COM RESSALVAS):** a telemetria da janela
 de 10/12, 11h56–12h36 BRT, encontrou 88 chamadas ao modelo em 62 execuções do
 responder: 20 execuções regeneraram e somaram 26 chamadas extras. Seis
 execuções passaram de 15 s somente no modelo; a maior somou 25.189 ms. As
@@ -12023,9 +12023,18 @@ repetição do tablet usou 7.556 ms. Todos responderam, sem pergunta de interess
 repetida, lista vazia ou marcador solto. O primeiro ensaio do tablet revelou um
 fragmento de pontuação na recuperação; ele foi corrigido e a repetição saiu
 íntegra. O build local chegou ao Webpack e parou no carregador externo do
-Google Fonts (`next/font`), antes de compilar a aplicação. Falta build remoto,
-revisão, deploy e repetição humana dos cinco cenários e das conversas reais de
-15–20 minutos; por isso a pendência não recebe baixa.
+Google Fonts (`next/font`), antes de compilar a aplicação.
+
+A PR #189 foi integrada por squash. O Preview e o deploy de produção da Vercel
+concluíram; os dois healths serviram
+`17faeb00cc4017bc7d417cdb35d9224a9f8ddea4` em `main`, ambiente `production`,
+com banco saudável, e `/teste-gratis` respondeu HTTP 200 nos dois domínios com
+a entrada da Demo. O workflow do GitHub completou índice e TypeScript, mas a
+etapa de testes terminou com a única falha da PEND-267 e, por isso, pulou seu
+próprio passo de build; as anotações não mostraram regressão nova. A compilação
+remota da Vercel é a prova de build desta publicação. Faltam a repetição humana
+dos cinco cenários e duas conversas reais de 15–20 minutos; por isso a pendência
+não recebe baixa.
 
 **10/12/2026 — segundo reteste humano, três desvios editoriais e régua real de
 20 minutos (PUBLICADA; PASSOU COM RESSALVAS):** cinco sessões em produção no SHA
