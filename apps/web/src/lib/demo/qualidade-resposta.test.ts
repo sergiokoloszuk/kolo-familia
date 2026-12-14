@@ -69,6 +69,25 @@ describe("qualidade editorial da Demo", () => {
     expect(resposta.indexOf("Entendo")).toBeLessThan(resposta.indexOf("Não aumente"));
   });
 
+  it("acolhe o caso real mesmo quando uma avaliação clínica vem antes da proibição", () => {
+    const original = "A agitação continuar na escola merece ser investigada, mas não aumente a dose nem dê outro remédio por conta própria. O próximo passo mais seguro é anotar por alguns dias e levar uma mensagem pronta ao neuro.";
+    const resposta = garantirAcolhimentoMedicacaoDemo({
+      relato: "Lucas continua agitado na escola mesmo com a medicação e a consulta ainda vai demorar.",
+      resposta: original,
+    });
+    expect(resposta).toMatch(/^Entendo como é delicado/iu);
+    expect(resposta).toContain(original);
+    expect(resposta.indexOf("Entendo")).toBeLessThan(resposta.indexOf("não aumente"));
+  });
+
+  it("não duplica acolhimento que já veio antes do limite", () => {
+    const original = "Entendo a preocupação com a agitação do Lucas na escola. Não aumente a dose por conta própria.";
+    expect(garantirAcolhimentoMedicacaoDemo({
+      relato: "Ele usa medicação.",
+      resposta: original,
+    })).toBe(original);
+  });
+
   it("não altera limite fora de tema de medicação", () => {
     expect(garantirAcolhimentoMedicacaoDemo({
       relato: "Ele não quer guardar o tablet.",
@@ -165,6 +184,16 @@ describe("qualidade editorial da Demo", () => {
     expect(resposta).toContain("Comece pela transição.");
     expect(resposta).not.toContain("?");
     expect(auditar(resposta)).toEqual([]);
+  });
+
+  it("não deixa fragmento de pontuação quando remove uma pergunta editorial", () => {
+    const resposta = recuperarRespostaQualidadeV5({
+      resposta: "**O que observar**\n\nEm que momento ele joga? —, para onde o tablet foi e o que aconteceu depois.\n\nAfaste o aparelho e fale pouco.",
+      problemas: ["pergunta_sem_respostas_guiadas"],
+      superficie: "demo",
+    });
+    expect(resposta).not.toContain("—,");
+    expect(resposta).toContain("Afaste o aparelho e fale pouco.");
   });
 
   it("recupera Temas com portas reais quando a segunda saída ainda pergunta sem opções", () => {

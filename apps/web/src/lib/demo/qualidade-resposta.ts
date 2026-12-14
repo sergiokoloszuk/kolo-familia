@@ -68,7 +68,8 @@ function chaveDaFrase(texto: string): string {
 }
 
 const TEMA_MEDICACAO = /\b(?:rem[eé]dio|medica(?:ç|c)[aã]o|medicamento|dose|comprimido|gotas?|ritalina|venvanse|concerta|risperidona|aripiprazol|melatonina|fluoxetina|sertralina|clonidina)\b/iu;
-const LIMITE_CLINICO_NA_ABERTURA = /^(?:n[aã]o\s+(?:aumente|diminua|reduza|pare|mude|troque|d[eê]|administre)|eu\s+n[aã]o\s+(?:consigo|posso)|s[oó]\s+quem\s+prescreveu|sobre\s+(?:dose|hor[aá]rio|medica(?:ç|c)[aã]o)[^.!?]{0,80}\bn[aã]o\s+(?:consigo|posso))/iu;
+const LIMITE_CLINICO = /\b(?:n[aã]o\s+(?:aumente|diminua|reduza|pare|mude|troque|d[eê]|administre)|eu\s+n[aã]o\s+(?:consigo|posso)|s[oó]\s+quem\s+prescreveu|sobre\s+(?:dose|hor[aá]rio|medica(?:ç|c)[aã]o)[^.!?]{0,80}\bn[aã]o\s+(?:consigo|posso))/iu;
+const ACOLHIMENTO_PESSOAL = /\b(?:entendo|imagino|faz sentido|[eé]\s+compreens[ií]vel|deve ser|sei que|preocupa(?:ç[aã]o|da|do)|afli(?:ç[aã]o|ge)|ang[uú]stia|dif[ií]cil|delicado)\b/iu;
 
 /**
  * Rede final da Demo para o caso observado em produção: uma orientação segura
@@ -80,7 +81,11 @@ export function garantirAcolhimentoMedicacaoDemo(params: {
   resposta: string;
 }): string {
   const resposta = params.resposta.trim();
-  if (!TEMA_MEDICACAO.test(params.relato) || !LIMITE_CLINICO_NA_ABERTURA.test(resposta)) return resposta;
+  if (!TEMA_MEDICACAO.test(params.relato)) return resposta;
+  const limite = resposta.match(LIMITE_CLINICO);
+  if (!limite || limite.index == null) return resposta;
+  const antesDoLimite = resposta.slice(0, limite.index);
+  if (ACOLHIMENTO_PESSOAL.test(antesDoLimite)) return resposta;
   return `Entendo como é delicado ficar sem saber o que fazer quando surge uma preocupação com a medicação.\n\n${resposta}`;
 }
 

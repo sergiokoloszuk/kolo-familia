@@ -21,6 +21,7 @@ import {
   arejarRespostaDemo,
   instrucaoReformularFormatoDemo,
   problemasFormatoRespostaDemo,
+  repararFormatoMecanicoDemo,
 } from "./formato-resposta";
 import {
   OPCOES_PRIMEIRA_ORIENTACAO_V5,
@@ -49,6 +50,11 @@ import {
   problemasQualidadeRespostaDemo,
   recuperarTurnoQualidadeDemo,
 } from "./qualidade-resposta";
+import {
+  garantirContinuidadeInteresseDemo,
+  instrucaoContinuidadeInteresseDemo,
+  lerContinuidadeInteresseDemo,
+} from "./continuidade";
 
 /**
  * A voz da demonstração pública — a mesma montagem que a responsável aprovou
@@ -93,6 +99,7 @@ export async function responderDemoPublica(p: {
   const antesDoModelo = respostaAntesDoModeloDemo(p.historico, p.texto);
   if (antesDoModelo) return antesDoModelo;
   const falas = [...p.historico.filter(m => m.papel === "pessoa").map(m => m.texto), p.texto];
+  const continuidadeInteresse = lerContinuidadeInteresseDemo(p.historico, p.texto);
   const casoPadraoAcompanhado = padraoDeImpactoJaAcompanhadoSemSinalNovo(p.historico, p.texto);
   const contextoTexto = p.contexto ? textoContextoDemo(p.contexto) : "";
   const relatoParaConsulta = [contextoTexto, ...falas.slice(-10)].filter(Boolean).join("\n");
@@ -124,6 +131,10 @@ export async function responderDemoPublica(p: {
       pediuBrincadeira
         ? instrucaoBrincadeiraDemo({ anterior: brincadeiraAnterior, temAtividadeRecuperada })
         : "",
+      instrucaoContinuidadeInteresseDemo({
+        continuidade: continuidadeInteresse,
+        nomePessoa: p.contexto?.nomeCrianca ?? "a pessoa sobre quem vocês conversam",
+      }),
       "Retorne JSON. Use tipo investigacao quando ainda faltar um dado que realmente muda a ajuda e devolva 2 a 3 sugestões curtas. Use orientacao após a primeira ajuda completa e também quando precisar sustentar uma fronteira clínica ou diagnóstica sem abandonar a conversa; use crencas quando a entrega principal for crenças e quero_tudo no pacote completo. Emergência atual é decidida pelo servidor, nunca por este campo. Fora da investigação, devolva sugestoes vazias: a interface apresenta as portas. Não escreva menus, perguntas de utilidade ou convite ao resumo dentro da resposta.",
     ].filter(Boolean).join("\n\n"),
     mensagem: p.texto, historico: p.historico.map(m => ({ papel: m.papel === "pessoa" ? "user" : "assistant", conteudo: m.texto })),
@@ -197,6 +208,12 @@ export async function responderDemoPublica(p: {
       }
     }
   }
+  if (!usarRespostaSeguraDoPadrao && !fronteira) {
+    turno = {
+      ...turno,
+      resposta: repararFormatoMecanicoDemo(turno.resposta, turno.tipoTurno),
+    };
+  }
   const problemasFormato = usarRespostaSeguraDoPadrao || fronteira
     ? []
     : problemasFormatoRespostaDemo(turno.resposta, turno.tipoTurno);
@@ -209,15 +226,27 @@ export async function responderDemoPublica(p: {
       1200,
     );
     turno = lerTurnoDemo(pacote.resultado.texto);
+    turno = {
+      ...turno,
+      resposta: repararFormatoMecanicoDemo(turno.resposta, turno.tipoTurno),
+    };
     fronteira = fronteiraAtravessada(turno.resposta, null);
     if (casoPadraoAcompanhado && (Boolean(fronteira)
       || deveReformularEncaminhamentoDemo(p.historico, p.texto, turno.resposta))) {
       usarRespostaSeguraDoPadrao = true;
     }
   }
-  const problemasQualidade = usarRespostaSeguraDoPadrao || fronteira
+  let problemasQualidade = usarRespostaSeguraDoPadrao || fronteira
     ? []
     : problemasQualidadeRespostaDemo(turno);
+  if (problemasQualidade.length) {
+    const reparado = recuperarTurnoQualidadeDemo(turno, problemasQualidade);
+    const problemasDepoisDoReparo = problemasQualidadeRespostaDemo(reparado);
+    if (!problemasDepoisDoReparo.length) {
+      turno = reparado;
+      problemasQualidade = [];
+    }
+  }
   if (problemasQualidade.length) {
     etapaGeracao = `reformular_qualidade_${problemasQualidade.join("+")}`;
     pacote = await gerarComSystem(
@@ -264,7 +293,15 @@ export async function responderDemoPublica(p: {
       turno = recuperarTurnoQualidadeDemo(turno, problemasFinais);
       problemasFinais = problemasQualidadeRespostaDemo(turno);
       if (problemasFinais.length) {
-        throw new Error(`A resposta ainda contém desvio editorial: ${problemasFinais.join(",")}; etapa=${etapaGeracao}; prompt_chars=${contexto.system.length}`);
+        console.warn(JSON.stringify({
+          t: new Date().toISOString(),
+          sev: "warning",
+          kind: "demo_recuperacao_editorial_final",
+          msg: "saída final ainda tinha desvio editorial; piso seguro preservou a conversa",
+          problemas: problemasFinais,
+          etapa: etapaGeracao,
+        }));
+        turno = { resposta: RESPOSTA_SEGURA_ANTICOPIA, tipoTurno: "orientacao", sugestoes: [] };
       }
     }
   }
@@ -305,6 +342,13 @@ export async function responderDemoPublica(p: {
         turno = { resposta: RESPOSTA_SEGURA_ANTICOPIA, tipoTurno: "orientacao", sugestoes: [] };
       }
     }
+  }
+  if (!usarRespostaSeguraDoPadrao && !fronteira) {
+    turno = garantirContinuidadeInteresseDemo({
+      turno,
+      continuidade: continuidadeInteresse,
+      nomePessoa: p.contexto?.nomeCrianca ?? "a pessoa sobre quem vocês conversam",
+    });
   }
   // Fronteira limita o conteúdo, mas não encerra a conversa. Só o detector de
   // urgência atual, antes do modelo, pode devolver o estado terminal.

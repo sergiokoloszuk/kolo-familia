@@ -75,3 +75,23 @@ export function arejarRespostaDemo(texto: string): string {
     .filter(Boolean)
     .join("\n\n");
 }
+
+/**
+ * Título, respiro e comprimento de parágrafo são defeitos mecânicos. Corrigi-los
+ * localmente evita uma segunda chamada ao modelo sem resumir nem trocar o
+ * ensinamento. Só o excesso total de palavras continua exigindo reescrita.
+ */
+export function repararFormatoMecanicoDemo(
+  resposta: string,
+  tipoTurno: TipoTurnoDemo,
+): string {
+  if (tipoTurno === "investigacao" || tipoTurno === "quero_tudo") return resposta.trim();
+  const problemas = problemasFormatoRespostaDemo(resposta, tipoTurno);
+  let reparada = problemas.some((problema) => problema === "paragrafo_acima_100_palavras" || problema === "resposta_sem_respiro")
+    ? arejarRespostaDemo(resposta)
+    : resposta.trim();
+  if (problemas.includes("resposta_sem_titulo")) {
+    reparada = `**Um caminho para testar**\n\n${reparada}`;
+  }
+  return reparada.trim();
+}

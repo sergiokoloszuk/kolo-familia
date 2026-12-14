@@ -135,7 +135,7 @@ export function recuperarRespostaQualidadeV5(params: {
       if (perguntasMantidas > 1) return false;
     }
     return true;
-  });
+  }).filter((frase) => !/^[—–-]\s*,/u.test(frase));
 
   if (!partes.length) partes = ["**Vamos por uma parte de cada vez**", "Escolha abaixo o que você quer aprofundar agora."];
   let resposta = partes.join("\n\n");
@@ -185,8 +185,11 @@ export function normalizarMarcacaoV5(texto: string): string {
     // Preserva todas as palavras e remove somente a quebra editorial interna.
     .replace(/“([^”]{1,800})”/gu, (trecho, conteudo: string) => {
       if (!conteudo.includes("\n")) return trecho;
-      if (/\n\s*(?:[-*•]|\d+[.)]|#{1,6}\s|>)/u.test(conteudo)) return trecho;
       return `“${conteudo.replace(/\s*\n+\s*/gu, " ").trim()}”`;
+    })
+    .replace(/"([^"\r]{1,800})"/gu, (trecho, conteudo: string) => {
+      if (!conteudo.includes("\n")) return trecho;
+      return `"${conteudo.replace(/\s*\n+\s*/gu, " ").trim()}"`;
     })
     // O caso observado abriu ** numa fala e fechou dois parágrafos depois.
     // Quando há um par delimitado e curto, preserva todas as palavras e traz a
@@ -208,10 +211,18 @@ export function normalizarMarcacaoV5(texto: string): string {
 
   // Um marcador sem par não é conteúdo. Remove somente o marcador daquela
   // linha, preservando integralmente as palavras; pares válidos ficam intactos.
-  return marcacaoEquivalente
-    .split("\n")
-    .map((linha) => ((linha.match(/\*\*/gu) ?? []).length % 2 === 1
-      ? linha.replace(/\*\*/gu, "")
-      : linha))
+  const linhas = marcacaoEquivalente.split("\n");
+  return linhas
+    .map((linha) => {
+      if (/^\s*(?:[-*•]|\d+[.)])\s*$/u.test(linha)) return "";
+      const marcadores = [...linha.matchAll(/(?:^|\s)(?:\d+[.)]|[-*•])(?:\s+|$)/gu)];
+      const semMarcadorFinal = marcadores.length >= 2
+        ? linha.replace(/\s+(?:\d+[.)]|[-*•])\s*$/u, "")
+        : linha;
+      return (semMarcadorFinal.match(/\*\*/gu) ?? []).length % 2 === 1
+        ? semMarcadorFinal.replace(/\*\*/gu, "")
+        : semMarcadorFinal;
+    })
+    .filter((linha, indice, todas) => linha || (todas[indice - 1] && todas[indice + 1]))
     .join("\n");
 }

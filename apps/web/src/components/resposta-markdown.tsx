@@ -29,8 +29,20 @@ function separarListaInline(texto: string): string {
     .split("\n")
     .flatMap((linha) => {
       const marcadores = [
-        ...linha.matchAll(/(^|\s)(?:\d+\.\s+|[-•]\s+)/gu),
-      ].map((match) => (match.index ?? 0) + match[1].length);
+        ...linha.matchAll(/(^|\s)(?:\d+\.(?:\s+|$)|[-•](?:\s+|$))/gu),
+      ]
+        .filter((match) => {
+          const limite = (match.index ?? 0) + match[1].length;
+          let aspasCurvas = false;
+          let aspasRetas = false;
+          for (const caractere of linha.slice(0, limite)) {
+            if (caractere === "“") aspasCurvas = true;
+            else if (caractere === "”") aspasCurvas = false;
+            else if (caractere === '"') aspasRetas = !aspasRetas;
+          }
+          return !aspasCurvas && !aspasRetas;
+        })
+        .map((match) => (match.index ?? 0) + match[1].length);
       if (marcadores.length < 2) return [linha];
 
       const partes: string[] = [];
@@ -40,7 +52,7 @@ function separarListaInline(texto: string): string {
         const item = linha
           .slice(marcadores[indice], marcadores[indice + 1] ?? linha.length)
           .trim();
-        if (item) partes.push(item);
+        if (item && !/^(?:\d+\.|[-•])$/u.test(item)) partes.push(item);
       }
       return partes;
     })

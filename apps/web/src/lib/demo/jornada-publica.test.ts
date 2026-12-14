@@ -175,6 +175,8 @@ describe("jornada pública da Demo", () => {
     expect(REGRAS).toContain("A Demo recebe somente TEXTO");
     expect(REGRAS).toContain("não por absolvição automática");
     expect(REGRAS).not.toContain("Depois da orientação, perguntar o quanto ajudou");
+    expect(CANDIDATA).toContain("demo_recuperacao_editorial_final");
+    expect(CANDIDATA).not.toContain("A resposta ainda contém desvio editorial");
   });
 
   it("reformula anti-cópia antes de devolver erro e registra quantas saídas rejeitou", () => {
