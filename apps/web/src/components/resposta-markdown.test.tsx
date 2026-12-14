@@ -31,4 +31,27 @@ describe("RespostaMarkdown", () => {
     expect(html.match(/<li/g)).toHaveLength(3);
     expect(html).toContain("Você pode tentar:");
   });
+
+  it("não transforma a numeração dentro da fala literal em itens externos", () => {
+    const html = renderToStaticMarkup(
+      <RespostaMarkdown texto={'1. Prepare antes de sair e escreva: "1. Faça as marcadas. 2. Confira. 3. Me chame." 2. Combine uma regra curta. 3. Faça uma checagem breve.'} />,
+    );
+    expect(html).toContain("Faça as marcadas. 2. Confira. 3. Me chame.");
+    expect(html.match(/<li/g)).toHaveLength(3);
+  });
+
+  it("remove itens vazios e o marcador final sem conteúdo", () => {
+    const vazia = renderToStaticMarkup(
+      <RespostaMarkdown texto={'**O que observar**\n\n1.\n2.\n3.\n\nO próximo passo depende desse ponto.'} />,
+    );
+    expect(vazia).not.toContain("<ol");
+    expect(vazia).not.toMatch(/>\s*[123]\.\s*</u);
+    expect(vazia).toContain("O próximo passo depende desse ponto.");
+
+    const marcadorCru = renderToStaticMarkup(
+      <RespostaMarkdown texto="1. Toque um trecho. 2. Aponte o cartão. 3. Volte olhando o cartão seguinte. 4." />,
+    );
+    expect(marcadorCru.match(/<li/g)).toHaveLength(3);
+    expect(marcadorCru).not.toMatch(/>\s*4\.\s*</u);
+  });
 });

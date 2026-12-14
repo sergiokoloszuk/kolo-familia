@@ -49,6 +49,21 @@ describe("porta Brincadeiras da Demo", () => {
     expect(portasDepoisDoTurnoDemo([], portas)).toEqual(portas);
   });
 
+  it("não reoferece nenhuma porta principal que a pessoa já usou", () => {
+    const portas = ["Entender o que está por trás", "O que evitar", "Brincadeiras", "Frases prontas", "Plano da semana", "Respiro da Mãe", "Quero tudo"];
+    const historico = [
+      "Brincadeiras",
+      "O que evitar",
+      "Frases prontas",
+      "Plano da semana",
+      "Respiro da Mãe",
+    ].map((texto) => ({ papel: "pessoa" as const, texto }));
+    expect(portasDepoisDoTurnoDemo(historico, portas)).toEqual([
+      "Entender o que está por trás",
+      "Quero tudo",
+    ]);
+  });
+
   it("promove o nome entregue sem negrito em vez de devolver 503", () => {
     const semDestaque = `Jogo da ponte\n\n**Para quê:** praticar a passagem.\n\n**Regras do jogo**\n1. Faça a ponte.\n\n**Como falar**\n“Agora atravessa.”`;
     const recuperada = garantirTituloBrincadeiraDemo(semDestaque);

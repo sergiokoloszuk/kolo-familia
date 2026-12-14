@@ -11991,6 +11991,42 @@ funcionar com ou sem a tabela e não criou a elegibilidade ausente.
 Bloco: **F · Assinatura, cobrança e fiscal** · Prioridade: **P1**
 STATUS: **PARCIAL — ENTRADA SEGURA V2 ATIVA EM PRODUÇÃO; JORNADA HUMANA E DEMAIS BLOCOS PENDENTES** · Aberta em: 2026-11-27
 
+**14/12/2026 — cinco defeitos do teste longo corrigidos localmente; publicação
+e novo aceite humano pendentes (PASSOU COM RESSALVAS):** a telemetria da janela
+de 10/12, 11h56–12h36 BRT, encontrou 88 chamadas ao modelo em 62 execuções do
+responder: 20 execuções regeneraram e somaram 26 chamadas extras. Seis
+execuções passaram de 15 s somente no modelo; a maior somou 25.189 ms. As
+etapas extras foram principalmente formato mecânico, brincadeira e pergunta
+editorial. O 503 das 12h35 não foi timeout nem erro do provedor: a chamada
+inicial (5.343 ms) e a reformulação (5.874 ms) ainda deixaram
+`pergunta_sem_respostas_guiadas`; a rede final lançou exceção após 13.354 ms e
+liberou corretamente a reserva. O reenvio repetiu duas gerações (7.502 + 6.851
+ms). Não houve descarte anti-cópia nessa janela.
+
+A candidata agora repara localmente título, respiro, parágrafo e perguntas
+editoriais antes de decidir por nova geração; desvio editorial final usa piso
+seguro e não lança 503. Medicação detecta o primeiro limite mesmo quando uma
+avaliação clínica vem antes e acrescenta acolhimento somente se ele ainda não
+existir. O renderizador ignora numeração dentro de aspas; a normalização remove
+itens vazios e marcador final sem conteúdo. Interesse relatado é ancorado no
+system e protegido por rede final; pergunta anterior não se repete e “essa
+pessoa” vira o nome informado. Todas as portas escolhidas são retiradas das
+sugestões seguintes, mantendo apenas as restantes.
+
+Prova local: 169 testes da Demo/qualidade compartilhada e 183 regressões de
+Trial/acesso passaram; TypeScript completo, lint focal e `git diff --check`
+passaram. A regressão global aprovou 5.195 testes, ignorou sete e manteve uma
+única falha, exatamente a PEND-267 anterior. Três cenários fictícios no modelo
+real, sem OTP, WhatsApp, cobrança ou conta de família, usaram uma geração cada:
+medicação 6.238 ms de modelo, Bia/dinossauros 5.526 ms e tablet 6.979 ms; a
+repetição do tablet usou 7.556 ms. Todos responderam, sem pergunta de interesse
+repetida, lista vazia ou marcador solto. O primeiro ensaio do tablet revelou um
+fragmento de pontuação na recuperação; ele foi corrigido e a repetição saiu
+íntegra. O build local chegou ao Webpack e parou no carregador externo do
+Google Fonts (`next/font`), antes de compilar a aplicação. Falta build remoto,
+revisão, deploy e repetição humana dos cinco cenários e das conversas reais de
+15–20 minutos; por isso a pendência não recebe baixa.
+
 **10/12/2026 — segundo reteste humano, três desvios editoriais e régua real de
 20 minutos (PUBLICADA; PASSOU COM RESSALVAS):** cinco sessões em produção no SHA
 `e5692414`, entre

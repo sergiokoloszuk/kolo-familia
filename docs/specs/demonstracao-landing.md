@@ -26,6 +26,10 @@ PEND-259 · 27/11/2026 · código em `apps/web/src/lib/demo/` e `apps/web/src/ap
 5. Conversa com a Ayla **na própria página**, por até **20 minutos** (no
    máximo 30 mensagens). As respostas usam seções, negritos, listas curtas,
    fala pronta, porquê e portas de aprofundamento, como nos Especialistas.
+   Uma porta já escolhida não reaparece automaticamente; o bloco continua com
+   as portas restantes e some quando não houver nenhuma. Listas não exibem
+   item vazio ou marcador órfão, e numeração dentro de fala literal não vira
+   item da lista externa.
 6. Depois da primeira compreensão, avalia se a leitura se parece com a rotina;
    depois da orientação, avalia se a ação cabe hoje. Uma resposta negativa
    pede ajuste à Ayla em vez de apenas encerrar.
@@ -63,6 +67,12 @@ partir do Prompt 2; o Prompt 1 apenas prepara o contrato de dados e estados.
 
 Na voz v5, cansaço não reduz a entrega; `Quero tudo` vem completo no mesmo
 turno, em blocos arejados; **Respiro da Mãe** só aparece se for escolhido.
+Interesse já contado na sessão é reutilizado e não volta a ser perguntado. Se
+o dado ainda faltar e realmente mudar a orientação, a pergunta aparece no
+máximo uma vez e usa o nome ou o vínculo informado, nunca “essa pessoa”.
+Em tema de medicação, o acolhimento da preocupação vem antes do limite sobre
+dose, horário, combinação, interrupção ou troca; a segurança clínica não é
+afrouxada.
 
 ## Ligar e desligar
 

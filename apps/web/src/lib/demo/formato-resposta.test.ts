@@ -3,6 +3,7 @@ import {
   arejarRespostaDemo,
   instrucaoReformularFormatoDemo,
   problemasFormatoRespostaDemo,
+  repararFormatoMecanicoDemo,
 } from "./formato-resposta";
 
 const palavras = (quantidade: number) => Array.from({ length: quantidade }, (_, i) => `palavra${i}`).join(" ");
@@ -38,5 +39,18 @@ describe("formato editorial da resposta da Demo", () => {
     const arejada = arejarRespostaDemo(original);
     expect(arejada.split(/\n\n/u)).toHaveLength(3);
     expect(arejada.replace(/\s+/gu, " ").trim()).toBe(original.replace(/\s+/gu, " ").trim());
+  });
+
+  it("repara título e respiro sem pedir outra geração", () => {
+    const original = `${palavras(70)}. ${palavras(70)}. ${palavras(40)}.`;
+    const reparada = repararFormatoMecanicoDemo(original, "orientacao");
+    expect(reparada).toMatch(/^\*\*Um caminho para testar\*\*/u);
+    expect(problemasFormatoRespostaDemo(reparada, "orientacao")).toEqual([]);
+    expect(reparada).toContain("palavra0");
+  });
+
+  it("não acrescenta título genérico a uma resposta curta que já era válida", () => {
+    const original = "Mostre o próximo passo e observe se a passagem fica mais leve.";
+    expect(repararFormatoMecanicoDemo(original, "orientacao")).toBe(original);
   });
 });

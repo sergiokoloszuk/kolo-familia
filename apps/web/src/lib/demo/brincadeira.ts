@@ -163,6 +163,11 @@ export function portasDepoisDoTurnoDemo(
   historico: readonly FalaBrincadeiraDemo[],
   portas: readonly string[],
 ): string[] {
-  if (!brincadeiraAnteriorDemo(historico)) return [...portas];
-  return portas.filter((porta) => normalizar(porta) !== "brincadeiras");
+  const usadas = new Set(
+    historico
+      .filter((fala) => fala.papel === "pessoa")
+      .map((fala) => normalizar(fala.texto)),
+  );
+  if (brincadeiraAnteriorDemo(historico)) usadas.add("brincadeiras");
+  return portas.filter((porta) => !usadas.has(normalizar(porta)));
 }
