@@ -71,7 +71,12 @@ PEND-266 · 03/12/2026 · nível **CRÍTICA** (mensagem proativa e métricas de 
 | `P06` | reembolsos registrados; cobertura parcial |
 | `P07` | chargebacks/disputas registrados; cobertura parcial |
 | `O01` | eventos operacionais `error`/`fatal` nas últimas 24h |
-| `O02` | eventos operacionais `warn` nas últimas 24h |
+| `O02` | eventos operacionais `warn` nas últimas 24h, agrupados por `kind`, sem payload |
+
+O relatório das 10h mostra a seção **Operação** com a contagem e o agrupamento
+por tipo. `reconciliacao_pulso`, `ayla_inbound_desconhecido` e
+`ayla_desconhecido_respondido` são registros de rastro, não falha: continuam
+visíveis numa linha própria e não entram na contagem de alertas.
 
 Além das métricas históricas acima, a versão clara inclui:
 
@@ -83,7 +88,7 @@ Além das métricas históricas acima, a versão clara inclui:
 | Pessoas com pagamento confirmado | famílias distintas em `user_events.evento='pagamento_confirmado'` |
 | Valor recebido registrado | soma de `user_events.detalhe.valor_centavos` na janela |
 | Política sem Trial | `configuracao_geral.politica_trial='encerrado_definitivo_v1'` |
-| Black Friday encerrada | `configuracao_geral.black_friday_2026_estado='encerrada'` |
+| Black Friday encerrada | `configuracao_geral.black_friday_2026_estado='encerrada'` (`pausada` ainda denuncia risco) |
 | Novos Trials / prazos futuros | registros externos `subscription_accesses.status='trialing'` |
 
 ## Estados e recuperação

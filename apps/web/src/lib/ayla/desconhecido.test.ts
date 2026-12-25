@@ -68,9 +68,12 @@ describe("o contato nunca mais se perde", () => {
 
     const rec = doKind("ayla_inbound_desconhecido");
     expect(rec).toHaveLength(1);
-    // `warn` é o que faz o logger PERSISTIR em eventos_app; com `info` o
-    // registro ficaria só no stdout — ou seja, perdido de novo.
-    expect(primeiro("ayla_inbound_desconhecido").severity).toBe("warn");
+    // `persistir` guarda o contato em eventos_app sem transformar o registro
+    // em alerta operacional do relatório das 10h.
+    expect(primeiro("ayla_inbound_desconhecido")).toMatchObject({
+      severity: "info",
+      persistir: true,
+    });
   });
 
   it("registra mesmo com a resposta desligada", async () => {
@@ -100,6 +103,10 @@ describe("uma resposta, para sempre", () => {
     await atenderDesconhecido(bancoFalso(0), INBOUND);
     expect(enviarTexto).toHaveBeenCalledTimes(1);
     expect(doKind("ayla_desconhecido_respondido")).toHaveLength(1);
+    expect(primeiro("ayla_desconhecido_respondido")).toMatchObject({
+      severity: "info",
+      persistir: true,
+    });
   });
 
   it("2-4. quem já recebeu NUNCA recebe de novo — logo depois, no dia seguinte, meses depois", async () => {
