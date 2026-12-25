@@ -425,7 +425,10 @@ export async function reconciliarDivergencias(
   if (!houveOQueContar && !(await pulsoRecente(admin, agora))) {
     await logEvent({
       kind: KIND_PULSO,
-      severity: "warn", // `warn` é o piso que persiste em eventos_app
+      // Pulso é prova de vida, não alerta. `persistir` guarda o rastro sem
+      // inflar a contagem de `warn` do relatório das 10h.
+      severity: "info",
+      persistir: true,
       message: "reconciliação viva — executou e não havia divergência",
       payload: { resultado: "pulso", ...numeros },
     });

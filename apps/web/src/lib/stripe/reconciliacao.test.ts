@@ -26,21 +26,23 @@ import type { SyncResult } from "./sync";
 type LogCapturado = {
   kind: string;
   severity?: string;
+  persistir?: boolean;
   message?: string;
   payload?: Record<string, unknown>;
 };
 const logs: LogCapturado[] = [];
 
 /**
- * O mock imita a regra real do `logEvent`: só `warn+` PERSISTE em
- * `eventos_app`. Isso importa aqui porque a janela do pulso lê exatamente essa
- * tabela — um mock que persistisse tudo esconderia o bug que motivou o pulso.
+ * O mock imita a regra real do `logEvent`: `warn+` persiste, e `info` só
+ * persiste com `persistir: true`. A janela do pulso lê exatamente essa tabela.
  */
 let bancoAtual: { persistir: (e: LogCapturado) => void } | null = null;
 vi.mock("@/lib/log", () => ({
   logEvent: async (e: LogCapturado) => {
     logs.push(e);
-    if (["warn", "error", "fatal"].includes(e.severity ?? "info")) bancoAtual?.persistir(e);
+    if (e.persistir || ["warn", "error", "fatal"].includes(e.severity ?? "info")) {
+      bancoAtual?.persistir(e);
+    }
   },
   logServerError: async () => {},
 }));
@@ -435,9 +437,11 @@ describe("sinais para o alerta", () => {
     expect(r.corrigidas).toHaveLength(0);
     expect(r.naoCorrigidas).toHaveLength(0);
     // O único registro persistido de uma execução limpa é o pulso — o resumo
-    // detalhado fica em stdout, senão seriam 24 linhas por dia.
-    const persistidos = logs.filter((l) => l.severity === "warn" || l.severity === "error");
-    expect(persistidos.map((l) => l.kind)).toEqual([KIND_PULSO]);
+    // detalhado fica em stdout, senão seriam 24 linhas por dia. O pulso é
+    // `info` + `persistir`: rastro sem virar alerta operacional.
+    const pulso = logs.filter((l) => l.kind === KIND_PULSO);
+    expect(pulso).toMatchObject([{ severity: "info", persistir: true }]);
+    expect(logs.filter((l) => l.severity === "warn" || l.severity === "error")).toHaveLength(0);
   });
 
   it("correção real produz o dado do alerta de correção", async () => {

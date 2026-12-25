@@ -4,6 +4,12 @@ import { avaliarConversa, type ConversaParaAvaliar, type TurnoQualidade } from "
 import { familiasInternas } from "@/lib/analytics/internos";
 import { telefoneQaIlimitado } from "@/lib/demo/qa";
 import { pagamentoLiberaOnboarding } from "@/lib/auth/onboarding-access";
+import {
+  CHAVE_POLITICA_TRIAL,
+  blackFridayEncerrada,
+  politicaTrialDefinitivaConfirmada,
+} from "@/lib/billing/travas-sem-trial";
+import { CHAVE_ESTADO_BLACK_FRIDAY } from "@/lib/billing/estado-black-friday";
 
 type Linha = Record<string, unknown>;
 type EstadoSecao<T> = { ok: true; valor: T } | { ok: false };
@@ -36,10 +42,53 @@ export type SnapshotRelatorioOperacional = {
   trial: EstadoSecao<{
     politicaDefinitivaConfirmada: boolean;
     blackFridayEncerrada: boolean;
+    politicaTrial: string;
+    blackFridayEstado: string;
     novosTrials24h: number;
     trialsVigentes: number;
   }>;
-  operacao: EstadoSecao<{ erros: number; alertas: number }>;
+  operacao: EstadoSecao<{
+    erros: number;
+    alertas: number;
+    alertasPorTipo: Array<{ tipo: string; total: number }>;
+    registrosPorTipo: Array<{ tipo: string; total: number }>;
+  }>;
+};
+
+/** Warns que existem só para persistir rastro. Não são falha operacional. */
+export const KINDS_REGISTRO_OPERACIONAL = new Set([
+  "reconciliacao_pulso",
+  "ayla_inbound_desconhecido",
+  "ayla_desconhecido_respondido",
+]);
+
+const ROTULOS_OPERACIONAIS: Record<string, string> = {
+  reconciliacao_pulso: "pulso da reconciliação de assinaturas",
+  ayla_inbound_desconhecido: "mensagem de número sem cadastro",
+  ayla_desconhecido_respondido: "convite enviado a número sem cadastro",
+  reconciliacao_alerta_operacional: "família com vínculo no Stripe sem acesso resolvido",
+  reconciliacao_divergencia: "divergência de assinatura encontrada ou corrigida",
+  ayla_fronteira_regenerou: "resposta da Ayla regenerada por regra de segurança",
+  ayla_brincadeira_estrutura_incompleta: "brincadeira da Ayla com estrutura incompleta",
+  ayla_forma_disparo: "forma da resposta da Ayla fora do combinado",
+  aprendizado_pos_resposta_falhou: "aprendizado depois da resposta falhou",
+  resposta_residuo_escrita: "resposta da Ayla com resíduo de escrita",
+  historia_objetivo_fallback: "botões de história caíram no texto simples",
+  aprofundamento_fallback: "botões de aprofundamento caíram no texto simples",
+  otp_falhou: "código de WhatsApp incorreto",
+  trial_encerrado_numero_repetido: "teste antigo encerrado por número repetido",
+  extrator_sombra_falhou: "medição sombra do extrator falhou",
+  imagem_modelo_fallback: "geração de imagem usou modelo reserva",
+  demo_limite_global: "freio global de códigos da demonstração",
+  demo_emergencia_atual: "demonstração interrompida por urgência",
+  demo_resumo_rejeitado: "resumo da demonstração rejeitado",
+  bia_recuperacao_falhou: "recuperação da BIA falhou",
+  plano_refazer_sem_desafio: "plano incompleto sem desafio para refazer",
+  plano_refazer_falhou: "nova tentativa de plano incompleto falhou",
+  conta_exclusao_agendada: "exclusão de conta agendada",
+  conta_excluida: "conta excluída a pedido",
+  conta_excluida_dunning: "conta excluída após falha de pagamento",
+  conta_excluida_retencao: "conta excluída pela regra de retenção",
 };
 
 type Enviar = (p: { phoneE164: string; texto: string }) => Promise<{ messageId: string | null }>;
@@ -344,12 +393,38 @@ async function coletarPagamentos(admin: SupabaseClient, desde: string, agora: Da
   }
 }
 
+function agruparPorTipo(eventos: Linha[]): Array<{ tipo: string; total: number }> {
+  const contagem = new Map<string, number>();
+  for (const evento of eventos) {
+    const tipo = String(evento.kind ?? "sem_tipo").trim() || "sem_tipo";
+    contagem.set(tipo, (contagem.get(tipo) ?? 0) + 1);
+  }
+  return [...contagem.entries()]
+    .map(([tipo, total]) => ({ tipo, total }))
+    .sort((a, b) => b.total - a.total || a.tipo.localeCompare(b.tipo));
+}
+
+function rotuloOperacional(tipo: string): string {
+  return ROTULOS_OPERACIONAIS[tipo] ?? tipo;
+}
+
+function descreverGrupos(grupos: Array<{ tipo: string; total: number }>): string {
+  return grupos
+    .map((g) => `${g.total} ${rotuloOperacional(g.tipo)}`)
+    .join("; ");
+}
+
 async function coletarOperacao(admin: SupabaseClient, desde: string) {
   try {
-    const eventos = await ler(admin.from("eventos_app").select("severity").gte("created_at", desde).in("severity", ["warn", "error", "fatal"]));
+    const eventos = await ler(admin.from("eventos_app").select("severity,kind").gte("created_at", desde).in("severity", ["warn", "error", "fatal"]));
+    const warns = eventos.filter((e) => e.severity === "warn");
+    const registros = warns.filter((e) => KINDS_REGISTRO_OPERACIONAL.has(String(e.kind ?? "")));
+    const alertas = warns.filter((e) => !KINDS_REGISTRO_OPERACIONAL.has(String(e.kind ?? "")));
     return { ok: true, valor: {
       erros: eventos.filter((e) => e.severity === "error" || e.severity === "fatal").length,
-      alertas: eventos.filter((e) => e.severity === "warn").length,
+      alertas: alertas.length,
+      alertasPorTipo: agruparPorTipo(alertas),
+      registrosPorTipo: agruparPorTipo(registros),
     } } as const;
   } catch {
     return { ok: false } as const;
@@ -366,17 +441,21 @@ async function coletarRiscoTrial(
     const [configs, acessos] = await Promise.all([
       ler(admin.from("configuracao_geral").select("chave,valor").in(
         "chave",
-        ["politica_trial", "black_friday_2026_estado"],
+        [CHAVE_POLITICA_TRIAL, CHAVE_ESTADO_BLACK_FRIDAY],
       )),
       ler(admin.from("subscription_accesses").select(
         "family_account_id,status,trial_ends_at,created_at",
       ).eq("status", "trialing")),
     ]);
     const valor = (chave: string) => String(configs.find((c) => c.chave === chave)?.valor ?? "");
+    const politicaTrial = valor(CHAVE_POLITICA_TRIAL);
+    const blackFridayEstado = valor(CHAVE_ESTADO_BLACK_FRIDAY);
     const externos = acessos.filter((a) => !internas.has(String(a.family_account_id)));
     return { ok: true, valor: {
-      politicaDefinitivaConfirmada: valor("politica_trial") === "encerrado_definitivo_v1",
-      blackFridayEncerrada: valor("black_friday_2026_estado") === "encerrada",
+      politicaDefinitivaConfirmada: politicaTrialDefinitivaConfirmada(politicaTrial),
+      blackFridayEncerrada: blackFridayEncerrada(blackFridayEstado),
+      politicaTrial,
+      blackFridayEstado,
       novosTrials24h: externos.filter((a) => String(a.created_at ?? "") >= desde).length,
       trialsVigentes: externos.filter((a) => {
         const fim = Date.parse(String(a.trial_ends_at ?? ""));
@@ -555,9 +634,16 @@ export function formatarRelatorioOperacional(params: {
     if (t.politicaDefinitivaConfirmada && t.blackFridayEncerrada) {
       linhas.push("✅ As portas de Trial estão marcadas como definitivamente fechadas no banco.");
     } else {
+      const politica = t.politicaDefinitivaConfirmada
+        ? "confirmada"
+        : (t.politicaTrial ? `não confirmada (${t.politicaTrial})` : "não confirmada (chave ausente)");
+      const blackFriday = t.blackFridayEncerrada
+        ? "encerrada"
+        : (t.blackFridayEstado ? `ainda não encerrada (${t.blackFridayEstado})` : "ainda não encerrada (chave ausente)");
       linhas.push(
-        `🚨 RISCO: o banco não confirmou todas as travas definitivas (política sem Trial: ${t.politicaDefinitivaConfirmada ? "confirmada" : "não confirmada"}; Black Friday: ${t.blackFridayEncerrada ? "encerrada" : "pode estar aberta"}).`,
+        `🚨 RISCO: o banco não confirmou todas as travas definitivas (política sem Trial: ${politica}; Black Friday: ${blackFriday}).`,
       );
+      linhas.push("• Para confirmar no banco, falta aplicar a migração 0105 (política definitiva sem Trial e Black Friday encerrada).");
     }
     linhas.push(
       t.novosTrials24h === 0
@@ -611,6 +697,23 @@ export function formatarRelatorioOperacional(params: {
   if (s.operacao.ok && (s.operacao.valor.erros > 0 || s.operacao.valor.alertas > 0)) {
     atencoes.push(`${s.operacao.valor.erros} erro(s) e ${s.operacao.valor.alertas} alerta(s) operacionais`);
   }
+
+  linhas.push("", "🛠️ Operação");
+  if (s.operacao.ok) {
+    const o = s.operacao.valor;
+    linhas.push(
+      o.erros === 0 ? "• Nenhum erro operacional nas últimas 24 horas." : `• ${quantidade(o.erros, "erro operacional", "erros operacionais")} nas últimas 24 horas.`,
+      o.alertas === 0
+        ? "• Nenhum alerta operacional nas últimas 24 horas."
+        : `• ${quantidade(o.alertas, "alerta operacional", "alertas operacionais")}: ${descreverGrupos(o.alertasPorTipo)}.`,
+    );
+    if (o.registrosPorTipo.length > 0) {
+      linhas.push(`• Registros que não são falha: ${descreverGrupos(o.registrosPorTipo)}.`);
+    }
+  } else {
+    linhas.push("• Dado incompleto: não foi possível ler erros e alertas operacionais.");
+  }
+
   linhas.push("", atencoes.length > 0
     ? `⚠️ Atenção: ${atencoes.join("; ")}.`
     : "✅ Nenhuma falha operacional exige atenção agora.");

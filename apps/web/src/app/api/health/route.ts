@@ -9,6 +9,12 @@ import { lerPlanosNoStripe, PLANOS } from "@/lib/billing/planos";
 import { BLACK_FRIDAY_2026, janelaPublicaAberta } from "@/lib/billing/black-friday-2026";
 import { lerOfertaBlackFridayNoStripe } from "@/lib/billing/oferta-black-friday";
 import { lerEstadoBlackFriday, lerProvaBackupBlackFriday } from "@/lib/billing/estado-black-friday";
+import { lerConfig } from "@/lib/config/geral";
+import {
+  CHAVE_POLITICA_TRIAL,
+  politicaTrialDefinitivaConfirmada,
+  travasSemTrialConfirmadas,
+} from "@/lib/billing/travas-sem-trial";
 
 /**
  * Health check: responde com latência do DB + presença das envs
@@ -157,6 +163,7 @@ export async function GET() {
   let db_error: string | null = null;
   let blackFridayEstado = "desligada";
   let blackFridayBackupProvado = false;
+  let politicaTrial: string | null = null;
 
   try {
     const supabase = createServiceRoleClient();
@@ -169,12 +176,14 @@ export async function GET() {
     if (error) db_error = error.message;
     else {
       db_ok = true;
-      const [estado, prova] = await Promise.all([
+      const [estado, prova, politica] = await Promise.all([
         lerEstadoBlackFriday(supabase),
         lerProvaBackupBlackFriday(supabase),
+        lerConfig(supabase, CHAVE_POLITICA_TRIAL),
       ]);
       blackFridayEstado = estado;
       blackFridayBackupProvado = Boolean(prova);
+      politicaTrial = politica;
     }
   } catch (e) {
     db_error = e instanceof Error ? e.message : "unknown";
@@ -215,6 +224,15 @@ export async function GET() {
     pronta_para_ativar:
       db_ok && blackFridayBackupProvado && ofertaBlackFriday.ok && janelaPublicaAberta(new Date()),
   };
+  const travas_sem_trial = {
+    politica_trial: politicaTrial,
+    politica_confirmada: politicaTrialDefinitivaConfirmada(politicaTrial),
+    black_friday_encerrada: blackFridayEstado === "encerrada",
+    confirmadas: travasSemTrialConfirmadas({
+      politicaTrial,
+      blackFridayEstado,
+    }),
+  };
 
   return NextResponse.json(
     {
@@ -225,6 +243,7 @@ export async function GET() {
       flags,
       planos,
       black_friday_2026,
+      travas_sem_trial,
       total_ms,
       ts: new Date().toISOString(),
     },

@@ -72,7 +72,7 @@ PEND-092 → 017 → 098 → 093 → 094 → 095 → 039 → 042 → 097 → 099
 substitui a prioridade atual de segurança nem a análise de produção.
 
 <!-- PENDENCIAS-INDEX:START -->
-Índice completo gerado de 204 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
+Índice completo gerado de 206 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
 
 | ID | Pendência | Prioridade | Estado da ficha |
 |---|---|---|---|
@@ -280,6 +280,8 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-266](#pend-266) | Ampliar o monitor do WhatsApp em relatórios diário, semanal e mensal | P1 | PARCIAL — R08/R10 PROVADOS EM PRODUÇÃO; SEMANAL E MENSAL PENDENTES |
 | [PEND-267](#pend-267) | Contrato comum de orientação existe no Legacy do WhatsApp, mas não no caminho Oficial | P1 | PENDENTE — REGRESSÃO GLOBAL MORDE; CORREÇÃO BLOQUEADA PELO ESCOPO ATUAL |
 | [PEND-268](#pend-268) | Meu bem-estar existe como skill, mas não possui repertório curado para virar Especialista por tema | P1 | PENDENTE — NÃO EXPOR UM ESPECIALISTA GENÉRICO |
+| [PEND-269](#pend-269) | Migração 0105 não aplicada: health mostra Black Friday pausada e o R10 denuncia as travas | P0 | MEDIDA EM PRODUÇÃO — APLICAÇÃO DA 0105 PENDENTE |
+| [PEND-270](#pend-270) | Relatório das 10h conta warns sem dizer o tipo e infla alertas com registros de rastro | P1 | IMPLEMENTADA LOCALMENTE — PUBLICAÇÃO E PRÓXIMO R10 PENDENTES |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -5996,6 +5998,16 @@ STATUS: **CANCELADA — FECHAMENTO DEFINITIVO LOCAL; AGUARDA DEPLOY E PROVA** ·
   ignorados e 3 falhas**, sendo a PEND-267 conhecida e duas limitações de
   infraestrutura do worktree Windows (`base2` sem escrita e `git grep ... ||
   true`). Nenhuma falha pertence a Trial, pagamento, onboarding ou R10.
+
+- **MEDIDO EM PRODUÇÃO em 25/12/2026, somente leitura:** `/api/health` serviu
+  o SHA `ff820188` da `main` e `black_friday_2026.estado = "pausada"`. Esse é
+  o valor deixado pela migração 0104. A 0105, já mergeada no PR #188 em
+  10/12/2026, grava `politica_trial=encerrado_definitivo_v1` e
+  `black_friday_2026_estado=encerrada`. O R10 exige exatamente esses dois
+  valores; por isso continua denunciando as travas. O código da aplicação já
+  recusa `trialing` e a demonstração de 20 minutos segue separada. Fechar o
+  alarme exige aplicar a 0105 no banco, sem reabrir Trial. Ver PEND-269.
+
 
 - **MEDIDO em 18/08:** **80 famílias elegíveis** (teste vencido, sem
   assinatura, com WhatsApp utilizável). As duas contas de QA (`5874a49e` e
@@ -13218,6 +13230,13 @@ fatia. Validação local: build, TypeScript, lint focal e `git diff --check`
 verdes; 5.159 testes globais aprovados, com somente a PEND-267 conhecida e duas
 falhas de infraestrutura do worktree Windows fora desta frente.
 
+**25/12/2026 — R10 denuncia travas e conta 17 alertas sem explicar:** o
+health de produção mostrou Black Friday `pausada` no SHA `ff820188`. A
+candidata local passa a nomear o estado lido, agrupar os `warn` por tipo e
+deixar de contar pulso/inbound sem cadastro como alerta. Semanal e mensal
+continuam fora. Ver PEND-269 e PEND-270.
+
+
 ---
 
 ### PEND-267
@@ -13278,7 +13297,62 @@ STATUS: **PENDENTE — NÃO EXPOR UM ESPECIALISTA GENÉRICO** · Aberta em: 2026
   relato e faixa aplicável e validar uma conversa humana antes de expor o 13º
   cartão.
 
-**Proximo ID livre: PEND-269. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+### PEND-269
+
+**Migração 0105 não aplicada: health mostra Black Friday pausada e o R10 denuncia as travas**
+
+Bloco: **G · Comercial** · Prioridade: **P0**
+STATUS: **MEDIDA EM PRODUÇÃO — APLICAÇÃO DA 0105 PENDENTE** · Aberta em: 2026-12-25
+
+- **O que o R10 confere:** `configuracao_geral.politica_trial = encerrado_definitivo_v1`
+  e `configuracao_geral.black_friday_2026_estado = encerrada`. Qualquer outro
+  valor vira `🚨 RISCO`.
+- **Prova de 25/12/2026, somente leitura:** `GET /api/health` em produção
+  serviu `ff820188` (`main`) e `black_friday_2026.estado = "pausada"`. A
+  janela pública já está fechada (`janela_publica_aberta: false`). `pausada`
+  é o estado gravado pela 0104 em 09/12/2026.
+- **O que já está protegido no código da `main`:** `jornadaSemTrial()` sempre
+  devolve verdadeiro; `assinaturaLiberada` recusa qualquer `trialing`; a
+  demonstração de 20 minutos não cria login nem Trial; o PR #188 foi mergeado
+  em 10/12/2026 com a migração 0105 no repositório.
+- **O que falta:** aplicar `supabase/migrations/0105_sem_trial_definitivo.sql`
+  no banco de produção, com backup, e recarregar o schema do PostgREST. Esta
+  missão não aplicou a migração.
+- **Prova depois de aplicar, somente leitura:**
+  `select chave, valor from public.configuracao_geral where chave in ('politica_trial', 'black_friday_2026_estado');`
+  deve devolver `encerrado_definitivo_v1` e `encerrada`. O health novo deve
+  mostrar `travas_sem_trial.confirmadas = true`. O R10 seguinte deve dizer
+  que as portas estão fechadas.
+- **CRITÉRIO DE BAIXA:** SHA publicado, health com as duas chaves confirmadas
+  e um R10 real sem o risco das travas. Não dar baixa só porque o SQL existe
+  no repositório.
+
+### PEND-270
+
+**Relatório das 10h conta warns sem dizer o tipo e infla alertas com registros de rastro**
+
+Bloco: **G · Operação e métricas** · Prioridade: **P1**
+STATUS: **IMPLEMENTADA LOCALMENTE — PUBLICAÇÃO E PRÓXIMO R10 PENDENTES** · Aberta em: 2026-12-25
+
+- **Como o número nasce:** `coletarOperacao` conta todo `eventos_app.severity = warn`
+  das últimas 24 horas e o texto só dizia `"N alerta(s) operacionais"`.
+- **Por que sobe com movimento zerado:** `warn` é o piso que `logEvent`
+  persiste. Vários fluxos gravavam `warn` só para não perder o rastro:
+  `reconciliacao_pulso` (1 por 20h, mesmo sem família ativa),
+  `ayla_inbound_desconhecido` (cada mensagem de número sem cadastro) e
+  `ayla_desconhecido_respondido` (trava do convite único). Crons, OTP,
+  demonstração e reconciliação também geram `warn` sem novo login.
+- **O que esta missão não conseguiu ler:** a lista exata dos 17 eventos de
+  24–25/12. Não havia credencial de banco neste ambiente. A causa da
+  contagem opaca e do ruído de persistência está no código.
+- **Correção local:** o R10 agrupa alertas por tipo, sem payload; pulso e
+  inbound sem cadastro passam a `info` + `persistir` e aparecem como
+  registro, não como falha. Eventos antigos desses três tipos ainda `warn`
+  também saem da contagem de alertas.
+- **CRITÉRIO DE BAIXA:** SHA publicado e um R10 real com o detalhamento por
+  tipo, sem dado pessoal. Sem isso a ficha permanece PARCIAL/IMPLEMENTADA.
+
+**Proximo ID livre: PEND-271. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.

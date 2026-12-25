@@ -256,7 +256,10 @@ export async function atenderDesconhecido(
   //    raro" em número.
   await logEvent({
     kind: KIND_RECEBIDO,
-    severity: "warn", // `warn` para persistir em eventos_app; ver lib/log.ts
+    // Registro de contato, não falha. `persistir` guarda em eventos_app sem
+    // inflar os alertas `warn` do relatório das 10h.
+    severity: "info",
+    persistir: true,
     payload: {
       chave,
       phone: inbound.phoneE164,
@@ -324,7 +327,8 @@ export async function atenderDesconhecido(
   // 2. MARCAR o envio — é este registro que a dedup lê na próxima mensagem.
   await logEvent({
     kind: KIND_RESPONDIDO,
-    severity: "warn",
+    severity: "info",
+    persistir: true,
     payload: { chave, phone: inbound.phoneE164 },
   }).catch(() => {});
 

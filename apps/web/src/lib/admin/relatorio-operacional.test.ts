@@ -47,10 +47,16 @@ function snapshot(): SnapshotRelatorioOperacional {
     trial: { ok: true, valor: {
       politicaDefinitivaConfirmada: true,
       blackFridayEncerrada: true,
+      politicaTrial: "encerrado_definitivo_v1",
+      blackFridayEstado: "encerrada",
       novosTrials24h: 0,
       trialsVigentes: 0,
     } },
-    operacao: { ok: true, valor: { erros: 3, alertas: 2 } },
+    operacao: { ok: true, valor: {
+      erros: 3, alertas: 2,
+      alertasPorTipo: [{ tipo: "otp_falhou", total: 2 }],
+      registrosPorTipo: [{ tipo: "reconciliacao_pulso", total: 1 }],
+    } },
   };
 }
 
@@ -76,6 +82,8 @@ describe("relatório operacional R10", () => {
     expect(texto).toContain("As portas de Trial estão marcadas como definitivamente fechadas no banco");
     expect(texto).toContain("Nenhum novo registro de Trial apareceu nas últimas 24 horas");
     expect(texto).toContain("⚠️ Atenção:");
+    expect(texto).toContain("2 alertas operacionais: 2 código de WhatsApp incorreto");
+    expect(texto).toContain("Registros que não são falha: 1 pulso da reconciliação de assinaturas");
     expect(texto).toContain("Resumo do dia:");
     expect(texto).not.toMatch(/\b(?:S0[12]|C0[123]|V0[123]|P0[1-7]|O0[12])\b/);
     expect(texto).not.toMatch(/nome|telefone|e-mail|crian[çc]a/i);
@@ -95,11 +103,16 @@ describe("relatório operacional R10", () => {
     s.trial = { ok: true, valor: {
       politicaDefinitivaConfirmada: false,
       blackFridayEncerrada: false,
+      politicaTrial: "",
+      blackFridayEstado: "pausada",
       novosTrials24h: 2,
       trialsVigentes: 1,
     } };
     const texto = formatarRelatorioOperacional({ snapshot: s, agora: AGORA, zapiConectada: true });
     expect(texto).toContain("🚨 RISCO: o banco não confirmou todas as travas definitivas");
+    expect(texto).toContain("política sem Trial: não confirmada (chave ausente)");
+    expect(texto).toContain("Black Friday: ainda não encerrada (pausada)");
+    expect(texto).toContain("falta aplicar a migração 0105");
     expect(texto).toContain("2 novos registros de Trial apareceram nas últimas 24 horas");
     expect(texto).toContain("1 registro de Trial com prazo futuro");
     expect(texto).toContain("as travas definitivas de Trial não foram confirmadas no banco");
@@ -122,13 +135,54 @@ describe("relatório operacional R10", () => {
       falhasPagamento: 0, reembolsosRegistrados: 0, chargebacksRegistrados: 0,
       pessoasComPagamento: 0, receitaCentavos: 0, receitaCompleta: true,
     } };
-    s.operacao = { ok: true, valor: { erros: 0, alertas: 0 } };
+    s.operacao = { ok: true, valor: { erros: 0, alertas: 0, alertasPorTipo: [], registrosPorTipo: [] } };
     const texto = formatarRelatorioOperacional({ snapshot: s, agora: AGORA, zapiConectada: true });
     expect(texto).toContain("Ninguém criou login");
     expect(texto).toContain("Ninguém iniciou a demonstração");
     expect(texto).toContain("Nenhuma nova assinatura paga foi confirmada");
     expect(texto).toContain("Resumo do dia: nenhum novo login, nenhuma conversa no total dos três canais, nenhuma nova assinatura paga");
+    expect(texto).toContain("Nenhum alerta operacional nas últimas 24 horas");
     expect(texto).toContain("Nenhuma falha operacional exige atenção");
+  });
+
+  it("MORDE: agrupa alertas por tipo e não trata pulso nem número sem cadastro como falha", async () => {
+    const banco = new BancoMemoria();
+    banco.semear("eventos_app", [
+      { kind: "otp_falhou", severity: "warn", created_at: AGORA.toISOString(), payload: { telefone: "TELEFONE-QA" } },
+      { kind: "otp_falhou", severity: "warn", created_at: AGORA.toISOString() },
+      { kind: "reconciliacao_pulso", severity: "warn", created_at: AGORA.toISOString() },
+      { kind: "ayla_inbound_desconhecido", severity: "warn", created_at: AGORA.toISOString(), payload: { phone: "TELEFONE-QA" } },
+      { kind: "stripe_webhook", severity: "error", created_at: AGORA.toISOString() },
+    ]);
+    const s = await coletarSnapshotRelatorioOperacional(banco.cliente() as unknown as SupabaseClient, AGORA);
+    expect(s.operacao).toMatchObject({ ok: true, valor: {
+      erros: 1,
+      alertas: 2,
+      alertasPorTipo: [{ tipo: "otp_falhou", total: 2 }],
+      registrosPorTipo: [
+        { tipo: "ayla_inbound_desconhecido", total: 1 },
+        { tipo: "reconciliacao_pulso", total: 1 },
+      ],
+    } });
+    const texto = formatarRelatorioOperacional({ snapshot: s, agora: AGORA, zapiConectada: true });
+    expect(texto).toContain("2 alertas operacionais: 2 código de WhatsApp incorreto");
+    expect(texto).toContain("1 mensagem de número sem cadastro");
+    expect(texto).toContain("1 pulso da reconciliação de assinaturas");
+    expect(JSON.stringify(s)).not.toMatch(/TELEFONE-QA/);
+    expect(texto).not.toMatch(/TELEFONE-QA/);
+  });
+
+  it("lê as travas do banco e denuncia Black Friday pausada", async () => {
+    const banco = new BancoMemoria();
+    banco.semear("configuracao_geral", [
+      { chave: "black_friday_2026_estado", valor: "pausada" },
+    ]);
+    const s = await coletarSnapshotRelatorioOperacional(banco.cliente() as unknown as SupabaseClient, AGORA);
+    expect(s.trial).toMatchObject({ ok: true, valor: {
+      politicaDefinitivaConfirmada: false,
+      blackFridayEncerrada: false,
+      blackFridayEstado: "pausada",
+    } });
   });
 
   it("MORDE: duas execuções do mesmo dia enviam uma única mensagem", async () => {
