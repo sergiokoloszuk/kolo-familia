@@ -7,6 +7,7 @@ import { decideSugestao, descartarConflito, saveSecaoMembro } from "./actions";
 import { DOMINIOS } from "./dominios";
 import { DominioCard, type DominioStatus } from "./dominio-card";
 import type { MembroData } from "./wrapper";
+import { rotuloAcompanhamento } from "@/lib/kolo-vivo/rotulo-acompanhamento";
 
 const TAG_DOT = [
   "bg-cat-alimentacao",
@@ -84,7 +85,7 @@ export function MembroEditor({ membro }: { membro: MembroData }) {
               membro.idade != null ? `${membro.idade} anos` : null,
               membro.perfil,
               membro.diasAcompanhada != null
-                ? `Acompanhada há ${membro.diasAcompanhada} ${membro.diasAcompanhada === 1 ? "dia" : "dias"}`
+                ? rotuloAcompanhamento(membro.genero, membro.diasAcompanhada)
                 : null,
             ]
               .filter(Boolean)

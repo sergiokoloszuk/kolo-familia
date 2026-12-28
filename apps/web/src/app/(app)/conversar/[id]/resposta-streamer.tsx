@@ -27,6 +27,7 @@ export function RespostaStreamer({
   situacoesIniciais = [],
   checagem = null,
   especialistaVisual = false,
+  ultimaMensagemUsuario = null,
 }: {
   conversaId: string;
   precisaResposta: boolean;
@@ -42,6 +43,7 @@ export function RespostaStreamer({
   situacoesIniciais?: string[];
   checagem?: ChecagemEspecialista | null;
   especialistaVisual?: boolean;
+  ultimaMensagemUsuario?: string | null;
 }) {
   const router = useRouter();
   const [streaming, setStreaming] = useState(false);
@@ -71,6 +73,10 @@ export function RespostaStreamer({
   // exibição usam isso pra esconder o transmitido sem buraco; o parcial em si
   // é sobrescrito no início do próximo stream (setParcial("")).
   const respostaChegou = assistantCount > baselineAssistantRef.current;
+  const pendingJaNaLista =
+    Boolean(pendingUser) &&
+    Boolean(ultimaMensagemUsuario) &&
+    pendingUser!.trim() === ultimaMensagemUsuario!.trim();
   const opcoesDisponiveis =
     opcoesResposta.length > 0
       ? opcoesResposta
@@ -294,7 +300,7 @@ export function RespostaStreamer({
   return (
     <div className="flex flex-col gap-8">
       {/* Mensagem do usuário otimista (enquanto persiste/transmite no continuar) */}
-      {pendingUser && !respostaChegou && (
+      {pendingUser && !respostaChegou && !pendingJaNaLista && (
         <div className={especialistaVisual ? "ml-auto max-w-[88%] rounded-3xl bg-brand-purple px-5 py-4 text-white shadow-sm" : undefined}>
           <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
             Você
@@ -488,6 +494,12 @@ export function RespostaStreamer({
           rows={3}
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              void enviar();
+            }
+          }}
           placeholder="Continuar conversando..."
           disabled={streaming || feedbackEnviando || gravando || transcrevendo}
           className="w-full resize-none rounded-2xl border border-foreground/[0.08] bg-white/70 px-4 py-3 text-base leading-relaxed text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-foreground/10 disabled:opacity-60"

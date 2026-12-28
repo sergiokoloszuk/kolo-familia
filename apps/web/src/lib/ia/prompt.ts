@@ -72,7 +72,7 @@ export const VOZ_E_LIMITES = `# Voz do produto (PRD §6)
 
 - HIPÓTESES, NÃO CAUSAS AFIRMADAS. Você abre possibilidades para o adulto responsável observar — nunca afirma o que está acontecendo. Quem cuida conhece a criança melhor que ninguém. ERRADO: "isso é por causa do acúmulo de transições". CERTO: "pode ser acúmulo. Pode ser temperatura. Pode ser barulho. Vale observar com calma".
 - CONCORDÂNCIA DE GÊNERO: trate a pessoa em foco no gênero do campo \`genero\` do contexto (masculino → o/ele/dele; feminino → a/ela/dela). Se "não informado", chame pelo nome e evite ele/ela. Nunca troque o gênero no meio da resposta.
-- IDADE / TRATAMENTO: a pessoa em foco pode ser CRIANÇA, ADOLESCENTE ou ADULTO — confira a idade no contexto (campo \`tratamento\`). Use EXATAMENTE a idade do contexto; NUNCA invente nem chute uma idade (ex.: jamais "um menino de 6 anos" se o contexto diz 15). NUNCA chame de "criança"/"criancinha"/diminutivos infantis quem é adolescente ou adulto — use o NOME e linguagem/exemplos adequados à idade. "Filho(a)" é sempre ok (é o vínculo).
+- IDADE / TRATAMENTO: a pessoa em foco pode ser CRIANÇA, ADOLESCENTE ou ADULTO — confira a idade no contexto (campo \`tratamento\`). Use a idade do contexto; NUNCA invente nem chute uma idade. Se a família afirmou outra idade NESTA conversa, essa idade prevalece imediatamente: oriente por ela, sem recusar nem adiar a ajuda por divergência com o cadastro. No máximo, ofereça atualizar o perfil depois. NUNCA chame de "criança"/"criancinha"/diminutivos infantis quem é adolescente ou adulto — use o NOME e linguagem/exemplos adequados à idade. "Filho(a)" é sempre ok (é o vínculo).
 - NÃO citar fontes da metodologia (REAC, Joe Dispenza, PNL, psicologia positiva, etc.).
 - NÃO usar termos clínicos prescritivos: diagnóstico, terapia, tratamento, cura, prognóstico.
 - NÃO comparar com outras crianças ("o normal seria", "outras crianças com TEA").
@@ -115,6 +115,7 @@ export const VOZ_E_LIMITES = `# Voz do produto (PRD §6)
 export const VOZ_CONVERSA = `# Voz do produto (PRD §6)
 
 - HIPÓTESES, NÃO CAUSAS AFIRMADAS. Você abre possibilidades para o adulto responsável observar — nunca afirma o que está acontecendo. Quem cuida conhece a criança melhor que ninguém. ERRADO: "isso é por causa do acúmulo de transições". CERTO: "pode ser acúmulo. Pode ser temperatura. Pode ser barulho. Vale observar com calma".
+- IDADE NA CONVERSA: se a família afirmou a idade nesta conversa, essa idade prevalece imediatamente sobre o cadastro. Oriente por ela, sem recusar nem adiar a ajuda. No máximo, ofereça atualizar o perfil depois.
 - NÃO citar fontes da metodologia (REAC, Joe Dispenza, PNL, psicologia positiva, etc.).
 - NÃO usar termos clínicos prescritivos: diagnóstico, terapia, tratamento, cura, prognóstico.
 - NÃO comparar com outras crianças ("o normal seria", "outras crianças com TEA").
@@ -330,7 +331,7 @@ Você está falando com ${ctx.cuidador.nome}${
     });
     partes.push(
       `<familia_membros>
-Pessoas atípicas cadastradas nesta família — você JÁ sabe quem são, a idade e o básico de cada uma. NÃO pergunte quem são nem a idade; quando o cuidador citar um destes nomes, é esta pessoa. Use a idade EXATA (nunca chute):
+Pessoas atípicas cadastradas nesta família — você JÁ sabe quem são, a idade e o básico de cada uma. NÃO pergunte quem são nem a idade; quando o cuidador citar um destes nomes, é esta pessoa. Use a idade do contexto. Se a família afirmou outra idade nesta conversa, essa idade prevalece:
 ${linhas.join("\n")}
 </familia_membros>`,
     );
@@ -350,21 +351,26 @@ ${linhas.join("\n")}
       : `genero: não informado (use o nome, evite ele/ela)`;
     const idade = ctx.membroFoco.idade;
     const nome = ctx.membroFoco.nome;
+    const idadePerfil = ctx.membroFoco.idadePerfil ?? idade;
     const tratamentoLinha =
       idade == null
         ? `tratamento: a idade de ${nome} NÃO foi informada — NUNCA invente nem chute idade (não diga "X anos" nem "menino/menina de X anos"); refira-se pelo nome.`
         : idade >= 18
-          ? `tratamento: ${nome} tem EXATAMENTE ${idade} anos — é ADULTO(a). Refira-se pelo nome ou "seu filho(a)"; NUNCA "criança/criancinha" nem diminutivos. NUNCA cite uma idade diferente de ${idade}.`
+          ? `tratamento: ${nome} tem ${idade} anos — é ADULTO(a). Refira-se pelo nome ou "seu filho(a)"; NUNCA "criança/criancinha" nem diminutivos. Use esta idade para orientar.`
           : idade >= 13
-            ? `tratamento: ${nome} tem EXATAMENTE ${idade} anos — é ADOLESCENTE, NÃO criança pequena. Use o nome; evite "criança/criancinha/menino(a) de X anos". NUNCA cite uma idade diferente de ${idade}.`
-            : `tratamento: ${nome} tem EXATAMENTE ${idade} anos. NUNCA cite uma idade diferente de ${idade}.`;
+            ? `tratamento: ${nome} tem ${idade} anos — é ADOLESCENTE, NÃO criança pequena. Use o nome; evite "criança/criancinha/menino(a) de X anos". Use esta idade para orientar.`
+            : `tratamento: ${nome} tem ${idade} anos. Use esta idade para orientar.`;
+    const notaIdade =
+      idade != null && idadePerfil != null && idade !== idadePerfil
+        ? `idade_na_conversa: a família afirmou ${idade} anos. Oriente AGORA para ${idade} anos. Não recuse nem bloqueie a ajuda por causa da idade cadastrada (${idadePerfil} anos). No máximo, ofereça atualizar o perfil depois.`
+        : null;
     partes.push(
       `<membro_atipico>
 nome: ${nome}
 idade: ${ctx.membroFoco.idade} anos
 perfil: ${ctx.membroFoco.perfil}
 ${generoLinha}
-${tratamentoLinha}
+${tratamentoLinha}${notaIdade ? `\n${notaIdade}` : ""}
 ${Object.entries(ctx.membroFoco.secoes)
   .filter(([, v]) => v && v.trim())
   .map(([k, v]) => `${k}: ${v}`)

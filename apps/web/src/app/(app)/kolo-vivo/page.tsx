@@ -23,7 +23,7 @@ export default async function KoloVivoPage() {
     await Promise.all([
       supabase
         .from("membros_atipicos")
-        .select("id, nome, data_nascimento, perfil, diagnosticos_formais, created_at")
+        .select("id, nome, data_nascimento, perfil, diagnosticos_formais, genero, created_at")
         .eq("family_account_id", familyId)
         .eq("ativo", true)
         .order("created_at", { ascending: true }),
@@ -109,6 +109,7 @@ export default async function KoloVivoPage() {
         m.perfil as string,
       ),
       diasAcompanhada: diasDesde(m.created_at as string | null),
+      genero: (m.genero as MembroData["genero"]) ?? null,
       hiperfocos: lerHiperfocos(extras),
       completude: Math.round((preenchidos / DOMINIOS.length) * 100),
       dominios,

@@ -37,6 +37,10 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { idadeAnos } from "@/lib/idade";
+import {
+  idadeDeclaradaNaConversa,
+  idadeEfetivaDaConversa,
+} from "@/lib/ayla/idade-conversa";
 import { gerarConversacional, MODELO_CONVERSA } from "@/lib/ia/provider";
 import { BLOCO_DNA } from "@/lib/conducao/dna-especialistas";
 import { apurarEstadoDoTurno, blocoDeEstado } from "@/lib/conducao/estado-do-turno";
@@ -607,17 +611,43 @@ async function montarContexto(
         ((pv?.categorias_extras?.preferencias ?? {}) as { atualizado_em?: unknown }).atualizado_em ?? "",
       ) || null,
     }).recentes;
+  const textosDaFamilia = [
+    ...((falas ?? []) as Fala[])
+      .filter(
+        (f) =>
+          f.direcao === "inbound" &&
+          (!f.membro_atipico_id || f.membro_atipico_id === emFoco[0]?.id),
+      )
+      .map((f) => f.texto ?? ""),
+    ...simulados.filter((t) => t.quem === "mae").map((t) => t.texto ?? ""),
+    mensagem,
+  ];
+  const idadeDeclaradaFoco =
+    emFoco.length === 1
+      ? idadeDeclaradaNaConversa({
+          textos: textosDaFamilia,
+          nome: lista.find((x) => x.id === emFoco[0]?.id)?.nome ?? emFoco[0]?.nome ?? null,
+        })
+      : null;
+
   emFoco.forEach((m, i) => {
     const membroCompleto = lista.find((x) => x.id === m.id) ?? null;
+    const idadePerfil = idadeAnos(membroCompleto?.data_nascimento ?? null);
+    const idade = idadeEfetivaDaConversa(
+      idadePerfil,
+      emFoco.length === 1 ? idadeDeclaradaFoco : null,
+    );
     if (modo === "pos_trial") {
       const pv = perfis[i] ?? null;
       rotulosPorMembro.push(...rotulosConhecidos(pv));
       fatosDoTurno = Math.max(fatosDoTurno, fatosDisponiveis(pv));
-      const idade = idadeAnos(membroCompleto?.data_nascimento ?? null);
       const p = pronomesPara(membroCompleto?.genero as Genero);
       const ident = [
         i === 0 && nomeResponsavel ? `Responsável: ${nomeResponsavel}` : "",
         `Criança: ${membroCompleto?.nome ?? "(sem nome)"}${idade != null ? `, ${idade} anos` : ""}`,
+        idade != null && idadePerfil != null && idade !== idadePerfil
+          ? `Idade afirmada nesta conversa: ${idade} anos. Use ${idade} anos agora para orientar. Não recuse nem bloqueie a ajuda por causa da idade cadastrada (${idadePerfil} anos).`
+          : "",
         p.generoDefinido ? `Como falar dela: ${p.sujeito}/${p.possessivo}` : "",
         interessesRecentesDe(pv, m.id).length ? `Interesses: ${interessesRecentesDe(pv, m.id).join(", ")}` : "",
       ]
@@ -634,6 +664,7 @@ async function montarContexto(
       // O assunto do turno decide QUAL domínio ganha profundidade. Já veio do
       // classificador que rodou acima — nenhuma consulta, nenhum modelo novo.
       skills,
+      idadeAnosOverride: emFoco.length === 1 ? idadeDeclaradaFoco : null,
     });
     if (base.bloco) retratos.push(base.bloco);
   });
@@ -858,7 +889,10 @@ async function montarContexto(
     // ⚠️ SÓ COM UMA CRIANÇA EM FOCO. Ver o comentário do campo no tipo.
     idadeFoco:
       emFoco.length === 1
-        ? idadeAnos(lista.find((x) => x.id === emFoco[0]?.id)?.data_nascimento ?? null)
+        ? idadeEfetivaDaConversa(
+            idadeAnos(lista.find((x) => x.id === emFoco[0]?.id)?.data_nascimento ?? null),
+            idadeDeclaradaFoco,
+          )
         : null,
     jaHouveOrientacao,
     msOndas: { onda1: msOnda1, foco: msFoco, onda3: msOnda3 },

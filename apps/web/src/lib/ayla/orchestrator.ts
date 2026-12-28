@@ -1,6 +1,10 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { classificarInteresses, lerMencoesRecentes } from "./memoria-temporal";
 import { hojeLocalISO, idadeAnos } from "@/lib/idade";
+import {
+  idadeDeclaradaNaConversa,
+  idadeEfetivaDaConversa,
+} from "@/lib/ayla/idade-conversa";
 import { chaveTelefoneBR } from "@/lib/telefone";
 import { enviarListaBotoes, enviarTexto, type InboundWhatsApp } from "./whatsappSender";
 import { podeEnviarProativa } from "./rules";
@@ -5179,7 +5183,7 @@ async function processInboundInterno(
     ? (ctx.membros.find((m) => m.id === membroContextoId) ?? null)
     : null;
   const nomeMembro = membroFoco?.nome ?? null;
-  const idadeFoco = idadeAnos(membroFoco?.data_nascimento ?? null);
+  let idadeFoco = idadeAnos(membroFoco?.data_nascimento ?? null);
   // Loaders independentes em paralelo (antes eram 3 idas ao banco em fila,
   // logo antes da chamada mais cara — a voz). O magic link do Lúdico (só
   // criança) vem junto, pra Ayla mandar se pedirem história/rotina/desenho.
@@ -5238,6 +5242,19 @@ async function processInboundInterno(
   const linksLudico = ofereceLudico
     ? { historia: linkHistoria, rotina: linkRotina, desenho: linkDesenho, avatar: linkAvatar, relatorio: linkRelatorio }
     : null;
+
+  idadeFoco = idadeEfetivaDaConversa(
+    idadeFoco,
+    idadeDeclaradaNaConversa({
+      textos: [
+        ...historico
+          .filter((turno) => turno.de === "mae" && !turno.sobre)
+          .map((turno) => turno.texto),
+        inbound.texto,
+      ],
+      nome: nomeMembro,
+    }),
+  );
 
   // REPERTÓRIO — a Camada 2 chegando ao WhatsApp pela primeira vez. A skill já
   // veio do classificador (4º campo, sem chamada extra); aqui só se busca o

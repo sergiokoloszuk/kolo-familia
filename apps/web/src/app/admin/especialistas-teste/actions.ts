@@ -85,6 +85,7 @@ export async function simularEspecialistaQA(params: {
         id: `qa-sintetico-${cenario.id}`,
         nome: cenario.membro.nome,
         idade: cenario.membro.idade,
+        idadePerfil: cenario.membro.idade,
         perfil: cenario.membro.perfil,
         genero: cenario.membro.genero,
         diagnosticoRegistrado: blocoDiagnosticoRegistrado(
