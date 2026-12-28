@@ -552,6 +552,8 @@ export function montarContextoBase(params: {
     /** Opcional de propósito: quem não tem o dado continua chamando igual. */
     genero?: string | null;
   } | null;
+  /** Idade afirmada na conversa. Quando existe, prevalece sobre o cadastro. */
+  idadeAnosOverride?: number | null;
   perfilVivo: LinhaPerfilVivo | null;
   /** Interesses já filtrados por evidência recente (`classificarInteresses`). */
   interessesRecentes?: readonly string[];
@@ -573,8 +575,14 @@ export function montarContextoBase(params: {
 
   if (!membro) return { bloco: "", lacunas };
 
-  const idade = idadeAnos(membro.data_nascimento);
+  const idadePerfil = idadeAnos(membro.data_nascimento);
+  const idade = params.idadeAnosOverride ?? idadePerfil;
   linhas.push(`${rotuloDoSujeito(idade)}: ${membro.nome ?? "(sem nome)"}${idade != null ? `, ${idade} anos` : ""}`);
+  if (idade != null && idadePerfil != null && idade !== idadePerfil) {
+    linhas.push(
+      `Idade afirmada nesta conversa: ${idade} anos. Use ${idade} anos agora para orientar. Não recuse nem bloqueie a ajuda por causa da idade cadastrada (${idadePerfil} anos). No máximo, ofereça atualizar o perfil depois.`,
+    );
+  }
   if (idade == null) lacunas.push("data de nascimento");
 
   // ── O GÊNERO REGISTRADO CHEGA AO MODELO (17/08/2026) ─────────────────────

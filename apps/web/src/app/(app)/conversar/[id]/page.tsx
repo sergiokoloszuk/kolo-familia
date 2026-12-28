@@ -14,6 +14,10 @@ import {
   temaAylaPorKey,
 } from "@/lib/ayla/ayla-por-tema";
 import { idadeAnos } from "@/lib/idade";
+import {
+  idadeDeclaradaNaConversa,
+  idadeEfetivaDaConversa,
+} from "@/lib/ayla/idade-conversa";
 import { resumoConversaAnterior } from "@/lib/ayla/resumo-conversa";
 
 // "Montar plano completo" roda uma chamada longa do Sonnet (server action
@@ -72,6 +76,9 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
   // conversa fica limpa.
   const ultimaResposta = [...msgs].reverse().find((m) => m.papel === "assistant");
   const ultimaMensagemMae = [...msgs].reverse().find((m) => m.papel === "user");
+  const ultimaMensagemUsuario = ultimaMensagemMae
+    ? String(ultimaMensagemMae.conteudo ?? "")
+    : null;
   const planoOferecido =
     ofereceuPlano(ultimaResposta?.conteudo as string | undefined) ||
     pedeUmPlano(ultimaMensagemMae?.conteudo as string | undefined);
@@ -96,11 +103,18 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
       ? extrairOpcoesAyla(String(ultimaResposta.conteudo))
       : [];
   const respostasDaAyla = msgs.filter((m) => m.papel === "assistant").length;
+  const idadePerfil = idadeAnos(membro?.data_nascimento ?? null);
+  const idadeNaConversa = idadeDeclaradaNaConversa({
+    textos: msgs
+      .filter((m) => m.papel === "user")
+      .map((m) => String(m.conteudo ?? "")),
+    nome: membroNome,
+  });
   const situacoesIniciais =
     especialista && !temMensagemUsuario
       ? situacoesComunsDoTema(
           especialista.key,
-          idadeAnos(membro?.data_nascimento ?? null),
+          idadeEfetivaDaConversa(idadePerfil, idadeNaConversa),
         )
       : [];
   const checagem =
@@ -272,6 +286,7 @@ export default async function ConversaPage(props: PageProps<"/conversar/[id]">) 
         situacoesIniciais={situacoesIniciais}
         checagem={checagem}
         especialistaVisual={Boolean(especialista)}
+        ultimaMensagemUsuario={ultimaMensagemUsuario}
       />
       </div>
     </div>

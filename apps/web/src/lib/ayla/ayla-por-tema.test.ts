@@ -118,6 +118,15 @@ describe("Ayla por tema", () => {
     );
   });
 
+  it("não abre o sono com chips de adolescente quando a idade é 5 anos", () => {
+    const cinco = situacoesComunsDoTema("sono", 5);
+    const dezoito = situacoesComunsDoTema("sono", 18);
+    expect(cinco.slice(0, 6)).not.toContain("É difícil desligar a mente à noite");
+    expect(cinco).toContain("Sonecas atrapalham ou variam muito");
+    expect(dezoito).toContain("É difícil desligar a mente à noite");
+    expect(cinco.slice(0, 6)).toEqual(dezoito.slice(0, 6));
+  });
+
   it("avança as checagens pela etapa registrada, não pelo número de turnos", () => {
     const assistant = { papel: "assistant", metadata: {} };
     const feedback = (etapa: "compreensao" | "viabilidade", escolha: string) => ({

@@ -100,6 +100,8 @@ describe("jornada pública da Demo", () => {
     expect(CLIENTE).not.toContain("Escolha até três temas");
     expect(CLIENTE).not.toContain("TEMAS_AYLA.map");
     expect(CANDIDATA).toContain("selecionarSkillsParaConversa");
+    expect(CANDIDATA).toContain("idadeDeclaradaNaConversa");
+    expect(CANDIDATA).toContain("essa idade prevalece imediatamente");
   });
 
   it("pergunta vínculo, nome, idade e pronomes sem presumir filho ou criança", () => {

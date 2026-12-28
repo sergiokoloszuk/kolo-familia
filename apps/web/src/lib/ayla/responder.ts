@@ -490,6 +490,9 @@ async function gerarUmaVez(
     linhas.push(
       `Em foco: ${params.nomeMembro}${params.idadeMembro != null ? `, ${params.idadeMembro} anos` : ""}${params.perfilMembro ? `, perfil ${params.perfilMembro}` : ""}.`,
     );
+    linhas.push(
+      `Se a família afirmou outra idade nesta conversa, essa idade prevalece imediatamente. Oriente para a idade dita, sem recusar nem bloquear a ajuda por divergência com o cadastro. No máximo, ofereça atualizar o perfil depois.`,
+    );
     if (params.idadeMembro != null && params.idadeMembro >= 18) {
       linhas.push(
         `IMPORTANTE: ${params.nomeMembro} é ADULTO(a) (${params.idadeMembro} anos). NUNCA chame de "criança" nem use diminutivos infantis — use o nome ou "seu filho(a)", com linguagem adequada a um adulto.`,

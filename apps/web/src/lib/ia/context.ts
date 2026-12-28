@@ -10,6 +10,10 @@ import {
 } from "@/lib/kolo-vivo/consultar";
 import { montarRastro, registrarRastroConhecimento } from "@/lib/conhecimento/rastro";
 import { idadeAnos } from "@/lib/idade";
+import {
+  idadeDeclaradaNaConversa,
+  idadeEfetivaDaConversa,
+} from "@/lib/ayla/idade-conversa";
 import { descricaoCuidador, type Genero } from "@/lib/ayla/pronomes";
 import { resumirComposicao } from "@/lib/familia/composicao";
 
@@ -76,6 +80,8 @@ export type ContextoSkillResposta = {
     id: string;
     nome: string;
     idade: number | null;
+    /** Idade derivada do cadastro, antes da fala da conversa. */
+    idadePerfil: number | null;
     perfil: string;
     genero: Genero;
     /**
@@ -245,7 +251,7 @@ export async function buildContext(
           .select("papel, conteudo")
           .eq("conversa_id", conversaId)
           .order("created_at", { ascending: false })
-          .limit(6)
+          .limit(24)
       : Promise.resolve({ data: [] }),
     supabase
       .from("family_profiles")
@@ -262,11 +268,32 @@ export async function buildContext(
       .order("created_at", { ascending: true }),
   ]);
 
+  const historicoCompleto = ((historicoResult.data ?? []) as HistoricoRow[])
+    .slice()
+    .reverse()
+    .map((h) => ({ papel: h.papel as "user" | "assistant", conteudo: h.conteudo }));
+  const textosDaFamilia = historicoCompleto
+    .filter((h) => h.papel === "user")
+    .map((h) => h.conteudo);
+  if (params.relato?.trim()) textosDaFamilia.push(params.relato.trim());
+
+  const idadePerfilFoco = membroResult.data
+    ? idadeAnos((membroResult.data as { data_nascimento: string | null }).data_nascimento)
+    : null;
+  const idadeDeclaradaFoco = membroResult.data
+    ? idadeDeclaradaNaConversa({
+        textos: textosDaFamilia,
+        nome: (membroResult.data as { nome: string }).nome,
+      })
+    : null;
+  const idadeFoco = idadeEfetivaDaConversa(idadePerfilFoco, idadeDeclaradaFoco);
+
   const membroFoco = membroResult.data
     ? {
         id: (membroResult.data as { id: string }).id,
         nome: (membroResult.data as { nome: string }).nome,
-        idade: idadeAnos((membroResult.data as { data_nascimento: string | null }).data_nascimento),
+        idade: idadeFoco,
+        idadePerfil: idadePerfilFoco,
         perfil: (membroResult.data as { perfil: string }).perfil,
         // Confirmado x hipótese em investigação — mesma leitura da Ayla no
         // WhatsApp. Sem isto, a web só via o enum `perfil`.
@@ -294,7 +321,10 @@ export async function buildContext(
     perfil: string | null;
   }>).map((m) => ({
     nome: m.nome,
-    idade: idadeAnos(m.data_nascimento),
+    idade:
+      membroFoco && m.nome === membroFoco.nome
+        ? membroFoco.idade
+        : idadeAnos(m.data_nascimento),
     genero: (m.genero ?? null) as Genero,
     perfil: m.perfil ?? "",
   }));
@@ -419,11 +449,9 @@ export async function buildContext(
     }),
   );
 
-  // Inverte pra ordem cronológica (mais antigo primeiro) ao montar prompt
-  const historico = ((historicoResult.data ?? []) as HistoricoRow[])
-    .slice()
-    .reverse()
-    .map((h) => ({ papel: h.papel as "user" | "assistant", conteudo: h.conteudo }));
+  // O prompt continua com as últimas 6 falas. A idade da conversa lê uma
+  // janela maior, para a confirmação não sumir depois de alguns turnos.
+  const historico = historicoCompleto.slice(-6);
 
   return {
     base2,

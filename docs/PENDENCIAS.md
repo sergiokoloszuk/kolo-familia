@@ -72,7 +72,7 @@ PEND-092 → 017 → 098 → 093 → 094 → 095 → 039 → 042 → 097 → 099
 substitui a prioridade atual de segurança nem a análise de produção.
 
 <!-- PENDENCIAS-INDEX:START -->
-Índice completo gerado de 206 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
+Índice completo gerado de 207 fichas neste arquivo. A ficha é a fonte do estado; não edite as linhas abaixo à mão. Para atualizar: `node scripts/pendencias-index.mjs --write`.
 
 | ID | Pendência | Prioridade | Estado da ficha |
 |---|---|---|---|
@@ -282,6 +282,7 @@ substitui a prioridade atual de segurança nem a análise de produção.
 | [PEND-268](#pend-268) | Meu bem-estar existe como skill, mas não possui repertório curado para virar Especialista por tema | P1 | PENDENTE — NÃO EXPOR UM ESPECIALISTA GENÉRICO |
 | [PEND-269](#pend-269) | Migração 0105 não aplicada: health mostra Black Friday pausada e o R10 denuncia as travas | P0 | MEDIDA EM PRODUÇÃO — APLICAÇÃO DA 0105 PENDENTE |
 | [PEND-270](#pend-270) | Relatório das 10h conta warns sem dizer o tipo e infla alertas com registros de rastro | P1 | IMPLEMENTADA LOCALMENTE — PUBLICAÇÃO E PRÓXIMO R10 PENDENTES |
+| [PEND-271](#pend-271) | Idade da conversa, gênero do Perfil e chat web — prova em produção pendente | P1 | IMPLEMENTADA LOCALMENTE — PUBLICAÇÃO E PROVA EM PRODUÇÃO PENDENTES |
 <!-- PENDENCIAS-INDEX:END -->
 
 ---
@@ -13352,7 +13353,19 @@ STATUS: **IMPLEMENTADA LOCALMENTE — PUBLICAÇÃO E PRÓXIMO R10 PENDENTES** ·
 - **CRITÉRIO DE BAIXA:** SHA publicado e um R10 real com o detalhamento por
   tipo, sem dado pessoal. Sem isso a ficha permanece PARCIAL/IMPLEMENTADA.
 
-**Proximo ID livre: PEND-271. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
+### PEND-271
+
+**Idade da conversa, gênero do Perfil e chat web — prova em produção pendente**
+
+Bloco: **A · Condução** · Prioridade: **P1** · Estado: **IMPLEMENTADA LOCALMENTE — PUBLICAÇÃO E PROVA EM PRODUÇÃO PENDENTES**
+Aberta em: 2026-12-28 · Origem: auditoria de 28/12/2026 (Ayla por temas, chat web, WhatsApp e Demo)
+
+- **O caso:** perfil com idade diferente da fala da mãe; a Ayla perguntava, a mãe confirmava, e a orientação era recusada ou presa ao cadastro. No Perfil, menino aparecia como "Acompanhada". No chat web, a mensagem duplicava e Enter não enviava.
+- **Correção local:** a idade afirmada na conversa passa a prevalecer na web, no WhatsApp e na Demo; o selo do Perfil respeita o gênero; o chat web deixa de duplicar a bolha e Enter envia.
+- **O que esta ficha NÃO fecha:** PEND-090 continua sendo a frente ampla de contradição perfil × relato. Esta missão trata só da idade.
+- **CRITÉRIO DE BAIXA:** SHA publicado, `/api/health` confirmando o commit, e smoke com conta de QA (não família real) cobrindo: confirmação de idade divergente com orientação completa; selo "Acompanhado" para menino; Enter no chat web; ausência de bolha duplicada. Sem essa prova, permanece PARCIAL.
+
+**Proximo ID livre: PEND-272. *(PEND-260 está reivindicada em `codex/dashboard-demo-20261201` — criança acompanhada fora do onboarding; não reutilizar. PEND-254 e PEND-255 estão reivindicadas no PR #165, ainda não mergeado; PEND-232 a PEND-243 estão reivindicadas em outras frentes; PEND-244 registra a ausência de autorização por cargo no Admin; PEND-245 e PEND-246 pertencem à remediação Black Friday; PEND-225, PEND-226 e PEND-228 estão reivindicadas no worktree `ayla-conversa-valor`; PEND-227 foi incorporada nesta frente; PEND-209 a PEND-211 já estão reivindicadas por outra frente; 024 e 025 reservadas por frentes ainda nao publicadas; PEND-202 reivindicada em commit e ainda sem ficha; 0076 e numero de MIGRACAO reservado — ver PEND-121.)***
 
 > Conferir contra `origin/main`, não contra o seu branch. Dois branches podem
 > reivindicar o mesmo número — o conflito de merge nesta linha é o alarme.

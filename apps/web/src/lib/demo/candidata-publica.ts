@@ -28,6 +28,7 @@ import {
   OPCOES_VALIDACAO_CRENCAS_V5,
   pedidoQueroTudoV5,
 } from "@/lib/conducao/voz-formato-v5";
+import { idadeDeclaradaNaConversa } from "@/lib/ayla/idade-conversa";
 import {
   aliasesDeSkillsDoContexto,
   textoContextoDemo,
@@ -105,7 +106,11 @@ export async function responderDemoPublica(p: {
   const relatoParaConsulta = [contextoTexto, ...falas.slice(-10)].filter(Boolean).join("\n");
   const pediuBrincadeira = pedidoBrincadeiraDemo(p.texto);
   const brincadeiraAnterior = brincadeiraAnteriorDemo(p.historico);
-  const idade = p.contexto?.idade ?? idadeRelatada(falas);
+  const idadeNaConversa = idadeDeclaradaNaConversa({
+    textos: falas,
+    nome: p.contexto?.nomeCrianca ?? null,
+  });
+  const idade = idadeNaConversa ?? p.contexto?.idade ?? idadeRelatada(falas);
   const catalogo = await loadActiveSkills(p.admin);
   const skills = selecionarSkillsParaConversa(
     relatoParaConsulta,
@@ -122,7 +127,7 @@ export async function responderDemoPublica(p: {
   const contexto = await prepararCandidataWeb({ db: p.admin, familyId: "", demonstracaoPublica: true,
     baseSystem: [montarSystemDemonstracaoQA({ nomePessoa: p.nome, segundosRestantes: p.segundos, primeiraResposta: !p.historico.some(m => m.papel === "ayla"), repertorio: blocoBoasPraticas(bps) }),
       p.contexto
-        ? `<contexto_informado_nesta_demo>\n${contextoTexto}\n</contexto_informado_nesta_demo>\nEste retrato atual é dado relatado pelo responsável e prevalece sobre inferências ou menções antigas. Nunca pergunte de novo idade, diagnóstico, comunicação ou compreensão já informados. Só confirme se uma fala posterior trouxer um dado atual realmente incompatível. Use-o sem fingir memória anterior e sem inferir características pelo diagnóstico.`
+        ? `<contexto_informado_nesta_demo>\n${contextoTexto}\n</contexto_informado_nesta_demo>\nEste retrato atual é dado relatado pelo responsável e prevalece sobre inferências ou menções antigas. Nunca pergunte de novo idade, diagnóstico, comunicação ou compreensão já informados. Se uma fala posterior afirmar outra idade, essa idade prevalece imediatamente: oriente por ela, sem recusar nem adiar a ajuda. Use-o sem fingir memória anterior e sem inferir características pelo diagnóstico.`
         : "",
       "<capacidade_demo>O código foi confirmado pelo WhatsApp da pessoa. A pessoa pode encerrar satisfeita a qualquer momento e então escolher se quer receber o resumo nesse WhatsApp. Nunca diga que o resumo foi enviado antes da confirmação do sistema.</capacidade_demo>",
       casoPadraoAcompanhado

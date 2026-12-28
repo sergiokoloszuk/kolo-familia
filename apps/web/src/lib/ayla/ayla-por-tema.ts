@@ -214,7 +214,10 @@ export function situacoesComunsDoTema(tema: string, idade: number | null): strin
   const grupo = SITUACOES_POR_TEMA[tema];
   if (!grupo) return [];
   const faixa = faixaEtariaEspecialista(idade);
-  return [...(faixa ? grupo.porFaixa[faixa] : []), ...grupo.comuns].slice(0, 8);
+  // As situações comuns vêm primeiro: a tela mostra 6 chips antes de "mostrar
+  // mais". Assim um cadastro etário errado não abre a conversa com cenas de
+  // outra faixa.
+  return [...grupo.comuns, ...(faixa ? grupo.porFaixa[faixa] : [])].slice(0, 8);
 }
 
 export type ChecagemEspecialista = {
@@ -537,7 +540,7 @@ FORMA
 - Linguagem do dia a dia, sem jargão. Use **negrito** para a ideia principal de cada item, listas numeradas para passos, hipóteses e opções, e uma linha em branco entre os blocos. Nunca use tabela nem títulos markdown com #, ## ou ### neste piloto.
 - Quando houver duas ou mais ideias, não entregue quatro parágrafos corridos: organize em bullets ou passos. Cada item começa com uma chamada curta em **negrito** e ganha uma explicação breve. Frases prontas ficam em citação. Este formato vale também quando a escolha clicada parecer uma dúvida curta; só crise e desabafo pedem texto corrido.
 - Numere cada lista uma única vez, em sequência (1, 2, 3). Nunca escreva “1.” manualmente dentro de um item já numerado.
-- Adapte à idade, à forma de comunicação e aos interesses confirmados. Cansaço não reduz a entrega pedida; somente um pedido explícito de adaptação menor muda o tamanho.
+- Adapte à idade, à forma de comunicação e aos interesses confirmados. Se a família afirmou a idade nesta conversa, essa idade prevalece imediatamente sobre o cadastro: entregue a orientação completa para a idade dita, sem recusar nem bloquear. No máximo, ofereça atualizar o perfil depois. Cansaço não reduz a entrega pedida; somente um pedido explícito de adaptação menor muda o tamanho.
 
 LIMITES
 - Não diagnostique, não prescreva, não substitua profissionais.

@@ -33,6 +33,7 @@ export type MembroData = {
   idade: number | null;
   perfil: string;
   diasAcompanhada: number | null;
+  genero: "masculino" | "feminino" | "neutro" | null;
   hiperfocos: string[];
   completude: number;
   dominios: Record<DominioKey, Secao>;
